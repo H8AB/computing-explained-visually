@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0 — 2026-12-07
+
+- Added original-plan units 49–60: complexity/computability, interfaces/types/memory
+  safety, AI-code review, greedy/DP and other algorithm designs, hardware bounds,
+  process/container/VM isolation, distributed consistency, service goals/capacity/cost,
+  model training/application, AI tool security, usability and computing’s social effects.
+- Added 24 original bilingual GPT posters and complete supporting explanations with
+  concrete arithmetic, state traces, assumptions, counterexamples and tradeoffs.
+  Current AI/industry situations are illustrated within the mechanisms.
+- Added two complete standard-library examples: task selection checked against
+  independent enumeration, and performance/service-indicator calculations with
+  explicit units and measurement limits. Their 12 maintainer tests passed.
+- Retained all 48 earlier lesson sources and selected poster hashes, stable URLs,
+  the 72-unit curriculum and permanent title/language/depth requirements.
+- Dated primary-source context was verified December 7, with evidence limits and
+  review dates; no production benchmark, live paid API or learner study is claimed.
+
 ## v0.4.1 — 2026-12-07 · Clear titles and natural language
 
 - Reviewed all 48 published lessons in both languages, including the titles inside

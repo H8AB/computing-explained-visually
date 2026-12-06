@@ -1,0 +1,343 @@
+{
+  "id": "59",
+  "unit_id": "T11-L4",
+  "slug": "evaluating-human-ai-collaboration",
+  "track": "T11",
+  "level": "L4",
+  "prerequisites": [
+    "32"
+  ],
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "original_title_zh": "怎样评价人与 AI 协作",
+  "original_title_en": "Evaluating human-AI collaboration",
+  "poster_revision": "0.5.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Amershi et al. — Guidelines for Human-AI Interaction (CHI 2019)",
+      "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+      "supports": "Support understandable behavior, correction, dismissal and appropriate control; the linked paper was read, including its guideline and evaluation scope.",
+      "supports_zh": "用于核对行为说明、纠正、忽略建议和适当控制；已阅读所链接论文中的准则及其评估范围。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "supports": "Keyboard/focus/status accessibility and opportunities to review, correct or reverse consequential submissions; technical criteria are not a complete usability result.",
+      "supports_zh": "用于核对键盘、焦点、状态信息的无障碍，以及重要提交的审阅、纠正或撤回机会；技术条目不等于完整可用性结果。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "W3C — Privacy Principles, 15 May 2025",
+      "url": "https://www.w3.org/TR/privacy-principles/",
+      "supports": "Minimize transferred personal data and provide granular control; privacy must include study records and product logging.",
+      "supports_zh": "用于核对个人数据传输的最小化与细粒度控制；隐私也需覆盖研究记录和产品日志。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "Stanford HAI — Humans and AI Engage in Meaningful Collaborations, 12 October 2026",
+      "url": "https://hai.stanford.edu/news/humans-and-ai-engage-in-meaningful-collaborations",
+      "supports": "Dated research-team account of human agency and friction in observed conversations; not a causal productivity experiment or evidence for the lesson’s synthetic numbers.",
+      "supports_zh": "用于核对关于真实对话中人类主导权与协作摩擦的当代研究介绍；不是因果生产力实验，也不是本课虚构数字的证据。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "Anthropic — Enabling independent research on how people use Claude, 26 August 2026",
+      "url": "https://www.anthropic.com/research/enabling-independent-research",
+      "supports": "The research pilot’s conversation data period was April–May 2026, distinct from publication dates; selected provider data limits generalization.",
+      "supports_zh": "用于核对研究试点的对话数据时期为 2026 年 4—5 月，与发布日期不同；特定提供方的数据限制结论推广范围。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "human-ai-task-evidence"
+  ],
+  "en": {
+    "title": "Evaluating AI product usability",
+    "dek": "Measure the complete human task, including review, correction and recovery, rather than only the speed of the first draft.",
+    "scenario": "A shop introduces an assistant that drafts answers to order-policy questions. A quick, polished answer looks helpful, but a worker must inspect evidence, correct mistakes and decide what can be sent to the customer.",
+    "sections": [
+      {
+        "heading": "Define the task and the people before measuring",
+        "paragraphs": [
+          "Usability concerns whether specified people can achieve their goals effectively, efficiently and with an acceptable experience in a defined context. For this assistant, the task ends with a correct, permitted customer response, not when text first appears. Count question reading, prompting, waiting, checking sources, editing, confirmation and recovery. State which errors make a task unsuccessful and how independent grading determines correctness.",
+          "A credible comparison uses representative tasks and users, comparable conditions and a planned treatment of task difficulty. Random assignment or a counterbalanced order can reduce selection and practice effects; repeating the same question after seeing its answer can contaminate the comparison. Record experience, language, access needs, training and assistance. Inspect distributions and failures alongside averages. A pleasant interview or a fast first response is useful evidence about one aspect, not a substitute for task success."
+        ]
+      },
+      {
+        "heading": "Work through a complete hypothetical comparison",
+        "paragraphs": [
+          "Assume 20 matched tasks. Without AI, workers finish 18 correctly in 120 minutes: 18/20=90%. With AI, the complete process, including review and recovery, takes 70 minutes. The raw AI suggestions contain 16 correct and 4 incorrect answers. Assume review preserves the 16 correct answers, corrects 3 of the 4 wrong suggestions, and accepts the remaining wrong suggestion. Final correctness is 16+3=19 out of 20, or 95%.",
+          "The hypothetical process uses 50 fewer minutes and produces one more correct outcome; it does not establish a causal benefit for real users. Harmful acceptance is 1/4=25% among the four incorrect AI suggestions. The final task error rate is instead 1/20=5%. These denominators answer different questions. If reviewers changed a correct suggestion into an error, the total would need to change. Report attempted tasks, incomplete tasks, corrections and error severity rather than hiding them in a single satisfaction score. No user study or product benchmark was conducted for these invented figures."
+        ]
+      },
+      {
+        "heading": "Make evidence inspectable without encouraging overtrust",
+        "paragraphs": [
+          "Overtrust can arise when confident presentation, defaults or time pressure make an uncertain suggestion feel settled. Appropriate reliance means checking when necessary and rejecting or escalating unsupported output, rather than maximizing acceptance. Our one accepted error reveals a harmful outcome; its psychological cause would require observing the review process. A user can also reject a correct suggestion, so low acceptance is not automatically good.",
+          "Show the relevant source, version, important input facts and missing information beside the draft. Let people inspect why a recommendation applies and what it cannot establish. A generated explanation can be plausible yet wrong; it is not access to a guaranteed faithful account of the model’s internal process. Do not label an uncalibrated score as a probability of correctness. Test whether explanations help people detect errors without excessive effort, rather than assuming that more explanatory text creates better judgment."
+        ]
+      },
+      {
+        "heading": "Confirmation and undo must match the real consequence",
+        "paragraphs": [
+          "Use distinct interface states: draft, reviewed, confirmed and sent. Before sending, a meaningful confirmation identifies the customer, message and destination; changing those details should invalidate the old confirmation. Provide efficient editing, dismissal and a route to human assistance. A generic “Continue?” button can collect clicks without helping anyone understand the effect, while asking for approval of every trivial edit can cause fatigue.",
+          "Undo is a product contract, not merely a button label. Canceling an unsent draft prevents a send; deleting a local sent-message record does not erase the customer’s received copy. If delivery status is unknown, show that uncertainty and reconcile the outcome rather than promising success or blindly resending. Some consequences require a correction message or operational recovery and cannot be fully reversed. Test the failure and recovery states as well as the happy path; an attractive confirmation screen is not proof that the underlying permission check exists."
+        ]
+      },
+      {
+        "heading": "Include privacy, accessibility and current evidence",
+        "paragraphs": [
+          "Observation and logging can reveal task difficulties but also capture customer data, recordings or private screen content. Use suitable consent, synthetic or minimized records where possible, restricted access and a defined retention policy. De-identification does not guarantee anonymity when records can be combined. Give people understandable controls over data use. A service that saves time by moving sensitive material to an unauthorized destination has not completed the intended task successfully.",
+          "Check the workflow with keyboard operation, visible focus, text alternatives and assistive-technology status messages; avoid relying only on color or fast-changing streamed text. Relevant users still need to test actual tasks. Stanford HAI’s October 2026 account discusses agency and friction in observed AI conversations; the underlying pilot used April–May 2026 data. It motivates examining collaboration, not claiming universal causal time savings. Provider selection, participants and task context limit generalization. Our numerical example remains hypothetical, and this course does not claim learner validation or independent human review."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "From AI draft to a correct human task outcome",
+      "nodes": [
+        {
+          "label": "Task",
+          "detail": "Read the question and define a permitted correct response"
+        },
+        {
+          "label": "AI draft",
+          "detail": "16 correct and 4 incorrect suggestions in a synthetic set"
+        },
+        {
+          "label": "Human review",
+          "detail": "Retain 16; correct 3 errors; accept 1 error"
+        },
+        {
+          "label": "Outcome",
+          "detail": "19/20 correct in 70 minutes including review/recovery"
+        },
+        {
+          "label": "Interface checks",
+          "detail": "Evidence, meaningful confirmation, recovery, privacy and accessibility"
+        }
+      ],
+      "caption": "For 20 hypothetical tasks, the human-only baseline is 18 correct/120 minutes. AI-assisted work yields 16+3=19 correct/70 minutes. Harmful acceptance is 1/4 of bad suggestions, whereas final error is 1/20 of all tasks.",
+      "alt": "For 20 hypothetical tasks, the human-only baseline is 18 correct/120 minutes. AI-assisted work yields 16+3=19 correct/70 minutes. Harmful acceptance is 1/4 of bad suggestions, whereas final error is 1/20 of all tasks."
+    },
+    "walkthrough": [
+      {
+        "title": "Include the whole process",
+        "text": "The clock includes reading, generation, review, correction, confirmation and recovery."
+      },
+      {
+        "title": "Trace all 20 suggestions",
+        "text": "Sixteen remain correct; three wrong suggestions are corrected; one wrong suggestion is accepted."
+      },
+      {
+        "title": "Choose the denominator",
+        "text": "1/4 measures harmful acceptance among incorrect suggestions; 1/20 measures final task error."
+      },
+      {
+        "title": "Check control and inclusion",
+        "text": "Verify evidence, exact confirmation, honest undo, private data handling and accessible recovery."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A faster AI draft proves higher productivity.",
+        "correction": "The complete task includes checking, correcting and recovering, with quality and consequences held in view."
+      },
+      {
+        "claim": "A 25% harmful acceptance rate means 25% of all tasks failed.",
+        "correction": "Here it is 1 of 4 incorrect suggestions. Final error is 1 of 20 tasks, or 5%."
+      },
+      {
+        "claim": "An explanation or an Undo button guarantees safety.",
+        "correction": "Explanations can be wrong; undo only covers effects the system can actually reverse. Test permission and recovery behavior."
+      }
+    ],
+    "industry": {
+      "title": "Review work is part of the product",
+      "body": "Support teams may gain drafting help while taking on evidence checking and recovery. Measure those responsibilities rather than counting generated text as completed work."
+    },
+    "ai": {
+      "title": "Useful collaboration preserves human judgment",
+      "body": "People need to recognize errors, inspect evidence and control consequential actions. Appropriate reliance can involve acceptance, correction, rejection or escalation."
+    },
+    "takeaways": [
+      "Evaluate a defined user task from start to final outcome.",
+      "Separate task correctness, harmful acceptance and review/recovery time.",
+      "Make evidence, confirmation, recovery, privacy and accessibility part of the tested workflow."
+    ],
+    "glossary": [
+      {
+        "term": "Usability",
+        "definition": "How effectively and efficiently specified people achieve goals, with an acceptable experience, in a defined context."
+      },
+      {
+        "term": "Overtrust",
+        "definition": "Reliance on a system beyond what its capabilities and evidence warrant."
+      },
+      {
+        "term": "Harmful acceptance",
+        "definition": "Adopting an incorrect suggestion; this example divides accepted wrong suggestions by all wrong suggestions."
+      },
+      {
+        "term": "Counterbalancing",
+        "definition": "Varying condition order across participants to reduce systematic order effects."
+      },
+      {
+        "term": "Meaningful confirmation",
+        "definition": "Review of the specific action and its important details before commitment."
+      },
+      {
+        "term": "Recovery",
+        "definition": "The work of detecting a problem, restoring an acceptable state or mitigating an irreversible effect."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 产品的可用性评估",
+    "dek": "评价完整的人机任务，把审阅、纠错和恢复都算进去，不只看初稿生成得多快。",
+    "scenario": "商店让 AI 助手起草订单政策答复。回答很快、措辞漂亮，未必代表工作完成；员工还要核对资料、改正错误，再决定能否发给顾客。",
+    "sections": [
+      {
+        "heading": "先说清谁要完成什么任务",
+        "paragraphs": [
+          "可用性关注特定人在具体情境中，能否有效、有效率地完成目标，并获得可接受的使用体验。本例任务终点是正确、获准发送的顾客答复，不是屏幕刚出现文字。提问阅读、输入提示、等待、查来源、编辑、确认和故障恢复都应计入。还要先定义哪些错误使任务不合格，以及如何独立判断正确性。",
+          "可信比较需要有代表性的任务与用户、可比条件，以及对难度差异的处理。随机分组或交叉平衡顺序，有助减少选择与练习效应；已经看过答案，再做同一道题，会污染比较。记录经验、语言、无障碍需要、培训和额外帮助，同时看分布与失败，而非只看均值。访谈愉快或首次响应很快，只能说明某个方面，不能代替任务成功。"
+        ]
+      },
+      {
+        "heading": "完整算一次假设比较",
+        "paragraphs": [
+          "假设有 20 项相当难度的任务。纯人工在 120 分钟内完成，18 项正确，正确率 18/20=90%。AI 辅助的完整流程连同审阅与恢复共 70 分钟；原始建议中有 16 项正确、4 项错误。假设审阅保留全部 16 项正确答案，纠正 4 个错误中的 3 个，另 1 个被接受。最终正确数为 16+3=19，正确率 19/20=95%。",
+          "这个假设流程少用 50 分钟，多得到 1 项正确结果，却不能证明真实用户一定有因果收益。有害采纳率为 1/4=25%，分母是 4 个错误 AI 建议；最终任务错误率则是 1/20=5%，分母是全部任务。两者回答不同问题。若审阅把原本正确的建议改错，也要调整总数。应报告尝试、未完成、纠正及错误严重程度，不能用单个满意度分数藏起问题；本课并未开展对应用户研究或产品基准测试。"
+        ]
+      },
+      {
+        "heading": "让证据可检查，而不是诱导过度信任",
+        "paragraphs": [
+          "自信的呈现、默认选项或时间压力，可能让不可靠建议显得已成定论。适当依赖不是尽量多接受，而是在需要时检查，对缺少支持的输出拒绝或转交处理。本例接受 1 个错误说明有害结果，但为何接受，还需观察审阅过程。用户也可能拒绝正确建议，因此采纳率低不自动等于好。",
+          "应在初稿旁显示相关来源、版本、关键输入事实和缺失信息，让人检查建议为何适用、又不能证明什么。生成的解释也可能看似合理却是错误的，并不保证忠实呈现模型内部过程。未经校准的分数不能直接称为正确概率。评价解释时，应看它是否帮助用户发现错误，以及付出多少额外精力，不能假定说明越长判断就越好。"
+        ]
+      },
+      {
+        "heading": "确认与撤销，要对应真实后果",
+        "paragraphs": [
+          "界面应区分初稿、已审阅、已确认和已发送。发送前的确认要显示顾客、消息和去向；这些信息改变后，原确认就不应继续有效。编辑、忽略建议和求助应方便。“继续？”这种泛泛按钮可能只是收集点击，不能帮助理解后果；每个小改动都要求批准，又容易造成确认疲劳。",
+          "撤销是产品承诺，不是按钮名称。取消未发送初稿可以阻止发送，删除本地的已发记录却不能抹去顾客收到的副本。若送达结果未知，应显示不确定性并核对结果，不能直接宣称成功或盲目重发。有些后果只能另发更正消息或采取业务补救，无法完全逆转。应检查故障与恢复状态，不能只看顺利流程；确认画面漂亮，也不证明底层真实执行了权限检查。"
+        ]
+      },
+      {
+        "heading": "把隐私、无障碍和当代证据纳入评估",
+        "paragraphs": [
+          "观察与日志有助发现卡点，也可能录到顾客资料、声音或私有屏幕。应有适当同意，尽可能使用合成或最少必要记录，限制访问并明确保存期限。记录组合后仍可能识别个人，去标识不等于保证匿名。数据用途也要有可理解的控制。若省下的时间来自把敏感资料送到未授权去向，任务仍不算成功。",
+          "应检查键盘操作、可见焦点、替代文本及辅助技术能读到的状态，不能只靠颜色或飞快刷新的流式文字；相关用户仍需检查真实任务。斯坦福 HAI 在 2026 年 10 月介绍了真实 AI 对话中的人类主导权与协作摩擦，底层试点数据为同年 4—5 月。这提醒我们评价协作过程，不证明普遍的因果节时效果；提供方选择、人群和任务情境都限制推广。本课数字保持为假设，也不声称已进行读者验证或独立人工审校。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "从 AI 初稿到正确的人机任务结果",
+      "nodes": [
+        {
+          "label": "任务",
+          "detail": "阅读问题，定义正确且获准的答复"
+        },
+        {
+          "label": "AI 初稿",
+          "detail": "虚构样本中 16 项正确、4 项错误"
+        },
+        {
+          "label": "人工审阅",
+          "detail": "保留 16 项，纠正 3 项错误，接受 1 项错误"
+        },
+        {
+          "label": "最终结果",
+          "detail": "含审阅恢复共 70 分钟，19/20 正确"
+        },
+        {
+          "label": "界面检查",
+          "detail": "证据、具体确认、恢复、隐私与无障碍"
+        }
+      ],
+      "caption": "20 项假设任务中，纯人工为 18 项正确/120 分钟，AI 辅助为 16+3=19 项正确/70 分钟。有害采纳是错误建议中的 1/4，最终错误则是全部任务中的 1/20。",
+      "alt": "20 项假设任务中，纯人工为 18 项正确/120 分钟，AI 辅助为 16+3=19 项正确/70 分钟。有害采纳是错误建议中的 1/4，最终错误则是全部任务中的 1/20。"
+    },
+    "walkthrough": [
+      {
+        "title": "计算完整流程",
+        "text": "从阅读、生成到审阅、修改、确认与恢复，都在计时范围内。"
+      },
+      {
+        "title": "跟踪全部 20 项建议",
+        "text": "16 项保留正确，3 项错误得到纠正，1 项错误被接受。"
+      },
+      {
+        "title": "选对分母",
+        "text": "1/4 衡量错误建议中的有害采纳；1/20 衡量最终任务错误。"
+      },
+      {
+        "title": "检查控制与参与条件",
+        "text": "核对资料、具体确认、真实撤销能力、隐私处理和无障碍恢复。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "AI 初稿更快，就证明生产力更高。",
+        "correction": "完整任务还包括核对、修改和恢复，并需同时考虑质量与后果。"
+      },
+      {
+        "claim": "有害采纳率 25%，就是全部任务失败 25%。",
+        "correction": "这里是 4 个错误建议中接受 1 个；最终错误为 20 项任务中的 1 项，即 5%。"
+      },
+      {
+        "claim": "给出解释或“撤销”按钮，就保证安全。",
+        "correction": "解释可能错误，撤销也只覆盖系统真能逆转的效果；仍需检查权限与恢复行为。"
+      }
+    ],
+    "industry": {
+      "title": "审阅工作也是产品的一部分",
+      "body": "客服可能得到起草帮助，也可能承担更多核对与补救责任。应衡量这些工作，不能把生成文字当作已完成任务。"
+    },
+    "ai": {
+      "title": "有用的协作保留人的判断",
+      "body": "人需要能识别错误、检查证据并控制重要动作。适当依赖可以表现为接受、纠正、拒绝或转交处理。"
+    },
+    "takeaways": [
+      "从开始到最终结果，评价定义清楚的用户任务。",
+      "区分任务正确率、有害采纳和审阅恢复时间。",
+      "让证据、确认、恢复、隐私与无障碍成为实际检查的流程内容。"
+    ],
+    "glossary": [
+      {
+        "term": "可用性",
+        "definition": "特定人在明确情境中，有效、有效率地完成目标并获得可接受体验的程度。"
+      },
+      {
+        "term": "过度信任",
+        "definition": "依赖程度超出了系统能力与证据所能支持的范围。"
+      },
+      {
+        "term": "有害采纳",
+        "definition": "接受错误建议；本例用被接受的错误建议除以全部错误建议。"
+      },
+      {
+        "term": "交叉平衡",
+        "definition": "让不同参与者经历不同条件顺序，以减少系统性的顺序影响。"
+      },
+      {
+        "term": "有意义的确认",
+        "definition": "提交前审阅具体动作及其关键内容。"
+      },
+      {
+        "term": "恢复",
+        "definition": "发现问题、恢复到可接受状态，或减轻不可逆后果所需的工作。"
+      }
+    ]
+  }
+}

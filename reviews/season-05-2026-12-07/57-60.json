@@ -1,0 +1,393 @@
+{
+  "review_id": "season5-57-60-2026-12-07",
+  "season": 5,
+  "prepared_at": "2026-12-07",
+  "scope": "Delegated lessons57–60 only. Independently staged outside the repository; owner integrates and publishes after v0.4.1.",
+  "review_method": "AI-assisted actual reading of both full language editions, individual visual inspection of every generated final poster, followed by local view_image inspection of all8 final PNGs. Independent arithmetic and schema/provenance checks; no human expert/learner validation claimed.",
+  "lessons": [
+    {
+      "lesson_id": "57",
+      "unit_id": "T09-L4",
+      "original_title": {
+        "zh": "从会回答到可靠地做事",
+        "en": "From answering to acting reliably"
+      },
+      "display_title": {
+        "zh": "AI 模型训练与应用",
+        "en": "Training and using AI models"
+      },
+      "prerequisites": [
+        "36",
+        "20",
+        "23"
+      ],
+      "original_knowledge_scope": "预训练/后训练、微调/RAG、上下文工程、工具调用/智能体、评测、权限和成本。",
+      "reviewed_at": "2026-12-07",
+      "coverage": {
+        "mechanisms": [
+          "Pretraining target/loss/gradient/parameter learning",
+          "Post-training demonstrations and preference/reward objectives with limits",
+          "Fine-tuning versus inference-time RAG/context; combined and trained-retriever cases",
+          "Finite context, evidence versions and permission before model exposure",
+          "Fixed workflow versus dynamically selected agent steps; independent tool authorization and explicit stop limits",
+          "Held-out/repeated task evaluation, state/outcome checks, grader limits",
+          "Whole-task cost, repeated context, tools, review and excluded costs"
+        ],
+        "worked_trace": "Three model calls, two read-only tools: C1/O15→elapsed_days5→permitted current policyv3 with≤14→supported eligibility explanation/no refund→review. Counterexample15>14 and missing-evidence escalation. Synthetic cost0.030+0.009+0.040+0.500=0.579yuan.",
+        "limits": "No application API, model training or live order service ran. No latency benchmark or vendor price quoted. Training targets do not establish truth or authority.",
+        "corrections": [
+          "Removed invented image-only loss and learning-rate values/latency claim",
+          "Made the Chinese target token consistent and removed implied per-step monotonic loss decrease",
+          "Scoped RAG illustration to current inference and marked evaluation states as conceptual"
+        ]
+      },
+      "source_urls_actually_read": [
+        "https://arxiv.org/abs/2005.14165",
+        "https://arxiv.org/abs/2203.02155",
+        "https://arxiv.org/abs/2005.11401",
+        "https://www.anthropic.com/research/building-effective-agents",
+        "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/"
+      ],
+      "sources_record": "research/57-60-sources.json",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/57.png",
+          "sha256": "c697bb12f77287f62457dd6a5f8da96dfcd865248debc8a1a6d6d1fea709d7ed",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/57-en-correction.txt",
+            "visual-assets/prompts/57-en.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected initial and corrected GPT poster. Pretraining prediction/target/loss/gradient/parameter feedback and post-training demonstration/preference updates are distinct from inference context. Fine-tuning changes parameters; adding permitted/current evidence to this call does not. Checked C1/O15 ownership and permission/version checks before read-only tools,3model calls/2tools, elapsed5≤14, counterexample15>14, v3 evidence, no refund, review, bounded workflow/agent loop and credentials outside model context. Checked all fictional-yuan cost lines:3000×.01/1000=.030;300×.03/1000=.009;2×.02=.040;review.500;total.579; no training/storage/fixed costs included. Removed an invented numerical loss value and unmeasured latency claim. Diagram says conceptual/no paid API/training/live order execution, with no benchmark success rate."
+        },
+        "zh": {
+          "path": "visual-assets/zh/57.png",
+          "sha256": "22abc5f126672be42c06f718f6d1ccb06acdf3be45ed6a887a9d29cff22ccf70",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/57-zh-correction.txt",
+            "visual-assets/prompts/57-zh.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected initial and corrected GPT poster. Pretraining prediction/target/loss/gradient/parameter feedback and post-training demonstration/preference updates are distinct from inference context. Fine-tuning changes parameters; adding permitted/current evidence to this call does not. Checked C1/O15 ownership and permission/version checks before read-only tools,3model calls/2tools, elapsed5≤14, counterexample15>14, v3 evidence, no refund, review, bounded workflow/agent loop and credentials outside model context. Checked all fictional-yuan cost lines:3000×.01/1000=.030;300×.03/1000=.009;2×.02=.040;review.500;total.579; no training/storage/fixed costs included. Removed invented numerical loss and learning-rate values; made the target token consistent; feedback no longer implies monotonic per-step loss decrease; RAG label is scoped to current inference; hypothetical evaluation labels no longer imply an actual API run. Diagram says conceptual/no paid API/training/live order execution, with no benchmark success rate."
+        }
+      },
+      "prose_review": {
+        "en": {
+          "all_fields_read": true,
+          "main_text_word_count": 754,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        },
+        "zh": {
+          "all_fields_read": true,
+          "main_text_Han_character_count": 1279,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        }
+      }
+    },
+    {
+      "lesson_id": "58",
+      "unit_id": "T10-L4",
+      "original_title": {
+        "zh": "AI 系统增加了哪些信任问题",
+        "en": "New trust boundaries in AI systems"
+      },
+      "display_title": {
+        "zh": "AI 工具调用安全",
+        "en": "Security for AI tool calls"
+      },
+      "prerequisites": [
+        "47",
+        "36"
+      ],
+      "original_knowledge_scope": "提示注入、工具越权、敏感数据外传、模型输出不可信、供应链与审计。",
+      "reviewed_at": "2026-12-07",
+      "coverage": {
+        "mechanisms": [
+          "Direct/indirect prompt injection and confused deputy",
+          "Schema versus trusted identity/object/action/destination authorization",
+          "Credentials outside context, narrow tools and constrained network egress",
+          "Untrusted tool/generated output at its next sink; safe rendering and parameterized data",
+          "Supply-chain inventory, trusted integrity references and reviewed updates",
+          "Redacted bounded audit records, adversarial state checks, confirmation fatigue and residual risk",
+          "Remote payment/local transaction separation, unknown timeout outcomes and provider-specific idempotency/reconciliation"
+        ],
+        "worked_trace": "O15 belongs to C1; paid80/refunded0/authorization20. Read allowed; bulk export denied; proposed30 denied; exact10 to original payment route confirmed and recorded withr1 once→refundtotal10/refundable70/authorizationleft10. Same-payload retry returns receipt; changed payload rejected.",
+        "limits": "Conceptual teaching ledger only, no real payment service. One local transaction cannot atomically commit arbitrary remote payment and local database; a local key is not universal exactly-once. Confirmation is not reversibility or complete security.",
+        "corrections": [
+          "Replaced awkward bound-confirmation table labels with natural confirm-details wording",
+          "Added owner-requested remote payment/idempotency limitation in both prose editions"
+        ]
+      },
+      "source_urls_actually_read": [
+        "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+        "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+        "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+        "https://docs.stripe.com/api/idempotent_requests"
+      ],
+      "sources_record": "research/57-60-sources.json",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/58.png",
+          "sha256": "353fcb3a3896d5e58ce087607065b98c46085d421fcb0b5600d995c9616c3372",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/58-en-correction.txt",
+            "visual-assets/prompts/58-en.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected initial and final GPT posters. Exact direct title and natural confirmation wording. Trusted session identity connects directly to the independent executor; credentials remain outside model context. Checked separate denied/allowed paths, current permission/owner/amount/destination checks, return-result validation, untrusted output and supply-chain review, outbound restrictions, and redacted audit fields. Arithmetic/trace: O15 owned by C1; paid80, previous refund0, authorization20; export denied, refund30 denied; specifically confirmed refund10 to original route recorded once with r1; refundable70, authorization remaining10; same r1 reuses receipt, changed details fail. Conceptual/no real payment execution and no-reversibility/no-universal-security caveats visible. Final correction changed only the awkward confirmation table wording."
+        },
+        "zh": {
+          "path": "visual-assets/zh/58.png",
+          "sha256": "36b21cdb2b8345160f4832105721f7b26590d234f5d04cbbef2b14344201ab6f",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/58-zh-correction.txt",
+            "visual-assets/prompts/58-zh.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected initial and final GPT posters. Exact direct title and natural confirmation wording. Trusted session identity connects directly to the independent executor; credentials remain outside model context. Checked separate denied/allowed paths, current permission/owner/amount/destination checks, return-result validation, untrusted output and supply-chain review, outbound restrictions, and redacted audit fields. Arithmetic/trace: O15 owned by C1; paid80, previous refund0, authorization20; export denied, refund30 denied; specifically confirmed refund10 to original route recorded once with r1; refundable70, authorization remaining10; same r1 reuses receipt, changed details fail. Conceptual/no real payment execution and no-reversibility/no-universal-security caveats visible. Final correction changed only the awkward confirmation table wording."
+        }
+      },
+      "prose_review": {
+        "en": {
+          "all_fields_read": true,
+          "main_text_word_count": 799,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        },
+        "zh": {
+          "all_fields_read": true,
+          "main_text_Han_character_count": 1369,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        }
+      }
+    },
+    {
+      "lesson_id": "59",
+      "unit_id": "T11-L4",
+      "original_title": {
+        "zh": "怎样评价人与 AI 协作",
+        "en": "Evaluating human-AI collaboration"
+      },
+      "display_title": {
+        "zh": "AI 产品的可用性评估",
+        "en": "Evaluating AI product usability"
+      },
+      "prerequisites": [
+        "32"
+      ],
+      "original_knowledge_scope": "可用性实验、可解释性、误信/依赖、确认与撤销、隐私和无障碍。",
+      "reviewed_at": "2026-12-07",
+      "coverage": {
+        "mechanisms": [
+          "Defined users/context/task endpoint, representative comparisons and counterbalanced order",
+          "Whole task time including evidence review/correction/confirmation/recovery",
+          "Retained-correct and corrected-error branches; harmful acceptance versus overall task error denominators",
+          "Appropriate reliance, inspectable evidence and uncalibrated-confidence limits",
+          "Meaningful confirmation bound to changed details, real undo boundary and unknown delivery",
+          "Privacy-minimized records and keyboard/focus/text/status/assistive technology",
+          "Observation-study data period versus publication date; no causal productivity generalization"
+        ],
+        "worked_trace": "20hypotheticaltasks: human18correct2wrong/120min/90%; AIraw16correct4wrong→retain16/correct3/acceptwrong1→19correct1wrong/70min including review/recovery/95%. Harmful acceptance1/4=25%; final task error1/20=5%;50minutes difference only within assumptions.",
+        "limits": "No corresponding user study, product benchmark, learner validation or independent human review. Accepting an error is an observed hypothetical outcome, not proof of a psychological cause. Undo cannot recall every external effect.",
+        "corrections": [
+          "Completed English numeric spacing in auxiliary fields; no real identifiers split",
+          "No poster correction needed after initial pair: full branches, denominators, controls and explicit hypothetical boundary inspected"
+        ]
+      },
+      "source_urls_actually_read": [
+        "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/TR/privacy-principles/",
+        "https://hai.stanford.edu/news/humans-and-ai-engage-in-meaningful-collaborations",
+        "https://www.anthropic.com/research/enabling-independent-research"
+      ],
+      "sources_record": "research/57-60-sources.json",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/59.png",
+          "sha256": "2911a3977f432747b555bbb750a63a311c36e95e5f807d8cfd829d8dee8bb07c",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/59-en.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected final GPT poster: complete human task time bracket includes reading/drafting/evidence/correction/confirmation/sending/recovery. Synthetic baseline20tasks:18correct2incorrect/120min/90%; AI raw16correct4incorrect, retained16 plus corrected3, acceptedwrong1, final19correct1wrong/70min including review and recovery/95%. Both branch merge and denominators checked: harmful acceptance1/4=25% among incorrect suggestions versus final error1/20=5% among all tasks. Confirmed exact-details controls, changing details invalidates confirmation, meaningful before/after undo and unknown-delivery boundary. Privacy-minimized/restricted records, keyboard/focus/text/status/assistive-tech support and proposed comparison design present. Natural direct title and explicit fictional/no-user-study/no-benchmark caveat; no universal causal productivity benefit claimed."
+        },
+        "zh": {
+          "path": "visual-assets/zh/59.png",
+          "sha256": "15be546b70b4f98dd86aa53ee5db7e97c511b6bd0904dd08bed761e7199807d1",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/59-zh.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected final GPT poster: complete human task time bracket includes reading/drafting/evidence/correction/confirmation/sending/recovery. Synthetic baseline20tasks:18correct2incorrect/120min/90%; AI raw16correct4incorrect, retained16 plus corrected3, acceptedwrong1, final19correct1wrong/70min including review and recovery/95%. Both branch merge and denominators checked: harmful acceptance1/4=25% among incorrect suggestions versus final error1/20=5% among all tasks. Confirmed exact-details controls, changing details invalidates confirmation, meaningful before/after undo and unknown-delivery boundary. Privacy-minimized/restricted records, keyboard/focus/text/status/assistive-tech support and proposed comparison design present. Natural direct title and explicit fictional/no-user-study/no-benchmark caveat; no universal causal productivity benefit claimed."
+        }
+      },
+      "prose_review": {
+        "en": {
+          "all_fields_read": true,
+          "main_text_word_count": 741,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        },
+        "zh": {
+          "all_fields_read": true,
+          "main_text_Han_character_count": 1240,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        }
+      }
+    },
+    {
+      "lesson_id": "60",
+      "unit_id": "T12-L2",
+      "original_title": {
+        "zh": "技术系统怎样塑造社会结果",
+        "en": "How systems shape social outcomes"
+      },
+      "display_title": {
+        "zh": "计算机系统的标准与社会影响",
+        "en": "Computing standards and social effects"
+      },
+      "prerequisites": [
+        "48"
+      ],
+      "original_knowledge_scope": "标准与互操作、锁定与迁移、隐私、公平、可访问性与外部成本。",
+      "reviewed_at": "2026-12-07",
+      "coverage": {
+        "mechanisms": [
+          "Computing standards: syntax, semantics, versions, meanings and behavior",
+          "Interoperability, incomplete export and workflow/contract/feature switching costs",
+          "Complete migration: inventory/map/transfer/validate/cutover/reconcile/recover",
+          "Permission/privacy preservation and accessible user tasks",
+          "Original confusion matrices, accuracy/FNR/FPR and group-specific denominators",
+          "Contextual fairness interpretation, labels/sample limits and no automatic legal finding",
+          "Local electricity/grid/water external costs with location/time boundaries and conditional benefits"
+        ],
+        "worked_trace": "120decimalGB / sustained20GB/hour =6hours TRANSFER ONLY; excludes conversion/checks/retries/parallel running. A100: TP9/FN1/FP9/TN81→90%accuracy,10%FNR,10%FPR. B100:TP40/FN10/FP0/TN50→90%accuracy,20%FNR,0%FPR.",
+        "limits": "Synthetic migration rate and group labels, not measured provider speeds, demographic evidence or legal conclusions. Open format is not publication permission; real migration and accessibility still need validation. Environmental outcomes depend on place/time/infrastructure.",
+        "corrections": [
+          "Changed unmeasured benefits to conditional language",
+          "Replaced vague content-compliance question with needs-manual-review",
+          "Final title explicitly names computing, per owner request; preserved original prompt and title-edit history",
+          "Spaced English TP/FN/FP/TN counts in captions without changing values"
+        ]
+      },
+      "source_urls_actually_read": [
+        "https://www.w3.org/TR/dwbp/",
+        "https://www.w3.org/TR/privacy-principles/",
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence",
+        "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary"
+      ],
+      "sources_record": "research/57-60-sources.json",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/60.png",
+          "sha256": "c4567fb759123b4b53b26bef1fe0b32af7536dbc61e1e5a02dedf5be0ed0da05",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/60-en-correction.txt",
+            "visual-assets/prompts/60-en-original-title.txt",
+            "visual-assets/prompts/60-en-title-clarification.txt",
+            "visual-assets/prompts/60-en.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected initial and final GPT posters. Verified shared syntax versus semantics, unchanged private-album access, export/mapping/transfer/validation/cutover sequence and 120GB / sustained20GB per hour =6hours TRANSFER ONLY. Checked both matrices in the same orientation: A TP9/FN1/FP9/TN81, B TP40/FN10/FP0/TN50; each100 submissions/accuracy90%, FNR10%/20%, FPR10%/0%, all denominators. Artificial examples are not demographic evidence or legal findings. Privacy/minimized export, keyboard/focus/text/status accessibility and local electricity/grid/water context integrated. Corrected unmeasured user benefits to conditional language; Chinese final correction restores the explicit subject 使用者. No provider energy/speed/price measurements implied. Final directed title clarification inspected: Computing standards and social effects / 计算机系统的标准与社会影响. All matrices, formulas, units, permissions, arrows and conditional-benefit wording preserved."
+        },
+        "zh": {
+          "path": "visual-assets/zh/60.png",
+          "sha256": "4eb5a8d0c9c332110388231e872a15ca38d272b0f3299893cfb115480e52d8ac",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_paths": [
+            "visual-assets/prompts/60-zh-correction.txt",
+            "visual-assets/prompts/60-zh-correction2.txt",
+            "visual-assets/prompts/60-zh-original-title.txt",
+            "visual-assets/prompts/60-zh-title-clarification.txt",
+            "visual-assets/prompts/60-zh.txt"
+          ],
+          "generated_with": "built-in image_gen",
+          "initial_and_final_images_individually_inspected": true,
+          "final_local_file_viewed": true,
+          "inspection_notes": "Individually inspected initial and final GPT posters. Verified shared syntax versus semantics, unchanged private-album access, export/mapping/transfer/validation/cutover sequence and 120GB / sustained20GB per hour =6hours TRANSFER ONLY. Checked both matrices in the same orientation: A TP9/FN1/FP9/TN81, B TP40/FN10/FP0/TN50; each100 submissions/accuracy90%, FNR10%/20%, FPR10%/0%, all denominators. Artificial examples are not demographic evidence or legal findings. Privacy/minimized export, keyboard/focus/text/status accessibility and local electricity/grid/water context integrated. Corrected unmeasured user benefits to conditional language; Chinese final correction restores the explicit subject 使用者. No provider energy/speed/price measurements implied. Final directed title clarification inspected: Computing standards and social effects / 计算机系统的标准与社会影响. All matrices, formulas, units, permissions, arrows and conditional-benefit wording preserved."
+        }
+      },
+      "prose_review": {
+        "en": {
+          "all_fields_read": true,
+          "main_text_word_count": 752,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        },
+        "zh": {
+          "all_fields_read": true,
+          "main_text_Han_character_count": 1222,
+          "paragraph_groups": 5,
+          "language_checks": "Direct computing/AI topic title; natural connected prose; headings/captions/terms/examples read; numerical spacing checked; identifiers and technical conditions preserved; no exercises."
+        }
+      }
+    }
+  ],
+  "checks": {
+    "four_lesson_identity_and_curriculum_mappings": "passed",
+    "all_prerequisites_exist_in_published_content": "passed",
+    "bilingual_field_and_array_parity": "passed",
+    "five_substantial_paragraph_groups_each_language": "passed",
+    "sources_with_supports_and_supports_zh": "22 entries;19 unique primary URLs actually read",
+    "source_dates": "actual verification2026-12-07; original publication/version/data periods kept distinct",
+    "eight_png_signatures_crc_dimensions_and_sha": "passed;1024x1536 each",
+    "prompt_and_metadata_paths": "passed",
+    "arithmetic": "passed with Decimal/Fraction and independent count checks",
+    "language": "all full prose/auxiliary fields read; English numerical spacing and natural Chinese checked",
+    "boundary": "no repository files, shared manifests/build/docs/CI/examples or servers modified by this task; no publish/commit/push performed"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "id": "55",
+  "slug": "how-machines-work-together",
+  "track": "T06",
+  "level": "L4",
+  "prerequisites": [
+    "22",
+    "42",
+    "20"
+  ],
+  "unit_id": "T06-L4",
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "minutes": 18,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Ongaro and Ousterhout — In Search of an Understandable Consensus Algorithm, extended version",
+      "url": "https://raft.github.io/raft.pdf",
+      "supports": "Raft terms, restricted elections, log matching, current-term commitment, read safety and follower catch-up under non-Byzantine assumptions.",
+      "supports_zh": "核对Raft的任期、受限选举、日志匹配、当前任期提交、读取安全和副本追赶；其假设不包含恶意节点。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Gilbert and Lynch — Perspectives on the CAP Theorem",
+      "url": "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+      "supports": "The meanings of atomic consistency, availability and network partition in CAP, and application-specific tradeoffs.",
+      "supports_zh": "核对CAP中的原子／线性一致、可用性和网络分区含义，以及不同应用的取舍。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "etcd v3.6 documentation — API guarantees",
+      "url": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+      "supports": "Linearizable reads and the explicitly weaker, potentially stale serializable read mode; versioned API semantics.",
+      "supports_zh": "核对线性一致读取与可能返回旧值的较弱读取模式；此资料对应明确版本的API语义。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "AWS — Aurora DSQL release notes, November 18, 2026 entry",
+      "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html",
+      "supports": "Dated support announcement for intercontinental multi-Region clusters; no inference that the product implements our Raft teaching trace.",
+      "supports_zh": "核对跨洲多区域集群的日期发布条目；不把本课Raft式教学过程说成该产品实现。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Distributed systems and consistency",
+    "dek": "Replicas need a protocol for what they may promise when communication fails.",
+    "scenario": "A shopping service has one remaining item. The knowledge assistant checks stock through the same service. Copying the record to three machines does not tell us which machine may confirm a purchase or whether an isolated machine’s answer is current.",
+    "sections": [
+      {
+        "heading": "Separate copies, partitions and failures",
+        "paragraphs": [
+          "Replication keeps copies of state or an ordered log on different nodes. Sharding divides a dataset across nodes; it is not another name for copying. Replication can help a service tolerate selected machine failures, but introduces messages, lag and coordination. A network partition means some nodes cannot communicate even though they may still execute and receive clients. A timeout alone cannot distinguish a crashed peer from a slow or unreachable one.",
+          "Our teaching model has a fixed membership of three nodes A, B, C, durable logs and non-malicious crash/recovery behavior. A majority is two. We sketch selected Raft-style rules rather than implement a complete protocol. Safety must hold during message loss and delay; progress also requires a sufficiently communicating majority and eventually suitable timing. Three replicas on one failing power supply do not provide three independent failure domains."
+        ]
+      },
+      {
+        "heading": "Make the order of committed changes explicit",
+        "paragraphs": [
+          "A replicated state machine applies the same committed commands in the same order. A leader proposes log entries carrying an index and term; a term is a logical election epoch, not wall-clock time. Followers validate the preceding log index and term before accepting a continuation. They durably record required protocol state. Receiving a proposal is not the same as committing it, and committing is not the same as every follower already applying it.",
+          "A valid election needs more than any two machines choosing a name. Raft voters grant at most one vote per term and reject candidates whose logs are less up to date, comparing last-entry term then index. Majority intersection works together with those rules to preserve committed history. A leader commits a current-term entry after the required majority replication; merely counting replicas of an old-term entry is insufficient. Membership changes require additional protocol rules and are outside this fixed-membership trace."
+        ]
+      },
+      {
+        "heading": "Follow A | BC through a purchase",
+        "paragraphs": [
+          "Initially A leads in term 1. All three have committed log entry 1, term 1: set stock to 1. Now communication splits A from B and C. B and C elect B in term 2 under the vote and log rules. B proposes entry 2, term 2: sell the remaining item if stock is positive. B records it and C accepts the matching continuation. The current-term entry is durably replicated on two of three nodes, committed and applied; B can acknowledge the purchase and its stock becomes 0.",
+          "Isolated A has only one node, so it cannot confirm a new majority-committed purchase. It may not know a new leader exists. A local record still saying 1 is not proof that 1 remains current. If a read begins after B’s completed purchase, returning 1 as a fresh linearizable stock value would violate that promise. A must refuse, wait or redirect a fresh read unless a correct read protocol establishes its authority and committed state. Calling itself “leader” is insufficient; lease-based alternatives need explicit timing assumptions."
+        ]
+      },
+      {
+        "heading": "Choose read semantics and state the CAP condition",
+        "paragraphs": [
+          "Linearizability makes completed operations appear to take effect in one order consistent with real-time precedence. It does not mean every replica has identical bits at every instant. A deliberately stale read may be useful for a catalog preview, but must not silently authorize a sale. Eventual consistency promises convergence if writes stop and communication and reconciliation succeed; by itself it gives no finite freshness bound, read-your-writes guarantee or automatic conflict resolution.",
+          "During a partition, a read/write service cannot guarantee both linearizable behavior and completion of every request at every nonfailed node. In CAP, C is this consistency guarantee, not SQL constraint validity; A is operation completion, not a monthly uptime percentage or an error response to every request. P describes the network fault that must be handled, not a feature one can switch off. Our majority side can progress while A sacrifices some operations. Different operations can offer different contracts; CAP is not a complete database-selection checklist."
+        ]
+      },
+      {
+        "heading": "Recover agreement without mistaking replication for backup",
+        "paragraphs": [
+          "When communication returns, A receives the newer term and steps down. The leader checks the log prefix, replaces conflicting uncommitted suffixes where required, and sends missing committed entries or an appropriate snapshot. A applies the committed sale and reaches stock 0. The protocol must preserve committed history; it does not choose whichever value arrived last according to an unsynchronized clock. Catch-up needs time and can consume bandwidth.",
+          "A converged replica is not an independent historical backup. An authorized accidental deletion can be replicated correctly to every node. Backup retention and restore tests address different failure modes. Consensus also does not make an external payment exactly once: a client may miss the acknowledgment after commit and retry. Application idempotency records and external-side-effect handling remain necessary, as in lesson 22. Conflicting, uncommitted proposals are not completed purchases."
+        ]
+      },
+      {
+        "heading": "Connect coordination to wider AI and cloud services",
+        "paragraphs": [
+          "A globally used assistant may read catalog data nearby while submitting stock-changing actions through an authoritative path. Cache freshness, permission revocation and purchase commitment can need different contracts. More geographic distance increases the communication path for coordination; redundancy does not remove network latency. Model output cannot decide that an isolated copy has become authoritative merely because it answered quickly.",
+          "AWS’s November 18, 2026 release notes describe intercontinental multi-Region Aurora DSQL clusters. That deployment change makes distances and failure boundaries relevant to application design, but it does not establish universal availability or zero coordination cost. The product is not being described as our Raft implementation. Our diagram is a synthetic protocol trace: no distributed service, partition injector or consensus library was run, and it does not establish a performance benchmark."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "A partition changes what a replica can promise",
+      "nodes": [
+        {
+          "label": "Before",
+          "detail": "A leader term 1; A/B/C committed stock 1"
+        },
+        {
+          "label": "Partition",
+          "detail": "A isolated | B and C can communicate"
+        },
+        {
+          "label": "New term",
+          "detail": "B elected term 2 with valid votes and log conditions"
+        },
+        {
+          "label": "Commit",
+          "detail": "Entry 2 term 2: sale → stock 0 on B and C; majority 2/3"
+        },
+        {
+          "label": "Read and recovery",
+          "detail": "A cannot unconditionally promise fresh stock 1; later step down and catch up"
+        }
+      ],
+      "caption": "A fixed three-node Raft-style trace preserves one committed purchase. Majority intersection is necessary but relies on term, vote and log rules; catch-up is not backup.",
+      "alt": "A fixed three-node Raft-style trace preserves one committed purchase. Majority intersection is necessary but relies on term, vote and log rules; catch-up is not backup."
+    },
+    "walkthrough": [
+      {
+        "title": "Start from shared history",
+        "text": "All three replicas have committed stock 1 in entry 1, term 1."
+      },
+      {
+        "title": "Elect under rules",
+        "text": "Only B/C can form a communicating majority; B wins term 2 with an eligible log."
+      },
+      {
+        "title": "Commit the sale",
+        "text": "B and C durably accept entry 2 in current term 2; after commit/application, stock 0 is acknowledged."
+      },
+      {
+        "title": "Handle the isolated copy",
+        "text": "A cannot promise fresh data without a valid read protocol; when healed it learns term 2 and applies the committed sale."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Any majority can safely choose any leader and overwrite history.",
+        "correction": "Vote restrictions, durable terms and log matching are part of preserving committed entries."
+      },
+      {
+        "claim": "CAP means choose any two labels for all situations.",
+        "correction": "Its impossibility concerns specified consistency and availability guarantees in the presence of partitions."
+      },
+      {
+        "claim": "Once the replicas catch up, backups are unnecessary.",
+        "correction": "Replication can faithfully propagate a mistake; recovery of older states needs a separate design."
+      }
+    ],
+    "industry": {
+      "title": "Make the consistency contract visible",
+      "body": "Replica placement, operation semantics, distance and failure policy are part of the application design, not invisible implementation details."
+    },
+    "ai": {
+      "title": "A fast answer cannot grant authority",
+      "body": "Assistants may use a stale catalog view for browsing while purchases and permission-sensitive actions require an explicitly authoritative path."
+    },
+    "takeaways": [
+      "An acknowledged commit needs protocol evidence, not a leader label alone.",
+      "State the exact read/write contract and partition assumptions.",
+      "Agreement, external idempotency and historical recovery solve different problems."
+    ],
+    "glossary": [
+      {
+        "term": "Replica",
+        "definition": "A node holding a copy of relevant state or log."
+      },
+      {
+        "term": "Network partition",
+        "definition": "A loss of communication between parts of a system whose nodes may still be running."
+      },
+      {
+        "term": "Quorum",
+        "definition": "A required set of participants; here a majority of two from a fixed three-node membership."
+      },
+      {
+        "term": "Term",
+        "definition": "A monotonically increasing logical election epoch in Raft."
+      },
+      {
+        "term": "Commit",
+        "definition": "A protocol decision that a log entry is part of the agreed history."
+      },
+      {
+        "term": "Linearizability",
+        "definition": "A real-time-respecting single-operation order for concurrent read/write behavior."
+      },
+      {
+        "term": "Eventual consistency",
+        "definition": "Convergence under stated conditions; it does not alone bound staleness."
+      }
+    ]
+  },
+  "zh": {
+    "title": "分布式系统与一致性",
+    "dek": "通信失败时，副本需要协议来决定自己还能承诺什么。",
+    "scenario": "购物服务只剩一件商品，知识助手也通过同一服务查库存。把记录复制到三台机器，并没有说明谁能确认购买，也没有说明孤立机器的回答是否新鲜。",
+    "sections": [
+      {
+        "heading": "区分复制、分片与故障",
+        "paragraphs": [
+          "复制让多个节点保留状态或有序日志的副本；分片把数据集分到不同节点，不是复制的别名。复制可帮助容忍部分机器故障，也引入通信、延迟和协调。网络分区是某些节点不能互通，但它们仍可能运行并接收客户端。仅凭一次超时，不能分清对方崩溃、变慢还是不可达。",
+          "本课固定三个节点 A、B、C，日志持久保存，考虑非恶意的崩溃与恢复，多数为两个。我们只示意部分 Raft 式规则，不实现完整协议。即使消息丢失或延迟，安全性仍应成立；要继续推进，还需多数能充分通信，并最终满足合适时序。三个副本若共用同一故障电源，也不是三个独立故障边界。"
+        ]
+      },
+      {
+        "heading": "让已提交变化具有明确顺序",
+        "paragraphs": [
+          "复制状态机按同一顺序应用已提交命令。领导者提出带索引与任期的日志项；任期是逻辑选举阶段，不是现实钟表时间。跟随者接受后续日志前，检查前一项的索引与任期，并持久保存协议要求的状态。“收到提案”不等于“已提交”，“已提交”也不表示每个副本都已应用。",
+          "合法选举不只是任意两台机器选个名字。Raft 每个节点每任期最多投一票，拒绝日志不够新的候选者；比较末项任期，再比较索引。多数集合相交，要配合这些规则才能保住已提交历史。领导者可在当前任期项获得所需多数复制后提交；不能仅数一条旧任期项的副本就判定提交。成员变更还需额外协议，本例不涉及。"
+        ]
+      },
+      {
+        "heading": "沿 A｜BC 分区走过一次购买",
+        "paragraphs": [
+          "开始 A 是任期1的领导者，三者都已提交日志第1项、任期1：库存设为1。随后 A 与 B、C 失联。B、C 按投票与日志规则在任期2选出 B。B 提出第2项、任期2：库存为正才卖出剩余商品。B 保存，C 接受匹配的后续日志；当前任期项已在三者中的两者持久复制，提交并应用后，B 可确认购买，库存变成0。",
+          "孤立 A 只有一个节点，不能确认新的多数提交购买，也可能不知道已有新领导者。本地记录仍为1，不证明当前库存仍为1。如果读取在 B 的购买已完成之后才开始，A 返回1并承诺它是线性一致的新鲜值，就违背了约定。除非正确读取协议确认其权威与已提交状态，A 应拒绝、等待或转向其他节点；自称“领导者”不够，租约方案也需要明确时钟条件。"
+        ]
+      },
+      {
+        "heading": "规定读取语义，准确理解 CAP",
+        "paragraphs": [
+          "线性一致使已完成操作看起来按一个符合现实先后关系的顺序生效，不意味着每一瞬间副本字节都相同。目录预览可以明确允许旧值，但不能悄悄据此批准销售。最终一致要求写入停止、通信与协调成功等条件下最终收敛；它本身不提供有限新鲜度、读到自己写入或自动解决冲突的保证。",
+          "在网络分区期间，读写服务不能同时保证线性一致，以及每个非故障节点上的每个请求都按操作语义完成。CAP 的 C 不是 SQL 约束正确，A 不是月度在线率，也不是随便返回错误就算完成；P 是必须应对的网络故障，不是任选开关。本例多数一侧能推进，A 则牺牲部分操作的完成。不同操作可给不同承诺，CAP 也不是选数据库的完整清单。"
+        ]
+      },
+      {
+        "heading": "恢复一致，不把副本追赶当备份",
+        "paragraphs": [
+          "通信恢复后，A 收到更新任期并退为跟随者。领导者检查日志前缀，必要时替换冲突但未提交的尾部，发送缺失的已提交项或适当快照。A 应用已提交销售，库存到0。协议必须保住已提交历史，不是按不同步的钟表选“最后到达的值”；追赶也需时间与带宽。",
+          "收敛副本不是独立历史备份：一次合法但误操作的删除，可以正确传播到全部节点。备份保留与恢复测试处理其他故障。共识也不会让外部支付自动恰好执行一次：提交后客户端可能没收到确认而重试，因此仍需第22课的幂等记录和外部副作用处理。冲突、未提交的提案不是已经完成的购买。"
+        ]
+      },
+      {
+        "heading": "把协调放回全球服务与 AI 场景",
+        "paragraphs": [
+          "全球助手可从附近副本浏览目录，却让改变库存的动作走权威路径。缓存新鲜度、权限撤销与购买提交，可能需要不同契约。地理距离扩大了协调通信路径，冗余不消除网络延迟。模型不能因某个孤立副本答得快，就认定它有权确认最新状态。",
+          "AWS 在2026年11月18日的发布记录中介绍 Aurora DSQL 跨洲多区域集群。这使应用更需要考虑距离与故障边界，却不证明普遍可用或协调代价为零；也不能把该产品说成本课的 Raft 实现。本图是假设协议过程，没有运行分布式服务、分区注入器或共识库，也不构成性能基准。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "分区改变副本能作出的承诺",
+      "nodes": [
+        {
+          "label": "开始",
+          "detail": "A为任期1领导者；A/B/C已提交库存1"
+        },
+        {
+          "label": "分区",
+          "detail": "A孤立｜B与C可互通"
+        },
+        {
+          "label": "新任期",
+          "detail": "B在任期2按合法投票与日志条件当选"
+        },
+        {
+          "label": "提交",
+          "detail": "第2项、任期2：销售后库存0；B/C构成2/3多数"
+        },
+        {
+          "label": "读取与恢复",
+          "detail": "A不能无条件承诺库存1新鲜；恢复后退位并追赶"
+        }
+      ],
+      "caption": "固定三节点的Raft式过程保留一笔已提交购买。多数相交还需任期、投票与日志规则；追赶不是备份。",
+      "alt": "固定三节点的Raft式过程保留一笔已提交购买。多数相交还需任期、投票与日志规则；追赶不是备份。"
+    },
+    "walkthrough": [
+      {
+        "title": "从共同历史开始",
+        "text": "三者都提交了任期1第1项：库存1。"
+      },
+      {
+        "title": "按规则选举",
+        "text": "只有B/C能组成可通信多数，B凭合格日志赢得任期2。"
+      },
+      {
+        "title": "提交销售",
+        "text": "B与C持久接收当前任期2的第2项，提交并应用后确认库存0。"
+      },
+      {
+        "title": "处理孤立副本",
+        "text": "没有合法读取协议，A不能承诺新鲜值；通信恢复后得知任期2并应用已提交销售。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "任何多数都能随便选领导者、覆盖历史。",
+        "correction": "投票限制、持久任期与日志匹配，都是保住已提交项的一部分。"
+      },
+      {
+        "claim": "CAP就是在所有情况下任选两个标签。",
+        "correction": "它讨论存在分区时，特定一致性与可用性保证不能兼得。"
+      },
+      {
+        "claim": "副本追赶完成，就不再需要备份。",
+        "correction": "复制也能忠实传播误操作；恢复历史状态需要另行设计。"
+      }
+    ],
+    "industry": {
+      "title": "把一致性承诺告诉应用",
+      "body": "副本位置、操作语义、距离和故障政策都是应用设计，不是可以隐藏掉的实现细节。"
+    },
+    "ai": {
+      "title": "回答快不能授予权威",
+      "body": "助手可以用明确允许旧值的目录浏览，但购买与权限敏感动作应走清楚规定的权威路径。"
+    },
+    "takeaways": [
+      "提交确认需要协议证据，不只看领导者标签。",
+      "说明精确读写契约与分区假设。",
+      "共识、外部幂等和历史恢复解决不同问题。"
+    ],
+    "glossary": [
+      {
+        "term": "副本",
+        "definition": "保留相关状态或日志拷贝的节点。"
+      },
+      {
+        "term": "网络分区",
+        "definition": "系统部分节点无法通信，但节点仍可能运行。"
+      },
+      {
+        "term": "法定集合",
+        "definition": "协议要求参与的一组节点；本例是固定三个节点中的两个多数。"
+      },
+      {
+        "term": "任期",
+        "definition": "Raft中单调增加的逻辑选举阶段。"
+      },
+      {
+        "term": "提交",
+        "definition": "协议决定某条日志项属于共同认可的历史。"
+      },
+      {
+        "term": "线性一致",
+        "definition": "并发读写可按符合现实先后关系的单一操作顺序理解。"
+      },
+      {
+        "term": "最终一致",
+        "definition": "在明确条件下收敛，本身不限定旧值能持续多久。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "distributed-service-boundaries"
+  ],
+  "original_title_zh": "多台机器怎样协作",
+  "original_title_en": "How multiple machines coordinate",
+  "poster_revision": "0.5.0"
+}

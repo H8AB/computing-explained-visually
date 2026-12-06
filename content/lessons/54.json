@@ -1,0 +1,358 @@
+{
+  "id": "54",
+  "slug": "virtual-machines-containers-and-recovery",
+  "track": "T05",
+  "level": "L4",
+  "prerequisites": [
+    "43"
+  ],
+  "unit_id": "T05-L4",
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "minutes": 18,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Docker Learn — What is a container?",
+      "url": "https://docs.docker.com/learn/content/what-is-a-container/",
+      "supports": "Process isolation, immutable image layers, a container writable layer, shared host kernel and separate VM guest kernels.",
+      "supports_zh": "核对进程隔离、不可变镜像层、容器可写层、共享主机内核与虚拟机独立来宾内核的区别。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Docker Engine — Resource constraints",
+      "url": "https://docs.docker.com/engine/containers/resource_constraints/",
+      "supports": "Explicit CPU and memory constraints, throttling and out-of-memory behavior; limits are not automatically configured.",
+      "supports_zh": "核对显式 CPU 与内存限制、节流和内存不足行为；容器不会自动获得合适限额。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Docker Engine — Volumes",
+      "url": "https://docs.docker.com/engine/storage/volumes/",
+      "supports": "Volume lifetime separate from a container, writable-layer destruction on removal and backup/restore considerations.",
+      "supports_zh": "核对存储卷独立于容器的寿命、删除容器时可写层消失，以及备份恢复的考虑。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "AWS Well-Architected — Plan for Disaster Recovery",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html",
+      "supports": "Recovery objectives, data-loss and recovery-time considerations, distinct failure domains and tested restoration.",
+      "supports_zh": "核对恢复目标、数据损失与恢复时间、不同故障边界，以及验证恢复路径的要求。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "Anthropic — The components of agent memory, November 6, 2026",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "supports": "Dated distinction between external agent records/context and weight changes; no claim of automatic durability or correctness.",
+      "supports_zh": "核对外部记录、上下文与模型参数变化的区别；不把外部记忆等同于自动持久或正确。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Processes, containers and virtual machines",
+    "dek": "An execution boundary and a data lifetime are different design decisions.",
+    "scenario": "A knowledge assistant writes notes during a long task. Replacing its container should not erase useful records, and a host failure should not leave the team with an untested promise that the data was “persistent”.",
+    "sections": [
+      {
+        "heading": "Compare the boundary that runs the program",
+        "paragraphs": [
+          "A process has a virtual address space and operating-system-managed resources. A conventional Linux container groups isolated processes with a configured view of files, process identifiers and networking. Namespaces shape what those processes see; kernel permission checks still enforce allowed operations. A container image packages code and user-space dependencies. It does not contain a separately running kernel for every container.",
+          "Containers on the same Linux host share its kernel. A virtual machine presents virtualized hardware and runs its own guest kernel, managed by a hypervisor. Containers can run inside a VM; Linux containers on desktop systems may use a Linux VM underneath. These boundaries can be nested rather than mutually exclusive. A VM typically adds a stronger kernel separation, with additional boot, memory and management costs; neither boundary guarantees that software is trustworthy or hardware never fails."
+        ]
+      },
+      {
+        "heading": "Isolation needs explicit authority and resource controls",
+        "paragraphs": [
+          "An AI tool that can write files needs a restricted working directory, suitable identity and narrowly chosen mounts and capabilities. Packaging a tool in a container does not make an arbitrary command harmless. A privileged container or a writable host mount can expose important host state. Containers sharing a kernel also share some kernel failure and attack risks; VM isolation still depends on hypervisor and guest configuration.",
+          "Suppose a service is configured with at most one CPU’s worth of execution time in each quota period and a memory ceiling of 1 GiB. The CPU quota is a time budget, not an exclusive physical core or a promise of response time. Memory pressure may cause allocation failure or process termination; limits cannot create memory. Image size is not runtime memory usage. Test peak demand, concurrent tasks and shutdown handling; default settings do not automatically provide a safe resource plan."
+        ]
+      },
+      {
+        "heading": "Trace four different lifetimes",
+        "paragraphs": [
+          "Process RAM disappears when that process exits unless selected state was explicitly saved. A container writable layer normally survives stopping and restarting the same container, but is discarded when that container is removed. Replacing a container from its unchanged image does not recover files written only to the old writable layer. The image describes starting files, not every result produced during execution.",
+          "A separately managed volume can outlive container replacement. However, its data remains vulnerable to deletion, corruption and failure of its storage. A local volume on the failed host is not an off-host recovery copy. A backup preserves a selected prior state under its own retention and access policy. Keeping it in a suitably separate failure domain can help with host loss; protection against accidental deletion or compromise requires additional controls. A volume is persistence, not automatically a backup."
+        ]
+      },
+      {
+        "heading": "Calculate one recovery event without turning it into a guarantee",
+        "paragraphs": [
+          "Assume a verified backup captures an application-consistent state at 10:00. The service accepts later writes, then at 10:07 its host and only live storage become unavailable. No newer log or replica is recoverable. At 10:12 the team has restored that backup to healthy storage and verified usable service. Writes after 10:00 and before the crash may be missing: up to seven minutes of this event’s changes. The observed recovery interval from failure to usable service is five minutes.",
+          "These observations are not guaranteed future limits. RPO is the objective for acceptable data loss measured in time; RTO is the objective for restoring service. Meeting either requires a design and repeated evidence under specified failures. A backup schedule alone does not prove that the latest copy completed, was consistent, remained accessible or could be restored within the target. A process restart after a bad migration also cannot undo already committed data changes."
+        ]
+      },
+      {
+        "heading": "Restore state, compatibility and authority together",
+        "paragraphs": [
+          "A useful recovery path identifies the backup version and its consistency method, restores to a controlled target, checks database integrity and application-level records, and confirms that the restored software can read the data format. Credentials, permissions, configuration and dependencies must also be recovered or re-established safely. Copying a database file while it changes may not produce a consistent backup; use the database’s supported backup procedure.",
+          "Where a valid retained log exists, recovery may replay later committed changes. Where it does not, the backup is the available recovery point. Verify user operations and known records before reopening traffic, then observe errors and delayed background work. Recovery tests need bounded scope and a stop condition. This course compares documented mechanisms and a synthetic timeline; it has not started a container runtime, benchmarked VMs or performed a real disaster-recovery test."
+        ]
+      },
+      {
+        "heading": "Make agent memory survive the intended task",
+        "paragraphs": [
+          "An assistant’s scratch calculation in RAM, notes written in a container, records in a managed volume and protected versioned backups have different lifetimes. Decide which can be discarded, which must survive replacement and which must remain recoverable after a host failure. Persisting a note does not make its content true; records also need provenance, permissions, update rules and deletion behavior.",
+          "Anthropic’s November 6, 2026 engineering report distinguishes transcripts, notes, organized external memory and injected context from changes to model weights. This makes storage ownership and recovery practical AI concerns, not merely deployment details. The vendor’s studied setups do not establish universal memory quality. Our isolation and recovery reasoning does not reproduce its evaluation, and external notes are not the same as a model learning new parameters."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "Execution boundaries and state lifetimes",
+      "nodes": [
+        {
+          "label": "Process",
+          "detail": "RAM and resources; kernel checks system operations"
+        },
+        {
+          "label": "Container",
+          "detail": "Isolated process views and explicit limits; shares host kernel"
+        },
+        {
+          "label": "Virtual machine",
+          "detail": "Virtual hardware and its own guest kernel"
+        },
+        {
+          "label": "State lifetime",
+          "detail": "RAM → writable layer → volume → protected backup are distinct"
+        },
+        {
+          "label": "Recovery",
+          "detail": "10:00 backup; 10:07 host/storage loss; 10:12 verified restore"
+        }
+      ],
+      "caption": "Containers share a host kernel; VMs have guest kernels. The synthetic restore may lose seven minutes of changes and takes five minutes in this event; it proves no future RPO or RTO.",
+      "alt": "Containers share a host kernel; VMs have guest kernels. The synthetic restore may lose seven minutes of changes and takes five minutes in this event; it proves no future RPO or RTO."
+    },
+    "walkthrough": [
+      {
+        "title": "Place the boundary",
+        "text": "Identify the host kernel, optional VM guest kernel and processes inside each container."
+      },
+      {
+        "title": "Place every record",
+        "text": "Distinguish RAM, writable layer, managed volume and backup; state what failure each survives."
+      },
+      {
+        "title": "Follow the failure",
+        "text": "Only the 10:00 copy survives the 10:07 host/storage loss; no newer log is available."
+      },
+      {
+        "title": "Verify recovery",
+        "text": "At 10:12 usable service is verified: up to 7 minutes of changes missing, 5 minutes observed recovery."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Every container has its own kernel.",
+        "correction": "Ordinary Linux containers on one host share that host’s kernel; a VM runs a guest kernel."
+      },
+      {
+        "claim": "A volume is a backup because it survives a container restart.",
+        "correction": "It has a separate lifetime, but can share the host’s failure domain and can be deleted or corrupted."
+      },
+      {
+        "claim": "One five-minute restore guarantees a five-minute RTO.",
+        "correction": "It is one observation under explicit conditions, not proof of the objective for other failures."
+      }
+    ],
+    "industry": {
+      "title": "Separate replacement from recovery",
+      "body": "Repeatable images simplify replacement, while data formats, persistent storage, authority and verified backups determine whether useful service can return."
+    },
+    "ai": {
+      "title": "Persistent notes are an application responsibility",
+      "body": "Agent memory needs deliberately chosen storage lifetimes, provenance and recovery. Neither container packaging nor a model’s text creates durability."
+    },
+    "takeaways": [
+      "Specify execution isolation and state lifetime separately.",
+      "Limits bound usage; they do not create capacity or prove safety.",
+      "A restore must verify useful data and service, not just a running process."
+    ],
+    "glossary": [
+      {
+        "term": "Namespace",
+        "definition": "A kernel mechanism that gives processes a particular view of selected system resources."
+      },
+      {
+        "term": "Container image",
+        "definition": "A packaged starting filesystem and runtime configuration, not a running kernel or every future result."
+      },
+      {
+        "term": "Hypervisor",
+        "definition": "The layer that manages virtualized hardware for virtual machines."
+      },
+      {
+        "term": "Volume",
+        "definition": "Separately managed storage that can outlive a particular container."
+      },
+      {
+        "term": "Failure domain",
+        "definition": "A set of resources vulnerable to the same failure."
+      },
+      {
+        "term": "RPO / RTO",
+        "definition": "Objectives for acceptable data-loss time and time to restore service, respectively."
+      }
+    ]
+  },
+  "zh": {
+    "title": "进程、容器与虚拟机",
+    "dek": "程序在哪里运行，与数据能保留多久，是两个需要分别设计的问题。",
+    "scenario": "知识助手为长任务写下笔记。替换容器不应抹掉有用记录，而主机故障后，团队需要经过验证的恢复路径，不能只相信“数据已经持久化”。",
+    "sections": [
+      {
+        "heading": "比较程序运行的隔离边界",
+        "paragraphs": [
+          "进程拥有虚拟地址空间与操作系统管理的资源。普通 Linux 容器把隔离后的进程组织起来，配置它们看到的文件、进程标识和网络；命名空间影响“能看到什么”，内核的权限检查仍负责限制操作。镜像打包代码与用户空间依赖，不表示每个容器都单独运行一套内核。",
+          "同一 Linux 主机上的容器共享主机内核。虚拟机则通过虚拟硬件运行自己的来宾内核，由虚拟机监控器管理。容器可以运行在虚拟机里；桌面系统的 Linux 容器也可能依托一台 Linux 虚拟机。这些边界可嵌套。虚拟机通常提供更强的内核分离，也增加启动、内存与管理开销；两者都不保证软件可信或硬件不会故障。"
+        ]
+      },
+      {
+        "heading": "隔离还需要权限与资源限制",
+        "paragraphs": [
+          "能写文件的 AI 工具需要受限工作目录、合适身份、谨慎选择的挂载与能力。把工具装进容器，不会让任意命令变得无害；特权容器或可写主机挂载可能暴露重要状态。共享内核意味着部分内核故障与攻击风险也共享，虚拟机隔离仍依赖监控器与来宾系统配置。",
+          "假设给服务设置两项限制：每个配额周期最多使用相当于一个CPU的执行时间，内存上限为1 GiB。CPU 配额是时间预算，不是独占物理核心，也不承诺响应时间。内存压力可能导致分配失败或进程被终止；限额无法创造内存。镜像大小也不是运行内存。应检查峰值需求、并发与退出处理，默认配置不会自动替团队做好安全资源计划。"
+        ]
+      },
+      {
+        "heading": "跟踪四种不同的数据寿命",
+        "paragraphs": [
+          "进程退出后，RAM 中未明确保存的状态消失。同一个容器停止再启动，可写层文件通常仍在；删除容器时，这一层随之删除。从原镜像创建替代容器，不能找回只写在旧可写层的文件。镜像规定起始文件，不自动保存运行中产生的结果。",
+          "独立管理的存储卷可跨容器替换继续存在，但仍可能被删除、损坏或随存储设备故障。故障主机上的本地卷，不是主机之外的恢复副本。备份保留某个历史状态，有自己的保留与访问规则；放在合适的独立故障边界能帮助应对主机丢失，防误删与入侵还需额外保护。持久化不自动等于备份。"
+        ]
+      },
+      {
+        "heading": "计算一次恢复，不把它说成保证",
+        "paragraphs": [
+          "假设10:00的已核验备份捕获应用一致状态，此后服务继续接受写入。10:07主机和唯一在线存储不可用，没有更新日志或副本可恢复。10:12团队已把该备份恢复到健康存储，并核验服务可用。10:00之后、崩溃之前的写入可能缺失，本次最多涉及七分钟变更；从故障到可用服务的实际恢复间隔是五分钟。",
+          "这些观测不保证下一次也一样。RPO 是可接受数据损失时间的目标，RTO 是恢复服务时间的目标；需要设计和针对明确故障的重复证据来支撑。备份计划本身不证明最近副本已完成、一致、可访问或能按时恢复。错误迁移之后重启进程，也不会撤销已提交的数据变化。"
+        ]
+      },
+      {
+        "heading": "一起恢复数据、兼容性与权限",
+        "paragraphs": [
+          "恢复路径应识别备份版本与一致性方法，恢复到受控目标，检查数据库完整性和业务记录，并确认软件能读取该数据格式。凭据、权限、配置和依赖也要安全恢复或重新建立。数据库正在变化时直接复制文件，可能得到不一致副本，应使用其支持的备份流程。",
+          "若保留了有效日志，可重放后续已提交变化；没有日志时，现有备份就是可用恢复点。重新接入流量前，要检查用户操作和已知记录，随后观察错误与积压后台任务。恢复测试应限定范围和停止条件。本课只比较有文档依据的机制与假设时间线，没有启动容器运行时、测评虚拟机或执行真实灾难恢复。"
+        ]
+      },
+      {
+        "heading": "让智能体记忆活到任务需要的时间",
+        "paragraphs": [
+          "助手 RAM 中的草稿、容器文件里的笔记、存储卷中的记录与受保护的版本备份，有不同寿命。应决定哪些可丢弃、哪些要跨替换保留、哪些要在主机故障后恢复。笔记保存下来，不代表内容正确；还需来源、权限、更新与删除规则。",
+          "Anthropic 在2026年11月6日的工程报告中区分对话记录、笔记、组织后的外部记忆、注入上下文与模型权重变化。这让存储归属与恢复成为实际 AI 问题，而不只是部署细节。厂商研究的特定设置不证明普遍记忆质量；本课没有复现其评估，外部笔记也不是模型自动学到了新参数。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "运行边界与状态寿命",
+      "nodes": [
+        {
+          "label": "进程",
+          "detail": "RAM与资源；系统操作接受内核检查"
+        },
+        {
+          "label": "容器",
+          "detail": "隔离资源视图、显式限额；共享主机内核"
+        },
+        {
+          "label": "虚拟机",
+          "detail": "虚拟硬件与独立来宾内核"
+        },
+        {
+          "label": "状态寿命",
+          "detail": "RAM、可写层、存储卷、受保护备份分别管理"
+        },
+        {
+          "label": "恢复",
+          "detail": "10:00备份；10:07主机和存储丢失；10:12核验恢复"
+        }
+      ],
+      "caption": "容器共享主机内核，虚拟机运行来宾内核。假设恢复中可能损失七分钟变更，本次恢复五分钟；它不保证未来RPO或RTO。",
+      "alt": "容器共享主机内核，虚拟机运行来宾内核。假设恢复中可能损失七分钟变更，本次恢复五分钟；它不保证未来RPO或RTO。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定运行边界",
+        "text": "标出主机内核、可能存在的虚拟机来宾内核，以及各容器中的进程。"
+      },
+      {
+        "title": "给记录安排位置",
+        "text": "区分RAM、可写层、存储卷与备份，说明各自能承受什么故障。"
+      },
+      {
+        "title": "走过故障",
+        "text": "10:07主机与在线存储丢失后，只有10:00副本可用，没有更新日志。"
+      },
+      {
+        "title": "验证恢复",
+        "text": "10:12服务核验可用：本次可能缺七分钟变更，恢复耗时五分钟。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "每个容器都有自己的内核。",
+        "correction": "同一主机的普通Linux容器共享内核，虚拟机才运行自己的来宾内核。"
+      },
+      {
+        "claim": "存储卷能跨重启，所以就是备份。",
+        "correction": "它寿命独立，但可能与主机共用故障边界，也可能被删除或损坏。"
+      },
+      {
+        "claim": "一次五分钟恢复，就保证RTO为五分钟。",
+        "correction": "这只是明确条件下的一次观测，不能证明其他故障也能达到目标。"
+      }
+    ],
+    "industry": {
+      "title": "把替换与恢复分开设计",
+      "body": "可复现镜像简化替换；数据格式、持久存储、权限与已核验备份，决定服务能否恢复有用结果。"
+    },
+    "ai": {
+      "title": "长期笔记需要应用负责保存",
+      "body": "智能体记忆需要明确的存储寿命、来源与恢复；容器包装和模型文字都不能自动创造持久性。"
+    },
+    "takeaways": [
+      "运行隔离与状态寿命分别规定。",
+      "限额约束使用量，不创造容量，也不证明安全。",
+      "恢复要核验数据与用户服务，不只是进程重启。"
+    ],
+    "glossary": [
+      {
+        "term": "命名空间",
+        "definition": "让进程看到特定系统资源视图的一种内核机制。"
+      },
+      {
+        "term": "容器镜像",
+        "definition": "起始文件系统和运行配置的包，不是运行中的内核，也不包含全部后续结果。"
+      },
+      {
+        "term": "虚拟机监控器",
+        "definition": "为虚拟机管理虚拟硬件的层，英文为hypervisor。"
+      },
+      {
+        "term": "存储卷",
+        "definition": "独立管理、可比某个容器存活更久的存储。"
+      },
+      {
+        "term": "故障边界",
+        "definition": "可能被同一种故障同时影响的一组资源。"
+      },
+      {
+        "term": "RPO／RTO",
+        "definition": "分别是可接受数据损失时间与服务恢复时间的目标。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "memory-and-recovery"
+  ],
+  "original_title_zh": "虚拟机、容器与系统可靠性",
+  "original_title_en": "Virtual machines, containers and reliability",
+  "poster_revision": "0.5.0"
+}

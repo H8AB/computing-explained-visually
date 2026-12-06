@@ -1,0 +1,342 @@
+{
+  "id": "49",
+  "unit_id": "T01-L4",
+  "slug": "fast-hard-and-impossible",
+  "track": "T01",
+  "level": "L4",
+  "prerequisites": [
+    "38"
+  ],
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "review_due_at": "2027-06-07",
+  "original_title_zh": "快、难、做不到是三回事",
+  "original_title_en": "Fast, difficult and impossible are different",
+  "zh": {
+    "title": "计算复杂度与可计算性",
+    "dek": "工作量怎样增长、答案能否高效核对、通用求解器是否可能存在，是不同的问题。",
+    "scenario": "一个规划器枚举可能的任务组合。n 项彼此独立的“选或不选”共有 2^n 个子集。处理三个任务很快，并不能说明四十个任务也容易；一个程序运行很久，也不代表已经证明它永远不会停。我们需要分别理解增长速度、高效验证，以及一般计算的理论边界。",
+    "sections": [
+      {
+        "heading": "先说明输入规模，再数明确的工作",
+        "paragraphs": [
+          "渐近分析研究输入变大时，某种代价怎样增长。O(n²) 表示在足够大的规模上，代价不超过某个常数乘以 n²，并非精确计时；Θ(n²) 还包含同阶下界。要说明 n 是记录数、顶点数还是编码位数，统计的是比较、状态更新还是位运算。算法的最坏情况与一次实际运行不是同一个对象。",
+          "作为数值对照，n=20、40 时，n² 分别为 400、1600；2^n 分别为 1,048,576、1,099,511,627,776。这些是表达式的精确值与候选数量，不是测得的运行时间，也没有证明所有算法都必须逐个枚举。常数、内存和输入表示仍然重要：高次多项式可能不实用，小规模指数搜索也可能算得动。"
+        ]
+      },
+      {
+        "heading": "P 与 NP 讨论判定问题，不是日常感觉中的难易",
+        "paragraphs": [
+          "判定问题只要求回答“是或否”。P 包含能由确定性算法在输入编码长度的多项式时间内决定的问题。NP 包含这样的判定问题：每个答案为“是”的实例，都有长度为多项式规模的证书，可由确定性验证器在多项式时间内核对。对答案为“否”的实例，验证器不能接受任何证书。NP 的全称含义是非确定性多项式时间，不是“非多项式”。P⊆NP，因为高效求解器本身就能完成所需的验证行为。",
+          "子集和输入 [3,5,9]、目标 12，可以给出证书“选择第 1、3 项”。验证器检查编号存在且不重复，再算 3+9=12。对一般输入，证书可列出编号或用每项一位表示选择；加法代价还与数值位数有关。拒绝一份错误证书，并不等于证明所有证书都失败。NP 的定义也不承诺“否”实例有同样短的证书。按 2026 年 12 月 7 日核对的 Clay 公开状态，P=NP 是否成立仍未解决。"
+        ]
+      },
+      {
+        "heading": "归约箭头指向准备借用的求解器",
+        "paragraphs": [
+          "多项式时间多对一归约 A→B，把 A 的输入 x 转为 B 的输入 f(x)，同时保持“是”和“否”的答案。如果 B 有多项式时间求解器，先转换、再调用它，就能在多项式时间解决 A。因此，把已知困难的 A 归约到 B，才能把相应难度要求传给 B；把箭头反过来，推理就变了。",
+          "看一个完整转换。A 问：一组正整数能否选出和恰好为 T 的子集？B 问：能否在 0/1 选择中同时达到总重量≤T、总价值≥T？把每件物品的重量和价值都设为原整数，两道门槛都设为 T。两项不等式迫使总和恰好等于 T，反方向也成立。复制这些整数只产生多项式规模的输出，转换也可在编码长度的多项式时间内完成。因此 [3,5,9]、T=12 变成容量 12、价值至少 12，选 3 和 9 就通过。通用转换说明两类实例为何等价；只展示一个算例本身不足以证明所有输入都保持答案。"
+        ]
+      },
+      {
+        "heading": "可判定性要求每次都停机并给出正确答案",
+        "paragraphs": [
+          "一个问题可判定，指存在同一个算法，对每个允许输入都能停机并正确作答。一般计算模型允许工作与存储随需要不断增长，这并不是说现实机器真有无限内存。停机问题问：任意编码后的程序 p，在输入 x 上最终是否停止？超时只能说明“在这段时间内还没有停止”。",
+          "反设存在始终正确、始终停机的预测器 H(p,x)。构造程序 D(p)：先调用 H(p,p)；若它预测“会停机”，D 就无限循环；若预测“不会停机”，D 就立即停机。程序文本可以作为数据，因此把 D 自己的编码交给 D。若 H(D,D) 预测会停，D(D) 偏偏循环；若预测不停，D(D) 偏偏停止。两种结果都与 H 矛盾，所以这样的通用停机判定器不存在。这不是“目前已知算法太慢”。"
+        ]
+      },
+      {
+        "heading": "受限模型，不等于任意程序",
+        "paragraphs": [
+          "许多具体程序能够证明会终止。有限状态模型可以完整探索：确定性的封闭执行若回到相同的完整状态，后续就会重复。第 38 课的有限订单自动机就是有意受限的模型，这没有解决任意程序的停机问题。若只问固定步数内是否停止，也能检查，但问题已经改变。",
+          "NP 完全要求问题既属于 NP，又能在所选多项式归约下承接每个 NP 问题。仅仅 NP 难，并不能说明属于 NP，甚至不能单凭这个标签断定可判定。困难的有限优化、尚未解决的复杂度分离问题，以及已证明不存在通用判定器，不能都混称为“做不到”。"
+        ]
+      },
+      {
+        "heading": "AI 证据需要对应到具体数学主张",
+        "paragraphs": [
+          "AI 可以提出方案、算法或证明，但候选结果要对照明确问题和可信规则核对。一次基准成功说明该评估中的表现，不能证明 P=NP，也不能产生通用终止分析器。证明需要覆盖所陈述的定理，不能只给出一个看起来有说服力的例子。",
+          "Anthropic 在 2026 年 10 月 22 日报告了借助 AI 证明编译后软件部分性质的工作。与本课直接相关的是：候选证明、外部证明检查器和精确假设需要分开。报告范围包括单线程静态 RISC-V 二进制、部分入口和输入边界；这是厂商研究，不是独立审计，也没有证明所有程序没有错误。本课没有复现该工作。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "计算的三种不同问题",
+      "nodes": [
+        {
+          "label": "增长速度",
+          "detail": "n从20到40；n²400→1600，2^n约百万→约万亿"
+        },
+        {
+          "label": "高效验证",
+          "detail": "证书第1、3项：3+9=12；P⊆NP，P=NP未解决"
+        },
+        {
+          "label": "归约 A→B",
+          "detail": "先转换输入，再用B求解器回答A"
+        },
+        {
+          "label": "通用停机判定",
+          "detail": "H(D,D)预测后，D故意采取相反行为"
+        }
+      ],
+      "caption": "表达式数值是计数，不是计时。NP 讨论“是”实例的多项式规模证书验证。自指反证排除通用停机判定器，没有排除对受限程序的证明。",
+      "alt": "增长表比较 n=20、40 时的 n² 与 2^n；子集和证书选中 3 和 9；归约从 A 输入经过转换进入 B 求解器。停机反证展示两种预测：预测停机则 D 循环，预测不停则 D 停机。AI 候选证明连到明确命题与外部检查器。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确判定问题",
+        "text": "[3,5,9] 中是否存在和为 12 的子集？输出是或否，不是优先排哪项任务。"
+      },
+      {
+        "title": "核对证书",
+        "text": "第 1、3 项编号有效且不重复，对应 3 与 9，相加为 12；这证明一个“是”实例。"
+      },
+      {
+        "title": "跟踪归约",
+        "text": "把三个数同时作为重量和价值，容量 12、要求价值至少 12，便迫使总和恰好为 12。"
+      },
+      {
+        "title": "分开讨论极限",
+        "text": "有限子集搜索及其验证，与预测所有任意程序/输入是否停机，不是同一个问题。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "NP 就是不能在多项式时间解决的问题。",
+        "correction": "NP 按多项式时间验证多项式规模“是”证书定义，包含 P；P 与 NP 是否相等仍未解决。"
+      },
+      {
+        "claim": "程序超过很长超时时间还没停，就永远不会停。",
+        "correction": "它也许稍后就停。不可判定性排除对全部任意程序都正确且停机的统一算法，没有排除很多具体实例可解。"
+      }
+    ],
+    "industry": {
+      "title": "面对哪种极限，决定该怎样改设计",
+      "body": "有限搜索太贵时，可以缩小规模、改表示、使用启发式或明确的近似方法。面对一般不可判定的性质，应限制语言或模型、限定分析范围，或让工具允许回答“未知”；不能把超时当作证明。"
+    },
+    "ai": {
+      "title": "候选生成、证明检查与定理范围要分清",
+      "body": "AI 辅助形式验证可能改变寻找特定性质证明所需的投入，但不会消除定理假设、解决 P 与 NP，或提供通用停机判定器。日期来源说明的是有边界的厂商案例。"
+    },
+    "takeaways": [
+      "复杂度研究明确成本模型下的资源增长；可计算性研究通用终止算法是否存在。",
+      "P⊆NP；NP 讨论“是”证书，P=NP 仍未解决。",
+      "A→B 让 B 的求解器帮助解决 A；停机自指反证排除了通用判定器。"
+    ],
+    "glossary": [
+      {
+        "term": "渐近复杂度",
+        "definition": "输入编码规模增长时，某种明确资源代价的增长方式。"
+      },
+      {
+        "term": "判定问题",
+        "definition": "只要求回答“是或否”的问题。"
+      },
+      {
+        "term": "证书",
+        "definition": "由验证器检查、用于支持一个“是”实例的额外有限数据。"
+      },
+      {
+        "term": "多项式归约",
+        "definition": "在多项式时间内转换输入，并保持“是”与“否”答案。"
+      },
+      {
+        "term": "可判定",
+        "definition": "存在对每个允许输入都能停机并正确作答的同一个算法。"
+      },
+      {
+        "term": "停机问题",
+        "definition": "判断任意程序在给定输入上最终是否停止。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Computational complexity and computability",
+    "dek": "Counting work, checking a solution and deciding whether any solver can exist are different questions.",
+    "scenario": "A planner examines subsets of possible jobs. With n independent yes/no choices there are 2^n subsets. A fast result on three jobs says little about forty, and a program that runs for a long time has not thereby been shown to run forever. We need separate ideas for growth, efficient verification and the limits of general computation.",
+    "sections": [
+      {
+        "heading": "Describe the input and count a defined kind of work",
+        "paragraphs": [
+          "Asymptotic analysis studies how a cost grows with input size. O(n²) is an eventual upper bound up to a constant multiplier, not an exact stopwatch reading; Θ(n²) additionally expresses a matching lower bound. State whether n counts records, vertices or encoded bits, and whether the cost counts comparisons, state updates or bit operations. An algorithm’s worst case and one observed run are different objects.",
+          "For illustration, n² is 400 at n=20 and 1600 at n=40. The subset count 2^n is 1,048,576 and 1,099,511,627,776 respectively. These are exact expression values and candidate counts, not measured runtimes or a proof that every algorithm must enumerate subsets. Constants, memory and the input representation still matter; a high-degree polynomial can be impractical, while small exponential instances may be manageable."
+        ]
+      },
+      {
+        "heading": "P and NP classify decision problems, not impressions of difficulty",
+        "paragraphs": [
+          "A decision problem asks for yes or no. P contains problems decided by a deterministic algorithm in polynomial time in the encoded input length. NP contains problems whose yes-instances have a certificate of polynomial length that a deterministic verifier can check in polynomial time. For a no-instance, the verifier must reject every certificate. NP stands for nondeterministic polynomial time; it does not mean “not polynomial.” P⊆NP because an efficient solver can itself supply the required verification behavior.",
+          "For subset sum, input [3,5,9] and target 12 has certificate “choose indices 1 and 3.” A verifier checks that indices exist and are distinct, then adds 3+9=12. For general instances the certificate can list selected indices or use one bit per item; arithmetic costs depend on the numbers’ bit lengths. A false certificate can be rejected without establishing that no valid certificate exists. The definition does not promise comparably short certificates for no-instances. Whether P=NP remains publicly unresolved as checked against Clay on December 7, 2026."
+        ]
+      },
+      {
+        "heading": "A reduction points toward the solver you would like to use",
+        "paragraphs": [
+          "A polynomial-time many-one reduction A→B transforms an A input x into a B input f(x), preserving both yes and no answers. If B has a polynomial-time solver, the transformation followed by that solver decides A in polynomial time. Thus a hard A reduced to B transfers a hardness requirement to B; reversing the arrow changes the argument.",
+          "Here is a complete simple transformation. A asks whether positive integers have a subset summing exactly to T. B asks whether a 0/1 selection has total weight≤T and value≥T. Set each item’s weight and value equal to its original integer, and set both thresholds to T. The two inequalities force the sum to equal T, in both directions. Copying the integers creates only polynomial-size output and takes polynomial time in their encoded length. [3,5,9], T=12 therefore becomes capacity 12, required value 12; choosing 3 and 9 passes. This small derivation illustrates the reduction; one example alone would not establish answer preservation for every input."
+        ]
+      },
+      {
+        "heading": "Decidability asks for an always-terminating correct procedure",
+        "paragraphs": [
+          "A problem is decidable if one algorithm halts with the right answer for every permitted input. General-purpose computation models allow unbounded growth in available work and storage; they do not mean a literal machine has infinite RAM. The halting problem asks whether an arbitrary encoded program p eventually stops on input x. A timeout only establishes “not stopped within this limit.”",
+          "Assume an always-correct, always-terminating H(p,x) predicts halting. Construct D(p): run H(p,p); if it predicts “halts,” loop forever; if it predicts “does not halt,” halt. Program text is data, so supply D’s own encoding to D. If H(D,D) predicts halting, D(D) loops; if it predicts nonhalting, D(D) halts. Both cases contradict H. Therefore such a universal halting decider cannot exist; this is not merely a slow known algorithm."
+        ]
+      },
+      {
+        "heading": "Do not confuse a restricted model with arbitrary programs",
+        "paragraphs": [
+          "Many individual programs can have termination proofs. A finite state model can be exhaustively explored: if a deterministic closed execution revisits the same full state, its future repeats. That does not make the unrestricted halting problem decidable, and the finite order automaton in lesson 38 was deliberately such a restricted model. A fixed step bound can also be checked, but it changes the question.",
+          "NP-complete means both belonging to NP and being at least as hard as every NP problem under the chosen polynomial reductions. NP-hard alone does not establish membership in NP or even decidability. Hard finite optimization, an open separation question and a proved impossibility of a universal decider must not be collapsed into the same label “impossible.”"
+        ]
+      },
+      {
+        "heading": "AI evidence must match the mathematical claim",
+        "paragraphs": [
+          "An AI system can propose a solution, algorithm or proof. Check the candidate against a specified problem and trusted rules; a successful benchmark is evidence about that evaluation, not a proof that P=NP or a universal termination analyzer. A proof must establish its stated theorem rather than merely describe a convincing example.",
+          "Anthropic’s October 22, 2026 report describes AI-assisted proofs of selected properties of compiled software. Its relevant lesson is the separation of candidate generation from an external proof checker and precise assumptions. The reported scope includes single-threaded static RISC-V binaries, selected entry points and input bounds; it is vendor research, not an independent audit or evidence of unrestricted bug-freedom. This course does not reproduce that work."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Three questions about a computation",
+      "nodes": [
+        {
+          "label": "Growth",
+          "detail": "n: 20→40; n²: 400→1600; 2^n: 1,048,576→1,099,511,627,776"
+        },
+        {
+          "label": "Efficient verification",
+          "detail": "Certificate indices 1,3: 3+9=12; P⊆NP; P=NP unresolved"
+        },
+        {
+          "label": "Reduction A→B",
+          "detail": "Transform input, then use B solver to answer A"
+        },
+        {
+          "label": "Universal halting",
+          "detail": "H(D,D) predicts; D deliberately does the opposite"
+        }
+      ],
+      "caption": "Expression values are counts, not timing. NP concerns polynomial verification of yes-certificates. The self-reference argument rules out a universal halting decider, not proofs for restricted programs.",
+      "alt": "A count table compares n² and 2^n at 20 and 40. A subset-sum certificate selects 3 and 9. A reduction goes from A input through a transformation to B solver. A two-case halting diagram shows prediction halt leading D to loop, and prediction nonhalt leading D to halt. AI candidate proofs feed an explicit claim and checker."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the decision",
+        "text": "Does any subset of [3,5,9] sum to 12? The output is yes or no, not a preferred schedule."
+      },
+      {
+        "title": "Check a certificate",
+        "text": "Indices 1 and 3 are distinct and in range; their values 3 and 9 sum to 12. This demonstrates one yes-instance."
+      },
+      {
+        "title": "Trace the reduction",
+        "text": "Give the same three numbers as weights and values to a 0/1 selector. Capacity 12 and minimum value 12 force an exact sum 12."
+      },
+      {
+        "title": "Separate the limit",
+        "text": "The finite subset problem and its verification are different from asking for a halting prediction for every arbitrary program/input pair."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "NP means problems that cannot be solved in polynomial time.",
+        "correction": "NP is defined by polynomial-time verification of polynomial-size yes-certificates; it includes P, and P versus NP is open."
+      },
+      {
+        "claim": "A program that has not stopped after a long timeout will never stop.",
+        "correction": "It may stop later. Undecidability rules out one total correct solver for all programs; it does not prevent solving many particular cases."
+      }
+    ],
+    "industry": {
+      "title": "A useful engineering response depends on the kind of limit",
+      "body": "For an expensive finite search, smaller instances, better representations, heuristics or explicit approximation may help. For an unrestricted undecidable property, use a restricted language, bounded analysis or a tool that can return unknown; do not sell a timeout as a proof."
+    },
+    "ai": {
+      "title": "Keep generation, proof checking and theorem scope distinct",
+      "body": "AI-assisted formal verification can change the effort needed to find proofs for specified software properties. It does not remove assumptions from a theorem, settle P versus NP or supply a universal halting decider. The dated report is a bounded vendor example."
+    },
+    "takeaways": [
+      "Complexity describes resource growth under a cost model; computability asks whether a general terminating algorithm exists.",
+      "P⊆NP; NP concerns yes-certificates, and P=NP remains unresolved.",
+      "A→B lets a solver for B help solve A; the halting diagonal argument excludes a universal decider."
+    ],
+    "glossary": [
+      {
+        "term": "Asymptotic complexity",
+        "definition": "How a specified resource cost grows as encoded input size increases."
+      },
+      {
+        "term": "Decision problem",
+        "definition": "A problem whose required answer is yes or no."
+      },
+      {
+        "term": "Certificate",
+        "definition": "Additional finite data whose validity a verifier checks for a yes-instance."
+      },
+      {
+        "term": "Polynomial reduction",
+        "definition": "A polynomial-time input transformation preserving yes and no membership."
+      },
+      {
+        "term": "Decidable",
+        "definition": "Having one algorithm that halts correctly on every permitted input."
+      },
+      {
+        "term": "Halting problem",
+        "definition": "Determining whether an arbitrary program eventually stops on a supplied input."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MIT 6.006 — Recitation 19: Complexity",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7232b0ff982f501556118a8552654762_MIT6_006S20_r19.pdf",
+      "supports": "Input encoding, decision problems, polynomial versus numeric-size resource bounds and decidability.",
+      "supports_zh": "核对输入编码、判定问题、多项式与数值规模成本界限，以及可判定性的定义。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "CMU 15-251 — Recitation 9: P and NP",
+      "url": "https://www.cs.cmu.edu/~arielpro/15251f17/recitation/recitation9.pdf",
+      "supports": "Definitions of P, NP yes-certificates, polynomial many-one reductions, NP-hardness and NP-completeness.",
+      "supports_zh": "核对 P、NP 的“是”证书、多项式多对一归约，以及 NP 难和 NP 完全的定义。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Clay Mathematics Institute — P vs NP",
+      "url": "https://www.claymath.org/millennium/p-vs-np/",
+      "supports": "The public P versus NP problem remains listed as unsolved on the verification date.",
+      "supports_zh": "核对截至本次检查日期，公开的 P 与 NP 问题仍列为未解决。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "UC Davis ECS 120 — Diagonalization and the Halting Problem",
+      "url": "https://web.cs.ucdavis.edu/~doty/ecs120slides/09b_DiagonalizationHalting-deck.html",
+      "supports": "Assume a total halting decider, construct a contrary self-applied program and derive the contradiction.",
+      "supports_zh": "核对停机问题反证：假定通用判定器，构造自指且采取相反行为的程序，推出矛盾。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "Anthropic — Formal software verification report",
+      "url": "https://www.anthropic.com/research/formal-verification",
+      "supports": "AI-proposed proofs are checked against explicit properties; selected binary/entry/input assumptions limit the vendor report. No benchmark or universal bug-free claim is adopted.",
+      "supports_zh": "核对 AI 候选证明由外部检查器按明确性质核对，以及二进制、入口、输入等假设对厂商报告结论的限制；不采用普遍无错误或基准能力主张。",
+      "checked": "2026-12-07",
+      "published_at": "2026-10-22"
+    }
+  ],
+  "current_context_ids": [
+    "computation-and-claims"
+  ]
+}

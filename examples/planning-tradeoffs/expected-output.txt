@@ -1,0 +1,13 @@
+0/1 selection: each task at most once; a 50-minute time budget and hypothetical value points
+Budget=50 minutes; A=(10,60), B=(20,100), C=(30,120) as (minutes,value points)
+Greedy by value/weight: A,B; minutes=30; value=160
+Exact dynamic programming: B,C; minutes=50; value=220
+Independent enumeration: 8 subsets; best value=220
+DP time budgets (minutes): 0 10 20 30 40 50
+  none: 0 0 0 0 0 0
+  A: 0 60 60 60 60 60
+  A,B: 0 60 100 160 160 160
+  A,B,C: 0 60 100 160 180 220
+At D[3][50]: skip C=160; take C=120+D[2][20]=220
+O(nW) uses numeric capacity W; it is not polynomial in the bit length of W
+Synthetic sequential-task model; no actual scheduling, AI call or speed benchmark

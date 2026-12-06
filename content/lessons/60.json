@@ -1,0 +1,343 @@
+{
+  "id": "60",
+  "unit_id": "T12-L2",
+  "slug": "how-technology-shapes-social-outcomes",
+  "track": "T12",
+  "level": "L2",
+  "prerequisites": [
+    "48"
+  ],
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "original_title_zh": "技术系统怎样塑造社会结果",
+  "original_title_en": "How systems shape social outcomes",
+  "poster_revision": "0.5.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "W3C — Data on the Web Best Practices",
+      "url": "https://www.w3.org/TR/dwbp/",
+      "supports": "Standardized machine-readable formats, shared vocabularies, metadata, identifiers and reuse boundaries.",
+      "supports_zh": "用于核对标准化机器可读格式、共享词汇、元数据、标识符及数据再利用的边界。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "W3C — Privacy Principles, 15 May 2025",
+      "url": "https://www.w3.org/TR/privacy-principles/",
+      "supports": "Data minimization, granular user control and privacy risks when data is transferred or combined.",
+      "supports_zh": "用于核对数据最小化、细粒度用户控制，以及数据传输和组合时的隐私风险。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "supports": "Keyboard operation, text alternatives, visible focus and programmatically exposed status; conformance does not meet every individual need.",
+      "supports_zh": "用于核对键盘操作、替代文本、可见焦点和可供辅助技术读取的状态；符合标准也不代表满足每个人的全部需要。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "NIST SP 1270 — Towards a Standard for Identifying and Managing Bias in Artificial Intelligence",
+      "url": "https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence",
+      "supports": "Bias and harmful outcomes need contextual investigation beyond good intentions or a single aggregate score; the lesson’s confusion matrices are original synthetic examples.",
+      "supports_zh": "用于核对偏差与有害后果需要结合情境调查，不能仅凭良好意图或单个总体分数判断；本课混淆矩阵为原创虚构样例。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "IEA — Powering Artificial Intelligence, executive summary, 14 October 2026",
+      "url": "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary",
+      "supports": "Dated discussion of data-centre integration, local electricity-network pressures, water and policy tradeoffs across jurisdictions; not a forecast for each community.",
+      "supports_zh": "用于核对数据中心接入、地方电网压力、水资源及不同地区政策取舍的当代报告；它不是对每个社区的预测。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "infrastructure-and-external-costs"
+  ],
+  "en": {
+    "title": "Computing standards and social effects",
+    "dek": "Formats, migration plans and evaluation measures decide who can switch systems, participate and bear the costs.",
+    "scenario": "A community photo archive wants to move 120 GB to another service and add an AI assistant that flags photos needing manual review. A successful transfer must preserve meaning and permissions, and a promising accuracy score must still be examined.",
+    "sections": [
+      {
+        "heading": "Interoperability requires shared meaning as well as readable files",
+        "paragraphs": [
+          "A technical standard provides agreed rules for a format, protocol or behavior. Two archives can both parse JSON yet disagree about what a date, person identifier or album relationship means. Interoperability requires compatible syntax and semantics: field meanings, units, identifiers, time zones, versions and error behavior. Documentation and representative compatibility tests reveal disagreements that a matching file extension cannot.",
+          "For this archive, an export contract identifies original photo files, capture times, captions, album membership and access rules. An importer must preserve those relationships or report unsupported fields instead of silently dropping them. A public format can reduce dependence on one supplier, but missing export features, proprietary metadata, contract terms and staff workflows can still make switching costly. An open format is not permission to redistribute someone’s photos. Compatibility with an AI API likewise does not establish equivalent model behavior or tool permissions."
+        ]
+      },
+      {
+        "heading": "A transfer estimate is only one part of migration",
+        "paragraphs": [
+          "Assume exactly 120 GB and a sustained effective transfer rate of 20 GB per hour, using the same decimal GB unit. Transfer time is 120÷20=6 hours. That is an illustrative calculation, not an observed provider rate. It excludes export preparation, conversion, permission mapping, validation, retries and any period running both systems. A quoted network-link speed does not guarantee that sustained application throughput.",
+          "A controlled migration inventories the source, checks what can be exported, maps the fields, transfers a copy, and validates file counts and content against a trusted inventory. It then checks album relationships, representative dates, permissions and actual user tasks before cutover. Plan how changes during transfer are reconciled and how to return to the previous service if the new one fails. File hashes can reveal changed bytes against the reference; they cannot establish that captions, access rules or imported meanings are correct. Preserve the old system until a tested recovery path is available."
+        ]
+      },
+      {
+        "heading": "Portability must preserve privacy and access to the interface",
+        "paragraphs": [
+          "Exporting everything to a broadly shared folder would simplify copying but expand exposure. Transfer only necessary data to an authorized destination, preserve restrictions and decide who may inspect the migration logs. Face labels and location metadata can disclose people even if account names are removed. Useful portability does not mean making private data public. Retention and deletion decisions must include derived indexes, copies and backups within the stated operational policy.",
+          "People must also be able to use the replacement. Check keyboard navigation, visible focus, text alternatives, clear error messages and status announcements with assistive technology. A migration dashboard that reports success only through a green animation can exclude users who cannot perceive it. Accessible controls and understandable language need real task checks with relevant users; conformance to a technical checklist is useful evidence but does not establish that every person can complete the workflow."
+        ]
+      },
+      {
+        "heading": "Equal accuracy can hide different kinds of error",
+        "paragraphs": [
+          "Consider two synthetic groups of 100 photo submissions each. “Positive” means a photo truly needs manual review, established by the teaching labels; a positive prediction sends it to review. Group A has 10 positives and 90 negatives: 9 true positives, 1 false negative, 9 false positives and 81 true negatives. Its accuracy is (9+81)/100=90%. The missed-review rate among actual positives is 1/10=10%; the unnecessary-review rate among actual negatives is 9/90=10%.",
+          "Group B has 50 positives and 50 negatives: 40 true positives, 10 false negatives, 0 false positives and 50 true negatives. Accuracy is again (40+50)/100=90%, but its false-negative rate is 10/50=20% and false-positive rate is 0/50=0%. A single 90% headline hides both the different denominators and the different consequences. These counts do not prove unlawful treatment or define fairness by themselves. Examine label quality, task relevance, sample uncertainty, missed assistance, extra review work and the people affected before choosing objectives or thresholds."
+        ]
+      },
+      {
+        "heading": "Account for people and resources outside the service bill",
+        "paragraphs": [
+          "An external cost falls on someone outside the immediate transaction and may not appear in the operator’s bill. AI-assisted archiving still uses servers, networks and electricity. Local grid congestion, water use or emissions can affect other people, depending on location, time and infrastructure. Avoid turning one generic per-request estimate into a universal environmental score. Compare system boundaries and the period and place of measurement, including extra usage that a cheaper or faster feature may encourage.",
+          "The IEA’s October 2026 report discusses data-centre integration and resource tradeoffs across jurisdictions; it does not predict impacts for every community. In this archive, a responsible decision compares portability, privacy, accessibility, group outcomes and physical-resource pressures together. Identify who receives the benefit, who maintains the standard and migration tools, who can challenge errors, and who bears costs. A standard helps systems work together; it does not settle every social objective. The numerical examples here are fictional teaching cases, not provider measurements or legal conclusions."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "A photo archive moves across technical and social boundaries",
+      "nodes": [
+        {
+          "label": "Export contract",
+          "detail": "Files, meanings, relationships and access rules"
+        },
+        {
+          "label": "Transfer",
+          "detail": "120 GB ÷ 20 GB/hour = 6 hours, transfer only"
+        },
+        {
+          "label": "Validation",
+          "detail": "Check bytes, metadata, permissions and user tasks"
+        },
+        {
+          "label": "AI review",
+          "detail": "Both groups have 90% accuracy; FNR is 10% versus 20%"
+        },
+        {
+          "label": "Shared consequences",
+          "detail": "Privacy, accessibility and resource costs shape the choice"
+        }
+      ],
+      "caption": "Migration needs more than copying bytes. The synthetic review matrices have A: TP 9/FN 1/FP 9/TN 81 and B: TP 40/FN 10/FP 0/TN 50. Both accuracies are 90%, with different error rates and consequences.",
+      "alt": "Migration needs more than copying bytes. The synthetic review matrices have A: TP 9/FN 1/FP 9/TN 81 and B: TP 40/FN 10/FP 0/TN 50. Both accuracies are 90%, with different error rates and consequences."
+    },
+    "walkthrough": [
+      {
+        "title": "Agree on meaning",
+        "text": "Describe fields and permissions before choosing an export format."
+      },
+      {
+        "title": "Estimate the limited step",
+        "text": "The 6-hour calculation covers transfer only; validation and cutover need their own plan."
+      },
+      {
+        "title": "Use the right denominators",
+        "text": "FNR divides missed positives by all actual positives; FPR divides false alarms by actual negatives."
+      },
+      {
+        "title": "Compare consequences",
+        "text": "Include people excluded by the interface, exposed data and costs borne outside the operator."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An open format makes migration effortless.",
+        "correction": "You still need complete exports, semantic mapping, compatible features, permissions and validation."
+      },
+      {
+        "claim": "Both groups have 90% accuracy, so the system treats them equally.",
+        "correction": "The groups have different false-negative and false-positive rates; the meaning and consequences of those differences require investigation."
+      },
+      {
+        "claim": "The cloud bill captures the system’s full cost.",
+        "correction": "Organizational switching work and impacts on other people or local resources can sit outside that bill."
+      }
+    ],
+    "industry": {
+      "title": "Compatibility shapes choice and bargaining power",
+      "body": "A usable export and a tested importer make switching more practical. Standards need maintenance and implementation; a published specification without working tools can leave dependence unchanged."
+    },
+    "ai": {
+      "title": "Model metrics become decisions about people and work",
+      "body": "The photo-review assistant changes queues, missed assistance and resource use. Evaluate its place in the workflow, not only its aggregate model score."
+    },
+    "takeaways": [
+      "Interoperability requires shared meanings and behavior, not just a readable file.",
+      "Count the complete migration and preserve privacy, permissions and accessibility.",
+      "Use group-specific denominators and examine external costs before drawing a social conclusion."
+    ],
+    "glossary": [
+      {
+        "term": "Interoperability",
+        "definition": "The ability of systems to exchange information and use it with compatible meaning and behavior."
+      },
+      {
+        "term": "Lock-in",
+        "definition": "Dependence that makes switching costly through formats, features, contracts, skills or workflows."
+      },
+      {
+        "term": "Migration",
+        "definition": "Moving data and workflow to another system while validating the intended behavior."
+      },
+      {
+        "term": "False-negative rate",
+        "definition": "Missed actual positives divided by all actual positives: FN/(TP+FN)."
+      },
+      {
+        "term": "False-positive rate",
+        "definition": "Incorrectly flagged actual negatives divided by all actual negatives: FP/(TN+FP)."
+      },
+      {
+        "term": "External cost",
+        "definition": "A cost borne outside the immediate transaction that may not be reflected in its price."
+      }
+    ]
+  },
+  "zh": {
+    "title": "计算机系统的标准与社会影响",
+    "dek": "格式、迁移方案和评估指标，会影响谁能更换系统、参与使用，以及谁承担代价。",
+    "scenario": "一个社区相册准备把 120 GB 资料迁到另一项服务，并加入 AI 助手，标记需要人工复核的照片。迁移成功不只是文件到了新地方，漂亮的准确率也不能代替完整判断。",
+    "sections": [
+      {
+        "heading": "互操作既需要能读取，也需要理解一致",
+        "paragraphs": [
+          "技术标准规定格式、通信或行为的共同规则。两个相册都能解析 JSON，也可能把日期、人物编号或相册关系理解成不同意思。互操作不仅要求语法兼容，还要求字段含义、单位、标识符、时区、版本与出错行为相容。文档和具有代表性的兼容测试，可以发现仅看文件扩展名看不出的差异。",
+          "本例导出约定包括照片原件、拍摄时间、说明、相册归属和访问规则。导入端应保留这些关系，或明确报告不支持的字段，不能悄悄丢掉。公开格式有助减少对单一供应方的依赖，但导出功能不完整、专有元数据、合同及员工工作流程，仍会增加切换成本。格式开放不代表有权公开别人的照片；兼容某种 AI 接口，也不代表模型行为和工具权限相同。"
+        ]
+      },
+      {
+        "heading": "传输时间，只是迁移的一部分",
+        "paragraphs": [
+          "假设资料恰好为 120 GB，持续有效传输速率为每小时 20 GB，两边都使用相同的十进制 GB 单位。传输需 120÷20=6 小时。这是虚构估算，不是厂商实测；没有包含导出准备、格式转换、权限映射、验证、重试及新旧系统并行运行的时间。网络链路的标称速度，也不保证应用持续达到同样吞吐量。",
+          "受控迁移应先清点来源，确认可导出的内容，映射字段，再传输副本，并相对可信清单检查文件数量和内容。切换前还要核对相册关系、代表性日期、权限和实际用户任务。迁移期间新增或修改的数据怎样合并、新系统失败时怎样返回旧系统，都要事先安排。文件哈希能发现相对参考发生的字节变化，却不能证明说明文字、访问规则或导入后的含义正确。在恢复路径验证完成前，应保留旧系统。"
+        ]
+      },
+      {
+        "heading": "可迁移，也要保护隐私并让人用得上",
+        "paragraphs": [
+          "把所有内容复制到广泛共享的文件夹，可能方便传输，却扩大了暴露范围。应只传必要数据到获准的去向，保留访问限制，并确定谁能看迁移日志。即使删去账号姓名，面孔标签和地点信息仍可能暴露个人。可迁移不等于把私有资料公开；保存与删除策略还要说明派生索引、副本和备份怎样处理。",
+          "人也必须能使用替代系统。应检查键盘操作、可见焦点、替代文本、清楚的错误提示，以及辅助技术能否读到状态变化。若迁移成功只靠绿色动画表示，有些用户就无法获知结果。无障碍控件与易懂语言还需要相关用户的真实任务检查；技术清单符合性是有用证据，却不能证明每个人都能完成整个流程。"
+        ]
+      },
+      {
+        "heading": "准确率相同，错误的分布仍可能不同",
+        "paragraphs": [
+          "设两个虚构群体各有 100 份照片。教学标签中的“阳性”表示确实需要人工复核，预测为阳性就会进入复核队列。A 组有 10 份阳性、90 份阴性：正确识别 9 份阳性、漏掉 1 份，另有 9 份误报、81 份正确阴性。准确率为 (9+81)/100=90%；漏报率为 1/10=10%，误报率为 9/90=10%。",
+          "B 组有 50 份阳性、50 份阴性：正确阳性 40、漏报 10、误报 0、正确阴性 50。准确率同样为 (40+50)/100=90%，但漏报率为 10/50=20%，误报率为 0/50=0%。单个“90%”会掩盖分母和后果的差异。这些数字不能单独证明违法，也不能自动定义公平；应继续检查标签质量、任务是否合理、样本不确定性、漏掉帮助与额外复核的代价，以及受影响的人，再决定目标和阈值。"
+        ]
+      },
+      {
+        "heading": "账单之外，还有其他人承担的成本",
+        "paragraphs": [
+          "外部成本由直接交易之外的人承担，可能没有体现在运营者的账单里。AI 相册仍要使用服务器、网络和电力；地方电网拥堵、用水或排放会随地点、时间和基础设施而影响其他人。不要把一个笼统的单次请求估值当作通用环保分数。比较时要说明系统边界、测量时期和地点，也要考虑更便宜、更快的功能是否带来更多使用量。",
+          "IEA 在 2026 年 10 月的报告中讨论了不同地区的数据中心接入及资源取舍，并非预测每个社区的后果。本例需要一起比较可迁移性、隐私、无障碍、群体结果和实体资源压力：谁受益，谁维护标准与迁移工具，谁能质疑错误，谁承担代价。标准帮助系统协作，但不会替社会决定全部目标。本课数值均为虚构教学样例，不是具名厂商实测或法律结论。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "相册迁移如何跨越技术与社会边界",
+      "nodes": [
+        {
+          "label": "导出约定",
+          "detail": "文件、字段含义、关系与访问规则"
+        },
+        {
+          "label": "传输",
+          "detail": "120 GB ÷ 每小时 20 GB = 6 小时，仅计算传输"
+        },
+        {
+          "label": "验证",
+          "detail": "核对字节、元数据、权限与用户任务"
+        },
+        {
+          "label": "AI 复核",
+          "detail": "两组准确率均 90%，漏报率却为 10% 与 20%"
+        },
+        {
+          "label": "共同后果",
+          "detail": "隐私、无障碍与资源代价影响选择"
+        }
+      ],
+      "caption": "迁移不只需要复制字节。虚构复核矩阵为 A：正确阳性 9、漏报 1、误报 9、正确阴性 81；B：正确阳性 40、漏报 10、误报 0、正确阴性 50。准确率均为 90%，错误率和后果却不同。",
+      "alt": "迁移不只需要复制字节。虚构复核矩阵为 A：正确阳性 9、漏报 1、误报 9、正确阴性 81；B：正确阳性 40、漏报 10、误报 0、正确阴性 50。准确率均为 90%，错误率和后果却不同。"
+    },
+    "walkthrough": [
+      {
+        "title": "先约定含义",
+        "text": "选择导出格式前，明确字段及权限如何对应。"
+      },
+      {
+        "title": "限定估算范围",
+        "text": "6 小时只计算传输，验证和切换还需单独安排。"
+      },
+      {
+        "title": "使用正确分母",
+        "text": "漏报率用实际阳性作分母；误报率用实际阴性作分母。"
+      },
+      {
+        "title": "比较真实后果",
+        "text": "考虑界面排除的人、资料暴露和运营者之外的代价。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "使用开放格式，迁移就很容易。",
+        "correction": "仍需完整导出、含义映射、功能兼容、权限保留和验证。"
+      },
+      {
+        "claim": "两组准确率都是 90%，就说明受到相同对待。",
+        "correction": "两组漏报率与误报率不同，差异的含义及后果需要结合情境调查。"
+      },
+      {
+        "claim": "云账单就是系统的全部成本。",
+        "correction": "组织切换工作，以及其他人或地方资源承担的影响，可能都不在账单内。"
+      }
+    ],
+    "industry": {
+      "title": "兼容性会影响选择空间与议价能力",
+      "body": "可用的导出功能和经过测试的导入工具，才能让切换更实际。标准需要维护和实现；只有文档而没有可用工具，依赖关系可能并未改变。"
+    },
+    "ai": {
+      "title": "模型指标会变成具体的人和工作的结果",
+      "body": "照片复核助手会改变排队工作、遗漏帮助和资源消耗。应评价它在流程中的作用，不能只看模型总体分数。"
+    },
+    "takeaways": [
+      "互操作要求字段含义与行为相容，不只是能打开文件。",
+      "计算完整迁移成本，同时保留隐私、权限和无障碍支持。",
+      "用群体各自的正确分母检查错误，并考虑外部成本，再判断社会后果。"
+    ],
+    "glossary": [
+      {
+        "term": "互操作",
+        "definition": "不同系统能够交换信息，并以相容的含义和行为使用信息。"
+      },
+      {
+        "term": "锁定",
+        "definition": "格式、功能、合同、技能或工作流程形成的依赖，使更换系统代价较高。"
+      },
+      {
+        "term": "迁移",
+        "definition": "把数据和工作流程转到另一系统，并核对所需行为是否保留。"
+      },
+      {
+        "term": "漏报率",
+        "definition": "实际阳性中未被识别的比例，FN/(TP+FN)。"
+      },
+      {
+        "term": "误报率",
+        "definition": "实际阴性中被错误标为阳性的比例，FP/(TN+FP)。"
+      },
+      {
+        "term": "外部成本",
+        "definition": "由直接交易之外的人承担、可能没有反映在价格中的代价。"
+      }
+    ]
+  }
+}

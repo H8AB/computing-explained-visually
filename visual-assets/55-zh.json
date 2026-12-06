@@ -1,0 +1,15 @@
+{
+  "lesson_id": "55",
+  "language": "zh",
+  "path": "visual-assets/zh/55.png",
+  "prompt_path": "visual-assets/prompts/55-zh.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "reviewed_at": "2026-12-07",
+  "review_id": "season5-production-2026-12-07",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "1c8f26eb9f334b7a978034a105174bd646e230289ec3db504eb95c8df4adba04",
+  "review_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. All A/B/C initially hold committed entry 1, term 1: stock 1. Partition A | BC leaves A without a majority. B wins term 2 under vote/log rules, then B and C durably hold current-term entry 2: sell if stock is positive. Commit and application make stock 0 and B acknowledges the purchase. A cannot unconditionally promise a fresh linearizable value of 1 for a read that starts after that purchase completed. On healing A learns term 2, steps down, checks the log prefix and catches up without erasing committed history. Fixed three-node membership, durable required protocol state, non-malicious crash/recovery model; selected Raft-style rules, not a full implementation. Majority intersection relies on one vote per term, eligible log freshness, log matching and current-term commitment. Counting an old-term entry’s replicas is insufficient. Fresh reads need a correct authority/commit protocol; lease alternatives require timing assumptions. Eventual convergence alone does not promise bounded freshness. CAP’s tradeoff concerns linearizability and every request completing according to operation semantics at nonfailed nodes during a partition. C is not SQL constraints, A is not monthly uptime or arbitrary error replies, and P is not an optional switch. Catch-up differs from a historical backup, and consensus does not make external payments exactly once. Geographic coordination has communication costs.",
+  "correction_prompt_path": "visual-assets/prompts/55-zh-correction.txt"
+}

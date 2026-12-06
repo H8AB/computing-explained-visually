@@ -1,0 +1,256 @@
+{
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "method": "Primary pages were actually opened/read during this staging work. Publication/version dates are distinct from verification. null dates mean no publication date was adopted. Source-specific summaries are brief; mechanisms, synthetic examples and arithmetic are original course explanations. No long quotations were used.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Brown et al. — Language Models are Few-Shot Learners (2020)",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "57"
+      ],
+      "published": "2020-05-28",
+      "version": "v4 revised 2020-07-22",
+      "read_scope": "Abstract: autoregressive pretraining; task examples supplied through text without gradient updates. No model-ranking claim adopted."
+    },
+    {
+      "url": "https://arxiv.org/abs/2203.02155",
+      "title": "Ouyang et al. — Training language models to follow instructions with human feedback (2022)",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "57"
+      ],
+      "published": "2022-03-04",
+      "version": "arXiv v1",
+      "read_scope": "Abstract: supervised demonstrations and ranked-output feedback used for further training; the paper explicitly retains mistakes. No reported performance figures adopted."
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.11401",
+      "title": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "57"
+      ],
+      "published": "2020-05-22",
+      "version": "v4 revised 2021-04-12",
+      "read_scope": "Abstract: combined parametric generation and non-parametric retrieval, and a trained RAG recipe; no inference-only claim about the entire original system."
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "title": "Anthropic — Building effective agents (19 December 2024)",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "57"
+      ],
+      "published": "2024-12-19",
+      "version": "Historical engineering article; current page warns that tooling changed",
+      "read_scope": "Workflow/agent definitions, augmented model and agent feedback loop, stopping conditions and cost/latency tradeoff. Not used for current API installation steps."
+    },
+    {
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "title": "Anthropic — Demystifying evals for AI agents (9 January 2026)",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "57"
+      ],
+      "published": "2026-01-09",
+      "version": "First-party engineering article",
+      "read_scope": "Evaluation structure, repeated trials, observable environment outcomes, tool checks and grader strengths/limits. No vendor benchmark score adopted."
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+      "title": "AWS — Greenlight preview announcement, 1 December 2026",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "57",
+        "58"
+      ],
+      "published": "2026-12-01",
+      "version": "Vendor preview announcement",
+      "read_scope": "Reviewable proposed rules, approved rules enforced outside the agent and deterministic checks before actions. Preview status retained; no independent security guarantee or product execution claimed."
+    },
+    {
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "title": "OWASP GenAI — LLM01:2025 Prompt Injection",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "58"
+      ],
+      "published": null,
+      "version": "Explicit 2025 taxonomy entry",
+      "read_scope": "Direct/indirect injection, externally sourced and multimodal content, incomplete mitigation, least privilege and separated external data. Not asserted to be the latest risk ranking."
+    },
+    {
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+      "title": "OWASP GenAI — LLM06:2025 Excessive Agency",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "58"
+      ],
+      "published": null,
+      "version": "Explicit 2025 taxonomy entry",
+      "read_scope": "Excess functionality/permissions/autonomy, narrow tools, user-scoped authorization, complete mediation and monitoring. Original fictional O15/C1 trace, not a copied attack scenario."
+    },
+    {
+      "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+      "title": "OWASP GenAI — LLM05:2025 Improper Output Handling",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "58"
+      ],
+      "published": null,
+      "version": "Explicit 2025 taxonomy entry",
+      "read_scope": "Generated output crossing downstream boundaries; context-aware encoding and parameterized data. No executable exploit payload copied."
+    },
+    {
+      "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+      "title": "OWASP GenAI — LLM03:2025 Supply Chain",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "58"
+      ],
+      "published": null,
+      "version": "Explicit 2025 taxonomy entry",
+      "read_scope": "Models/adapters/data/software supply chain, provenance, component inventory and reviewed updates. No named breach claims reproduced."
+    },
+    {
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "title": "Stripe Docs — Idempotent requests",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "58"
+      ],
+      "published": null,
+      "version": "Provider documentation read on verification date",
+      "read_scope": "Server-side retry/result semantics, API-version differences and idempotency-key purpose. No live payment, key-retention assumption or universal exactly-once guarantee."
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+      "title": "Amershi et al. — Guidelines for Human-AI Interaction (CHI 2019)",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "59"
+      ],
+      "published": "2019-05",
+      "version": "CHI 2019 paper and linked 19-page PDF",
+      "read_scope": "Abstract and PDF guideline table/correction/dismissal/uncertainty/explanation/global control, plus the evaluation scope. No claim that the course replicated the practitioner study.",
+      "additional_read_urls": [
+        "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf"
+      ]
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "59",
+        "60"
+      ],
+      "published": "2024-12-12",
+      "version": "WCAG 2.2 Recommendation shown at this URL",
+      "read_scope": "Scope/limitations, keyboard/focus/text alternatives, programmatic status messages and review/correction/reversibility provisions. No claim of completed course-user conformance evaluation."
+    },
+    {
+      "url": "https://www.w3.org/TR/privacy-principles/",
+      "title": "W3C — Privacy Principles, 15 May 2025",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "59",
+        "60"
+      ],
+      "published": "2025-05-15",
+      "version": "W3C Statement",
+      "read_scope": "Data minimization, granular control, combination/re-identification risk and transfers. No legal compliance advice or universal anonymity guarantee."
+    },
+    {
+      "url": "https://hai.stanford.edu/news/humans-and-ai-engage-in-meaningful-collaborations",
+      "title": "Stanford HAI — Humans and AI Engage in Meaningful Collaborations, 12 October 2026",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "59"
+      ],
+      "published": "2026-10-12",
+      "version": "Research-team account via Stanford HAI",
+      "data_period": "2026-04 to 2026-05 (underlying pilot, separately verified)",
+      "read_scope": "Agency, collaboration/friction, observed conversation context and limits of generalizing from a provider-selected dataset. No numerical study effect sizes quoted."
+    },
+    {
+      "url": "https://www.anthropic.com/research/enabling-independent-research",
+      "title": "Anthropic — Enabling independent research on how people use Claude, 26 August 2026",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "59"
+      ],
+      "published": "2026-08-26",
+      "version": "First-party research-pilot account",
+      "data_period": "2026-04 to 2026-05",
+      "read_scope": "Pilot description and explicit April–May 2026 conversation-data period; distinguished from publication dates. No causal productivity estimate adopted."
+    },
+    {
+      "url": "https://www.w3.org/TR/dwbp/",
+      "title": "W3C — Data on the Web Best Practices",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "60"
+      ],
+      "published": null,
+      "version": "W3C Recommendation",
+      "read_scope": "Best Practices12/15: standardized machine-readable formats and shared vocabularies/meanings, with metadata, versioning and privacy boundaries. Publication date was not needed or invented."
+    },
+    {
+      "url": "https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence",
+      "title": "NIST SP 1270 — Towards a Standard for Identifying and Managing Bias in Artificial Intelligence",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "60"
+      ],
+      "published": "2022-03-15",
+      "version": "NIST SP1270 publication abstract; page updated2023-03-13",
+      "read_scope": "Official publication abstract: bias and harmful impacts can occur regardless of intent. Original numerical confusion matrices are not attributed to NIST and not a legal conclusion."
+    },
+    {
+      "url": "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary",
+      "title": "IEA — Powering Artificial Intelligence, executive summary, 14 October 2026",
+      "verified_at": "2026-12-07",
+      "read_with": "web.run",
+      "lesson_ids": [
+        "60"
+      ],
+      "published": "2026-10-14",
+      "version": "IEA 2026 report, executive summary and publication page",
+      "read_scope": "Data-centre/grid integration, local electricity/water/resource concerns and cross-jurisdiction tradeoffs. No numerical report statistics or universal per-request footprint adopted.",
+      "additional_read_urls": [
+        "https://www.iea.org/reports/powering-artificial-intelligence"
+      ]
+    }
+  ],
+  "not_credited_as_verified_sources": [
+    {
+      "url": "https://pair.withgoogle.com/guidebook/",
+      "reason": "No readable text returned; omitted from lesson sources."
+    },
+    {
+      "url": "https://docs.stripe.com/error-handling.md?lang=python",
+      "reason": "Variant did not open; not used as a verified source. The independently readable idempotency API page is used instead."
+    }
+  ]
+}

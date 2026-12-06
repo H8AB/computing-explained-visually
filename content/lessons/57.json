@@ -1,0 +1,353 @@
+{
+  "id": "57",
+  "unit_id": "T09-L4",
+  "slug": "from-answers-to-reliable-actions",
+  "track": "T09",
+  "level": "L4",
+  "prerequisites": [
+    "36",
+    "20",
+    "23"
+  ],
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "minutes": 24,
+  "original_title_zh": "从会回答到可靠地做事",
+  "original_title_en": "From answering to acting reliably",
+  "poster_revision": "0.5.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Brown et al. — Language Models are Few-Shot Learners (2020)",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "supports": "Autoregressive pretraining and in-context examples without gradient updates during the evaluated task; historical research, not a current model ranking.",
+      "supports_zh": "用于核对自回归预训练，以及评估任务中不更新梯度的上下文示例；这是历史研究，不是当前模型排名。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Ouyang et al. — Training language models to follow instructions with human feedback (2022)",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "supports": "One documented post-training recipe: supervised demonstrations followed by preference-based feedback; limitations remain.",
+      "supports_zh": "用于核对一种有记录的后训练方案：先用监督示范，再利用偏好反馈；训练后仍有局限。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "supports": "Combining parameterized generation with retrieved external evidence; the original system itself also involved training, unlike adding documents to one inference call.",
+      "supports_zh": "用于核对参数化生成与外部检索资料的结合；原始系统也有训练过程，不能把单次推理加入文档与整个系统训练混为一谈。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "Anthropic — Building effective agents (19 December 2024)",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "supports": "Workflow/agent distinction, model-tool feedback loops and bounded stopping conditions; historical engineering patterns, not current API instructions.",
+      "supports_zh": "用于核对工作流与智能体的区分、模型和工具的反馈循环，以及停止条件；这是工程模式资料，不是当前 API 操作说明。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "Anthropic — Demystifying evals for AI agents (9 January 2026)",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "supports": "Evaluate tasks, repeated trials and observable outcomes as well as transcripts; graders and task definitions have limits.",
+      "supports_zh": "用于核对任务、重复尝试、执行记录和可观察结果的评估；评分方式和任务定义本身也有局限。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s6",
+      "title": "AWS — Greenlight preview announcement, 1 December 2026",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+      "supports": "A dated vendor example of separating approved action-policy enforcement from the agent; not independent proof of safety.",
+      "supports_zh": "用于核对将已批准动作规则的执行与智能体分离的当代厂商案例；并非独立安全证明。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "tool-actions-and-permissions"
+  ],
+  "en": {
+    "title": "Training and using AI models",
+    "dek": "Distinguish changes to model parameters from the information and authority supplied to an application.",
+    "scenario": "A knowledge assistant should explain the current return policy for order O15. It needs language ability, permitted and current evidence, live order facts and a way to stop safely. These needs call for different mechanisms.",
+    "sections": [
+      {
+        "heading": "Pretraining and post-training change parameters",
+        "paragraphs": [
+          "In autoregressive pretraining, a model uses earlier tokens to predict the next token. Compare its predicted distribution with the actual training token, compute a loss and update parameters with gradients. Repeating this over many examples changes the numerical rules used for future predictions. Predicting training text is not the same objective as checking facts or completing a customer’s task. Data composition, duplication and contamination matter alongside model size.",
+          "Post-training further changes parameters to shape useful behavior. Supervised fine-tuning uses demonstrations of desired responses; preference or reward-based methods encourage outputs favored by a feedback rule. The InstructGPT paper documents one such sequence, not the only recipe used today. Feedback can reward persuasive mistakes, and a trained refusal pattern is not an access-control system. Evaluate changed behavior, retained capabilities and failure cases instead of treating training labels as guarantees."
+        ]
+      },
+      {
+        "heading": "Choose fine-tuning, retrieval and context for different needs",
+        "paragraphs": [
+          "Fine-tuning updates trainable parameters using selected examples, for instance to improve a stable response format or procedure. It needs suitable data and evaluation, and can introduce regressions or privacy problems. Retrieval-augmented generation, or RAG, instead supplies relevant external material to the generator. Updating a policy document can change the evidence available without retraining the generator. Neither method automatically makes answers correct, and they can be combined.",
+          "Adding documents during one inference call does not itself update model weights; some retrievers and RAG systems are trained separately or jointly. Context engineering selects instructions, permitted sources, examples, recent history and tool results for the current call. The finite context window limits what fits; summaries can omit an exception, and more text can add distractions or hostile instructions. Stored notes outside the model are external state, not automatically learned parameters. Check source version and access before exposing material to the model."
+        ]
+      },
+      {
+        "heading": "A tool call is a proposal inside a controlled loop",
+        "paragraphs": [
+          "A workflow follows a predefined sequence; an agent can select its next step from intermediate results. Applications often combine both. The model emits a tool name and arguments. Code validates and authorizes that proposal, executes a narrow function, and returns an observation for the next model call. Credentials, trusted identity and authorization stay outside the model. Stop on completion, missing authority, unsupported evidence or a resource limit; unconstrained repetition can compound errors.",
+          "Here is a fictional three-call workflow. Call 1 proposes reading O15; the server verifies customer C1 owns it and returns elapsed_days=5. Call 2 requests the current, permitted policy v3, whose teaching rule is elapsed_days≤14. Call 3 uses 5≤14 to explain that a return may be requested, citing v3. It does not issue a refund. An elapsed value of 15 fails this rule; an unavailable source requires abstention or escalation. There are two read-only tool operations and three model calls, followed by review. The architecture and trace are illustrative; no paid API, training run or live order service was executed."
+        ]
+      },
+      {
+        "heading": "Evaluate the application’s outcomes and its boundaries",
+        "paragraphs": [
+          "Define success before comparing variants: a supported answer about the correct order, no unauthorized disclosure, the intended external state and acceptable time and cost. Keep a held-out task set separate from examples used to tune prompts or train parameters. Include expired policies, conflicting evidence, wrong owners, missing tools and timeouts. Repeated trials reveal variation that one attractive response can hide; related customer records and policy versions can leak across an incautious split.",
+          "Check retrieved evidence, calls, arguments and final results, rather than trusting the assistant’s statement that something happened. Code can test exact state conditions; human review can assess relevant explanation and practical consequences. A model-based judge needs calibration and can share the generator’s mistakes. Record versions, setup, denominators and failures. More flexibility may improve some tasks while increasing review effort, latency or opportunities for a wrong action. A benchmark result transfers only as far as its tasks and conditions justify."
+        ]
+      },
+      {
+        "heading": "Count the whole task, including review and tool work",
+        "paragraphs": [
+          "Assume fictional prices in yuan: input tokens cost 0.01 per thousand, output tokens 0.03 per thousand, each tool operation 0.02, and allocated review cost is 0.50 per task. Across our three calls, total input is 3,000 tokens and output is 300; repeated context counts again when supplied again. Token cost is 3×0.01+0.3×0.03=0.039. Two tool operations add 0.04; review adds 0.50. Total is 0.579 yuan for this illustrative task, not a live quote or measured bill.",
+          "This excludes training, storage, fixed operations and recovery outside the assumed review allowance. Larger context, more attempts and slower tool dependencies can change both cost and latency; quality must be compared under the same task contract. AWS’s December 2026 Greenlight preview illustrates action checks outside an agent, without proving this design safe. A current model can improve language or planning while the application still needs sound data, bounded permissions, evaluation and maintenance."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Training changes parameters; an application supplies evidence and permissions",
+      "nodes": [
+        {
+          "label": "Training",
+          "detail": "Pretraining and post-training update parameters"
+        },
+        {
+          "label": "Adaptation",
+          "detail": "Fine-tuning changes parameters; retrieval supplies evidence"
+        },
+        {
+          "label": "Current context",
+          "detail": "Permitted policy v3 plus order facts"
+        },
+        {
+          "label": "Controlled actions",
+          "detail": "Propose, authorize, execute, observe, stop"
+        },
+        {
+          "label": "Evaluation and cost",
+          "detail": "Check outcome and authority; illustrative total 0.579 yuan"
+        }
+      ],
+      "caption": "The fictional workflow uses three model calls and two read-only tools. It checks elapsed days 5 against a 14-day policy, explains eligibility with evidence, and issues no refund. Fictional token, tool and review costs sum to 0.579 yuan.",
+      "alt": "The fictional workflow uses three model calls and two read-only tools. It checks elapsed days 5 against a 14-day policy, explains eligibility with evidence, and issues no refund. Fictional token, tool and review costs sum to 0.579 yuan."
+    },
+    "walkthrough": [
+      {
+        "title": "Locate the change",
+        "text": "Training updates parameters; adding evidence to a call changes its input."
+      },
+      {
+        "title": "Retrieve permitted facts",
+        "text": "Verify C1 owns O15 and use the current accessible policy v3."
+      },
+      {
+        "title": "Check the condition",
+        "text": "5≤14 passes the teaching rule; 15 does not. An explanation does not itself issue a refund."
+      },
+      {
+        "title": "Review the complete task",
+        "text": "Sum all calls, tools and review; evaluate evidence, authority and final state together."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Fine-tuning and RAG are competing names for the same thing.",
+        "correction": "Fine-tuning updates parameters; retrieval supplies external material. A system can use both, and its retriever may itself be trained."
+      },
+      {
+        "claim": "A model that follows instructions is authorized to act.",
+        "correction": "Application code must independently bind identity, scope resources and check proposed actions."
+      },
+      {
+        "claim": "One cheap model response means the task is cheap.",
+        "correction": "Repeated context, tool work, review, failures and fixed costs also matter."
+      }
+    ],
+    "industry": {
+      "title": "A useful assistant is a maintained system",
+      "body": "Returns policies, order facts, model versions and permission rules change on different schedules. Separate their update paths and evaluate the combined behavior."
+    },
+    "ai": {
+      "title": "Capability and authority evolve separately",
+      "body": "A more capable model may propose better actions, but its output remains a candidate. Keep the task contract, trusted execution checks and resource budget visible."
+    },
+    "takeaways": [
+      "Separate parameter learning, retrieved evidence, current context and external authority.",
+      "Use a bounded model-tool loop and verify real outcomes.",
+      "Compare quality, permissions, latency and full task cost under stated assumptions."
+    ],
+    "glossary": [
+      {
+        "term": "Pretraining",
+        "definition": "Large-scale parameter learning from a general training objective such as predicting the next token."
+      },
+      {
+        "term": "Post-training",
+        "definition": "Further parameter learning intended to shape task behavior after pretraining."
+      },
+      {
+        "term": "Fine-tuning",
+        "definition": "Updating trainable parameters with selected data for an adaptation goal."
+      },
+      {
+        "term": "RAG",
+        "definition": "Retrieval-augmented generation: supplying retrieved external material to generation."
+      },
+      {
+        "term": "Context engineering",
+        "definition": "Selecting and organizing the information supplied for current inference."
+      },
+      {
+        "term": "Agent loop",
+        "definition": "Repeated model proposals, checked tool actions and observations, with explicit stopping conditions."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 模型训练与应用",
+    "dek": "区分模型参数怎样改变，以及应用怎样提供资料、上下文与真实权限。",
+    "scenario": "知识助手要解释订单 O15 适用的最新退货政策。它需要语言能力、当前获准使用的资料、实际订单事实，以及安全停止的办法。这些需要由不同机制解决。",
+    "sections": [
+      {
+        "heading": "预训练与后训练都会改变参数",
+        "paragraphs": [
+          "自回归预训练让模型根据前面的 token 预测下一个 token，再把预测分布与训练文本中的实际 token 比较，计算损失，通过梯度更新参数。大量重复后，用于未来预测的数值规则发生变化。但预测训练文本，不等于核验事实或完成顾客任务；数据组成、重复内容与评估污染，都和模型大小一样值得检查。",
+          "后训练继续改变参数，以塑造更有用的行为。监督微调用期望回答的示范训练；偏好或奖励方法鼓励符合反馈规则的输出。InstructGPT 论文记录了其中一种先后过程，不是今天唯一的方案。反馈也可能奖励有说服力的错误，学到拒绝模式更不等于拥有访问控制。应评价行为变化、保留能力和失败案例，不能把训练目标当成保证。"
+        ]
+      },
+      {
+        "heading": "微调、检索和上下文分别解决什么问题",
+        "paragraphs": [
+          "微调用选定示例更新可训练参数，例如改善稳定的回答格式或处理流程。它需要合适数据和评估，也可能带来能力退化或隐私问题。检索增强生成 RAG 则向生成模型提供相关外部资料；更新政策文档后，可以改变可用证据，而不必重新训练生成模型。两种办法可以组合，但都不自动保证答案正确。",
+          "单次推理加入文档本身不会更新模型权重；有些检索器或完整 RAG 系统仍会单独或联合训练。上下文工程是为当前调用挑选指令、获准资料、示例、近期记录和工具结果。上下文窗口有限，摘要可能漏掉例外，更多文字也可能带来干扰或恶意指令。模型之外保存的笔记是外部状态，不自动变成已学参数。资料暴露给模型前，就应核对版本与权限。"
+        ]
+      },
+      {
+        "heading": "工具调用是受控循环中的候选动作",
+        "paragraphs": [
+          "工作流按预定步骤推进；智能体可以根据中间结果选择下一步，实际应用也常将两者结合。模型输出工具名称和参数，代码先校验与授权，再执行具体函数，把观察结果交给下一次模型调用。凭证、可信身份与授权留在模型之外。完成任务、缺少权限、没有支持资料或达到资源上限时都应停止；无限重复会让错误不断累积。",
+          "看一个虚构的三次调用流程。第 1 次提出读取 O15，服务确认它属于顾客 C1，返回已过天数 elapsed_days=5；第 2 次取得当前获准的政策 v3，其教学规则为 elapsed_days≤14；第 3 次用 5≤14 解释可以申请退货，并引用 v3，不执行退款。若天数为 15，就不符合该规则；资料不可用则拒答或转交处理。整个过程有两次只读工具操作、三次模型调用，之后还有审阅。本课为架构和数值示意，没有运行付费 API、训练任务或真实订单服务。"
+        ]
+      },
+      {
+        "heading": "评价整个应用的结果与边界",
+        "paragraphs": [
+          "比较方案前先定义成功：回答有资料支持、订单正确、没有越权披露、外部状态符合要求，时间与费用也可接受。保留未用于提示词调整或参数训练的测试任务，纳入过期政策、资料冲突、错误归属、工具缺失和超时。重复运行可以暴露一次漂亮回答看不出的波动；不谨慎的数据划分还会让相关顾客记录或同一政策版本跨集合泄漏。",
+          "要核对检索资料、工具名称、参数和最终结果，不能只相信助手说“已完成”。代码可以检查明确状态，人工审阅可以判断解释是否切题、后果是否可接受；模型评分也需校准，可能与生成模型犯同类错误。记录版本、环境、分母和失败情况。灵活性可能改善部分任务，却增加审阅、延迟与错误动作机会；基准成绩的适用范围，不能超过它实际测过的任务与条件。"
+        ]
+      },
+      {
+        "heading": "把审阅和工具操作计入完整任务成本",
+        "paragraphs": [
+          "假设教学价格均以元计算：输入每千 token 为 0.01 元，输出每千 token 为 0.03 元，每次工具操作 0.02 元，每项任务分摊审阅费 0.50 元。三次调用共输入 3,000 token、输出 300 token，重复提供的上下文仍重复计入输入。token 成本为 3×0.01+0.3×0.03=0.039 元；两次工具加 0.04 元，审阅加 0.50 元，总计 0.579 元。这不是实时报价，也不是实际账单。",
+          "该估算没有包括训练、存储、固定运维及审阅额度之外的恢复成本。上下文变长、尝试变多、工具依赖变慢，都可能改变费用与延迟；质量比较也应使用同一任务约定。AWS 在 2026 年 12 月的 Greenlight 预览中展示了模型之外的动作检查思路，但不能据此证明本设计安全。当前模型即使改善了语言或规划，应用仍需要可靠数据、有限权限、评估和持续维护。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "训练改变参数，应用提供资料与权限",
+      "nodes": [
+        {
+          "label": "训练",
+          "detail": "预训练和后训练更新参数"
+        },
+        {
+          "label": "适配",
+          "detail": "微调改变参数，检索提供资料"
+        },
+        {
+          "label": "当前上下文",
+          "detail": "获准政策 v3 与订单事实"
+        },
+        {
+          "label": "受控动作",
+          "detail": "提出、授权、执行、观察、停止"
+        },
+        {
+          "label": "评估与成本",
+          "detail": "核对结果和权限，教学总成本 0.579 元"
+        }
+      ],
+      "caption": "虚构流程有三次模型调用和两次只读工具操作。已过 5 天满足 14 天政策，助手据此解释资格但不退款。假设的 token、工具和审阅费用合计 0.579 元。",
+      "alt": "虚构流程有三次模型调用和两次只读工具操作。已过 5 天满足 14 天政策，助手据此解释资格但不退款。假设的 token、工具和审阅费用合计 0.579 元。"
+    },
+    "walkthrough": [
+      {
+        "title": "找出改变发生在哪里",
+        "text": "训练更新参数；为某次调用添加证据改变的是输入。"
+      },
+      {
+        "title": "取得获准事实",
+        "text": "确认 C1 拥有 O15，并使用当前可访问的政策 v3。"
+      },
+      {
+        "title": "核对条件",
+        "text": "5≤14 符合教学规则，15 不符合；解释资格不等于已经退款。"
+      },
+      {
+        "title": "评价完整任务",
+        "text": "累计调用、工具和审阅成本，同时核对证据、权限和最终状态。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "微调和 RAG 只是同一件事的不同名字。",
+        "correction": "微调更新参数，检索提供外部资料；系统可以组合使用，检索器本身也可能经过训练。"
+      },
+      {
+        "claim": "模型会听指令，就能获准操作。",
+        "correction": "应用代码仍要独立绑定身份、限定资源并检查候选动作。"
+      },
+      {
+        "claim": "一次模型回答很便宜，整个任务就很便宜。",
+        "correction": "重复上下文、工具、审阅、失败处理和固定成本也会影响费用。"
+      }
+    ],
+    "industry": {
+      "title": "有用的助手，是持续维护的系统",
+      "body": "政策、订单事实、模型版本和权限规则的更新周期不同。应分别维护，再检查组合后的实际行为。"
+    },
+    "ai": {
+      "title": "能力与权限是两回事",
+      "body": "更强模型可能提出更好的动作，但输出仍是候选。任务约定、可信执行检查和资源上限都应明确。"
+    },
+    "takeaways": [
+      "分清参数学习、检索资料、当前上下文与外部权限。",
+      "让模型与工具在有限循环中协作，并验证真实结果。",
+      "在明确条件下，一起比较质量、权限、延迟与完整任务成本。"
+    ],
+    "glossary": [
+      {
+        "term": "预训练",
+        "definition": "围绕预测下一个 token 等通用目标，大规模学习模型参数。"
+      },
+      {
+        "term": "后训练",
+        "definition": "预训练之后继续学习参数，以调整任务行为。"
+      },
+      {
+        "term": "微调",
+        "definition": "利用选定数据更新可训练参数，达到适配目标。"
+      },
+      {
+        "term": "RAG",
+        "definition": "检索增强生成，将检索得到的外部资料提供给生成过程。"
+      },
+      {
+        "term": "上下文工程",
+        "definition": "挑选并组织当前推理需要的信息。"
+      },
+      {
+        "term": "智能体循环",
+        "definition": "模型反复提出候选动作，经检查执行工具、取得观察，并受明确停止条件限制。"
+      }
+    ]
+  }
+}

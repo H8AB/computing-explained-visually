@@ -4,15 +4,15 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 04: Algorithms, operating systems and software delivery](https://h8ab.github.io/computing-explained-visually/en/seasons/04/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 05: Computing performance, reliability and AI applications](https://h8ab.github.io/computing-explained-visually/en/seasons/05/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**Four seasons: 48 image-led lessons, 96 GPT teaching posters, in selectable English and Chinese.**
+**Five seasons: 60 image-led lessons, 120 GPT teaching posters, in selectable English and Chinese.**
 
-**v0.4.1 reviews the titles and language of every published lesson.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
+**v0.4.1 reviewed the titles and language of all 48 then-published lessons.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
 **v0.3.1 revisits all 24 lessons in seasons 01/02 for explanatory depth.**
 The revision fills missing mechanisms and complete traces, states assumptions
@@ -93,6 +93,27 @@ The accessible triangle-to-pixel stepper and offline source-backed assistant are
 
 Six complete demonstrations cover a finite-state recognizer, directed routes, a tiny CPU/cache, scheduling/queues, loopback service delivery and closed security checks. Current AI/industry situations belong inside the illustrations; dated evidence remains in supporting notes. Familiar-story entry points and a local reading bookmark make the growing course easier to enter.
 
+## The fifth season · original-plan units
+
+49. **T01-L4** — Computational complexity and computability
+50. **T02-L4** — Program interfaces, types and memory safety
+51. **T02-L5** — Reviewing and checking AI-generated code
+52. **T03-L4** — Greedy algorithms and dynamic programming
+53. **T04-L4** — Compute performance and hardware bottlenecks
+54. **T05-L4** — Processes, containers and virtual machines
+55. **T06-L4** — Distributed systems and consistency
+56. **T08-L4** — Service reliability, capacity and cost
+57. **T09-L4** — Training and using AI models
+58. **T10-L4** — Security for AI tool calls
+59. **T11-L4** — Evaluating AI product usability
+60. **T12-L2** — Computing standards and social effects
+
+The illustrations compare concrete computational and system tradeoffs, trace AI
+applications through data and permission boundaries, and connect current industry
+evidence to durable principles. Two complete standard-library examples reproduce
+task selection and performance/service-indicator calculations; they are optional
+worked examples, with no exercises or model API requirements.
+
 ## Run and maintain
 
 Python 3.9+ and the standard library build the course and run the Python demonstrations. No install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
@@ -118,7 +139,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 96 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 120 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
@@ -126,10 +147,10 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.3.1 (three seasons, 2026-12-06) was produced with AI assistance and checked for bilingual structure,
+Version 0.5.0 (five seasons, 2026-12-07) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
-are welcome. Season01 sources were checked on2026-12-02; season 02/03 sources and dated context on 2026-12-06. A verification date is not a claim
+are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and season 05 sources and dated context on 2026-12-07. Earlier observations remain archived. A verification date is not a claim
 that the underlying source was published that day.
 
 The long-term map has 12 directions and six depths: notice, name, explain, follow

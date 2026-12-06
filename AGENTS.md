@@ -67,6 +67,9 @@ The user requires this permanently for the whole project and every later season:
   “每件2元” and define all monetary quantities consistently. Mark synthetic prices
   as teaching assumptions. Keep units, arithmetic and meaning aligned across text,
   images and examples.
+- Vague labels such as “计算过程的正确性” still leave the object unclear.
+  Name the subject directly, for example “程序正确性证明”; explain the example
+  and method in the subtitle.
 - Examples of direct topic titles: “程序正确性证明” and “有限状态机”. Cases and
   methods can appear below them. These replace vague titles such as “怎样相信
   一个过程是对的” and “亲手造一个规则世界”.

@@ -1,0 +1,15 @@
+Illustrative inputs; decimal GB; ideal bounds, not measured speed.
+Compute time floor: 0.01 s
+Transfer time floor: 0.20 s
+Combined ideal floor: 0.20 s
+Arithmetic intensity: 5 FLOP/byte
+Ideal throughput ceiling: 500 GFLOP/s
+Amdahl: 80% parallel, 4 processors -> 2.50x; limit 5.00x
+1 billion weights only: FP16=2.00 GB; packed INT4=0.50 GB
+Weights exclude scales, activations, KV cache and runtime workspace.
+30-day request SLI: 99.86%; target 99.90%
+Request error budget: allowed=100; spent=140; remaining=-40
+Illustrative latency sample: mean=145 ms; nearest-rank p95=100 ms; p99=1000 ms
+Separate time-based SLO: 99.9% of 30 days permits 43.2 minutes of bad time.
+100 requests/s x 0.020 worker-seconds/request = 2 fully busy workers in an ideal model.
+Real capacity needs headroom; request and time error budgets are different SLIs.

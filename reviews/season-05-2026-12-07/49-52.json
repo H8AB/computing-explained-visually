@@ -1,0 +1,188 @@
+{
+  "review_id": "season-05-2026-12-07",
+  "actual_lesson_ids": [
+    "49",
+    "52"
+  ],
+  "actual_scope": "Bilingual JSON and four selected GPT PNGs plus exact prompts, correction history and source/visual notes. The initial49–52 assignment was explicitly reduced to49/52; root handles50/51 independently.",
+  "lessons": [
+    {
+      "lesson_id": "49",
+      "unit_id": "T01-L4",
+      "original_title_zh": "快、难、做不到是三回事",
+      "display_title": {
+        "en": "Computational complexity and computability",
+        "zh": "计算复杂度与可计算性"
+      },
+      "status": "frozen",
+      "reviewed_at": "2026-12-07",
+      "coverage": "T01-L4 original unit preserved; prerequisites, slug and original title traced to season5_units.",
+      "mechanisms_and_trace": [
+        "Exact counts: n20/n40; n²400/1600; 2^n1,048,576/1,099,511,627,776; explicitly counts not timings or lower-bound proof.",
+        "P⊆NP and P=NP unresolved, without strict-inclusion set drawing; no-instance certificate rejection included.",
+        "Indices1,3 select3and9,target12; A→B input transformation preservesweight/value12 constraints; Bsolver implication points to solvingA.",
+        "H(D,D)HALTS→D(D)LOOPS, H(D,D)LOOPS→D(D)HALTS; no universalH, restricted-program boundary.",
+        "AI candidate proof connects to explicit claim/checker/assumptions; EN caption corrected to separate proposing from checking."
+      ],
+      "assumptions_and_tradeoffs": [
+        "Cost model and encoded input length stated; numerical counts are illustrative, not an algorithm lower bound.",
+        "NP is yes-certificate verification with no false acceptance; no guarantee of short no-certificates.",
+        "General halting theorem differs from finite-state/bounded analysis and individual termination proofs.",
+        "Vendor formal-verification scope: selected properties, binary/entry/input assumptions; no replication."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7232b0ff982f501556118a8552654762_MIT6_006S20_r19.pdf",
+          "checked": "2026-12-07",
+          "supports": "Input encoding, decision problems, polynomial versus numeric-size resource bounds and decidability.",
+          "supports_zh": "核对输入编码、判定问题、多项式与数值规模成本界限，以及可判定性的定义。"
+        },
+        {
+          "url": "https://www.cs.cmu.edu/~arielpro/15251f17/recitation/recitation9.pdf",
+          "checked": "2026-12-07",
+          "supports": "Definitions of P, NP yes-certificates, polynomial many-one reductions, NP-hardness and NP-completeness.",
+          "supports_zh": "核对 P、NP 的“是”证书、多项式多对一归约，以及 NP 难和 NP 完全的定义。"
+        },
+        {
+          "url": "https://www.claymath.org/millennium/p-vs-np/",
+          "checked": "2026-12-07",
+          "supports": "The public P versus NP problem remains listed as unsolved on the verification date.",
+          "supports_zh": "核对截至本次检查日期，公开的 P 与 NP 问题仍列为未解决。"
+        },
+        {
+          "url": "https://web.cs.ucdavis.edu/~doty/ecs120slides/09b_DiagonalizationHalting-deck.html",
+          "checked": "2026-12-07",
+          "supports": "Assume a total halting decider, construct a contrary self-applied program and derive the contradiction.",
+          "supports_zh": "核对停机问题反证：假定通用判定器，构造自指且采取相反行为的程序，推出矛盾。"
+        },
+        {
+          "url": "https://www.anthropic.com/research/formal-verification",
+          "checked": "2026-12-07",
+          "supports": "AI-proposed proofs are checked against explicit properties; selected binary/entry/input assumptions limit the vendor report. No benchmark or universal bug-free claim is adopted.",
+          "supports_zh": "核对 AI 候选证明由外部检查器按明确性质核对，以及二进制、入口、输入等假设对厂商报告结论的限制；不采用普遍无错误或基准能力主张。"
+        }
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/49.png",
+          "prompt_path": "visual-assets/prompts/49-en.txt",
+          "sha256": "171ebce1b67f590687016e29139c6e927f2fcbfea5d2e3dc2a5d97e60a7f1316",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Both language editions created independently with built-in GPT image_gen; every selected final PNG individually opened with view_image, no more than two images per call. Exact counts: n20/n40; n²400/1600; 2^n1,048,576/1,099,511,627,776; explicitly counts not timings or lower-bound proof. P⊆NP and P=NP unresolved, without strict-inclusion set drawing; no-instance certificate rejection included. Indices1,3 select3and9,target12; A→B input transformation preservesweight/value12 constraints; Bsolver implication points to solvingA. H(D,D)HALTS→D(D)LOOPS, H(D,D)LOOPS→D(D)HALTS; no universalH, restricted-program boundary. AI candidate proof connects to explicit claim/checker/assumptions; EN caption corrected to separate proposing from checking. AI-assisted editorial/visual checks; no independent human expert review, learner validation, model capability evaluation or speed benchmark claimed.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/49-en-correction.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/49.png",
+          "prompt_path": "visual-assets/prompts/49-zh.txt",
+          "sha256": "f10697daa06d074a2fd40347f10a0c8379be6a8b871ecf205af489c360d09888",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Both language editions created independently with built-in GPT image_gen; every selected final PNG individually opened with view_image, no more than two images per call. Exact counts: n20/n40; n²400/1600; 2^n1,048,576/1,099,511,627,776; explicitly counts not timings or lower-bound proof. P⊆NP and P=NP unresolved, without strict-inclusion set drawing; no-instance certificate rejection included. Indices1,3 select3and9,target12; A→B input transformation preservesweight/value12 constraints; Bsolver implication points to solvingA. H(D,D)HALTS→D(D)LOOPS, H(D,D)LOOPS→D(D)HALTS; no universalH, restricted-program boundary. AI candidate proof connects to explicit claim/checker/assumptions; EN caption corrected to separate proposing from checking. AI-assisted editorial/visual checks; no independent human expert review, learner validation, model capability evaluation or speed benchmark claimed.",
+          "correction_prompt_paths": []
+        }
+      },
+      "language_review": "Read all English and Chinese user-facing fields; direct topic titles, explicit subjects/units, term explanations, exact values and bilingual shape retained. Corrected English numeric spacing in lesson49. No exercises.",
+      "limits": "AI-assisted drafting, source checking and visual review; no independent human expert or learner validation. Only lessons49and52 produced by this child; lessons50and51 handed to owner before any writes/generation. No repository, shared manifest, build or deployment changed."
+    },
+    {
+      "lesson_id": "52",
+      "unit_id": "T03-L4",
+      "original_title_zh": "最优解、够好解与算得动",
+      "display_title": {
+        "en": "Greedy algorithms and dynamic programming",
+        "zh": "贪心算法与动态规划"
+      },
+      "status": "frozen",
+      "reviewed_at": "2026-12-07",
+      "coverage": "T03-L4 original unit preserved; prerequisites, slug and original title traced to season5_units.",
+      "mechanisms_and_trace": [
+        "A10/60,B20/100,C30/120; atmost50minutes,eachonce,nosplitting; greedy6/5/4→A+B30minutes160,Cdoesnotfitremaining20.",
+        "All24 DPtable cells match code, including AB20=100,ABC40=180,ABC50=220; previousrow preventsreuse; skip160vs120+D[2,20]=220.",
+        "B+C50minutes220 and8subset independentoptimum; ENAIcandidate160 explicitlyfeasiblebutnotoptimal.",
+        "NumericW pseudopolynomial; selectedcolumns distinct from fullintegercapacity table.",
+        "Quicksort distinctkeys/uniformpivot,centralpivot separated: EN7,left3/1<7,right9/8>7; ZH4,left2<4,right7/8/9>4.",
+        "Both approximation panels illustrate value≥OPT/2, with proofandconditions; noalpha-conventionmismatch orclaimed guaranteeforunmodifiedgreedy."
+      ],
+      "assumptions_and_tradeoffs": [
+        "Synthetic independent indivisibletasks; deterministic nonnegativevalues and positiveintegerminutes, eachtaskonce.",
+        "DP numericcapacity is pseudopolynomial; previousrow avoids reuse, storage reduction requirescarefulupdate/reconstruction.",
+        "Randomizedquicksort expectation assumesdistinctkeys and uniformcurrent-subarraypivot; averageinput requiresdistribution.",
+        "A finite observedqualityratio is not a universalapproximationguarantee; noAIcall/speedclaim."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7232b0ff982f501556118a8552654762_MIT6_006S20_r19.pdf",
+          "checked": "2026-12-07",
+          "supports": "0/1 knapsack, O(nW) dynamic programming and why numeric capacity produces pseudopolynomial complexity.",
+          "supports_zh": "核对 0/1 背包、O(nW) 动态规划，以及预算数值与编码长度不同导致的伪多项式复杂度。"
+        },
+        {
+          "url": "https://www.cs.cornell.edu/courses/cs2110/2025fa/lectures/lec07/",
+          "checked": "2026-12-07",
+          "supports": "Divide-and-conquer merging, merge-sort work/storage and the distinction between quicksort expected and worst-case behavior.",
+          "supports_zh": "核对分治合并、归并排序的工作量和存储，以及快速排序期望表现与最坏情况的区别。"
+        },
+        {
+          "url": "https://www.cs.yale.edu/homes/aspnes/pinewiki/ApproximationAlgorithms.html",
+          "checked": "2026-12-07",
+          "supports": "A proved approximation ratio differs from a heuristic or one observed result; the historical notes are used for stable definitions.",
+          "supports_zh": "核对有证明的近似比例与启发式、单次观测比例的区别；这份历史讲义用于稳定定义。"
+        },
+        {
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone",
+          "checked": "2026-12-07",
+          "supports": "Vendor workflow: baseline, problem definition and scoring before candidate search; no performance or optimality claim is adopted.",
+          "supports_zh": "核对厂商介绍的基线、问题定义、评分与候选搜索流程；本课不采用加速或最优性宣传结论。"
+        }
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/52.png",
+          "prompt_path": "visual-assets/prompts/52-en.txt",
+          "sha256": "bc5a45f3debd454ad85a146de42b3111ffe5d1610ae301e0f19d99ea52501975",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Both language editions created independently with built-in GPT image_gen; every selected final PNG individually opened with view_image, no more than two images per call. A10/60,B20/100,C30/120; atmost50minutes,eachonce,nosplitting; greedy6/5/4→A+B30minutes160,Cdoesnotfitremaining20. All24 DPtable cells match code, including AB20=100,ABC40=180,ABC50=220; previousrow preventsreuse; skip160vs120+D[2,20]=220. B+C50minutes220 and8subset independentoptimum; ENAIcandidate160 explicitlyfeasiblebutnotoptimal. NumericW pseudopolynomial; selectedcolumns distinct from fullintegercapacity table. Quicksort distinctkeys/uniformpivot,centralpivot separated: EN7,left3/1<7,right9/8>7; ZH4,left2<4,right7/8/9>4. Both approximation panels illustrate value≥OPT/2, with proofandconditions; noalpha-conventionmismatch orclaimed guaranteeforunmodifiedgreedy. AI-assisted editorial/visual checks; no independent human expert review, learner validation, model capability evaluation or speed benchmark claimed.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/52-en-correction.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/52.png",
+          "prompt_path": "visual-assets/prompts/52-zh.txt",
+          "sha256": "999211a6ae1ea4599123020723574704b3d70ba4c66022c2ff5d2fab4b224b44",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Both language editions created independently with built-in GPT image_gen; every selected final PNG individually opened with view_image, no more than two images per call. A10/60,B20/100,C30/120; atmost50minutes,eachonce,nosplitting; greedy6/5/4→A+B30minutes160,Cdoesnotfitremaining20. All24 DPtable cells match code, including AB20=100,ABC40=180,ABC50=220; previousrow preventsreuse; skip160vs120+D[2,20]=220. B+C50minutes220 and8subset independentoptimum; ENAIcandidate160 explicitlyfeasiblebutnotoptimal. NumericW pseudopolynomial; selectedcolumns distinct from fullintegercapacity table. Quicksort distinctkeys/uniformpivot,centralpivot separated: EN7,left3/1<7,right9/8>7; ZH4,left2<4,right7/8/9>4. Both approximation panels illustrate value≥OPT/2, with proofandconditions; noalpha-conventionmismatch orclaimed guaranteeforunmodifiedgreedy. AI-assisted editorial/visual checks; no independent human expert review, learner validation, model capability evaluation or speed benchmark claimed.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/52-zh-correction.txt",
+            "visual-assets/prompts/52-zh-pivot-label-correction.txt"
+          ]
+        }
+      },
+      "language_review": "Read all English and Chinese user-facing fields; direct topic titles, explicit subjects/units, term explanations, exact values and bilingual shape retained. Corrected English numeric spacing in lesson49. No exercises.",
+      "limits": "AI-assisted drafting, source checking and visual review; no independent human expert or learner validation. Only lessons49and52 produced by this child; lessons50and51 handed to owner before any writes/generation. No repository, shared manifest, build or deployment changed."
+    }
+  ],
+  "example_verification": {
+    "path": "examples/planning-tradeoffs",
+    "source_staging_path": "/Users/cl/Documents/Codex/2026-12-02/g/work/season5-assets/planning-tradeoffs",
+    "check": "Read optimize.py/test_optimize.py/expected-output.txt; reran6unittests with bytecodewritesdisabled, passed. Ran optimize.py and comparedstdoutbyte-for-byte with expected-output.txt, matched.",
+    "evidence_scope": "Knowncounterexample,empty/zero/oversized,invalidinputs,one-itemnonreuse,oraclebound/noinputmutation,and250fixed-seedsmallinstancecomparisons; notuniversalproof orspeedbenchmark."
+  }
+}

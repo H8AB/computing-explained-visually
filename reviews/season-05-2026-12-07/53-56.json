@@ -1,0 +1,345 @@
+{
+  "review_id": "season5-production-2026-12-07",
+  "scope": "New lessons 53–56: bilingual supporting text, eight independently generated core GPT posters, exact prompts and asset provenance. Work is staged; repository integration and publication belong to the owner.",
+  "reviewed_at": "2026-12-07",
+  "method": "Read the retained brief, editorial and project rules, original curriculum and season allocation. Browse primary sources, trace the worked examples, read both language editions, inspect every generated image and make bounded GPT edits to confirmed issues. Automated checks supplement, rather than replace, visual and editorial inspection.",
+  "lessons": [
+    {
+      "lesson_id": "53",
+      "unit_id": "T04-L4",
+      "scope_preserved": "Bandwidth and compute bottlenecks, Amdahl’s law, parallel efficiency, low precision and quantization error.",
+      "worked_trace": "100 GFLOP / 10 TFLOP/s = 0.01 s; 20 GB / 100 GB/s = 0.20 s. Full ideal overlap yields a lower bound max = 0.20 s, not measured runtime. No overlap gives at least 0.21 s for those stages. Intensity 5 FLOP/byte permits at most 500 GFLOP/s at that link. Fixed work with 20% serial and 80% perfectly parallel on four processors takes 0.40 baseline units, yielding 2.5× speedup, 62.5% efficiency and a 5× serial limit. One billion FP16 weights occupy 2 GB, packed INT4 0.5 GB, excluding scales and other state. Quantizer examples reconstruct 0.26 as 0.30 (+0.04) and clip 0.80 to 0.70 (−0.10).",
+      "assumptions_and_tradeoffs": [
+        "Decimal units and a stated memory boundary; teaching inputs, not named hardware measurements.",
+        "Ideal resource overlap and fixed-work Amdahl assumptions are explicit. Coordination, imbalance and other work can add time.",
+        "Batching, reuse and reduced precision can change traffic, quality and per-request waiting; weight capacity is not total runtime memory.",
+        "The numerical source asset checks arithmetic and does not benchmark hardware or call a model."
+      ],
+      "contemporary_integration": "Knowledge-assistant weights and context visibly cross a memory path into compute, with reuse returning to the traffic calculation. Quantized values lead to task-quality checking. The dated NVIDIA report motivates system-wide data movement; no vendor speedup is adopted.",
+      "language_review": "Both complete editions read; direct topic titles, conventional units and explicit definitions retained. FP16, INT4 and mathematical variables are intentionally compact. No exercises.",
+      "poster_corrections": [
+        "EN: removed an ambiguous generated quantization ruler and replaced only that area with Round → Clip → Reconstruct; preserved both exact numerical traces."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/Archive/EECS-2008-134.pdf",
+          "checked": "2026-12-07",
+          "supports": "The performance bound combining operation rate, traffic at a specified memory boundary and operational intensity. Our values are synthetic.",
+          "supports_zh": "核对计算峰值、指定内存层级的数据流量与运算强度共同构成的性能上限；本课数值为假设。"
+        },
+        {
+          "url": "https://cvw.cac.cornell.edu/parallel/efficiency/amdahls-law",
+          "checked": "2026-12-07",
+          "supports": "Fixed-workload serial and parallel fractions, speedup and its serial limit.",
+          "supports_zh": "核对固定工作量下串行部分、可并行部分、加速比及其极限。"
+        },
+        {
+          "url": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
+          "checked": "2026-12-07",
+          "supports": "Quantization scales, rounding, clipping and weight-only quantization concepts; archival reference, not current compatibility advice.",
+          "supports_zh": "核对量化缩放、舍入、截断及仅权重量化的概念；这是历史版本资料，不用于推荐当前兼容配置。"
+        },
+        {
+          "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+          "checked": "2026-12-07",
+          "supports": "Dated vendor account of coordinating GPU/CPU memory, storage, context reuse and serving software; no advertised speedup adopted.",
+          "supports_zh": "核对厂商在2026年11月介绍的 GPU/CPU 内存、存储、上下文复用与服务软件协同设计；不采用其宣传加速倍数。"
+        }
+      ],
+      "content_sha256": "081da0d4c24e77474d2fa7bdeaa0e1e775c04143bb0ec7e99f97c6bcd836a294",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/53.png",
+          "prompt_path": "visual-assets/prompts/53-en.txt",
+          "mode": "built-in image_gen",
+          "sha256": "679cb7b740495ff85aecf9fe75201ca2ebee1177c7d8d96de3cea2a52faa8fe7",
+          "initial_sha256": "b7d810dc6e0da87211b039e419bd7f8afe4736d8d043c83432613826764415a3",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. 100 GFLOP / 10 TFLOP/s = 0.01 s; 20 GB / 100 GB/s = 0.20 s. Full ideal overlap yields a lower bound max = 0.20 s, not measured runtime. No overlap gives at least 0.21 s for those stages. Intensity 5 FLOP/byte permits at most 500 GFLOP/s at that link. Fixed work with 20% serial and 80% perfectly parallel on four processors takes 0.40 baseline units, yielding 2.5× speedup, 62.5% efficiency and a 5× serial limit. One billion FP16 weights occupy 2 GB, packed INT4 0.5 GB, excluding scales and other state. Quantizer examples reconstruct 0.26 as 0.30 (+0.04) and clip 0.80 to 0.70 (−0.10). Decimal units and a stated memory boundary; teaching inputs, not named hardware measurements. Ideal resource overlap and fixed-work Amdahl assumptions are explicit. Coordination, imbalance and other work can add time. Batching, reuse and reduced precision can change traffic, quality and per-request waiting; weight capacity is not total runtime memory. The numerical source asset checks arithmetic and does not benchmark hardware or call a model.",
+          "correction_prompt_path": "visual-assets/prompts/53-en-correction.txt"
+        },
+        "zh": {
+          "path": "visual-assets/zh/53.png",
+          "prompt_path": "visual-assets/prompts/53-zh.txt",
+          "mode": "built-in image_gen",
+          "sha256": "9204625d5e5ba09f8c3d84cd3d7faf7510b16c108c45eb6518fe41321c511b69",
+          "initial_sha256": "9204625d5e5ba09f8c3d84cd3d7faf7510b16c108c45eb6518fe41321c511b69",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. 100 GFLOP / 10 TFLOP/s = 0.01 s; 20 GB / 100 GB/s = 0.20 s. Full ideal overlap yields a lower bound max = 0.20 s, not measured runtime. No overlap gives at least 0.21 s for those stages. Intensity 5 FLOP/byte permits at most 500 GFLOP/s at that link. Fixed work with 20% serial and 80% perfectly parallel on four processors takes 0.40 baseline units, yielding 2.5× speedup, 62.5% efficiency and a 5× serial limit. One billion FP16 weights occupy 2 GB, packed INT4 0.5 GB, excluding scales and other state. Quantizer examples reconstruct 0.26 as 0.30 (+0.04) and clip 0.80 to 0.70 (−0.10). Decimal units and a stated memory boundary; teaching inputs, not named hardware measurements. Ideal resource overlap and fixed-work Amdahl assumptions are explicit. Coordination, imbalance and other work can add time. Batching, reuse and reduced precision can change traffic, quality and per-request waiting; weight capacity is not total runtime memory. The numerical source asset checks arithmetic and does not benchmark hardware or call a model."
+        }
+      }
+    },
+    {
+      "lesson_id": "54",
+      "unit_id": "T05-L4",
+      "scope_preserved": "Isolation boundaries, resource limits, filesystem persistence and crash recovery.",
+      "worked_trace": "A verified application-consistent backup captures 10:00 state. Host and only live storage fail at 10:07 with no newer recoverable log or replica. Usable restored service is verified at 10:12. Changes after 10:00 may be missing, up to seven minutes for this event; observed recovery is five minutes. These are not future RPO/RTO guarantees.",
+      "assumptions_and_tradeoffs": [
+        "Ordinary Linux containers share the host kernel; virtual machines have guest kernels. The comparison is conceptual, not an execution or benchmark.",
+        "CPU quota is stated per quota period, not an exclusive physical core; a memory limit can trigger allocation failure or termination.",
+        "Process RAM, same-container writable-layer persistence, separately managed volume lifetime and protected historical backup are distinct.",
+        "Volumes can share the host’s failure domain; backups need consistency, access protection and a verified restore path. Restarting code does not undo committed data changes."
+      ],
+      "contemporary_integration": "A knowledge-assistant tool deliberately writes external notes to a volume, with a separate backup copy path and authority controls. External agent notes are distinguished from model-weight changes.",
+      "language_review": "Both editions read in full. CPU quota period and memory ceiling are explicit. English timestamp and number spacing checked. No actual container, VM or recovery test is claimed.",
+      "poster_corrections": [
+        "ZH: narrow the automatically added host-kernel label to the Linux model and remove unsolicited hypervisor product examples.",
+        "EN: improve spacing in the three lower recovery bullets without changing any times or conditions."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/",
+          "checked": "2026-12-07",
+          "supports": "Process isolation, immutable image layers, a container writable layer, shared host kernel and separate VM guest kernels.",
+          "supports_zh": "核对进程隔离、不可变镜像层、容器可写层、共享主机内核与虚拟机独立来宾内核的区别。"
+        },
+        {
+          "url": "https://docs.docker.com/engine/containers/resource_constraints/",
+          "checked": "2026-12-07",
+          "supports": "Explicit CPU and memory constraints, throttling and out-of-memory behavior; limits are not automatically configured.",
+          "supports_zh": "核对显式 CPU 与内存限制、节流和内存不足行为；容器不会自动获得合适限额。"
+        },
+        {
+          "url": "https://docs.docker.com/engine/storage/volumes/",
+          "checked": "2026-12-07",
+          "supports": "Volume lifetime separate from a container, writable-layer destruction on removal and backup/restore considerations.",
+          "supports_zh": "核对存储卷独立于容器的寿命、删除容器时可写层消失，以及备份恢复的考虑。"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html",
+          "checked": "2026-12-07",
+          "supports": "Recovery objectives, data-loss and recovery-time considerations, distinct failure domains and tested restoration.",
+          "supports_zh": "核对恢复目标、数据损失与恢复时间、不同故障边界，以及验证恢复路径的要求。"
+        },
+        {
+          "url": "https://www.anthropic.com/research/components-of-agent-memory",
+          "checked": "2026-12-07",
+          "supports": "Dated distinction between external agent records/context and weight changes; no claim of automatic durability or correctness.",
+          "supports_zh": "核对外部记录、上下文与模型参数变化的区别；不把外部记忆等同于自动持久或正确。"
+        }
+      ],
+      "content_sha256": "c21f7f7c42e150f278a610e87e4bc92752edac97c8d00071fa11ebb6156e25fc",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/54.png",
+          "prompt_path": "visual-assets/prompts/54-en.txt",
+          "mode": "built-in image_gen",
+          "sha256": "6e03344642e6fbb22f5c3db2ff5183ce3a258b7c6f8311ece18266f2f1f7e465",
+          "initial_sha256": "c0ab81c21374e4eb168feba054c092975be981ec90389fe2babb205226ed58ac",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. A verified application-consistent backup captures 10:00 state. Host and only live storage fail at 10:07 with no newer recoverable log or replica. Usable restored service is verified at 10:12. Changes after 10:00 may be missing, up to seven minutes for this event; observed recovery is five minutes. These are not future RPO/RTO guarantees. Ordinary Linux containers share the host kernel; virtual machines have guest kernels. The comparison is conceptual, not an execution or benchmark. CPU quota is stated per quota period, not an exclusive physical core; a memory limit can trigger allocation failure or termination. Process RAM, same-container writable-layer persistence, separately managed volume lifetime and protected historical backup are distinct. Volumes can share the host’s failure domain; backups need consistency, access protection and a verified restore path. Restarting code does not undo committed data changes.",
+          "correction_prompt_path": "visual-assets/prompts/54-en-correction.txt"
+        },
+        "zh": {
+          "path": "visual-assets/zh/54.png",
+          "prompt_path": "visual-assets/prompts/54-zh.txt",
+          "mode": "built-in image_gen",
+          "sha256": "41b19b16614a7658f6e20cf7aa3dd293ea9ba7a872a55ab98e4805687d17a382",
+          "initial_sha256": "074c450acf14def95528f068f6efe0478b88f17e4a2a072259debf4fb1a5d311",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. A verified application-consistent backup captures 10:00 state. Host and only live storage fail at 10:07 with no newer recoverable log or replica. Usable restored service is verified at 10:12. Changes after 10:00 may be missing, up to seven minutes for this event; observed recovery is five minutes. These are not future RPO/RTO guarantees. Ordinary Linux containers share the host kernel; virtual machines have guest kernels. The comparison is conceptual, not an execution or benchmark. CPU quota is stated per quota period, not an exclusive physical core; a memory limit can trigger allocation failure or termination. Process RAM, same-container writable-layer persistence, separately managed volume lifetime and protected historical backup are distinct. Volumes can share the host’s failure domain; backups need consistency, access protection and a verified restore path. Restarting code does not undo committed data changes.",
+          "correction_prompt_path": "visual-assets/prompts/54-zh-correction.txt"
+        }
+      }
+    },
+    {
+      "lesson_id": "55",
+      "unit_id": "T06-L4",
+      "scope_preserved": "Replication, network partitions, consensus, consistency models, failures and CAP conditions.",
+      "worked_trace": "All A/B/C initially hold committed entry 1, term 1: stock 1. Partition A | BC leaves A without a majority. B wins term 2 under vote/log rules, then B and C durably hold current-term entry 2: sell if stock is positive. Commit and application make stock 0 and B acknowledges the purchase. A cannot unconditionally promise a fresh linearizable value of 1 for a read that starts after that purchase completed. On healing A learns term 2, steps down, checks the log prefix and catches up without erasing committed history.",
+      "assumptions_and_tradeoffs": [
+        "Fixed three-node membership, durable required protocol state, non-malicious crash/recovery model; selected Raft-style rules, not a full implementation.",
+        "Majority intersection relies on one vote per term, eligible log freshness, log matching and current-term commitment. Counting an old-term entry’s replicas is insufficient.",
+        "Fresh reads need a correct authority/commit protocol; lease alternatives require timing assumptions. Eventual convergence alone does not promise bounded freshness.",
+        "CAP’s tradeoff concerns linearizability and every request completing according to operation semantics at nonfailed nodes during a partition. C is not SQL constraints, A is not monthly uptime or arbitrary error replies, and P is not an optional switch.",
+        "Catch-up differs from a historical backup, and consensus does not make external payments exactly once. Geographic coordination has communication costs."
+      ],
+      "contemporary_integration": "A knowledge assistant uses the same stock API as a shopper. Nearby browsing may explicitly allow old data while stock-changing actions need authority; cross-region routes visualize communication failures. The Aurora DSQL release item is dated context, not an assertion about the toy protocol’s implementation.",
+      "language_review": "Both full editions read. Human-visible English term, entry, stock and date spacing corrected while mathematical comparisons remain intact. Direct titles name distributed systems and consistency.",
+      "poster_corrections": [
+        "EN: restore natural spaces in term/index/stock labels while preserving every state, commit distinction and arrow.",
+        "ZH: replace an unsolicited reference to sequential consistency in the CAP footnote with the specific linearizability condition; label the map as a hypothetical deployment."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://raft.github.io/raft.pdf",
+          "checked": "2026-12-07",
+          "supports": "Raft terms, restricted elections, log matching, current-term commitment, read safety and follower catch-up under non-Byzantine assumptions.",
+          "supports_zh": "核对Raft的任期、受限选举、日志匹配、当前任期提交、读取安全和副本追赶；其假设不包含恶意节点。"
+        },
+        {
+          "url": "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf",
+          "checked": "2026-12-07",
+          "supports": "The meanings of atomic consistency, availability and network partition in CAP, and application-specific tradeoffs.",
+          "supports_zh": "核对CAP中的原子／线性一致、可用性和网络分区含义，以及不同应用的取舍。"
+        },
+        {
+          "url": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+          "checked": "2026-12-07",
+          "supports": "Linearizable reads and the explicitly weaker, potentially stale serializable read mode; versioned API semantics.",
+          "supports_zh": "核对线性一致读取与可能返回旧值的较弱读取模式；此资料对应明确版本的API语义。"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/release-notes.html",
+          "checked": "2026-12-07",
+          "supports": "Dated support announcement for intercontinental multi-Region clusters; no inference that the product implements our Raft teaching trace.",
+          "supports_zh": "核对跨洲多区域集群的日期发布条目；不把本课Raft式教学过程说成该产品实现。"
+        }
+      ],
+      "content_sha256": "08bc19230b15381b175a7942aa6a08d293cb51866869ad78691fa6c0e367c709",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/55.png",
+          "prompt_path": "visual-assets/prompts/55-en.txt",
+          "mode": "built-in image_gen",
+          "sha256": "e3c76eb04deb16fe7ec7f1f605936b65363716ddb29bef7a15f9d3ab5fee9ac1",
+          "initial_sha256": "1cfe2c4987c4c850e847559534f095283e16f066eb9274a4c2f9605cf6e1a118",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. All A/B/C initially hold committed entry 1, term 1: stock 1. Partition A | BC leaves A without a majority. B wins term 2 under vote/log rules, then B and C durably hold current-term entry 2: sell if stock is positive. Commit and application make stock 0 and B acknowledges the purchase. A cannot unconditionally promise a fresh linearizable value of 1 for a read that starts after that purchase completed. On healing A learns term 2, steps down, checks the log prefix and catches up without erasing committed history. Fixed three-node membership, durable required protocol state, non-malicious crash/recovery model; selected Raft-style rules, not a full implementation. Majority intersection relies on one vote per term, eligible log freshness, log matching and current-term commitment. Counting an old-term entry’s replicas is insufficient. Fresh reads need a correct authority/commit protocol; lease alternatives require timing assumptions. Eventual convergence alone does not promise bounded freshness. CAP’s tradeoff concerns linearizability and every request completing according to operation semantics at nonfailed nodes during a partition. C is not SQL constraints, A is not monthly uptime or arbitrary error replies, and P is not an optional switch. Catch-up differs from a historical backup, and consensus does not make external payments exactly once. Geographic coordination has communication costs.",
+          "correction_prompt_path": "visual-assets/prompts/55-en-correction.txt"
+        },
+        "zh": {
+          "path": "visual-assets/zh/55.png",
+          "prompt_path": "visual-assets/prompts/55-zh.txt",
+          "mode": "built-in image_gen",
+          "sha256": "1c8f26eb9f334b7a978034a105174bd646e230289ec3db504eb95c8df4adba04",
+          "initial_sha256": "df7f2fadec1ceaa1ba687d3ea649ad2f4b956e675d6c3a87d5e9be3d82f0a359",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. All A/B/C initially hold committed entry 1, term 1: stock 1. Partition A | BC leaves A without a majority. B wins term 2 under vote/log rules, then B and C durably hold current-term entry 2: sell if stock is positive. Commit and application make stock 0 and B acknowledges the purchase. A cannot unconditionally promise a fresh linearizable value of 1 for a read that starts after that purchase completed. On healing A learns term 2, steps down, checks the log prefix and catches up without erasing committed history. Fixed three-node membership, durable required protocol state, non-malicious crash/recovery model; selected Raft-style rules, not a full implementation. Majority intersection relies on one vote per term, eligible log freshness, log matching and current-term commitment. Counting an old-term entry’s replicas is insufficient. Fresh reads need a correct authority/commit protocol; lease alternatives require timing assumptions. Eventual convergence alone does not promise bounded freshness. CAP’s tradeoff concerns linearizability and every request completing according to operation semantics at nonfailed nodes during a partition. C is not SQL constraints, A is not monthly uptime or arbitrary error replies, and P is not an optional switch. Catch-up differs from a historical backup, and consensus does not make external payments exactly once. Geographic coordination has communication costs.",
+          "correction_prompt_path": "visual-assets/prompts/55-zh-correction.txt"
+        }
+      }
+    },
+    {
+      "lesson_id": "56",
+      "unit_id": "T08-L4",
+      "scope_preserved": "SLI/SLO, observability, capacity, elasticity, failure rehearsal, cloud costs and technical debt.",
+      "worked_trace": "Over a synthetic 30-day request window, 100,000 eligible requests include 140 bad and 99,860 good: 99.86% versus a 99.9% target. Allowed bad = 100, spent = 140, remaining = −40 requests. A separate time-based 99.9% goal over 30 days permits 43.2 minutes of bad time; it is not a request-failure conversion. A separate 100-request sample has 95 latencies at 100 ms and five at 1,000 ms: mean 145 ms; nearest-rank p95 100 ms, p99 1,000 ms. At 100 requests/s and 0.020 worker-seconds/request, ideal average occupancy is two busy workers, before headroom.",
+      "assumptions_and_tradeoffs": [
+        "Eligible-request and bad-result conditions, the 30-day window, measurement boundary and missing-data handling are explicit; no traffic does not yield a measured 100% ratio.",
+        "The latency sample is separate from the 100,000-request population; percentile convention is named.",
+        "Worker occupancy is not necessarily CPU time and is not a thread-count recommendation. Bursts, contention, scaling delay, failures and retries need measured margin.",
+        "Telemetry correlation and an AI incident summary do not establish root cause. Recovery checks include data and usable service.",
+        "Cost per successful useful task considers quality, latency, recurring capacity, usage, storage, transfer, telemetry and staff time. No live prices or cloud benchmark are asserted."
+      ],
+      "contemporary_integration": "The assistant’s queue, model workers and dependencies are visible in the request path. AI incident summaries point to evidence for investigation. Capacity, recovery and cost paths connect to the same useful user outcome.",
+      "language_review": "Both editions read. The Chinese headroom takeaway uses natural language; English units, percentile definitions and result spacing checked. No exercises or actual cloud failure test claimed.",
+      "poster_corrections": [
+        "EN: remove invented generated trace timestamps and Observed trace wording, replacing them with a nonnumeric Schematic request trace; change logs/cause wording to events and context.",
+        "ZH: use 请求追踪 and replace a duplicated AI-summary callout with a dependency/deployment check, retaining all numeric examples."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "checked": "2026-12-07",
+          "supports": "User-facing SLI definitions, objectives, measurement windows and the distinction from contractual SLAs.",
+          "supports_zh": "核对面向用户的服务指标、目标、统计窗口，以及与合同型 SLA 的区别。"
+        },
+        {
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+          "checked": "2026-12-07",
+          "supports": "Latency, traffic, errors and saturation; black-box and internal observations answer different questions.",
+          "supports_zh": "核对延迟、流量、错误、饱和度，以及外部体验观测和内部状态观测的区别。"
+        },
+        {
+          "url": "https://sre.google/sre-book/handling-overload/",
+          "checked": "2026-12-07",
+          "supports": "Resource-dependent capacity, bounded admission, graceful degradation and overload behavior.",
+          "supports_zh": "核对由资源需求决定的容量、限制接收量、降级和过载处理。"
+        },
+        {
+          "url": "https://sre.google/sre-book/testing-reliability/",
+          "checked": "2026-12-07",
+          "supports": "Testing and controlled failure observations as evidence about recovery, not proof of universal reliability.",
+          "supports_zh": "核对测试与受控故障观测的用途；恢复证据不等于普遍可靠性证明。"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html",
+          "checked": "2026-12-07",
+          "supports": "Usage and expenditure awareness, cost-efficient resources and ongoing optimization; no current prices adopted.",
+          "supports_zh": "核对使用量、支出、资源选择与持续成本优化；本课不采用实时云价格。"
+        },
+        {
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-observations-preview/",
+          "checked": "2026-12-07",
+          "supports": "Dated vendor preview of grouping telemetry anomalies with dependencies, code and deployment context; no measured savings or detection accuracy inferred.",
+          "supports_zh": "核对厂商将遥测异常与依赖、代码和部署情境结合的预览发布；不推断检测准确率或实测节约。"
+        }
+      ],
+      "content_sha256": "f989d8db4ffcc0da9ce35469a803e77a67c9e905fda6b8252f733c461a686060",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/56.png",
+          "prompt_path": "visual-assets/prompts/56-en.txt",
+          "mode": "built-in image_gen",
+          "sha256": "6d42ce6ff087f1730570880579bf1da919c34d0cb8dfde85c2a8c90bb4adda67",
+          "initial_sha256": "30c83b906c1cbd829313f033b65640fe7c90dc7580ee945665f0073a3a91db16",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. Over a synthetic 30-day request window, 100,000 eligible requests include 140 bad and 99,860 good: 99.86% versus a 99.9% target. Allowed bad = 100, spent = 140, remaining = −40 requests. A separate time-based 99.9% goal over 30 days permits 43.2 minutes of bad time; it is not a request-failure conversion. A separate 100-request sample has 95 latencies at 100 ms and five at 1,000 ms: mean 145 ms; nearest-rank p95 100 ms, p99 1,000 ms. At 100 requests/s and 0.020 worker-seconds/request, ideal average occupancy is two busy workers, before headroom. Eligible-request and bad-result conditions, the 30-day window, measurement boundary and missing-data handling are explicit; no traffic does not yield a measured 100% ratio. The latency sample is separate from the 100,000-request population; percentile convention is named. Worker occupancy is not necessarily CPU time and is not a thread-count recommendation. Bursts, contention, scaling delay, failures and retries need measured margin. Telemetry correlation and an AI incident summary do not establish root cause. Recovery checks include data and usable service. Cost per successful useful task considers quality, latency, recurring capacity, usage, storage, transfer, telemetry and staff time. No live prices or cloud benchmark are asserted.",
+          "correction_prompt_path": "visual-assets/prompts/56-en-correction.txt"
+        },
+        "zh": {
+          "path": "visual-assets/zh/56.png",
+          "prompt_path": "visual-assets/prompts/56-zh.txt",
+          "mode": "built-in image_gen",
+          "sha256": "fd92c612eed45294b1852d4f168bb35d0ac59731d4aa7094f6b90b4850e09012",
+          "initial_sha256": "7cea612dd1723ca5c6695660fc749bc08a7d29470f46d66d26a9e9d1d51a474b",
+          "final_inspected": true,
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "inspection_notes": "Final image visually inspected: direct title, natural text, all quantities and conditions, arrow directions, causal mechanism and integrated AI/work context. Over a synthetic 30-day request window, 100,000 eligible requests include 140 bad and 99,860 good: 99.86% versus a 99.9% target. Allowed bad = 100, spent = 140, remaining = −40 requests. A separate time-based 99.9% goal over 30 days permits 43.2 minutes of bad time; it is not a request-failure conversion. A separate 100-request sample has 95 latencies at 100 ms and five at 1,000 ms: mean 145 ms; nearest-rank p95 100 ms, p99 1,000 ms. At 100 requests/s and 0.020 worker-seconds/request, ideal average occupancy is two busy workers, before headroom. Eligible-request and bad-result conditions, the 30-day window, measurement boundary and missing-data handling are explicit; no traffic does not yield a measured 100% ratio. The latency sample is separate from the 100,000-request population; percentile convention is named. Worker occupancy is not necessarily CPU time and is not a thread-count recommendation. Bursts, contention, scaling delay, failures and retries need measured margin. Telemetry correlation and an AI incident summary do not establish root cause. Recovery checks include data and usable service. Cost per successful useful task considers quality, latency, recurring capacity, usage, storage, transfer, telemetry and staff time. No live prices or cloud benchmark are asserted.",
+          "correction_prompt_path": "visual-assets/prompts/56-zh-correction.txt"
+        }
+      }
+    }
+  ],
+  "limits": "AI-assisted editorial and technical checks only. No independent human expert review, learner study, production container test, real consensus implementation, cloud performance measurement or LLM run is claimed. Poster drawings are schematic, not proportional benchmark plots. The owner handles repository integration, full build/CI and publication.",
+  "completed_at": "2026-12-07",
+  "summary": {
+    "lessons": 4,
+    "bilingual_sections_per_lesson": 6,
+    "primary_sources": 19,
+    "independent_GPT_posters": 8,
+    "all_final_images_inspected": true,
+    "all_dimensions": "1024×1536",
+    "exercises": false,
+    "runtime_or_cloud_benchmark_claimed": false
+  },
+  "automated_checks": [
+    "Original unit mapping, prerequisites, slugs and original-title traceability",
+    "Exact bilingual display titles",
+    "Matching bilingual field/list structure and six sections per edition",
+    "Nineteen primary-source entries with English and Chinese support descriptions",
+    "All eight PNG files1024×1536 with matching final SHA256 and prompt provenance"
+  ]
+}

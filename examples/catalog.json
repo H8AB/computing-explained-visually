@@ -34,5 +34,23 @@
     "entrypoint": "check.py",
     "en": "Fictional identities are preset to check order access and redacted logs. The example restores actual temporary files and checks them against a separately trusted digest; it does not implement login.",
     "zh": "用虚构身份核对订单访问权限与日志脱敏，并实际从备份恢复临时文件。身份由示例预设，未实现登录认证；完整性校验使用单独保管的可信摘要。"
+  },
+  "52": {
+    "folder": "planning-tradeoffs",
+    "entrypoint": "optimize.py",
+    "en": "A complete 0/1 task-selection example compares ratio-based greedy selection, dynamic programming and independent subset enumeration. Fixed-seed small cases check the implementation; no AI model or real scheduler runs.",
+    "zh": "在50分钟预算内选任务，实际比较贪心、动态规划与独立子集枚举。固定种子小实例核对实现，不调用AI模型，也不代表真实排班测评。"
+  },
+  "53": {
+    "folder": "system-metrics",
+    "entrypoint": "metrics.py",
+    "en": "Reproduce ideal compute/bandwidth bounds, Amdahl speedup and packed weight sizes using explicit hypothetical inputs. These are calculations, not hardware benchmarks.",
+    "zh": "用明确假设复算计算与带宽下限、Amdahl加速比和紧密打包的权重容量；这些是算术结果，不是硬件跑分。"
+  },
+  "56": {
+    "folder": "system-metrics",
+    "entrypoint": "metrics.py",
+    "en": "The same calculator reproduces request error budgets, nearest-rank latency percentiles and ideal worker occupancy. It separates no traffic, request/time SLIs and real capacity limits.",
+    "zh": "同一计算程序还复算错误预算、最近秩延迟百分位和理想工作者占用量，区分无流量、请求与时间指标，以及真实容量所需的余量。"
   }
 }

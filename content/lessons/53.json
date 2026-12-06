@@ -1,0 +1,342 @@
+{
+  "id": "53",
+  "slug": "compute-is-not-application-speed",
+  "track": "T04",
+  "level": "L4",
+  "prerequisites": [
+    "41"
+  ],
+  "unit_id": "T04-L4",
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "minutes": 18,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Williams, Waterman and Patterson — Roofline, UCB/EECS-2008-134",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/Archive/EECS-2008-134.pdf",
+      "supports": "The performance bound combining operation rate, traffic at a specified memory boundary and operational intensity. Our values are synthetic.",
+      "supports_zh": "核对计算峰值、指定内存层级的数据流量与运算强度共同构成的性能上限；本课数值为假设。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Cornell Virtual Workshop — Amdahl’s Law",
+      "url": "https://cvw.cac.cornell.edu/parallel/efficiency/amdahls-law",
+      "supports": "Fixed-workload serial and parallel fractions, speedup and its serial limit.",
+      "supports_zh": "核对固定工作量下串行部分、可并行部分、加速比及其极限。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "NVIDIA TensorRT 10.x archived documentation — Working with Quantized Types",
+      "url": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
+      "supports": "Quantization scales, rounding, clipping and weight-only quantization concepts; archival reference, not current compatibility advice.",
+      "supports_zh": "核对量化缩放、舍入、截断及仅权重量化的概念；这是历史版本资料，不用于推荐当前兼容配置。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "NVIDIA — Five Ways Co-Design Maximizes the Value of Every Byte, November 5, 2026",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "supports": "Dated vendor account of coordinating GPU/CPU memory, storage, context reuse and serving software; no advertised speedup adopted.",
+      "supports_zh": "核对厂商在2026年11月介绍的 GPU/CPU 内存、存储、上下文复用与服务软件协同设计；不采用其宣传加速倍数。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Compute performance and hardware bottlenecks",
+    "dek": "Follow the work and the bytes before comparing peak operation rates.",
+    "scenario": "A knowledge assistant shares an accelerator with photo processing. A larger compute specification looks attractive, but the application also moves weights, waits for data and executes serial work.",
+    "sections": [
+      {
+        "heading": "Define what “faster” measures",
+        "paragraphs": [
+          "Latency is the elapsed time for one request; throughput is completed work per unit time. Batching may reuse model weights and increase throughput while an individual request waits longer. Peak FLOP/s counts floating-point operations per second under specified precision and execution conditions, not complete answers per second. An instruction, an operation and a useful task are different units; some specifications count a fused multiply-add as two operations.",
+          "Our hypothetical accelerator can sustain up to 10 TFLOP/s for the chosen operations, with a 100 GB/s memory link. One fixed kernel needs 100 GFLOP and transfers 20 GB across that link after any cache reuse. Decimal prefixes mean G=10^9 and T=10^12. These are teaching inputs, not measurements or specifications of a named product."
+        ]
+      },
+      {
+        "heading": "Calculate both limits, then combine them",
+        "paragraphs": [
+          "Computing needs at least 100 GFLOP / 10,000 GFLOP/s = 0.01 s. Moving data needs at least 20 GB / 100 GB/s = 0.20 s. With ideal full overlap, elapsed time is at least max(0.01,0.20)=0.20 s; this is a lower bound, not a predicted runtime. Without overlap, those two stages alone need at least 0.21 s. Launch, synchronization and other work can add time.",
+          "Operational intensity here is work divided by bytes crossing the stated memory boundary: 100 GFLOP / 20 GB = 5 FLOP/byte. The bandwidth supports at most 100 GB/s × 5 FLOP/byte = 500 GFLOP/s, below the 10 TFLOP/s compute ceiling. The roofline bound is min(compute ceiling, bandwidth × intensity). Doubling compute alone leaves this bandwidth ceiling unchanged. Cache blocking or weight reuse can reduce traffic, but intensity must then be recalculated for that boundary."
+        ]
+      },
+      {
+        "heading": "Parallel work still waits for serial work",
+        "paragraphs": [
+          "Normalize a fixed job’s single-processor time to 1. Suppose 0.20 must run serially and 0.80 divides perfectly across four equal processors. Its ideal time becomes 0.20 + 0.80/4 = 0.40, so speedup is 1/0.40 = 2.5×. Parallel efficiency is speedup/processor count = 62.5%, even before additional overhead. With arbitrarily many processors, the time cannot fall below 0.20 and speedup cannot exceed 5× in this model.",
+          "Amdahl’s law fixes the total work and assumes the serial fraction does not improve. Uneven tasks, communication and barriers can reduce gains further. Growing the batch or changing the algorithm changes the question. A photo import that spends time decoding files and a model pipeline waiting for an external tool will not become four times faster merely because one compute stage has four workers."
+        ]
+      },
+      {
+        "heading": "Lower precision changes storage and numerical error",
+        "paragraphs": [
+          "One billion weights at FP16 use 1,000,000,000 × 16/8 = 2 GB. Packed INT4 uses 0.5 GB, placing two four-bit weights in each byte. Both figures count weights only: scales, zero points where used, activations, attention KV cache and runtime workspace are additional. A fourfold weight reduction is not automatically a fourfold reduction in total memory or latency.",
+          "A toy signed quantizer uses q=clip(round(w/0.1),−8,7), then reconstructs ŵ=0.1q. For w=0.26, q=3 and ŵ=0.30: error +0.04. For w=0.80, clipping gives q=7 and ŵ=0.70: error −0.10. Real formats choose scales and granularity differently. Smaller representations can reduce traffic, but decoding cost, kernel support and accumulated model error still matter. Evaluate representative tasks and harmful failures, not just weight size."
+        ]
+      },
+      {
+        "heading": "Connect hardware design to current AI workloads",
+        "paragraphs": [
+          "An AI request moves through context retrieval, model execution and tool calls. Reusing context or batching requests changes data movement; a larger context can expand KV-cache storage. Moving data from accelerator memory to CPU memory or storage trades scarce capacity for transfer and scheduling costs. Identify the bottleneck separately for each phase before choosing more hardware, less precision or a different serving policy.",
+          "NVIDIA’s November 5, 2026 vendor report describes coordinated memory, storage and serving design. It motivates following bytes across the stack; it does not establish a universal product ranking. Our example neither runs that stack nor adopts its speedup claims. Read the dated evidence and limits alongside the durable model."
+        ]
+      },
+      {
+        "heading": "Use reproducible arithmetic as a starting point",
+        "paragraphs": [
+          "examples/system-metrics/metrics.py reproduces the time floors, intensity, Amdahl bound and weight sizes with explicit inputs. Its expected output and maintainer tests check calculations, not hardware speed. To evaluate a real change, hold useful work and quality constant, record precision, shapes, batch size and traffic boundary, warm-up policy, repeated timings and the full request path.",
+          "A successful optimization can move the bottleneck: reducing memory traffic may expose compute limits; accelerating a kernel may expose serial parsing. Report both latency and throughput, memory and energy or cost when relevant, and quality after quantization. A faster inner loop is valuable only to the extent that it improves the intended application outcome."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "Work, bytes and serial time",
+      "nodes": [
+        {
+          "label": "AI request",
+          "detail": "Retrieval, model execution and tools have different limits"
+        },
+        {
+          "label": "Memory traffic",
+          "detail": "20 GB at 100 GB/s → at least 0.20 s"
+        },
+        {
+          "label": "Compute",
+          "detail": "100 GFLOP at 10 TFLOP/s → at least 0.01 s"
+        },
+        {
+          "label": "Combined bound",
+          "detail": "Ideal overlap: at least 0.20 s; intensity 5 FLOP/byte"
+        },
+        {
+          "label": "Parallelism and precision",
+          "detail": "Serial work remains; smaller weights introduce numerical error"
+        }
+      ],
+      "caption": "A hypothetical AI kernel is bandwidth-bound. The illustrated bounds are not measured runtime; Amdahl and quantization explain two additional limits.",
+      "alt": "A hypothetical AI kernel is bandwidth-bound. The illustrated bounds are not measured runtime; Amdahl and quantization explain two additional limits."
+    },
+    "walkthrough": [
+      {
+        "title": "Count work and traffic",
+        "text": "State the operation format and the exact memory boundary before using a peak rate."
+      },
+      {
+        "title": "Take the slower resource bound",
+        "text": "Ideal overlap gives max(0.01,0.20)=0.20 s and a 500 GFLOP/s bandwidth ceiling."
+      },
+      {
+        "title": "Keep the serial fraction",
+        "text": "80% perfect parallel work on four processors yields 2.5× for the fixed job."
+      },
+      {
+        "title": "Check quality separately",
+        "text": "FP16 2 GB versus packed INT4 0.5 GB counts weights only, while rounding and clipping change values."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "10 TFLOP/s means 10 trillion complete tasks per second.",
+        "correction": "It counts specified arithmetic operations, not complete application requests."
+      },
+      {
+        "claim": "Four times smaller weights guarantee four times faster answers.",
+        "correction": "Other memory, serial work, transfers and quantization overhead remain; numerical quality also needs evaluation."
+      }
+    ],
+    "industry": {
+      "title": "Buy or optimize the constrained resource",
+      "body": "Memory bandwidth, software reuse, serial work and numerical requirements can determine application speed before the advertised compute ceiling does."
+    },
+    "ai": {
+      "title": "Follow context and weights through the system",
+      "body": "Current AI-serving designs distribute state across memory and storage. Capacity savings, transfer latency, concurrency and answer quality need separate evidence."
+    },
+    "takeaways": [
+      "A bound explains a limit; it does not predict an observed runtime.",
+      "Fix workload, units and assumptions before comparing hardware.",
+      "Measure end-to-end benefit and evaluate numerical quality after changing precision."
+    ],
+    "glossary": [
+      {
+        "term": "Operational intensity",
+        "definition": "Useful operations per byte crossing a specified memory boundary."
+      },
+      {
+        "term": "Bandwidth-bound",
+        "definition": "Data transfer limits the modeled rate before the compute ceiling is reached."
+      },
+      {
+        "term": "Amdahl’s law",
+        "definition": "For fixed work, speedup is bounded by the part that does not improve."
+      },
+      {
+        "term": "Parallel efficiency",
+        "definition": "Speedup divided by the number of processors used."
+      },
+      {
+        "term": "Quantization",
+        "definition": "Mapping values to a smaller set of representable values, introducing rounding or clipping error."
+      },
+      {
+        "term": "KV cache",
+        "definition": "Stored attention keys and values reused during model generation; separate from model weights."
+      }
+    ]
+  },
+  "zh": {
+    "title": "计算性能与硬件瓶颈",
+    "dek": "先跟踪要做的工作和要搬的数据，再比较峰值算力。",
+    "scenario": "知识助手与照片处理共享一台加速器。峰值算力更大的设备很诱人，但应用还要搬权重、等数据，并完成无法同时执行的步骤。",
+    "sections": [
+      {
+        "heading": "先说清楚“快”指什么",
+        "paragraphs": [
+          "延迟是一个请求从开始到结束的时间，吞吐量是单位时间完成的工作。批处理可让多个请求复用权重、提高吞吐，却可能让单个请求等待更久。FLOP/s 统计特定精度和执行条件下每秒完成的浮点运算，不是每秒回答数；一条指令、一次运算和一个有用任务也不是同一单位。有些规格把一次融合乘加计作两次运算。",
+          "假设加速器对本课运算的计算上限为10 TFLOP/s，指定内存链路带宽为100 GB/s。一个固定计算任务需要100 GFLOP，并在缓存复用之后仍有20 GB 数据跨过这条链路。这里 G=10^9、T=10^12，GB 使用十进制；这些都是教学假设，不是具名产品的规格或实测。"
+        ]
+      },
+      {
+        "heading": "分别算计算与传输下限",
+        "paragraphs": [
+          "计算至少需要100 GFLOP÷10,000 GFLOP/s=0.01秒，传输至少需要20 GB÷100 GB/s=0.20秒。若能完全重叠，两者共同给出的时间下限为 max(0.01,0.20)=0.20秒；它不是实际运行时间预测。若完全不能重叠，仅这两段就至少要0.21秒，启动、同步和其他步骤还可能增加时间。",
+          "此处运算强度是工作量除以跨指定内存边界的字节数：100 GFLOP÷20 GB=5 FLOP/字节。带宽因此最多支撑100 GB/s×5 FLOP/字节=500 GFLOP/s，低于10 TFLOP/s 计算上限。Roofline 模型取“计算上限”与“带宽×运算强度”中的较小值。只把算力翻倍不会改变这里的带宽上限；分块复用数据、复用权重等方法若减少流量，就要重新计算该边界的运算强度。"
+        ]
+      },
+      {
+        "heading": "并行部分仍要等串行部分",
+        "paragraphs": [
+          "把固定任务在单处理器上的时间归一为1，假设其中0.20必须串行，0.80可在四个同等处理器间完美平分。理想时间变成0.20+0.80÷4=0.40，加速比为1÷0.40=2.5倍，并行效率为2.5÷4=62.5%。即使处理器无限多，时间也不能低于0.20，这个模型的加速极限为5倍。",
+          "Amdahl 定律固定总工作量，并假定串行部分没有改善。任务不均、通信和同步屏障还会削弱收益。增加批量或换算法是在改变问题；照片导入的文件解码、模型工作流等待外部工具，都不会只因某个计算阶段有四名工作者而整体快四倍。"
+        ]
+      },
+      {
+        "heading": "低精度同时改变容量和数值误差",
+        "paragraphs": [
+          "十亿个权重使用 FP16 时占1,000,000,000×16÷8=2 GB；紧密打包的 INT4 每字节放两个四比特权重，占0.5 GB。两者只算权重，不含缩放系数、可能使用的零点、激活、注意力 KV 缓存和运行工作区。权重缩小四倍，不代表总内存或延迟必然缩小四倍。",
+          "一个有符号量化玩具规则是 q=clip(round(w÷0.1),−8,7)，重建值为0.1q。w=0.26 时得到 q=3、重建0.30，误差为+0.04；w=0.80 时截断到 q=7、重建0.70，误差为−0.10。真实格式的缩放与分组方法可能不同。表示变小能减少流量，但解码开销、硬件算子支持和模型误差仍需考虑；要评估代表性任务与有害失败，不能只看权重大小。"
+        ]
+      },
+      {
+        "heading": "把当代 AI 工作负载放回硬件机制",
+        "paragraphs": [
+          "一个 AI 请求会经历检索上下文、运行模型和调用工具。上下文复用或批处理会改变数据流量；更长上下文可能增加 KV 缓存。把状态从加速器内存移到 CPU 内存或存储，能缓解容量压力，也带来传输与调度代价。应逐阶段确认瓶颈，再决定增加硬件、降低精度还是调整服务方式。",
+          "NVIDIA 在2026年11月5日的厂商报告中介绍了内存、存储与服务软件的协同设计。它说明跟踪整个栈的数据移动很有必要，但不构成普遍产品排名。本课没有运行该软件栈，也不采用宣传加速倍数；日期、原始资料和证据边界见来源。"
+        ]
+      },
+      {
+        "heading": "用可复算数字作为实测起点",
+        "paragraphs": [
+          "examples/system-metrics/metrics.py 根据明确输入复算时间下限、运算强度、Amdahl 上限与权重容量。期望输出和维护测试检查算术，不测硬件速度。评估实际改动时，应固定有用工作量与质量，记录精度、输入形状、批量、流量边界、预热方式、重复计时和完整请求路径。",
+          "优化会移动瓶颈：减少流量后可能转为计算受限，加速核心计算后可能暴露串行解析。应结合需求报告延迟、吞吐、内存，以及能耗或成本，并检查量化后的质量。内部循环变快，只有改善目标应用结果的那部分才是用户真正得到的收益。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "工作量、数据移动与串行时间",
+      "nodes": [
+        {
+          "label": "AI 请求",
+          "detail": "检索、模型执行与工具等待各有约束"
+        },
+        {
+          "label": "内存传输",
+          "detail": "20 GB、100 GB/s → 至少0.20秒"
+        },
+        {
+          "label": "计算",
+          "detail": "100 GFLOP、10 TFLOP/s → 至少0.01秒"
+        },
+        {
+          "label": "组合下限",
+          "detail": "理想重叠至少0.20秒；运算强度5 FLOP/字节"
+        },
+        {
+          "label": "并行与精度",
+          "detail": "串行工作仍存在；权重变小也引入数值误差"
+        }
+      ],
+      "caption": "一个假设 AI 计算任务受带宽限制。图中的下限不是实测时间；Amdahl 与量化进一步说明并行和精度的边界。",
+      "alt": "一个假设 AI 计算任务受带宽限制。图中的下限不是实测时间；Amdahl 与量化进一步说明并行和精度的边界。"
+    },
+    "walkthrough": [
+      {
+        "title": "清点工作与流量",
+        "text": "先明确运算格式，以及究竟跨哪一层内存边界搬数据。"
+      },
+      {
+        "title": "找更慢的资源约束",
+        "text": "理想重叠下 max(0.01,0.20)=0.20秒，带宽支撑上限为500 GFLOP/s。"
+      },
+      {
+        "title": "保留串行部分",
+        "text": "80%可完美并行、四个处理器，对固定任务只能得到2.5倍。"
+      },
+      {
+        "title": "另行核对质量",
+        "text": "FP16的2 GB与紧密INT4的0.5 GB只算权重；舍入和截断会改变数值。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "10 TFLOP/s 就是每秒完成十万亿个任务。",
+        "correction": "它统计特定算术运算，不统计完整应用请求。"
+      },
+      {
+        "claim": "权重缩小四倍，回答就一定快四倍。",
+        "correction": "其他内存、串行步骤、传输和量化开销仍存在，数值质量也需评估。"
+      }
+    ],
+    "industry": {
+      "title": "优化真正受限的资源",
+      "body": "内存带宽、软件复用、串行工作与数值要求，可能在达到宣传峰值之前就决定应用速度。"
+    },
+    "ai": {
+      "title": "跟踪上下文与权重经过的路径",
+      "body": "当代 AI 服务在内存和存储之间安排状态；容量、传输延迟、并发和回答质量需要分别取证。"
+    },
+    "takeaways": [
+      "下限解释约束，不等于预测实测时间。",
+      "比较硬件之前，固定工作量、单位与假设。",
+      "改变精度后，同时核对端到端收益和数值质量。"
+    ],
+    "glossary": [
+      {
+        "term": "运算强度",
+        "definition": "跨指定内存边界，每字节数据所对应的有用运算数。"
+      },
+      {
+        "term": "带宽受限",
+        "definition": "在模型中，数据传输比计算峰值更早限制处理速度。"
+      },
+      {
+        "term": "Amdahl 定律",
+        "definition": "固定工作量中，未被改善的部分会限制总体加速。"
+      },
+      {
+        "term": "并行效率",
+        "definition": "加速比除以使用的处理器数量。"
+      },
+      {
+        "term": "量化",
+        "definition": "把数值映射到更小的可表示集合，可能引入舍入或截断误差。"
+      },
+      {
+        "term": "KV 缓存",
+        "definition": "模型生成时复用的注意力键和值，与模型权重分别占内存。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "compute-and-bottlenecks"
+  ],
+  "original_title_zh": "算力为什么不等于实际速度",
+  "original_title_en": "Why peak compute is not actual speed",
+  "poster_revision": "0.5.0"
+}

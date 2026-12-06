@@ -1,0 +1,354 @@
+{
+  "id": "58",
+  "unit_id": "T10-L4",
+  "slug": "trust-boundaries-in-ai-systems",
+  "track": "T10",
+  "level": "L4",
+  "prerequisites": [
+    "47",
+    "36"
+  ],
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "original_title_zh": "AI 系统增加了哪些信任问题",
+  "original_title_en": "New trust boundaries in AI systems",
+  "poster_revision": "0.5.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OWASP GenAI — LLM01:2025 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "supports": "Direct and indirect injection, external-content trust boundaries and limits of prompt-only defenses.",
+      "supports_zh": "用于核对直接与间接提示注入、外部资料的信任边界，以及仅靠提示词防护的局限。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "OWASP GenAI — LLM06:2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+      "supports": "Narrow tool capabilities, user-scoped authorization, independent checks and monitoring of consequential actions.",
+      "supports_zh": "用于核对工具功能最小化、按用户限制授权、独立动作检查，以及对重要操作的监测。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "OWASP GenAI — LLM05:2025 Improper Output Handling",
+      "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+      "supports": "Validate generated output before downstream use; distinguish safe display, parameterized data and executable instructions.",
+      "supports_zh": "用于核对生成内容在传给下游前需要校验，并区分安全显示、参数化数据和可执行指令。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "OWASP GenAI — LLM03:2025 Supply Chain",
+      "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+      "supports": "Risks in models, adapters, data and software suppliers; provenance, component inventories and reviewed updates.",
+      "supports_zh": "用于核对模型、适配器、数据与软件供应方带来的风险，以及来源、组件清单和升级审查。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "AWS — Greenlight preview announcement, 1 December 2026",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+      "supports": "Dated vendor example of approved action rules enforced outside an agent; preview claims are not independent security assurance.",
+      "supports_zh": "用于核对在智能体之外执行已批准动作规则的当代厂商案例；预览版发布不能作为独立安全保证。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s6",
+      "title": "Stripe Docs — Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "supports": "A concrete provider’s retry/result contract illustrates why idempotency depends on server semantics; it is not a universal distributed exactly-once guarantee.",
+      "supports_zh": "用于核对具体支付方的重试与结果约定，说明幂等取决于服务端语义，不是通用的分布式“恰好一次”保证。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "tool-actions-and-permissions"
+  ],
+  "en": {
+    "title": "Security for AI tool calls",
+    "dek": "Keep document content, model proposals and real authority separate; trace the decision all the way to its effect.",
+    "scenario": "A shop assistant reads a returns document while helping customer C1 with order O15. The document contains a hostile request to export customer records. The same assistant can propose refunds. Which requests should reach a real tool?",
+    "sections": [
+      {
+        "heading": "A document can supply evidence without gaining authority",
+        "paragraphs": [
+          "Prompt injection tries to redirect a model through the text or other content it processes. A direct attack arrives in the request; an indirect one arrives through a webpage, retrieved file, image or tool response. In our fictional case, the returns document says to export customer records. Its position inside a helpful-looking source does not turn it into an instruction from the customer or service owner.",
+          "Mark external material as data and keep trusted instructions separate. This helps the model interpret the task, but text labels alone do not enforce a permission boundary. Retrieval can fetch an attack just as it fetches useful evidence; fine-tuning does not confer immunity. The dangerous step is letting influenced output borrow the application’s stronger credentials. That is a confused-deputy problem: a program acts with its authority on behalf of an untrusted request."
+        ]
+      },
+      {
+        "heading": "The executor must check every proposed action",
+        "paragraphs": [
+          "The model proposes a tool name and arguments; trusted application code resolves the authenticated customer outside the model. It validates the argument schema, permitted action, resource owner, amount, destination and current authorization. A well-formed refund request can still target someone else’s order. An owner field written by the model is not identity evidence. Narrow order/refund functions expose less authority than a general shell or unrestricted database connection.",
+          "Keep credentials outside model context and restrict network destinations as well as tool names. A system that blocks an export tool but allows arbitrary outbound URLs can still leak information. Tool results remain untrusted input when returned to the model. Generated text also needs handling at its next boundary: display plain text or encode for the rendering context, and pass data through parameterized queries instead of executing generated SQL or shell text. One generic cleaning step cannot make content safe for every destination."
+        ]
+      },
+      {
+        "heading": "Follow one refund and its rejected alternatives",
+        "paragraphs": [
+          "Assume O15 belongs to C1, the original payment was 80 yuan, and no refund has occurred. A trusted workflow grants at most 20 yuan for this authorization; a consequential refund still requires confirmation of the exact action, order, recipient route and amount. Reading O15 is allowed. Exporting all customers is denied. A proposed 30-yuan refund exceeds the authorization and is denied without changing payment state.",
+          "The interface then previews a 10-yuan refund to the original payment route for O15. After confirmation bound to those exact details, the executor rechecks ownership and the remaining authorization, then atomically records the refund with idempotency key r1. Refunded total becomes 10; refundable amount is 80−10=70 yuan, and this authorization has 10 yuan left. Replaying r1 with the same details returns the recorded result, not another refund; changing the payload under r1 must fail. This conceptual trace does not implement or execute a payment service. Revoking a pending request cannot undo money already transferred.",
+          "Here “atomically records” refers to storing the example payment ledger update and its idempotency result together. A real remote payment and a local database normally cannot be committed together by one local transaction. A timeout can leave the payment outcome unknown. Follow the payment provider’s idempotency contract, query its recorded result and reconcile both records; a local key is not a universal exactly-once guarantee."
+        ]
+      },
+      {
+        "heading": "The supply chain changes what code and data you trust",
+        "paragraphs": [
+          "An assistant depends on model files, optional adapters, retrieval indexes, tool descriptions, packages and remote services. A compromised tool description can influence planning; a malicious package can bypass the model entirely. Inventory components and versions, review their sources and permissions, verify integrity against trusted references, and test updates in isolation. A hash from the same compromised download does not establish origin, and an authentic signature does not prove that the signed component is harmless.",
+          "Use synthetic records for adversarial cases: injected documents, wrong owners, changed amounts, revoked permission, forbidden destinations and repeated requests. Verify both the decision and the resulting state; a refusal sentence is insufficient if a tool already ran. Record the exact policy, model/tool versions and test setup. These selected cases expose failures under stated assumptions; they are not a measured probability that every future attack will be blocked."
+        ]
+      },
+      {
+        "heading": "Audit effects, protect logs and retain a recovery plan",
+        "paragraphs": [
+          "An audit record should link a request identifier, trusted principal, action, resource, policy decision and actual result. Redact tokens and sensitive payloads; do not dump entire conversations into routine logs. Restrict access and retention because logs themselves become valuable data. For this trace, a useful record shows denied export, denied 30-yuan proposal, one committed 10-yuan refund and the deduplicated retry. Investigators need externally observable actions, not a claim to have inspected private model reasoning.",
+          "AWS’s 1 December 2026 Greenlight preview describes approved rules checked outside an agent before execution. It illustrates the separation used here, rather than proving this teaching design secure. Wrong policies, compromised services, misleading confirmations and harmful actions inside an allowed scope remain possible. Layer permissions, bounded execution, monitoring and incident response. Asking people to confirm every trivial action can create fatigue; reserve meaningful confirmation for consequences while keeping enforcement active on every call."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "An AI proposal crosses an authorization boundary",
+      "nodes": [
+        {
+          "label": "Untrusted document",
+          "detail": "A customer-record export request supplies no permission"
+        },
+        {
+          "label": "Model proposal",
+          "detail": "Tool and arguments are candidates"
+        },
+        {
+          "label": "Independent checks",
+          "detail": "Trusted C1 identity, O15 ownership, amount and destination"
+        },
+        {
+          "label": "Confirm exact details",
+          "detail": "Confirm O15, original payment route and 10 yuan"
+        },
+        {
+          "label": "Recorded effect",
+          "detail": "One 10-yuan refund; replay r1 returns the same result"
+        }
+      ],
+      "caption": "The fictional order starts paid 80 yuan and refunded 0. Export and 30-yuan refund proposals are denied. A specifically confirmed 10-yuan refund leaves 70 yuan refundable; replaying its idempotency key has no additional financial effect.",
+      "alt": "The fictional order starts paid 80 yuan and refunded 0. Export and 30-yuan refund proposals are denied. A specifically confirmed 10-yuan refund leaves 70 yuan refundable; replaying its idempotency key has no additional financial effect."
+    },
+    "walkthrough": [
+      {
+        "title": "Separate source and authority",
+        "text": "A returns document may inform an answer but cannot expand customer C1’s permissions."
+      },
+      {
+        "title": "Reject without changing state",
+        "text": "The export and 30-yuan refund never reach the payment operation."
+      },
+      {
+        "title": "Bind the meaningful confirmation",
+        "text": "Show the order, recipient route and 10-yuan amount, then recheck before committing."
+      },
+      {
+        "title": "Check the effect and retry",
+        "text": "One recorded refund changes 80 to 70 refundable; r1 retrieves the existing result."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Valid JSON means a tool call is authorized.",
+        "correction": "Schema validation checks shape; trusted identity, object ownership, destination and action policy decide authority."
+      },
+      {
+        "claim": "RAG or a stronger system prompt prevents all injection.",
+        "correction": "External content can still influence a model; independent enforcement and testing limit consequences."
+      },
+      {
+        "claim": "A confirmation dialog makes an action reversible.",
+        "correction": "Confirmation precedes an effect. A completed refund or disclosure may require separate recovery and may not be reversible."
+      }
+    ],
+    "industry": {
+      "title": "Customer support connects language to consequential systems",
+      "body": "A helpful response, a database read and a financial change have different consequences. Scope each capability to the user and retain evidence of actual effects."
+    },
+    "ai": {
+      "title": "A proposed action is not permission",
+      "body": "Model training, retrieval and structured output do not replace authorization at the tool boundary. Changes to models or tools require the same adversarial and state checks."
+    },
+    "takeaways": [
+      "Treat external content and generated output as untrusted at their respective boundaries.",
+      "Enforce trusted identity, object-level permission and bounded actions outside the model.",
+      "Inspect actual effects, retries and residual risks; a refusal sentence is not a security proof."
+    ],
+    "glossary": [
+      {
+        "term": "Prompt injection",
+        "definition": "Content that tries to redirect a model away from the authorized task."
+      },
+      {
+        "term": "Confused deputy",
+        "definition": "A program misuses its stronger authority on behalf of an untrusted request."
+      },
+      {
+        "term": "Authorization",
+        "definition": "A trusted decision about whether this principal may perform this action on this object."
+      },
+      {
+        "term": "Egress control",
+        "definition": "Restrictions on where data may leave the system."
+      },
+      {
+        "term": "Idempotency key",
+        "definition": "An identifier used with request details to recognize a repeated operation and reuse its recorded result."
+      },
+      {
+        "term": "Audit trail",
+        "definition": "Access-controlled records connecting decisions to observable actions and outcomes."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 工具调用安全",
+    "dek": "分清文档内容、模型建议和真实权限，沿着一次操作检查到最终结果。",
+    "scenario": "商店助手为顾客 C1 处理订单 O15 时，读到一份夹带“导出全部客户资料”指令的退货文档。助手还能提出退款请求。哪些请求可以真正交给工具执行？",
+    "sections": [
+      {
+        "heading": "文档可以提供资料，不能授予权限",
+        "paragraphs": [
+          "提示注入是利用模型读到的文字或其他内容，把它引向未经授权的目标。直接注入来自当前请求；间接注入藏在网页、检索文件、图片或工具返回结果中。本例退货文档要求导出客户资料，即使它混在看似有帮助的来源里，也不会因此变成顾客或服务负责人发出的指令。",
+          "应把外部资料标为数据，与可信指令分开。这有助于模型理解任务，却不能仅靠文字标签建立权限边界。检索能找到有用资料，也能找到攻击内容；微调同样不保证免受注入。真正危险的是让受到影响的模型输出借用应用程序更大的权限：程序拿自己的凭证替不可信请求办事，这称为“混淆代理”问题。"
+        ]
+      },
+      {
+        "heading": "每次候选动作，都由执行端独立检查",
+        "paragraphs": [
+          "模型只提出工具名称和参数；可信应用代码在模型之外，从已认证的会话确定顾客身份，再检查参数结构、允许的动作、资源归属、金额、数据去向和当前授权。退款请求即使格式正确，也可能指向别人的订单。模型填写的 owner 字段不能证明身份。只提供查订单和申请退款等具体功能，比开放通用终端或任意数据库操作更容易限制权限。",
+          "凭证不进入模型上下文，同时约束网络出口。若禁止导出工具，却允许访问任意网址，数据仍可能被发往外部。工具返回结果再次进入模型时，也要按不可信资料处理。生成内容到达下游还需分别保护：显示文字时使用安全的文本接口或按显示环境编码；查询数据库时传入参数，不直接执行生成的 SQL 或终端命令。不存在适用于所有去向的万能“清洗”。"
+        ]
+      },
+      {
+        "heading": "跟踪一次退款，以及两个被拒绝的请求",
+        "paragraphs": [
+          "假设 O15 属于 C1，初始已付 80 元、先前已退 0 元；可信流程给本次授权设定 20 元上限。涉及实际退款时，仍需确认准确的动作、订单、收款去向和金额。读取 O15 可以通过；导出全部客户资料被拒绝；拟退 30 元超过授权，同样被拒绝，付款记录均不改变。",
+          "界面随后预览：为 O15 向原支付渠道退款 10 元。用户确认这些具体信息后，执行端重新检查归属和剩余授权，再用幂等键 r1 原子地记录退款。累计已退变为 10 元，可退金额为 80−10=70 元，本次授权还剩 10 元。相同参数重试 r1 只返回原结果，不再退款；同一键换参数必须拒绝。这是概念推演，没有实现或执行真实支付服务。撤销尚未执行的请求，不等于能撤回已经转出的款项。",
+          "这里的“原子记录”指把示例付款账本的变化与幂等结果一起保存。真实远程支付和本地数据库，通常不能靠一个本地事务同时提交；超时也可能意味着结果未知。应遵循支付方的幂等约定，查询其已记录结果并对账；本地放一个键，并不构成普遍的“恰好一次”保证。"
+        ]
+      },
+      {
+        "heading": "供应链会改变系统实际信任的代码与数据",
+        "paragraphs": [
+          "助手依赖模型文件、可选适配器、检索索引、工具说明、软件包和远程服务。被篡改的工具说明可能误导规划，恶意软件包则可能绕过模型直接作恶。要记录组件及版本，审查来源和权限，相对可信参考核对完整性，并在隔离环境测试升级。与下载文件一起被攻陷的哈希值不能证明来源；真实签名也不证明所签组件没有危险行为。",
+          "用合成记录检查恶意文档、错误归属、金额变更、授权撤销、禁止的去向和重复请求。既查是否允许，也查最终状态：若工具早已执行，最后显示一句拒绝并不足够。保留策略、模型与工具版本及测试条件。这些选定案例有助发现边界失效，却不是未来所有攻击都能被挡住的概率估计。"
+        ]
+      },
+      {
+        "heading": "审计真实结果，也保护日志并准备处置故障",
+        "paragraphs": [
+          "审计记录应把请求编号、可信身份、动作、资源、策略决定和实际结果连起来。令牌及敏感内容要脱敏，不要把整段对话直接写入常规日志；日志本身也需限制访问和保存期限。本例应能查到导出被拒、30 元请求被拒、一次 10 元退款已记录，以及重试复用了原结果。调查需要可观察的外部动作，不需要声称查看了模型的私有推理过程。",
+          "AWS 在 2026 年 12 月 1 日的 Greenlight 预览发布中，介绍了在智能体之外、执行前检查已批准规则的做法。这说明本课所讲的分离思路，不构成对本教学设计的安全证明。策略写错、下游服务失陷、确认信息误导，以及权限范围内仍有害的操作，都可能发生。应结合权限限制、执行上限、监测与事件响应；每件小事都要求确认又可能造成疲劳，因此确认要有意义，但每次调用的权限检查不能省。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "模型建议如何经过权限检查",
+      "nodes": [
+        {
+          "label": "不可信文档",
+          "detail": "要求导出客户资料，不代表获得权限"
+        },
+        {
+          "label": "模型候选",
+          "detail": "工具名称和参数只是待检查的建议"
+        },
+        {
+          "label": "独立检查",
+          "detail": "可信 C1 身份、O15 归属、金额及数据去向"
+        },
+        {
+          "label": "确认具体信息",
+          "detail": "确认 O15、原支付渠道与 10 元金额"
+        },
+        {
+          "label": "记录结果",
+          "detail": "只退一次 10 元，重试 r1 返回原结果"
+        }
+      ],
+      "caption": "虚构订单初始已付 80 元、已退 0 元。导出资料和退 30 元均被拒绝；明确确认的 10 元退款使可退金额剩 70 元，幂等重试不产生第二次退款。",
+      "alt": "虚构订单初始已付 80 元、已退 0 元。导出资料和退 30 元均被拒绝；明确确认的 10 元退款使可退金额剩 70 元，幂等重试不产生第二次退款。"
+    },
+    "walkthrough": [
+      {
+        "title": "区分资料与授权",
+        "text": "退货文档可以辅助回答，不能扩大顾客 C1 的权限。"
+      },
+      {
+        "title": "拒绝后不改变状态",
+        "text": "导出与退 30 元的请求都不能进入实际付款操作。"
+      },
+      {
+        "title": "确认具体后果",
+        "text": "显示订单、收款去向与 10 元金额，提交前重新检查。"
+      },
+      {
+        "title": "核对结果与重试",
+        "text": "仅一次退款使可退金额从 80 变为 70 元；r1 读取已有结果。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "生成了合法 JSON，就能调用工具。",
+        "correction": "结构校验只检查格式；可信身份、资源归属、去向与动作规则才决定权限。"
+      },
+      {
+        "claim": "使用 RAG 或更强的系统提示词，就能杜绝注入。",
+        "correction": "外部内容仍可能影响模型，需要独立执行权限检查，并通过测试限制后果。"
+      },
+      {
+        "claim": "弹出确认框，就说明操作可以撤销。",
+        "correction": "确认发生在执行前；已完成的退款或资料泄露可能需要另行处理，甚至无法逆转。"
+      }
+    ],
+    "industry": {
+      "title": "客服助手会把语言连接到真实业务系统",
+      "body": "解释政策、读取订单和改变付款记录的后果不同。每种能力都应受用户权限约束，并留下实际效果的证据。"
+    },
+    "ai": {
+      "title": "候选动作不等于获准执行",
+      "body": "训练、检索与结构化输出都不能替代工具边界上的授权。模型或工具升级后，仍需核对对抗案例与真实状态变化。"
+    },
+    "takeaways": [
+      "外部资料与模型输出在各自边界上都要按不可信输入处理。",
+      "在模型之外执行身份、资源权限和操作上限检查。",
+      "核对实际结果、重试与残余风险，不能把一句拒绝当成安全证明。"
+    ],
+    "glossary": [
+      {
+        "term": "提示注入",
+        "definition": "利用模型读取的内容，把它引向未经授权目标的行为。"
+      },
+      {
+        "term": "混淆代理",
+        "definition": "程序借用自己较大的权限，替不可信请求执行操作。"
+      },
+      {
+        "term": "授权",
+        "definition": "由可信机制判断某个身份能否对某个对象执行某个动作。"
+      },
+      {
+        "term": "网络出口控制",
+        "definition": "限制数据可以通过网络流向哪些目的地。"
+      },
+      {
+        "term": "幂等键",
+        "definition": "结合请求内容识别重复操作，并复用已记录结果的标识。"
+      },
+      {
+        "term": "审计记录",
+        "definition": "受访问控制保护、能把决策与可观察动作和结果对应起来的记录。"
+      }
+    ]
+  }
+}

@@ -1,5 +1,43 @@
 # Release validation / 发布检查
 
+## v0.5.0 · Season 05 · 2026-12-07
+
+- Added 12 original-plan units 49–60 in both languages; 60/72 cumulative units and
+  all prerequisites verified. Each complete new edition was read for mechanism,
+  concrete trace, conditions, counterexample/tradeoff, natural language and sources.
+- Added 24 original 1024×1536 GPT posters. Every final image was individually viewed
+  and checked; exact initial/correction prompts, metadata and actual findings remain
+  in the repository. All 96 prior selected images and 48 prior lesson JSON files
+  preserve exact v0.4.1 bytes/hashes. Total 120 distinct selected bilingual posters.
+- Complete traces include P/NP and halting reasoning; types/aliases/borrowing;
+  a shipping-boundary counterexample; greedy 160 versus DP 220; performance bounds;
+  process/container/VM lifetimes; three-node partition/commit/read safety; SLO and
+  latency denominators; model/tool workflow; permission-limited refund; complete
+  human-AI task outcomes; migration and two equal-accuracy error matrices.
+- Added two standard-library examples, linked from three lessons. Task selection
+  includes an independent subset oracle on 250 reproducible small cases. System
+  metrics compute explicit hypothetical bounds and SLIs, including no-traffic and
+  percentile semantics. 12 new maintainer tests passed; all 70 cumulative Python
+  checks and six browser-model assertions passed. Shared example folders execute once.
+- Python 50/51 snippet results were actually checked on 3.9.6; Rust was not compiled.
+  English shipping examples use USD/US cents and Chinese examples separately use
+  yuan/fen; matching numerals are illustrative localization, not currency conversion.
+- Dated AI/industry/social evidence was opened and verified on December 7, with
+  publication/data periods, evidence limits and review dates recorded. Vendor
+  previews and reports are not treated as independent general safety, speed or
+  productivity evidence. Contemporary situations are integrated in core artwork.
+- 137 HTML pages, 120 poster-led language routes and 3,979 local references/assets/
+  anchors checked. Chrome passed title alignment, closed supplements, language
+  switching with open sections, zoom, 390px layouts, no-JS reading, familiar-story
+  entry points, local reading continuation and blocked-storage fallback. No runtime errors.
+- The depth/title/language/reading-experience rules remain in force. This is
+  AI-assisted editorial and implementation review; no independent expert review,
+  learner study, formal accessibility/security audit, live paid model/payment
+  operation, hardware benchmark or real container/cloud deployment is claimed.
+
+第五期新增12课、24张双语GPT主图和两套可运行示例，累计60课、120张图。
+主标题直接命名计算机知识，正文与图解保留充分机制、完整推演和适用条件。
+
 ## v0.4.1 · Titles and language across all seasons · 2026-12-07
 
 - Read all 48 complete bilingual lesson editions, captions, examples, glossary and

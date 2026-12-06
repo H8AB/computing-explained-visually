@@ -1,0 +1,342 @@
+{
+  "id": "51",
+  "unit_id": "T02-L5",
+  "slug": "responsibility-after-ai-writes-code",
+  "track": "T02",
+  "level": "L5",
+  "prerequisites": [
+    "50"
+  ],
+  "season": 5,
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "minutes": 12,
+  "original_title_zh": "AI 写代码后，人还负责什么",
+  "original_title_en": "Human responsibilities when AI writes code",
+  "poster_revision": "0.5.0",
+  "current_context_ids": [
+    "language-runtime-and-review"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Google Engineering Practices — What to look for in a code review",
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+      "supports": "Review concerns include design, functionality, tests, complexity and documentation.",
+      "supports_zh": "核对评审中的设计、功能、测试、复杂度和文档范围。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "NIST — Secure Software Development Framework",
+      "url": "https://csrc.nist.gov/Projects/SSDF",
+      "supports": "Framework for development practices, protection and vulnerability response; no compliance claim is made.",
+      "supports_zh": "核对开发实践、软件保护和缺陷响应框架；不作合规认证主张。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Choose a License — No License",
+      "url": "https://choosealicense.com/no-permission/",
+      "supports": "Public visibility and code-host permissions do not alone grant unrestricted reuse rights.",
+      "supports_zh": "核对代码公开可见与获得广泛复用许可之间的区别；不判断具体代码的权利。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "PSF — Python 3.15.0 historical release",
+      "url": "https://www.python.org/downloads/release/python-3150/",
+      "supports": "Release features need compatibility checks; no 3.15 execution is claimed.",
+      "supports_zh": "核对语言特性与版本事实；不声称本地执行3.15专有特性。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Reviewing and checking AI-generated code",
+    "dek": "Separate the requirement, candidate code and independent evidence, then follow a boundary mistake through release.",
+    "scenario": "A shop offers free shipping at 30 USD. An illustrative AI candidate uses “above the threshold” instead of “at or above.” Most examples look right, but exactly 30 USD adds an incorrect USD 5 fee. Who defines the intended behavior, and what evidence reveals the mistake?",
+    "sections": [
+      {
+        "heading": "Turn an ambiguous request into checkable behavior",
+        "paragraphs": [
+          "Specify units, boundaries and scope first: subtotal is a nonnegative integer number of cents; at least 3000 means free shipping, otherwise the fee is 500; total is subtotal plus fee. This example excludes tax, discounts, returns and real payment. The rule is a teaching decision, not a policy for every shop. Its intended behavior comes from an authorized requirement, not the generated implementation. Amounts in this English example are US cents (100 cents=USD 1); the Chinese edition separately localizes the hypothetical rule to yuan, without an exchange-rate conversion.",
+          "Supply relevant interfaces, data types, supported Python versions, allowed dependencies and representative failures. Missing context invites plausible invented assumptions; excess context can include stale instructions or untrusted material. Documentation helps explain a system without granting access to secrets, production writes or arbitrary network destinations."
+        ]
+      },
+      {
+        "heading": "Read the rule the candidate actually executes",
+        "paragraphs": [
+          "The candidate fee is 0 if subtotal > 3000 else 500. The requirement instead uses subtotal >= 3000, so equality takes a different branch. Read conditions, units, defaults, exceptions and effects where they execute, rather than trusting a comment that says “free at 30.” This candidate was invented for teaching; no AI model was called or compared.",
+          "For subtotals 2999, 3000, 3001 cents, candidate totals are 3499, 3500, 3001; required totals are 3499, 3000, 3001. The middle case alone refutes compliance with this rule. Changing > to >= fixes that defect without establishing validation, amount limits, concurrency or correctness of the whole shopping system."
+        ]
+      },
+      {
+        "heading": "Expected results must be independent of the candidate",
+        "paragraphs": [
+          "Derive expectations from the original requirement before executing code: below, at and above the threshold. A test that calls the same buggy function to generate its oracle, or copies the same > condition, can share the defect. A plain specification, a separate simple implementation, checked examples and relevant properties provide complementary evidence; ambiguous cases still need judgment.",
+          "Within the defined input domain, the fee must be 0 or 500, total must equal subtotal plus fee, and pure calculation must not mutate the cart. Unit checks, integration checks and checks of the selected release artifact cover different objects. Coverage records executed code, not the adequacy of assertions. Passing finite cases is useful evidence, not a proof for every input."
+        ]
+      },
+      {
+        "heading": "Review dependencies, provenance and permissions to reuse",
+        "paragraphs": [
+          "A generator can invent a package name, use an obsolete API or add an unnecessary download. Establish whether a dependency is needed, then check the real project, version, indirect dependencies, maintenance and source. Run unfamiliar components in a restricted environment rather than giving unknown commands a privileged terminal. Pinning versions supports reproduction but needs an update plan.",
+          "Visible code, generated text or a local copy does not by itself establish reuse rights. Record third-party sources, inspect applicable licenses and notice conditions, and keep code, weights, data and hosted-service terms separate. This is a review method, not a rights determination for a particular code sample. NIST’s SSDF organizes development and vulnerability response; a completed checklist is not a security certification."
+        ]
+      },
+      {
+        "heading": "Match language features to the runtime you support",
+        "paragraphs": [
+          "Python’s 3.15 release record includes immutable mappings and lazy imports, illustrating why both remembered old usage and new syntax need version checks. Document the interpreter, checker, build tools and dependencies. Success in a new environment does not establish compatibility with an older one. We ran only the Python 3.9.6-compatible teaching code, without 3.15-only features.",
+          "An upgrade can change import timing, where errors appear, resource use and object behavior as well as syntax. Read release and migration notes, then check representative behavior. A language announcement is evidence about a release, not the capability of a coding assistant. This course makes no product ranking, general productivity claim or model-reliability comparison."
+        ]
+      },
+      {
+        "heading": "Release responsibility includes what happens after failure",
+        "paragraphs": [
+          "The team accepts or rejects a change and records the requirement, review result, exact checked revision and environment, and untested scope. Release the same tested package, then observe user-facing outcomes. A generator can explain a suggestion without acquiring authority to choose the business policy; an approver also needs evidence beyond “the AI said it passed.”",
+          "Plan rollback conditions, data compatibility and incident response. Reverting software does not undo a payment already made or a message already sent. Review effort should reflect consequences: a formatting change and a payment-permission change need different evidence, but both need an identifiable accepted result. Faster drafting can shift work into review and maintenance; compare complete tasks rather than counting generated lines."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "An independent requirement reveals a boundary error",
+      "caption": "The illustrative policy gives free shipping at 3000 cents, otherwise 500 cents. A candidate using > charges the wrong fee at 3000; the independent requirement uses >=. No model call occurred.",
+      "alt": "The illustrative policy gives free shipping at 3000 cents, otherwise 500 cents. A candidate using > charges the wrong fee at 3000; the independent requirement uses >=. No model call occurred.",
+      "nodes": [
+        {
+          "label": "Requirement",
+          "detail": "Free shipping at 3000+ cents"
+        },
+        {
+          "label": "Candidate",
+          "detail": "Incorrect subtotal > 3000"
+        },
+        {
+          "label": "Boundary",
+          "detail": "At 3000: candidate total 3500, required 3000"
+        },
+        {
+          "label": "Repair",
+          "detail": "Use >= and check related behavior"
+        },
+        {
+          "label": "Release",
+          "detail": "Review runtime, dependencies, licenses and recovery scope"
+        }
+      ]
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the requirement",
+        "text": "Write units, threshold and valid inputs independently."
+      },
+      {
+        "title": "Compare boundary values",
+        "text": "Check candidate and expected results at 2999, 3000, 3001 cents."
+      },
+      {
+        "title": "Review the affected scope",
+        "text": "Read code, interfaces, dependencies, runtime and licenses."
+      },
+      {
+        "title": "Release a traceable result",
+        "text": "Retain the checked version and recovery conditions, then observe behavior."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Passing every AI-written test establishes the requirement.",
+        "correction": "Tests may share the candidate’s assumptions; independent expectations and appropriate scope matter."
+      },
+      {
+        "claim": "If code runs, provenance and licensing no longer matter.",
+        "correction": "Runtime success does not establish reuse rights, trustworthy dependencies or maintenance arrangements."
+      }
+    ],
+    "industry": {
+      "title": "Review connects delivery to maintenance",
+      "body": "Requirements, implementation, review, operation and response need clear responsibility for accepted behavior and evidence."
+    },
+    "ai": {
+      "title": "Treat generated output as a candidate",
+      "body": "A generator proposes code and tests; external requirements, execution and review determine suitability for the task."
+    },
+    "takeaways": [
+      "Derive expectations from the requirement, independently of the candidate.",
+      "Review boundaries, units, dependencies and runtime compatibility.",
+      "Record what was checked and released, including maintenance and failure handling."
+    ],
+    "glossary": [
+      {
+        "term": "Specification",
+        "definition": "Checkable behavior, inputs, outputs and constraints."
+      },
+      {
+        "term": "Candidate",
+        "definition": "An implementation still to be checked against the requirement."
+      },
+      {
+        "term": "Test expectation",
+        "definition": "An independently justified expected result for an input."
+      },
+      {
+        "term": "Dependency",
+        "definition": "A component needed to build or run software."
+      },
+      {
+        "term": "Provenance",
+        "definition": "Information tracing a component to its source, version and conditions."
+      },
+      {
+        "term": "Rollback",
+        "definition": "Restoring prior compatible software behavior, without automatically undoing external effects."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 生成代码的审查与验证",
+    "dek": "把需求、候选代码和独立证据分开，沿着一个边界错误检查到发布。",
+    "scenario": "商店约定满30元免运费。一个为教学设定的候选代码版本把“达到门槛”写成“超过门槛”。大多数输入似乎都对，恰好30元时却多收5元。谁来定义正确行为，哪些证据能够发现问题？",
+    "sections": [
+      {
+        "heading": "把含糊要求变成可检查的行为",
+        "paragraphs": [
+          "先确认金额单位、边界和范围：小计为非负整数分，达到3000分免运费，低于门槛收500分，总价为小计加运费。本例忽略税费、优惠、退货和真实付款，并不假定这些规则适用于所有商店。需求应来自获授权的业务决定，不能由生成代码或模型自行猜定。",
+          "给助手提供相关接口、数据类型、支持的Python版本、允许依赖和代表性失败情形。上下文缺失时，生成器可能补出看似合理的假设；上下文过多又可能混入过期说明或不可信指令。资料用于理解系统，不会自动授予读取密钥、改生产数据或扩大网络权限的权利。"
+        ]
+      },
+      {
+        "heading": "逐行读出候选代码实际执行的规则",
+        "paragraphs": [
+          "候选运费表达式为0 if subtotal > 3000 else 500。把它与需求的subtotal >= 3000对照，可看到相等时走向不同。条件、单位、默认分支、异常与外部效果，都需要读到实际执行位置，而不是只看注释写着“满30免运费”。这份候选是教学设定，没有实际调用或比较某个AI模型。",
+          "以2999、3000、3001分为小计，候选总价分别为3499、3500、3001分；按需求应为3499、3000、3001分。只有中间一项失败，但这已经足以否定候选满足本规则。把>改成>=可修复这处错误，仍不能据此证明输入校验、金额上限、并发和整个购物系统都正确。"
+        ]
+      },
+      {
+        "heading": "预期结果要独立于候选实现",
+        "paragraphs": [
+          "先根据原始需求写出边界两侧、边界本身的预期结果，再执行候选。测试若直接调用同一错误函数来生成“标准答案”，或者把>复制进测试，就可能与候选一起犯错。可以从文字规格、独立简单实现、已核验示例和明确性质获得互补证据，复杂情况还需人工判断。",
+          "本例在输入范围内还应满足运费只为0或500、总价等于小计加运费、纯计算不修改购物车等性质。单元测试检查局部函数，集成测试检查接口两侧，实际环境检查选定发布包；它们的对象和范围不同。覆盖率表示哪些代码被执行过，并不证明断言充分。用有限案例通过检查，不能代替对所有输入的证明。"
+        ]
+      },
+      {
+        "heading": "检查依赖、来源和许可",
+        "paragraphs": [
+          "生成器可能写出不存在的包名、过期接口或额外下载步骤。先确认依赖是否需要，再核对真实项目、版本、间接依赖、维护状态和来源；在隔离环境运行，避免把陌生命令直接交给有敏感权限的终端。固定版本有助复现，也意味着需要安排安全更新，不能永远冻结不看。",
+          "代码可见、模型生成或复制进本地，都不能单独说明有哪些复用权限。记录第三方代码与素材来源，查看适用许可、保留声明等条件，并把代码、模型权重、数据和托管服务条款分开。这里讲的是核对方法，不针对某份具体代码的权利作结论。NIST SSDF提供开发与缺陷响应框架，但填写清单不等于取得安全认证。"
+        ]
+      },
+      {
+        "heading": "新语言特性需要与运行环境对上",
+        "paragraphs": [
+          "Python3.15发布记录中的不可变映射、惰性导入等特性，说明模型记忆的旧用法与新语法都需要版本核对。支持的解释器、类型检查器、构建工具与依赖应写清楚；在较新环境成功，不证明旧环境也能运行。本课只执行了兼容Python3.9.6的教学代码，没有运行3.15专有特性。",
+          "升级不仅改变语法，也可能改变导入时机、错误出现位置、资源占用和对象行为。应阅读迁移与发布说明，用代表性输入检查实际行为。语言发布公告说明版本事实，不证明某款AI编码工具的能力；本课没有作产品排名、通用生产力或模型可靠性比较。"
+        ]
+      },
+      {
+        "heading": "发布责任包括失败后的处理",
+        "paragraphs": [
+          "团队需要决定是否接受变更，记录需求依据、评审结论、实际检查的源码与环境，以及尚未验证的范围。把通过检查的同一个包发布到目标环境，再观察用户结果。生成器能解释建议，却不拥有业务决定权；批准者也不能只凭一句“AI说通过了”判断风险。",
+          "计划要包含回退条件、兼容的数据变化与故障处理。回退软件不会自动撤销已经扣款或发送的信息。审查强度应随后果调整：格式小改动与付款权限变更需要不同证据，但都应有人能说明最终接受了什么。生成更快可以减少起草工作，也可能增加评审与维护量，评价时要计算完整任务，而不是只数代码行。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "从独立需求发现边界错误",
+      "caption": "假设满3000分免运费，否则500分。候选用>，在3000分时错误收500分；独立规格要求>=。候选为教学设定，并未调用模型。",
+      "alt": "假设满3000分免运费，否则500分。候选用>，在3000分时错误收500分；独立规格要求>=。候选为教学设定，并未调用模型。",
+      "nodes": [
+        {
+          "label": "需求",
+          "detail": "达到3000分免运费"
+        },
+        {
+          "label": "候选",
+          "detail": "误写subtotal > 3000"
+        },
+        {
+          "label": "边界核对",
+          "detail": "3000分：候选总价3500，预期3000"
+        },
+        {
+          "label": "修复",
+          "detail": "改成>=，再检查相关行为"
+        },
+        {
+          "label": "发布",
+          "detail": "核对环境、依赖、许可和恢复范围"
+        }
+      ]
+    },
+    "walkthrough": [
+      {
+        "title": "固定独立需求",
+        "text": "先写金额单位、门槛和允许的输入。"
+      },
+      {
+        "title": "比较三个边界值",
+        "text": "2999、3000、3001分分别核对候选与预期。"
+      },
+      {
+        "title": "检查修改涉及的范围",
+        "text": "看源码、接口、依赖、环境与许可，而不只看注释。"
+      },
+      {
+        "title": "发布可追溯的结果",
+        "text": "保留实际检查版本和恢复条件，再观察用户可见行为。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "AI写的测试全部通过，就说明需求已经满足。",
+        "correction": "测试可能与候选共享错误假设，需要独立依据和适当范围。"
+      },
+      {
+        "claim": "代码能运行，来源和许可就不用管。",
+        "correction": "运行结果不能说明复用权限、依赖可信度或后续维护责任。"
+      }
+    ],
+    "industry": {
+      "title": "审阅会影响交付与长期维护",
+      "body": "需求、实现、评审、运行和故障响应相互关联。团队要清楚谁确认规则，谁核对证据，谁维护最终版本。"
+    },
+    "ai": {
+      "title": "把生成结果当作待核对的候选",
+      "body": "生成器可以提出代码与测试；外部规格、实际执行和评审决定它是否适合目标任务。"
+    },
+    "takeaways": [
+      "预期结果来自独立需求，不来自候选的同一假设。",
+      "边界、单位、依赖与运行环境都属于审查范围。",
+      "记录实际检查与发布的版本，并承担维护和失败处理。"
+    ],
+    "glossary": [
+      {
+        "term": "需求规格",
+        "definition": "可检查的行为、输入输出和约束。"
+      },
+      {
+        "term": "候选代码",
+        "definition": "尚需核对是否满足要求的实现。"
+      },
+      {
+        "term": "测试预期",
+        "definition": "根据独立依据，对输入应得到结果的描述。"
+      },
+      {
+        "term": "依赖",
+        "definition": "构建或运行所需的其他组件。"
+      },
+      {
+        "term": "来源记录",
+        "definition": "用于追溯代码或组件来自哪里、适用什么版本和条件的信息。"
+      },
+      {
+        "term": "回退",
+        "definition": "在兼容范围内恢复先前软件行为，不自动逆转外部后果。"
+      }
+    ]
+  }
+}
