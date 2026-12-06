@@ -16,41 +16,45 @@
       "title": "IETF RFC 9110: HTTP Semantics",
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
       "supports": "Requests, responses, safe/idempotent method semantics and retry considerations.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对请求与响应、安全方法和幂等方法的语义，以及重试时应考虑的条件。"
     },
     {
       "id": "s2",
       "title": "IETF RFC 9111: HTTP Caching",
       "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
       "supports": "Freshness, reuse and validation of stored responses.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对已存响应的新鲜度、复用与重新验证规则。"
     },
     {
       "id": "s3",
       "title": "IETF RFC 9114: HTTP/3",
       "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
       "supports": "HTTP/3 differs from the illustrated TCP transport by using QUIC.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对 HTTP/3 使用 QUIC，与图中 TCP 路径的区别。"
     },
     {
       "id": "s4",
       "title": "Cloudflare: What is a CDN?",
       "url": "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/",
       "supports": "Distributed edge delivery and caching roles.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对分布式边缘交付与缓存的作用。"
     }
   ],
   "zh": {
-    "title": "一个请求经历了什么",
+    "title": "网络请求与缓存",
     "dek": "沿着一次新的 HTTPS 访问，看清解析、连接、应用处理、返回与重试各自发生在哪里。",
-    "scenario": "浏览器准备读取商店的 /orders/101。本课先假设没有可用的 DNS 缓存和现成连接，采用常见的 HTTP/1.1 over TCP + TLS 路径。真实访问可以重用连接、命中缓存或采用 HTTP/3，因此这是一条明确条件下的示意轨迹。",
+    "scenario": "浏览器准备读取商店的 /orders/101。本课先假设没有可用的 DNS 缓存和现成连接，采用通过 TLS 和 TCP 传输 HTTP/1.1 的常见路径。真实访问可以重用连接、命中缓存或采用 HTTP/3，因此这是一条明确条件下的示意轨迹。",
     "sections": [
       {
         "heading": "先找到地址，再建立可用连接",
         "paragraphs": [
           "浏览器对主机名 shop.example 取得 DNS 地址结果；示例结果仍是 192.0.2.10。随后本例建立 TCP 连接并完成 TLS 协商，确认安全连接参数与服务身份，才通过这条连接交换 HTTP 应用数据。",
-          "这些步骤不是每次点击都重新发生。操作系统和浏览器可以保留解析结果，连接也可以复用。不同协议和恢复机制会改变建立过程。画图时要说明条件，不能把一条冷启动轨迹变成所有访问的固定时序。",
-          "在本课选定路径里，新 TCP 连接先握手，TLS 再协商安全参数。名字解析、连接建立与应用处理可能分别失败；复用已有连接能省去部分建立工作，却不改变业务操作含义。因此图解表示步骤依赖，不是固定往返次数，更不能据此断言建立连接一定占耗时的大头。"
+          "这些步骤不是每次点击都重新发生。操作系统和浏览器可以保留解析结果，连接也可以复用。不同协议和恢复机制会改变建立过程。画图时要说明条件，不能把一条新连接的执行轨迹变成所有访问的固定时序。",
+          "在本课选定路径里，新 TCP 连接先握手，TLS 再协商安全参数。域名解析、连接建立与应用处理可能分别失败；复用已有连接能省去部分建立工作，却不改变业务操作含义。因此图解表示步骤依赖，不是固定往返次数，更不能据此断言建立连接一定占耗时的大头。"
         ]
       },
       {
@@ -132,7 +136,7 @@
       },
       {
         "title": "区分没有回复与没有执行",
-        "text": "若改成创建订单且回复丢失，超时方不能据此判断订单未创建。重复提交规则需要另外设计。"
+        "text": "若改成创建订单且回复丢失，等待超时的客户端不能据此判断订单未创建。重复提交规则需要另外设计。"
       }
     ],
     "misconceptions": [
@@ -182,9 +186,9 @@
     ]
   },
   "en": {
-    "title": "The life of a request",
+    "title": "Network requests and caching",
     "dek": "Follow one fresh HTTPS visit through lookup, connection, application work, response, and uncertainty.",
-    "scenario": "A browser requests /orders/101 from a shop. Start with no usable DNS cache or existing connection, using a common HTTP/1.1 over TCP + TLS path. Real requests may reuse connections, use caches, or run over HTTP/3. This is one explicitly scoped trace.",
+    "scenario": "A browser requests /orders/101 from a shop. Start with no usable DNS cache or existing connection, using a common HTTP/1.1 over TCP + TLS path. Real requests may reuse connections, use caches, or run over HTTP/3. This trace shows one possible path under those assumptions.",
     "sections": [
       {
         "heading": "Find a destination, then establish a connection",
@@ -222,7 +226,7 @@
         "heading": "Read the path as evidence, stage by stage",
         "paragraphs": [
           "A public image served by a CDN and a private order fetched from the origin can appear on one page while following different routes. The CDN reduces some distance or origin work; a miss, revalidation or dynamic processing can still contact the origin. Geography, cache policy, object size and current load determine the actual result.",
-          "The complete success claim is bounded: the client requested the intended resource, the service authorized access, the returned content was checked, and the interface represented the result correctly. The presence of one successful stage does not establish the rest. Dated current-industry notes connect these stable dependencies to today’s service and AI-tool workflows."
+          "The complete success claim is bounded: the client requested the intended resource, the service authorized access, the returned content was checked, and the interface represented the result correctly. The presence of one successful stage does not establish the rest. Dated industry examples connect these stable dependencies to service and AI-tool workflows."
         ]
       }
     ],
@@ -327,5 +331,10 @@
   ],
   "revised_at": "2026-12-06",
   "depth_review_id": "depth-2026-12-06",
-  "review_due_at": "2027-06-06"
+  "review_due_at": "2027-06-06",
+  "original_title_zh": "一个请求经历了什么",
+  "original_title_en": "The life of a request",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

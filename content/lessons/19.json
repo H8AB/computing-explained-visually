@@ -16,27 +16,30 @@
       "title": "SQLite: SELECT",
       "url": "https://www.sqlite.org/lang_select.html",
       "supports": "Filtering, join processing, grouping, aggregation and ordering.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对筛选、连接、分组、聚合与排序的处理。"
     },
     {
       "id": "s2",
       "title": "SQLite: Foreign Key Support",
       "url": "https://www.sqlite.org/foreignkeys.html",
       "supports": "Foreign-key relationships and explicit connection-level enforcement.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对外键关联，以及按连接明确启用外键约束的要求。"
     },
     {
       "id": "s3",
       "title": "SQLite: CREATE TABLE",
       "url": "https://www.sqlite.org/lang_createtable.html",
       "supports": "Columns, primary keys and declared constraints.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对列、主键与声明的约束。"
     }
   ],
   "zh": {
-    "title": "表、关系和查询",
+    "title": "关系数据库与 SQL",
     "dek": "把客户、订单和商品分别记录，再沿明确的关系组合出想知道的结果。",
-    "scenario": "商店想知道 Ana 和 Bo 各买了多少钱。Ana 的 o101 订单是 2×2000 分，o103 是 3×500 分；Bo 的 o102 是 1×1200 分。金额统一采用美元分。答案应当是 Ana 5500 分、Bo 1200 分，总计 6700 分，也就是 67.00 美元。",
+    "scenario": "商店想知道 Ana 和 Bo 各买了多少钱。Ana 的 o101 订单是 2×2000 分，o103 是 3×500 分；Bo 的 o102 是 1×1200 分。金额统一采用美分（1 美元＝100 美分）。答案应当是 Ana 5500 分、Bo 1200 分，总计 6700 分，也就是 67.00 美元。",
     "sections": [
       {
         "heading": "表让同类记录有共同结构",
@@ -47,9 +50,9 @@
         ]
       },
       {
-        "heading": "主键指认，外键关联",
+        "heading": "主键标识记录，外键建立关联",
         "paragraphs": [
-          "主键用于唯一指认表内记录；外键把一条记录与另一条记录连接起来。订单的 customer_id 指向客户，明细的 order_id 与 product_id 指向订单和商品。姓名会重复，稳定编号更适合建立联系。",
+          "主键用于唯一标识表内记录；外键把一条记录与另一条记录连接起来。订单的 customer_id 指向客户，明细的 order_id 与 product_id 指向订单和商品。姓名会重复，稳定编号更适合建立联系。",
           "声明字段还不够，约束必须在运行环境里确实生效。例如 SQLite 的外键检查需要按连接正确启用。外键检查可以拒绝不存在的引用，但不会自动判断送货地址是否合理，或商品名称是否符合真实世界。",
           "不存在的客户引用，与把订单挂到另一位真实客户名下，是两种错误：外键能拒绝前者，却不能判断买家原本想选谁。SQLite 的历史行为还说明，非整数主键等场景应显式声明 NOT NULL。结构完整性和业务语义正确性互相补充，不能把其中一个当成另一个的保证。"
         ]
@@ -108,8 +111,8 @@
           "detail": "Ana 5500 分；Bo 1200 分"
         }
       ],
-      "caption": "金额为教学用美元分；使用历史成交单价，三笔订单总额为 6700 分（USD 67.00）。",
-      "alt": "客户关联订单，订单明细关联订单和商品，再按客户对数量乘成交单价求和，得到 Ana5500分与Bo1200分。"
+      "caption": "金额为教学用美分；使用历史成交单价，三笔订单总额为 6700 分（USD 67.00）。",
+      "alt": "客户关联订单，订单明细关联订单和商品，再按客户对数量乘成交单价求和，得到 Ana 5500 美分与 Bo 1200 美分。"
     },
     "walkthrough": [
       {
@@ -144,14 +147,14 @@
       "body": "AI 可以帮助生成 SQL，但不能从字段名字自动推断所有业务含义。它可能错误连接、漏掉权限或用当前价格计算历史订单。可读的数据模型、明确单位和可核对样例，是审查生成查询的重要依据。"
     },
     "takeaways": [
-      "表组织同类事实，键明确指认和关联。",
+      "表组织同类事实，键明确标识和关联。",
       "连接、筛选与分组把记录组合为具体问题的答案。",
       "正确汇总依赖关系、单位和历史含义一起对齐。"
     ],
     "glossary": [
       {
         "term": "主键",
-        "definition": "用于唯一指认表中记录的字段或字段组合。"
+        "definition": "用于唯一标识表中记录的字段或字段组合。"
       },
       {
         "term": "外键",
@@ -172,7 +175,7 @@
     ]
   },
   "en": {
-    "title": "Tables, relationships, and queries",
+    "title": "Relational databases and SQL",
     "dek": "Record customers, orders, and products separately, then combine them through explicit relationships.",
     "scenario": "A shop wants each customer’s spending. Ana has order o101, 2 × 2000 cents, and o103, 3 × 500 cents. Bo has o102, 1 × 1200 cents. All values are USD cents. The expected customer totals are 5500 and 1200: together 6700 cents, or USD 67.00.",
     "sections": [
@@ -260,7 +263,7 @@
       },
       {
         "title": "Aggregate by customer",
-        "text": "Ana: 4000+1500=5500 cents. Bo:1200. Combined:6700 cents, or USD 67.00."
+        "text": "Ana: 4000+1500=5500 cents. Bo: 1200. Combined: 6700 cents, or USD 67.00."
       }
     ],
     "misconceptions": [
@@ -314,5 +317,10 @@
   ],
   "revised_at": "2026-12-06",
   "depth_review_id": "depth-2026-12-06",
-  "review_due_at": "2027-06-06"
+  "review_due_at": "2027-06-06",
+  "original_title_zh": "表、关系和查询",
+  "original_title_en": "Tables, relationships, and queries",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

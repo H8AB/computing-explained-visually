@@ -14,32 +14,36 @@
       "title": "Jakob Nielsen — 10 Usability Heuristics",
       "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
       "supports": "Heuristics for visible status, familiar concepts, user control and recovery; these are general guidelines rather than guarantees for every user.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对状态可见、熟悉概念、用户控制与恢复等通用启发式原则；这些准则不保证对每位使用者都有效。"
     },
     {
       "id": "s2",
       "title": "W3C WAI — Understanding Status Messages",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
       "supports": "Important status changes can be conveyed programmatically without moving focus.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对重要状态变化如何在不移动焦点的情况下，通过程序语义传达。"
     },
     {
       "id": "s3",
       "title": "W3C WAI — Understanding Keyboard",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
       "supports": "Functionality generally needs keyboard operation without time-critical keystrokes; native controls support familiar interaction.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对键盘操作要求，以及原生控件对熟悉交互的支持。"
     },
     {
       "id": "s4",
       "title": "W3C WAI — Understanding Error Identification",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
       "supports": "Detected input errors need identification and text describing the error, beyond color alone.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对输入错误的识别与文字说明要求，不能只依赖颜色。"
     }
   ],
   "en": {
-    "title": "Why some interfaces feel understandable",
+    "title": "User interface design",
     "dek": "A photo editor reveals how goals, system state, recovery and accessibility make actions understandable.",
     "scenario": "Mina wants to crop a landscape photo for a work presentation, while keeping the original. An attractive button is not enough: she needs to know which file will change, whether saving finished, and how to recover. The poster follows a fictional editor that deliberately saves a new copy.",
     "sections": [
@@ -168,14 +172,14 @@
     ]
   },
   "zh": {
-    "title": "为什么有的界面一看就会用",
-    "dek": "借一个照片编辑器，理解目标、真实状态、错误恢复与可访问性如何共同帮助人行动。",
+    "title": "用户界面设计",
+    "dek": "借一个照片编辑器，理解目标、真实状态、错误恢复与无障碍设计如何共同帮助人行动。",
     "scenario": "小敏要把一张风景照裁成工作汇报用的副本，同时保留原图。漂亮的按钮还不够：她要知道改的是哪个文件、保存是否完成、出错后怎样恢复。主图采用一个明确“保存新副本”的虚构编辑器。",
     "sections": [
       {
         "heading": "先说明任务，再建立心智模型",
         "paragraphs": [
-          "用户目标描述想得到的结果，例如“裁出一张副本，同时不丢原图”。界面的操作应该用人能辨认的语言表达这个结果。裁剪框让人看见选取范围，但单靠框线不能说明源文件是否已经改变。心智模型是人根据标签、经验和反馈形成的工作解释，它可以帮助使用，而不需要等同于软件内部的全部实现。问题在于，这个解释必须能够正确预测关键后果。",
+          "用户目标描述想得到的结果，例如“裁出一张副本，同时不丢原图”。界面的操作应该用人能辨认的语言表达这个结果。裁剪框让人看见选取范围，但单靠框线不能说明源文件是否已经改变。心智模型是人根据标签、经验和反馈形成的、对系统运行方式的理解，它可以帮助使用，而不需要等同于软件内部的全部实现。问题在于，这个解释必须能够正确预测关键后果。",
           "教学编辑器把受保护的原图与可修改的预览并列，并把按钮写成“保存副本”。这是本例的设计选择，不是所有照片软件都遵守的规则。有的软件直接覆盖文件，有的保存非破坏性编辑记录，有的另传一份到云端。如果熟悉的图标暗示一种行为，程序却执行另一种行为，熟悉感反而会放大误操作。清楚的界面需要让用词、可见对象与真实文件生命周期互相对应。"
         ]
       },
@@ -197,14 +201,14 @@
         "heading": "不只让人看得到，也要让人操作得到",
         "paragraphs": [
           "只有颜色变化的“绿色成功”对无法辨色或看不见屏幕的人都可能无效。可以同时使用勾号、“副本已保存”的文字，并向辅助技术提供相应语义。键盘用户需要能到达的按钮、可见焦点和可预测的激活方式。如果关键按钮只在鼠标悬停时出现，或者只有没有名称的图标，画面再精致也可能把功能藏了起来。",
-          "可访问性并非只补一个属性。文字大小、语言、读屏顺序、动作精度和认知负担会与设备、环境交互。原生按钮提供有用的默认语义和键盘行为，但周围流程仍需要清楚的标签与验证。另一种输入方式应当让人完成同一个任务，而不是仅仅让键盘勉强模仿鼠标位置。不同使用者遇到的障碍，还需要真实观察才能发现。"
+          "无障碍设计并非只补一个属性。文字大小、语言、读屏顺序、动作精度和认知负担会与设备、环境交互。原生按钮提供有用的默认语义和键盘行为，但周围流程仍需要清楚的标签与验证。另一种输入方式应当让人完成同一个任务，而不是仅仅让键盘勉强模仿鼠标位置。不同使用者遇到的障碍，还需要真实观察才能发现。"
         ]
       },
       {
         "heading": "把“好用”变成可以检查的主张",
         "paragraphs": [
           "工作场景里，一个含糊的保存状态可能引起重复上传、丢失编辑或误分享。设计、研发和支持人员应该先对齐文件状态与失败语义，再打磨视觉。任务观察可以检查：使用者能否保存副本，能否发现失败，能否解释原图发生了什么。本项目已进行实现检查，但没有完成独立读者试学或真实用户可用性研究，不能把检查通过写成所有人都已经验证好用。",
-          "AI 生成的界面和自动修图也需要这些约定。生成结果可能很有说服力，却遗漏取消、权限或失败分支。AI 可以帮助提出流程和文案候选，团队仍要拿它们与真实程序行为以及人的任务对照。具体产品变化放在注明日期的当下观察中；这里长期有效的要求，是让会产生后果的状态与控制都能够被人理解。"
+          "AI 生成的界面和自动修图也需要这些约定。生成结果可能很有说服力，却遗漏取消、权限或失败分支。AI 可以帮助提出流程和文案候选，团队仍要拿它们与真实程序行为以及人的任务对照。具体产品变化放在注明日期的补充资料中；这里长期有效的要求，是让会产生后果的状态与控制都能够被人理解。"
         ]
       }
     ],
@@ -276,7 +280,7 @@
     "glossary": [
       {
         "term": "心智模型",
-        "definition": "使用者对系统怎样工作的工作解释。"
+        "definition": "使用者对系统运行方式的理解。"
       },
       {
         "term": "反馈",
@@ -298,5 +302,11 @@
   },
   "current_context_ids": [
     "accessible-ai-interfaces"
-  ]
+  ],
+  "original_title_zh": "为什么有的界面一看就会用",
+  "original_title_en": "Why some interfaces feel understandable",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

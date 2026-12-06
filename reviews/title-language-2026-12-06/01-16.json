@@ -1,0 +1,1704 @@
+{
+  "review_id": "title-language-2026-12-06",
+  "scope": "All user-facing English and Chinese fields and both current/final posters for lessons 01–12. Lessons 13–16 handed to root for parallel completion and recorded separately. AI-assisted editorial and visual review; no independent human expert or learner validation.",
+  "lessons": [
+    {
+      "lesson_id": "01",
+      "original_display_title": {
+        "zh": "一次点击背后的计算机世界",
+        "en": "The computing world behind a click"
+      },
+      "retained_original_title_fields": {
+        "zh": "一次点击背后有哪些行业",
+        "en": "The computing world behind a click"
+      },
+      "display_title": {
+        "zh": "计算机系统全景",
+        "en": "Computers, networks, software and data"
+      },
+      "language_findings": [
+        "通读两语全部正文、术语、图注及例子；修正英文外包表述和中文“世界/能力流/建立事实”等不够自然的说法。",
+        "英文主图把“service is a system”说得过满，改为界面展示结果、系统支撑结果；中文“背包页面”改为查看背包商品。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.scenario",
+          "before": "你在购物应用里点开一件商品。图片出现，库存更新，推荐列表也变了。屏幕上的动作只有一下，背后却可能有许多设备与服务参与。我们先给这个世界画一张地图，再逐层走进去。",
+          "after": "你在购物应用里点开一件商品。图片出现，库存更新，推荐列表也变了。屏幕上的动作只有一下，背后却可能有许多设备与服务参与。我们先梳理这些部分如何协作，再逐层分析各自的机制。"
+        },
+        {
+          "path": "en.sections.2.paragraphs.2",
+          "before": "Capability, payment and responsibility also flow through the system. A merchant may pay for hosting and connectivity while a shopper pays for a product; an operator maintains availability while the merchant defines inventory meaning. These are possible arrangements, not one universal business model. More outsourcing can reduce work a team operates itself while adding provider interfaces, recurring charges and dependencies it must manage.",
+          "after": "Capability, payment and responsibility also flow through the system. A merchant may pay for hosting and connectivity while a shopper pays for a product; an operator maintains availability while the merchant defines inventory meaning. These are possible arrangements, not one universal business model. Outsourcing can reduce the infrastructure work a team does itself, while adding provider interfaces, recurring charges and dependencies it must manage."
+        },
+        {
+          "path": "zh.sections.2.paragraphs.2",
+          "before": "能力流、付费流和责任流也需要分开看。商家可能购买云资源与连接服务，顾客支付商品费用；运维人员负责运行状态，商家仍需定义库存的业务含义。这只是可能的分工，不是所有产品的统一商业模式。外包可以减少自己维护的设备，同时引入供应商接口、持续费用和外部依赖，不能把它理解为成本与责任消失。",
+          "after": "还要分清各方提供什么、向谁付费、承担什么责任。商家可能购买云资源与连接服务，顾客支付商品费用；运维人员负责运行状态，商家仍需定义库存的业务含义。这只是可能的分工，不是所有产品的统一商业模式。外包可以减少自己维护的设备，同时引入供应商接口、持续费用和外部依赖，不能把它理解为成本与责任消失。"
+        },
+        {
+          "path": "zh.sections.1.paragraphs.2",
+          "before": "成功查到商品并没有替用户锁定最后一件库存，另一位顾客可能先完成购买。读取价格、创建订单与确认支付是三种后果不同的操作。缓存能缩短等待，却可能比权威记录更旧；真正下单时，系统还需重新建立它要承诺的事实。图中一条往返线不是对整笔交易成功的保证。",
+          "after": "成功查到商品并没有替用户锁定最后一件库存，另一位顾客可能先完成购买。读取价格、创建订单与确认支付是三种后果不同的操作。缓存能缩短等待，却可能比权威记录更旧；真正下单时，系统还需核对并更新相应记录，才能兑现订单中的承诺。图中一条往返线不是对整笔交易成功的保证。"
+        },
+        {
+          "path": "zh.diagram.title",
+          "before": "一次商品查看的系统地图",
+          "after": "查看商品时，各部分如何协作"
+        },
+        {
+          "path": "zh.diagram.caption",
+          "before": "这是职责地图。一次商品请求连接客户端、网络、服务与存储；基础设施支撑这些部分，用户提出目标并解释结果。实际请求可能使用缓存，也可能经过多个服务。",
+          "after": "这张图说明各部分的职责。一次商品请求连接客户端、网络、服务与存储；基础设施支撑这些部分，用户提出目标并解释结果。实际请求可能使用缓存，也可能经过多个服务。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对客户端与服务端的分工，以及浏览器发出请求、最后显示页面的简化过程。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对云计算按需提供共享、可配置资源的含义；云是一种服务模式，仍有物理设备支撑。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对请求、服务端业务逻辑、数据库与响应之间的关系。"
+        },
+        {
+          "path": "zh.title",
+          "before": "一次点击背后的计算机世界",
+          "after": "计算机系统全景"
+        },
+        {
+          "path": "en.title",
+          "before": "The computing world behind a click",
+          "after": "Computers, networks, software and data"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/01-en-title-language-2026-12-06.txt",
+          "sha256_before": "4615a038573640dd97d9f0ec5db08e803398aae81a703622ec4bd373a1514004",
+          "sha256_after": "5c48a889e41dae61ddd331077157d6aad50362028945d4fb175cd0b83700c0f7",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: B001, fictional 49.99 USD, client/request/response/storage/infrastructure responsibilities; caches and lookup/order/payment distinctions; existing AI dependency context.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/01-zh-title-language-2026-12-06.txt",
+          "sha256_before": "767898f8003f7cd00dee88e0ce8f8c0dcf7af9be3f8426c8e54f9501e376b18c",
+          "sha256_after": "3f7af6591466ad990a6a890a99987b9d9b9b55f2c828876e0eca1c58d50b4486",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: B001, fictional 49.99 USD, client/request/response/storage/infrastructure responsibilities; caches and lookup/order/payment distinctions; existing AI dependency context.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "B001, fictional 49.99 USD, client/request/response/storage/infrastructure responsibilities; caches and lookup/order/payment distinctions; existing AI dependency context."
+      ],
+      "reviewed_at": "2026-12-06",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "02",
+      "original_display_title": {
+        "zh": "计算机究竟在“计算”什么",
+        "en": "What does a computer compute?"
+      },
+      "retained_original_title_fields": {
+        "zh": "计算机究竟在“计算”什么",
+        "en": "What does a computer compute?"
+      },
+      "display_title": {
+        "zh": "计算机的输入、处理与输出",
+        "en": "Computer input, processing and output"
+      },
+      "language_findings": [
+        "通读两语全部文字，保留完整数值推演及边界；中文导语改为自然语序，“加上语义”改为“说明结果的含义”，AI 例子的口语请求及缺失条件说得更明确。",
+        "中文图将“21 个货币单位”改为与案例一致的“21 元”，数值和优惠条件不变。",
+        "按最新集中方案，将 02 显示标题最终明确为计算机的输入、处理与输出 / Computer input, processing and output。",
+        "英文示例采用虚构美元整额 $12/$8/$3、满 $20 减 $2 得 $21；中文仍为元，均是本地化教学价格，不构成汇率关系或真实报价。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.dek",
+          "before": "计算不只是在算数字，而是在一种表示上，按规则改变状态。",
+          "after": "计算按规则处理信息表示、改变状态，不只是做数字运算。"
+        },
+        {
+          "path": "zh.walkthrough.2.title",
+          "before": "给结果加上语义",
+          "after": "说明结果的含义"
+        },
+        {
+          "path": "zh.ai.body",
+          "before": "“帮我算便宜一点”给不出优惠叠加、配送费和限制条件。AI 可以协助整理需求或生成过程，但仍需明确输入、规则和结果含义。对于这类规则明确的账单，让确定的计算程序处理金额，可以提供更容易核对的执行轨迹。",
+          "after": "“帮我找更便宜的买法”还没有说明优惠如何叠加、是否计入配送费，以及有哪些限制条件。AI 可以协助整理需求或生成过程，但仍需明确输入、规则和结果含义。对于这类规则明确的账单，让确定的计算程序处理金额，可以提供更容易核对的执行轨迹。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对计算思维、过程与算法，以及现实问题如何被表达成可执行的计算任务。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对数值、算术、变量名称及简单计算表达式。"
+        },
+        {
+          "path": "zh.title",
+          "before": "计算机究竟在“计算”什么",
+          "after": "计算任务的输入与输出"
+        },
+        {
+          "path": "en.title",
+          "before": "What does a computer compute?",
+          "after": "Inputs, representations and computational tasks"
+        },
+        {
+          "path": "en.scenario",
+          "before": "Three items cost 12, 8 and 3 currency units. An order of at least 20 receives a discount of 2. The checkout displays 21. Simple arithmetic explains the number, but computing this answer first requires precise representations of the items, amounts and discount rule.",
+          "after": "At a fictional shop, three items cost $12, $8 and $3. An order subtotal of at least $20 receives one $2 discount. The checkout displays $21, excluding delivery. These whole-dollar prices are teaching assumptions. Computing this answer first requires clear representations of the items, amounts and discount rule."
+        },
+        {
+          "path": "en.sections.0.paragraphs.1",
+          "before": "Our small model uses whole-number amounts and leaves out taxes, delivery charges, refunds and multiple currencies. It can answer its own question accurately without being a complete checkout system. Choosing a representation means deciding which information the result will reflect.",
+          "after": "Our small model uses whole-dollar amounts and leaves out taxes, delivery charges, refunds and multiple currencies. It can answer its own question accurately without being a complete checkout system. Choosing a representation means deciding which information the result will reflect."
+        },
+        {
+          "path": "en.diagram.nodes.1.detail",
+          "before": "12, 8, 3; discount rule",
+          "after": "$12, $8, $3; one $2 discount at $20"
+        },
+        {
+          "path": "en.diagram.nodes.3.detail",
+          "before": "23 ≥ 20; subtract 2",
+          "after": "$23 ≥ $20; subtract $2 once"
+        },
+        {
+          "path": "en.diagram.nodes.4.detail",
+          "before": "21 units; delivery excluded",
+          "after": "$21; delivery excluded"
+        },
+        {
+          "path": "en.walkthrough.2.text",
+          "before": "The output is 21 currency units payable under this model, with delivery excluded. Its unit and scope are part of the answer.",
+          "after": "The output is $21 payable under this teaching model, excluding delivery. Its currency and scope are part of the answer."
+        },
+        {
+          "path": "zh.title",
+          "before": "计算任务的输入与输出",
+          "after": "计算机的输入、处理与输出"
+        },
+        {
+          "path": "en.title",
+          "before": "Inputs, representations and computational tasks",
+          "after": "Computer input, processing and output"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/02-en-title-language-2026-12-06.txt",
+          "sha256_before": "0c38b4fc57e60aace7b182fe84be28fea694136986d2788ab8b19e954ba594cf",
+          "sha256_after": "53541c38a185d4afcfbd9b83bb8c0df8ac7062f8f5782c4b733de575f9000d44",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: All numeric values unchanged: [12,8,3], subtotal0/12/20/23, threshold20, single discount2/result21, mistaken19, boundary20->18/19->19; EN dollar/ZH yuan localized teaching units, delivery excluded.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/02-en-title-language-money-correction.txt"
+          ]
+        },
+        "zh": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/02-zh-title-language-2026-12-06.txt",
+          "sha256_before": "d4e39c49567a4e70a6ad3d101e7bdb0256d50fdc954d2b399edc418a839f1428",
+          "sha256_after": "137dd3da39dfd75aa30666f48e0bca3c86347468d93d4e58f257fd9d82fc18d3",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: All numeric values unchanged: [12,8,3], subtotal0/12/20/23, threshold20, single discount2/result21, mistaken19, boundary20->18/19->19; EN dollar/ZH yuan localized teaching units, delivery excluded.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/02-zh-title-language-final-title.txt"
+          ]
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "All numeric values unchanged: [12,8,3], subtotal0/12/20/23, threshold20, single discount2/result21, mistaken19, boundary20->18/19->19; EN dollar/ZH yuan localized teaching units, delivery excluded."
+      ],
+      "reviewed_at": "2026-12-07",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "03",
+      "original_display_title": {
+        "zh": "程序怎样把想法变成动作",
+        "en": "From intent to a program"
+      },
+      "retained_original_title_fields": {
+        "zh": "程序怎样把想法变成动作",
+        "en": "From intent to a program"
+      },
+      "display_title": {
+        "zh": "程序、算法与运行环境",
+        "en": "Programs, algorithms and runtime environments"
+      },
+      "language_findings": [
+        "通读两语全部用户文字；把英文 running language environment 统一为 runtime environment，输出目录说法更明确；中文改正“日志说成功”“撤销副本”等生硬表达。",
+        "图中 CSV 的分类说明改为“未在已知类别中”，避免仿佛规则没有定义 other 分支；英文 footer 补足 before writing code。"
+      ],
+      "text_changes": [
+        {
+          "path": "en.sections.2.paragraphs.1",
+          "before": "Written code does not perform actions by itself. A running language environment executes it and uses operating-system facilities. Missing permissions, a full destination disk or a file disappearing midway can cause failure. Handling and reporting those failures is part of the program's behavior.",
+          "after": "Written code does not perform actions by itself. A runtime environment executes it and uses operating-system facilities. Missing permissions, a full destination disk or a file disappearing midway can cause failure. Handling and reporting those failures is part of the program's behavior."
+        },
+        {
+          "path": "en.sections.3.paragraphs.0",
+          "before": "For our three fictional files, copies of beach.JPG and notes.pdf enter pictures and documents. A copy of data.csv enters review. Originals remain. A result record connects each input to the rule used and the copy produced, making the action traceable.",
+          "after": "For our three fictional files, copies of beach.JPG and notes.pdf are saved in the pictures and documents folders. A copy of data.csv goes into the review folder. Originals remain. A result record connects each input to the rule used and the copy produced, making the action traceable."
+        },
+        {
+          "path": "zh.sections.1.paragraphs.1",
+          "before": "步骤之间还有依赖关系：确定类别后才能决定目标目录，确认目标名称后才能复制。如果把“记录成功”放在实际复制之前，日志就可能说成功而文件没有到达。程序的顺序直接影响它承诺了什么。",
+          "after": "步骤之间还有依赖关系：确定类别后才能决定目标目录，确认目标名称后才能复制。如果把“记录成功”放在实际复制之前，日志就可能显示成功，实际却没有生成副本。程序的顺序直接影响它承诺了什么。"
+        },
+        {
+          "path": "zh.sections.2.paragraphs.0",
+          "before": "遇到 jpg 就选图片目录，遇到 pdf 就选文档目录，这叫条件选择。把同一套步骤应用到列表中的每个文件，这叫循环。把分类规则封装为可以重复调用的部分，则用到了函数。后续课程会逐一展开这些积木。",
+          "after": "遇到 jpg 就选图片目录，遇到 pdf 就选文档目录，这叫条件选择。把同一套步骤应用到列表中的每个文件，这叫循环。把分类规则封装为可以重复调用的部分，则用到了函数。后续课程会逐一解释这些基本结构。"
+        },
+        {
+          "path": "zh.sections.2.paragraphs.2",
+          "before": "语法正确的程序也可能复制完前两个文件后，在第三个文件处失败。捕获异常时，应报告失败的是哪一步，不能把部分完成包装成“全部成功”。恢复可以依据记录继续，也可以只撤销本次产生的副本；没有重复处理规则就重跑整个流程，可能再生成一批副本。日志提供线索，但本身不是自动撤销功能。",
+          "after": "语法正确的程序也可能复制完前两个文件后，在第三个文件处失败。捕获异常时，应报告失败的是哪一步，不能把部分完成包装成“全部成功”。恢复时可以依据记录继续，也可以只删除本次创建的副本；没有重复处理规则就重跑整个流程，可能再生成一批副本。日志提供线索，但本身不是自动撤销功能。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对面向初学者的编程问题求解，以及把复杂任务拆成容易理解的小部分。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对条件执行、循环和函数如何表达程序行为。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对源代码如何交给语言实现执行，以及脚本输入、运行环境与文本编辑之间的区别。"
+        },
+        {
+          "path": "zh.title",
+          "before": "程序怎样把想法变成动作",
+          "after": "程序、算法与运行环境"
+        },
+        {
+          "path": "en.title",
+          "before": "From intent to a program",
+          "after": "Programs, algorithms and runtime environments"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/03-en-title-language-2026-12-06.txt",
+          "sha256_before": "7b0446b84c8895f77abd5586da363b0c5eee7db95d1bc1ab96ea78885f8e9ed6",
+          "sha256_after": "8e8124c77fbb4084aa6d64250bd4bf7fb918090af833db213db1c64206e380fd",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: beach.JPG/notes.pdf/data.csv; jpg/pdf/other classification ignoring case; copy not move; originals3/copies3; no overwrite, record outcomes and failure/retry boundaries.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/03-zh-title-language-2026-12-06.txt",
+          "sha256_before": "3f8aca840a5aa6a413d34243cd4e34ad573148a262ebaba4c098ed53df97265c",
+          "sha256_after": "dc7f5ca573223daf7d78fb96c0c7c766d7f0e32a423c1a5e65659d3735e65f32",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: beach.JPG/notes.pdf/data.csv; jpg/pdf/other classification ignoring case; copy not move; originals3/copies3; no overwrite, record outcomes and failure/retry boundaries.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "beach.JPG/notes.pdf/data.csv; jpg/pdf/other classification ignoring case; copy not move; originals3/copies3; no overwrite, record outcomes and failure/retry boundaries."
+      ],
+      "reviewed_at": "2026-12-06",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "04",
+      "original_display_title": {
+        "zh": "AI 是怎样参与一次回答的",
+        "en": "How AI produces an answer"
+      },
+      "retained_original_title_fields": {
+        "zh": "AI 是怎样参与一次回答的",
+        "en": "How AI produces an answer"
+      },
+      "display_title": {
+        "zh": "AI 回答的三种机制",
+        "en": "AI answers: rules, classification and generation"
+      },
+      "language_findings": [
+        "通读两语全部用户文字，统一 classification/分类主题和 runtime 之外的 AI 术语；中文“学习式”“上下文供给”“有据”等改为常用表达，首次解释词元。",
+        "图注将“训练产生参数/推理消耗参数”改为学习参数取值、推理使用参数与上下文，避免字面误解；不改训练/推理分离机制。",
+        "中文主图将“学习式分类器”“检查支持关系”“提出动作”等改成常用而准确的说法；中英副标题明确规则、分类与生成可以协作。"
+      ],
+      "text_changes": [
+        {
+          "path": "en.sections.0.heading",
+          "before": "Rules, predictions and generation can cooperate",
+          "after": "Rules, classification and generation can work together"
+        },
+        {
+          "path": "zh.sections.0.heading",
+          "before": "规则、预测与生成，可以协同工作",
+          "after": "规则、分类与生成可以协同工作"
+        },
+        {
+          "path": "zh.sections.0.paragraphs.0",
+          "before": "明确规则可以按“周日”查找一份维护好的开放日程；学习式分类器可以从带标签样本中学会把问题归为“开放时间”；生成模型可以结合问题与资料组织一段答复。这些是不同职责，不是必须依次发生的三步，也不是互斥的三类 AI：生成模型本身就是机器学习的一种做法。",
+          "after": "明确规则可以按“周日”查找一份维护好的开放日程；机器学习分类器可以从带标签样本中学会把问题归为“开放时间”；生成模型可以结合问题与资料组织一段答复。这些是不同职责，不是必须依次发生的三步，也不是互斥的三类 AI：生成模型本身就是机器学习的一种做法。"
+        },
+        {
+          "path": "zh.sections.1.heading",
+          "before": "训练先改变模型，使用时再产生回答",
+          "after": "训练与推理是两个不同过程"
+        },
+        {
+          "path": "zh.sections.2.paragraphs.0",
+          "before": "应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会变成 token：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续 token，多个步骤组合成我们看到的回答。",
+          "after": "应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会被划分为词元（token）：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续 token，多个步骤组合成我们看到的回答。"
+        },
+        {
+          "path": "zh.sections.2.paragraphs.0",
+          "before": "应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会被划分为词元（token）：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续 token，多个步骤组合成我们看到的回答。",
+          "after": "应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会被划分为词元（token）：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续词元，多个步骤组合成我们看到的回答。"
+        },
+        {
+          "path": "zh.sections.3.paragraphs.0",
+          "before": "一个应用可以先检索图书馆公告，再把公告放进上下文。也可以让模型提出工具调用，由应用执行搜索或查询，再把结果交回模型。这时答案来自模型与外部系统的组合，信息是否新鲜取决于实际检索的资料。",
+          "after": "一个应用可以先检索图书馆公告，再把公告放进上下文。也可以让模型提出工具调用，由应用执行搜索或查询，再把结果交回模型。这时答案来自模型与外部系统的组合，信息是否及时，取决于实际检索到的资料。"
+        },
+        {
+          "path": "en.diagram.caption",
+          "before": "Rule lookup, learned classification and generation are compatible roles. Training creates parameters; ordinary inference consumes parameters and context. The illustrated checked answer needs the correct current notice, not fluency alone.",
+          "after": "Rule lookup, learned classification and generation can work together. Training learns parameter values; ordinary inference uses those parameters and the current context. The illustrated answer needs a current notice for the correct branch; fluency alone is not enough."
+        },
+        {
+          "path": "zh.diagram.caption",
+          "before": "查表规则、学习式分类与生成可以组合。训练产生参数，普通推理使用参数与上下文。图中的有据结论依赖正确分馆的当前公告，语言流畅并不足够。",
+          "after": "查表规则、机器学习分类与生成可以组合使用。训练学习参数的取值，普通推理使用这些参数与当前上下文。图中有依据的结论依赖正确分馆的当前公告，仅有流畅表达还不够。"
+        },
+        {
+          "path": "zh.diagram.alt",
+          "before": "主图并列查表规则、学习式意图分类和生成模型，再分开训练与推理。A分馆当前公告经过检索和上下文供给，生成候选并核对支持关系后，才给出周日不开放的结论；缺少依据不能编造时间。",
+          "after": "主图展示查表规则、机器学习意图分类和生成模型，再分开训练与推理。A 分馆的当前公告经过检索，放入上下文；模型生成候选答案并核对依据后，才给出周日不开放的结论。缺少依据时不能编造时间。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对按明确规则计算与从数据训练模型的区别；生成模型属于机器学习，不是与机器学习互斥的类别。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对词元、上下文、模型参数、语言生成及语言模型的常见局限。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对资料准备、模型构建、训练、后训练及评测是不同过程。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对任务结果、执行轨迹与评分有效性为何都要评估。文章发表于 2026 年 1 月 9 日，属于厂商工程经验，不是独立基准。"
+        },
+        {
+          "path": "zh.title",
+          "before": "AI 是怎样参与一次回答的",
+          "after": "AI 回答的三种机制"
+        },
+        {
+          "path": "en.title",
+          "before": "How AI produces an answer",
+          "after": "AI answers: rules, classification and generation"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/04-en-title-language-2026-12-06.txt",
+          "sha256_before": "e471910e37306d34b967e854892b4c71f45308af3d61a848e1e0db5e5f235fed",
+          "sha256_after": "b31f6d920072099dc5f2b4ba1e1370fe606799c7b715b2f8645f39ac923cdec6",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: Rules/classifier/generation are compatible roles; generation is ML; training vs inference/parameter/context distinction; Branch A Sunday closed notice and verify-support→answer order; no fabricated time or tool authorization.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/04-zh-title-language-2026-12-06.txt",
+          "sha256_before": "b453a950702391ec11cfba396e5ff863c4d73bffd0ea1eeb0bf461c463c1a057",
+          "sha256_after": "ec9aeb752c750d79f875a493a3d55c2bf388d4a02e08bc721e851fbee9ab557b",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: Rules/classifier/generation are compatible roles; generation is ML; training vs inference/parameter/context distinction; Branch A Sunday closed notice and verify-support→answer order; no fabricated time or tool authorization.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "Rules/classifier/generation are compatible roles; generation is ML; training vs inference/parameter/context distinction; Branch A Sunday closed notice and verify-support→answer order; no fabricated time or tool authorization."
+      ],
+      "reviewed_at": "2026-12-06",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "05",
+      "original_display_title": {
+        "zh": "信息怎样变成比特",
+        "en": "How information becomes bits"
+      },
+      "retained_original_title_fields": {
+        "zh": "信息怎样变成比特",
+        "en": "How information becomes bits"
+      },
+      "display_title": {
+        "zh": "信息编码与压缩",
+        "en": "Information encoding and compression"
+      },
+      "language_findings": [
+        "通读两语所有文字，保留完整编码及压缩算例；将中文“连续次数”说明明确为分段记录取值/次数，补齐中英混排空格并统一词元名称。",
+        "“十六进制字节”改为“以十六进制书写的字节”；图内权限提示改为自然说法，不改变简化规则边界。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.sections.4.paragraphs.2",
+          "before": "一个无损小例子把八个 0 后接八个 1，记成连续次数 (0,8)、(1,8)，解码时恢复原来的十六个比特。实际文件是否变小，还取决于取值、次数与元数据怎样编码。相反，把灰度样本 [40,41] 向下取整到 10 的倍数，会得到 [40,40]；多个原值汇到同一结果，无法唯一恢复。再把它存成无损格式，也不能逆转已经发生的损失。",
+          "after": "无损压缩的一个简单例子是：把八个 0 后接八个 1 分成两段，分别记录“取值、连续次数”为 (0,8)、(1,8)，解码时恢复原来的十六个比特。实际文件是否变小，还取决于取值、次数与元数据怎样编码。相反，把灰度样本 [40,41] 向下取整到 10 的倍数，会得到 [40,40]；多个原值汇到同一结果，无法唯一恢复。再把它存成无损格式，也不能逆转已经发生的损失。"
+        },
+        {
+          "path": "zh.sections.5.paragraphs.1",
+          "before": "AI 处理文字时还常使用 token：它可能对应一个词、一部分词或其他片段，具体取决于模型的分词器。token、字符和字节是不同层次，不能用固定比例换算。数字系统能够交换数据，靠的是这些层次之间明确的转换。",
+          "after": "AI 处理文字时还常使用词元（token）：它可能对应一个词、一部分词或其他片段，具体取决于模型的分词器。token、字符和字节是不同层次，不能用固定比例换算。数字系统能够交换数据，靠的是这些层次之间明确的转换。"
+        },
+        {
+          "path": "zh.sections.5.paragraphs.1",
+          "before": "AI 处理文字时还常使用词元（token）：它可能对应一个词、一部分词或其他片段，具体取决于模型的分词器。token、字符和字节是不同层次，不能用固定比例换算。数字系统能够交换数据，靠的是这些层次之间明确的转换。",
+          "after": "AI 处理文字时还常使用词元（token）：它可能对应一个词、一部分词或其他片段，具体取决于模型的分词器。词元、字符和字节是不同层次，不能用固定比例换算。数字系统能够交换数据，靠的是这些层次之间明确的转换。"
+        },
+        {
+          "path": "zh.diagram.nodes.0.detail",
+          "before": "A 与中具有不同的Unicode编号",
+          "after": "A 与“中”有不同的 Unicode 码点"
+        },
+        {
+          "path": "en.diagram.nodes.1.detail",
+          "before": "41 E4 B8 AD are four hexadecimal bytes",
+          "after": "41 E4 B8 AD are four bytes written in hexadecimal"
+        },
+        {
+          "path": "zh.diagram.nodes.1.detail",
+          "before": "41 E4 B8 AD 是四个十六进制字节",
+          "after": "41 E4 B8 AD 是以十六进制写出的四个字节"
+        },
+        {
+          "path": "zh.diagram.nodes.2.detail",
+          "before": "0x41 的二进制是01000001",
+          "after": "0x41 的二进制是 01000001"
+        },
+        {
+          "path": "zh.diagram.nodes.4.label",
+          "before": "无损连续次数",
+          "after": "无损的连续段记录"
+        },
+        {
+          "path": "zh.diagram.nodes.4.detail",
+          "before": "(0,8)、(1,8)恢复十六个原始比特",
+          "after": "(0,8)、(1,8) 可恢复十六个原始比特"
+        },
+        {
+          "path": "zh.diagram.nodes.5.detail",
+          "before": "[40,41]变成[40,40]，失去区别",
+          "after": "[40,41] 变成 [40,40]，失去区别"
+        },
+        {
+          "path": "zh.diagram.caption",
+          "before": "UTF-8 字节采用十六进制表示。布尔输入是简化规则中的真假值。连续次数可恢复相同比特，取整会合并不同输入；不宣称实测压缩率或完整权限设计。",
+          "after": "UTF-8 字节以十六进制书写。布尔输入是简化规则中的真假值。记录连续段可恢复相同比特，取整则会让不同输入得到相同输出。这里没有测量压缩率，布尔规则也不是完整的权限系统。"
+        },
+        {
+          "path": "zh.diagram.alt",
+          "before": "图文同时展示A中从Unicode到UTF-8的映射、会员为真且账户有效为假的AND判断，以及可恢复的连续次数记录和不可唯一恢复的灰度取整对照。",
+          "after": "图中展示“A中”从 Unicode 码点到 UTF-8 字节的映射、会员为真且账户有效为假的 AND 判断，以及可以恢复原始比特的连续段记录，与不能唯一恢复原值的灰度取整。"
+        },
+        {
+          "path": "zh.walkthrough.0.text",
+          "before": "例子只有一个拉丁字母 A 和一个汉字中；屏幕上是两个可见字符。",
+          "after": "例子只有一个拉丁字母 A 和一个汉字“中”；屏幕上是两个可见字符。"
+        },
+        {
+          "path": "zh.walkthrough.3.text",
+          "before": "(0,8)、(1,8)恢复八个0和八个1；把[40,41]取整为[40,40]后，不能唯一识别第二个原始输入。",
+          "after": "(0,8)、(1,8) 可恢复八个 0 和八个 1；把 [40,41] 取整为 [40,40] 后，无法唯一确定第二个原始值。"
+        },
+        {
+          "path": "zh.ai.title",
+          "before": "token 不是文字的通用计量单位",
+          "after": "词元不是文字的通用计量单位"
+        },
+        {
+          "path": "zh.glossary.5.definition",
+          "before": "对真、假进行组合的运算，例如AND、OR和NOT。",
+          "after": "对真、假进行组合的运算，例如 AND、OR 和 NOT。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对 Unicode 码点、UTF-8 编码，以及字符与编码单位之间的区别。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对 UTF-8 如何用一至四个八位字节表示 Unicode 标量值，以及它与 ASCII 的兼容关系。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对像素、图像表示与 PNG 的无损压缩。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对语言模型使用各自分词器划分文本；词元不等同于字符或字节。"
+        },
+        {
+          "path": "sources.4.supports_zh",
+          "before": null,
+          "after": "核对逻辑运算、集合、序列与函数如何用于准确描述表示规则和条件。"
+        },
+        {
+          "path": "zh.title",
+          "before": "信息怎样变成比特",
+          "after": "信息编码与压缩"
+        },
+        {
+          "path": "en.title",
+          "before": "How information becomes bits",
+          "after": "Information encoding and compression"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/05-en-title-language-2026-12-06.txt",
+          "sha256_before": "3081de11ab2341a56c5648e2b1e37ed1d0b193c29548c03c5c45ccefb3c55eb3",
+          "sha256_after": "6d7f02d9479b483989d8a3ffc65502feded7c99c9a7de037e2b04c06087cbb01",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: 101₂=5; 0x41=65=01000001; A U+0041/中 U+4E2D; UTF-8 41 E4 B8 AD=4 bytes/32 bits; eight bits256patterns; 1AND0=0/1OR0=1/NOT0=1; RLE eight0/eight1 and (0,8)(1,8); [40,41]->[40,40], overhead/non-reversibility boundaries.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/05-zh-title-language-label-correction.txt",
+              "sha256_before": "8adfea9cf0bd6c2165d49157d88e52b5bdeccf23cf7aff700dc99fa93f12bd0d",
+              "sha256_after": "9c2507f545e1b0d18824b273e610474c2a34bf99932554d81c1cefa10903c06c"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/05-zh-title-language-2026-12-06.txt",
+          "sha256_before": "8adfea9cf0bd6c2165d49157d88e52b5bdeccf23cf7aff700dc99fa93f12bd0d",
+          "sha256_after": "9c2507f545e1b0d18824b273e610474c2a34bf99932554d81c1cefa10903c06c",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: 101₂=5; 0x41=65=01000001; A U+0041/中 U+4E2D; UTF-8 41 E4 B8 AD=4 bytes/32 bits; eight bits256patterns; 1AND0=0/1OR0=1/NOT0=1; RLE eight0/eight1 and (0,8)(1,8); [40,41]->[40,40], overhead/non-reversibility boundaries.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "101₂=5; 0x41=65=01000001; A U+0041/中 U+4E2D; UTF-8 41 E4 B8 AD=4 bytes/32 bits; eight bits256patterns; 1AND0=0/1OR0=1/NOT0=1; RLE eight0/eight1 and (0,8)(1,8); [40,41]->[40,40], overhead/non-reversibility boundaries."
+      ],
+      "reviewed_at": "2026-12-06",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "06",
+      "original_display_title": {
+        "zh": "程序的五块积木",
+        "en": "Five building blocks of a program"
+      },
+      "retained_original_title_fields": {
+        "zh": "程序的五块积木",
+        "en": "Five building blocks of a program"
+      },
+      "display_title": {
+        "zh": "编程基础",
+        "en": "Programming fundamentals"
+      },
+      "language_findings": [
+        "通读两语全部文字；将正文含糊的 minor/major currency units 与现有图中的 cents/分统一为明确的教学金额，保留全部整数数值与 1:100 换算。",
+        "中文“处理器接手”改为异常处理代码，避免误解为硬件处理器；支持标题和图注用基本概念替代反复的“积木”。",
+        "最新 AI 候选代码→独立边界检查→人工核对路径完整保留，不回退到旧图片。"
+      ],
+      "text_changes": [
+        {
+          "path": "en.scenario",
+          "before": "A fictional shop offers free delivery when the item subtotal reaches 3,000 minor currency units (100 per major unit); otherwise delivery costs 500. Two items cost 1,200 and 800. This teaching example uses nonnegative integers and excludes tax, refunds, and discounts. A small rule is enough to reveal a program’s structure.",
+          "after": "A fictional shop offers free delivery when the item subtotal reaches 3,000 cents; otherwise delivery costs 500 cents. Two items cost 1,200 and 800 cents. This teaching example uses dollars and cents, with 100 cents to a dollar, and nonnegative integer amounts. Prices are hypothetical; tax, refunds and discounts are excluded. A small rule is enough to reveal a program’s structure."
+        },
+        {
+          "path": "zh.scenario",
+          "before": "一家虚构商店规定：商品小计达到 3000 分免配送费，否则收 500 分。购物车里有 1200 分和 800 分两件商品。这个例子只使用非负整数分，不考虑税、退款和优惠。规则很小，却足够看见程序的基本结构。",
+          "after": "一家虚构商店规定：商品小计达到 3000 分免配送费，否则收 500 分。购物车里有 1200 分和 800 分两件商品。本教学例子用元和分表示金额，1 元等于 100 分，价格均为假设值。金额以分为单位，用非负整数记录，不考虑税、退款和优惠。规则虽小，却足够展示程序的基本结构。"
+        },
+        {
+          "path": "en.sections.0.paragraphs.1",
+          "before": "Our amounts use integer minor units so that decimal money representation does not distract from the first program. A real system must also specify currency, rounding, valid inputs, and exceptional cases. Types help, but they do not define the business policy.",
+          "after": "Our amounts use integer cents so that decimal money representation does not distract from the first program. A real system must also specify currency, rounding, valid inputs, and exceptional cases. Types help, but they do not define the business policy."
+        },
+        {
+          "path": "zh.sections.0.heading",
+          "before": "值与类型：先弄清手里是什么",
+          "after": "值与类型：明确数据的类别"
+        },
+        {
+          "path": "zh.sections.4.paragraphs.1",
+          "before": "返回值是交给调用方继续使用的数据，打印只是把内容显示出来，两者不是同一件事。函数也不会天然保证正确；输入约定、边界条件和实际需求仍然需要对齐。五块积木组合起来，才形成可读、可追踪的程序。",
+          "after": "返回值是交给调用方继续使用的数据，打印只是把内容显示出来，两者不是同一件事。函数也不会天然保证正确；输入约定、边界条件和实际需求仍然需要对齐。这五项基本概念结合起来，才形成可读、可追踪的程序。"
+        },
+        {
+          "path": "zh.sections.5.heading",
+          "before": "输入、输出与异常，跨越程序边界",
+          "after": "输入、输出与异常处理"
+        },
+        {
+          "path": "zh.sections.5.paragraphs.1",
+          "before": "异常会中断正常路径，直到合适的处理器接手，或者程序报告未处理的失败。有效的错误处理应说明哪项输入或哪次操作有问题；悄悄把坏金额替换为零，会改变购物规则。print 把文字交给输出目的地，return 则把费用值交回调用者；两者本身都不等于保存订单或向顾客扣款。",
+          "after": "异常会中断正常执行流程，直到相应的异常处理代码处理它；若异常没有被处理，程序就会报告错误。有效的错误处理应说明哪项输入或哪次操作有问题；悄悄把坏金额替换为零，会改变购物规则。print 把文字交给输出目的地，return 则把费用值交回调用者；两者本身都不等于保存订单或向顾客扣款。"
+        },
+        {
+          "path": "en.diagram.title",
+          "before": "Five building blocks in one purchase",
+          "after": "Five programming concepts in one purchase"
+        },
+        {
+          "path": "zh.diagram.title",
+          "before": "购物计算中的五块积木",
+          "after": "购物计算中的五项编程基础"
+        },
+        {
+          "path": "zh.diagram.caption",
+          "before": "五种概念协同工作，不是必须按图中顺序依次执行的五个步骤。示例金额与门槛均为教学假设。 AI 起草的候选代码也必须接受同一规则核对；边界样例是另两组输入。",
+          "after": "五种概念协同工作，不是必须按图中顺序依次执行的五个步骤。示例金额与门槛均为教学假设。AI 起草的候选代码也必须接受同一规则核对；边界样例是另两组输入。"
+        },
+        {
+          "path": "zh.diagram.alt",
+          "before": "五块程序积木分别对应整数金额、名为 subtotal 的小计、配送费门槛条件、逐件累加的循环，以及返回配送费的函数。",
+          "after": "五项编程概念分别对应以分计的整数金额、名为 subtotal 的小计、配送费门槛、逐件累加的循环，以及返回配送费的函数。"
+        },
+        {
+          "path": "en.walkthrough.0.text",
+          "before": "The item amounts are [1200, 800], both in minor units. Initialize subtotal to 0.",
+          "after": "The item amounts are [1200, 800], both in cents. Initialize subtotal to 0."
+        },
+        {
+          "path": "en.walkthrough.3.text",
+          "before": "The main flow adds 2000 and 500, yielding 2500 minor units: 25.00 major currency units. This example does not specify a real currency.",
+          "after": "The main flow adds 2000 and 500, yielding 2500 cents, or $25.00. These are fictional teaching prices."
+        },
+        {
+          "path": "zh.walkthrough.3.text",
+          "before": "主流程把 2000 与 500 相加，得到总计 2500 分，也就是 25.00 个主货币单位；示例未指定真实币种。",
+          "after": "主流程把 2000 与 500 相加，得到总额 2500 分，也就是 25.00 元。这里采用的是教学假设价格。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对数值、字符串、列表、赋值和基础计算示例。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对条件、循环、函数定义、参数与返回值。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对数据类型、真假值，以及数字与序列上的操作为何含义不同。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对运行时异常、错误类型与明确的异常处理，并区分语法合法、打印成功和任务成功。"
+        },
+        {
+          "path": "zh.title",
+          "before": "程序的五块积木",
+          "after": "编程基础"
+        },
+        {
+          "path": "en.title",
+          "before": "Five building blocks of a program",
+          "after": "Programming fundamentals"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/06-en-title-language-2026-12-06.txt",
+          "sha256_before": "f0ae9976555d12c0e98d4054aa717dbddb1cfd0b65dfb806543222d8a8caa496",
+          "sha256_after": "e53cd19af87386ac1ad507d7c8b75fa180f7f3051707d419ddb8f4e981366fbd",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: shipping_for/subtotal names; one initialization; [1200,800] subtotal0→1200→2000; threshold>=3000; actual false branch fee500/total2500; inactive fee0 branch; AI candidate checks2999→3499 and3000→3000; 100 minor per major unit; no real prices or payment effect.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/06-zh-title-language-2026-12-06.txt",
+          "sha256_before": "d75a4b0f2f3c22748bb37f76f6c53da945aecea21951ded8e104860fd5eae6aa",
+          "sha256_after": "d598c7b8a4be8781e0ea5db28b5c4bdc2124f229806b0ea977093b1df8b88f61",
+          "check_notes": "Title/language review 2026-12-06: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: shipping_for/subtotal names; one initialization; [1200,800] subtotal0→1200→2000; threshold>=3000; actual false branch fee500/total2500; inactive fee0 branch; AI candidate checks2999→3499 and3000→3000; 100 minor per major unit; no real prices or payment effect.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "shipping_for/subtotal names; one initialization; [1200,800] subtotal0→1200→2000; threshold>=3000; actual false branch fee500/total2500; inactive fee0 branch; AI candidate checks2999→3499 and3000→3000; 100 minor per major unit; no real prices or payment effect."
+      ],
+      "reviewed_at": "2026-12-06",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "07",
+      "original_display_title": {
+        "zh": "手机为什么会快、卡、热",
+        "en": "Why devices get fast, slow, and hot"
+      },
+      "retained_original_title_fields": {
+        "zh": "手机为什么会快、卡、热",
+        "en": "Why devices get fast, slow, and hot"
+      },
+      "display_title": {
+        "zh": "计算机硬件与性能",
+        "en": "Computer hardware and performance"
+      },
+      "language_findings": [
+        "通读两语全部文字；英文机制说明已通顺，除主标题外保留。中文将“资源接力”改为涉及多种资源，避免误导为只能串行；修正“整座相册”“假设的实测速度”“放回条件”等表达。",
+        "首次解释图像解码；把未解释的冷热启动改成首次/重复使用，保留原有缓存、持续负载和测量边界。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.sections.0.heading",
+          "before": "一次动作需要很多资源接力",
+          "after": "一次操作涉及多种资源"
+        },
+        {
+          "path": "zh.sections.0.paragraphs.0",
+          "before": "点击相册后，系统可能读取缩略图、把数据放入内存、解码图像，再交给图形系统显示。如果原图只在云端，还要经过网络。一次点击并非只让 CPU 做一道算术题。",
+          "after": "点击相册后，系统可能读取缩略图、把数据放入内存、把图像文件解码成可显示的数据，再交给图形系统显示。如果原图只在云端，还要经过网络。一次点击并非只让 CPU 做一道算术题。"
+        },
+        {
+          "path": "zh.sections.3.paragraphs.1",
+          "before": "升级一个不受限的部件，常常只能带来很小改善。若原图还没从网络到达，更快的计算单元仍得等数据。分析性能需要说清任务、输入规模、冷热启动和测量环境，而不能只说“跑分更高”。",
+          "after": "升级一个不受限的部件，常常只能带来很小改善。若原图还没从网络到达，更快的计算单元仍得等数据。分析性能需要说清任务、输入规模、首次还是重复使用，以及测量环境，而不能只说“跑分更高”。"
+        },
+        {
+          "path": "zh.sections.4.heading",
+          "before": "速度要服从功耗与温度边界",
+          "after": "性能受功耗和温度限制"
+        },
+        {
+          "path": "zh.walkthrough.1.title",
+          "before": "任务变成搜索整座相册",
+          "after": "任务变成搜索整个相册"
+        },
+        {
+          "path": "zh.walkthrough.0.text",
+          "before": "文件从存储读取，进入内存，经过解码和显示。再次打开时，已有缓存可能缩短等待。此处描述机制，不提供假设的实测速度。",
+          "after": "文件从存储读取，进入内存，经过解码和显示。再次打开时，已有缓存可能缩短等待。这里说明机制，没有提供实测耗时或速率。"
+        },
+        {
+          "path": "zh.ai.title",
+          "before": "AI 性能也受取数和部署位置影响",
+          "after": "AI 性能也受数据读取与部署位置影响"
+        },
+        {
+          "path": "zh.ai.body",
+          "before": "本地模型需要存放权重并不断读取数据，处理器速度之外，内存容量、带宽和能耗也很关键。云端 AI 把部分计算移到服务端，同时引入网络和排队等待。端侧或云端的选择，要放回具体任务与设备条件。",
+          "after": "本地模型需要存放权重并不断读取数据，处理器速度之外，内存容量、带宽和能耗也很关键。云端 AI 把部分计算移到服务端，同时引入网络和排队等待。选择在设备端还是云端运行，需要结合具体任务与设备条件。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对时钟周期不等于完成的指令数，以及架构、缓存、功耗和工作负载对性能的影响。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对应用内存、资源回收，以及内存压力如何影响应用行为。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对设备的温度管理，以及内部高温时可能出现的性能降低。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对 GPU 并行执行，以及计算与数据在内存中移动之间的关系。"
+        },
+        {
+          "path": "zh.title",
+          "before": "手机为什么会快、卡、热",
+          "after": "计算机硬件与性能"
+        },
+        {
+          "path": "en.title",
+          "before": "Why devices get fast, slow, and hot",
+          "after": "Computer hardware and performance"
+        }
+      ],
+      "posters": {
+        "en": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/07-en-title-language-2026-12-06.txt",
+              "sha256_before": "54d9ee34409f8da888a758ce85f6a9114f80f0934f704a2c4b4c194f2fa48ab7",
+              "sha256_after": "708357dc8f7782185ebcf7a1777c6de7bdd31f6f9676e2f15348395390189e0d"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/07-en-title-language-2026-12-06.txt",
+          "sha256_before": "54d9ee34409f8da888a758ce85f6a9114f80f0934f704a2c4b4c194f2fa48ab7",
+          "sha256_after": "708357dc8f7782185ebcf7a1777c6de7bdd31f6f9676e2f15348395390189e0d",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: CPU/GPU/RAM/cache/storage/network/power/thermal responsibilities; no mandatory sequential pipeline; serial200+50+50=300ms and halved processing275ms;100photos/10s=10photos/s; latency/throughput, capacity/bandwidth, cold-cache/sustained distinctions.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/07-zh-title-language-2026-12-06.txt",
+              "sha256_before": "dbaa1230647f5e723f57bd776d16e503bf8dabc8fa2e932dfe49adda78df17b3",
+              "sha256_after": "f6363141c408d23b2b23cb2f11d61d48491e39a3c8a50aa413a42ead19ff4332"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/07-zh-title-language-2026-12-06.txt",
+          "sha256_before": "dbaa1230647f5e723f57bd776d16e503bf8dabc8fa2e932dfe49adda78df17b3",
+          "sha256_after": "f6363141c408d23b2b23cb2f11d61d48491e39a3c8a50aa413a42ead19ff4332",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: CPU/GPU/RAM/cache/storage/network/power/thermal responsibilities; no mandatory sequential pipeline; serial200+50+50=300ms and halved processing275ms;100photos/10s=10photos/s; latency/throughput, capacity/bandwidth, cold-cache/sustained distinctions.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "CPU/GPU/RAM/cache/storage/network/power/thermal responsibilities; no mandatory sequential pipeline; serial200+50+50=300ms and halved processing275ms;100photos/10s=10photos/s; latency/throughput, capacity/bandwidth, cold-cache/sustained distinctions."
+      ],
+      "reviewed_at": "2026-12-07",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "08",
+      "original_display_title": {
+        "zh": "一条消息怎样到达朋友手机",
+        "en": "A message’s journey"
+      },
+      "retained_original_title_fields": {
+        "zh": "一条消息怎样到达朋友手机",
+        "en": "A message’s journey"
+      },
+      "display_title": {
+        "zh": "网络消息的传输",
+        "en": "How network messages travel"
+      },
+      "language_findings": [
+        "通读两语全部文字，英文“Locking the body”改为直接说明加密消息正文；中文改正“把包交向目的地”和逻辑式状态表述。",
+        "图中“状态证明”改为报告/说明相应阶段，避免把界面状态当作绝对证据；图例明确是已读回执受双方开启条件约束。"
+      ],
+      "text_changes": [
+        {
+          "path": "en.sections.0.paragraphs.1",
+          "before": "Content and delivery information are different. Locking the body does not remove the need to route it to a recipient. What information is exposed depends on the design; a lock icon alone does not establish every privacy property.",
+          "after": "Content and delivery information are different. Encrypting the message body does not remove the need to route it to a recipient. What information is exposed depends on the design; a lock icon alone does not establish every privacy property."
+        },
+        {
+          "path": "zh.sections.1.paragraphs.2",
+          "before": "本地 Wi-Fi 路由器或蜂窝基站只是接入环节，不是整个互联网。不同运营网络互相连接，路由器依据网络地址和转发信息，把包交向目的地；路径与延迟都可能变化。图中的两个“网络”图标概括了许多中间组织和设备，直线箭头描述逻辑投递，并非只有一次无线跳转或一条为此消息专门保留的线路。",
+          "after": "本地 Wi-Fi 路由器或蜂窝基站只是接入环节，不是整个互联网。不同运营网络互相连接，路由器依据网络地址和转发信息，逐跳把数据包转发到目的地；路径与延迟都可能变化。图中的两个“网络”图标概括了许多中间组织和设备，直线箭头描述逻辑投递，并非只有一次无线跳转或一条为此消息专门保留的线路。"
+        },
+        {
+          "path": "zh.sections.3.heading",
+          "before": "每一种状态只说明一个有限事实",
+          "after": "每种状态只说明特定阶段"
+        },
+        {
+          "path": "zh.sections.4.heading",
+          "before": "端到端是加密边界，也是产品设计边界",
+          "after": "端到端加密有明确的保护范围"
+        },
+        {
+          "path": "zh.walkthrough.0.text",
+          "before": "在这个教学场景中，消息服务接收了密文，收件设备没有联网。“已发送”可以成立，“已送达”还不能成立。",
+          "after": "在这个教学场景中，消息服务已接收密文，但收件设备没有联网。此时可以显示“已发送”，还不能显示“已送达”。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对 TCP 提供可靠、有序字节流的含义，并区分传输完成与应用层消息状态。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对 Signal 为暂时离线的设备排队保存加密消息；端到端加密与服务运行承担不同职责。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对 Signal 将到达服务、到达收件设备及已读回执区分开；已读回执需要双方开启。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对 Signal 对会话内容使用端到端加密。这是具体产品例子，不代表所有聊天工具都如此。"
+        },
+        {
+          "path": "sources.4.supports_zh",
+          "before": null,
+          "after": "核对接入网络、路由器和互联运营网络如何在端点之间传送数据，而非由一根专线直接连接。"
+        },
+        {
+          "path": "sources.5.supports_zh",
+          "before": null,
+          "after": "核对平台推送系统如何连接应用服务器、消息基础设施与客户端；通知和应用数据分属不同职责。这里不据此推断 Signal 的内部实现。"
+        },
+        {
+          "path": "zh.title",
+          "before": "一条消息怎样到达朋友手机",
+          "after": "网络消息的传输"
+        },
+        {
+          "path": "en.title",
+          "before": "A message’s journey",
+          "after": "How network messages travel"
+        }
+      ],
+      "posters": {
+        "en": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/08-en-title-language-2026-12-06.txt",
+              "sha256_before": "74bdbb35bdd99f3ddea321bd10da4c79d8fb84e9276d50d1e9585db50862a2c2",
+              "sha256_after": "c8ffbb263e916794156473a3cf883d4b383f9438e79ce642816193fa15a9e3f5"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/08-en-title-language-2026-12-06.txt",
+          "sha256_before": "74bdbb35bdd99f3ddea321bd10da4c79d8fb84e9276d50d1e9585db50862a2c2",
+          "sha256_after": "c8ffbb263e916794156473a3cf883d4b383f9438e79ce642816193fa15a9e3f5",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: See you at six/六点见; endpoint encryption/service relayed ciphertext/network/decryption/display; sent=service vs delivered=device vs read only both enabled; stable sender-attached m42 retry design retained; transport/message boundary and AI sharing caveats.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/08-zh-title-language-2026-12-06.txt",
+              "sha256_before": "d9ef574520c6294624f5eab5b893e1dc9829c7a2d2bd6e6caa901e6747d9c690",
+              "sha256_after": "0262c8533cc8c606ef45fc22e79159fbd37ab0f05ccb588353dc2b28ab8684b3"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/08-zh-title-language-2026-12-06.txt",
+          "sha256_before": "d9ef574520c6294624f5eab5b893e1dc9829c7a2d2bd6e6caa901e6747d9c690",
+          "sha256_after": "0262c8533cc8c606ef45fc22e79159fbd37ab0f05ccb588353dc2b28ab8684b3",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: See you at six/六点见; endpoint encryption/service relayed ciphertext/network/decryption/display; sent=service vs delivered=device vs read only both enabled; stable sender-attached m42 retry design retained; transport/message boundary and AI sharing caveats.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "See you at six/六点见; endpoint encryption/service relayed ciphertext/network/decryption/display; sent=service vs delivered=device vs read only both enabled; stable sender-attached m42 retry design retained; transport/message boundary and AI sharing caveats."
+      ],
+      "reviewed_at": "2026-12-07",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "09",
+      "original_display_title": {
+        "zh": "为什么订单不能只放在一个表格里",
+        "en": "When orders outgrow a spreadsheet"
+      },
+      "retained_original_title_fields": {
+        "zh": "为什么订单不能只放在一个表格里",
+        "en": "When orders outgrow a spreadsheet"
+      },
+      "display_title": {
+        "zh": "数据库的作用",
+        "en": "What a database does"
+      },
+      "language_findings": [
+        "通读两语所有用户文字；英文已自然，除主标题与末尾能力表述外保留。中文把“改变同一批事实”“稳定地指认”等改为具体业务记录和稳定标识。",
+        "主图底栏改为数据库帮助执行明确规则，避免被读成数据库会自动落实所有业务意图；不改事务、并发和历史价格示例。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.scenario",
+          "before": "小店每天收到十几张订单时，一张电子表格很方便。后来客服修改地址、仓库扣减库存、财务核对付款，三个人都在改变同一批事实。困难从“把数字放进格子”变成了“让大家看到彼此一致、可以追溯的结果”。",
+          "after": "小店每天收到十几张订单时，一张电子表格很方便。后来客服修改地址、仓库扣减库存、财务核对付款，多个人同时更新相关业务记录。困难从“把数字放进格子”变成了“让各方看到相互一致、可以追溯的业务记录”。"
+        },
+        {
+          "path": "zh.sections.1.paragraphs.0",
+          "before": "一个简化模型包含客户、商品、订单和订单明细。客户有客户编号，订单用客户编号指向客户，明细用订单编号与商品编号说明谁买了什么。编号负责稳定地指认记录，名称负责让人读懂。",
+          "after": "一个简化模型包含客户、商品、订单和订单明细。客户有客户编号，订单用客户编号指向客户，明细用订单编号与商品编号说明谁买了什么。编号提供稳定的记录标识，名称则便于阅读。"
+        },
+        {
+          "path": "zh.sections.2.paragraphs.2",
+          "before": "一个具体保护办法是：在创建订单的同一事务里，仅当当前库存不少于所购数量时才扣减。初始库存为一，第一笔成功扣减后变成零，第二笔就不再满足条件，不能继续创建成功订单。程序还要检查这次受条件保护的修改是否真的发生；先读出一、过一会儿再写零，并不能守住并发规则。这里给出的是事务机制轨迹，不是完整可运行的结账实现。",
+          "after": "一个具体保护办法是：在创建订单的同一事务里，仅当当前库存不少于所购数量时才扣减。初始库存为一，第一笔成功扣减后变成零，第二笔购买就不满足扣减条件，不能按成功订单提交。程序还要检查这次受条件保护的修改是否真的发生；先读出一、过一会儿再写零，并不能守住并发规则。这里给出的是事务机制轨迹，不是完整可运行的结账实现。"
+        },
+        {
+          "path": "zh.walkthrough.1.title",
+          "before": "共同提交",
+          "after": "在事务中提交相关变更"
+        },
+        {
+          "path": "zh.ai.title",
+          "before": "AI 能生成查询，数据规则仍是底座",
+          "after": "AI 查询仍需遵守数据规则"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对事务如何把相关变更作为整体处理：一起完成，或都不生效。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对外键如何约束记录关系，以及 SQLite 在需要时必须正确启用外键检查。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对并发变更的可见性与数据库的隔离行为和配置有关。"
+        },
+        {
+          "path": "zh.title",
+          "before": "为什么订单不能只放在一个表格里",
+          "after": "数据库的作用"
+        },
+        {
+          "path": "en.title",
+          "before": "When orders outgrow a spreadsheet",
+          "after": "What a database does"
+        }
+      ],
+      "posters": {
+        "en": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/09-en-title-language-2026-12-06.txt",
+              "sha256_before": "3c791051f48fb3c555ec15a7a9f10eac959e61b08a44d5dcf17b362c5dc0f47f",
+              "sha256_after": "2facb05079e681bd18da48b80bbbfaa75656aae6b5438d90b4aa45b1c534a2f1"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/09-en-title-language-2026-12-06.txt",
+          "sha256_before": "3c791051f48fb3c555ec15a7a9f10eac959e61b08a44d5dcf17b362c5dc0f47f",
+          "sha256_after": "2facb05079e681bd18da48b80bbbfaa75656aae6b5438d90b4aa45b1c534a2f1",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: C07/O15/P01; historical49.99 vs current59.99; quantity1; stock1→0; competing purchase unavailable; transaction all commit or all rollback; explicit guarded update in supplement, external effects/backup boundaries.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/09-zh-title-language-2026-12-06.txt",
+              "sha256_before": "5b829a71b9a8830eb8e757fbde1f49006c97cbeee98a45be16d45843c9151753",
+              "sha256_after": "51e74c0843c37ca919c35d963519fdb28c13e1b75711ce6843288d7ba447a8ed"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/09-zh-title-language-2026-12-06.txt",
+          "sha256_before": "5b829a71b9a8830eb8e757fbde1f49006c97cbeee98a45be16d45843c9151753",
+          "sha256_after": "51e74c0843c37ca919c35d963519fdb28c13e1b75711ce6843288d7ba447a8ed",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: C07/O15/P01; historical49.99 vs current59.99; quantity1; stock1→0; competing purchase unavailable; transaction all commit or all rollback; explicit guarded update in supplement, external effects/backup boundaries.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "C07/O15/P01; historical49.99 vs current59.99; quantity1; stock1→0; competing purchase unavailable; transaction all commit or all rollback; explicit guarded update in supplement, external effects/backup boundaries."
+      ],
+      "reviewed_at": "2026-12-07",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "10",
+      "original_display_title": {
+        "zh": "系统为什么会信错人",
+        "en": "Where systems place trust"
+      },
+      "retained_original_title_fields": {
+        "zh": "系统为什么会信错人",
+        "en": "Where systems place trust"
+      },
+      "display_title": {
+        "zh": "计算机系统的信任边界",
+        "en": "Trust boundaries in computer systems"
+      },
+      "language_findings": [
+        "通读两语全部文字；改正中文“错误发生在另一个问题上”“组织权限缺失”“逐资源授权”等不够自然的表达，并让“另一位顾客”的情境明确。",
+        "解释已出现但未说明的盐值；只重新核验 OWASP 密码存储来源，因此只更新该来源 checked 日期。",
+        "图中访问授权明确为检查订单权限；英文锁头口号改为 TLS 与授权本身承担的职责，保留全部信任边界和隐私示例。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.scenario",
+          "before": "客服登录后台后能够查看需要处理的订单。一天，页面地址中的订单编号从 O15 变成了 O16，页面仍然返回完整资料。登录本身可能完全正常，错误发生在另一个问题上：系统为什么相信这个人有权读取这一条记录？",
+          "after": "客服登录后台后能够查看需要处理的订单。有一天，页面地址中的订单编号从 O15 变成了 O16，页面仍然返回另一位顾客的完整资料。登录本身可能完全正常；问题在于，系统凭什么认定这个人有权读取这条记录？"
+        },
+        {
+          "path": "zh.sections.0.paragraphs.1",
+          "before": "攻击面是系统可以被影响的接口与入口集合。本例订单查询接口接受调用方提供的编号；信任边界就在请求进入服务端规则检查、资料被返回之前。说清这四件事，就能解释为什么连接上的锁头或难猜的编号不能修复组织权限缺失。它也让假设可以讨论，而不是把所有人一律当作同样危险。",
+          "after": "攻击面是可能被用来影响系统的接口和入口。本例订单查询接口接受调用方提供的编号；信任边界就在请求进入服务端规则检查、资料被返回之前。说清这四件事，就能解释为什么连接上的锁头或难猜的编号不能修复组织权限缺失。它也让假设可以讨论，而不是把所有人一律当作同样危险。"
+        },
+        {
+          "path": "zh.sections.0.paragraphs.1",
+          "before": "攻击面是可能被用来影响系统的接口和入口。本例订单查询接口接受调用方提供的编号；信任边界就在请求进入服务端规则检查、资料被返回之前。说清这四件事，就能解释为什么连接上的锁头或难猜的编号不能修复组织权限缺失。它也让假设可以讨论，而不是把所有人一律当作同样危险。",
+          "after": "攻击面是可能被用来影响系统的接口和入口。本例订单查询接口接受调用方提供的编号；本例的信任边界位于服务端接收请求并检查权限的位置；检查通过后才返回资料。说清这四件事，就能解释为什么连接上的锁头或难猜的编号不能修复组织权限缺失。它也让假设可以讨论，而不是把所有人一律当作同样危险。"
+        },
+        {
+          "path": "zh.sections.0.paragraphs.1",
+          "before": "攻击面是可能被用来影响系统的接口和入口。本例订单查询接口接受调用方提供的编号；本例的信任边界位于服务端接收请求并检查权限的位置；检查通过后才返回资料。说清这四件事，就能解释为什么连接上的锁头或难猜的编号不能修复组织权限缺失。它也让假设可以讨论，而不是把所有人一律当作同样危险。",
+          "after": "攻击面是可能被用来影响系统的接口和入口。本例订单查询接口接受调用方提供的编号；本例的信任边界位于服务端接收请求并检查权限的位置；检查通过后才返回资料。说清这四件事，就能解释为什么连接上的锁头或难猜的编号不能弥补缺少所属店铺权限检查的问题。它也让假设可以讨论，而不是把所有人一律当作同样危险。"
+        },
+        {
+          "path": "zh.sections.1.paragraphs.0",
+          "before": "认证用于判断访问者的身份，例如通过密码和额外验证因素证明账号归属。授权决定这个身份在当前条件下能访问什么资源、执行什么动作。通过登录不应自动获得所有数据的访问权。",
+          "after": "认证用于判断访问者的身份，例如用密码及另一类验证信息核对账号归属。授权决定这个身份在当前条件下能访问什么资源、执行什么动作。通过登录不应自动获得所有数据的访问权。"
+        },
+        {
+          "path": "en.sections.3.paragraphs.1",
+          "before": "A hash maps input to a digest; it is not reversible encryption unlocked by a second key. Password storage needs a suitable, salted password-hashing scheme. Correct transport protection and password storage would not fix the shop's missing order authorization check.",
+          "after": "A hash maps input to a digest; it is not reversible encryption unlocked by a second key. Password storage needs a suitable password-hashing scheme with a separate random salt for each password. The salt is an additional value used in hashing; it is not a decryption key. Correct transport protection and password storage would not fix the shop's missing order authorization check."
+        },
+        {
+          "path": "zh.sections.3.paragraphs.1",
+          "before": "哈希把输入映射为摘要，不是用另一把钥匙就能解开的加密。密码存储应使用适合密码的、带盐的专用哈希方案。即便传输和密码存储都做对了，错误的订单授权仍会把数据交给不该看到的人。",
+          "after": "哈希把输入映射为摘要，不是用另一把钥匙就能解开的加密。密码存储应使用专用哈希方案，并为每个密码使用独立的随机盐值。盐值是参与哈希的附加数据，不是解密密钥。即便传输和密码存储都做对了，错误的订单授权仍会把数据交给不该看到的人。"
+        },
+        {
+          "path": "zh.sections.5.paragraphs.0",
+          "before": "安全关注未授权披露、不希望发生的修改和服务不可用。隐私还要问：为这个任务收集、保留和使用个人资料是否恰当，是否符合相关期待。系统可能正确认证分析员并加密导出文件，却在客服只需订单状态时导出整段客户历史。访问可能已经获准，收集范围仍然可能过大。",
+          "after": "安全关注未授权披露、不希望发生的修改和服务不可用。隐私还要问：为这个任务收集、保留和使用个人资料是否恰当，是否符合相关期待。系统可能正确核实分析人员的身份并加密导出文件，却在客服只需订单状态时导出整段客户历史。访问可能已经获准，收集范围仍然可能过大。"
+        },
+        {
+          "path": "zh.sections.5.paragraphs.0",
+          "before": "安全关注未授权披露、不希望发生的修改和服务不可用。隐私还要问：为这个任务收集、保留和使用个人资料是否恰当，是否符合相关期待。系统可能正确核实分析人员的身份并加密导出文件，却在客服只需订单状态时导出整段客户历史。访问可能已经获准，收集范围仍然可能过大。",
+          "after": "安全关注未授权披露、不希望发生的修改和服务不可用。隐私还要问：为这个任务收集、保留和使用个人资料是否恰当，是否符合相关期待。系统可能正确核实分析人员的身份并加密导出文件，却在客服只需订单状态时导出客户的全部历史记录。访问可能已经获准，收集范围仍然可能过大。"
+        },
+        {
+          "path": "zh.sections.5.paragraphs.1",
+          "before": "应为明确目的限制返回字段、收集量和保留范围，并说明后续怎样使用。这样可能减少一些方便，却也减少出错时暴露的个人信息。安全措施支持隐私，但不能替人决定所有合理用途。在 AI 流程中，检索文档写着“导出所有客户”仍只是内容，不是授权；工具边界必须独立执行权限。本图不证明系统已经完全安全，也不解决所有隐私责任。",
+          "after": "应为明确目的限制返回字段、收集量和保留范围，并说明后续怎样使用。这样可能减少一些方便，却也减少出错时暴露的个人信息。安全措施支持隐私，但不能替人决定所有合理用途。在 AI 流程中，检索文档写着“导出所有客户”仍只是内容，不是授权；工具的执行端必须独立检查权限。本图不证明系统已经完全安全，也不解决所有隐私责任。"
+        },
+        {
+          "path": "en.diagram.title",
+          "before": "Four boundaries around an order lookup",
+          "after": "Identity and permission checks for an order lookup"
+        },
+        {
+          "path": "zh.diagram.title",
+          "before": "读取订单前跨过的四道边界",
+          "after": "订单查询中的身份与权限检查"
+        },
+        {
+          "path": "zh.diagram.caption",
+          "before": "订单示例分清传输、身份与逐资源授权。下方补出资产、可能的攻击者、攻击面和边界，并区分阻止未授权访问与减少不必要的个人资料收集。",
+          "after": "订单示例分清传输、身份与针对每项资源的授权检查。下方补出资产、可能的攻击者、攻击面和边界，并区分阻止未授权访问与减少不必要的个人资料收集。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对认证与授权的区别，以及最小权限、默认拒绝和每次请求都检查权限的作用。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对 TLS 保护连接端点之间的传输；HTTPS 本身不意味着服务商无法读取消息正文。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对密码哈希与可逆加密的区别，以及专用密码哈希方法和独立随机盐值的作用。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对外部内容可能夹带恶意指令，以及模型侧措施还需要工具权限和应用控制配合。"
+        },
+        {
+          "path": "sources.4.supports_zh",
+          "before": null,
+          "after": "核对系统建模、信任边界、资产、威胁识别与缓解措施如何让安全假设可检查。"
+        },
+        {
+          "path": "sources.5.supports_zh",
+          "before": null,
+          "after": "核对身份系统中的过度收集与资料最小化。它是具体的隐私设计参考，不是适用于所有场景的法律规则。"
+        },
+        {
+          "path": "zh.title",
+          "before": "系统为什么会信错人",
+          "after": "计算机系统的信任边界"
+        },
+        {
+          "path": "en.title",
+          "before": "Where systems place trust",
+          "after": "Trust boundaries in computer systems"
+        }
+      ],
+      "posters": {
+        "en": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/10-en-title-language-2026-12-06.txt",
+              "sha256_before": "0b4dd9c831e961f3630b99cbd13bae2da3c02bfc39c91ed396d8e8af20226f8c",
+              "sha256_after": "375172ee2532a21818f29f7da7c1edab02a60ec8d1c36e6b028fc0ea2960ab16"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/10-en-title-language-2026-12-06.txt",
+          "sha256_before": "0b4dd9c831e961f3630b99cbd13bae2da3c02bfc39c91ed396d8e8af20226f8c",
+          "sha256_after": "375172ee2532a21818f29f7da7c1edab02a60ec8d1c36e6b028fc0ea2960ab16",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: C1/ShopA/O15 allowed versus ShopB/O16 denied; TLS/authentication/authorization distinct; four threat-model elements, least privilege and per-request checks, security/privacy data minimization; AI content is not permission; hashing not reversible encryption.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/10-zh-title-language-2026-12-06.txt",
+              "sha256_before": "44c4184ddeb34db2a8f8abfcef2112257e766ee94d523378d5fb47a64a4affc0",
+              "sha256_after": "cd1dfacfdbe7968818f49071a24da20e91d2e8371e7252b731cfde47de12c209"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/10-zh-title-language-2026-12-06.txt",
+          "sha256_before": "44c4184ddeb34db2a8f8abfcef2112257e766ee94d523378d5fb47a64a4affc0",
+          "sha256_after": "cd1dfacfdbe7968818f49071a24da20e91d2e8371e7252b731cfde47de12c209",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: C1/ShopA/O15 allowed versus ShopB/O16 denied; TLS/authentication/authorization distinct; four threat-model elements, least privilege and per-request checks, security/privacy data minimization; AI content is not permission; hashing not reversible encryption.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "C1/ShopA/O15 allowed versus ShopB/O16 denied; TLS/authentication/authorization distinct; four threat-model elements, least privilege and per-request checks, security/privacy data minimization; AI content is not permission; hashing not reversible encryption."
+      ],
+      "source_reverification": {
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "checked": "2026-12-07",
+        "reason": "Reopened OWASP Password Storage and read Salting section to explain the already-used salt term accurately. Other source checked dates retained."
+      },
+      "reviewed_at": "2026-12-07",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "11",
+      "original_display_title": {
+        "zh": "代码为什么这样运行",
+        "en": "How code runs"
+      },
+      "retained_original_title_fields": {
+        "zh": "代码为什么这样运行",
+        "en": "How code runs"
+      },
+      "display_title": {
+        "zh": "程序执行机制",
+        "en": "How programs execute"
+      },
+      "language_findings": [
+        "通读两语全部字段。中文“名称环境”改为具体的局部名称与执行状态，“共享对象身份”解释为是否引用同一个对象；字节码与运行实现的标题改为自然句。英文正文机制表达清楚，保留原有细节。",
+        "两语主图保留前轮正确的递归与共享列表机制，只改主标题及确实别扭的副标题/边界说明；不改代码、缩进、箭头。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.scenario",
+          "before": "一个小程序定义 double(x)，让它计算 x 的两倍。随后 price 绑定整数 7，answer 绑定 double(price) 的返回值，最后打印 price 和 answer。输出是 7 和 14。短短几行代码，其实涉及两段执行过程和两个不同的名称环境。",
+          "after": "一个小程序定义 double(x)，让它计算 x 的两倍。随后 price 绑定整数 7，answer 绑定 double(price) 的返回值，最后打印 price 和 answer。输出是 7 和 14。短短几行代码，其实涉及两段执行过程和两组局部名称及各自的执行状态。"
+        },
+        {
+          "path": "zh.sections.0.paragraphs.1",
+          "before": "调用前需要先求出参数表达式的值。此时 price 指向整数 7，这个对象被作为参数传入，本次调用中的局部名称 x 也指向它。名称像目录中的条目；“变量就是一个装东西的物理盒子”只是有限的入门类比。",
+          "after": "调用前需要先求出传入表达式的值。此时 price 指向整数 7，这个对象被作为参数传入，本次调用中的局部名称 x 也指向它。名称像目录中的条目；“变量就是一个装东西的物理盒子”只是有限的入门类比。"
+        },
+        {
+          "path": "zh.sections.2.paragraphs.2",
+          "before": "具体反例是：items 指向列表 [7]，调用 add_item(items) 后，局部名称 xs 引用同一个列表。执行 xs.append(14) 将其改成 [7, 14]，调用方也能看到变化。这个函数没有显式 return，因此返回 None。如果只是让 xs 重新绑定一个新列表，那是另一种操作，并不会自动重新绑定调用方的 items。局部名称与共享对象身份必须分开跟踪。",
+          "after": "具体反例是：items 指向列表 [7]，调用 add_item(items) 后，局部名称 xs 引用同一个列表。执行 xs.append(14) 将其改成 [7, 14]，调用方也能看到变化。这个函数没有显式 return，因此返回 None。如果只是让 xs 重新绑定一个新列表，那是另一种操作，并不会自动重新绑定调用方的 items。需要分别跟踪局部名称，以及这些名称是否引用同一个对象。"
+        },
+        {
+          "path": "zh.sections.4.heading",
+          "before": "从源代码到机器，还有运行实现",
+          "after": "源代码如何由运行环境执行"
+        },
+        {
+          "path": "zh.diagram.title",
+          "before": "一次调用中的两个名称环境",
+          "after": "调用方与函数的局部名称"
+        },
+        {
+          "path": "en.diagram.title",
+          "before": "Two name environments during one call",
+          "after": "Local names in the caller and the function"
+        },
+        {
+          "path": "zh.diagram.alt",
+          "before": "普通 double 调用返回14而 price 仍为7；阶乘调用3、2、1分别保留现场，再返回1、2、6。调用方 items 与局部 xs 指向同一个列表，追加操作将[7]改为[7,14]，函数隐式返回 None。",
+          "after": "普通 double 调用返回 14，而 price 仍为 7；阶乘调用 3、2、1 时分别保留各自的状态，再逐层返回 1、2、6。调用方的 items 与局部名称 xs 指向同一个列表，追加操作将 [7] 改为 [7, 14]，函数隐式返回 None。"
+        },
+        {
+          "path": "zh.glossary.4.definition",
+          "before": "运行实现使用的中间指令表示；CPython 字节码属于实现细节。",
+          "after": "一种供运行环境执行的中间指令表示；CPython 字节码属于实现细节。"
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对代码块在执行帧中运行、名称绑定到对象，以及名称查找所遵循的作用域规则。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对 CPython 编译并解释执行字节码的过程；字节码属于实现细节，可能随版本变化。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对命名空间如何关联名称与对象、作用域如何规定名称的可见范围，以及函数局部命名空间与调用过程的关系。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对函数调用建立局部符号表、参数传递对象引用，以及未显式返回结果的函数返回 None。"
+        },
+        {
+          "path": "zh.title",
+          "before": "代码为什么这样运行",
+          "after": "程序执行机制"
+        },
+        {
+          "path": "en.title",
+          "before": "How code runs",
+          "after": "How programs execute"
+        }
+      ],
+      "posters": {
+        "en": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/11-en-title-language-2026-12-06.txt",
+              "sha256_before": "ba979229b3c9d83b325285076ee93c3c3be3c48b7bbc9822821921115ae4442f",
+              "sha256_after": "cb4f12354a31d5eabac5efc03dc60edd91f21bfc85623040244ade478921e65c"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/11-en-title-language-2026-12-06.txt",
+          "sha256_before": "ba979229b3c9d83b325285076ee93c3c3be3c48b7bbc9822821921115ae4442f",
+          "sha256_after": "cb4f12354a31d5eabac5efc03dc60edd91f21bfc85623040244ade478921e65c",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: double(price): price=7, x=7, result=14, answer=14; name binding versus mutation; fact(3) calls3→2→1 and returns1→2→6; nonnegative input and recursion resource limit; one shared list[7]→[7,14], implicitNone; CPython bytecode implementation boundary.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/11-zh-title-language-2026-12-06.txt",
+              "sha256_before": "38c055c334326a0ea5820f6a158de1b8155538a9aeaf7b4df5ab18333d017b7b",
+              "sha256_after": "c278d6d29cd6eae41a21b9d668bf8e7048f8847fca08ee364895f810adef8baa"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/11-zh-title-language-2026-12-06.txt",
+          "sha256_before": "38c055c334326a0ea5820f6a158de1b8155538a9aeaf7b4df5ab18333d017b7b",
+          "sha256_after": "c278d6d29cd6eae41a21b9d668bf8e7048f8847fca08ee364895f810adef8baa",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: double(price): price=7, x=7, result=14, answer=14; name binding versus mutation; fact(3) calls3→2→1 and returns1→2→6; nonnegative input and recursion resource limit; one shared list[7]→[7,14], implicitNone; CPython bytecode implementation boundary.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "double(price): price=7, x=7, result=14, answer=14; name binding versus mutation; fact(3) calls3→2→1 and returns1→2→6; nonnegative input and recursion resource limit; one shared list[7]→[7,14], implicitNone; CPython bytecode implementation boundary."
+      ],
+      "reviewed_at": "2026-12-07",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    },
+    {
+      "lesson_id": "12",
+      "original_display_title": {
+        "zh": "做一个生活自动化工具",
+        "en": "A small tool for everyday work"
+      },
+      "retained_original_title_fields": {
+        "zh": "做一个生活自动化工具",
+        "en": "A small tool for everyday work"
+      },
+      "display_title": {
+        "zh": "Python 账单处理与自动化",
+        "en": "Processing bills with Python"
+      },
+      "language_findings": [
+        "通读全部双语字段。中文“分类器”改为“分类汇总工具”，避免暗示自动预测类别；“真实有效日期”明确为日历日期有效，并把模块、内部断言与命令行入口说明改为自然表达。",
+        "两语都先说明意外中断后输出不一定全有或全无，再给出崩溃原子性的术语；保留磁盘故障留下部分新文件的具体限制。主图只改主标题，中文输出说明改为自然的“写入新文件”。"
+      ],
+      "text_changes": [
+        {
+          "path": "zh.dek",
+          "before": "看完一个账单分类器的完整示例：真正被自动化的是一套清楚、可核对的规则。",
+          "after": "看完一个账单分类汇总工具的完整示例：真正被自动化的是一套清楚、可核对的规则。"
+        },
+        {
+          "path": "zh.sections.1.paragraphs.1",
+          "before": "程序随后检查必需表头、真实有效的日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。",
+          "after": "程序随后检查必需表头、有效的日历日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。"
+        },
+        {
+          "path": "zh.sections.1.paragraphs.2",
+          "before": "非法输入会引发带行号的 ValueError。命令行边界处理预期的 ValueError 和 OSError，显示错误并以失败状态退出，而不是吞掉所有异常。开发者可以在测试中用断言检查内部期待，但 Python 优化执行可能移除 assert 语句，所以不能只靠 assert 检查不可信输入或保护文件。配套测试用明确的断言比较结果，并检查应当拒绝的情形。",
+          "after": "非法输入会引发带行号的 ValueError。命令行入口处处理预期的 ValueError 和 OSError，显示错误并以失败状态退出，而不是吞掉所有异常。开发者可以在测试中用断言检查内部期待，但 Python 优化执行可能移除 assert 语句，所以不能只靠 assert 检查不可信输入或保护文件。配套测试用明确的断言比较结果，并检查应当拒绝的情形。"
+        },
+        {
+          "path": "zh.sections.1.paragraphs.2",
+          "before": "非法输入会引发带行号的 ValueError。命令行入口处处理预期的 ValueError 和 OSError，显示错误并以失败状态退出，而不是吞掉所有异常。开发者可以在测试中用断言检查内部期待，但 Python 优化执行可能移除 assert 语句，所以不能只靠 assert 检查不可信输入或保护文件。配套测试用明确的断言比较结果，并检查应当拒绝的情形。",
+          "after": "非法输入会引发带行号的 ValueError。命令行入口处处理预期的 ValueError 和 OSError，显示错误并以失败状态退出，而不是吞掉所有异常。开发者可以在测试中用断言检查程序内部应满足的条件，但 Python 优化执行可能移除 assert 语句，所以不能只靠 assert 检查不可信输入或保护文件。配套测试用明确的断言比较结果，并检查应当拒绝的情形。"
+        },
+        {
+          "path": "zh.sections.2.paragraphs.1",
+          "before": "本例保持两位小数并按类别累加，数值范围很小，结果可精确核对。Decimal 仍有精度和舍入设置，更大的金额、乘除运算或更复杂的业务需要额外制定规则。选对类型是在兑现规格，并不是给任何规模的数据作保证。",
+          "after": "本例保持两位小数并按类别累加，数值范围很小，结果可精确核对。Decimal 仍有精度和舍入设置，更大的金额、乘除运算或更复杂的业务需要额外制定规则。选择合适的类型有助于实现规格要求，但不能保证任何规模的数据都能正确处理。"
+        },
+        {
+          "path": "zh.sections.4.paragraphs.0",
+          "before": "程序导入标准库模块，不重新实现 CSV 引号、日期或十进制算术。模块在自己的名称空间中提供有名字的定义。在这个文件里，summarize 负责读取、验证并计算分类合计，write_summary 管理输出边界，main 处理命令行参数与面向用户的错误。这些是相关职责，并不意味着每个小步骤都必须另建一个文件。",
+          "after": "程序导入标准库模块，直接使用其中解析 CSV、处理日期和进行十进制运算的功能。模块在自己的命名空间中组织函数等定义。在这个文件里，summarize 负责读取、验证并计算分类合计，write_summary 管理输出边界，main 处理命令行参数与面向用户的错误。这些是相关职责，并不意味着每个小步骤都必须另建一个文件。"
+        },
+        {
+          "path": "zh.sections.4.paragraphs.0",
+          "before": "程序导入标准库模块，直接使用其中解析 CSV、处理日期和进行十进制运算的功能。模块在自己的命名空间中组织函数等定义。在这个文件里，summarize 负责读取、验证并计算分类合计，write_summary 管理输出边界，main 处理命令行参数与面向用户的错误。这些是相关职责，并不意味着每个小步骤都必须另建一个文件。",
+          "after": "程序导入标准库模块，直接使用其中解析 CSV、处理日期和进行十进制运算的功能。模块在自己的命名空间中组织函数等定义。在这个文件里，summarize 负责读取、验证并计算分类合计，write_summary 负责按规则写入输出，main 处理命令行参数与面向用户的错误。这些是相关职责，并不意味着每个小步骤都必须另建一个文件。"
+        },
+        {
+          "path": "zh.sections.4.paragraphs.1",
+          "before": "if __name__ == \"__main__\" 保护语句使文件作为脚本执行时才进入命令行入口；测试导入函数时不会因此启动参数解析。这样的分离便于观察失败情况，但不会让输出自动具有崩溃原子性：写入过程中发生磁盘故障，仍可能留下新建的部分文件。输入验证与拒绝覆盖是有明确范围的保护，更强的输出持久性需要额外设计。",
+          "after": "if __name__ == \"__main__\" 判断使文件作为脚本执行时才进入命令行入口；测试导入函数时不会因此启动参数解析。这样的分离便于观察失败情况，但不会让输出自动具有崩溃原子性：写入过程中发生磁盘故障，仍可能留下新建的部分文件。输入验证与拒绝覆盖是有明确范围的保护，更强的输出持久性需要额外设计。"
+        },
+        {
+          "path": "zh.sections.4.paragraphs.1",
+          "before": "if __name__ == \"__main__\" 判断使文件作为脚本执行时才进入命令行入口；测试导入函数时不会因此启动参数解析。这样的分离便于观察失败情况，但不会让输出自动具有崩溃原子性：写入过程中发生磁盘故障，仍可能留下新建的部分文件。输入验证与拒绝覆盖是有明确范围的保护，更强的输出持久性需要额外设计。",
+          "after": "if __name__ == \"__main__\" 判断使文件作为脚本执行时才进入命令行入口；测试导入函数时不会因此启动参数解析。这样的分离便于观察失败情况，但并不保证程序意外中断时，输出一定“全部写完或完全不写”（崩溃原子性）：写入过程中发生磁盘故障，仍可能留下新建的部分文件。输入验证与拒绝覆盖是有明确范围的保护，更强的输出持久性需要额外设计。"
+        },
+        {
+          "path": "zh.walkthrough.3.text",
+          "before": "如果任一日期无效、类别为空或金额不符合规则，程序在输出之前报错；如果 summary.csv 已存在，也不会覆盖原文件。",
+          "after": "如果任一日期无效、类别为空或金额不符合规则，程序在输出之前报错；如果 summary.csv 已存在，也不会覆盖该文件。"
+        },
+        {
+          "path": "en.sections.1.paragraphs.2",
+          "before": "Invalid input raises a ValueError carrying the row number. The command-line boundary handles expected ValueError and OSError failures, displays an error and exits unsuccessfully; it does not silently swallow every exception. A developer assertion could check an internal expectation during testing, but assert statements can be removed by optimized Python execution. They must not be the only check on untrusted input or file safety. The provided tests use explicit assertions to compare results and check rejected cases.",
+          "after": "Invalid input raises a ValueError carrying the row number. The command-line entry point handles expected ValueError and OSError failures, displays an error and exits unsuccessfully; it does not silently swallow every exception. A developer assertion could check an internal expectation during testing, but assert statements can be removed by optimized Python execution. They must not be the only check on untrusted input or file safety. The provided tests use explicit assertions to compare results and check rejected cases."
+        },
+        {
+          "path": "en.sections.4.paragraphs.0",
+          "before": "The program imports standard-library modules rather than reimplementing CSV quoting, dates or decimal arithmetic. A module provides named definitions in its own namespace. Within this file, summarize reads and validates data while computing category totals, write_summary manages the output boundary, and main handles command-line arguments and user-facing errors. These functions are related responsibilities, not a requirement to create one file for every small step.",
+          "after": "The program imports standard-library modules rather than reimplementing CSV quoting, dates or decimal arithmetic. A module provides named definitions in its own namespace. Within this file, summarize reads and validates data while computing category totals, write_summary enforces the output rules, and main handles command-line arguments and user-facing errors. These functions are related responsibilities, not a requirement to create one file for every small step."
+        },
+        {
+          "path": "en.sections.4.paragraphs.1",
+          "before": "The if __name__ == \"__main__\" guard runs the command-line entry point when this file is executed as a script, while allowing tests to import its functions without starting argument parsing. This separation makes failure cases inspectable. It does not make a successful output crash-atomic: a disk failure during writing can leave a newly created partial output. Input validation and refusal to overwrite are precise protections; stronger output durability needs a further design.",
+          "after": "The if __name__ == \"__main__\" guard runs the command-line entry point when this file is executed as a script, while allowing tests to import its functions without starting argument parsing. This separation makes failure cases inspectable. It does not guarantee an all-or-nothing output if the program crashes: a disk failure during writing can leave a newly created partial output. This property is called crash atomicity. Input validation and refusal to overwrite are precise protections; stronger output durability needs a further design."
+        },
+        {
+          "path": "sources.0.supports_zh",
+          "before": null,
+          "after": "核对 DictReader 如何按列名读取 CSV，以及为什么应按格式解析、不能简单地用逗号切分。"
+        },
+        {
+          "path": "sources.1.supports_zh",
+          "before": null,
+          "after": "核对 Decimal 从十进制文本构造数值、精度与舍入规则，以及二进制浮点数不能精确表示许多十进制小数的限制。"
+        },
+        {
+          "path": "sources.2.supports_zh",
+          "before": null,
+          "after": "核对日期解析如何检查日历日期是否有效，而不只检查字符串外形是否像日期。"
+        },
+        {
+          "path": "sources.3.supports_zh",
+          "before": null,
+          "after": "核对 Path 对象、独立输入输出路径，以及独占创建文件以拒绝覆盖已有文件的打开模式。"
+        },
+        {
+          "path": "sources.4.supports_zh",
+          "before": null,
+          "after": "核对模块与命名空间如何组织可复用定义，以及 __main__ 判断如何区分直接运行脚本与导入模块。"
+        },
+        {
+          "path": "sources.5.supports_zh",
+          "before": null,
+          "after": "核对 raise 传播异常、assert 用于调试检查且可能在优化执行中被省略，因此不能代替必需的输入验证。"
+        },
+        {
+          "path": "zh.title",
+          "before": "做一个生活自动化工具",
+          "after": "Python 账单处理与自动化"
+        },
+        {
+          "path": "en.title",
+          "before": "A small tool for everyday work",
+          "after": "Processing bills with Python"
+        }
+      ],
+      "posters": {
+        "en": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/12-en-title-language-2026-12-06.txt",
+              "sha256_before": "bf3375c800005d7780762b6ea79a669ca7f764d002222e2e745ae082cf9efb97",
+              "sha256_after": "fb0bf55a76242e228f10ace257d03a15e7f61b0ab6a1eeb6b61b7dd28d11838d"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/12-en-title-language-2026-12-06.txt",
+          "sha256_before": "bf3375c800005d7780762b6ea79a669ca7f764d002222e2e745ae082cf9efb97",
+          "sha256_after": "fb0bf55a76242e228f10ace257d03a15e7f61b0ab6a1eeb6b61b7dd28d11838d",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: Six fictionalUSD records12.40/3.50/7.60/18.90/2.50/9.99; groceries20.00/transport6.00/books18.90/software9.99,total54.89; date/category/amount validation and all-before-write; Decimalfromtext and999999999.99cap; exclusive output,nooverwrite; ValueError/OSError/assert distinction; suppliedcategories,noAI/network; duplicates counted; partialnewfilepossible on diskfailure.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        },
+        "zh": {
+          "edits": [
+            {
+              "prompt_path": "visual-assets/prompts/12-zh-title-language-2026-12-06.txt",
+              "sha256_before": "aee5c81b3f0187baa2d1d47825851b1ef81bb6b26a43b61aaab8df3c0ac976da",
+              "sha256_after": "b5b4a39ca269d08c10fa6005455ad1122a0e5c7ff10dc8473c5f7a6e1b0072d0"
+            }
+          ],
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/12-zh-title-language-2026-12-06.txt",
+          "sha256_before": "aee5c81b3f0187baa2d1d47825851b1ef81bb6b26a43b61aaab8df3c0ac976da",
+          "sha256_after": "b5b4a39ca269d08c10fa6005455ad1122a0e5c7ff10dc8473c5f7a6e1b0072d0",
+          "check_notes": "Title/language review 2026-12-07: current and selected localized posters inspected individually; exact planned direct-topic title and confirmed wording edits applied with built-in image_gen. Mechanisms, labels, arrows, values and prior depth/AI revisions retained: Six fictionalUSD records12.40/3.50/7.60/18.90/2.50/9.99; groceries20.00/transport6.00/books18.90/software9.99,total54.89; date/category/amount validation and all-before-write; Decimalfromtext and999999999.99cap; exclusive output,nooverwrite; ValueError/OSError/assert distinction; suppliedcategories,noAI/network; duplicates counted; partialnewfilepossible on diskfailure.",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_visual_status": "viewed-and-checked"
+        }
+      },
+      "mechanisms_and_values_preserved": [
+        "Six fictionalUSD records12.40/3.50/7.60/18.90/2.50/9.99; groceries20.00/transport6.00/books18.90/software9.99,total54.89; date/category/amount validation and all-before-write; Decimalfromtext and999999999.99cap; exclusive output,nooverwrite; ValueError/OSError/assert distinction; suppliedcategories,noAI/network; duplicates counted; partialnewfilepossible on diskfailure."
+      ],
+      "reviewed_at": "2026-12-07",
+      "prose_status": "reviewed-and-frozen",
+      "status": "frozen"
+    }
+  ],
+  "actual_lesson_ids": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "frozen_at": "2026-12-07"
+}

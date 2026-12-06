@@ -17,46 +17,51 @@
       "title": "Python 3.9 — heapq",
       "url": "https://docs.python.org/3.9/library/heapq.html",
       "supports": "Min-heap push/pop operations and maintaining heap ordering; 3.9 documents the compatibility floor, not a recommended supported runtime.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对最小堆的插入、取出及堆序维护；3.9文档说明兼容下限，并非推荐运行版本。"
     },
     {
       "id": "s2",
       "title": "Python 3.9 — time",
       "url": "https://docs.python.org/3.9/library/time.html",
       "supports": "perf_counter_ns measures elapsed intervals using integer nanoseconds; unit and clock resolution are distinct.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 perf_counter_ns 如何用整数纳秒测量时间间隔，以及输出单位与时钟分辨率的区别。"
     },
     {
       "id": "s3",
       "title": "Python 3.9 — collections.deque",
       "url": "https://docs.python.org/3.9/library/collections.html",
       "supports": "Efficient append and popleft support a FIFO queue without repeated front deletion from an array list.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 deque 的 append 与 popleft 如何高效实现先进先出队列，避免反复删除数组列表首项。"
     },
     {
       "id": "s4",
       "title": "Python 3.9 — unittest",
       "url": "https://docs.python.org/3.9/library/unittest.html",
       "supports": "Standard-library test cases, assertions, exception checks and reproducible test execution.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对标准库测试用例、断言、异常检查及可重复的测试执行。"
     },
     {
       "id": "s5",
       "title": "Princeton Algorithms — Shortest Paths",
       "url": "https://algs4.cs.princeton.edu/44sp/",
       "supports": "Weighted directed paths, relaxation, nonnegative-weight Dijkstra and explicit unreachable cases. Source implementation details differ from this course's lazy Python heap.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对带权有向路径、松弛、非负边权下的 Dijkstra 和不可达情况；原实现细节与本课程的 Python 懒更新堆不同。"
     }
   ],
   "en": {
-    "title": "A measurable route planner",
+    "title": "Route-planning algorithms",
     "dek": "A complete offline implementation returns routes, rejects invalid inputs and measures its own work.",
-    "scenario": "The same A-to-D graph now runs as a Python standard-library program. planner.py and graph.json expose the representation, input contract, queue/heap operations and returned route. It contains no live map or model service. The demonstration and its expected output are complete, with no reader assignment.",
+    "scenario": "The same A-to-D graph now runs as a Python standard-library program. planner.py and graph.json expose the representation, input contract, queue/heap operations and returned route. It contains no live map or model service. The repository includes a complete demonstration and its captured output.",
     "sections": [
       {
         "heading": "Represent and validate the whole directed graph",
         "paragraphs": [
-          "graph.json maps each node to its outgoing-neighbor dictionary: A has B:1, D:8 and C:4; B has C:1 and D:5; C has D:1; D has none. V=4 and E=6. Absence of D→A means that reverse route is unavailable, not that its cost is zero. Costs are fixed, additive integer teaching units, not actual travel times.",
+          "graph.json maps each node to its outgoing-neighbor dictionary: A has B:1, D:8 and C:4; B has C:1 and D:5; C has D:1; D has none. V=4 and E=6. Absence of D→A means that reverse route is unavailable, not that its cost is zero. Edge weights are fixed nonnegative integers used for illustration; path cost is their sum, not a measured travel time.",
           "Before either search, validate the entire graph, including unreachable components. The graph must be nonempty; node names must be nonempty strings; every neighbor and both requested endpoints must be registered. Weight type must be exactly int and value ≥0, excluding bool, floating-point numbers including NaN/infinity, strings and missing values. Rejecting 1.0 is an integer-unit input policy, not a mathematical restriction of Dijkstra. The dictionary represents at most one edge per ordered pair."
         ]
       },
@@ -182,22 +187,22 @@
     ]
   },
   "zh": {
-    "title": "做一个可测量的路线规划器",
+    "title": "路线规划算法",
     "dek": "完整离线实现返回路径、拒绝错误输入，并测量自己做了多少工作。",
-    "scenario": "把同一张 A 到 D 的图变成 Python 标准库程序。planner.py 与 graph.json 展示表示、输入契约、队列/堆操作及返回路径，不含在线地图或模型服务。演示和实际输出完整提供，不设置读者作业。",
+    "scenario": "把同一张 A 到 D 的图变成 Python 标准库程序。planner.py 与 graph.json 展示图的存储方式、输入要求、队列/堆操作及返回路径，不含在线地图或模型服务。仓库提供完整演示及实际运行输出。",
     "sections": [
       {
         "heading": "表示并校验整张有向图",
         "paragraphs": [
-          "graph.json 将节点映射到出邻居字典：A 有 B:1、D:8、C:4，B 有 C:1、D:5，C 有 D:1，D 没有出边。V=4、E=6。缺少 D→A 意味着不能这样反向走，不是成本为零。边权是固定、可加的整数教学单位，不是实际行程时间。",
-          "每次搜索前校验整个图，包括不可达部分。图须非空，节点名须为非空字符串，所有邻居及请求起终点都要登记。边权精确类型须为 int 且 ≥0，排除 bool、包括 NaN/无穷大的浮点数、字符串和空值。连 1.0 也拒绝是整数单位契约，不是 Dijkstra 数学限制。邻接字典每个有序点对至多表示一条边。"
+          "graph.json 记录每个节点的出边及其成本：A 有 B:1、D:8、C:4，B 有 C:1、D:5，C 有 D:1，D 没有出边。V=4、E=6。缺少 D→A 意味着不能这样反向走，不是成本为零。边权是用于教学的固定非负整数，路径成本为沿途边权之和，不是实际测得的行程时间。",
+          "每次搜索前校验整个图，包括不可达部分。图须非空，节点名须为非空字符串，所有邻居及请求起终点都要登记。边权精确类型须为 int 且 ≥0，排除 bool、包括 NaN/无穷大的浮点数、字符串和空值。连 1.0 也拒绝，是因为本例规定边权必须为整数，并非 Dijkstra 在数学上不允许小数。邻接字典每个有序点对至多表示一条边。"
         ]
       },
       {
         "heading": "让函数和返回结果都可观察",
         "paragraphs": [
           "bfs 使用 deque 和前驱字典，在入队时标记，优化跳数。dijkstra 用 heapq、距离及前驱；出现更便宜路线时推入新候选，旧候选成本与当前距离不符则跳过。只接受严格改进，避免零成本环反复推入相同距离；目标的当前候选出堆时才提前结束。",
-          "两函数返回不可变 Result：路径节点、成本之和、跳数、有效弹出节点数、检查出边数。沿前驱反向追踪再倒序得到路径，累加实际路径边得到报告成本。不可达返回空路径、成本及跳数 None；A 到 A 则为单节点路径 (A,)、成本零、跳数零。不修改图，不发网络请求。"
+          "两函数返回不可变 Result：路径节点、成本之和、跳数、有效取出节点数、检查出边数。沿前驱反向追踪再倒序得到路径，累加实际路径边得到报告成本。不可达返回空路径、成本及跳数 None；A 到 A 则为单节点路径 (A,)、成本零、跳数零。不修改图，不发网络请求。"
         ]
       },
       {
@@ -208,10 +213,10 @@
         ]
       },
       {
-        "heading": "用独立微型核对，不把示意图当答案来源",
+        "heading": "用独立方法核对小图的结果，不把示意图当答案",
         "paragraphs": [
           "unittest 定向覆盖已知路线、不可达、自身路线、零权环、旧堆候选、错误边权与未知节点。独立深度优先枚举器列出简单路径，再选最小成本；在非负条件下删去环不会增加成本，因此只要可达，就存在简单最优路径。它没有重复使用被测 Dijkstra 的松弛逻辑。",
-          "测试枚举无自环三节点图的六条可能有向边，各取缺边/0/1，共 3^6=729 图。每图九对起终点，共 6561 次 Dijkstra 与枚举器距离核对。另有各边取缺边/单位权的 2^6=64 图，共 576 查询比较 BFS 跳数、Dijkstra 成本及独立答案。有并列最优路径时比目标值与边是否合法，不强求路径相同。这些有限集合不是普遍证明或道路导航认证。"
+          "测试枚举无自环三节点图的六条可能有向边，各取缺边/0/1，共 3^6=729 图。每图九对起终点，共 6561 次 Dijkstra 与枚举器距离核对。另有各边取缺边/单位权的 2^6=64 图，共 576 查询比较 BFS 跳数、Dijkstra 成本及独立答案。有并列最优路径时比目标值与边是否合法，不强求路径相同。这些测试只覆盖有限的图集合，不是普遍证明，也不构成道路导航认证。"
         ]
       },
       {
@@ -280,7 +285,7 @@
     },
     "ai": {
       "title": "候选实现需要独立证据",
-      "body": "主图把 AI 代码放在契约与独立枚举器之前。当前算法搜索同样依赖评价器和约束；发表的提升不会验证本玩具，也不免除人对目标的责任。来源日期与观察边界保留在补充证据中。"
+      "body": "主图把 AI 代码放在契约与独立枚举器之前。当前算法搜索同样依赖评价器和约束；发表的性能提升不能证明本教学示例正确，也不免除人对目标的责任。来源日期与观察边界保留在补充证据中。"
     },
     "takeaways": [
       "明确图和输入契约，失败才有可解释的含义。",
@@ -310,12 +315,18 @@
       },
       {
         "term": "perf_counter_ns",
-        "definition": "返回整数纳秒、用于测量经过区间的 Python 时钟。"
+        "definition": "返回整数纳秒值、用于测量时间间隔的 Python 时钟。"
       }
     ]
   },
   "review_due_at": "2027-06-06",
   "current_context_ids": [
     "algorithm-search-and-objectives"
-  ]
+  ],
+  "original_title_zh": "做一个可测量的路线规划器",
+  "original_title_en": "A measurable route planner",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

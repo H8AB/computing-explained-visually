@@ -18,39 +18,44 @@
       "title": "Python standard library — http.server",
       "url": "https://docs.python.org/3/library/http.server.html",
       "supports": "HTTP server/handler responsibilities and explicit production-security limitations.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 HTTP 服务与请求处理器的分工，以及该标准库模块的生产使用限制。"
     },
     {
       "id": "s2",
       "title": "GitHub Docs — Continuous integration",
       "url": "https://docs.github.com/en/actions/get-started/continuous-integration",
       "supports": "CI repeats build and test work for repository changes; checks do not by themselves establish production correctness.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 CI 为代码改动重复构建和测试的作用，以及检查结果的适用范围。"
     },
     {
       "id": "s3",
       "title": "Docker Learn — What is a container?",
       "url": "https://docs.docker.com/learn/content/what-is-a-container/",
       "supports": "Images package runtime files; containers are isolated processes sharing a kernel, distinct from virtual machines.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对镜像、共享主机内核的容器进程和虚拟机之间的区别。"
     },
     {
       "id": "s4",
       "title": "Google SRE Workbook — Canarying releases",
       "url": "https://sre.google/workbook/canarying-releases/",
       "supports": "Candidate/control observations and bounded rollout can limit impact; evaluation and release coordination are needed.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对小流量候选发布、与原版本对照观察，以及发布协调的要求。"
     },
     {
       "id": "s5",
       "title": "Python standard library — hashlib",
       "url": "https://docs.python.org/3/library/hashlib.html",
       "supports": "SHA-256 digests compare bytes relative to a reference; the local manifest is not publisher authentication.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 SHA-256 摘要的用途；本例清单比较文件内容，不认证发布者身份。"
     }
   ],
   "en": {
-    "dek": "A working response becomes a delivery only when its revision, environment, checks and recovery path are identifiable.",
+    "dek": "Software delivery needs a known version, tested files, a target environment and a recovery plan.",
     "scenario": "A shop changes the label on O15 from “Shipped” to “With carrier.” The parcel has not moved again. Can the team show which version is running, check the real response and return to the previous label? The complete local example makes those separate claims visible.",
     "sections": [
       {
@@ -68,14 +73,14 @@
         ]
       },
       {
-        "heading": "Connect revision, checks, package and CI",
+        "heading": "Keep the tested files tied to the release",
         "paragraphs": [
           "Continuous integration can repeat the same commands for a chosen revision and environment, report failures and stop a candidate progressing. Its value comes from reproducible checks of relevant behavior, not the CI badge itself. An AI-assisted change must cross the same contract and test boundaries as another change. A test of different, uncommitted working files would not justify a claim about the selected release.",
           "The optional packager copies service.py and releases.json into a new directory with a SHA-256 manifest. Verification compares file bytes with that manifest and accepts only the expected filenames. A digest detects changes relative to its reference; replacing both artifact and reference can defeat it, so it does not authenticate a publisher. The bundle records a minimum Python version but does not bundle the interpreter. A failed write may leave a partial new directory; existing bundles are not overwritten."
         ]
       },
       {
-        "heading": "Deployment chooses what runs; logs explain what answered",
+        "heading": "Select a version and record it in the logs",
         "paragraphs": [
           "Deployment means making a selected artifact and configuration run in a target environment. This demonstration performs a controlled local release selection, not an external rollout. Its App takes a lock while selecting the release-dependent response, so one response does not mix v1 identity with a v2 label. In a larger service, multiple processes, configuration distribution, data migrations and traffic routing require their own coordination.",
           "The log retains method, route template, HTTP status and release. Query values, authorization headers, client addresses and raw unmatched paths are omitted. Tests send mock email/token material and check that it is absent. That preserves useful version evidence without copying the whole request into another data store. Real operations also need request correlation, latency/error measurements, controlled log access and retention; this small schema is not a general sensitive-data detector."
@@ -150,8 +155,8 @@
       "body": "Developers, release engineers and operators connect a selected revision, an artifact, its environment and observable behavior. One person can own all these responsibilities in a small project."
     },
     "ai": {
-      "title": "Generated changes still need the same delivery boundary",
-      "body": "AI can draft code and configuration. Review the resulting artifact and actual service behavior, retaining compatible recovery options; authorship does not replace evidence."
+      "title": "Check AI-assisted changes against the running service",
+      "body": "AI can draft code and configuration. Check the resulting release bundle and actual service responses, and retain a compatible recovery path. Generated code alone does not establish those results."
     },
     "takeaways": [
       "Identify the revision, configuration and artifact being checked.",
@@ -180,51 +185,51 @@
         "definition": "Returning to a compatible earlier running version or configuration."
       }
     ],
-    "title": "Delivering a small service"
+    "title": "Releasing and rolling back an HTTP service"
   },
   "zh": {
-    "dek": "一份能响应的代码，还要能说清版本、环境、检查证据与恢复路径，才构成交付。",
-    "scenario": "商店把 O15 的显示文案从 Shipped 改为 With carrier，包裹并没有重新移动。团队能否确认运行版本、核对真实响应，并回到旧文案？完整本地样例把这些不同主张逐一展示。",
+    "dek": "交付软件时，要确认运行版本、测试过的文件和目标环境，并准备可行的恢复办法。",
+    "scenario": "商店把订单 O15 的显示文案从 Shipped 改为 With carrier，包裹的寄出状态没有改变。团队需要确认正在运行哪个版本、实际 HTTP 响应是否正确，以及怎样恢复旧文案。下面用完整的本机服务示例跟踪这三个问题。",
     "sections": [
       {
-        "heading": "先约定响应，再选择版本",
+        "heading": "先明确订单响应的内容",
         "paragraphs": [
-          "examples/service-delivery 用标准库提供两个只读 HTTP 资源。GET /health 返回 ok 与所选版本；GET /orders/O15 返回虚构订单、shipped 状态、固定更新时间及版本相关文案。v1 显示 Shipped，v2 显示 With carrier，寄出事实始终相同。测试由此检查具体契约，而不是模糊地判断“服务能用”。",
-          "进程健康仍可能返回错误字段；格式化函数正确也不证明客户端能通过 HTTP 到达它。因此同时检查健康与订单行为。本例没有真实顾客认证、数据库或写入端点，订单是公开教学资料；这些省略界定范围，不能由绿色探针补成保证。"
+          "examples/service-delivery 只用 Python 标准库提供两个只读 HTTP 接口。GET /health 返回 ok 与所选版本；GET /orders/O15 返回虚构订单、shipped 状态、固定更新时间及版本对应的文案。v1 显示 Shipped，v2 显示 With carrier，订单的寄出状态和更新时间都不变。测试因此能核对明确的输入与输出约定。",
+          "健康检查成功时，订单接口仍可能返回错误字段；文案处理函数正确时，也可能存在 HTTP 请求无法到达服务的问题。因此，示例同时检查健康状态和实际订单响应。它没有实现顾客登录、数据库或写入接口，使用的订单也是公开教学数据。健康检查通过，并不能说明这些尚未实现的能力已经具备。"
         ]
       },
       {
-        "heading": "检查真实连接和复制后的产物",
+        "heading": "测试真实请求与复制后的发布包",
         "paragraphs": [
-          "测试在 127.0.0.1 回环地址启动真实服务，端口 0 让系统分配临时端口。客户端带超时发请求、读 JSON 并关闭连接，夹具最终关闭服务。依次选择 v1、v2、v1，核对文案与版本一致，而状态和更新时间不变。",
-          "六项测试还覆盖未知版本拒绝、404、日志字段、包改变检测及不覆盖。其中特意在临时目录打包，从新位置运行复制的 service.py，并逐字核对 expected-output.txt，可发现只测源码目录时遗漏的文件。通过这些选定案例只构成有限证据，不等于容量或所有请求都已验证。"
+          "测试在本机回环地址 127.0.0.1 启动服务。端口号设为 0，由操作系统分配临时可用端口。客户端设置超时，发出请求、读取 JSON，再关闭连接；测试结束后关闭服务。依次选择 v1、v2、v1 时，每次都核对版本与文案是否一致，以及订单状态和更新时间是否保持不变。",
+          "六项测试还覆盖未知版本、404 响应、日志字段、发布包文件被改变以及拒绝覆盖已有目录。发布包是准备交付的一组文件。其中一项测试在临时目录创建发布包，再从新位置运行复制的 service.py，逐字比较实际输出与 expected-output.txt。这能发现只在源码目录测试时可能遗漏的文件；这些案例没有测量负载容量，也没有覆盖所有请求。"
         ]
       },
       {
-        "heading": "把修订、检查、产物与 CI 连起来",
+        "heading": "让测试结果对应到准备发布的文件",
         "paragraphs": [
-          "持续集成可针对指定修订和环境重复命令、报告失败并阻止候选继续前进。价值来自相关行为的可重复检查，不是徽章本身。AI 参与的改动也要经过同样的契约与测试；对另一份未提交工作文件的测试，不能证明所选版本。",
-          "可选打包器将 service.py 与 releases.json 复制到新目录，附 SHA-256 清单。验证只接受预期文件名，并将字节与参照比较；若文件和参照一起被替换，仍可匹配，摘要不能认证发布者。包注明最低 Python 版本，却没封装解释器；写失败可能留下不完整的新目录，已有产物不会覆盖。"
+          "持续集成（CI）针对指定代码修订和运行环境重复执行检查，报告错误，并在检查失败时阻止发布流程继续。关键是检查是否覆盖了相关行为。AI 参与的改动也需要经过相同测试；如果测试文件与准备发布的文件不同，测试结果就不能直接作为该发布版本的依据。",
+          "打包功能把 service.py 和 releases.json 复制到全新目录，并生成 SHA-256 摘要清单。校验时只接受预期文件名，再比较文件摘要。若文件和清单一起被替换，仍可能匹配，因此这种校验不证明发布者身份。清单注明最低 Python 版本，但没有包含解释器；写文件失败可能留下不完整的新目录，已有发布包不会被覆盖。"
         ]
       },
       {
-        "heading": "部署决定运行什么，日志解释谁作了回答",
+        "heading": "选择运行版本，并在日志中记录它",
         "paragraphs": [
-          "部署是在目标环境运行选定产物与配置。本例实际执行受控本地版本选择，不是外部上线。App 在获取版本相关响应时加锁，避免一次响应混用 v1 版本名与 v2 文案。更大的服务还要协调多进程、配置传播、数据迁移和流量路由。",
-          "日志只保留方法、路由模板、HTTP 状态与版本，省略查询值、认证头、客户端地址和未知原始路径。测试发送虚构邮箱与令牌，核对它们没有进入日志。这样保留版本证据而不复制整份请求；生产还需请求关联、延迟与错误度量、日志权限和留存，小样例不是通用敏感信息检测器。"
+          "部署是在目标环境运行选定的软件与配置。本例在本机启动 HTTP 服务，再通过配置选择 v1 或 v2 文案，演示受控版本切换。App 在读取版本并生成响应时加锁，避免同一次响应混用 v1 版本名与 v2 文案。更大的服务还需协调多进程、配置分发、数据迁移和请求流量。",
+          "日志只保留请求方法、路由模板、HTTP 状态码与版本，不复制查询参数、认证请求头、客户端地址或无法匹配路由的原始路径。测试发送虚构邮箱与令牌，再核对日志中是否出现这些值。实际运维还需要关联同一请求的记录、统计延迟与错误、控制日志访问和保存期限；本例的固定字段规则不会自动发现所有敏感信息。"
         ]
       },
       {
-        "heading": "说明运行环境与回退的边界",
+        "heading": "区分发布包、容器与版本回退",
         "paragraphs": [
-          "容器镜像可封装应用、运行时和库；运行容器是使用主机内核的隔离进程，权限和资源限制取决于配置。它不同于本例源码包，也不同于有客体内核的虚拟机。容器能减少环境差异，却不消除补丁、秘密、存储与主机问题；主图只讲概念，未声称运行 Docker。",
-          "回退在 v2 后选择 v1，恢复旧显示文案，不能撤回包裹、支付或自动撤销不兼容的数据改变，后者需要兼容迁移或单独补偿。生产可先让少量候选流量与对照比较，但仍需有代表性的信号。GitHub Pages 托管静态课程，不托管此 Python 进程；已测真实本地 HTTP，不声称公开托管、TLS 或生产就绪。"
+          "容器镜像可以包含应用、运行时和所需库；运行中的容器使用主机内核，隔离范围、权限与资源限制取决于配置。它不同于本例的源码发布包，也不同于通常运行独立操作系统内核的虚拟机。容器能减少环境差异，补丁、密钥、持久存储与主机安全仍需管理。主图只解释容器概念，示例没有运行 Docker。",
+          "在 v2 后重新选择 v1，会恢复旧文案，但不会撤回已寄出的包裹或支付，也不会自动撤销不兼容的数据修改。此类结果需要兼容的数据迁移或另外执行补偿操作。生产发布可以先让一小部分请求使用候选版本，再与原版本比较，但要有代表性的观察数据。课程网站由 GitHub Pages 托管静态页面；这里的 Python 服务只在本机运行，尚未验证公网部署、TLS 或生产负载。"
         ]
       }
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "同一条订单事实，三次版本选择",
+      "title": "从 v1 切到 v2，再切回 v1",
       "nodes": [
         {
           "label": "检查",
@@ -232,7 +237,7 @@
         },
         {
           "label": "打包",
-          "detail": "全新产物与 SHA-256 参照"
+          "detail": "全新发布包与 SHA-256 摘要清单"
         },
         {
           "label": "选择",
@@ -240,14 +245,14 @@
         },
         {
           "label": "观察",
-          "detail": "健康、订单响应及省略敏感值的日志"
+          "detail": "健康状态、订单响应与不含敏感值的日志"
         },
         {
           "label": "恢复",
           "detail": "选择兼容旧软件，业务事实仍保留"
         }
       ],
-      "caption": "Shipped 与 With carrier 描述同一条 O15 寄出事实。AI 参与修改仍经过相同检查，回退改变运行的呈现版本。",
+      "caption": "订单 O15 始终为 shipped；两个版本只改变显示文案。AI 参与的修改也经过相同检查，切回 v1 不会撤回已经寄出的包裹。",
       "alt": "源码改动经过检查与打包，在本机回环服务依次返回 v1、v2、v1 的 O15 shipped。日志标识版本。容器仅为概念，软件回退不撤回包裹。"
     },
     "walkthrough": [
@@ -261,7 +266,7 @@
       },
       {
         "title": "核对证据",
-        "text": "测试真实 HTTP 与复制产物，日志只保留允许字段。"
+        "text": "通过真实 HTTP 请求和从新位置运行发布包进行核对；日志只记录允许保留的字段。"
       },
       {
         "title": "返回 v1",
@@ -274,27 +279,27 @@
         "correction": "健康与业务行为支撑不同结论，目标环境应分别核对。"
       },
       {
-        "claim": "回退会让整个世界恢复原状。",
-        "correction": "选择旧软件不自动撤销外部副作用和不兼容的存储改变。"
+        "claim": "切回旧版本，之前的业务操作也会一起撤销。",
+        "correction": "版本回退恢复软件或配置，不会自动撤销已经发生的寄件、支付或不兼容的数据修改。"
       }
     ],
     "industry": {
-      "title": "交付是一条证据链",
-      "body": "开发、交付与运维把选定修订、产物、环境和实际行为连接起来。小项目可以由同一人承担这些职责。"
+      "title": "让代码、发布包和运行版本对应起来",
+      "body": "开发、发布与运维人员需要确认：检查的是哪次代码修订、交付的是哪些文件，以及目标环境实际运行了什么。小项目可以由同一个人承担这些职责。"
     },
     "ai": {
-      "title": "生成的改动仍经过相同交付边界",
-      "body": "AI 能起草代码与配置，团队仍要核对最终产物和实际服务行为，并保留兼容恢复选项；作者身份不替代证据。"
+      "title": "AI 改动也要核对实际运行结果",
+      "body": "AI 可以起草代码与配置。团队仍需检查最终发布包和真实服务响应，并保留兼容的恢复办法；生成代码这一动作本身不能代替这些检查。"
     },
     "takeaways": [
-      "明确正在核对的修订、配置与产物。",
-      "检查健康、真实响应与复制产物，只记录必要请求证据。",
-      "本地版本选择是实际行为；公开部署、容器执行与业务撤销是其他主张。"
+      "明确本次检查对应的代码修订、配置和发布包。",
+      "同时核对健康状态、订单响应与复制后的发布包，只保留必要日志。",
+      "本例在本机切换版本；公开部署、容器运行和撤销业务操作分别需要验证。"
     ],
     "glossary": [
       {
-        "term": "产物",
-        "definition": "用于交付的某个具体输出，如源码包或镜像。"
+        "term": "发布产物",
+        "definition": "准备交付的具体文件，例如源码发布包、可执行文件或容器镜像。"
       },
       {
         "term": "持续集成",
@@ -306,16 +311,21 @@
       },
       {
         "term": "容器镜像",
-        "definition": "用于启动隔离进程的文件系统包及执行元数据。"
+        "definition": "包含文件系统和启动信息、用于创建隔离进程的软件包。"
       },
       {
         "term": "回退",
         "definition": "返回兼容的较早运行版本或配置。"
       }
     ],
-    "title": "把一个小服务交付出去"
+    "title": "HTTP 服务的发布与回退"
   },
   "current_context_ids": [
     "behavior-preserving-delivery"
-  ]
+  ],
+  "original_title_zh": "把一个小服务交付出去",
+  "original_title_en": "Delivering a small service",
+  "poster_revision": "0.4.1",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

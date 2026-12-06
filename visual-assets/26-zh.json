@@ -5,6 +5,9 @@
   "prompt_path": "visual-assets/prompts/26-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected Chinese40+2=42 trace, stage labels and staggered pipeline. Corrected cache row to cache→CPU hit and RAM→cache→CPU miss; initial hit arrow wrongly came from RAM. CPU/GPU comparison retains transfer/dependency/memory limits and non-measured scope.",
-  "correction_prompt_path": "visual-assets/prompts/26-zh-correction.txt"
+  "review_notes": "Inspected Chinese40+2=42 trace, stage labels and staggered pipeline. Corrected cache row to cache→CPU hit and RAM→cache→CPU miss; initial hit arrow wrongly came from RAM. CPU/GPU comparison retains transfer/dependency/memory limits and non-measured scope. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Toy ADDR1,2: R1before40/ALU40+2=42/writebackR1=42; fetch/decode/executeresponsibilities notthreecycles; Cachehit/missRAM andlocality; staggeredI1/I2/I3FDEpipeline; dependency/stall/forwarding/speculation caveats; CPU/GPUtendencies, transfer/setup/memorylimits, latency≠throughput, nopeakrankings retained",
+  "correction_prompt_path": "visual-assets/prompts/26-zh-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/26-zh-title-language-2026-12-06.txt"
 }

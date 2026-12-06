@@ -5,8 +5,11 @@
   "prompt_path": "visual-assets/prompts/38-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected all 24 table cells: exactly five non-error transitions, six states/four token alphabet, two accepting states, absorbing ERROR. Complete valid/invalid traces, end-of-input acceptance, unknown refund boundary error, three accepted words and 1365 bounded count correct. AI candidate event enters checks; valid sequence is not authorization. No actual payment claim.",
+  "review_notes": "Inspected all 24 table cells: exactly five non-error transitions, six states/four token alphabet, two accepting states, absorbing ERROR. Complete valid/invalid traces, end-of-input acceptance, unknown refund boundary error, three accepted words and 1365 bounded count correct. AI candidate event enters checks; valid sequence is not authorization. No actual payment claim. Title/language review: Replace the subtitle with \"Recognize valid order-event sequences\". Replace the monitor label \"Deterministic state reader (DFA)\" with \"Deterministic finite automaton (DFA)\". Replace \"One word = one event symbol\" with \"Each event name is one symbol\". Preserve all 24 table cells, state names, starting arrow, accepting stars, alphabet, δ: Q × Σ → Q, six-states-times-four count, successful pay/ship/deliver and rejecting ship/pay traces, final-input requirement, three accepted sequences, refund-outside-alphabet input error and 1,365 checks of lengths 0–5. Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Inspected all 24 transition cells against the pre-edit table, four event names, six states, start arrow/accepting stars, complete and rejecting traces, three accepted sequences and 1365 bounded cases. No DFA mechanism, code or counts changed.",
   "sha256": "2590de7232680f45399c1ef4d76e3340efdbafb12572e072f8b5e0bb4e5c3cc2",
   "reviewed_at": "2026-12-06",
-  "review_id": "season-04-2026-12-06"
+  "review_id": "season-04-2026-12-06",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/38-en-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-06"
 }

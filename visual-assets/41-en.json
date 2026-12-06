@@ -5,7 +5,10 @@
   "prompt_path": "visual-assets/prompts/41-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected each instruction/data arrow, separate instruction list versus RAM, unsigned8-bit width, overflow error/no wrap, initial state, LOAD40/ADD42/STORE RAM1=42, PC0→1→2→3 and HALT keeping3. Cache2lines×2bytes, formulas, both competing blocks atline0, sequenceMISS/HIT/HIT/MISS/MISS and totals2/3 checked against actual code. AI weights/activations movement is integrated; no timing or accelerator prediction claimed.",
+  "review_notes": "Inspected each instruction/data arrow, separate instruction list versus RAM, unsigned8-bit width, overflow error/no wrap, initial state, LOAD40/ADD42/STORE RAM1=42, PC0→1→2→3 and HALT keeping3. Cache2lines×2bytes, formulas, both competing blocks atline0, sequenceMISS/HIT/HIT/MISS/MISS and totals2/3 checked against actual code. AI weights/activations movement is integrated; no timing or accelerator prediction claimed. Title/language review: Replace \"Instruction index PC is not byte address.\" with \"PC indexes instructions; it is not a byte address.\" Otherwise keep the 4-instruction ISA, separate instruction/data spaces, LOAD/ADD/STORE/HALT labels and arrows, all PC/R1/RAM states and overflow contract. Preserve the separate two-line direct-mapped cache, block size2, mapping formulas, access0,1,0,4,0, miss/hit/hit/miss/miss and2 hits/3 misses; no hardware timing is implied. Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Inspected all four instruction states and STORE direction, separate cache formula and five-address trace; 2 hits/3 misses preserved with no hardware timing claim.",
   "initial_prompt_path": "visual-assets/prompts/41-en-initial.txt",
-  "correction_prompt_path": "visual-assets/prompts/41-en-context-edit.txt"
+  "correction_prompt_path": "visual-assets/prompts/41-en-context-edit.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/41-en-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07"
 }

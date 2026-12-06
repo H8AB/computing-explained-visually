@@ -5,5 +5,9 @@
   "prompt_path": "visual-assets/prompts/28-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected process/address-space boundaries, two thread execution lanes sharing image data, syscall boundary and explicit permission outcome. Path versus descriptor and read-only assistant request distinguished. Minor graphic rule before 图像数据 is decorative; no semantic omission. Supplement tracesABbyte reads and shared-counter interleaving."
+  "review_notes": "Inspected process/address-space boundaries, two thread execution lanes sharing image data, syscall boundary and explicit permission outcome. Path versus descriptor and read-only assistant request distinguished. Minor graphic rule before 图像数据 is decorative; no semantic omission. Supplement tracesABbyte reads and shared-counter interleaving. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Processaddressspaceversusthreadsharedmemory; distinctregister/stackstate notmutualmemorysecurity; Filephotos/photo.jpg→openread→examplefd3/offset0→readAoffset1→readBoffset2; checkshortread/errors/close; Systemcallkernelpermissionboundary; alreadyopenhandlerevocationlimits; readonlytextnotOSauthority retained A second precise GPT edit removed the stray dash before 图像数据. The final shared-memory label is two clean lines; thread/process boundaries, permission arrows, fd 3 and access-mode qualification remain intact.",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/28-zh-title-language-2026-12-06.txt",
+  "title_language_correction_prompt_path": "visual-assets/prompts/28-zh-title-language-correction.txt"
 }

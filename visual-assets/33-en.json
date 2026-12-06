@@ -5,6 +5,9 @@
   "prompt_path": "visual-assets/prompts/33-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected numerical flow, separate representative Transformer and diffusion branches, training/inference/context distinction, token caveat and attention arithmetic 2/3*(3,0)+1/3*(0,3)=(2,1). Gradient descent direction explicitly corrected to step opposite local gradient. No model architecture or performance claim.",
-  "correction_prompt_path": "visual-assets/prompts/33-en-correction.txt"
+  "review_notes": "Inspected numerical flow, separate representative Transformer and diffusion branches, training/inference/context distinction, token caveat and attention arithmetic 2/3*(3,0)+1/3*(0,3)=(2,1). Gradient descent direction explicitly corrected to step opposite local gradient. No model architecture or performance claim. Title/language review: Replace the subtitle with \"Models transform numbers. Generated outputs still need verification.\" Keep the illustrative next-token probabilities 0.68/0.17/0.08 and remaining probability mass, the exact attention arithmetic 2/3 × (3,0) + 1/3 × (0,3) = (2,1), parallel Transformer/diffusion routes, training/inference distinction and all loop arrows unchanged. Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. ",
+  "correction_prompt_path": "visual-assets/prompts/33-en-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/33-en-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-06"
 }

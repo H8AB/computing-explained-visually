@@ -16,40 +16,45 @@
       "title": "OSTEP — The Abstraction: The Process",
       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
       "supports": "A process comprises running state, memory, registers and I/O resources.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对进程包含的执行状态、内存、寄存器和I/O资源。"
     },
     {
       "id": "s2",
       "title": "OSTEP — Concurrency: An Introduction",
       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
       "supports": "Threads share an address space but retain distinct execution and stack state; shared updates need coordination.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对线程共享地址空间，但分别保存执行与栈状态，以及共享更新的协调需求。"
     },
     {
       "id": "s3",
       "title": "Linux man-pages — intro(2)",
       "url": "https://man7.org/linux/man-pages/man2/intro.2.html",
       "supports": "System calls are controlled entrypoints into the kernel, commonly reached through library wrappers.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对系统调用作为进入内核的受控入口，以及常见的库函数包装方式。"
     },
     {
       "id": "s4",
       "title": "Linux man-pages — open(2)",
       "url": "https://man7.org/linux/man-pages/man2/open.2.html",
       "supports": "Successful open returns a descriptor with access modes and a corresponding open-file description; handles and path changes differ.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对open成功返回的描述符、访问模式和打开文件状态，并区分句柄与路径变化。"
     },
     {
       "id": "s5",
       "title": "Linux man-pages — credentials(7)",
       "url": "https://man7.org/linux/man-pages/man7/credentials.7.html",
       "supports": "Process identity and credential context affect authorization.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对进程身份和凭据如何影响授权。"
     }
   ],
   "zh": {
-    "title": "进程、线程与文件是什么",
-    "dek": "分清运行的工作、共享的内存，以及访问存储数据的权力。",
+    "title": "进程、线程与文件",
+    "dek": "分清运行的工作、共享的内存，以及访问文件所需的权限。",
     "scenario": "编辑器一边响应点击、一边处理照片，本地助手又请求读取文件。沿执行边界与内核管理的访问路径，看清应用、线程和文件各指什么。",
     "sections": [
       {
@@ -69,7 +74,7 @@
       {
         "heading": "文件路径与打开的句柄不是同一件事",
         "paragraphs": [
-          "photos/photo.jpg通过目录结构命名文件。在类Unix模型中，成功打开后返回文件描述符：一个引用打开文件描述的小整数。图中的三只是例子，取决于该进程已有的打开项。文件承载数据，不是正在运行的线程，也不保证已包含屏幕上尚未保存的修改。",
+          "photos/photo.jpg通过目录结构命名文件。在类Unix模型中，成功打开后返回文件描述符：一个小整数，用来引用内核管理的打开文件状态（open file description）。图中的三只是例子，取决于该进程已有的打开项。文件承载数据，不是正在运行的线程，也不保证已包含屏幕上尚未保存的修改。",
           "用一个本地小过程说明：文件只有AB两个字节，成功只读打开后，假设返回描述符三、偏移为零。读一个字节得到A，偏移到一；再读一个得到B，偏移到二。真实读取可能短于请求长度，也可能失败，程序必须检查返回结果。关闭句柄释放这一引用，并不自动删除对应文件，更不能把句柄整数拿到别的进程里就认为含义相同。"
         ]
       },
@@ -81,10 +86,10 @@
         ]
       },
       {
-        "heading": "AI工具继承真实的软件后果",
+        "heading": "AI 工具同样受软件权限与失效条件约束",
         "paragraphs": [
           "本地助手调用文件工具，最终仍是某段软件按配置的身份和权限运行。提示语中的“只读”并不自动构成操作系统限制；如果工具持有可写句柄或宽泛凭据，就不能假定模型层的一条指令会移除这些能力。真实限制需要在工具、进程或外围系统的适当位置强制执行。",
-          "反过来，内核拒绝一个操作，并不需要先理解模型的意图。把输入文字与执行权分开，对普通自动化与AI智能体同样有用。设计仍须考虑文件内容、网络访问、资源共享及错误处理。本课提供边界概念和可核对的文件走查，更广的隔离与攻击情形留给安全单元，不能声称这个进程图已经构成完整沙箱。"
+          "反过来，内核拒绝一个操作，并不需要先理解模型的意图。把输入文字与执行权分开，对普通自动化与AI智能体同样有用。设计仍须考虑文件内容、网络访问、资源共享及错误处理。本课提供边界概念和可逐步核对的文件读取过程，更广的隔离与攻击情形留给安全单元，不能声称这个进程图已经构成完整沙箱。"
         ]
       }
     ],
@@ -176,7 +181,7 @@
       },
       {
         "term": "文件描述符",
-        "definition": "类Unix系统中，进程局部的打开文件描述引用整数。"
+        "definition": "类 Unix 系统中，当前进程用来引用内核打开文件状态的小整数。"
       },
       {
         "term": "授权",
@@ -186,7 +191,7 @@
   },
   "en": {
     "title": "Processes, threads and files",
-    "dek": "Separate running work, shared memory and authority to access stored data.",
+    "dek": "Separate running work, shared memory and permissions for accessing files.",
     "scenario": "An editor responds to clicks while processing a photo, and a local assistant asks to read the file. Follow the execution boundaries and the kernel-mediated access path instead of treating “application,” “thread” and “file” as interchangeable names.",
     "sections": [
       {
@@ -218,7 +223,7 @@
         ]
       },
       {
-        "heading": "An AI tool inherits real software consequences",
+        "heading": "AI tools use real software permissions",
         "paragraphs": [
           "A local assistant that invokes a file-reading tool ultimately runs software with some configured identity and privileges. A sentence saying “read only” is not by itself an operating-system restriction. If the tool has a writable handle or broad credentials, a model-level instruction cannot be assumed to remove that power. Real limits need enforcement in the tool, process or surrounding system as appropriate.",
           "Conversely, denying an operation in the kernel does not require understanding a model’s intention. Separating input text from authority is useful for both ordinary automation and AI agents. Designs must also consider file contents, network access, shared resources and errors. The lesson introduces boundaries and an inspectable file trace; later security units examine broader isolation and attack scenarios instead of claiming this simple process picture is a complete sandbox."
@@ -251,7 +256,7 @@
         }
       ],
       "caption": "Unix-like teaching model. Shared memory, handle rights and already-open access require explicit design; platforms differ.",
-      "alt": "Two threads share photo-editor memory inside one process; a separate browser process has its own space. File requests cross a system-call boundary and permission check; a pathbecomes an open descriptoronly after successful open."
+      "alt": "Two threads share photo-editor memory inside one process; a separate browser process has its own space. File requests cross a system-call boundary and permission check; a path becomes an open descriptor only after a successful open."
     },
     "walkthrough": [
       {
@@ -264,7 +269,7 @@
       },
       {
         "title": "Read and advance",
-        "text": "A one-byte read gives A,offset 1; the next gives B,offset 2. Check errors and returned lengths."
+        "text": "A one-byte read gives A, offset 1; the next gives B, offset 2. Check errors and returned lengths."
       },
       {
         "title": "Apply a boundary",
@@ -323,5 +328,11 @@
   },
   "current_context_ids": [
     "agent-runtime-boundaries"
-  ]
+  ],
+  "original_title_zh": "进程、线程与文件是什么",
+  "original_title_en": "Processes, threads and files",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

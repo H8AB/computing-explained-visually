@@ -5,7 +5,9 @@
   "prompt_path": "visual-assets/prompts/17-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Reviewed URL scheme/host/path split, DNS host-only lookup to documentation IP192.0.2.10, logical defaultHTTPS443, distinct authorization, correct query/response direction and HTTP/3-QUIC caveat. Depth review: expanded alternative HTTPS paths into explicit HTTP/1.1 or2→TLS+TCP→IP and HTTP/3→QUIC over UDP→IP. Ordered bytes versus datagrams and QUIC reliable streams checked; URL/DNS/path/port and authorization boundaries retained.",
+  "review_notes": "Reviewed URL scheme/host/path split, DNS host-only lookup to documentation IP192.0.2.10, logical defaultHTTPS443, distinct authorization, correct query/response direction and HTTP/3-QUIC caveat. Depth review: expanded alternative HTTPS paths into explicit HTTP/1.1 or2→TLS+TCP→IP and HTTP/3→QUIC over UDP→IP. Ordered bytes versus datagrams and QUIC reliable streams checked; URL/DNS/path/port and authorization boundaries retained. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. URL https://shop.example/orders/101; DNS shop.example→192.0.2.10 only; port443; applicationauthorization independent ofTLS; Alternative HTTP1.1/2→TLS+TCP→IP and HTTP3→QUIC(usingTLS)overUDP→IP, reliableQUICstreams retained",
   "depth_review_prompt_path": "visual-assets/prompts/17-en-depth-review.txt",
-  "revised_at": "2026-12-06"
+  "revised_at": "2026-12-06",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/17-en-title-language-2026-12-06.txt"
 }

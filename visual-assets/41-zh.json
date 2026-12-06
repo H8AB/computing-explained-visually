@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/41-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected each instruction/data arrow, separate instruction list versus RAM, unsigned8-bit width, overflow error/no wrap, initial state, LOAD40/ADD42/STORE RAM1=42, PC0→1→2→3 and HALT keeping3. Cache2lines×2bytes, formulas, both competing blocks atline0, sequenceMISS/HIT/HIT/MISS/MISS and totals2/3 checked against actual code. AI weights/activations movement is integrated; no timing or accelerator prediction claimed."
+  "review_notes": "Inspected each instruction/data arrow, separate instruction list versus RAM, unsigned8-bit width, overflow error/no wrap, initial state, LOAD40/ADD42/STORE RAM1=42, PC0→1→2→3 and HALT keeping3. Cache2lines×2bytes, formulas, both competing blocks atline0, sequenceMISS/HIT/HIT/MISS/MISS and totals2/3 checked against actual code. AI weights/activations movement is integrated; no timing or accelerator prediction claimed. Title/language review: 副标题改为“跟踪指令执行与缓存访问，明确模型的适用范围”。把“教学计数不能预测加速器性能”改为“模型中的访问计数不能预测真实加速器性能”。保留四条指令及所有PC/R1/RAM值、指令与数据空间区别、STORE从R1指向RAM[1]、HALT的PC=3、8位0–255及溢出报错不回绕、独立缓存两行/每块2字节、块/行/标签公式、0/1/0/4/0序列、2命中/3未命中与所有替换箭头。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Inspected all four instruction states and STORE direction, separate cache formula and five-address trace; 2 hits/3 misses preserved with no hardware timing claim.",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/41-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07"
 }

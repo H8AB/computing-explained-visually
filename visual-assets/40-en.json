@@ -5,8 +5,11 @@
   "prompt_path": "visual-assets/prompts/40-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected exactly six directed weighted edges, 4/6 size, whole-graph input validation and error branch stopping before search, distinct unreachable/identity outputs, BFS 1/8 and Dijkstra 3/3, 729*9=6561 checks and 64 unit-weight family, tied objective-value comparison. Work counters 3/5 and 4/6 match real code. ZH A/B/D labeled valid dequeue order. Actual perf_counter_ns scope includes validation/search/reconstruction and excludes loading/printing. AI-proposed code enters contract and independent-oracle checks. No invented elapsed value or speed ranking.",
+  "review_notes": "Inspected exactly six directed weighted edges, 4/6 size, whole-graph input validation and error branch stopping before search, distinct unreachable/identity outputs, BFS 1/8 and Dijkstra 3/3, 729*9=6561 checks and 64 unit-weight family, tied objective-value comparison. Work counters 3/5 and 4/6 match real code. ZH A/B/D labeled valid dequeue order. Actual perf_counter_ns scope includes validation/search/reconstruction and excludes loading/printing. AI-proposed code enters contract and independent-oracle checks. No invented elapsed value or speed ranking. Title/language review: Use subtitle \"Validate input → search → check independently → measure\". Replace \"integer teaching-cost units\" in the graph label with \"illustrative integer edge weights\". Preserve all six directed edges, V=4/E=6, BFS 1 hop/cost8 with3 popped/5 examined, Dijkstra3 hops/cost3 with4/6, unreachable and A→A cases, input type rejections,729×9=6561 checks,64 unit-weight graphs, independent oracle and actual perf_counter_ns interval boundaries. Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Checked both graph routes, hops/costs, 3/5 and4/6 counts, 6561 checks and actual timing scope; corrected the generated Chinese work-counter label to name both counts explicitly.",
   "sha256": "a2146175370bdb93490a8cdda2d16a2c4f6f7be9dc1c75a3d580f0e454fddb7a",
   "reviewed_at": "2026-12-06",
-  "review_id": "season-04-2026-12-06"
+  "review_id": "season-04-2026-12-06",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/40-en-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07"
 }

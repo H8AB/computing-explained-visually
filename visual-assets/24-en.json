@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/24-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected data splitbeforetraining, trainingprediction-loss-update loop, validationselection, heldouttest onlyfinaleval, newprediction, leakage andcoverage notes. No inventedaccuracy or recommendedsplitratio. Illustratedfruits are conceptual, not actualmeasuredsamples."
+  "review_notes": "Inspected data splitbeforetraining, trainingprediction-loss-update loop, validationselection, heldouttest onlyfinaleval, newprediction, leakage andcoverage notes. No inventedaccuracy or recommendedsplitratio. Illustratedfruits are conceptual, not actualmeasuredsamples. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Features/labels/parameters distinct; y=1 toy squaredloss(0.8−1)²=0.04 and(0.2−1)²=0.64, notcalibratedprobabilityclaim; Traindatafitsparameters/validationselects/testheldoutuntillast; sourcegroups/cropsA1 together; noaccuracyorsplitratioinvented; Leakage/generalization/greenapplecamera-subgrouperrors/data-biasvsmodelflexibility/evaluationindependence retained",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/24-en-title-language-2026-12-06.txt"
 }

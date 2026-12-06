@@ -14,37 +14,41 @@
       "title": "Python Tutorial: An Informal Introduction to Python",
       "url": "https://docs.python.org/3/tutorial/introduction.html",
       "supports": "Numbers, strings, lists, assignment, and basic calculation examples.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对数值、字符串、列表、赋值和基础计算示例。"
     },
     {
       "id": "s2",
       "title": "Python Tutorial: More Control Flow Tools",
       "url": "https://docs.python.org/3/tutorial/controlflow.html",
       "supports": "Conditions, iteration, function definitions, parameters, and return values.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对条件、循环、函数定义、参数与返回值。"
     },
     {
       "id": "s3",
       "title": "Python: Built-in Types",
       "url": "https://docs.python.org/3/library/stdtypes.html",
       "supports": "Data types, truth values, and the different meanings of operations on numbers and sequences.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对数据类型、真假值，以及数字与序列上的操作为何含义不同。"
     },
     {
       "id": "s4",
       "title": "Python Tutorial — Errors and Exceptions",
       "url": "https://docs.python.org/3/tutorial/errors.html",
       "supports": "Runtime exceptions, error types and explicit handling differ from valid syntax or a successfully printed result.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对运行时异常、错误类型与明确的异常处理，并区分语法合法、打印成功和任务成功。"
     }
   ],
   "zh": {
-    "title": "程序的五块积木",
+    "title": "编程基础",
     "dek": "值与类型、变量、条件、循环和函数，能把一个购物规则拆成清楚的计算过程。",
-    "scenario": "一家虚构商店规定：商品小计达到 3000 分免配送费，否则收 500 分。购物车里有 1200 分和 800 分两件商品。这个例子只使用非负整数分，不考虑税、退款和优惠。规则很小，却足够看见程序的基本结构。",
+    "scenario": "一家虚构商店规定：商品小计达到 3000 分免配送费，否则收 500 分。购物车里有 1200 分和 800 分两件商品。本教学例子用元和分表示金额，1 元等于 100 分，价格均为假设值。金额以分为单位，用非负整数记录，不考虑税、退款和优惠。规则虽小，却足够展示程序的基本结构。",
     "sections": [
       {
-        "heading": "值与类型：先弄清手里是什么",
+        "heading": "值与类型：明确数据的类别",
         "paragraphs": [
           "1200 是整数值，“1200”则可以是一段文本。类型决定哪些操作有意义。在 Python 中，数字 12 加 8 得到 20；文本“12”加“8”会拼接成“128”。外形相似，不代表能用同样的方式处理。",
           "本例把金额写成整数分，避免把货币小数的表示问题混进第一段程序。真实系统还需要明确币种、舍入、输入是否合法，以及异常情况怎样处理。类型提供线索，但不能代替业务规则。"
@@ -76,21 +80,21 @@
         "heading": "函数：给一段规则划出边界",
         "paragraphs": [
           "shipping_for 接收小计这个参数，根据门槛返回配送费。主流程负责汇总商品，再调用函数，最后把小计与配送费相加。把规则放进函数，能让同一个含义在不同地方复用。",
-          "返回值是交给调用方继续使用的数据，打印只是把内容显示出来，两者不是同一件事。函数也不会天然保证正确；输入约定、边界条件和实际需求仍然需要对齐。五块积木组合起来，才形成可读、可追踪的程序。",
+          "返回值是交给调用方继续使用的数据，打印只是把内容显示出来，两者不是同一件事。函数也不会天然保证正确；输入约定、边界条件和实际需求仍然需要对齐。这五项基本概念结合起来，才形成可读、可追踪的程序。",
           "本例在商品全部累加后才调用配送费函数，所以它收到完整小计，而不是中间结果。执行顺序也是规则的一部分。"
         ]
       },
       {
-        "heading": "输入、输出与异常，跨越程序边界",
+        "heading": "输入、输出与异常处理",
         "paragraphs": [
           "程序需要接收它能处理的表示形式；文件或输入框提供的文本，通常要先解析再参与运算。写着“800”的字符串不会自动成为整数 800。在 Python 中，把字符串和整数相加会引发 TypeError，把不合适的文本转换成整数可能引发 ValueError。因此语法合法、输入有效与执行成功，是三个不同的问题。",
-          "异常会中断正常路径，直到合适的处理器接手，或者程序报告未处理的失败。有效的错误处理应说明哪项输入或哪次操作有问题；悄悄把坏金额替换为零，会改变购物规则。print 把文字交给输出目的地，return 则把费用值交回调用者；两者本身都不等于保存订单或向顾客扣款。"
+          "异常会中断正常执行流程，直到相应的异常处理代码处理它；若异常没有被处理，程序就会报告错误。有效的错误处理应说明哪项输入或哪次操作有问题；悄悄把坏金额替换为零，会改变购物规则。print 把文字交给输出目的地，return 则把费用值交回调用者；两者本身都不等于保存订单或向顾客扣款。"
         ]
       }
     ],
     "diagram": {
       "kind": "grid",
-      "title": "购物计算中的五块积木",
+      "title": "购物计算中的五项编程基础",
       "nodes": [
         {
           "label": "值与类型",
@@ -113,8 +117,8 @@
           "detail": "按小计返回配送费"
         }
       ],
-      "caption": "五种概念协同工作，不是必须按图中顺序依次执行的五个步骤。示例金额与门槛均为教学假设。 AI 起草的候选代码也必须接受同一规则核对；边界样例是另两组输入。",
-      "alt": "五块程序积木分别对应整数金额、名为 subtotal 的小计、配送费门槛条件、逐件累加的循环，以及返回配送费的函数。"
+      "caption": "五种概念协同工作，不是必须按图中顺序依次执行的五个步骤。示例金额与门槛均为教学假设。AI 起草的候选代码也必须接受同一规则核对；边界样例是另两组输入。",
+      "alt": "五项编程概念分别对应以分计的整数金额、名为 subtotal 的小计、配送费门槛、逐件累加的循环，以及返回配送费的函数。"
     },
     "walkthrough": [
       {
@@ -131,7 +135,7 @@
       },
       {
         "title": "组合结果",
-        "text": "主流程把 2000 与 500 相加，得到总计 2500 分，也就是 25.00 个主货币单位；示例未指定真实币种。"
+        "text": "主流程把 2000 与 500 相加，得到总额 2500 分，也就是 25.00 元。这里采用的是教学假设价格。"
       }
     ],
     "misconceptions": [
@@ -181,15 +185,15 @@
     ]
   },
   "en": {
-    "title": "Five building blocks of a program",
+    "title": "Programming fundamentals",
     "dek": "Values and types, variables, conditions, loops, and functions turn a shopping rule into a process we can follow.",
-    "scenario": "A fictional shop offers free delivery when the item subtotal reaches 3,000 minor currency units (100 per major unit); otherwise delivery costs 500. Two items cost 1,200 and 800. This teaching example uses nonnegative integers and excludes tax, refunds, and discounts. A small rule is enough to reveal a program’s structure.",
+    "scenario": "A fictional shop offers free delivery when the item subtotal reaches 3,000 cents; otherwise delivery costs 500 cents. Two items cost 1,200 and 800 cents. This teaching example uses dollars and cents, with 100 cents to a dollar, and nonnegative integer amounts. Prices are hypothetical; tax, refunds and discounts are excluded. A small rule is enough to reveal a program’s structure.",
     "sections": [
       {
         "heading": "Values and types: know what you are holding",
         "paragraphs": [
           "The integer 1200 and the text “1200” can look similar while behaving differently. In Python, 12 + 8 produces 20; joining the strings “12” and “8” produces “128”. A type helps determine which operations a value supports.",
-          "Our amounts use integer minor units so that decimal money representation does not distract from the first program. A real system must also specify currency, rounding, valid inputs, and exceptional cases. Types help, but they do not define the business policy."
+          "Our amounts use integer cents so that decimal money representation does not distract from the first program. A real system must also specify currency, rounding, valid inputs, and exceptional cases. Types help, but they do not define the business policy."
         ]
       },
       {
@@ -232,7 +236,7 @@
     ],
     "diagram": {
       "kind": "grid",
-      "title": "Five building blocks in one purchase",
+      "title": "Five programming concepts in one purchase",
       "nodes": [
         {
           "label": "Values and types",
@@ -261,7 +265,7 @@
     "walkthrough": [
       {
         "title": "Make the data explicit",
-        "text": "The item amounts are [1200, 800], both in minor units. Initialize subtotal to 0."
+        "text": "The item amounts are [1200, 800], both in cents. Initialize subtotal to 0."
       },
       {
         "title": "Follow the changing state",
@@ -273,7 +277,7 @@
       },
       {
         "title": "Combine the result",
-        "text": "The main flow adds 2000 and 500, yielding 2500 minor units: 25.00 major currency units. This example does not specify a real currency."
+        "text": "The main flow adds 2000 and 500, yielding 2500 cents, or $25.00. These are fictional teaching prices."
       }
     ],
     "misconceptions": [
@@ -331,5 +335,9 @@
   "current_context_ids": [
     "api-verification"
   ],
-  "poster_revision": "0.4.0"
+  "poster_revision": "0.4.1",
+  "original_title_zh": "程序的五块积木",
+  "original_title_en": "Five building blocks of a program",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

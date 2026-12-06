@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/28-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected separate process boundaries, same-process shared image memory, separate thread stack/register organization, kernel syscall/permission boundary, allowed/denied paths and fd3 example. Read-only AI-tool request crosses authority boundary. Supplement clarifies stack not mutual protection and already-open revocation limits."
+  "review_notes": "Inspected separate process boundaries, same-process shared image memory, separate thread stack/register organization, kernel syscall/permission boundary, allowed/denied paths and fd3 example. Read-only AI-tool request crosses authority boundary. Supplement clarifies stack not mutual protection and already-open revocation limits. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Processaddressspaceversusthreadsharedmemory; distinctregister/stackstate notmutualmemorysecurity; Filephotos/photo.jpg→openread→examplefd3/offset0→readAoffset1→readBoffset2; checkshortread/errors/close; Systemcallkernelpermissionboundary; alreadyopenhandlerevocationlimits; readonlytextnotOSauthority retained",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/28-en-title-language-2026-12-06.txt"
 }

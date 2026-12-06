@@ -14,14 +14,16 @@
       "title": "Princeton Algorithms — Programming Model: Binary Search",
       "url": "https://algs4.cs.princeton.edu/11model/",
       "supports": "Binary search operates on a sorted array and narrows a candidate interval.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对二分查找使用有序数组，并逐步缩小候选范围。"
     },
     {
       "id": "s2",
       "title": "Princeton Algorithms — Analysis of Algorithms",
       "url": "https://algs4.cs.princeton.edu/14analysis/",
       "supports": "Input size, chosen cost models, input-dependent behavior, running time and memory analysis.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对输入规模、操作计数、不同输入的成本，以及运行时间和内存分析。"
     },
     {
       "id": "s3",
@@ -31,11 +33,12 @@
       "checked": "2026-12-06",
       "published_at": "2026-03-20",
       "evidence_type": "vendor_cookbook",
-      "review_due_at": "2027-03-06"
+      "review_due_at": "2027-03-06",
+      "supports_zh": "2026年3月20日发布的厂商示例讨论工具结果累积后的压缩、清理与保存；用于联系资源管理，不证明某种算法普遍最好。"
     }
   ],
   "zh": {
-    "title": "同一件事为什么有不同快慢",
+    "title": "算法效率",
     "dek": "先数清要做多少工作，再把数据组织、输入条件和实际时间放在一起看。",
     "scenario": "桌上有八张按从小到大排列的卡片，数字是1到8。任务是找到7。逐张看和每次看中间卡片，都能找到它；两种过程访问的卡片却不同。这个小场景帮助我们分清任务规模、方法和速度。",
     "sections": [
@@ -57,7 +60,7 @@
       {
         "heading": "输入变大时，方法的差别才更明显",
         "paragraphs": [
-          "顺序查找在最晚找到或找不到时，可能需要看完所有卡片。二分查找每一步大致砍掉一半候选，因此随着数据增加，它需要增加的检查次数较少。此时我们关心的是工作量如何随输入规模增长。把多种规模下的过程放在一起，才能分清一次偶然表现与方法本身的增长趋势。",
+          "目标在最后一张卡片或不存在时，顺序查找，可能需要看完所有卡片。二分查找每一步大致排除一半候选，因此随着数据增加，它需要增加的检查次数较少。此时我们关心的是工作量如何随输入规模增长。把多种规模下的过程放在一起，才能分清一次偶然表现与方法本身的增长趋势。",
           "卡片数量是问题规模的一种表达，文件数、像素数和记录数也可以是规模。比较算法时，需要说明规模指什么、一次工作怎么算、数据具有什么性质。只比较一个小例子的数量，还不能描述所有情况。"
         ]
       },
@@ -142,7 +145,7 @@
       "body": "商品目录、联系人和数据库查询都可能通过组织数据来节省查找。团队要同时考虑数据变化频率、查询次数与索引占用，而不只看一次演示有多快。"
     },
     "ai": {
-      "title": "2026年的上下文管理，也在问工作量",
+      "title": "AI上下文变长，也要考虑资源消耗",
       "body": "Anthropic于2026年3月20日的Cookbook讨论长任务中不断累积的工具结果，以及压缩、清理和保存信息的选择。这是厂商实践，不能等同于卡片二分；它说明数据增长时仍需明确输入规模、组织方式与资源代价。核对日：2026-12-06。"
     },
     "takeaways": [
@@ -174,7 +177,7 @@
     ]
   },
   "en": {
-    "title": "Why can the same task take different amounts of time?",
+    "title": "Algorithm efficiency",
     "dek": "Count the work first, then consider organization, input conditions and elapsed time.",
     "scenario": "Eight cards are sorted from 1 to 8. We want 7. Reading one card after another and repeatedly inspecting a middle card can both find it, but they visit different cards. This small scene separates the goal, the method and the amount of work.",
     "sections": [
@@ -218,7 +221,7 @@
     ],
     "diagram": {
       "kind": "comparison",
-      "title": "Find7 in sorted cards1–8",
+      "title": "Find 7 in sorted cards 1–8",
       "nodes": [
         {
           "label": "Same input",
@@ -281,7 +284,7 @@
       "body": "Catalogs, contacts and databases use organized data to save work. Teams weigh update frequency, query volume and index space alongside lookup behavior."
     },
     "ai": {
-      "title": "A 2026 context-management connection",
+      "title": "Growing AI context also consumes resources",
       "body": "Anthropic's March 20, 2026 cookbook discusses accumulating tool results and choices to compact, clear or persist information. This vendor practice is not card-based binary search. It connects growing data to explicit size measures, organization and resource costs. Verified 2026-12-06."
     },
     "takeaways": [
@@ -317,5 +320,10 @@
   ],
   "review_due_at": "2027-06-06",
   "revised_at": "2026-12-06",
-  "depth_review_id": "depth-2026-12-06"
+  "depth_review_id": "depth-2026-12-06",
+  "original_title_zh": "同一件事为什么有不同快慢",
+  "original_title_en": "Why can the same task take different amounts of time?",
+  "poster_revision": "0.4.1",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

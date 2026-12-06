@@ -14,6 +14,8 @@ python3 -m unittest discover -s examples/source-assistant -v
 
 The main English trace quotes `Share only after consent. [KB-PHOTO-v2]`.
 中文轨迹引用 `取得同意后才能分享。[KB-PHOTO-v2]`。
+资料不足或当前身份无权查看时，返回 `没有找到可支持回答的资料。`；
+这只说明当前流程没有合格的支持材料，不表示相关资料在别处不存在。
 
 The small learning component averages binary term features of twelve labeled
 training examples to form photo/billing centroids. A query is compared by cosine

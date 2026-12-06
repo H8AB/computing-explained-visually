@@ -5,12 +5,15 @@
   "prompt_path": "visual-assets/prompts/39-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected merge-sort splits/sorted halves/merge, inclusive binary-search midpoints 1 then 2, exact directed graph A-B1/B-C1/C-D1/A-D8/A-C4/B-D5, BFS 1 hop/cost8, Dijkstra 3 hops/cost3, settled A0/B1/C2/D3, C4->2 and D8->6->3. Queue snapshots (EN) or discovery/enqueue order (ZH) are labeled distinctly from dequeue sequence. Footer now states equal nonnegative weights give BFS a minimum-cost guarantee, while general unequal weights do not. AI route proposal enters objective/edge/cost checks; no actual travel claim.",
+  "review_notes": "Inspected merge-sort splits/sorted halves/merge, inclusive binary-search midpoints 1 then 2, exact directed graph A-B1/B-C1/C-D1/A-D8/A-C4/B-D5, BFS 1 hop/cost8, Dijkstra 3 hops/cost3, settled A0/B1/C2/D3, C4->2 and D8->6->3. Queue snapshots (EN) or discovery/enqueue order (ZH) are labeled distinctly from dequeue sequence. Footer now states equal nonnegative weights give BFS a minimum-cost guarantee, while general unequal weights do not. AI route proposal enters objective/edge/cost checks; no actual travel claim. Title/language review: 主标题改为指定主题，保留自然副标题“先确定目标，再讨论哪条路最短”。把“首次发现确定跳数；不比较边权”改为“首次入队时确定最少跳数；不比较边权”；把“按当前最小距离出堆（确定）”改为“取出当前距离最小的节点”。其余排序/二分、六条有向边、所有数字、BFS A→D一跳成本8、Dijkstra A→B→C→D三跳成本3、候选改进、AI目标核对、非负边权与复杂度条件保持不变。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Latest three-hop Dijkstra correction preserved; inspected every graph edge, array, bound, queue, relaxation and result label.",
   "correction_prompt_path": "visual-assets/prompts/39-zh-correction.txt",
   "additional_correction_prompt_paths": [
     "visual-assets/prompts/39-zh-guarantee-correction.txt"
   ],
   "sha256": "01886fe524ee57474e70749b9e018f87652114d48da409956b4080e020505016",
   "reviewed_at": "2026-12-06",
-  "review_id": "season-04-2026-12-06"
+  "review_id": "season-04-2026-12-06",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/39-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07"
 }

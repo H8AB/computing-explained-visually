@@ -16,21 +16,24 @@
       "title": "Princeton Algorithms — Bags, Queues, and Stacks",
       "url": "https://algs4.cs.princeton.edu/13stacks/",
       "supports": "Arrays and linked lists as representations; LIFO stacks and FIFO queues as operation policies.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对数组和链表的表示，以及栈后进先出、队列先进先出的操作约定。"
     },
     {
       "id": "s2",
       "title": "Princeton Algorithms — Hash Tables",
       "url": "https://algs4.cs.princeton.edu/34hash/",
       "supports": "Hash-based key lookup, collisions and assumptions behind performance.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对哈希查找、碰撞处理及性能分析所依赖的条件。"
     },
     {
       "id": "s3",
       "title": "Princeton Algorithms — Undirected Graphs",
       "url": "https://algs4.cs.princeton.edu/41graph/index.php",
       "supports": "Vertices, edges and representations of relationships.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对图中的节点、边及关系表示。"
     },
     {
       "id": "s4",
@@ -40,12 +43,13 @@
       "checked": "2026-12-06",
       "published_at": "2026-03-20",
       "evidence_type": "vendor_cookbook",
-      "review_due_at": "2027-03-06"
+      "review_due_at": "2027-03-06",
+      "supports_zh": "2026年3月20日发布的厂商示例讨论累积工具结果的压缩、清理与保存；不规定所有智能体使用同一种数据结构。"
     }
   ],
   "zh": {
-    "title": "数据要放在哪一种容器里",
-    "dek": "先问需要怎样访问和修改数据，再选择组织方式。容器不仅保存内容，也约束常用操作。",
+    "title": "常用数据结构",
+    "dek": "根据数据访问、修改与关联的方式，选择合适的数据结构。",
     "scenario": "一家小店有商品清单、待处理订单、撤销记录、订单编号和配送路线。这些都是数据，却不适合只用同一种组织方式。我们把店内不同工作变成一组可观察的小例子，看看结构怎样帮助操作。",
     "sections": [
       {
@@ -60,7 +64,7 @@
         "heading": "栈与队列：谁先离开，由操作规则决定",
         "paragraphs": [
           "栈遵循后进先出。先放A，再放B，最后放C；下一次弹出C，适合表达逐步撤销最近动作。队列遵循先进先出，同样先后进入A、B、C，下一次取出的是A，适合描述一个简单的等待次序。",
-          "栈和队列首先是操作约定，不是唯一的存放材料。它们可以用数组或链表实现。真实订单系统还可能有优先级、重试和并发，不能从一个队列图推断所有业务都严格按到达顺序完成。"
+          "栈和队列规定添加与取出元素的顺序，可以用数组或链表等结构实现。真实订单系统还可能有优先级、重试和并发，不能从一个队列图推断所有业务都严格按到达顺序完成。"
         ]
       },
       {
@@ -151,7 +155,7 @@
       "body": "缓存、撤销、调度、索引和社交关系都涉及不同的数据操作。先描述顺序、查找和更新需求，再讨论实现，比只记住结构名称更能支持产品与工程沟通。"
     },
     "ai": {
-      "title": "2026年，智能体怎样管理累积资料",
+      "title": "智能体也需要保存、查找与删除资料",
       "body": "Anthropic于2026年3月20日的Cookbook把压缩上下文、清理旧工具结果和外部记忆区分开来。这是厂商设计案例：它让保存、取回与删除成为明确操作，并不说明所有智能体都使用某一种容器。核对日：2026-12-06。"
     },
     "takeaways": [
@@ -187,7 +191,7 @@
     ]
   },
   "en": {
-    "title": "Which container should hold the data?",
+    "title": "Common data structures",
     "dek": "Choose an organization by the ways information must be accessed, updated and related.",
     "scenario": "A shop keeps products, pending orders, undo history, order identifiers and delivery routes. All are data, but one organization does not suit every operation. The shop provides concrete examples of how structure supports behavior.",
     "sections": [
@@ -203,7 +207,7 @@
         "heading": "Stacks and queues define who leaves next",
         "paragraphs": [
           "A stack is last in, first out: insert A, then B, then C; the next pop returns C. A queue is first in, first out: enqueue A, B, C; the next removal returns A. Undo history and a simple waiting line illustrate the different policies.",
-          "These are operation contracts rather than unique storage materials. Arrays or linked lists can implement them. Real order systems may add priorities, retries and concurrency, so a simple queue picture does not establish that every real-world order finishes in arrival order."
+          "Stacks and queues specify the order of adding and removing elements. Arrays or linked lists can implement those operations. Real order systems may add priorities, retries and concurrency, so a simple queue picture does not establish that every real-world order finishes in arrival order."
         ]
       },
       {
@@ -211,7 +215,7 @@
         "paragraphs": [
           "A map associates a key with a value, such as order O15 with shipped. A hash table can implement that abstraction by computing a location from the key and resolving collisions. Different keys may reach the same location without becoming the same record.",
           "Under suitable conditions, hash lookup has low average cost. That is not an unconditional one-step guarantee. Hashing keys, collisions, load and resizing all matter. Key-based access also does not imply that the keys are kept sorted.",
-          "If K1 and K9 both reach bucket1, lookup must compare the actual keys within that bucket or follow another collision-resolution rule. Returning the first item merely because its bucket matches would be wrong. Keeping more spare capacity can reduce crowding but uses more memory, while resizing can move many entries at once. The map contract describes key/value behavior; the hash-table implementation determines these costs."
+          "If K1 and K9 both reach bucket 1, lookup must compare the actual keys within that bucket or follow another collision-resolution rule. Returning the first item merely because its bucket matches would be wrong. Keeping more spare capacity can reduce crowding but uses more memory, while resizing can move many entries at once. The map contract describes key/value behavior; the hash-table implementation determines these costs."
         ]
       },
       {
@@ -294,7 +298,7 @@
       "body": "Caches, undo systems, scheduling, indexes and social connections require different operations. Describing order, lookup and update needs is more useful than memorizing names alone."
     },
     "ai": {
-      "title": "A 2026 agent-state connection",
+      "title": "Agents also need to store, find and remove information",
       "body": "Anthropic's March 20, 2026 cookbook distinguishes compaction, old-tool-result clearing and external memory. This vendor design makes storing, retrieving and removing information explicit; it does not prescribe one data container for every agent. Verified 2026-12-06."
     },
     "takeaways": [
@@ -334,5 +338,10 @@
   ],
   "review_due_at": "2027-06-06",
   "revised_at": "2026-12-06",
-  "depth_review_id": "depth-2026-12-06"
+  "depth_review_id": "depth-2026-12-06",
+  "original_title_zh": "数据要放在哪一种容器里",
+  "original_title_en": "Which container should hold the data?",
+  "poster_revision": "0.4.1",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

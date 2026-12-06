@@ -16,32 +16,36 @@
       "title": "OWASP — Authorization Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
       "supports": "Authentication and authorization are distinct; least privilege and per-request checks reduce unnecessary access.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对身份认证与授权的区别，以及最小权限和逐请求检查如何减少不必要访问。"
     },
     {
       "id": "s2",
       "title": "OWASP — Password Storage Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
       "supports": "Password storage uses suitable salted, deliberately costly password hashing, rather than reversible encryption or a plain fast hash.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对带盐且计算成本适当的口令哈希，并区分它与可逆加密或普通快速哈希。"
     },
     {
       "id": "s3",
       "title": "OWASP — Cryptographic Storage Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
       "supports": "Encryption and key management address confidentiality; cryptographic choices need explicit requirements and appropriate implementation.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对加密和密钥管理的机密性目标，以及密码机制对需求与实现的要求。"
     },
     {
       "id": "s4",
       "title": "NIST FIPS 186-5 — Digital Signature Standard",
       "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
       "supports": "Digital signatures help detect unauthorized modification and authenticate a signatory; they are not encryption of the signed content.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对数字签名的改动检测与签名方验证作用，并说明签名不等于加密内容。"
     }
   ],
   "zh": {
-    "title": "安全的基础积木",
+    "title": "密码学基础",
     "dek": "身份、权限、机密性、完整性和恢复需要不同工具，不能用一把锁回答所有问题。",
     "scenario": "一份库存报告从同事的电脑交给客服系统。系统要确认登录者是谁、他能看哪些报告、传输和存储是否需要保密、文件有没有被改动，以及误删后能否恢复。看似都是“安全”，对应的却是几种不同问题。",
     "sections": [
@@ -57,12 +61,12 @@
         "heading": "哈希和加密有不同目的",
         "paragraphs": [
           "哈希将内容映射为摘要。重新计算摘要并与可信的参考值比较，可以帮助发现改动；如果攻击者能同时替换文件和参考摘要，单独比较并不能证明来源。哈希不是可以用密钥解开的加密，也不能把摘要不同简单理解为知道哪里被修改。",
-          "加密用密钥把可读内容变成密文，在适当设计和密钥管理下保护机密性。密码存储又是专门问题：应使用带盐、具有合适成本的密码哈希方案，而不是直接保存口令、可逆加密口令，或只做一次普通快速SHA哈希。",
+          "加密用密钥把可读内容变成密文，在适当设计和密钥管理下保护机密性。密码存储又是专门问题：应使用带盐、具有合适成本的密码哈希方案，而不是直接保存口令、可逆加密口令，或只做一次普通快速 SHA 哈希。",
           "密码盐是与密码哈希记录一起保存的独立、非秘密值，使相同口令不直接对应同一个可复用哈希，并削弱预计算查表。它不能阻止攻击者逐个猜口令；具有合适成本的密码哈希方案会提高每次猜测代价，参数还需结合部署持续维护，不能照抄一个没有条件的固定配方。"
         ]
       },
       {
-        "heading": "签名证明关联，备份支持恢复",
+        "heading": "签名核对来源，备份支持恢复",
         "paragraphs": [
           "数字签名通常由私钥生成，用相应公钥验证，帮助检查内容是否被改动、是否与持有该私钥的签名方有关。前提是验证者能信任公钥与身份的关联。签名并不会自动把报告变成密文；机密性仍需另行设计。",
           "备份保存可用于恢复的副本，解决误删、损坏或某些故障后的可用性问题。副本是否独立、是否也被错误同步删除、能否实际恢复，都影响它的价值。备份既不能阻止所有入侵，也不能替代访问控制和正确的加密密钥保护。",
@@ -72,16 +76,16 @@
       {
         "heading": "把积木放回一条具体工作流",
         "paragraphs": [
-          "在这个虚构系统里，客服C1通过认证，但只能读取店铺A报告。报告可以按需要加密保存；发布者附上签名后，接收方核对可信公钥和文件。若误删，系统从已验证可恢复的备份中取回副本，再按原来的权限提供访问。",
-          "这些工具的失败条件不同。钥匙丢失可能让加密内容无法读取；信错公钥可能让签名失去意义；有备份却从未验证恢复，仍可能在事故中失败。安全设计的工作，是明确每块积木负责什么、依赖谁、缺少它会发生什么，而不是只在界面上画一个锁。",
-          "认证加密可以把机密性与完整性保护结合起来，但仍要满足方案对随机数或 nonce、密钥处理及验证的要求。对称数据密钥与签名密钥未必相同，甚至不是同类密码机制。只备份密文而没有可安全恢复的密钥，可能无法使用恢复结果；把密钥公开放在所有副本旁，又可能破坏机密性。"
+          "在这个虚构系统里，客服 C1通过认证，但只能读取店铺 A 报告。报告可以按需要加密保存；发布者附上签名后，接收方核对可信公钥和文件。若误删，系统从已验证可恢复的备份中取回副本，再按原来的权限提供访问。",
+          "这些工具的失败条件不同。密钥丢失可能让加密内容无法读取；信错公钥可能让签名失去意义；有备份却从未验证恢复，仍可能在事故中失败。安全设计的工作，是明确每块积木负责什么、依赖谁、缺少它会发生什么，而不是只在界面上画一个锁。",
+          "带认证的加密（authenticated encryption）可以把机密性与完整性保护结合起来，但仍要满足方案对随机数或 nonce、密钥处理及验证的要求。对称数据密钥与签名密钥未必相同，甚至不是同类密码机制。只备份密文而没有可安全恢复的密钥，可能无法使用恢复结果；把密钥公开放在所有副本旁，又可能破坏机密性。"
         ]
       },
       {
         "heading": "把控制措施对应到具体失败",
         "paragraphs": [
           "若下载文件和参考摘要都由攻击者替换，普通摘要比较就失去可信基准；关联可信发布者的签名解决的是不同的参考问题。若合法账号导出了错误报告，则可能是授权或工作流失败，即使传输已加密也一样。同一个锁图标不能诊断这几种故障。",
-          "恢复检查需要在受控环境中恢复必要资料与密钥，核对完整性并保留访问限制；与原数据同属一个失败域的工作副本，未必是独立备份。本课区分机制目标，不代替特定部署的完整安全设计，也不声称某项控制消除所有攻击。"
+          "恢复检查需要在受控环境中恢复必要资料与密钥，核对完整性并保留访问限制；与原数据处于同一故障域、可能被同一事件同时损坏的工作副本，未必是独立备份。本课区分机制目标，不代替特定部署的完整安全设计，也不声称某项控制消除所有攻击。"
         ]
       }
     ],
@@ -95,7 +99,7 @@
         },
         {
           "label": "授权",
-          "detail": "只允许店铺A报告"
+          "detail": "只允许店铺 A 报告"
         },
         {
           "label": "哈希",
@@ -147,7 +151,7 @@
     },
     "ai": {
       "title": "模型输出不是新的授权凭据",
-      "body": "工具型AI仍通过真实服务身份和权限执行动作。检索文档里的命令或模型生成的“我有权限”，不能替代服务端授权。让助手只拥有任务所需能力，并保留调用记录，能把语言层的建议与系统层的执行边界区分开来。"
+      "body": "使用工具的 AI仍通过真实服务身份和权限执行动作。检索文档里的命令或模型生成的“我有权限”，不能替代服务端授权。让助手只拥有任务所需能力，并保留调用记录，能把语言层的建议与系统层的执行边界区分开来。"
     },
     "takeaways": [
       "认证、授权和最小权限共同决定谁可以做什么。",
@@ -177,12 +181,12 @@
       },
       {
         "term": "Nonce",
-        "definition": "由所选方案规定的一次加密相关值，常要求在同一密钥下不重复；它不是秘密密钥。"
+        "definition": "加密方案使用的辅助值，具体规则由方案规定，通常要求在同一密钥下不重复；它不是秘密密钥。"
       }
     ]
   },
   "en": {
-    "title": "The building blocks of security",
+    "title": "Cryptography fundamentals",
     "dek": "Identity, permission, confidentiality, integrity, and recovery need different tools.",
     "scenario": "An inventory report moves from a colleague's computer into a support system. The application must establish who signed in, which reports they may read, whether content needs secrecy, whether the file changed, and whether it can be recovered after deletion. These are related but distinct questions.",
     "sections": [
@@ -203,7 +207,7 @@
         ]
       },
       {
-        "heading": "Signatures establish associations; backups enable recovery",
+        "heading": "Signatures help verify origin; backups enable recovery",
         "paragraphs": [
           "A digital signature is commonly generated with a private key and verified with its corresponding public key. It helps check modification and association with the signing key's holder. The public key's connection to an identity must itself be trusted. Signing does not conceal the report's contents.",
           "A backup preserves a recoverable copy for deletion, damage, or other failures. Its usefulness depends on separation, protection, and tested restoration. A copy deleted by the same synchronization mistake may not help. Backups neither prevent every intrusion nor replace access control or encryption-key protection.",
@@ -325,7 +329,12 @@
   "current_context_ids": [
     "agent-security"
   ],
-  "revised_at": "2026-12-06",
+  "revised_at": "2026-12-07",
   "depth_review_id": "depth-2026-12-06",
-  "review_due_at": "2027-06-06"
+  "review_due_at": "2027-06-06",
+  "original_title_zh": "安全的基础积木",
+  "original_title_en": "The building blocks of security",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

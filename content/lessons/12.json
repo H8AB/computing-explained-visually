@@ -13,47 +13,53 @@
       "title": "Python standard library: csv",
       "url": "https://docs.python.org/3/library/csv.html",
       "supports": "DictReader reads CSV records by column name; CSV handling needs format-aware parsing rather than splitting on commas.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 DictReader 如何按列名读取 CSV，以及为什么应按格式解析、不能简单地用逗号切分。"
     },
     {
       "id": "s2",
       "title": "Python standard library: decimal",
       "url": "https://docs.python.org/3/library/decimal.html",
       "supports": "Decimal represents decimal input directly and supports precision and rounding rules; binary floating point cannot exactly represent many decimal fractions.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 Decimal 从十进制文本构造数值、精度与舍入规则，以及二进制浮点数不能精确表示许多十进制小数的限制。"
     },
     {
       "id": "s3",
       "title": "Python standard library: datetime",
       "url": "https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat",
       "supports": "Date parsing can validate calendar dates instead of accepting any date-shaped string.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对日期解析如何检查日历日期是否有效，而不只检查字符串外形是否像日期。"
     },
     {
       "id": "s4",
       "title": "Python standard library: pathlib",
       "url": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.open",
       "supports": "Path objects and file-opening modes support separate input/output paths and exclusive creation rather than overwriting an existing file.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 Path 对象、独立输入输出路径，以及独占创建文件以拒绝覆盖已有文件的打开模式。"
     },
     {
       "id": "s5",
       "title": "Python tutorial — Modules",
       "url": "https://docs.python.org/3/tutorial/modules.html",
       "supports": "Modules organize reusable definitions in namespaces; the __main__ guard separates script execution from importing.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对模块与命名空间如何组织可复用定义，以及 __main__ 判断如何区分直接运行脚本与导入模块。"
     },
     {
       "id": "s6",
       "title": "Python language reference — Simple statements",
       "url": "https://docs.python.org/3/reference/simple_stmts.html",
       "supports": "raise propagates exceptions; assert expresses a debugging check and can be omitted under optimization, so it must not replace required validation.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 raise 传播异常、assert 用于调试检查且可能在优化执行中被省略，因此不能代替必需的输入验证。"
     }
   ],
   "zh": {
-    "title": "做一个生活自动化工具",
-    "dek": "看完一个账单分类器的完整示例：真正被自动化的是一套清楚、可核对的规则。",
+    "title": "Python 账单处理与自动化",
+    "dek": "看完一个账单分类汇总工具的完整示例：真正被自动化的是一套清楚、可核对的规则。",
     "scenario": "六笔虚构的美元支出分散在 CSV 文件里：食品 12.40、交通 3.50、食品 7.60、书籍 18.90、交通 2.50、软件 9.99。一个小工具将它们按类别合计，得到食品 20.00、交通 6.00、书籍 18.90、软件 9.99，总额 54.89。下面展示的是已经定义好输入、规则和结果的完整过程。",
     "sections": [
       {
@@ -67,15 +73,15 @@
         "heading": "先读懂格式，再检查内容",
         "paragraphs": [
           "CSV 表面上是逗号分隔文本，但字段本身可能包含逗号、引号或换行。程序使用标准库 csv.DictReader，按列名读取记录，避免用简单的逗号切分破坏结构。",
-          "程序随后检查必需表头、真实有效的日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。",
-          "非法输入会引发带行号的 ValueError。命令行边界处理预期的 ValueError 和 OSError，显示错误并以失败状态退出，而不是吞掉所有异常。开发者可以在测试中用断言检查内部期待，但 Python 优化执行可能移除 assert 语句，所以不能只靠 assert 检查不可信输入或保护文件。配套测试用明确的断言比较结果，并检查应当拒绝的情形。"
+          "程序随后检查必需表头、有效的日历日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。",
+          "非法输入会引发带行号的 ValueError。命令行入口处处理预期的 ValueError 和 OSError，显示错误并以失败状态退出，而不是吞掉所有异常。开发者可以在测试中用断言检查程序内部应满足的条件，但 Python 优化执行可能移除 assert 语句，所以不能只靠 assert 检查不可信输入或保护文件。配套测试用明确的断言比较结果，并检查应当拒绝的情形。"
         ]
       },
       {
         "heading": "用适合规则的数字表示",
         "paragraphs": [
           "金额从原始字符串直接转换为 Decimal，而不是先经过 float。许多十进制小数不能被二进制浮点数精确表示；转换到 Decimal 之后也不会自动消除之前引入的误差。",
-          "本例保持两位小数并按类别累加，数值范围很小，结果可精确核对。Decimal 仍有精度和舍入设置，更大的金额、乘除运算或更复杂的业务需要额外制定规则。选对类型是在兑现规格，并不是给任何规模的数据作保证。"
+          "本例保持两位小数并按类别累加，数值范围很小，结果可精确核对。Decimal 仍有精度和舍入设置，更大的金额、乘除运算或更复杂的业务需要额外制定规则。选择合适的类型有助于实现规格要求，但不能保证任何规模的数据都能正确处理。"
         ]
       },
       {
@@ -90,8 +96,8 @@
       {
         "heading": "先分清模块与职责，再增加功能",
         "paragraphs": [
-          "程序导入标准库模块，不重新实现 CSV 引号、日期或十进制算术。模块在自己的名称空间中提供有名字的定义。在这个文件里，summarize 负责读取、验证并计算分类合计，write_summary 管理输出边界，main 处理命令行参数与面向用户的错误。这些是相关职责，并不意味着每个小步骤都必须另建一个文件。",
-          "if __name__ == \"__main__\" 保护语句使文件作为脚本执行时才进入命令行入口；测试导入函数时不会因此启动参数解析。这样的分离便于观察失败情况，但不会让输出自动具有崩溃原子性：写入过程中发生磁盘故障，仍可能留下新建的部分文件。输入验证与拒绝覆盖是有明确范围的保护，更强的输出持久性需要额外设计。"
+          "程序导入标准库模块，直接使用其中解析 CSV、处理日期和进行十进制运算的功能。模块在自己的命名空间中组织函数等定义。在这个文件里，summarize 负责读取、验证并计算分类合计，write_summary 负责按规则写入输出，main 处理命令行参数与面向用户的错误。这些是相关职责，并不意味着每个小步骤都必须另建一个文件。",
+          "if __name__ == \"__main__\" 判断使文件作为脚本执行时才进入命令行入口；测试导入函数时不会因此启动参数解析。这样的分离便于观察失败情况，但并不保证程序意外中断时，输出一定“全部写完或完全不写”（崩溃原子性）：写入过程中发生磁盘故障，仍可能留下新建的部分文件。输入验证与拒绝覆盖是有明确范围的保护，更强的输出持久性需要额外设计。"
         ]
       }
     ],
@@ -134,7 +140,7 @@
       },
       {
         "title": "处理失败路径",
-        "text": "如果任一日期无效、类别为空或金额不符合规则，程序在输出之前报错；如果 summary.csv 已存在，也不会覆盖原文件。"
+        "text": "如果任一日期无效、类别为空或金额不符合规则，程序在输出之前报错；如果 summary.csv 已存在，也不会覆盖该文件。"
       }
     ],
     "misconceptions": [
@@ -184,7 +190,7 @@
     ]
   },
   "en": {
-    "title": "A small tool for everyday work",
+    "title": "Processing bills with Python",
     "dek": "A complete bill-summary example shows that automation starts with explicit, checkable rules.",
     "scenario": "A CSV contains six fictional purchases in USD: groceries 12.40, transport 3.50, groceries 7.60, books 18.90, transport 2.50, and software 9.99. A small program groups them into groceries 20.00, transport 6.00, books 18.90, and software 9.99: a total of 54.89. The example follows the whole process from a defined input to an explainable result.",
     "sections": [
@@ -200,7 +206,7 @@
         "paragraphs": [
           "CSV fields can contain commas, quotes, or line breaks. The program uses the standard library's csv.DictReader to read fields by name, rather than treating every comma as a safe place to split text.",
           "It checks required headers, valid calendar dates, nonempty categories, and permitted amounts. An invalid record stops processing before a summary is produced. The tool does not silently replace an unrecognized amount with zero or present a partial result as a completed report.",
-          "Invalid input raises a ValueError carrying the row number. The command-line boundary handles expected ValueError and OSError failures, displays an error and exits unsuccessfully; it does not silently swallow every exception. A developer assertion could check an internal expectation during testing, but assert statements can be removed by optimized Python execution. They must not be the only check on untrusted input or file safety. The provided tests use explicit assertions to compare results and check rejected cases."
+          "Invalid input raises a ValueError carrying the row number. The command-line entry point handles expected ValueError and OSError failures, displays an error and exits unsuccessfully; it does not silently swallow every exception. A developer assertion could check an internal expectation during testing, but assert statements can be removed by optimized Python execution. They must not be the only check on untrusted input or file safety. The provided tests use explicit assertions to compare results and check rejected cases."
         ]
       },
       {
@@ -222,8 +228,8 @@
       {
         "heading": "Separate modules and responsibilities before adding features",
         "paragraphs": [
-          "The program imports standard-library modules rather than reimplementing CSV quoting, dates or decimal arithmetic. A module provides named definitions in its own namespace. Within this file, summarize reads and validates data while computing category totals, write_summary manages the output boundary, and main handles command-line arguments and user-facing errors. These functions are related responsibilities, not a requirement to create one file for every small step.",
-          "The if __name__ == \"__main__\" guard runs the command-line entry point when this file is executed as a script, while allowing tests to import its functions without starting argument parsing. This separation makes failure cases inspectable. It does not make a successful output crash-atomic: a disk failure during writing can leave a newly created partial output. Input validation and refusal to overwrite are precise protections; stronger output durability needs a further design."
+          "The program imports standard-library modules rather than reimplementing CSV quoting, dates or decimal arithmetic. A module provides named definitions in its own namespace. Within this file, summarize reads and validates data while computing category totals, write_summary enforces the output rules, and main handles command-line arguments and user-facing errors. These functions are related responsibilities, not a requirement to create one file for every small step.",
+          "The if __name__ == \"__main__\" guard runs the command-line entry point when this file is executed as a script, while allowing tests to import its functions without starting argument parsing. This separation makes failure cases inspectable. It does not guarantee an all-or-nothing output if the program crashes: a disk failure during writing can leave a newly created partial output. This property is called crash atomicity. Input validation and refusal to overwrite are precise protections; stronger output durability needs a further design."
         ]
       }
     ],
@@ -315,7 +321,7 @@
       }
     ]
   },
-  "revised_at": "2026-12-06",
+  "revised_at": "2026-12-07",
   "depth_review_id": "depth-2026-12-06",
   "verified_at": "2026-12-06",
   "review_due_at": "2027-06-06",
@@ -324,5 +330,10 @@
   "current_context_ids": [
     "api-verification",
     "work-and-skills"
-  ]
+  ],
+  "original_title_zh": "做一个生活自动化工具",
+  "original_title_en": "A small tool for everyday work",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

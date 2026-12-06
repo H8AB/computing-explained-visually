@@ -5,8 +5,12 @@
   "prompt_path": "visual-assets/prompts/38-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected all 24 table cells: exactly five non-error transitions, six states/four token alphabet, two accepting states, absorbing ERROR. Complete valid/invalid traces, end-of-input acceptance, unknown refund boundary error, three accepted words and 1365 bounded count correct. AI candidate event enters checks; valid sequence is not authorization. No actual payment claim.",
+  "review_notes": "Inspected all 24 table cells: exactly five non-error transitions, six states/four token alphabet, two accepting states, absorbing ERROR. Complete valid/invalid traces, end-of-input acceptance, unknown refund boundary error, three accepted words and 1365 bounded count correct. AI candidate event enters checks; valid sequence is not authorization. No actual payment claim. Title/language review: 副标题改为“用订单事件序列理解状态、转移与接受条件”。把“状态读取器（确定性）”改为“确定性有限自动机（DFA）”；把“一个事件词就是一个符号”改为“每个事件名称表示一个符号”；把“接受的订单事件”改为“接受的事件序列”，把“拒绝的订单事件”改为“拒绝的事件序列”；把底部“有界测试不等于任意长度证明”改为“有限范围内的测试，不等于对所有长度的证明”。保留全部24个表格值、6个状态、4个符号、初态箭头、接受态星号、δ关系、两条轨迹、读完整串后判断、三种接受序列、refund未知输入错误、长度0–5与1,365/3计数以及真实支付/重试边界。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Inspected all 24 transition cells against the pre-edit table, four event names, six states, start arrow/accepting stars, complete and rejecting traces, three accepted sequences and 1365 bounded cases. No DFA mechanism, code or counts changed. Title/language review: 副标题改为“用订单事件序列理解状态、转移与接受条件”。把“状态读取器（确定性）”改为“确定性有限自动机（DFA）”；把“一个事件词就是一个符号”改为“每个事件名称表示一个符号”；把“接受的订单事件”改为“接受的事件序列”，把“拒绝的订单事件”改为“拒绝的事件序列”；把底部“有界测试不等于任意长度证明”改为“有限范围内的测试，不等于对所有长度的证明”。保留全部24个表格值、6个状态、4个符号、初态箭头、接受态星号、δ关系、两条轨迹、读完整串后判断、三种接受序列、refund未知输入错误、长度0–5与1,365/3计数以及真实支付/重试边界。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Preserved the already natural line 读完全部符号，再检查最终状态。 at owner request; no transition, trace, count or other label changed in this correction.",
   "sha256": "667c840e3ba19b1b0817f4358f518088f00d5ea93db7d8abd2f78bd7b6754758",
   "reviewed_at": "2026-12-06",
-  "review_id": "season-04-2026-12-06"
+  "review_id": "season-04-2026-12-06",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/38-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07",
+  "title_language_correction_prompt_path": "visual-assets/prompts/38-zh-title-language-correction-2026-12-06.txt"
 }

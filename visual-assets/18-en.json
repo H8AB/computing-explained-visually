@@ -6,5 +6,8 @@
   "correction_prompt_path": "visual-assets/prompts/18-en-correction.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Final English review passed: scoped new HTTP/1.1 TCP+TLS path; correct DNS/request/response directions, access gate and optional public-image cache; create-order timeout is separate. Built-in edit supplied the missing service-stage number4, making the six-stage sequence complete."
+  "review_notes": "Final English review passed: scoped new HTTP/1.1 TCP+TLS path; correct DNS/request/response directions, access gate and optional public-image cache; create-order timeout is separate. Built-in edit supplied the missing service-stage number4, making the six-stage sequence complete. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. DNS→TCP+TLS→GET/orders/101→authorization/storage→200OK+body→render under freshconnectionassumptions; Optional public-image browser/CDNcache paths; ordercreated despite lostreply; timeout≠proof ofnonexecution; no inventedlatency",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/18-en-title-language-2026-12-06.txt"
 }

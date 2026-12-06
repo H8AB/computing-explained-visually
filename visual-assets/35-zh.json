@@ -5,6 +5,10 @@
   "prompt_path": "visual-assets/prompts/35-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected per-request permission/current-version/deletion gates before retrieval, blocked sources outside answer path, data contracts, malformed-record quarantine, deletion propagation to chunks/vectors/cache, cache permission recheck, cost and propagation-time limits. Chinese restricted-label typo corrected; English ungrounded date replaced by policy-defined freshness. Supplement explains backups/logs/weights and no immediate universal erasure.",
-  "correction_prompt_path": "visual-assets/prompts/35-zh-correction.txt"
+  "review_notes": "Inspected per-request permission/current-version/deletion gates before retrieval, blocked sources outside answer path, data contracts, malformed-record quarantine, deletion propagation to chunks/vectors/cache, cache permission recheck, cost and propagation-time limits. Chinese restricted-label typo corrected; English ungrounded date replaced by policy-defined freshness. Supplement explains backups/logs/weights and no immediate universal erasure. Title/language review: 副标题改为“回答需要现行有效、获准使用且可追溯的证据”。把“治理的知识库（数据机器人）”改为“持续维护的知识库”；把“新鲜度”改为“时效性”；把“处理凭证／审计记录”改为“处理记录与审计日志”；把“按治理策略升级”改为“按规则更新版本”。保留v1/v2、每次请求身份/权限/版本/删除门禁、先过滤再检索、隔离拒收、删除传播到切片/向量/缓存、缓存重新查权、成本取舍和检索增强不等于重新训练的边界。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. ",
+  "correction_prompt_path": "visual-assets/prompts/35-zh-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/35-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07",
+  "title_language_correction_prompt_path": "visual-assets/prompts/35-zh-title-language-correction-2026-12-06.txt"
 }

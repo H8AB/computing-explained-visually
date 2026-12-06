@@ -5,6 +5,9 @@
   "prompt_path": "visual-assets/prompts/36-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected route versus authorization, exact public question and KB-PHOTO-v2 quote/citation in both languages, excluded v1/restricted/deleted records, lexical matching and paraphrase caveat, unsupported-weather refusal and fixed cases. Explicit offline/no LLM and caller input is not authentication. English footer edited to remove production instructions and retain citation-applicability limit.",
-  "correction_prompt_path": "visual-assets/prompts/36-en-correction.txt"
+  "review_notes": "Inspected route versus authorization, exact public question and KB-PHOTO-v2 quote/citation in both languages, excluded v1/restricted/deleted records, lexical matching and paraphrase caveat, unsupported-weather refusal and fixed cases. Explicit offline/no LLM and caller input is not authentication. English footer edited to remove production instructions and retain citation-applicability limit. Title/language review: Replace the main title only as specified; preserve the trained topic router, topic centroids, photo route, separate authorization/version/deletion filters, exact quote \"Share only after consent.\" with [KB-PHOTO-v2], matching words team/photo, weather refusal \"No supported answer.\" and all source IDs. In the footer replace \"Caller identity is not authentication\" with \"Caller input is not authentication\" to identify the demonstration boundary clearly. No model/LLM service call is added. Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Exact Chinese refusal now matches owner-updated executable and fixtures: 没有找到可支持回答的资料。 Kept the lack-of-eligible-support boundary and no hidden publication-date disclosure.",
+  "correction_prompt_path": "visual-assets/prompts/36-en-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/36-en-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07"
 }

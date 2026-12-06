@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/21-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected all order/customer IDs and arithmetic: O101C1 2x2000=4000,O103C1 3x500=1500,O102C2 1x1200=1200; reportAna5500/USD55,Bo1200/USD12,total6700/USD67. Historical/currentprice distinction and TEXT-date limitation retained."
+  "review_notes": "Inspected all order/customer IDs and arithmetic: O101C1 2x2000=4000,O103C1 3x500=1500,O102C2 1x1200=1200; reportAna5500/USD55,Bo1200/USD12,total6700/USD67. Historical/currentprice distinction and TEXT-date limitation retained. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. PythoninmemorySQLite; CSVtrimO101/C1; dateformat+calendar validation; integerquantity1–1000/price0–999999999 and atomicwholefileimport retained; O1014000/O1031500/O1021200cents→Ana5500/Bo1200/total6700=USD67.00; currentcatalog versus agreedhistorical price; ForeignkeysON; quantity>0/unitprice≥0; JOIN→GROUPBY→SUM; queryonlytiming notproductionbenchmark",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/21-en-title-language-2026-12-06.txt"
 }

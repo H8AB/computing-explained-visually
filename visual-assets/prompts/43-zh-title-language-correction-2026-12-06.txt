@@ -1,0 +1,6 @@
+Edit ONLY the following Chinese wording in this existing teaching poster. Output 1024×1536 and retain all composition, illustrations, arrows, identifiers, numerical examples and exact equal-width time tiles. The title CPU 调度与线程通信 is already correct.
+1. Replace AI文档预处理：有界交接 with AI 文档预处理：用有限队列传递任务 (fit naturally without shrinking other panels).
+2. Replace Queue保护交接；只有消费者写入结果。 with Queue 同步传递数据；结果仅由消费者写入。
+3. Replace 完成链： with 等待任务完成： (may wrap into two lines).
+4. Replace 每次取出均 task_done，包括哨兵 with 每项处理后调用 task_done，包括停止哨兵 (may wrap naturally).
+All other labels stay unchanged. In particular preserve NINE equal-width tiles in EACH timeline: FCFS A A A A A B B B C and RR A A B B C A A B A, intervals0–1 through8–9. Preserve waits/responses0,0/4,0;5,5/5,2;8,8/4,4 and means13/3 and2; capacity2, values0..4, squares0,1,4,9,16, STOP acknowledgement, task_done→queue.join→worker.join→read results, CPU/walltime distinction and model/measurement limitations. This is precise language polishing, not a new model or redesign. Check every edited Chinese character after generation.

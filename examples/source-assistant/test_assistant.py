@@ -20,7 +20,7 @@ class SourceAssistantTests(unittest.TestCase):
 
     def test_routing_cannot_grant_access(self):
         assistant = load_demo()
-        question = 'client embargo date'
+        question = 'client photos publication date'
         for topic in [None, 'photo', 'billing', 'forged-admin-topic']:
             public = assistant.search(question, 'public', 'en', topic)
             self.assertEqual(public, [])

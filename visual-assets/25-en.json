@@ -5,6 +5,9 @@
   "prompt_path": "visual-assets/prompts/25-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected voltage-range abstraction, half-adder1+1=10₂ with carry-first notation, registers, distinct SSD/RAM/CPU roles and open/save directions. Corrected initial joined A/B wiring to two separate gate-input modules. STORE is scoped as memory operation in supplement, not durable-save guarantee.",
-  "correction_prompt_path": "visual-assets/prompts/25-en-correction.txt"
+  "review_notes": "Inspected voltage-range abstraction, half-adder1+1=10₂ with carry-first notation, registers, distinct SSD/RAM/CPU roles and open/save directions. Corrected initial joined A/B wiring to two separate gate-input modules. STORE is scoped as memory operation in supplement, not durable-save guarantee. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Voltage-ranges0/1 withphysicalconditions; A1/B1→XORsum0/ANDcarry1→10₂, separateinputs andnocarryin; Registersretainstate; CPUcontrol+ALU+registers; LOAD→ADD→STORE; SSDopen→RAM; saveRAM→SSD; STOREmemorynotdurablefilesave; DRAMvolatile/SSDpersistent retained",
+  "correction_prompt_path": "visual-assets/prompts/25-en-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/25-en-title-language-2026-12-06.txt"
 }

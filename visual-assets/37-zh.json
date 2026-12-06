@@ -5,9 +5,17 @@
   "prompt_path": "visual-assets/prompts/37-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected counters P/D/R/C and units, all six valid trace states, price 2, simultaneous updates using old credit, dispense guard C>=2, equation plus nonnegative counters, induction and explicit negative-credit counterexample. AI-proposed rule enters verification, not a guarantee. Safety/physical delivery/atomicity limits retained.",
+  "review_notes": "Inspected counters P/D/R/C and units, all six valid trace states, price 2, simultaneous updates using old credit, dispense guard C>=2, equation plus nonnegative counters, induction and explicit negative-credit counterexample. AI-proposed rule enters verification, not a guarantee. Safety/physical delivery/atomicity limits retained. Title/language review: 主标题必须为“程序正确性证明”。副标题改为“每件2元的售货机：用不变量与归纳证明金额守恒”。全图所有金额单位改成自然的“元”，不能出现“2币”“币额”或“币/件”。两处商品标价均为“每件2元”。变量定义必须清楚：P：累计投入金额（元）；D：累计出货件数（件）；R：累计退款金额（元）；C：余额（元）。注明“教学按整元计算，各状态量为非负整数”。投入步骤写“每次投入1元：P + 1，C + 1”；投币动作可保留常用词，金额标签用元，硬币插画可留，每枚标1元。把“为什么它一直是对的”改为“用数学归纳证明不变量”；把“仍需核对规格与守卫”改为“仍需核对规则说明与出货条件”。所有“投入币额”改为“投入金额”。务必原样保留 P = 2D + R + C、2D ≤ P、完整五步状态轨迹、3 = 2 × 1 + 1 + 0、C ≥ 2、退款使用旧C、初态/保持/归纳和去掉守卫时 (0,0,0,0) → (0,1,0,−2) 的负余额反例（−2为元）。保留安全不等于最终送达及模型假设。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Checked P/R/C are monetary yuan amounts, D is items; original guard, every transition case, full conservation trace and negative-balance counterexample retained. Corrected unit placement outside numerical tuples and ensured full readable EN footer. Title/language review: 主标题必须为“程序正确性证明”。副标题改为“每件2元的售货机：用不变量与归纳证明金额守恒”。全图所有金额单位改成自然的“元”，不能出现“2币”“币额”或“币/件”。两处商品标价均为“每件2元”。变量定义必须清楚：P：累计投入金额（元）；D：累计出货件数（件）；R：累计退款金额（元）；C：余额（元）。注明“教学按整元计算，各状态量为非负整数”。投入步骤写“每次投入1元：P + 1，C + 1”；投币动作可保留常用词，金额标签用元，硬币插画可留，每枚标1元。把“为什么它一直是对的”改为“用数学归纳证明不变量”；把“仍需核对规格与守卫”改为“仍需核对规则说明与出货条件”。所有“投入币额”改为“投入金额”。务必原样保留 P = 2D + R + C、2D ≤ P、完整五步状态轨迹、3 = 2 × 1 + 1 + 0、C ≥ 2、退款使用旧C、初态/保持/归纳和去掉守卫时 (0,0,0,0) → (0,1,0,−2) 的负余额反例（−2为元）。保留安全不等于最终送达及模型假设。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Final owner-requested fluency pass: explicit subjects in all three induction boxes; whole-yuan phrasing, unchanged other values and complete negative-balance sentence. All original tuples, amounts, conservation equations and arrows rechecked.",
   "correction_prompt_path": "visual-assets/prompts/37-zh-ai-integration.txt",
   "sha256": "c2325b31d6a1dd81b498d44b9212f08f234ef7903cc59253e17eda581bab5eef",
   "reviewed_at": "2026-12-06",
-  "review_id": "season-04-2026-12-06"
+  "review_id": "season-04-2026-12-06",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/37-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-06",
+  "title_language_correction_prompt_path": "visual-assets/prompts/37-zh-title-language-correction-2026-12-06.txt",
+  "title_language_correction_prompt_paths": [
+    "visual-assets/prompts/37-zh-title-language-correction-2026-12-06.txt",
+    "visual-assets/prompts/37-zh-title-language-correction2-2026-12-06.txt"
+  ]
 }

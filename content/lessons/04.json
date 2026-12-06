@@ -14,44 +14,48 @@
       "title": "Google — What is Machine Learning?",
       "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
       "supports": "Rule-based computation and data-trained models differ; generative models are learned models that produce content rather than a mutually exclusive category outside machine learning.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对按明确规则计算与从数据训练模型的区别；生成模型属于机器学习，不是与机器学习互斥的类别。"
     },
     {
       "id": "s1",
       "title": "Google Machine Learning Crash Course — Introduction to Large Language Models",
       "url": "https://developers.google.com/machine-learning/crash-course/llm",
       "supports": "Tokens, context, model parameters and language generation; common limitations of language models.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对词元、上下文、模型参数、语言生成及语言模型的常见局限。"
     },
     {
       "id": "s2",
       "title": "Stanford CS336 — Language Modeling from Scratch, Spring 2026",
       "url": "https://cs336.stanford.edu/",
       "supports": "The separate processes of data preparation, model construction, training, post-training and evaluation.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对资料准备、模型构建、训练、后训练及评测是不同过程。"
     },
     {
       "id": "s3",
       "title": "Anthropic — Demystifying evals for AI agents",
       "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
       "supports": "The need to evaluate task outcomes, execution traces and grading validity; published 2026-01-09, a vendor engineering source rather than an independent benchmark.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对任务结果、执行轨迹与评分有效性为何都要评估。文章发表于 2026 年 1 月 9 日，属于厂商工程经验，不是独立基准。"
     }
   ],
   "zh": {
-    "title": "AI 是怎样参与一次回答的",
+    "title": "AI 回答的三种机制",
     "dek": "分清训练、当前上下文、生成与工具，才能判断一句流畅回答背后究竟有什么依据。",
     "scenario": "你问一个助手：“这家图书馆周日几点关门？”它很快给出一段自然的回答。回答可能来自提供的公告、刚检索到的网页，也可能是模型生成了一个看起来合理的时间。相同的语气，背后的证据可以完全不同。",
     "sections": [
       {
-        "heading": "规则、预测与生成，可以协同工作",
+        "heading": "规则、分类与生成可以协同工作",
         "paragraphs": [
-          "明确规则可以按“周日”查找一份维护好的开放日程；学习式分类器可以从带标签样本中学会把问题归为“开放时间”；生成模型可以结合问题与资料组织一段答复。这些是不同职责，不是必须依次发生的三步，也不是互斥的三类 AI：生成模型本身就是机器学习的一种做法。",
+          "明确规则可以按“周日”查找一份维护好的开放日程；机器学习分类器可以从带标签样本中学会把问题归为“开放时间”；生成模型可以结合问题与资料组织一段答复。这些是不同职责，不是必须依次发生的三步，也不是互斥的三类 AI：生成模型本身就是机器学习的一种做法。",
           "当政策明确时，查表规则容易核对，但仍需有人维护日程并处理不支持的输入。分类器对不同问法的适应程度取决于学习到的模式能否泛化；生成模型表达灵活，却可能加入没有依据的内容。实际系统应围绕任务组合方法，不必让每个简单操作都调用大模型。"
         ]
       },
       {
-        "heading": "训练先改变模型，使用时再产生回答",
+        "heading": "训练与推理是两个不同过程",
         "paragraphs": [
           "机器学习用数据调整模型中的参数，使它在某类任务上表现得更好。语言模型的训练涉及文本表示、预测目标和参数优化；后训练还可进一步塑造它遵循指令等行为。参数是大量数值，不是一份按问题排列的标准答案目录。",
           "使用训练后的模型产生结果，称为推理。一次普通回答通常不会即时修改模型参数；产品保存聊天记录、使用记忆或后来用数据改进模型，是另外的机制。先分清训练与推理，才能理解模型为什么可能不知道刚发生的变化。"
@@ -60,7 +64,7 @@
       {
         "heading": "上下文是这一次可用的工作材料",
         "paragraphs": [
-          "应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会变成 token：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续 token，多个步骤组合成我们看到的回答。",
+          "应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会被划分为词元（token）：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续词元，多个步骤组合成我们看到的回答。",
           "训练形成的参数与当前上下文共同影响输出。生成能力可以支持解释、推理和写作，但“生成得顺畅”与“事实已经查证”是不同的性质。较长的上下文也不能保证资料被完整保留、正确理解或准确引用。",
           "没有公告时，模型也可能生成一个看似合理的开放时间。提供公告只是改变可用输入，不能证明模型已经正确使用它。对常见的下一词元生成模型来说，选择较可能的续文，是关于学习到的文本分布的计算，并不等于“关于这家图书馆的这句话为真的概率”。词元与注意力的具体机制会在后续单元展开。"
         ]
@@ -68,7 +72,7 @@
       {
         "heading": "工具为模型连接外部信息与动作",
         "paragraphs": [
-          "一个应用可以先检索图书馆公告，再把公告放进上下文。也可以让模型提出工具调用，由应用执行搜索或查询，再把结果交回模型。这时答案来自模型与外部系统的组合，信息是否新鲜取决于实际检索的资料。",
+          "一个应用可以先检索图书馆公告，再把公告放进上下文。也可以让模型提出工具调用，由应用执行搜索或查询，再把结果交回模型。这时答案来自模型与外部系统的组合，信息是否及时，取决于实际检索到的资料。",
           "模型提出发送邮件或修改文件，并不表示这些动作已经发生。真正的执行需要应用连接相应工具，并赋予权限。一个可靠助手需要区分建议、已请求的动作和已确认的结果，并在失败时留下可以检查的记录。",
           "检索还要选对分馆、有效日期和调用者允许读取的资料。工具返回的是需要检查的数据，不会自动授予执行下一动作的权限。例如读取日程与预订房间，可能需要不同许可；预订请求后超时，还可能留下结果未知的状态。让模型“再试一次”，本身不是防止重复预订的系统设计。"
         ]
@@ -110,8 +114,8 @@
           "detail": "检查依据和实际结果"
         }
       ],
-      "caption": "查表规则、学习式分类与生成可以组合。训练产生参数，普通推理使用参数与上下文。图中的有据结论依赖正确分馆的当前公告，语言流畅并不足够。",
-      "alt": "主图并列查表规则、学习式意图分类和生成模型，再分开训练与推理。A分馆当前公告经过检索和上下文供给，生成候选并核对支持关系后，才给出周日不开放的结论；缺少依据不能编造时间。"
+      "caption": "查表规则、机器学习分类与生成可以组合使用。训练学习参数的取值，普通推理使用这些参数与当前上下文。图中有依据的结论依赖正确分馆的当前公告，仅有流畅表达还不够。",
+      "alt": "主图展示查表规则、机器学习意图分类和生成模型，再分开训练与推理。A 分馆的当前公告经过检索，放入上下文；模型生成候选答案并核对依据后，才给出周日不开放的结论。缺少依据时不能编造时间。"
     },
     "walkthrough": [
       {
@@ -178,12 +182,12 @@
     ]
   },
   "en": {
-    "title": "How AI produces an answer",
+    "title": "AI answers: rules, classification and generation",
     "dek": "Separate training, context, generation and tools to understand what supports a fluent answer.",
     "scenario": "You ask an assistant when a library closes on Sunday. It quickly replies. The answer might rely on a supplied notice, a freshly retrieved page, or a plausible time generated without supporting evidence. The tone can sound equally confident in all three cases.",
     "sections": [
       {
-        "heading": "Rules, predictions and generation can cooperate",
+        "heading": "Rules, classification and generation can work together",
         "paragraphs": [
           "An explicit rule can look up Sunday in a maintained opening schedule. A learned classifier can infer that a question is about opening hours from labeled examples. A generative model can compose an answer from the question and supplied material. These are different responsibilities, not a required three-step pipeline or three mutually exclusive kinds of AI: generative models are a machine-learning approach.",
           "A rule is easy to inspect when the policy is clear, but someone must maintain the schedule and handle unsupported input. A classifier handles varying phrasing only to the extent its learned patterns generalize. Generation offers flexible wording while allowing unsupported statements. A useful system chooses and combines methods around the task rather than adding a large model to every operation."
@@ -249,7 +253,7 @@
           "detail": "Verify support and outcomes"
         }
       ],
-      "caption": "Rule lookup, learned classification and generation are compatible roles. Training creates parameters; ordinary inference consumes parameters and context. The illustrated checked answer needs the correct current notice, not fluency alone.",
+      "caption": "Rule lookup, learned classification and generation can work together. Training learns parameter values; ordinary inference uses those parameters and the current context. The illustrated answer needs a current notice for the correct branch; fluency alone is not enough.",
       "alt": "Three assistant roles—explicit rule lookup, learned intent classification and generation—sit beside separate training/inference paths. A current Branch A notice enters retrieval and context, then candidate generation and support checking precede the stated answer. Missing evidence does not justify inventing a time."
     },
     "walkthrough": [
@@ -320,10 +324,14 @@
   "depth_review_id": "depth-2026-12-06",
   "verified_at": "2026-12-06",
   "review_due_at": "2027-06-06",
-  "poster_revision": "0.3.1",
+  "poster_revision": "0.4.1",
   "season": 1,
   "unit_id": "T09-L0",
   "current_context_ids": [
     "reliability-benchmark"
-  ]
+  ],
+  "original_title_zh": "AI 是怎样参与一次回答的",
+  "original_title_en": "How AI produces an answer",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

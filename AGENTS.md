@@ -48,3 +48,27 @@ industry situations into the core illustrations; do not use a detached
 “当下连接” / “contemporary connection” text card as a substitute. Keep dates,
 primary sources and evidence limits in the supporting notes. Preserve technical
 substance while reducing navigation and reading friction.
+
+## Clear titles and natural language / 标题与语言长期规则
+
+The user requires this permanently for the whole project and every later season:
+- Main titles name the actual computing topic directly. A reader should recognize
+  the subject immediately. Put a case, question or explanatory method in the
+  subtitle when useful; do not make the reader decode a metaphor or vague referent.
+- Check the title inside each GPT poster as well as page headings, gallery cards,
+  navigation, curriculum labels and both language editions. Preserve original unit
+  IDs, scope, prerequisites and stable URLs; original plan wording is traceability,
+  not a requirement to keep an unclear public display title.
+- Read all user-facing language for fluency, suitability and technical precision.
+  Use natural Chinese and idiomatic English, clear subjects, familiar expressions
+  and units, and consistent terminology. Explain an unfamiliar technical term where
+  it first matters. Do not remove mechanisms or conditions to make wording shorter.
+- Avoid invented everyday units such as “2币”. For the vending example, say
+  “每件2元” and define all monetary quantities consistently. Mark synthetic prices
+  as teaching assumptions. Keep units, arithmetic and meaning aligned across text,
+  images and examples.
+- Examples of direct topic titles: “程序正确性证明” and “有限状态机”. Cases and
+  methods can appear below them. These replace vague titles such as “怎样相信
+  一个过程是对的” and “亲手造一个规则世界”.
+- The review applies to all existing seasons as well as future content. Record
+  reviewed scope, decisions and actual corrections; do not claim human validation.

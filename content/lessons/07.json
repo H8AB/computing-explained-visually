@@ -14,39 +14,43 @@
       "title": "Intel: What Is CPU Clock Speed?",
       "url": "https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html",
       "supports": "Clock cycles are not identical to instructions completed; architecture, cache, power, and workload affect performance.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对时钟周期不等于完成的指令数，以及架构、缓存、功耗和工作负载对性能的影响。"
     },
     {
       "id": "s2",
       "title": "Android Developers: Overview of memory management",
       "url": "https://developer.android.com/topic/performance/memory-overview",
       "supports": "Application memory, memory reclamation, and the effect of memory pressure on app behavior.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对应用内存、资源回收，以及内存压力如何影响应用行为。"
     },
     {
       "id": "s3",
       "title": "Apple Support: If your iPhone or iPad gets too hot or too cold",
       "url": "https://support.apple.com/en-us/118431",
       "supports": "Temperature-management behavior and possible reductions in performance under high internal temperatures.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对设备的温度管理，以及内部高温时可能出现的性能降低。"
     },
     {
       "id": "s4",
       "title": "NVIDIA: CUDA C++ Programming Guide",
       "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html",
       "supports": "Parallel GPU execution and the relationship between processing and memory movement.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 GPU 并行执行，以及计算与数据在内存中移动之间的关系。"
     }
   ],
   "zh": {
-    "title": "手机为什么会快、卡、热",
+    "title": "计算机硬件与性能",
     "dek": "一次等待可能来自计算、取数、网络或温度限制；先找到瓶颈，才能理解速度。",
     "scenario": "同一部手机，打开一张照片很快，搜索整个相册却要等待；拍摄一段视频后，界面还可能变得不流畅。“手机慢”是一种体验描述，背后可能是几种完全不同的资源正在受限。",
     "sections": [
       {
-        "heading": "一次动作需要很多资源接力",
+        "heading": "一次操作涉及多种资源",
         "paragraphs": [
-          "点击相册后，系统可能读取缩略图、把数据放入内存、解码图像，再交给图形系统显示。如果原图只在云端，还要经过网络。一次点击并非只让 CPU 做一道算术题。",
+          "点击相册后，系统可能读取缩略图、把数据放入内存、把图像文件解码成可显示的数据，再交给图形系统显示。如果原图只在云端，还要经过网络。一次点击并非只让 CPU 做一道算术题。",
           "总耗时取决于哪些步骤必须等待、哪些能同时进行，以及数据是否已经就绪。同样的照片第二次打开可能更快，因为一部分结果留在内存或缓存里；这不意味着硬件突然变强。",
           "不同阶段还可能重叠：下载一张图片时，可以解码另一张。因此，各部件忙碌时间相加，不一定等于用户等待时间；要看通向所需结果的依赖关系。",
           "测量之前，先确定边界：从点击打开到完整图片首次可用，还是从批任务开始到最后一个结果完成？转圈、缩略图出现与原图解码完成，是不同里程碑。如果两次测量在不同位置停止，即使都叫“打开速度”，也可能根本没有比较同一份工作。"
@@ -71,12 +75,12 @@
         "heading": "瓶颈是当前拖住任务的地方",
         "paragraphs": [
           "延迟是完成一次任务要等多久；吞吐量是一段时间内能完成多少任务。相册搜索可能受图像计算限制，云端照片下载可能受网络限制，切回应用时的重新加载又可能与内存压力有关。",
-          "升级一个不受限的部件，常常只能带来很小改善。若原图还没从网络到达，更快的计算单元仍得等数据。分析性能需要说清任务、输入规模、冷热启动和测量环境，而不能只说“跑分更高”。",
+          "升级一个不受限的部件，常常只能带来很小改善。若原图还没从网络到达，更快的计算单元仍得等数据。分析性能需要说清任务、输入规模、首次还是重复使用，以及测量环境，而不能只说“跑分更高”。",
           "一个虚构串行情景等待数据 200 毫秒、处理 50 毫秒、显示 50 毫秒，合计 300 毫秒。仅把处理时间减半，总时间变为 275 毫秒，并非 150 毫秒。这个加法假定各阶段不重叠；流水化系统要另行分析。延迟是等待单个结果的时间，吞吐是单位时间完成数量：10 秒完成 100 张照片，吞吐为每秒 10 张，却不能据此知道每张的延迟。"
         ]
       },
       {
-        "heading": "速度要服从功耗与温度边界",
+        "heading": "性能受功耗和温度限制",
         "paragraphs": [
           "芯片工作会消耗能量，其中相当一部分成为热量。高负载、充电、无线通信和环境温度会共同影响设备温度，手感发热并不能单独说明哪个部件或软件出了问题。",
           "设备需要在性能、电池续航和散热能力之间调节。内部温度过高时，系统可能降低处理性能、屏幕亮度或充电速度。短时间的高速度与长时间维持的速度，因此可能不同；“所有卡顿都由发热引起”也同样不成立。",
@@ -119,10 +123,10 @@
     "walkthrough": [
       {
         "title": "场景：先看一张本地照片",
-        "text": "文件从存储读取，进入内存，经过解码和显示。再次打开时，已有缓存可能缩短等待。此处描述机制，不提供假设的实测速度。"
+        "text": "文件从存储读取，进入内存，经过解码和显示。再次打开时，已有缓存可能缩短等待。这里说明机制，没有提供实测耗时或速率。"
       },
       {
-        "title": "任务变成搜索整座相册",
+        "title": "任务变成搜索整个相册",
         "text": "需要处理更多图片或读取已有索引。计算量、取数方式和索引是否就绪，可能比单张照片大小更重要。"
       },
       {
@@ -149,8 +153,8 @@
       "body": "手机、电脑和数据中心都需要搭配计算、内存、存储、网络与冷却。产品开发者会根据目标任务选择硬件和软件；用户等待多久、设备能持续工作多久，往往比单个部件的峰值参数更有意义。"
     },
     "ai": {
-      "title": "AI 性能也受取数和部署位置影响",
-      "body": "本地模型需要存放权重并不断读取数据，处理器速度之外，内存容量、带宽和能耗也很关键。云端 AI 把部分计算移到服务端，同时引入网络和排队等待。端侧或云端的选择，要放回具体任务与设备条件。"
+      "title": "AI 性能也受数据读取与部署位置影响",
+      "body": "本地模型需要存放权重并不断读取数据，处理器速度之外，内存容量、带宽和能耗也很关键。云端 AI 把部分计算移到服务端，同时引入网络和排队等待。选择在设备端还是云端运行，需要结合具体任务与设备条件。"
     },
     "takeaways": [
       "一次操作通常依赖多个部件与软件步骤。",
@@ -185,7 +189,7 @@
     ]
   },
   "en": {
-    "title": "Why devices get fast, slow, and hot",
+    "title": "Computer hardware and performance",
     "dek": "A delay may come from computation, data access, the network, or thermal limits. Speed makes sense only in the context of a task.",
     "scenario": "A phone opens one photo quickly but pauses while searching the entire library. After recording video, its interface may also feel less smooth. “The phone is slow” describes an experience; several different resource limits can produce it.",
     "sections": [
@@ -330,7 +334,7 @@
       }
     ]
   },
-  "revised_at": "2026-12-06",
+  "revised_at": "2026-12-07",
   "depth_review_id": "depth-2026-12-06",
   "verified_at": "2026-12-06",
   "review_due_at": "2027-06-06",
@@ -338,5 +342,10 @@
   "unit_id": "T04-L0",
   "current_context_ids": [
     "memory-hierarchy"
-  ]
+  ],
+  "original_title_zh": "手机为什么会快、卡、热",
+  "original_title_en": "Why devices get fast, slow, and hot",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

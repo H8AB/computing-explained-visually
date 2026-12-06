@@ -16,33 +16,37 @@
       "title": "IBM — What is ETL?",
       "url": "https://www.ibm.com/think/topics/etl",
       "supports": "Extraction, transformation and loading distinguish pipeline responsibilities.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对提取、转换与加载三个阶段各自承担的数据处理职责。"
     },
     {
       "id": "s2",
       "title": "IBM — What is data lineage?",
       "url": "https://www.ibm.com/think/topics/data-lineage",
       "supports": "Lineage tracks data origins, transformations and downstream use.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对数据血缘如何记录来源、转换过程与下游用途。"
     },
     {
       "id": "s3",
       "title": "Elastic — Hybrid search",
       "url": "https://www.elastic.co/docs/solutions/search/hybrid-search",
       "supports": "Full-text and vector candidates can be combined through rank fusion.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对全文与向量检索候选如何通过排名融合进行组合。"
     },
     {
       "id": "s4",
       "title": "Manning, Raghavan and Schütze — Introduction to Information Retrieval",
       "url": "https://nlp.stanford.edu/IR-book/",
       "supports": "Inverted indexes and explicit precision/recall evaluation provide foundational retrieval concepts.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对倒排索引，以及用明确的精确率和召回率评估检索的基础概念。"
     }
   ],
   "en": {
-    "title": "From databases to data and search systems",
-    "dek": "A searchable collection is a maintained view of source material.",
+    "title": "Data processing and search systems",
+    "dek": "Searchable copies need updates and a traceable link to their sources.",
     "scenario": "An employee asks a photo-policy question using different words from the policy page. The database stores official records; ingestion and search systems build additional representations to find useful evidence.",
     "sections": [
       {
@@ -78,7 +82,7 @@
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "A searchable collection is a maintained view of source material.",
+      "title": "Searchable copies need updates and a traceable link to their sources.",
       "nodes": [
         {
           "label": "Extract",
@@ -137,7 +141,7 @@
       "body": "Search quality depends on source owners, ingestion engineers, search developers and people defining relevance. Time spent cleaning identifiers and tracing updates affects how confidently a team can use the result."
     },
     "ai": {
-      "title": "Grounding starts before generation",
+      "title": "Answers need retrievable evidence",
       "body": "An AI assistant can only cite evidence it can find and access. Current retrieval products may change their models and ranking methods; the need for lineage, relevance evaluation and clear data ownership remains."
     },
     "takeaways": [
@@ -173,19 +177,19 @@
     ]
   },
   "zh": {
-    "title": "从数据库走向数据与搜索系统",
-    "dek": "可搜索的集合，是需要维护的来源视图。",
+    "title": "数据处理与搜索系统",
+    "dek": "搜索资料来自原始文档，需要持续更新并保留出处。",
     "scenario": "员工提问时，未必使用照片分享规定的原词。数据库保存正式记录，资料管道与搜索系统则建立额外表示，帮助找到真正能支持回答的材料。",
     "sections": [
       {
-        "heading": "资料进入系统是持续变换，不是复制一次就结束",
+        "heading": "数据导入需要持续维护，不是复制一次就结束",
         "paragraphs": [
-          "公司的照片分享规定、图片说明表与文件目录，通常具有不同格式。提取、转换、加载（ETL）把资料变成可用集合的步骤明确出来：读取来源、校验字段、按规则规范化，再写入目标存储。清洗后的文字仍应带有原始身份和版本，不能为了方便展示就丢掉出处。",
+          "公司的照片分享规定、图片说明表与文件目录，通常具有不同格式。提取、转换、加载（ETL）把资料变成可用集合的步骤明确出来：读取来源、校验字段、按规则规范化，再写入目标存储。清洗后的文字仍应带有原始标识和版本，不能为了方便展示就丢掉出处。",
           "批处理按选定时间间隔处理一组资料，流处理持续处理到来的事件。两者都不自动保证足够新、顺序正确或不会重复。较旧的政策更新可能晚到，重放事件也可能再次写入。明确的来源标识、修订号和处理规则，帮助系统决定什么记录才应生效。"
         ]
       },
       {
-        "heading": "血缘把每段可搜索资料连回来源",
+        "heading": "用数据血缘追踪来源和处理过程",
         "paragraphs": [
           "搜索切片应保留所属文档、修订号以及经过的转换信息。这种数据血缘能说明一段文字为什么在这里，来源变化后又有哪些派生对象需要重建。如果只有一份没有来源映射的生成摘要，阅读也许方便，后续纠错、更新和审计却会困难。",
           "在虚构的照片规定中，一段原文可以产生清洗文字、关键词索引项和嵌入。这是同一来源的三种表示，不是三份互相独立的证据。修正原文后，应追踪相关表示；记录正式政策的数据库，与为了搜索效率维护的副本，也承担不同职责。"
@@ -195,7 +199,7 @@
         "heading": "关键词和向量解决不同的匹配问题",
         "paragraphs": [
           "倒排索引把词项映射到出现它的文档或位置。问题包含精确政策编号时，匹配原编号往往很有帮助。向量索引支持数值表示的相似度搜索，可以处理部分不同措辞。相似度取决于嵌入模型，并不证明资料事实正确，也不表示当前用户有权阅读。",
-          "混合检索通过两条路线取得候选，再按明确方法组合排名。不同方法的原始分数不一定共用同一尺度，不能直接相加后就认为合理。可以采用排名融合或另行设计的评分，再继续重排。候选要按来源身份去重，重复切片不能被当成更多独立支持。",
+          "混合检索通过两条路线取得候选，再按明确方法组合排名。不同方法的原始分数不一定共用同一尺度，不能直接相加后就认为合理。可以采用排名融合或另行设计的评分，再继续重排。候选要按来源标识去重，重复切片不能被当成更多独立支持。",
           "例如，KB-PHOTO-v2 这样的精确编号不能被一个“语义接近”的编号替代。如果问题说“发布团队图片”，原文说“分享照片”，语义候选可能帮助覆盖不同措辞。混合检索可以同时保留编号匹配与表达变化，但是否改善，仍要在实际资料集合中测量；某个近义例子成功不等于所有语言差异都已解决。"
         ]
       },
@@ -203,14 +207,14 @@
         "heading": "分别测量检索与最终答案",
         "paragraphs": [
           "评估集合把代表性问题与相关文档判断对应起来。前 k 条的召回率衡量已知相关资料中找到了多少，前 k 条的精确率衡量返回资料中有多少相关。需要说明 k、相关性口径和标注来源；几条人工挑选的问题，不能证明整个搜索系统普遍有效。",
-          "完整流程还需要在明确条件下测延迟、新鲜度和资源使用。最终一句话正确，可能掩盖检索失败，因为模型也许凭旧知识答对；找对了段落，也可能在引用时出错。来源选择、权限与答案支持关系要分别检查，还要包含无匹配问题，而非只有漂亮示范。",
-          "用一组虚构标注说明分母：某个问题已知有四篇相关文档，系统前面返回的三篇中有两篇相关，那么 precision@3＝2/3，recall@3＝2/4。前一个问返回资料有多准，后一个问相关资料找全多少；还有两篇未进入这个截断范围。这些数字仅为解释口径，不是部署实测，也不是统计质量估计。"
+          "完整流程还需要在明确条件下测延迟、时效性和资源使用。最终一句话正确，可能掩盖检索失败，因为模型也许凭旧知识答对；找对了段落，也可能在引用时出错。来源选择、权限与答案支持关系要分别检查，还要包含无匹配问题，而非只有漂亮示范。",
+          "用一组虚构标注说明分母：某个问题已知有四篇相关文档，系统前面返回的三篇中有两篇相关，那么 precision@3＝2/3，recall@3＝2/4。前一个问返回资料有多准，后一个问相关资料找全多少；还有两篇没有出现在前三条结果中。这些数字仅为解释口径，不是部署实测，也不是统计质量估计。"
         ]
       }
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "可搜索的集合，是需要维护的来源视图。",
+      "title": "搜索资料来自原始文档，需要持续更新并保留出处。",
       "nodes": [
         {
           "label": "提取",
@@ -230,7 +234,7 @@
         },
         {
           "label": "评估",
-          "detail": "相关性、新鲜度与延迟"
+          "detail": "相关性、时效性与延迟"
         }
       ],
       "caption": "来源经过校验转换，形成派生的关键词与向量索引。检索排名与答案支持关系要分别评估；图中没有报告实测搜索质量。",
@@ -261,12 +265,12 @@
       },
       {
         "claim": "搜索索引始终就是最新正式记录。",
-        "correction": "索引是需要更新、删除和新鲜度规则的派生视图。"
+        "correction": "索引是需要更新、删除和时效性规则的派生视图。"
       }
     ],
     "industry": {
       "title": "数据工作不止是存起来",
-      "body": "搜索质量需要来源负责人、数据工程师、搜索开发者与定义相关性的人共同维护。清理标识、追踪更新所花的工作，会影响团队能有多大把握使用结果。"
+      "body": "搜索质量需要来源负责人、数据工程师、搜索开发者与定义相关性的人共同维护。标识是否清楚、更新能否追踪，会影响搜索结果能否可靠地用于工作。"
     },
     "ai": {
       "title": "有据回答开始于生成之前",
@@ -280,7 +284,7 @@
     "glossary": [
       {
         "term": "ETL",
-        "definition": "把来源提取、转换并加载进目标系统。"
+        "definition": "从原始资料中提取数据，经过转换后写入目标系统。"
       },
       {
         "term": "数据血缘",
@@ -306,5 +310,11 @@
   },
   "current_context_ids": [
     "permission-aware-search"
-  ]
+  ],
+  "original_title_zh": "从数据库走向数据与搜索系统",
+  "original_title_en": "From databases to data and search systems",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

@@ -4,13 +4,15 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 04: From verified rules to delivered services](https://h8ab.github.io/computing-explained-visually/en/seasons/04/) · [Original72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 04: Algorithms, operating systems and software delivery](https://h8ab.github.io/computing-explained-visually/en/seasons/04/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
 **Four seasons: 48 image-led lessons, 96 GPT teaching posters, in selectable English and Chinese.**
+
+**v0.4.1 reviews the titles and language of every published lesson.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
 **v0.3.1 revisits all 24 lessons in seasons 01/02 for explanatory depth.**
 The revision fills missing mechanisms and complete traces, states assumptions
@@ -23,71 +25,71 @@ student exercises, quizzes, assignments, sign-ins or AI API requirements.
 
 ## The first season
 
-1. The computing world behind a click
-2. What does a computer compute?
-3. From intent to a program
-4. How AI produces an answer
-5. How information becomes bits
-6. Five building blocks of a program
-7. Why devices get fast, slow, and hot
-8. A message's journey
-9. When orders outgrow a spreadsheet
-10. Where systems place trust
-11. How code runs
-12. A small tool for everyday work
+1. Computers, networks, software and data
+2. Computer input, processing and output
+3. Programs, algorithms and runtime environments
+4. AI answers: rules, classification and generation
+5. Information encoding and compression
+6. Programming fundamentals
+7. Computer hardware and performance
+8. How network messages travel
+9. What a database does
+10. Trust boundaries in computer systems
+11. How programs execute
+12. Processing bills with Python
 
-Lessons combine original explanations, an editable diagram, worked walkthroughs,
+Lessons combine original explanations, a GPT-generated teaching poster, worked walkthroughs,
 conceptual distinctions, industry and AI connections, terms and primary sources.
 The last lesson includes complete Python code and checked synthetic results.
 
 ## The second season · original-plan units
 
-13. **T03-L0** — Why can the same task take different amounts of time?
-14. **T03-L1** — Which container should hold the data?
-15. **T08-L0** — Why can a small feature involve a whole team?
-16. **T08-L1** — The shared language of collaborative development
-17. **T06-L1** — Internet addresses and rules
-18. **T06-L2** — The life of a request
-19. **T07-L1** — Tables, relationships, and queries
-20. **T07-L2** — Fast queries, correct records
-21. **T07-L3** — Build a small queryable world
-22. **T06-L3** — Observe a service failure
-23. **T10-L1** — The building blocks of security
-24. **T09-L1** — What does a machine learn?
+13. **T03-L0** — Algorithm efficiency
+14. **T03-L1** — Common data structures
+15. **T08-L0** — The software development process
+16. **T08-L1** — Version control with Git
+17. **T06-L1** — Internet addresses and protocols
+18. **T06-L2** — Network requests and caching
+19. **T07-L1** — Relational databases and SQL
+20. **T07-L2** — Database indexes and transactions
+21. **T07-L3** — Importing and querying data with SQLite
+22. **T06-L3** — Network timeouts, retries and idempotency
+23. **T10-L1** — Cryptography fundamentals
+24. **T09-L1** — Training and evaluating machine learning
 
 The SQLite order example and lost-response retry example are complete, checked demonstrations, not assignments. Each new lesson links to dated contemporary industry/society/AI evidence.
 
 ## The third season · original-plan units
 
-25. **T04-L1** — From switches to a computer
-26. **T04-L2** — How an instruction executes
-27. **T05-L0** — Why music can play while you work
+25. **T04-L1** — The parts of a computer
+26. **T04-L2** — CPU instructions and caches
+27. **T05-L0** — Multitasking in an operating system
 28. **T05-L1** — Processes, threads and files
-29. **T11-L0** — Why some interfaces feel understandable
+29. **T11-L0** — User interface design
 30. **T11-L1** — Pixels, coordinates and interaction state
-31. **T11-L2** — How an image and an interface are formed
-32. **T11-L3** — Making an accessible interactive explanation
-33. **T09-L2** — From vectors to generative models
-34. **T07-L4** — From databases to data and search systems
-35. **T07-L5** — Why AI needs continuously governed data
-36. **T09-L3** — Following an AI workflow end to end
+31. **T11-L2** — Graphics rendering and event loops
+32. **T11-L3** — Interactive graphics and accessibility
+33. **T09-L2** — Neural networks and generative models
+34. **T07-L4** — Data processing and search systems
+35. **T07-L5** — Data governance for AI
+36. **T09-L3** — AI classification and document retrieval
 
 The accessible triangle-to-pixel stepper and offline source-backed assistant are complete demonstrations. The assistant combines a tiny trained topic router with permission/version/deletion filtering and exact source quotations; it does not call an LLM. Every new lesson includes dated contemporary evidence.
 
 ## The fourth season · original-plan units
 
-37. **T01-L2** — Why a procedure can be trusted
-38. **T01-L3** — Build a small rule-based world
-39. **T03-L2** — Following an algorithm through a graph
-40. **T03-L3** — A measurable route planner
-41. **T04-L3** — Inspecting a miniature CPU
-42. **T05-L2** — Scheduling and protecting resources
-43. **T05-L3** — Following a scheduling and concurrency example
-44. **T08-L2** — Changing software reliably
-45. **T08-L3** — Delivering a small service
-46. **T10-L2** — Why one lock is not enough
-47. **T10-L3** — Checking a design in a closed teaching environment
-48. **T12-L1** — How computing creates and captures value
+37. **T01-L2** — Proving program correctness
+38. **T01-L3** — Finite-state machines
+39. **T03-L2** — Sorting, searching and graph algorithms
+40. **T03-L3** — Route-planning algorithms
+41. **T04-L3** — A CPU simulator and cache model
+42. **T05-L2** — Operating system resource management
+43. **T05-L3** — CPU scheduling and thread communication
+44. **T08-L2** — Software testing and continuous integration
+45. **T08-L3** — Releasing and rolling back an HTTP service
+46. **T10-L2** — TLS, sessions and access control
+47. **T10-L3** — Access checks and backup restoration
+48. **T12-L1** — Costs and revenue of software and AI services
 
 Six complete demonstrations cover a finite-state recognizer, directed routes, a tiny CPU/cache, scheduling/queues, loopback service delivery and closed security checks. Current AI/industry situations belong inside the illustrations; dated evidence remains in supporting notes. Familiar-story entry points and a local reading bookmark make the growing course easier to enter.
 

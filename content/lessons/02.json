@@ -13,19 +13,21 @@
       "title": "MIT 6.0001 — Lecture 1: What is Computation?",
       "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/e921a690079369751bcce3e34da6c6ee_MIT6_0001F16_Lec1.pdf",
       "supports": "Computational thinking, procedures, algorithms and the relationship between a problem and its computational expression.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对计算思维、过程与算法，以及现实问题如何被表达成可执行的计算任务。"
     },
     {
       "id": "s3",
       "title": "Python Tutorial — An Informal Introduction to Python",
       "url": "https://docs.python.org/3/tutorial/introduction.html",
       "supports": "Values, arithmetic, names and simple computational expressions.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对数值、算术、变量名称及简单计算表达式。"
     }
   ],
   "zh": {
-    "title": "计算机究竟在“计算”什么",
-    "dek": "计算不只是在算数字，而是在一种表示上，按规则改变状态。",
+    "title": "计算机的输入、处理与输出",
+    "dek": "计算按规则处理信息表示、改变状态，不只是做数字运算。",
     "scenario": "三件商品的标价是 12 元、8 元和 3 元。购物车满 20 元减 2 元。页面最后显示 21 元，看起来只是一次加减法。真正让计算机能完成这件事的，是我们先把商品、金额和优惠规则说得足够清楚。",
     "sections": [
       {
@@ -99,7 +101,7 @@
         "text": "商品总额 23 达到 20 元门槛，因此减 2 元。这里的规则是一单减一次，不是每满 20 元累减。"
       },
       {
-        "title": "给结果加上语义",
+        "title": "说明结果的含义",
         "text": "输出 21 不是一个无单位的数字，而是这个模型中、不含配送费的应付金额：21 元。"
       }
     ],
@@ -119,7 +121,7 @@
     },
     "ai": {
       "title": "AI 也需要一个被明确表达的任务",
-      "body": "“帮我算便宜一点”给不出优惠叠加、配送费和限制条件。AI 可以协助整理需求或生成过程，但仍需明确输入、规则和结果含义。对于这类规则明确的账单，让确定的计算程序处理金额，可以提供更容易核对的执行轨迹。"
+      "body": "“帮我找更便宜的买法”还没有说明优惠如何叠加、是否计入配送费，以及有哪些限制条件。AI 可以协助整理需求或生成过程，但仍需明确输入、规则和结果含义。对于这类规则明确的账单，让确定的计算程序处理金额，可以提供更容易核对的执行轨迹。"
     },
     "takeaways": [
       "计算从选择信息表示开始，而不从敲代码开始。",
@@ -150,15 +152,15 @@
     ]
   },
   "en": {
-    "title": "What does a computer compute?",
+    "title": "Computer input, processing and output",
     "dek": "Computation follows rules to change representations and state. Arithmetic is only one example.",
-    "scenario": "Three items cost 12, 8 and 3 currency units. An order of at least 20 receives a discount of 2. The checkout displays 21. Simple arithmetic explains the number, but computing this answer first requires precise representations of the items, amounts and discount rule.",
+    "scenario": "At a fictional shop, three items cost $12, $8 and $3. An order subtotal of at least $20 receives one $2 discount. The checkout displays $21, excluding delivery. These whole-dollar prices are teaching assumptions. Computing this answer first requires clear representations of the items, amounts and discount rule.",
     "sections": [
       {
         "heading": "Turn a real situation into a representation",
         "paragraphs": [
           "A computer handles representations: numbers, text, images and other encoded information. It does not encounter the physical products themselves. “This is a good deal” is too vague for our task. Item identifiers, amounts and an applicable discount rule provide usable inputs.",
-          "Our small model uses whole-number amounts and leaves out taxes, delivery charges, refunds and multiple currencies. It can answer its own question accurately without being a complete checkout system. Choosing a representation means deciding which information the result will reflect.",
+          "Our small model uses whole-dollar amounts and leaves out taxes, delivery charges, refunds and multiple currencies. It can answer its own question accurately without being a complete checkout system. Choosing a representation means deciding which information the result will reflect.",
           "A useful input contract also distinguishes one item amount from a quantity or a different currency. Adding 12 dollars to 8 kilograms is mathematically executable but semantically meaningless. Rejecting an unsupported value is sometimes a more correct result than manufacturing a number. A computational model represents selected relationships; it does not decide on its own which relationships the real task needs."
         ]
       },
@@ -197,7 +199,7 @@
         },
         {
           "label": "Represent inputs",
-          "detail": "12, 8, 3; discount rule"
+          "detail": "$12, $8, $3; one $2 discount at $20"
         },
         {
           "label": "Change state",
@@ -205,11 +207,11 @@
         },
         {
           "label": "Apply the rule",
-          "detail": "23 ≥ 20; subtract 2"
+          "detail": "$23 ≥ $20; subtract $2 once"
         },
         {
           "label": "Interpret output",
-          "detail": "21 units; delivery excluded"
+          "detail": "$21; delivery excluded"
         }
       ],
       "caption": "This teaching model has a definite stopping point. Rules transform its inputs into a result. Stating that delivery is excluded makes the model's boundary visible.",
@@ -226,7 +228,7 @@
       },
       {
         "title": "Attach meaning to the number",
-        "text": "The output is 21 currency units payable under this model, with delivery excluded. Its unit and scope are part of the answer."
+        "text": "The output is $21 payable under this teaching model, excluding delivery. Its currency and scope are part of the answer."
       }
     ],
     "misconceptions": [
@@ -275,7 +277,7 @@
       }
     ]
   },
-  "revised_at": "2026-12-06",
+  "revised_at": "2026-12-07",
   "depth_review_id": "depth-2026-12-06",
   "verified_at": "2026-12-06",
   "review_due_at": "2027-06-06",
@@ -283,5 +285,10 @@
   "unit_id": "T01-L0",
   "current_context_ids": [
     "api-verification"
-  ]
+  ],
+  "original_title_zh": "计算机究竟在“计算”什么",
+  "original_title_en": "What does a computer compute?",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

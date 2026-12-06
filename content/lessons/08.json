@@ -14,46 +14,52 @@
       "title": "IETF RFC 9293: Transmission Control Protocol",
       "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
       "supports": "TCP provides a reliable ordered byte stream; transport delivery is different from application-level message status.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 TCP 提供可靠、有序字节流的含义，并区分传输完成与应用层消息状态。"
     },
     {
       "id": "s2",
       "title": "Signal: Terms of Service & Privacy Policy",
       "url": "https://signal.org/legal/",
       "supports": "Signal can queue encrypted messages for temporarily offline devices; end-to-end encryption and service operation have different roles.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 Signal 为暂时离线的设备排队保存加密消息；端到端加密与服务运行承担不同职责。"
     },
     {
       "id": "s3",
       "title": "Signal Support: How do I know if my message was delivered or read?",
       "url": "https://support.signal.org/hc/en-us/articles/360007320751-How-do-I-know-if-my-message-was-delivered-or-read",
       "supports": "Signal distinguishes sent to the service, delivered to a recipient device, and read receipts when both sides enable them.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 Signal 将到达服务、到达收件设备及已读回执区分开；已读回执需要双方开启。"
     },
     {
       "id": "s4",
       "title": "Signal Support: Is it private? Can I trust it?",
       "url": "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it",
       "supports": "Signal conversation contents use end-to-end encryption; this is a specific product example, not a claim about all messengers.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 Signal 对会话内容使用端到端加密。这是具体产品例子，不代表所有聊天工具都如此。"
     },
     {
       "id": "s5",
       "title": "MDN — How does the Internet work?",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
       "supports": "Access networks, routers and interconnected network providers carry data between endpoints rather than providing a dedicated direct wire.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对接入网络、路由器和互联运营网络如何在端点之间传送数据，而非由一根专线直接连接。"
     },
     {
       "id": "s6",
       "title": "Firebase — FCM Architectural Overview",
       "url": "https://firebase.google.com/docs/cloud-messaging/fcm-architecture",
       "supports": "A platform push system connects application servers, messaging infrastructure and client apps; notifications and application data are separate responsibilities, and this is not a claim about Signal internals.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对平台推送系统如何连接应用服务器、消息基础设施与客户端；通知和应用数据分属不同职责。这里不据此推断 Signal 的内部实现。"
     }
   ],
   "zh": {
-    "title": "一条消息怎样到达朋友手机",
+    "title": "网络消息的传输",
     "dek": "发送、到达设备和显示已读，是不同阶段发生的事。网络把它们连接起来，却不能把它们混为一谈。",
     "scenario": "你发出“六点见”，手机显示已发送，朋友却迟迟没有回复。消息可能已被服务接收，也可能还在等朋友的设备联网。本课用常见的服务转发聊天模式画出路径，并以 Signal 的状态说明作具体例子；不同产品的实现和状态含义可能不同。",
     "sections": [
@@ -70,7 +76,7 @@
         "paragraphs": [
           "发送端通过 Wi-Fi 或蜂窝网络进入互联网，数据经过多个网络设备到达消息服务。在这种模式里，服务负责转交，收件人不必与发送者同时保持在线。",
           "例如，Signal 的官方说明描述了为暂时离线设备排队保存加密消息的行为。这不等于无限期永久保存，也不代表所有聊天产品都采用同样架构；点对点和联邦系统会有不同路径。",
-          "本地 Wi-Fi 路由器或蜂窝基站只是接入环节，不是整个互联网。不同运营网络互相连接，路由器依据网络地址和转发信息，把包交向目的地；路径与延迟都可能变化。图中的两个“网络”图标概括了许多中间组织和设备，直线箭头描述逻辑投递，并非只有一次无线跳转或一条为此消息专门保留的线路。"
+          "本地 Wi-Fi 路由器或蜂窝基站只是接入环节，不是整个互联网。不同运营网络互相连接，路由器依据网络地址和转发信息，逐跳把数据包转发到目的地；路径与延迟都可能变化。图中的两个“网络”图标概括了许多中间组织和设备，直线箭头描述逻辑投递，并非只有一次无线跳转或一条为此消息专门保留的线路。"
         ]
       },
       {
@@ -81,7 +87,7 @@
         ]
       },
       {
-        "heading": "每一种状态只说明一个有限事实",
+        "heading": "每种状态只说明特定阶段",
         "paragraphs": [
           "按 Signal 的公开说明，“已发送”表示消息到达 Signal 服务，“已送达”表示到达收件设备。双方启用已读回执时，已读状态再提供另一个阶段的信息。",
           "传输层确认、服务接收确认、设备送达和已读回执都不相同。即使界面显示已读，也不能证明对方认真阅读或接受了内容。状态应按产品明确说明解释，而不能把所有勾号都理解成同一个保证。",
@@ -90,7 +96,7 @@
         ]
       },
       {
-        "heading": "端到端是加密边界，也是产品设计边界",
+        "heading": "端到端加密有明确的保护范围",
         "paragraphs": [
           "端到端加密保护内容在发送端与接收端之间的机密性；消息服务可以转发密文。收件端最终要解密显示，因此设备安全、选对联系人和接收方的后续分享仍然影响隐私。",
           "如果客户端把已解密的聊天记录交给另一项云端 AI 服务做摘要，就新增了一次数据共享。原聊天通道受到保护，不足以证明新增服务也无法获取正文。理解数据流向，比记住某一个安全术语更有帮助。",
@@ -133,7 +139,7 @@
     "walkthrough": [
       {
         "title": "服务接收，朋友暂时离线",
-        "text": "在这个教学场景中，消息服务接收了密文，收件设备没有联网。“已发送”可以成立，“已送达”还不能成立。"
+        "text": "在这个教学场景中，消息服务已接收密文，但收件设备没有联网。此时可以显示“已发送”，还不能显示“已送达”。"
       },
       {
         "title": "设备恢复联网",
@@ -195,7 +201,7 @@
     ]
   },
   "en": {
-    "title": "A message’s journey",
+    "title": "How network messages travel",
     "dek": "Sent, delivered to a device, and marked as read describe different events. A network connects those events without making them equivalent.",
     "scenario": "You send “See you at six.” Your phone shows it as sent, but your friend does not reply. The service may have accepted it while their device is still offline. This lesson illustrates a common service-relayed chat design, using Signal’s documented status meanings as a specific example. Other products can differ.",
     "sections": [
@@ -203,7 +209,7 @@
         "heading": "Text becomes data that can travel",
         "paragraphs": [
           "The application encodes the text as bytes and organizes information such as the recipient and a message identifier. An end-to-end encrypted system encrypts the content at the sending endpoint, so intermediate delivery systems handle ciphertext.",
-          "Content and delivery information are different. Locking the body does not remove the need to route it to a recipient. What information is exposed depends on the design; a lock icon alone does not establish every privacy property.",
+          "Content and delivery information are different. Encrypting the message body does not remove the need to route it to a recipient. What information is exposed depends on the design; a lock icon alone does not establish every privacy property.",
           "The application message and a network packet are different units. A message such as m42 can become many bytes split across transmitted packets, while a connection may carry many messages. The receiver's application reconstructs its own message boundaries. Numbering packets for transport therefore does not automatically solve application-level duplicate submissions after a reconnect."
         ]
       },
@@ -336,7 +342,7 @@
       }
     ]
   },
-  "revised_at": "2026-12-06",
+  "revised_at": "2026-12-07",
   "depth_review_id": "depth-2026-12-06",
   "verified_at": "2026-12-06",
   "review_due_at": "2027-06-06",
@@ -344,5 +350,10 @@
   "unit_id": "T06-L0",
   "current_context_ids": [
     "api-verification"
-  ]
+  ],
+  "original_title_zh": "一条消息怎样到达朋友手机",
+  "original_title_en": "A message’s journey",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

@@ -1,0 +1,6 @@
+Use case: text-localization / scientific-educational infographic edit.
+Edit target: the supplied current Simplified Chinese lesson 05 poster. Use the built-in GPT image editor. Preserve 1024×1536 pixels, original opaque background, illustration style, layout and mechanism diagrams.
+Main title (verbatim): “信息编码与压缩”. Replace the existing top headline with this direct computing-topic title. Use clear natural typography; if needed wrap a long English headline into two readable lines within the existing top title region, without covering diagrams.
+Confirmed language edits: 除主标题外，只改三处已确认语言：映射表中两个“十六进制字节”改为“字节（十六进制）”；权限旁提示改为“这只是简化规则，不是完整的权限系统。”；底栏“无损压缩不保证总是更小。”改为“无损压缩后的文件不一定更小。”其余标签保持。
+Strict invariants: A=U+0041→41、中=U+4E2D→E4 B8 AD；4字节32比特；0x41=01000001 恰好8位，1字节8比特/256组合。布尔1AND0=0、1OR0=1、NOT0=1。连续段原始/恢复比特均精确为00000000 | 11111111，记录(0,8)(1,8)。灰度[40,41]→[40,40]、不可逆箭头全部保留。
+Read and retain all remaining labels, examples, arrows, code, values, conditions, counterexamples, results, boundaries and captions. Do not regenerate a simpler diagram, remove detail, add exercises or a detached contemporary-news card. All changes are title/wording edits only. Keep formulas, bit strings, program indentation, branch semantics and arrow directions exactly correct. Do not invent facts or measurements.

@@ -1,5 +1,38 @@
 # Release validation / 发布检查
 
+## v0.4.1 · Titles and language across all seasons · 2026-12-07
+
+- Read all 48 complete bilingual lesson editions, captions, examples, glossary and
+  source notes, and individually inspected all 96 current/final posters. The exact
+  per-lesson findings and revised/retained artwork decisions are recorded under
+  `reviews/title-language-2026-12-06/`. Revised 94 posters with built-in image_gen;
+  retained lesson 30 in both languages after inspection. Every final PNG is 1024×1536.
+- Main titles directly name the computing topic, including “程序正确性证明” and
+  “有限状态机”. Page titles, galleries, navigation and published curriculum links
+  use the same names. Original unit identities, URLs, scope and prerequisites remain.
+- Replaced invented everyday monetary labels with familiar units and explicit
+  teaching assumptions: vending items cost 2 yuan, deposits add 1 yuan; the software/AI
+  ledger uses illustrative yuan. All state transitions, balances and conditions
+  were cross-checked. Corrected the ledger blurb: equal workload keeps the modeled
+  cost unchanged while charging rules change revenue and the remaining balance.
+- Natural Chinese/English edits preserve substantial mechanisms, concrete traces,
+  exceptions and tradeoffs. Chinese source explanations are localized; original
+  publication titles and actual verification dates stay traceable. The local
+  assistant’s actual Chinese refusal and fictional client-photo question now match
+  the course text, training/held-out data, poster and permission checks.
+- 48/72 original-unit mapping, 48 title/language review records, 96 poster hashes,
+  exact prompt paths, source shape and content checks passed. All 58 existing Python
+  maintainer tests, actual recorded example outputs and six browser-model checks
+  passed. Local Python 3.9.6; CI checks Python 3.12.
+- 111 HTML pages, 96 poster-led language routes and 3,238 local references/assets/anchors
+  checked. Chrome checks passed for exact displayed titles, closed supplements,
+  section-preserving language choice, zoom, 390px mobile layouts, no-JS reading,
+  search announcements, local continuation and blocked-storage fallback. No runtime errors.
+- Permanent direct-title, natural-language, familiar-unit and whole-project review
+  rules are saved in AGENTS.md, EDITORIAL.md, PROJECT_BRIEF.md and the course rule.
+  This is AI-assisted editorial and technical review; no independent expert or
+  learner validation is claimed.
+
 ## v0.4.0 · Season 04 and reading experience · 2026-12-06
 
 - 48 cumulative bilingual lesson sources, 48/72 original units, exact prerequisite

@@ -17,46 +17,51 @@
       "title": "IETF RFC 9110 — Idempotent Methods",
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods",
       "supports": "Idempotency concerns intended server effects of repeated requests; method semantics alone do not make arbitrary POST operations safe to retry.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对幂等所约束的重复请求预期效果，并说明方法语义不会让任意 POST 操作都可安全重试。"
     },
     {
       "id": "s2",
       "title": "AWS Builders' Library — Making retries safe with idempotent APIs",
       "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
       "supports": "Caller-provided identifiers express retry intent; implementations need matching payload checks, retained deduplication records, and appropriate atomicity.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对调用方标识如何表达重试意图，以及内容匹配、去重记录保留与原子性要求。"
     },
     {
       "id": "s3",
       "title": "Python standard library — http.server",
       "url": "https://docs.python.org/3/library/http.server.html",
       "supports": "The standard library supports a local teaching server; http.server is not recommended as a production server.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对标准库本地教学服务器的能力；http.server 不适合作为生产服务器。"
     },
     {
       "id": "s4",
       "title": "Python standard library — http.client",
       "url": "https://docs.python.org/3/library/http.client.html",
       "supports": "HTTPConnection supports a timeout for blocking socket operations; exceptions and received responses are distinct observations.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对 HTTPConnection 对阻塞套接字操作的超时设置，并区分异常与已收到响应。"
     },
     {
       "id": "s5",
       "title": "Python standard library — time",
       "url": "https://docs.python.org/3/library/time.html",
       "supports": "Performance counters support elapsed-duration measurement; configured delays and measured durations are different quantities.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对性能计数器的耗时测量，并区分配置的延迟与实际测得的时间。"
     }
   ],
   "zh": {
-    "title": "观察一次服务失败",
+    "title": "网络超时、重试与幂等",
     "dek": "没有收到成功回执，不代表服务端没有完成操作。",
     "scenario": "客户端提交创建订单的请求。服务端已经保存 order-1，却在发送响应之前主动断开连接。客户端看到连接中断，没有拿到订单编号。它现在知道通信失败，却不知道订单是否已创建。一次重试可能修复通信，也可能让一笔购买变成两笔。",
     "sections": [
       {
         "heading": "把请求、执行和响应分开",
         "paragraphs": [
-          "这个本地教学服务只监听127.0.0.1。第一次 POST /orders 带着 Idempotency-Key: demo-001；服务端写下一个订单和对应回执记录后，故意丢弃响应。运行时可观察到连接关闭或重置；它不是一次被测量出来的超时。",
+          "这个本地教学服务只监听 127.0.0.1。第一次 POST /orders 带着 Idempotency-Key: demo-001；服务端写下一个订单和对应回执记录后，故意丢弃响应。运行时可观察到连接关闭或重置；它不是一次被测量出来的超时。",
           "超时也可能带来相似的不确定性：截止时间到了，只能说明客户端没有在期限内获得所需结果。请求可能没到达，也可能仍在执行，或者已经完成。客户端的观察和服务端的状态是两种不同证据。",
           "可选超时模式在提交后延迟第一次响应，服务端延迟配置为 0.15 秒，客户端套接字超时设为 0.03 秒。超时是实际观察到的异常，而经过多久要另外测量。配置阈值不是精确调度保证，也未必等于多阶段业务流程的端到端截止时间。"
         ]
@@ -64,9 +69,9 @@
       {
         "heading": "用同一业务意图识别重试",
         "paragraphs": [
-          "第二次请求使用同一个demo-001和相同内容。服务端发现已处理过这个键，返回原来的order-1，而不是再创建订单。示例实际得到HTTP200，订单数量仍为1。去重来自应用代码，并不是给任意HTTP请求加一个头部就自动生效。",
+          "第二次请求使用同一个 demo-001和相同内容。服务端发现已处理过这个键，返回原来的 order-1，而不是再创建订单。示例实际得到 HTTP 200，订单数量仍为1。去重来自应用代码，并不是给任意 HTTP 请求加一个头部就自动生效。",
           "如果同一个键携带不同内容，本例返回409，避免把新意图误当旧请求。真正想创建另一笔订单，需要新的业务标识。去重不能只比较“商品相同”：顾客可能确实想买两份完全一样的东西。",
-          "服务在检查回执与记录业务效果时使用锁，避免本进程中两个同键并发请求都认为自己是第一次而创建订单。生产中的键通常还属于明确调用方或授权范围；这个公开教学服务没有认证，持有 demo-001 不能证明订单所有权或访问权限。"
+          "服务在检查回执与记录业务效果时使用锁，避免本进程中两个同键并发请求都认为自己是第一次而创建订单。生产中的键通常还属于明确调用方或授权范围；这个开源教学样例没有认证，持有 demo-001 不能证明订单所有权或访问权限。"
         ]
       },
       {
@@ -80,8 +85,8 @@
       {
         "heading": "从两边日志理解失败",
         "paragraphs": [
-          "客户端记录第一次没有响应，第二次得到order-1。服务端记录先提交、再丢响应、最后复用订单。把两条轨迹按请求键关联起来，才能还原“通信失败，但业务已完成”的过程。只记录一个失败次数会隐藏这个差别。",
-          "重试还需要预算：截止时间、次数上限、退避和随机扰动，避免大量客户端一起放大故障。延迟测量也应区分单次尝试与完整业务流程。本例没有给出可移植的速度基准，也不把Python教学服务器当成生产订单服务。",
+          "客户端记录第一次没有响应，第二次得到 order-1。服务端记录先提交、再丢响应、最后复用订单。把两条轨迹按请求键关联起来，才能还原“通信失败，但业务已完成”的过程。只记录一个失败次数会隐藏这个差别。",
+          "重试还需要预算：截止时间、次数上限、退避和随机扰动，避免大量客户端一起放大故障。延迟测量也应区分单次尝试与完整业务流程。本例没有给出可移植的速度基准，也不把 Python 教学服务器当成生产订单服务。",
           "使用 --timing 时，单调计数器以毫秒分别报告第一次尝试和重试耗时，解释数值需要同时对照操作标识与服务端事件。重试很短，可能只是复用了已有回执，并非订单创建更快。网络位置、调度与测量本身都会影响观测，所以程序打印实际值，不给固定速度承诺。"
         ]
       },
@@ -124,15 +129,15 @@
     "walkthrough": [
       {
         "title": "客户端发送",
-        "text": "POST /orders带demo-001，内容为notebook、quantity1。这个键代表本次创建意图。"
+        "text": "POST /orders 带 demo-001，内容为 notebook、quantity 1。这个键代表本次创建意图。"
       },
       {
         "title": "服务端保存，响应断开",
-        "text": "订单order-1和键对应的结果进入内存记录。随后连接被故意关闭，客户端尚未知道结果。"
+        "text": "订单 order-1和键对应的结果进入内存记录。随后连接被故意关闭，客户端尚未知道结果。"
       },
       {
         "title": "复用意图并返回",
-        "text": "相同键、相同内容再次到达，服务端返回HTTP200与order-1，订单数仍为1。"
+        "text": "相同键、相同内容再次到达，服务端返回 HTTP 200 与 order-1，订单数仍为1。"
       },
       {
         "title": "区分另一个请求",
@@ -155,7 +160,7 @@
     },
     "ai": {
       "title": "会调用工具的助手同样需要回执",
-      "body": "AI助手遇到工具连接失败，也不能立刻认定动作未执行。订单、邮件等工具应提供可核对的操作标识和状态；应用根据权限与重试契约决定下一步，而不能靠模型再次生成一条相似指令来保证安全。"
+      "body": "AI 助手遇到工具连接失败，也不能立刻认定动作未执行。订单、邮件等工具应提供可核对的操作标识和状态；应用根据权限与重试契约决定下一步，而不能靠模型再次生成一条相似指令来保证安全。"
     },
     "takeaways": [
       "请求执行与响应到达是不同事件。",
@@ -186,7 +191,7 @@
     ]
   },
   "en": {
-    "title": "Observe a service failure",
+    "title": "Network timeouts, retries and idempotency",
     "dek": "A missing success response does not establish that the server did nothing.",
     "scenario": "A client submits an order. The server creates order-1 but deliberately closes the connection before sending its response. The client sees a communication failure without receiving an order ID. It does not yet know the business outcome. Retrying may repair the conversation—or turn one purchase into two.",
     "sections": [
@@ -203,7 +208,7 @@
         "paragraphs": [
           "The second request repeats demo-001 with the same payload. The server recognizes the key and returns the existing order-1 rather than creating another order. This example returns HTTP 200 and retains one order. Application code supplies this behavior; an arbitrary HTTP header does not create deduplication by itself.",
           "Reusing that key with a different payload returns 409. A genuinely new order needs a new intent identifier. Comparing product details alone would be insufficient: a customer may deliberately want two identical purchases.",
-          "The server uses a lock around checking the receipt and recording the effect, preventing two concurrent same-key requests in this process from both creating a new order. A production key normally also belongs to a caller or authorization scope. This public teaching service has no authentication; possession of demo-001 is not evidence of ownership or permission."
+          "The server uses a lock around checking the receipt and recording the effect, preventing two concurrent same-key requests in this process from both creating a new order. A production key normally also belongs to a caller or authorization scope. This openly published teaching example has no authentication; possession of demo-001 is not evidence of ownership or permission."
         ]
       },
       {
@@ -326,7 +331,12 @@
     "api-verification",
     "agent-security"
   ],
-  "revised_at": "2026-12-06",
+  "revised_at": "2026-12-07",
   "depth_review_id": "depth-2026-12-06",
-  "review_due_at": "2027-06-06"
+  "review_due_at": "2027-06-06",
+  "original_title_zh": "观察一次服务失败",
+  "original_title_en": "Observe a service failure",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

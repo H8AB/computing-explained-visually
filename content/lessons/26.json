@@ -17,40 +17,44 @@
       "title": "MIT6.004 — Building the Beta",
       "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/",
       "supports": "Processor datapath and control implement instructions.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对处理器数据通路与控制逻辑如何实现指令。"
     },
     {
       "id": "s2",
       "title": "MIT6.004 — Caches and the Memory Hierarchy",
       "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/",
       "supports": "Cache hierarchy and locality explain hits and misses.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对缓存层级，以及局部性如何解释命中与未命中。"
     },
     {
       "id": "s3",
       "title": "MIT6.004 — Pipelining the Beta",
       "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/",
       "supports": "Pipelined instruction overlap requires handling dependencies and hazards.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对流水线重叠执行时的数据依赖与冒险处理。"
     },
     {
       "id": "s4",
       "title": "MIT6.004 — Parallel Processing",
       "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/",
       "supports": "Parallel execution opportunities depend on workload structure and costs.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对并行机会如何取决于任务结构及相关开销。"
     }
   ],
   "zh": {
-    "title": "一条指令怎样执行",
+    "title": "CPU 指令执行与缓存",
     "dek": "跟踪40变成42，再看重叠执行、数据复用与并行怎样影响整体。",
-    "scenario": "照片编辑器把一个教学亮度值增加二。先跟踪寄存器变化，再退后一步，理解大量同类操作如何共享指令和数据。",
+    "scenario": "照片编辑器把一个教学亮度值增加二。先跟踪寄存器变化，再看整张照片的处理，理解大量同类操作如何共享指令和数据。",
     "sections": [
       {
         "heading": "沿一条指令跟踪一个值",
         "paragraphs": [
           "设一个教学照片操作已经把亮度值装入寄存器R1，初始R1=40。教学指令ADD R1, 2请求做加法，结束后R1=42。这种写法为讲解而设，不是特定处理器的机器码。读取照片文件、解码、装入原值和显示结果都是另外的工作；这里把一个小步骤放大，避免把用户动作直接等同于一条指令。",
-          "取指时，程序计数器帮助定位下一条指令；译码识别操作和操作数；执行使用相应电路；写回使结果进入架构可见的状态。这些是逻辑职责，不保证恰好三个时钟周期。真实处理器可能细分、重叠或在内部拆解这些职责，指令位宽、溢出和寻址规则也取决于具体指令集。"
+          "取指时，程序计数器帮助定位下一条指令；译码识别操作和操作数；执行使用相应电路；写回使结果更新到程序可见的寄存器等状态。这些是逻辑职责，不保证恰好三个时钟周期。真实处理器可能细分、重叠或在内部拆解这些职责，指令位宽、溢出和寻址规则也取决于具体指令集。"
         ]
       },
       {
@@ -61,7 +65,7 @@
         ]
       },
       {
-        "heading": "缓存利用时间与空间上的重复",
+        "heading": "缓存利用时间局部性与空间局部性",
         "paragraphs": [
           "缓存保存一部分数据或指令的较小、较近副本。命中时可以从缓存取得所需项；未命中时，需要从下层取得，常见来源是主内存。真实机器常有多级缓存，修改过的副本还涉及一致与写回策略。“近”描述访问层次，不能从画面的物理距离推算延迟。",
           "时间局部性指近期访问的内容可能再次使用，空间局部性指相邻地址可能一起被访问。照片滤镜常重复读取邻近像素，所以布局和遍历顺序会影响数据复用；对大集合做随机访问则可能很不一样。缓存更大不等于可以永久存更多照片，缓存未命中也不自动等于从磁盘读取。"
@@ -78,7 +82,7 @@
         "heading": "先解释瓶颈，再报告提速",
         "paragraphs": [
           "两个程序可能完成同一可见编辑，却采用不同访问顺序、搬运不同数量的数据，或者组织不同的并行工作。因此时钟频率和峰值运算量都不能单独决定完成时间。可信比较需要固定输入、输出质量、软件、硬件、预热条件和计时边界，再报告实际测量结果。",
-          "AI推理把模型权重、激活值、专用运算和批量任务加入同一幅系统图。当运算本身变快，原先不显眼的内存或传输限制可能成为主要瓶颈。本课把一条指令的状态变化连接到数据搬运与工作负载，具体加速器产品、厂商性能主张则放在有日期的证据卡中，避免推成普遍排名。"
+          "AI推理把模型权重、激活值、专用运算和批量任务加入同一幅系统图。当运算本身变快，原先不显眼的内存或传输限制可能成为主要瓶颈。本课把一条指令的状态变化连接到数据搬运与工作负载，具体加速器产品、厂商性能主张则放在带日期的补充资料中，避免推成普遍排名。"
         ]
       }
     ],
@@ -144,17 +148,17 @@
     },
     "ai": {
       "title": "AI让数据搬运更加显眼",
-      "body": "大模型权重与激活值增加容量和带宽压力。当下连接补充带日期的系统发展，不宣称未经核验的提速。"
+      "body": "大模型权重与激活值增加容量和带宽压力。带日期的补充资料介绍系统发展，不宣称未经核验的提速。"
     },
     "takeaways": [
-      "指令走查应说明操作前后哪些状态改变。",
+      "逐步跟踪指令应说明操作前后哪些状态改变。",
       "流水线改善重叠，缓存利用局部性，但不会消除依赖。",
       "并行硬件需要足够合适的独立工作及可取得的数据。"
     ],
     "glossary": [
       {
         "term": "程序计数器",
-        "definition": "指示后续指令位置的架构状态。"
+        "definition": "记录后续指令位置的处理器状态。"
       },
       {
         "term": "写回",
@@ -179,7 +183,7 @@
     ]
   },
   "en": {
-    "title": "How an instruction executes",
+    "title": "CPU instructions and caches",
     "dek": "Trace 40 → 42, then see how overlap, reuse and parallelism change the whole workload.",
     "scenario": "A photo editor increases a small teaching brightness value by two. Follow its register change, then step back to examine what happens when many such operations share instructions and data.",
     "sections": [
@@ -317,5 +321,11 @@
   },
   "current_context_ids": [
     "memory-hierarchy"
-  ]
+  ],
+  "original_title_zh": "一条指令怎样执行",
+  "original_title_en": "How an instruction executes",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

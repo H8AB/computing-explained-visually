@@ -1,0 +1,194 @@
+{
+  "review_id": "title-language-2026-12-06",
+  "release_version": "0.4.1",
+  "base_commit": "c74e1028b6ffa1c52d4e0f5ff8a2779699d3372c",
+  "completed_at": "2026-12-07",
+  "lessons": [
+    {
+      "lesson_id": "45",
+      "old_title": {
+        "en": "Delivering a small service",
+        "zh": "把一个小服务交付出去"
+      },
+      "display_title": {
+        "en": "Releasing and rolling back an HTTP service",
+        "zh": "HTTP 服务的发布与回退"
+      },
+      "language_findings": [
+        "Direct HTTP release/rollback title; natural release-bundle terminology and explicit chronological v1-to-v2-to-v1 selection."
+      ],
+      "mechanisms_preserved": [
+        "HTTP O15 shipped fact, fixed timestamp, six tests including copied bundle execution, checksum limits, version-consistent logs, container/shared-kernel boundary and no business-event reversal."
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/45.png",
+          "final_sha256": "ff3bd691711891d2a46d684ea8c3d5b0ce5b4b1fdc74cc277404d8e75f13a2b9",
+          "prompts": [
+            "visual-assets/prompts/45-en-title-language.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct HTTP release/rollback title; natural release-bundle terminology and explicit chronological v1-to-v2-to-v1 selection.",
+            "HTTP O15 shipped fact, fixed timestamp, six tests including copied bundle execution, checksum limits, version-consistent logs, container/shared-kernel boundary and no business-event reversal."
+          ]
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/45.png",
+          "final_sha256": "81fde5aca992a474b0723c3af14ce3c0cf423661e866aa53ea92f08708ea4382",
+          "prompts": [
+            "visual-assets/prompts/45-zh-title-language.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct HTTP release/rollback title; natural release-bundle terminology and explicit chronological v1-to-v2-to-v1 selection.",
+            "HTTP O15 shipped fact, fixed timestamp, six tests including copied bundle execution, checksum limits, version-consistent logs, container/shared-kernel boundary and no business-event reversal."
+          ]
+        }
+      },
+      "scope": "Both complete language editions, all auxiliary fields, sources, current contexts and final posters read; no independent learner/expert validation claimed."
+    },
+    {
+      "lesson_id": "46",
+      "old_title": {
+        "en": "Why one lock is not enough",
+        "zh": "一把锁为什么还不够"
+      },
+      "display_title": {
+        "en": "TLS, sessions and access control",
+        "zh": "TLS、会话与访问控制"
+      },
+      "language_findings": [
+        "Direct TLS/session/access-control title; explained session fixation, natural endpoint-compromise wording, removed an accidentally duplicated negation in the Chinese speech bubble."
+      ],
+      "mechanisms_preserved": [
+        "Expected service name, certificate chain and possession, valid C2 session still denied for C1 order, negative quantity rejected, key/token lifetimes, external authorization and shared-kernel isolation limits."
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/46.png",
+          "final_sha256": "f619d9e3159179dc60a341ea87608864bdc35ac7413cca44f3b8a93cf4619cf3",
+          "prompts": [
+            "visual-assets/prompts/46-en-title-language.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct TLS/session/access-control title; explained session fixation, natural endpoint-compromise wording, removed an accidentally duplicated negation in the Chinese speech bubble.",
+            "Expected service name, certificate chain and possession, valid C2 session still denied for C1 order, negative quantity rejected, key/token lifetimes, external authorization and shared-kernel isolation limits."
+          ]
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/46.png",
+          "final_sha256": "5fe531be3b8ffaa785801e5cb3617267015e2d5046173203f3e55dcdf43fc8fd",
+          "prompts": [
+            "visual-assets/prompts/46-zh-title-language.txt",
+            "visual-assets/prompts/46-zh-title-language-correction.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct TLS/session/access-control title; explained session fixation, natural endpoint-compromise wording, removed an accidentally duplicated negation in the Chinese speech bubble.",
+            "Expected service name, certificate chain and possession, valid C2 session still denied for C1 order, negative quantity rejected, key/token lifetimes, external authorization and shared-kernel isolation limits."
+          ]
+        }
+      },
+      "scope": "Both complete language editions, all auxiliary fields, sources, current contexts and final posters read; no independent learner/expert validation claimed."
+    },
+    {
+      "lesson_id": "47",
+      "old_title": {
+        "en": "Checking a design in a closed teaching environment",
+        "zh": "在封闭样例中检查安全设计"
+      },
+      "display_title": {
+        "en": "Access checks and backup restoration",
+        "zh": "权限检查与备份恢复"
+      },
+      "language_findings": [
+        "Direct access-check/backup-restoration title; preset identities replace unexplained fixture wording in core art; concrete selected-test limits; restored English allowed-log actor C1."
+      ],
+      "mechanisms_preserved": [
+        "Four authorization rows, O15 owner C1/shipped, redacted fields, four standard-library modules, trusted digest to both comparisons, good backup to a new file, tamper rejection before output and damaged original retention."
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/47.png",
+          "final_sha256": "24cfc3769140ebef6eb1097d0025c010ce174dc93239e42e5762d580a1b45339",
+          "prompts": [
+            "visual-assets/prompts/47-en-title-language.txt",
+            "visual-assets/prompts/47-en-title-language-correction.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct access-check/backup-restoration title; preset identities replace unexplained fixture wording in core art; concrete selected-test limits; restored English allowed-log actor C1.",
+            "Four authorization rows, O15 owner C1/shipped, redacted fields, four standard-library modules, trusted digest to both comparisons, good backup to a new file, tamper rejection before output and damaged original retention."
+          ]
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/47.png",
+          "final_sha256": "f24fcd46000742061662ea150943f2803bb22c908c7801f49bd251347bcd67ad",
+          "prompts": [
+            "visual-assets/prompts/47-zh-title-language.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct access-check/backup-restoration title; preset identities replace unexplained fixture wording in core art; concrete selected-test limits; restored English allowed-log actor C1.",
+            "Four authorization rows, O15 owner C1/shipped, redacted fields, four standard-library modules, trusted digest to both comparisons, good backup to a new file, tamper rejection before output and damaged original retention."
+          ]
+        }
+      },
+      "scope": "Both complete language editions, all auxiliary fields, sources, current contexts and final posters read; no independent learner/expert validation claimed."
+    },
+    {
+      "lesson_id": "48",
+      "old_title": {
+        "en": "How computing creates and captures value",
+        "zh": "技术产业怎样创造和获取价值"
+      },
+      "display_title": {
+        "en": "Costs and revenue of software and AI services",
+        "zh": "软件与 AI 服务的成本和收入"
+      },
+      "language_findings": [
+        "Direct software/AI-service cost/revenue title; replaced invented CU monetary labels with explicitly illustrative yuan in both editions; corrected blurb to say revenue/balance vary while equal workload cost stays the same."
+      ],
+      "mechanisms_preserved": [
+        "All three 1000-request ledgers, cost140, revenues200/40/50, balances60/-100/-90, marginal0.02 and contribution0.03, conditional4000-request break-even, network effects versus scale economies and separate licensing objects."
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/48.png",
+          "final_sha256": "a2b6f21f9a21c29e8c81e74d3f8382b9273134cb1b38804f49aef944b5685925",
+          "prompts": [
+            "visual-assets/prompts/48-en-title-language.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct software/AI-service cost/revenue title; replaced invented CU monetary labels with explicitly illustrative yuan in both editions; corrected blurb to say revenue/balance vary while equal workload cost stays the same.",
+            "All three 1000-request ledgers, cost140, revenues200/40/50, balances60/-100/-90, marginal0.02 and contribution0.03, conditional4000-request break-even, network effects versus scale economies and separate licensing objects."
+          ]
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/48.png",
+          "final_sha256": "1c25fea119e66aa0babd3fb136a198fc7472464dc010050d2d6d3cfb1af35901",
+          "prompts": [
+            "visual-assets/prompts/48-zh-title-language.txt"
+          ],
+          "final_generated_poster_individually_inspected": true,
+          "inspection_points": [
+            "Direct software/AI-service cost/revenue title; replaced invented CU monetary labels with explicitly illustrative yuan in both editions; corrected blurb to say revenue/balance vary while equal workload cost stays the same.",
+            "All three 1000-request ledgers, cost140, revenues200/40/50, balances60/-100/-90, marginal0.02 and contribution0.03, conditional4000-request break-even, network effects versus scale economies and separate licensing objects."
+          ]
+        }
+      },
+      "scope": "Both complete language editions, all auxiliary fields, sources, current contexts and final posters read; no independent learner/expert validation claimed."
+    }
+  ]
+}

@@ -14,21 +14,24 @@
       "title": "Google Engineering Practices — What to look for in a code review",
       "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
       "supports": "Reviewing design, user-facing functionality, complexity, tests and documentation.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对代码评审中的设计、用户可见功能、复杂度、测试与文档要求。"
     },
     {
       "id": "s2",
       "title": "Google SRE — Release Engineering",
       "url": "https://sre.google/sre-book/release-engineering/",
       "supports": "Building, testing, packaging and releasing identifiable software versions.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对可识别软件版本的构建、测试、打包和发布。"
     },
     {
       "id": "s3",
       "title": "Google SRE — Monitoring Distributed Systems",
       "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
       "supports": "Observing running services and detecting user-relevant problems after delivery.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对服务运行后的观察，以及与用户体验有关的问题检测。"
     },
     {
       "id": "s4",
@@ -38,11 +41,12 @@
       "checked": "2026-12-06",
       "published_at": "2026-10-12",
       "evidence_type": "vendor_engineering",
-      "review_due_at": "2027-03-06"
+      "review_due_at": "2027-03-06",
+      "supports_zh": "2026年10月12日的Google公告介绍AI时代的可靠性、组织变化与人员责任；这是公司介绍，不是通用人员配置规则。"
     }
   ],
   "zh": {
-    "title": "一个小功能为什么需要一群人",
+    "title": "软件开发流程",
     "dek": "一个订单状态标签，需要有人定义含义、设计体验、实现逻辑、核对行为、交付版本并持续运行。",
     "scenario": "顾客只想知道：“我的订单发货了吗？”页面上可能只多一行“已发货”。但这行字需要回答谁能看、数据来自哪里、信息有多新，以及出错时显示什么。本课用虚构订单O15展示功能背后的不同责任。",
     "sections": [
@@ -61,7 +65,7 @@
         ]
       },
       {
-        "heading": "核对行为与交付版本是不同工作",
+        "heading": "检查功能行为，再发布选定版本",
         "paragraphs": [
           "验证要检查正常状态，也要检查订单不存在、权限不足、服务超时和旧数据等情况。代码看起来合理，不足以证明顾客使用时会看到正确结果。自动检查与人工观察各有作用，检查通过也有自己的覆盖范围。",
           "发布工作把已选择的代码、配置和依赖组成可识别版本，并决定怎样让用户获得它。出现问题时，要知道正在运行哪个版本，是否能撤回或降级。把代码合并进仓库，不等于功能已经安全地交付。",
@@ -69,16 +73,16 @@
         ]
       },
       {
-        "heading": "上线以后，工作仍在继续",
+        "heading": "上线后持续观察和维护",
         "paragraphs": [
-          "运营与运行维护要观察状态查询是否失败、更新是否滞后、顾客是否误解文案。真实使用带来的反馈可能促使需求与设计重新调整。开发可以迭代，实际工作也会并行，不一定机械地经过一次单向流水线。",
+          "运维人员要观察状态查询是否失败、更新是否滞后、顾客是否误解文案。真实使用带来的反馈可能促使需求与设计重新调整。开发可以迭代，实际工作也会并行，不一定机械地经过一次单向流水线。",
           "为了赶演示而把状态写死，可能短期可用，却留下以后接入真实数据和验证的工作。技术债描述某些当前选择怎样增加未来修改成本；它不意味着所有简化都错误。关键是知道省略了什么、谁来处理，以及何时重新评估。"
         ]
       },
       {
         "heading": "把捷径与恢复成本说具体",
         "paragraphs": [
-          "假设演示把已发货写死在两个页面。如果没有清除这个捷径，以后增加已取消时就要找到并修改两份；漏改一份会产生互相矛盾的提示。共享状态约定可以减少重复修改，却需要现在付出协调和迁移工作。这就是技术债的因果成本：当前决定可能让未来修改更慢、更不可靠。明确记录的原型捷径，与无意中永久留下的隐藏依赖并不是一回事。",
+          "假设演示把已发货写死在两个页面。如果没有清除这个捷径，以后增加已取消时就要找到并修改两份；漏改一份会产生互相矛盾的提示。共享状态约定可以减少重复修改，却需要现在付出协调和迁移工作。这就是技术债带来的未来成本：当前决定可能让未来修改更慢、更不可靠。明确记录的原型捷径，与无意中永久留下的隐藏依赖并不是一回事。",
           "版本标识还要关联配置与依赖，因为相同源代码在不同设置下也可能表现不同。回退代码不会自动撤销已经发出的包裹、消息或不兼容的数据库变化，团队需要确定恢复边界并验证它。一个人可以兼任多种责任，团队也可以分工；代码生成速度变快，不会使这些后果消失。"
         ]
       }
@@ -104,11 +108,11 @@
           "detail": "正常、拒绝、超时与旧数据"
         },
         {
-          "label": "交付",
+          "label": "发布",
           "detail": "可识别版本与回退方案"
         },
         {
-          "label": "运营",
+          "label": "运维",
           "detail": "观察问题，把反馈带回需求"
         }
       ],
@@ -166,8 +170,8 @@
         "definition": "检查实现的行为是否符合明确约定。"
       },
       {
-        "term": "交付 · release",
-        "definition": "把选定版本及配置提供给实际使用环境。"
+        "term": "发布 · release",
+        "definition": "把选定的软件版本及配置提供给实际运行环境。"
       },
       {
         "term": "运行维护 · operations",
@@ -180,7 +184,7 @@
     ]
   },
   "en": {
-    "title": "Why can a small feature involve a whole team?",
+    "title": "The software development process",
     "dek": "One order-status label needs clear meaning, usable design, implementation, checks, delivery and ongoing operation.",
     "scenario": "A customer asks whether an order has shipped. The screen may gain just one label. That label still needs a data source, access rules, a freshness policy and failure behavior. Fictional order O15 reveals the responsibilities behind a small feature.",
     "sections": [
@@ -226,7 +230,7 @@
       "title": "Six responsibilities behind an order-status feature",
       "nodes": [
         {
-          "label": "Request",
+          "label": "Requirements",
           "detail": "Own order; shipped is not delivered"
         },
         {
@@ -323,5 +327,10 @@
   ],
   "review_due_at": "2027-06-06",
   "revised_at": "2026-12-06",
-  "depth_review_id": "depth-2026-12-06"
+  "depth_review_id": "depth-2026-12-06",
+  "original_title_zh": "一个小功能为什么需要一群人",
+  "original_title_en": "Why can a small feature involve a whole team?",
+  "poster_revision": "0.4.1",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

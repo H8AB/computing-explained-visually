@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/27-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected three applications through OS resource management, one-core interleaving, running→ready preemption, waiting→ready I/O completion, audio buffer and multicore parallelism. Separate memory regions are conceptual logical protection; finite buffers and isolation limits stated. Supplement checks100ms stereo payload=19,200bytes."
+  "review_notes": "Inspected three applications through OS resource management, one-core interleaving, running→ready preemption, waiting→ready I/O completion, audio buffer and multicore parallelism. Separate memory regions are conceptual logical protection; finite buffers and isolation limits stated. Supplement checks100ms stereo payload=19,200bytes. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Singlecoreinterleaving versusmulticoreparallel; savestate→selectready→restorestate; Ready→running(selection),running→ready(preemption),running→waiting(I/O),waiting→ready(completion), notimmediaterun; 48,000frames/s×2channels×2bytes=192,000bytes/s;100ms=19,200payloadbytes; syntheticnotrecommendation; Logicaladdress-spaceisolationnotfixedphysicalpartitions; sharedfiles/resourceexhaustion andAIresourcelimits retained",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/27-en-title-language-2026-12-06.txt"
 }

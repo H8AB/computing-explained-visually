@@ -11,27 +11,30 @@
       "title": "MDN — How the web works",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
       "supports": "Client/server roles and the simplified journey from a browser request to a displayed page.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对客户端与服务端的分工，以及浏览器发出请求、最后显示页面的简化过程。"
     },
     {
       "id": "s2",
       "title": "NIST SP 800-145 — The NIST Definition of Cloud Computing",
       "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
       "supports": "Cloud computing as on-demand access to shared configurable resources; the cloud is a service model, not an immaterial place.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对云计算按需提供共享、可配置资源的含义；云是一种服务模式，仍有物理设备支撑。"
     },
     {
       "id": "s3",
       "title": "MDN — Client-server overview",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
       "supports": "The relationship among requests, server-side application logic, databases and responses.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对请求、服务端业务逻辑、数据库与响应之间的关系。"
     }
   ],
   "zh": {
-    "title": "一次点击背后的计算机世界",
+    "title": "计算机系统全景",
     "dek": "从点开一张商品图片开始，看见设备、网络、服务、数据和人怎样共同完成一件小事。",
-    "scenario": "你在购物应用里点开一件商品。图片出现，库存更新，推荐列表也变了。屏幕上的动作只有一下，背后却可能有许多设备与服务参与。我们先给这个世界画一张地图，再逐层走进去。",
+    "scenario": "你在购物应用里点开一件商品。图片出现，库存更新，推荐列表也变了。屏幕上的动作只有一下，背后却可能有许多设备与服务参与。我们先梳理这些部分如何协作，再逐层分析各自的机制。",
     "sections": [
       {
         "heading": "屏幕只是系统的一个入口",
@@ -46,7 +49,7 @@
         "paragraphs": [
           "请求通过网络抵达服务端。服务端的软件可能核对商品编号、读取库存记录、组合图片地址，再把结果送回来。应用收到数据后绘制页面；显示结果和保存业务记录，是不同的工作。",
           "我们把相对独立、通过约定接口提供能力的部分称为服务。一个真实产品可能调用多个服务，也可能在规模较小时把许多功能放在同一个程序里。这张地图用于分清职责，不是在规定每个产品都要采用相同架构。",
-          "成功查到商品并没有替用户锁定最后一件库存，另一位顾客可能先完成购买。读取价格、创建订单与确认支付是三种后果不同的操作。缓存能缩短等待，却可能比权威记录更旧；真正下单时，系统还需重新建立它要承诺的事实。图中一条往返线不是对整笔交易成功的保证。"
+          "成功查到商品并没有替用户锁定最后一件库存，另一位顾客可能先完成购买。读取价格、创建订单与确认支付是三种后果不同的操作。缓存能缩短等待，却可能比权威记录更旧；真正下单时，系统还需核对并更新相应记录，才能兑现订单中的承诺。图中一条往返线不是对整笔交易成功的保证。"
         ]
       },
       {
@@ -54,7 +57,7 @@
         "paragraphs": [
           "程序描述要执行的步骤，数据表达正在处理的内容与状态。例如商品编号、价格和库存是数据，检查库存再决定能否下单是程序逻辑。同一台机器既能保存数据，也能运行程序，两者的区别在于所扮演的角色。",
           "云服务让团队按需使用计算和存储等资源。资源最终仍运行在物理设备上，需要供电、冷却、网络和维护。把图片放到云端，意味着使用远程基础设施提供的能力，成本与责任也随之重新分配。",
-          "能力流、付费流和责任流也需要分开看。商家可能购买云资源与连接服务，顾客支付商品费用；运维人员负责运行状态，商家仍需定义库存的业务含义。这只是可能的分工，不是所有产品的统一商业模式。外包可以减少自己维护的设备，同时引入供应商接口、持续费用和外部依赖，不能把它理解为成本与责任消失。"
+          "还要分清各方提供什么、向谁付费、承担什么责任。商家可能购买云资源与连接服务，顾客支付商品费用；运维人员负责运行状态，商家仍需定义库存的业务含义。这只是可能的分工，不是所有产品的统一商业模式。外包可以减少自己维护的设备，同时引入供应商接口、持续费用和外部依赖，不能把它理解为成本与责任消失。"
         ]
       },
       {
@@ -68,7 +71,7 @@
     ],
     "diagram": {
       "kind": "network",
-      "title": "一次商品查看的系统地图",
+      "title": "查看商品时，各部分如何协作",
       "nodes": [
         {
           "label": "用户",
@@ -95,7 +98,7 @@
           "detail": "设备、电力与运维"
         }
       ],
-      "caption": "这是职责地图。一次商品请求连接客户端、网络、服务与存储；基础设施支撑这些部分，用户提出目标并解释结果。实际请求可能使用缓存，也可能经过多个服务。",
+      "caption": "这张图说明各部分的职责。一次商品请求连接客户端、网络、服务与存储；基础设施支撑这些部分，用户提出目标并解释结果。实际请求可能使用缓存，也可能经过多个服务。",
       "alt": "六个角色组成商品查看系统：用户、客户端、网络、应用服务、数据存储和支撑它们的基础设施。"
     },
     "walkthrough": [
@@ -159,7 +162,7 @@
     ]
   },
   "en": {
-    "title": "The computing world behind a click",
+    "title": "Computers, networks, software and data",
     "dek": "Open a product photo and discover the devices, networks, services, data and people behind it.",
     "scenario": "You tap a product in a shopping app. A photo appears, stock information changes and recommendations arrive. One small gesture may involve many computers and services. Before investigating individual mechanisms, we need a map of who does what.",
     "sections": [
@@ -184,7 +187,7 @@
         "paragraphs": [
           "A program describes operations. Data represents what those operations work on: a product identifier, a price or a stock count. Checking whether enough stock remains is program logic. A computer can store data and execute programs; the distinction is about their roles.",
           "Cloud services let teams obtain resources such as computing and storage on demand. Those resources still depend on physical equipment, electricity, cooling, networks and maintenance. Moving a photo to the cloud changes where resources come from and how costs and responsibilities are shared.",
-          "Capability, payment and responsibility also flow through the system. A merchant may pay for hosting and connectivity while a shopper pays for a product; an operator maintains availability while the merchant defines inventory meaning. These are possible arrangements, not one universal business model. More outsourcing can reduce work a team operates itself while adding provider interfaces, recurring charges and dependencies it must manage."
+          "Capability, payment and responsibility also flow through the system. A merchant may pay for hosting and connectivity while a shopper pays for a product; an operator maintains availability while the merchant defines inventory meaning. These are possible arrangements, not one universal business model. Outsourcing can reduce the infrastructure work a team does itself, while adding provider interfaces, recurring charges and dependencies it must manage."
         ]
       },
       {
@@ -296,5 +299,10 @@
   "unit_id": "T12-L0",
   "current_context_ids": [
     "work-and-skills"
-  ]
+  ],
+  "original_title_zh": "一次点击背后有哪些行业",
+  "original_title_en": "The computing world behind a click",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

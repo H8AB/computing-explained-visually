@@ -13,39 +13,44 @@
       "title": "Unicode: UTF-8, UTF-16, UTF-32 & BOM FAQ",
       "url": "https://www.unicode.org/faq/utf_bom.html",
       "supports": "Unicode code points, UTF-8 encoding, and the difference between characters and encoding units.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 Unicode 码点、UTF-8 编码，以及字符与编码单位之间的区别。"
     },
     {
       "id": "s2",
       "title": "IETF RFC 3629: UTF-8",
       "url": "https://www.rfc-editor.org/rfc/rfc3629.html",
       "supports": "UTF-8 uses one to four octets for a Unicode scalar value; ASCII compatibility.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 UTF-8 如何用一至四个八位字节表示 Unicode 标量值，以及它与 ASCII 的兼容关系。"
     },
     {
       "id": "s3",
       "title": "W3C: PNG Specification, Third Edition",
       "url": "https://www.w3.org/TR/png-3/",
       "supports": "Pixels, image representation, and PNG lossless compression.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对像素、图像表示与 PNG 的无损压缩。"
     },
     {
       "id": "s4",
       "title": "Hugging Face Transformers: Tokenizer summary",
       "url": "https://huggingface.co/docs/transformers/main/tokenizer_summary",
       "supports": "Language models tokenize text into model-specific units; tokens are not identical to characters or bytes.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对语言模型使用各自分词器划分文本；词元不等同于字符或字节。"
     },
     {
       "id": "s5",
       "title": "MIT — Mathematics for Computer Science, chapters 3–4",
       "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
       "supports": "Logical connectives, sets, sequences and functions provide a language for specifying representations and conditions.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对逻辑运算、集合、序列与函数如何用于准确描述表示规则和条件。"
     }
   ],
   "zh": {
-    "title": "信息怎样变成比特",
+    "title": "信息编码与压缩",
     "dek": "从一个字母到一张照片：数字设备先约定表示方法，再保存和处理比特。",
     "scenario": "同样写着“A中”，一份文件显示正常，另一份却出现乱码。文字没有突然变坏，通常是读取方用了不匹配的解释规则。理解比特，需要同时看到保存下来的状态和解释状态的约定。",
     "sections": [
@@ -84,14 +89,14 @@
         "paragraphs": [
           "一幅最简单的彩色位图可以把画面分成像素，并为每个像素保存红、绿、蓝三个通道。假设每通道一个字节，一张 2×2 图的原始颜色数据需要 2×2×3＝12 字节；这不包括尺寸、颜色说明或透明度等信息。",
           "真实文件通常还会压缩。无损压缩改变表示方式，解码后恢复相同数据；有损压缩允许丢失一些信息来换取更小体积。PNG 的压缩是无损的，但把原图先缩小再存成 PNG，已经丢失的细节不会回来。",
-          "一个无损小例子把八个 0 后接八个 1，记成连续次数 (0,8)、(1,8)，解码时恢复原来的十六个比特。实际文件是否变小，还取决于取值、次数与元数据怎样编码。相反，把灰度样本 [40,41] 向下取整到 10 的倍数，会得到 [40,40]；多个原值汇到同一结果，无法唯一恢复。再把它存成无损格式，也不能逆转已经发生的损失。"
+          "无损压缩的一个简单例子是：把八个 0 后接八个 1 分成两段，分别记录“取值、连续次数”为 (0,8)、(1,8)，解码时恢复原来的十六个比特。实际文件是否变小，还取决于取值、次数与元数据怎样编码。相反，把灰度样本 [40,41] 向下取整到 10 的倍数，会得到 [40,40]；多个原值汇到同一结果，无法唯一恢复。再把它存成无损格式，也不能逆转已经发生的损失。"
         ]
       },
       {
         "heading": "编码让系统协作，也让错误有迹可循",
         "paragraphs": [
           "乱码、颜色错误和文件无法打开，经常出在约定不一致或数据受损。解决问题的起点是确认格式、编码和单位，而不是随意改一串内容。",
-          "AI 处理文字时还常使用 token：它可能对应一个词、一部分词或其他片段，具体取决于模型的分词器。token、字符和字节是不同层次，不能用固定比例换算。数字系统能够交换数据，靠的是这些层次之间明确的转换。"
+          "AI 处理文字时还常使用词元（token）：它可能对应一个词、一部分词或其他片段，具体取决于模型的分词器。词元、字符和字节是不同层次，不能用固定比例换算。数字系统能够交换数据，靠的是这些层次之间明确的转换。"
         ]
       }
     ],
@@ -101,36 +106,36 @@
       "nodes": [
         {
           "label": "字符与码点",
-          "detail": "A 与中具有不同的Unicode编号"
+          "detail": "A 与“中”有不同的 Unicode 码点"
         },
         {
           "label": "UTF-8 映射",
-          "detail": "41 E4 B8 AD 是四个十六进制字节"
+          "detail": "41 E4 B8 AD 是以十六进制写出的四个字节"
         },
         {
           "label": "解释规则",
-          "detail": "0x41 的二进制是01000001"
+          "detail": "0x41 的二进制是 01000001"
         },
         {
           "label": "布尔判断",
           "detail": "1 AND 0＝0，组合明确条件"
         },
         {
-          "label": "无损连续次数",
-          "detail": "(0,8)、(1,8)恢复十六个原始比特"
+          "label": "无损的连续段记录",
+          "detail": "(0,8)、(1,8) 可恢复十六个原始比特"
         },
         {
           "label": "有损取整",
-          "detail": "[40,41]变成[40,40]，失去区别"
+          "detail": "[40,41] 变成 [40,40]，失去区别"
         }
       ],
-      "caption": "UTF-8 字节采用十六进制表示。布尔输入是简化规则中的真假值。连续次数可恢复相同比特，取整会合并不同输入；不宣称实测压缩率或完整权限设计。",
-      "alt": "图文同时展示A中从Unicode到UTF-8的映射、会员为真且账户有效为假的AND判断，以及可恢复的连续次数记录和不可唯一恢复的灰度取整对照。"
+      "caption": "UTF-8 字节以十六进制书写。布尔输入是简化规则中的真假值。记录连续段可恢复相同比特，取整则会让不同输入得到相同输出。这里没有测量压缩率，布尔规则也不是完整的权限系统。",
+      "alt": "图中展示“A中”从 Unicode 码点到 UTF-8 字节的映射、会员为真且账户有效为假的 AND 判断，以及可以恢复原始比特的连续段记录，与不能唯一恢复原值的灰度取整。"
     },
     "walkthrough": [
       {
         "title": "先确定要表达的内容",
-        "text": "例子只有一个拉丁字母 A 和一个汉字中；屏幕上是两个可见字符。"
+        "text": "例子只有一个拉丁字母 A 和一个汉字“中”；屏幕上是两个可见字符。"
       },
       {
         "title": "采用明确的编码约定",
@@ -142,7 +147,7 @@
       },
       {
         "title": "分清可逆与不可逆的映射",
-        "text": "(0,8)、(1,8)恢复八个0和八个1；把[40,41]取整为[40,40]后，不能唯一识别第二个原始输入。"
+        "text": "(0,8)、(1,8) 可恢复八个 0 和八个 1；把 [40,41] 取整为 [40,40] 后，无法唯一确定第二个原始值。"
       }
     ],
     "misconceptions": [
@@ -160,7 +165,7 @@
       "body": "从电子发票到视频平台，格式和编码决定不同软件能否交换内容。选用公开格式、保留编码信息，并清楚区分字节数和传输速率，可以减少迁移、存储和接口对接中的误解。"
     },
     "ai": {
-      "title": "token 不是文字的通用计量单位",
+      "title": "词元不是文字的通用计量单位",
       "body": "同一段中英文，在不同分词器下可能产生不同 token 数。模型的上下文容量与计费口径需要查具体说明；不能把“一个 token 等于一个字”当作普遍规则。"
     },
     "takeaways": [
@@ -191,7 +196,7 @@
       },
       {
         "term": "布尔逻辑",
-        "definition": "对真、假进行组合的运算，例如AND、OR和NOT。"
+        "definition": "对真、假进行组合的运算，例如 AND、OR 和 NOT。"
       },
       {
         "term": "集合与序列",
@@ -204,7 +209,7 @@
     ]
   },
   "en": {
-    "title": "How information becomes bits",
+    "title": "Information encoding and compression",
     "dek": "A letter and a photograph both need an agreed representation before a device can store or process them.",
     "scenario": "One file displays “A中” correctly; another shows garbled text. The intended words have not mysteriously changed. Often the reader is interpreting the stored bytes using a different rule. Understanding bits means keeping the physical representation and its interpretation in view.",
     "sections": [
@@ -264,7 +269,7 @@
         },
         {
           "label": "UTF-8 mapping",
-          "detail": "41 E4 B8 AD are four hexadecimal bytes"
+          "detail": "41 E4 B8 AD are four bytes written in hexadecimal"
         },
         {
           "label": "Interpretation",
@@ -366,10 +371,14 @@
   "depth_review_id": "depth-2026-12-06",
   "verified_at": "2026-12-06",
   "review_due_at": "2027-06-06",
-  "poster_revision": "0.3.1",
+  "poster_revision": "0.4.1",
   "season": 1,
   "unit_id": "T01-L1",
   "current_context_ids": [
     "memory-hierarchy"
-  ]
+  ],
+  "original_title_zh": "信息怎样变成比特",
+  "original_title_en": "How information becomes bits",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

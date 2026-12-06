@@ -16,40 +16,45 @@
       "title": "MIT 14.01 Fall 2023 — From production to costs",
       "url": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec6.pdf",
       "supports": "Fixed/variable/total/marginal/average costs, time horizon and distinction from a full profit analysis; all lesson prices are original synthetic assumptions.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对固定、可变、总计、边际和平均成本，以及计算时期与利润口径的区别；本课价格是自行设定的教学假设。"
     },
     {
       "id": "s2",
       "title": "OECD — Digitalisation, business models and value creation (2018)",
       "url": "https://www.oecd.org/en/publications/tax-challenges-arising-from-digitalisation-interim-report_9789264293083-en/full-report/component-4.html",
       "supports": "Multi-sided platforms, direct/indirect network effects, revenue structure and their distinction from scale/scope effects.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对多边平台、直接与间接网络效应，以及收费结构和规模经济之间的区别。"
     },
     {
       "id": "s3",
       "title": "Open Source Initiative — Open Source Definition",
       "url": "https://opensource.org/osd",
       "supports": "Open-source permissions are distribution terms, beyond public source visibility, and include modification and redistribution.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对开源许可对修改和再分发等权利的要求，而不只看源码是否公开。"
     },
     {
       "id": "s4",
       "title": "Open Source Initiative — MIT License",
       "url": "https://opensource.org/license/mit",
       "supports": "Concrete license example of broad reuse permissions with notice and warranty conditions; no specific legal advice is offered.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用 MIT 许可说明复用权限、保留声明和无担保条件；不针对具体分发方式作法律判断。"
     },
     {
       "id": "s5",
       "title": "IEA Energy and AI (2025) — Energy demand from AI",
       "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
       "supports": "AI training/deployment rely on physical servers, storage, networking, power and cooling; no report estimate is used as a lesson price or live forecast.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 AI 训练和部署依赖服务器、存储、网络、电力与冷却；报告中的估算不作为本课价格或实时预测。"
     }
   ],
   "en": {
     "dek": "Computing creates useful outcomes; costs, prices, platforms and licenses decide how that value can be sustained and shared.",
-    "scenario": "An AI helper answers a shop’s order questions. Customers appreciate reliable answers, yet a cheap response does not automatically fund the service. A deliberately fictional monthly ledger separates user benefit, request volume, revenue and resource cost before discussing platforms and openness.",
+    "scenario": "An AI assistant answers a shop’s order questions. Users need useful answers, while the operator pays for development, computing, storage and maintenance. An illustrative monthly ledger compares the same 1,000 requests under different charging rules, then explains network effects and open licenses.",
     "sections": [
       {
         "heading": "Separate a useful outcome from the money collected",
@@ -61,15 +66,15 @@
       {
         "heading": "Give fixed, variable and marginal costs a period and unit",
         "paragraphs": [
-          "Assume 120 CU per month for allocated development and fixed maintenance, plus 0.02 CU for each comparable request. CU is a fictional currency unit; these are teaching assumptions, not vendor quotations. At q requests per month, modeled monthly cost is C(q)=120+0.02q. For 1,000 requests, variable cost is 20 and total cost is 140 CU. The extra request adds 0.02 CU while the assumptions hold; average cost is 140/1,000=0.14 CU per request.",
+          "Assume 120 yuan per month for allocated development and fixed maintenance, plus 0.02 yuan for each comparable request. All prices are illustrative, not vendor quotations. With q requests per month, modeled cost is C(q)=120+0.02q. At 1,000 requests, variable cost is 20 yuan and total cost 140 yuan. One extra request adds 0.02 yuan while the assumptions hold; average cost is 140/1,000=0.14 yuan per request.",
           "“Fixed” means fixed over the stated period and range, not eternally unchangeable or already irrecoverable. Capacity expansion can introduce a step cost. Request size, model choice, retries, storage and human review can make AI requests unlike one another. Hardware, electricity and cooling remain physical inputs even when copying software is cheap. Spreading fixed work across more activity is an economy of scale; it does not imply every digital service has zero marginal cost."
         ]
       },
       {
         "heading": "Compare charging rules at the same amount of work",
         "paragraphs": [
-          "With 1,000 total requests, a subscription of 20 CU per customer per month gives 200 CU from ten customers and 60 after modeled costs. Two customers making 500 requests each produce the same workload but only 40 CU revenue and a balance of −100. Customer count is not request count. The provider bears usage variation under this simplified subscription; quotas or tiers change that contract.",
-          "Charging 0.05 CU per request instead yields 50 CU revenue at 1,000 requests and a balance of −90. Each request contributes 0.05−0.02=0.03 toward fixed cost, so the modeled break-even volume is 120/0.03=4,000 requests per month. Revenue and cost both equal 200 there. That is conditional arithmetic, not guaranteed demand or a forecast. The ledger excludes tax, acquisition, refunds, financing and wider external costs; its balance is not a complete profit calculation."
+          "With 1,000 total requests, a subscription of 20 yuan per customer per month gives 200 yuan from ten customers and 60 after modeled costs. Two customers making 500 requests each produce the same workload but only 40 yuan revenue and a balance of −100. Customer count is not request count. The provider bears usage variation under this simplified subscription; quotas or tiers change that contract.",
+          "Charging 0.05 yuan per request instead yields 50 yuan revenue at 1,000 requests and a balance of −90. Each request contributes 0.05−0.02=0.03 toward fixed cost, so the modeled break-even volume is 120/0.03=4,000 requests per month. Revenue and cost both equal 200 there. That is conditional arithmetic, not guaranteed demand or a forecast. The ledger excludes tax, acquisition, refunds, financing and wider external costs; its balance is not a complete profit calculation."
         ]
       },
       {
@@ -93,32 +98,32 @@
       "nodes": [
         {
           "label": "Cost",
-          "detail": "120 fixed + 1,000 × 0.02 = 140 CU/month"
+          "detail": "120 fixed + 1,000 × 0.02 = 140 yuan/month"
         },
         {
           "label": "Subscription 10",
-          "detail": "10 × 20 = 200; balance +60 CU/month"
+          "detail": "10 × 20 = 200; balance +60 yuan/month"
         },
         {
           "label": "Subscription 2",
-          "detail": "2 × 20 = 40; balance −100 CU/month"
+          "detail": "2 × 20 = 40; balance −100 yuan/month"
         },
         {
           "label": "Usage",
-          "detail": "1,000 × 0.05 = 50; balance −90 CU/month"
+          "detail": "1,000 × 0.05 = 50; balance −90 yuan/month"
         },
         {
           "label": "Conditional break-even",
           "detail": "4,000 requests/month at unchanged assumptions"
         }
       ],
-      "caption": "All prices are synthetic CU per stated unit and month. AI operation is metered work; network effects and open-license rights describe different mechanisms.",
-      "alt": "A fictional AI service costs 140 CU/month for 1,000 requests. Ten subscriptions yield 200, two yield 40, and usage billing yields 50. Balances are +60, −100 and −90. Platform feedback, distinct artifact terms and a conditional 4,000-request break-even complete the comparison."
+      "caption": "All prices are illustrative amounts in yuan, with a monthly accounting period. The three charging rules cover the same 1,000 requests. Balances subtract only the costs included in this example.",
+      "alt": "A fictional AI service costs 140 yuan/month for 1,000 requests. Ten subscriptions yield 200, two yield 40, and usage billing yields 50. Balances are +60, −100 and −90. Platform feedback, distinct artifact terms and a conditional 4,000-request break-even complete the comparison."
     },
     "walkthrough": [
       {
         "title": "Count the workload",
-        "text": "1,000 comparable requests in one month cost 120 + 20 = 140 fictional CU."
+        "text": "1,000 comparable requests in one month cost 120+20=140 yuan under the illustrative assumptions."
       },
       {
         "title": "Separate customers from requests",
@@ -166,8 +171,8 @@
         "definition": "The change in total cost from an additional unit of activity."
       },
       {
-        "term": "Contribution",
-        "definition": "Revenue per unit minus modeled variable cost available toward fixed cost."
+        "term": "Break-even volume",
+        "definition": "The amount of activity where revenue equals the costs being counted, under the stated price and cost assumptions."
       },
       {
         "term": "Network effect",
@@ -178,45 +183,45 @@
         "definition": "Terms granting specified software reuse and redistribution rights while stating conditions."
       }
     ],
-    "title": "How computing creates and captures value"
+    "title": "Costs and revenue of software and AI services"
   },
   "zh": {
-    "dek": "计算创造有用结果，成本、计费、平台与许可决定价值怎样维持和分享。",
-    "scenario": "AI 助手回答商店订单问题，可靠答案受到欢迎，便宜响应却未必能支撑服务。用一份明确虚构的月账，把用户收益、请求量、收入和资源成本分开，再理解平台与开放。",
+    "dek": "同样是 1,000 次 AI 服务请求，订阅人数和计费方式不同，收入与余额也会不同。",
+    "scenario": "商店用 AI 助手回答订单问题。用户关心回答是否有用，运营方还要支付开发、算力、存储和维护费用。下面用一份虚构的月度账单，跟踪请求量、成本与三种收费结果，再解释网络效应和开源许可。",
     "sections": [
       {
-        "heading": "有用结果与收到的钱，先分开看",
+        "heading": "区分用户获益与服务方收入",
         "paragraphs": [
-          "创造价值是改善任务：少等待地找到订单、避免错误或提供可访问的支持方式；获取价值是组织从改善中取得收入或其他收益。付款只是可见流量，不完整代表用户收益和社会价值。错误答案即使更快、更便宜，也可能让真实任务更糟。",
-          "服务还处于价值链：芯片、网络、云、维护者、数据负责人和支持人员提供不同投入、取得不同报酬。模型调用降价后，集成、数据质量与故障处理仍可能昂贵。下面只度量狭窄运营模型，不计算社会净福利，也不是购买或投资建议。"
+          "更快查到订单、减少错误，或让更多人能方便地获得帮助，都是创造价值的例子。服务方通过收费或其他方式取得收益，则是另一件事。付款金额不能完整代表用户得到的好处，也不能代表对社会的整体影响；回答即使便宜、快速，出错时仍可能让任务更难完成。",
+          "服务背后还有不同参与者：芯片、网络和云服务供应者，软件维护者、数据管理与支持人员，各自提供投入并获得报酬。模型调用降价后，系统集成、数据质量检查和故障处理仍有成本。下面只计算明确列出的运营费用，没有计算全部成本或社会得失。"
         ]
       },
       {
-        "heading": "给固定、可变与边际成本标明时期和单位",
+        "heading": "明确固定成本与按次成本",
         "paragraphs": [
-          "假设每月分摊研发与固定维护为 120 CU，每个可比请求另花 0.02 CU。CU 是虚构货币，不是厂商报价。月请求量 q 时，C(q)=120+0.02q；1,000 次的可变成本 20、总成本 140 CU，假设不变时再加一次增加 0.02，平均成本则为每次 0.14 CU。",
-          "“固定”只指该时期和范围，不是永远不变，也不等于不可收回；扩容可能带来台阶成本。请求长度、模型、重试、存储和人工审查会让 AI 请求不可直接等同。软件复制便宜，硬件、电力与冷却仍是真实投入；分摊固定工作形成规模经济，不意味着数字服务边际成本为零。"
+          "假设每月分摊的研发与固定维护费用为 120 元，每次请求另产生 0.02 元可变成本。这里全部是以元计价的虚构教学价格，不是厂商报价。月请求数为 q 时，C(q)=120+0.02q。1,000 次请求的可变成本为 20 元，总成本为 140 元；假设不变时，多一次请求增加 0.02 元，而平均成本为 140÷1,000=0.14 元。",
+          "“固定”表示在本例的月份和业务范围内不随请求数改变，不是永远不变，也不等于已经无法收回的沉没成本。扩容到新的服务器档位后，固定月费也可能提高。请求长度、模型、重试、存储和人工复核会改变单次成本，因此真实 AI 请求未必可以等量比较。分摊固定成本可以降低平均成本，这称为规模经济；软件复制便宜也不意味着算力、电力与冷却成本为零。"
         ]
       },
       {
-        "heading": "在相同工作量下比较计费规则",
+        "heading": "用相同请求量比较三种收费结果",
         "paragraphs": [
-          "同为每月 1,000 次请求，每客户订阅 20 CU：十客户收入 200，减去模型内成本余 60；两客户各做 500 次，收入仅 40，余额 −100。客户数不同于请求数；简化订阅下运营方承担用量变化风险，额度或阶梯会改变契约。",
-          "改为每次 0.05 CU，则 1,000 次收入 50、余额 −90。每次贡献 0.05−0.02=0.03 来覆盖固定成本，平衡量为 120/0.03=4,000 次/月，届时收入与成本均为 200。这是条件算术，不保证需求或预测；未计税费、获客、退款、融资与更广外部成本，余额不是完整利润。"
+          "假设每月均有 1,000 次请求，订阅费为每位客户每月 20 元。10 位客户共付 200 元，减去本例计入的 140 元成本，余额为 60 元；若只有两位客户，各发起 500 次请求，收入仅 40 元，余额为 −100 元。客户人数与总请求数要分开计算。按人订阅时，运营方承担用量变化的影响；使用额度或阶梯价格会改变这个收费规则。",
+          "若改为每次请求收费 0.05 元，1,000 次收入为 50 元，余额为 −90 元。每次收费减去可变成本，剩下 0.05−0.02=0.03 元来支付固定成本。价格与成本假设不变时，需要 120÷0.03=4,000 次请求，收入与本例成本才同为 200 元。这个收支平衡量不是需求预测；本例尚未计入税费、获客、退款、融资和外部成本，余额也不是完整利润。"
         ]
       },
       {
-        "heading": "平台连接参与者，网络效应改变有用程度",
+        "heading": "区分网络效应与规模经济",
         "paragraphs": [
-          "市场平台帮助买卖双方发现、匹配与交易。更多相关卖家可能增加买家选择，更多买家也可能吸引卖家，这是跨边网络效应；消息网络中新增可联系的人则可直接帮助已有用户。平台可能补贴一侧、向另一侧收费，某个入口零价不代表没人供资。",
-          "人数多并不自动改善结果，无关商品、欺诈、拥堵与卖家竞争会削弱甚至逆转收益。匹配质量、信任、互操作和多平台使用都重要。网络效应关乎参与的价值，规模经济关乎单位成本，两者不同；用户总数大本身不证明网络有价值或业务可持续。"
+          "交易平台帮助买卖双方发现商品、匹配需求并完成交易。更多相关卖家可能增加买家的选择，更多买家也可能吸引卖家；这种双方相互影响的情况称为跨边网络效应。通讯软件中，更多认识的人可以联系，也可能直接提高已有用户的使用价值。平台还可能补贴一方、向另一方收费，某个入口免费并不表示没人支付服务成本。",
+          "参与人数增加不一定带来更好体验。无关商品、欺诈、拥堵和卖家之间的竞争，都可能削弱或逆转网络效应。匹配质量、信任、互操作以及能否同时使用多个平台，也会影响结果。网络效应讨论的是参与带来的使用价值，规模经济讨论的是单位成本；单凭用户总数，不能判断两者或业务能否持续。"
         ]
       },
       {
-        "heading": "开放的权限与付费运行可以并存",
+        "heading": "开源许可与运行收费分别看",
         "paragraphs": [
-          "开源许可按条件授予使用、查看、修改与再分发软件等权限；代码公开可见本身不证明这些权利。例如 MIT 许可广泛允许复用，同时保留通知要求与担保限制；其他许可条件不同。这是概念区分，不是对特定组合或分发的法律意见。",
-          "代码、模型权重、训练或应用数据、托管服务是不同对象或关系，一份许可不自动覆盖其余。开放代码可促进复用、检查与生态，托管、集成、支持和运行仍消耗资源，也可以收费；免费托管层同样不自动给出源码或模型修改权。应合看实际任务、条款、成本与故障责任，不把“开放”“免费”或“AI”当完整价值判断。"
+          "开源许可在规定条件下授予软件使用、查看、修改和再分发等权利。代码公开可见，并不自动说明已经授予这些权利。比如 MIT 许可允许广泛复用，同时要求保留相关版权与许可声明，并包含无担保条款。不同许可的条件不同，需要查看适用于具体软件的文本。",
+          "代码、模型权重、训练或应用数据、托管服务分别适用各自的条款，一份许可不会自动覆盖其他对象。开放代码可以支持复用和检查，但托管、集成、支持与运行仍消耗资源，也可以收费。免费托管服务同样不会自动授予源码或权重修改权。比较服务时，需要结合任务效果、条款、成本和故障责任来判断。"
         ]
       }
     ],
@@ -226,44 +231,44 @@
       "nodes": [
         {
           "label": "成本",
-          "detail": "固定 120 + 1,000 × 0.02 = 140 CU/月"
+          "detail": "120 + 1,000 × 0.02 = 140 元/月"
         },
         {
           "label": "十客户订阅",
-          "detail": "10 × 20 = 200；余额 +60 CU/月"
+          "detail": "10 × 20 = 200；余额 +60 元/月"
         },
         {
           "label": "两客户订阅",
-          "detail": "2 × 20 = 40；余额 −100 CU/月"
+          "detail": "2 × 20 = 40；余额 −100 元/月"
         },
         {
           "label": "按量",
-          "detail": "1,000 × 0.05 = 50；余额 −90 CU/月"
+          "detail": "1,000 × 0.05 = 50；余额 −90 元/月"
         },
         {
-          "label": "条件平衡点",
+          "label": "本例收支平衡点",
           "detail": "假设不变时每月 4,000 次请求"
         }
       ],
-      "caption": "所有价格均为注明单位与月份的合成 CU。AI 运行是可计量工作，网络效应与开放许可另有各自机制。",
-      "alt": "虚构 AI 服务每月 1,000 次请求成本 140 CU；十客户订阅收入 200、两客户 40、按量 50，余额分别为 +60、−100、−90。平台反馈、不同对象条款和有条件的 4,000 次平衡量补全比较。"
+      "caption": "价格为虚构教学假设，金额以元计、账期为每月。三种收费方式对应相同的 1,000 次请求；余额只扣除了本例列出的成本。",
+      "alt": "虚构 AI 服务每月 1,000 次请求的成本为 140 元。10位客户订阅收入200元，2位客户订阅收入40元，按次收费收入50元；余额分别为60元、−100元、−90元。价格和成本假设不变时，4,000次请求达到本例收支平衡。另说明网络效应与代码、权重、数据和服务的不同许可。"
     },
     "walkthrough": [
       {
-        "title": "计算工作量",
-        "text": "一个月 1,000 次可比请求，成本 120 + 20 = 140 虚构 CU。"
+        "title": "计算成本",
+        "text": "一个月 1,000 次请求，成本为固定 120 元加可变 20 元，共 140 元。"
       },
       {
-        "title": "区分客户与请求",
-        "text": "十位订阅收入 200；两客户完成相同总工作量收入 40。"
+        "title": "计算订阅收入",
+        "text": "10 位客户共付 200 元；两位客户完成相同总请求量，只付 40 元。"
       },
       {
-        "title": "跟踪逐次贡献",
-        "text": "收入 0.05 减边际成本 0.02 余 0.03；模型内 4,000 次可覆盖固定 120。"
+        "title": "计算按次收费的平衡量",
+        "text": "每次收费减去可变成本后剩 0.03 元；在假设不变时，4,000 次可覆盖 120 元固定成本。"
       },
       {
-        "title": "检查周围系统",
-        "text": "参与是否改善有用程度？代码、权重、数据与服务分别适用什么条款？"
+        "title": "检查价格之外的条件",
+        "text": "平台参与是否提高使用价值？代码、模型权重、数据与托管服务各适用什么条款？"
       }
     ],
     "misconceptions": [
@@ -273,21 +278,21 @@
       },
       {
         "claim": "开源意味着免费托管，权重数据也有相同权利。",
-        "correction": "许可附着具体对象，运行成本与服务条款仍需分别理解。"
+        "correction": "代码、模型权重、数据与托管服务可能适用不同许可；运行成本和服务条款也要分别查看。"
       }
     ],
     "industry": {
-      "title": "技术工作与激励相连",
-      "body": "工程改变容量、质量与成本，商业规则分配付款和用量风险；相互作用影响运营方、用户、供应者及交易外的人。"
+      "title": "工程选择与收费规则共同影响成本",
+      "body": "工程决定容量、质量和资源消耗，收费规则影响谁付款、谁承担用量变化。判断时也要考虑用户、供应者和交易之外受到影响的人。"
     },
     "ai": {
-      "title": "模型调用便宜，不抹去周围工作",
-      "body": "推理、评估、重试、集成与人工复核都可能改变每个完成任务的成本。先比较等价有用结果及时期，再判断降价意味着什么。"
+      "title": "计算完成任务的全部相关费用",
+      "body": "推理、评估、重试、集成和人工复核，都可能影响完成一个任务的成本。比较模型降价时，应先确认任务效果、用量与计算时期是否相同。"
     },
     "takeaways": [
-      "比较价格前，注明时期、单位、任务质量与遗漏成本。",
-      "客户、工作量、逐次贡献与固定成本回收是不同数量。",
-      "网络效应与许可影响参与和权限，都不会消除运行成本。"
+      "比较价格时，说明单位、时间范围、任务效果和未计入的成本。",
+      "分别计算客户人数、请求量、每次可覆盖固定成本的金额与总余额。",
+      "网络效应影响使用价值，许可规定使用权限，运营仍需要资源。"
     ],
     "glossary": [
       {
@@ -299,21 +304,26 @@
         "definition": "增加一单位活动引起的总成本变化。"
       },
       {
-        "term": "逐次贡献",
-        "definition": "每单位收入减模型内可变成本后，用来覆盖固定成本的量。"
+        "term": "收支平衡点",
+        "definition": "收入与所计成本相等的业务量；取决于价格、单次成本和固定成本等假设。"
       },
       {
         "term": "网络效应",
-        "definition": "参与变化使网络对参与者的有用程度发生变化。"
+        "definition": "参与者增加或减少时，网络对已有用户的使用价值也随之改变。"
       },
       {
         "term": "开源许可",
         "definition": "授予规定软件复用、再分发权利并列明条件的条款。"
       }
     ],
-    "title": "技术产业怎样创造和获取价值"
+    "title": "软件与 AI 服务的成本和收入"
   },
   "current_context_ids": [
     "ai-adoption-and-value"
-  ]
+  ],
+  "original_title_zh": "技术产业怎样创造和获取价值",
+  "original_title_en": "How computing creates and captures value",
+  "poster_revision": "0.4.1",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

@@ -16,32 +16,36 @@
       "title": "Microsoft Learn — Retrieval-augmented generation",
       "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
       "supports": "RAG supplies source evidence and requires access and freshness controls.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 RAG 如何提供来源证据，以及访问权限和资料时效性控制的必要性。"
     },
     {
       "id": "s2",
       "title": "Microsoft Learn — Query-time ACL and RBAC enforcement",
       "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
       "supports": "Query-time caller identity, indexed permission metadata and update-freshness limits.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对查询时的调用者身份、索引中的权限元数据及更新延迟的限制。"
     },
     {
       "id": "s3",
       "title": "Microsoft Learn — Change and delete detection",
       "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
       "supports": "Deleting a source does not automatically delete a derived search document; configured deletion detection matters.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对删除原文件不会自动删除派生搜索文档，以及配置删除检测的重要性。"
     },
     {
       "id": "s4",
       "title": "IBM — What is a data contract?",
       "url": "https://www.ibm.com/think/topics/data-contract",
       "supports": "Producers and consumers agree on schema, semantics, quality and availability.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对数据提供方与使用方如何约定结构、含义、质量和可用性。"
     }
   ],
   "en": {
-    "title": "Why AI needs continuously governed data",
+    "title": "Data governance for AI",
     "dek": "Answers need current, permitted and traceable evidence.",
     "scenario": "A company changes a photo-sharing policy and revokes access to a client folder. An assistant that keeps returning old passages has a data-system problem even when the model can write clearly.",
     "sections": [
@@ -138,7 +142,7 @@
       }
     ],
     "industry": {
-      "title": "Governance has identifiable work owners",
+      "title": "Assign owners for data governance",
       "body": "Knowledge owners define meaning and revision rules; data teams maintain transformations; application teams enforce access; operations teams verify delay and failure behavior. These responsibilities remain even when an AI interface makes access look effortless."
     },
     "ai": {
@@ -178,21 +182,21 @@
     ]
   },
   "zh": {
-    "title": "AI 为什么需要持续治理的数据",
-    "dek": "回答需要最新、可用且可追溯的证据。",
+    "title": "AI 数据治理",
+    "dek": "回答需要现行有效、获准使用且可追溯的证据。",
     "scenario": "公司修改照片分享规定，并撤回客户目录的访问权。助手如果仍返回旧段落，即使模型很会写，也暴露了数据系统的维护与权限问题。",
     "sections": [
       {
         "heading": "检索增强把证据放入上下文，不会替代治理",
         "paragraphs": [
-          "检索增强生成（RAG）在回答时把选出的来源资料提供给生成模型。更新这些资料，可以改变应用提供的上下文，而不必重新训练模型。于是出处与新鲜度成为明确的设计问题：这次回答究竟使用了哪个政策、哪个修订号、哪一段内容？不能只问有没有接入一个知识库。",
-          "虚构的照片规定从 v1 改成 v2，仅把新版加入索引，并不能保证旧版不会再被找到。需要稳定的来源家族标识、修订号与当前生效版本规则。更新后仍引用 v1，即使文字流畅也没有满足实际需求。“当前”是相对于来源维护流程而言，不是所有情境下都正确的保证。"
+          "检索增强生成（RAG）在回答时把选出的来源资料提供给生成模型。更新这些资料，可以改变应用提供的上下文，而不必重新训练模型。于是出处与时效性成为明确的设计问题：这次回答究竟使用了哪个政策、哪个修订号、哪一段内容？不能只问有没有接入一个知识库。",
+          "虚构的照片规定从 v1 改成 v2，仅把新版加入索引，并不能保证旧版不会再被找到。需要同一文档各版本共用的标识、修订号与当前生效版本规则。更新后仍引用 v1，即使文字流畅也没有满足实际需求。“当前”是相对于来源维护流程而言，不是所有情境下都正确的保证。"
         ]
       },
       {
         "heading": "数据契约先把各方责任说清楚",
         "paragraphs": [
-          "数据契约约定生产者和使用者能期待什么，包括字段结构、标识含义、负责人、质量校验、更新要求与访问元数据。一串像日期的文字，可能采用了错误时区；缺失权限字段，也不能默认为公开。结构校验能发现一部分问题，但不等于业务含义已经全部正确。",
+          "数据契约约定数据提供方与使用方各自应提供和可以期待什么，包括字段结构、标识含义、负责人、质量校验、更新要求与访问元数据。一串像日期的文字，可能采用了错误时区；缺失权限字段，也不能默认为公开。结构校验能发现一部分问题，但不等于业务含义已经全部正确。",
           "教学政策记录必须带有来源标识、修订号、受众与删除状态。字段缺失或相互矛盾时，应按规则隔离或拒收，而不是猜一个值后默默建索引。要明确谁处理异常、下游怎样知道更新失败。契约本身改变时，也需要版本和兼容安排，否则一方的“小改动”可能使所有使用者误解。"
         ]
       },
@@ -200,18 +204,18 @@
         "heading": "权限是证据进入答案之前的独立门槛",
         "paragraphs": [
           "主题分类器可以决定请求走哪条路线，相关性分数可以排序，却都不赋予访问权限。应用需要可信的调用者身份和相应授权规则。无权访问、已经删除或被新版替代的资料，在进入提供给回答过程的检索结果之前就应被排除。只在提示词里要求模型不要泄露，不是等价的系统控制边界。",
-          "复制进索引的权限元数据可能在撤权后过时，需要说明变更怎样传播，无法确定新鲜度时又如何处理。命中缓存时也应核对当前用户权限和资料版本；为甲缓存的结果，不会自动对乙安全。中间步骤的标题、摘要或命中数量也可能暴露隐藏资料，不能只保护最终回答。"
+          "复制进索引的权限元数据可能在撤权后过时，需要说明变更怎样传播，无法确定时效性时又如何处理。命中缓存时也应核对当前用户权限和资料版本；为甲缓存的结果，不会自动对乙安全。中间步骤的标题、摘要或命中数量也可能暴露隐藏资料，不能只保护最终回答。"
         ]
       },
       {
         "heading": "删除要传播到派生表示与保留副本",
         "paragraphs": [
           "删除原始文件，不会自动清除提取切片、向量条目和缓存答案。来源标识与血缘关系让这些依赖可被定位。删除标记可以通知采集程序，失效与删除步骤则阻止下游继续提供旧证据。要在约定边界上实际检查，而不是看到来源已不见，就认定所有使用路径均已完成处理。",
-          "边界还需要明确范围和时间。索引、缓存、审计日志与备份可以采用不同保留与恢复策略；恢复备份不能悄悄复活已撤回资料。移除 RAG 来源，也不等于擦除模型权重中已经学到的知识，或撤销过去输出。这些是不同技术过程，不能承诺所有位置立即、绝对地消失。"
+          "边界还需要明确范围和时间。索引、缓存、审计日志与备份可以采用不同保留与恢复策略；恢复备份后，仍须执行已撤销的访问限制和已生效的删除规则。移除 RAG 来源，也不等于擦除模型权重中已经学到的知识，或撤销过去输出。这些是不同技术过程，不能承诺所有位置立即、绝对地消失。"
         ]
       },
       {
-        "heading": "新鲜度、成本与追踪能力需要运营选择",
+        "heading": "在数据时效性、成本与追溯能力之间作出取舍",
         "paragraphs": [
           "每次小改动都重新计算所有文档的嵌入，会消耗算力，也可能拖延可用时间。只更新变化来源可以减少工作，但依赖可靠变更检测。提供更多上下文也许改善覆盖，却会增加延迟、token 成本和暴露给回答过程的信息。应按任务定义有边界的策略，而不是默认资料越多越好。",
           "记录来源标识、修订号、检索条件与答案支持关系，同时尽量减少敏感日志。出错时，团队应能解释发生什么，并在更正后识别受影响答案。要按实际条件跟踪更新延迟和提供资料的行为；厂商功能发布或本图设计示意，都不能证明某个部署已经达到所宣称的治理要求。"
@@ -220,7 +224,7 @@
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "回答需要最新、可用且可追溯的证据。",
+      "title": "回答需要现行有效、获准使用且可追溯的证据。",
       "nodes": [
         {
           "label": "约定",
@@ -267,7 +271,7 @@
     "misconceptions": [
       {
         "claim": "删除来源文件，会删除所有派生或记忆副本。",
-        "correction": "索引、缓存、备份与模型已学权重具有不同生命周期机制。"
+        "correction": "索引、缓存、备份与模型权重的更新和删除机制各不相同。"
       },
       {
         "claim": "答案以前被取出过，缓存就可以安全返回。",
@@ -276,11 +280,11 @@
     ],
     "industry": {
       "title": "治理需要明确的工作负责人",
-      "body": "知识负责人定义含义与修订规则，数据团队维护转换，应用团队执行权限，运营团队验证延迟和失败行为。AI 界面让访问显得轻松，却没有消除这些责任。"
+      "body": "资料负责人定义含义与修订规则，数据团队维护转换，应用团队执行权限，运营团队验证延迟和失败行为。AI 界面让访问显得轻松，却没有消除这些责任。"
     },
     "ai": {
       "title": "助手能力增强，数据边界更重要",
-      "body": "接入更多来源，会使更正、撤权和出处追踪更有后果。新的产品控制应按有日期的范围、配置和实际行为核对，不能视为普遍保证。"
+      "body": "接入的来源越多，及时更正、撤销权限和追踪出处就越重要。产品新增的控制功能，应结合发布日期、适用范围、配置和实际行为核对，不能视为普遍保证。"
     },
     "takeaways": [
       "RAG 可以改变提供的证据，而不必重新训练权重。",
@@ -294,7 +298,7 @@
       },
       {
         "term": "数据契约",
-        "definition": "生产者与使用者对结构、含义、质量和可用性的约定。"
+        "definition": "数据提供方与使用方对结构、含义、质量和可用性的约定。"
       },
       {
         "term": "删除标记",
@@ -316,5 +320,11 @@
   },
   "current_context_ids": [
     "permission-aware-search"
-  ]
+  ],
+  "original_title_zh": "AI 为什么需要持续治理的数据",
+  "original_title_en": "Why AI needs continuously governed data",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

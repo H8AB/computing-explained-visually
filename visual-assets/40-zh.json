@@ -5,9 +5,13 @@
   "prompt_path": "visual-assets/prompts/40-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected exactly six directed weighted edges, 4/6 size, whole-graph input validation and error branch stopping before search, distinct unreachable/identity outputs, BFS 1/8 and Dijkstra 3/3, 729*9=6561 checks and 64 unit-weight family, tied objective-value comparison. Work counters 3/5 and 4/6 match real code. ZH A/B/D labeled valid dequeue order. Actual perf_counter_ns scope includes validation/search/reconstruction and excludes loading/printing. AI-proposed code enters contract and independent-oracle checks. No invented elapsed value or speed ranking.",
+  "review_notes": "Inspected exactly six directed weighted edges, 4/6 size, whole-graph input validation and error branch stopping before search, distinct unreachable/identity outputs, BFS 1/8 and Dijkstra 3/3, 729*9=6561 checks and 64 unit-weight family, tied objective-value comparison. Work counters 3/5 and 4/6 match real code. ZH A/B/D labeled valid dequeue order. Actual perf_counter_ns scope includes validation/search/reconstruction and excludes loading/printing. AI-proposed code enters contract and independent-oracle checks. No invented elapsed value or speed ranking. Title/language review: 副标题改为“检查输入 → 执行搜索 → 独立核对 → 实际计时”。把图下“整数教学成本单位”改为“整数边权（教学示例）”；把“独立核对（不依赖实现）”改为“独立核对（不重复使用被测算法）”；把工作量标签中的“有效弹出／检查出边”改为“有效取出节点／检查的出边”。保留所有六条有向边、4节点/6边、BFS1跳成本8及3/5、Dijkstra3跳成本3及4/6、不可达与零距离、输入拒绝、729×9=6561、64单位权图、独立枚举及实际计时范围，不加固定毫秒或性能优胜声明。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Checked both graph routes, hops/costs, 3/5 and4/6 counts, 6561 checks and actual timing scope; corrected the generated Chinese work-counter label to name both counts explicitly.",
   "correction_prompt_path": "visual-assets/prompts/40-zh-correction.txt",
   "sha256": "e22289d1b281759ce7cc3a959e059b1706515910269caf177600c8f68d062aca",
   "reviewed_at": "2026-12-06",
-  "review_id": "season-04-2026-12-06"
+  "review_id": "season-04-2026-12-06",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/40-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07",
+  "title_language_correction_prompt_path": "visual-assets/prompts/40-zh-title-language-correction-2026-12-06.txt"
 }

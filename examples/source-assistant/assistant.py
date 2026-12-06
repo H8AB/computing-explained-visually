@@ -89,7 +89,7 @@ class Assistant:
         topic = self.router.predict(question)
         found = self.search(question, principal, language, topic) if topic else []
         if not found:
-            refusal = 'No supported answer.' if language == 'en' else '没有有据可答的内容。'
+            refusal = 'No supported answer.' if language == 'en' else '没有找到可支持回答的资料。'
             return Result(topic or 'unknown', refusal, '', [])
         chosen = found[0]
         return Result(topic, chosen[language]['quote'], chosen['id'], [d['id'] for d in found])

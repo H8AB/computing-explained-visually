@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/22-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Chinese localization inspected. Commit precedes deliberatelylostresponse; samekey/samepayload returnsHTTP200order-1,count1;409forpayloadmismatch,keynotidentity,memoryonly/noexactlyonce limits retained. Serverresponsearrows returntoclient."
+  "review_notes": "Chinese localization inspected. Commit precedes deliberatelylostresponse; samekey/samepayload returnsHTTP200order-1,count1;409forpayloadmismatch,keynotidentity,memoryonly/noexactlyonce limits retained. Serverresponsearrows returntoclient. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Loopback127.0.0.1 POST/orders Idempotency-Keydemo-001; firstcommittedorder-1 responseclosed(defaultdisconnectnotobservedtimeout); Optionalactualtimeout serverdelay0.15s/clienttimeout0.03s; measuredelapsedseparate; Samekey+samepayload→HTTP200sameordercount1; changedpayload→409; in-memoryreceipts/lock/concurrency/restartlimits retained",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/22-zh-title-language-2026-12-06.txt"
 }

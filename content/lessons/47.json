@@ -17,50 +17,55 @@
       "title": "OWASP — Authorization Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
       "supports": "Deny by default, object/action access control and checking permission on each request.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对默认拒绝、针对对象和动作的访问控制，以及逐次请求的权限检查。"
     },
     {
       "id": "s2",
       "title": "OWASP — Logging Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
       "supports": "Useful decision fields, data exclusion/redaction, output handling and log protection/retention.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对有用的日志字段、敏感数据省略与脱敏，以及日志的访问和保存要求。"
     },
     {
       "id": "s3",
       "title": "OWASP — Vulnerable Dependency Management Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
       "supports": "Direct/transitive dependency responsibilities and limits of detection and fixed recipes.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对直接与间接依赖的维护责任，以及检测和固定处理方案的局限。"
     },
     {
       "id": "s4",
       "title": "Python standard library — tempfile",
       "url": "https://docs.python.org/3/library/tempfile.html",
       "supports": "TemporaryDirectory creates a bounded temporary workspace with context-manager cleanup.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对 TemporaryDirectory 的创建、上下文管理和临时目录清理。"
     },
     {
       "id": "s5",
       "title": "Python standard library — hashlib",
       "url": "https://docs.python.org/3/library/hashlib.html",
       "supports": "SHA-256 comparison of byte content relative to a trusted reference; fixture-specific restoration logic is in repository code.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对以可信摘要比较文件字节的含义；具体恢复过程由仓库中的示例代码实现。"
     }
   ],
   "en": {
-    "dek": "A small, closed fixture lets permission decisions, omitted log values and restored data be inspected without touching a real account.",
-    "scenario": "A support workflow appears safe because it shows a lock and says a backup exists. What evidence would make those claims useful? The local example checks who can read O15, what enters a log and whether known synthetic bytes can actually be recovered.",
+    "dek": "Check who can read an order, what a log stores and whether a backup can actually be restored.",
+    "scenario": "A local example uses fictional orders and preset identities to check access decisions, logged fields and restored file contents. It runs allowed, denied and tampered-backup cases inside a temporary directory.",
     "sections": [
       {
-        "heading": "Close the environment and name the reviewed dependencies",
+        "heading": "Use a controlled local environment and review its dependencies",
         "paragraphs": [
           "The runnable asset is examples/security-check/check.py. It uses synthetic order O15, mock contact/token values and a TemporaryDirectory that it creates and removes itself. No network, package installation, model request or real-user file inspection occurs. These conditions make the demonstration reproducible and keep its evidence narrow. It is a teaching fixture, not a scanner that discovers whether a computer or organization is secure.",
           "dependencies.json lists four runtime modules—hashlib, json, pathlib and tempfile—with purposes and an empty third-party list. A check rejects a different list. This is an explicit review of declared inputs, not automated proof that every imported module has trustworthy provenance or no vulnerability. Real review also needs interpreter and package versions, transitive dependencies, maintainers, source integrity, advisories and a response plan. Standard-library-only software still relies on its interpreter and operating system being maintained."
         ]
       },
       {
-        "heading": "Make object, action, identity and role meet at one gate",
+        "heading": "Check identity, action and order ownership together",
         "paragraphs": [
           "O15 belongs to C1. The policy allows action read only when the trusted principal has role customer and its ID matches the owner. The allowed result contains only order_id and status, omitting the contact and token fields stored in the synthetic record. C2 cannot read it; analyst A1 cannot read it; even C1 with the analyst role is denied. Export is denied for everyone in this policy.",
           "The principal is supplied by a trusted test harness, not accepted as a browser claim. That illustrates authorization without implementing authentication. Denial raises PermissionError with the stable message forbidden. Unknown resources are denied too, so an unauthorized caller does not receive a distinct existence signal. In the poster, an AI assistant proposes the action, while policy outside it enforces the same boundary. No model runs in this script; a generated intention cannot manufacture a trusted identity."
@@ -74,14 +79,14 @@
         ]
       },
       {
-        "heading": "Restore known bytes into a new file and check their meaning",
+        "heading": "Restore to a new file and check its contents",
         "paragraphs": [
           "Inside the temporary directory, the program writes known synthetic JSON. It independently retains the expected SHA-256 digest in memory, then creates a backup file and damages the working copy. Restore reads the backup, compares its bytes with that trusted reference and writes a new restore target only after a match. It parses the JSON; the tests compare both exact restored bytes and record meaning, including O15’s shipped state.",
           "The damaged working file is retained rather than overwritten. An existing backup or restore path raises FileExistsError. If backup bytes change, restore raises ValueError, backup integrity mismatch, before creating a target. Other I/O and malformed-data errors propagate instead of becoming a success message. This sequence separates “a copy was made” from “the intended data can be read back,” and provides an observable rejection case rather than only a happy-path screenshot."
         ]
       },
       {
-        "heading": "State what the checks establish and what they leave open",
+        "heading": "State exactly what the tests cover",
         "paragraphs": [
           "Seven tests cover the owner read and minimum fields, wrong owner/role and export denial, unknown-resource denial, mock-value omission, byte-and-record restoration, tamper rejection and dependency-list changes. Temporary paths keep the run independent of user files. Passing them gives repeatable evidence about these selected contracts; it does not cover every input, timing, filesystem failure, authentication system or deployment environment.",
           "A matching digest depends on a trustworthy reference. An attacker replacing both backup and reference can make altered bytes match, so this comparison is not origin authentication. One copy in the same temporary directory also does not demonstrate independent storage, encryption/key recovery, retention, crash consistency or a recovery-time objective. Operational recovery needs those requirements and repeated restoration checks. Combining independent controls makes claims inspectable without turning a finite local test into a certificate of complete security."
@@ -113,8 +118,8 @@
           "detail": "Changed backup produces mismatch and no restore target"
         }
       ],
-      "caption": "The fixture supplies trusted principal inputs; it does not implement login. AI is an action scenario, and checksum comparison requires an independent trusted reference.",
-      "alt": "A closed synthetic fixture reviews four runtime dependencies, independently checks owner/action/role, stores redacted logs, and restores a good backup to a new file. A changed backup is rejected before target creation. No network, login or model is executed."
+      "caption": "The example supplies preset identities; it does not implement login. The AI illustration shows a possible request, not a model run. Digest comparison requires a separately trusted reference.",
+      "alt": "A controlled local example reviews four runtime dependencies, checks order ownership, action and role, stores redacted logs, and restores a good backup to a new file. A changed backup is rejected before target creation. It runs no network request, login system or model."
     },
     "walkthrough": [
       {
@@ -155,7 +160,7 @@
     "takeaways": [
       "Review declared dependencies while keeping runtime and provenance limits visible.",
       "Test permission denials and the actual serialized log, not only function names.",
-      "Recover known data and reject altered backups before making broader resilience claims."
+      "Verify restored content and tamper rejection, then state which failures remain untested."
     ],
     "glossary": [
       {
@@ -179,51 +184,51 @@
         "definition": "Reading recovered data and verifying it against the intended result."
       }
     ],
-    "title": "Checking a design in a closed teaching environment"
+    "title": "Access checks and backup restoration"
   },
   "zh": {
-    "dek": "封闭样例让权限决定、日志省略与真实恢复都可检查，不接触真实账号。",
-    "scenario": "支持流程画了挂锁，也说“已有备份”，还需要什么证据？本地样例检查谁能读取 O15、什么进入日志，以及已知的合成字节能否真正恢复。",
+    "dek": "用虚构订单核对访问权限、日志内容和备份恢复结果；整个示例只处理自行创建的临时文件。",
+    "scenario": "订单 O15 允许谁读取？日志究竟保存了什么？备份能否恢复出正确内容？完整本地示例预设了测试身份，分别运行允许、拒绝、脱敏、恢复和篡改后的失败案例。",
     "sections": [
       {
-        "heading": "封闭环境，列清审查过的依赖",
+        "heading": "使用临时环境，明确程序依赖",
         "paragraphs": [
-          "examples/security-check/check.py 使用合成 O15、虚构联系资料与令牌，并在自行创建的 TemporaryDirectory 内处理文件，结束即移除。不联网、不安装、不请求模型、不查看用户文件。它是范围有限、可复现的教学夹具，不是电脑或组织安全扫描器。",
-          "dependencies.json 列出 hashlib、json、pathlib、tempfile 四个运行模块及用途，第三方列表为空，检查拒绝不同列表。这是核对声明输入，不是证明导入来源可信或没有漏洞。真实审查还需版本、间接依赖、维护者、来源完整性、公告及响应计划；只用标准库仍依赖解释器与操作系统维护。"
+          "examples/security-check/check.py 使用虚构订单 O15、示例邮箱与令牌。文件只写入程序自己创建的 TemporaryDirectory，结束时清理该临时目录。程序不联网、不安装包、不调用模型，也不查看个人文件。受控的测试数据与环境合称测试夹具，便于复现这里列出的行为。",
+          "dependencies.json 列出 hashlib、json、pathlib、tempfile 四个标准库模块及用途，第三方包列表为空。检查会拒绝与这份声明不同的列表，但不会自动扫描漏洞或证明模块来源可信。真实依赖审查还要考虑版本、间接依赖、维护者、文件来源、安全公告和更新安排；解释器与操作系统仍需维护。"
         ]
       },
       {
-        "heading": "让对象、动作、身份与角色相遇于同一关卡",
+        "heading": "逐次核对身份、动作与订单所有者",
         "paragraphs": [
-          "O15 属于 C1；只有角色为 customer、编号匹配所有者且动作是 read 才允许。结果仅有 order_id 和 status，省略记录里的联系与令牌字段。C2、分析员 A1，以及角色改成分析员的 C1 都不能读；所有人都不能 export。",
-          "身份来自可信测试装置，不接受浏览器自述，演示授权而未实现认证。拒绝抛出 PermissionError，固定消息 forbidden；未知对象也同样拒绝，避免向未授权者泄露存在性差异。主图的 AI 助手只是拟议动作情境，独立策略仍执行权限；脚本不运行模型，生成意图不能制造可信身份。"
+          "O15 属于 C1。只有身份角色为 customer（顾客）、编号匹配订单所有者，并且动作是 read（读取）时才允许访问。返回结果只含 order_id 和 status，不含邮箱或令牌。C2、分析员 A1，以及角色改成分析员的 C1 都被拒绝；本例不允许任何身份执行 export（导出）。",
+          "身份由示例预先设定，并非接受浏览器自行声明的身份，因此这里演示授权，没有实现登录认证。被拒绝时抛出 PermissionError，消息为 forbidden。无权限与订单不存在时都返回相同结果，不让调用者据此区分订单是否存在。主图中的 AI 助手只表示可能发起请求的一方；脚本没有调用模型，实际权限由独立规则决定。"
         ]
       },
       {
-        "heading": "保留有用日志，避免复制敏感来源",
+        "heading": "检查日志实际保存的字段",
         "paragraphs": [
-          "日志函数用允许字段构造事件，保留行为者、动作、对象与结果，邮箱和令牌改为 [REDACTED]，不复制传入值。演示打印一条允许事件，同一结构也能表示拒绝。测试检查序列化结果里两种虚构原值均不存在，并核对字段集合，而不是相信函数名字叫“脱敏”。",
-          "函数不接受任意消息，也不识别其他字符串中隐藏的秘密；身份与对象是受控夹具编号。生产还要为所有日志路径定义字段、编码、访问和留存，包括错误及基础设施日志。省略减少复制暴露而保留决策证据，不证明日志无害或没有发生事故。"
+          "日志函数按允许列表保留行为者、动作、对象与结果，把邮箱和令牌写成 [REDACTED]（已隐藏），不复制传入的原值。演示输出一条允许事件，相同结构也可记录拒绝。测试会检查实际序列化日志中是否含有两种示例原值，并核对字段集合，检查的是结果而非函数名称。",
+          "这个函数只处理预先规定的字段，不会自动识别其他字符串里的敏感信息；行为者与订单编号也是受控测试值。生产系统还需为应用、错误处理和基础设施日志规定字段、输出编码、访问权限及保存期限。脱敏能减少敏感值被复制的机会，不能由此推断日志完全无害或系统没有发生事故。"
         ]
       },
       {
-        "heading": "恢复到新文件，并检查字节与意义",
+        "heading": "恢复到新文件，再核对完整内容",
         "paragraphs": [
-          "程序在临时目录写入已知 JSON，内存独立保留预期 SHA-256 摘要，再创建备份并损坏工作副本。恢复先读取备份、相对可信参照比较，只有匹配后才创建全新目标并解析 JSON；测试同时核对精确字节与 O15 shipped 等记录意义。",
-          "损坏副本保留，不覆盖；已有备份或恢复路径报 FileExistsError。备份被改时，在创建目标之前报 ValueError：backup integrity mismatch；其他 I/O 或格式错误向外报告，不转成成功。这区别了“复制过文件”和“能读回所需资料”，也提供实际拒绝证据。"
+          "程序先在临时目录写入已知 JSON，并把预期 SHA-256 摘要单独留在内存中，然后创建备份并损坏工作副本。恢复时读取备份，与这个可信摘要比较；匹配后才创建全新恢复文件并解析 JSON。测试既比较恢复文件的字节，也核对其中的 O15 状态仍为 shipped。",
+          "损坏的工作副本保留，已有备份或恢复文件也不会被覆盖：新建路径已存在时会抛出 FileExistsError。如果备份被改动，摘要不匹配，在创建恢复文件前就抛出 ValueError，消息为 backup integrity mismatch。其他 I/O 或格式错误也会报告，不会显示为成功。这比只检查“备份文件存在”多验证了实际内容能否读回。"
         ]
       },
       {
-        "heading": "说明检查证明什么，又留下什么",
+        "heading": "明确测试覆盖的范围",
         "paragraphs": [
-          "七项测试覆盖所有者读取及最少字段、错误所有者/角色与导出拒绝、未知对象、虚构值省略、字节与记录恢复、篡改及依赖改变。临时路径使其不依赖用户文件。通过只是对选定契约的重复证据，不覆盖所有输入、时序、文件系统故障、认证或部署环境。",
-          "摘要依赖可信参照；攻击者若同时改备份与参照，仍可匹配，不能认证来源。同一临时目录的副本也没证明独立存储、加密密钥恢复、留存、断电一致性或恢复时限。运行系统需另行要求并重复恢复验证；独立控制使主张可查，不把有限测试变成全面安全认证。"
+          "七项测试覆盖所有者读取、最少返回字段、错误身份或角色、导出拒绝、未知订单、日志脱敏、文件与记录恢复、备份篡改以及依赖清单改变。临时目录让检查不依赖个人文件。通过这些案例只能说明列出的要求在本次检查中成立，没有覆盖所有输入、执行时序、文件系统故障、认证方式或部署环境。",
+          "摘要比较依赖一个可信的预期值。若攻击者同时更改备份和参照，仍可能得到匹配，因此它不证明文件来自谁。同一临时目录中的一份备份也没有演示异地存储、备份加密与密钥恢复、保存期限、断电后的写入一致性或规定时间内恢复。真实恢复方案还需逐项定义这些要求，再用实际恢复结果核对。"
         ]
       }
     ],
     "diagram": {
       "kind": "comparison",
-      "title": "权限与恢复都需要实际拒绝案例",
+      "title": "核对权限决定、日志与恢复文件",
       "nodes": [
         {
           "label": "审查",
@@ -246,8 +251,8 @@
           "detail": "备份改变导致不匹配，不创建目标"
         }
       ],
-      "caption": "夹具提供可信身份输入，没有实现登录。AI 只是动作情境，摘要比较依赖独立可信参照。",
-      "alt": "封闭合成样例审查四个运行依赖，独立检查所有者、动作与角色，记录脱敏日志，并将合格备份恢复到新文件；篡改备份在创建目标前被拒绝。不联网、不执行登录或模型。"
+      "caption": "示例预设身份来演示权限检查，没有实现登录认证，也没有调用模型。恢复前用单独保存的可信摘要核对备份。",
+      "alt": "本地虚构订单分别核对依赖、所有者、动作和角色。C1可读取O15，C2和分析员被拒绝；日志隐藏邮箱与令牌，备份经可信摘要核对后恢复到新文件，被改动的备份则被拒绝。"
     },
     "walkthrough": [
       {
@@ -256,7 +261,7 @@
       },
       {
         "title": "尝试拒绝案例",
-        "text": "C2、分析员 A1、C1 导出均为 forbidden；未知对象不单独揭示存在性。"
+        "text": "C2、分析员 A1 和 C1 导出均收到 forbidden；不存在的订单也返回相同拒绝结果。"
       },
       {
         "title": "检查存储字段",
@@ -278,26 +283,26 @@
       }
     ],
     "industry": {
-      "title": "证据要指向具体性质",
-      "body": "安全与恢复工作需要明确允许/拒绝案例、受约束的有用日志和实际恢复结果；清单应导向可观察证据及可见缺口。"
+      "title": "每项安全检查都对应一个具体结果",
+      "body": "访问检查要看到允许与拒绝结果，日志检查要查看实际字段，恢复检查要读回正确内容。清单中的每一项都应有可观察的结果，并注明尚未覆盖的情况。"
     },
     "ai": {
-      "title": "模型提议，独立边界决定",
-      "body": "代理提议仍服从对象与动作策略，流畅推理不能改变可信身份、返回字段或恢复参照。"
+      "title": "AI 请求仍由独立规则检查",
+      "body": "模型提出的读取请求不会改变预设身份、允许返回的字段或恢复用的可信摘要。谁能对哪条订单做什么，仍由程序中的权限规则决定。"
     },
     "takeaways": [
-      "审查声明依赖，同时保留运行时与来源边界。",
-      "检查拒绝行为和实际日志结果，不只相信函数名字。",
-      "实际恢复已知资料并拒绝篡改后，再评估更广韧性。"
+      "核对声明的依赖，同时考虑解释器、操作系统和文件来源。",
+      "实际运行拒绝案例，并查看保存下来的日志字段。",
+      "读回备份内容、核对改动检测，再说明真实部署还有哪些故障未验证。"
     ],
     "glossary": [
       {
         "term": "测试夹具",
-        "definition": "用于观察既定行为的受控资料与环境。"
+        "definition": "为重复检查某种行为准备的受控数据与运行环境。"
       },
       {
-        "term": "主体",
-        "definition": "被评估动作所代表的身份及属性。"
+        "term": "访问主体",
+        "definition": "执行某项操作时代表的身份，以及角色等相关属性。"
       },
       {
         "term": "允许列表",
@@ -305,16 +310,21 @@
       },
       {
         "term": "可信参照",
-        "definition": "来源与保护独立于被核对对象的预期信息。"
+        "definition": "核对对象之外另行保存且可信的预期信息，例如单独保管的摘要。"
       },
       {
         "term": "恢复检查",
         "definition": "读出恢复资料，并对照预期结果验证。"
       }
     ],
-    "title": "在封闭样例中检查安全设计"
+    "title": "权限检查与备份恢复"
   },
   "current_context_ids": [
     "external-action-policy"
-  ]
+  ],
+  "original_title_zh": "在封闭样例中检查安全设计",
+  "original_title_en": "Checking a design in a closed teaching environment",
+  "poster_revision": "0.4.1",
+  "title_language_review_id": "title-language-2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

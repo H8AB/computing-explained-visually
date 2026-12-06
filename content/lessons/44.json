@@ -16,37 +16,41 @@
       "title": "Google SRE — Testing for Reliability",
       "url": "https://sre.google/sre-book/testing-reliability/",
       "supports": "Unit versus integration testing, configuration testing and limits of passing tests.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对单元测试与集成测试的区别、配置测试，以及测试通过所能证明的范围。"
     },
     {
       "id": "s2",
       "title": "Google SRE — Release Engineering",
       "url": "https://sre.google/sre-book/release-engineering/",
       "supports": "Known source/build inputs, traceable release artifacts and configuration compatibility; organizational example rather than universal implementation.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对已知源码与构建输入、可追溯的发布产物及配置兼容性；书中流程是组织实践示例，并非唯一实现。"
     },
     {
       "id": "s3",
       "title": "pip — Repeatable Installs",
       "url": "https://pip.pypa.io/en/stable/topics/repeatable-installs/",
       "supports": "Pinning direct and transitive dependencies, distribution hashes and platform-specific build boundaries.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对直接与间接依赖的版本固定、分发文件哈希，以及不同平台对构建结果的影响。"
     },
     {
       "id": "s4",
       "title": "GitHub Docs — Using secrets in GitHub Actions",
       "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
       "supports": "Keep secret values separate from repository source and avoid disclosing them through workflow logs.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对秘密值应与仓库源码分开保存，以及工作流日志应避免泄露秘密。"
     }
   ],
   "en": {
-    "title": "Changing software reliably",
-    "dek": "Module boundaries, tests, configuration and a traceable artifact turn a patch into reviewable evidence.",
+    "title": "Software testing and continuous integration",
+    "dek": "Clear module boundaries, tests, configuration and a traceable package provide evidence for reviewing a software change.",
     "scenario": "A shop wants an order label changed from “Shipped” to “With carrier.” The parcel’s stored shipped fact must stay the same. A small presentation change becomes a complete example of controlled software modification.",
     "sections": [
       {
-        "heading": "Make the promised behavior smaller than the whole program",
+        "heading": "Define module responsibilities and their contracts",
         "paragraphs": [
           "A module groups related responsibilities behind an interface. For the coming local service, keep the order fact and presentation rule distinguishable: status=shipped is a domain fact; the release chooses its display label. HTTP parsing and response encoding belong at the transport boundary. Loading fictional order data or release configuration is another responsibility. A boundary is useful when callers can rely on a clear contract without knowing the internals.",
           "Write the intended change explicitly: v1 displays Shipped, v2 displays With carrier, while the order identifier, shipped status and updated_at remain unchanged. Reject unknown release selections instead of silently mixing versions. Avoid scattering the label through handlers and tests: several hardcoded copies can disagree. Small modules help local reasoning; splitting everything into many files or network services introduces coordination cost rather than automatically improving design. The contract includes failures and preserved facts, not only successful output."
@@ -56,14 +60,14 @@
         "heading": "Unit tests and integration tests answer different questions",
         "paragraphs": [
           "A unit test isolates a small rule: given status shipped and release v2, the selected label must be With carrier; unknown releases must fail. Controlled substitutes can make dependencies predictable. They also risk reproducing the same wrong assumption as the implementation. A label function passing with a mock does not prove that the real request handler selects that release or encodes a valid response.",
-          "An integration test exercises connected components. Lesson45’s example sends real loopback requests to /health and /orders/O15. It checks the selected release and the unchanged order fact alongside its version-specific label, and checks missing routes. A health response alone can pass while business behavior fails. Keep failure cases as first-class evidence. Passing tests cover chosen cases; coverage percentages or a green CI mark cannot prove all future inputs and environments correct. A real boundary can expose a string-versus-integer mismatch that two mutually consistent substitutes would hide."
+          "An integration test exercises connected components. Lesson 45’s example sends real loopback requests to /health and /orders/O15. It checks the selected release and the unchanged order fact alongside its version-specific label, and checks missing routes. A health response alone can pass while business behavior fails. Keep failure cases as first-class evidence. Passing tests cover chosen cases; coverage percentages or a green CI mark cannot prove all future inputs and environments correct. A real boundary can expose a string-versus-integer mismatch that two mutually consistent substitutes would hide."
         ]
       },
       {
-        "heading": "CI repeats checks for a particular revision",
+        "heading": "CI repeats checks for a particular source revision",
         "paragraphs": [
           "Continuous integration runs declared checks when changes are integrated or proposed. A clean checkout avoids accidentally relying on an untracked file from a developer’s machine. Record the chosen source revision, runtime and test command. Tests should fail the job when behavior is wrong; a workflow that ignores errors can turn a green mark into misleading evidence. Running checks locally remains useful for diagnosing failures.",
-          "The release should identify the exact artifact that was checked. Package source files and required data, record a manifest and digests, test the package in a fresh location, and promote that same package rather than rebuilding unknown bytes after approval. A digest detects a change relative to a trusted reference; it is not a publisher signature. In the coming teaching service, the bundle does not capture Python, the operating system or host configuration. A source revision identifies history; a digest identifies package bytes. Changed build parameters or bundled data can alter the artifact at the same revision. Its manifest records file hashes and minimum Python; binding a source revision is a further delivery-integration step, not something that packaging function currently performs."
+          "The release should identify the exact artifact that was checked. Package source files and required data, record a manifest and digests, test the package in a fresh location, and release that same package rather than rebuilding it with potentially different contents after approval. A digest detects a change relative to a trusted reference; it is not a publisher signature. In the coming teaching service, the bundle does not capture Python, the operating system or host configuration. A source revision identifies history; a digest identifies package bytes. Changed build parameters or bundled data can alter the artifact at the same revision. Its manifest records file hashes and minimum Python; binding a source revision is a further delivery-integration step, not something that packaging function currently performs."
         ]
       },
       {
@@ -83,7 +87,7 @@
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "Changing software reliably",
+      "title": "The checks behind a label change",
       "nodes": [
         {
           "label": "Contract",
@@ -99,7 +103,7 @@
         },
         {
           "label": "Artifact",
-          "detail": "Known revision and inputs; identify and test the package"
+          "detail": "Known source revision and inputs; identify and test the package"
         },
         {
           "label": "Delivery",
@@ -123,7 +127,7 @@
         "text": "Record source revision and file digests; do not confuse a hash with a signature."
       },
       {
-        "title": "Deliver coherently",
+        "title": "Release the checked package",
         "text": "Carry compatible configuration and verify actual behavior; rollback cannot undo a shipment."
       }
     ],
@@ -147,7 +151,7 @@
     },
     "takeaways": [
       "Define the intended change and preserved facts.",
-      "Use unit and integration evidence for their different scopes.",
+      "Use unit tests for individual rules and integration tests for connected components.",
       "Track runtime, configuration, dependencies and the exact artifact."
     ],
     "glossary": [
@@ -178,73 +182,73 @@
     ]
   },
   "zh": {
-    "title": "软件怎样稳定地被修改",
-    "dek": "模块边界、测试、配置与可追溯产物，把一次修改变成可审查的证据。",
-    "scenario": "商店想把订单文案从“Shipped”改成“With carrier”，包裹已发货的事实应保持不变。看似微小的呈现修改，也需要完整、受控的软件变更过程。",
+    "title": "软件测试与持续集成",
+    "dek": "明确模块职责，结合测试、配置与可追溯的构建包，为审查软件修改提供依据。",
+    "scenario": "商店想把订单文案从“Shipped”改成“With carrier”，包裹已发货的事实应保持不变。即使只是修改显示文案，也需要明确哪些行为可以改变，哪些事实必须保留。",
     "sections": [
       {
-        "heading": "把承诺的行为从整团程序中分出来",
+        "heading": "明确模块职责与接口契约",
         "paragraphs": [
-          "模块把相关职责放在接口之后。下一课本地服务中，status=shipped是领域事实，发布版本选择显示文案；HTTP解析与响应编码属于传输边界，读取虚构订单和版本配置又是其他职责。调用者能依赖契约而不必理解全部内部实现，边界才有价值。",
-          "先写清修改：v1显示Shipped，v2显示With carrier，而订单标识、shipped状态和updated_at不变。未知版本应拒绝，不能混搭。避免把文案复制散落在处理器与测试中，多个硬编码副本可能不一致。小模块便于局部推理，但拆成大量文件或网络服务也会增加协调成本，并非越碎越好。契约既说明成功输出，也包括失败方式和哪些事实不能改变。先定义这些约束，才能判断一次重构只是替换内部实现，还是已经改变外部调用者的预期。"
+          "模块通过接口提供一组相关功能。接口契约说明调用者可以依赖的行为，使调用者不必了解全部内部实现。下一课的本地服务将职责分开：status=shipped 记录订单已发货这一业务事实，发布版本决定显示文案；HTTP 请求解析与响应编码负责网络交互，读取虚构订单数据和版本配置则是另外的职责。边界是否有用，取决于这些职责及其交互是否清楚。",
+          "先写清修改：v1 显示 Shipped，v2 显示 With carrier，而订单标识、shipped 状态和 updated_at 不变。应明确拒绝未知版本，避免意外混用不同版本的规则。避免把文案复制散落在处理器与测试中，多个硬编码副本可能不一致。小模块便于局部推理，但拆成大量文件或网络服务也会增加协调成本，并非越碎越好。接口契约既说明成功时的输出，也包括失败方式和必须保留的事实。先定义这些约束，才能判断一次重构只是替换内部实现，还是已经改变外部调用者的预期。"
         ]
       },
       {
         "heading": "单元测试与集成测试回答不同问题",
         "paragraphs": [
-          "单元测试隔离一个小规则：给定shipped和v2，文案应为With carrier；未知版本应失败。替身能固定依赖，也可能复制实现的错误假设。文案函数在替身下通过，不能证明真实请求处理器选对版本或编码出有效响应。",
-          "集成测试检查连起来的组件。第45课向/health和/orders/O15发送实际回环HTTP请求，同时核对版本、未变的订单事实与随版本改变的文案，还检查不存在路由。健康检查可能成功而业务行为仍错。失败输入同样重要；测试只覆盖选定情况，覆盖率或CI绿勾不证明未来所有输入与环境都正确。真实连接会暴露接口不一致，例如一层返回字符串而另一层期待整数。只把两端都替换为同一套假设的替身，很可能让这种不一致在检查中消失。"
+          "单元测试隔离一个小规则：给定 shipped 和 v2，文案应为 With carrier；未知版本应失败。替身能固定依赖，也可能复制实现的错误假设。文案函数在使用测试替身时通过检查，不能证明真实请求处理器选对版本或编码出有效响应。",
+          "集成测试检查连起来的组件。第 45 课的示例向 /health 和 /orders/O15 发送实际的本机回环 HTTP 请求，同时核对版本、未变的订单事实与随版本改变的文案，还检查请求不存在的路由时如何响应。健康检查可能成功而业务行为仍错。失败输入同样重要；测试只覆盖选定情况，测试覆盖率或 CI 的通过标记，不能证明程序在未来所有输入与环境中都正确。真实连接会暴露接口不一致，例如一层返回字符串而另一层期待整数。只把两端都替换为同一套假设的替身，很可能让这种不一致在检查中消失。"
         ]
       },
       {
-        "heading": "CI为一个确定修订重复检查",
+        "heading": "CI 针对同一源码版本重复运行检查",
         "paragraphs": [
-          "持续集成在提出或集成变更时运行声明的检查。干净检出避免依赖开发者机器上未跟踪的文件；要记录源修订、运行时与测试命令。行为错误必须让任务失败，忽略错误的流程会产生误导绿勾；本地检查仍有助定位故障。",
-          "发布应标识真正检查过的产物：打包代码与所需数据，记录清单和摘要，在新位置测试，再提升同一个包，避免批准后重建未知字节。摘要只能相对可信参考识别改变，不是发布者签名。下一课教学包也没有封装Python、操作系统或主机配置，不能据此声称整个环境可复制。提交号标识源码历史，产物摘要标识这次包的字节，它们不是同一个东西；构建参数或所带数据改变时，同一源修订也可能产生不同包。教学包清单记录文件摘要与最低Python版本；绑定源修订是后续交付集成步骤，当前打包函数尚未执行。"
+          "持续集成会在提出或合入修改时，自动运行预先定义的检查。从仓库重新检出源码，可以避免意外依赖开发者机器上未被版本控制的文件；同时要记录源码版本、运行环境与测试命令。检查发现行为错误时，任务必须失败；如果流程忽略错误，通过标记就会产生误导。本地运行同样的检查仍有助于定位故障。",
+          "发布时，应能确认拿到的正是通过检查的构建产物，也就是准备交付的打包文件。先将代码与所需数据打包，记录文件清单和摘要，在新的目录中测试，再发布同一个包，避免审批后重新构建出内容不同的包。摘要只能帮助发现包相对于可信参考是否改变，并不是发布者签名。下一课的教学包不包含 Python、操作系统或主机配置，因此不能据此声称整个环境都能复现。提交号对应源码历史，产物摘要对应这次打包后的具体字节；即使源码版本相同，构建参数或所带数据变化也可能产生不同的包。教学包清单记录文件摘要与最低 Python 版本；当前打包函数还未绑定源码提交号，这需要在交付流程中另行完成。"
         ]
       },
       {
         "heading": "配置与依赖同样影响行为",
         "paragraphs": [
-          "配置选择监听地址、大小限制或版本等环境设置。启动时解析并校验，非法值应明确失败，不要意外回退。秘密不进入源码与常规日志。代码和配置必须兼容，只有配置变化也能破坏服务，因此要版本化、可审查并测试，不能把设置视为无害文字。",
-          "第三方依赖约束声明允许范围，锁文件或完整固定集合记录选中的直接与间接版本，哈希标识下载分发文件。这改善可重复性，却不证明软件安全，也不能让不同平台相同。还要记录运行时和构建输入，审查升级，不能永久冻结有漏洞依赖。本地服务仅用标准库，没有第三方锁文件，仍有Python最低版本要求。锁定也要连同间接依赖考虑，只固定顶层库而允许底层库浮动，仍可能在没有改源码时改变行为；完全复现还需考虑平台相关的二进制分发文件。"
+          "配置选择监听地址、大小限制或版本等环境设置。启动时解析并校验，非法值应明确失败，不要意外回退。密钥等秘密值不应进入源码与常规日志。代码和配置必须兼容，即使只改配置也可能导致服务故障，因此配置也要纳入版本管理、审查与测试。",
+          "第三方依赖的版本约束声明允许使用的版本范围；锁文件或完整固定的版本清单则记录最终选定的直接和间接依赖版本，哈希用于标识下载的分发文件。这有助于重复安装同一组依赖，但不能证明软件安全，也不能消除平台差异。还要记录运行环境和构建输入，并审查升级，不能一直保留已知有漏洞的依赖。本地服务仅用标准库，没有第三方锁文件，仍有 Python 最低版本要求。锁定也要连同间接依赖考虑，只固定顶层库而允许底层库浮动，仍可能在没有改源码时改变行为；完全复现还需考虑平台相关的二进制分发文件。"
         ]
       },
       {
-        "heading": "把证据连接交付与AI辅助修改",
+        "heading": "将检查结果用于交付与 AI 辅助开发",
         "paragraphs": [
-          "下一课真实本地服务演示v1→v2→v1。回退恢复文案，不会撤销包裹发货等外部效果。测试后仍需部署、观察与兼容恢复。课程静态网站不运行Python进程；回环演示不等于生产TLS、认证或公开托管。",
-          "AI能提出补丁并生成测试，但测试可能重复补丁的错误理解。要依据原始契约检查边界、依赖与产物身份，不能只相信生成说明。代码生成越方便，小幅可审查修改与可复现检查越重要。这是在当下AI开发中应用工程原则，不声称某个模型或自动化流程保证可靠。自动化负责重复执行声明的步骤，人仍需判断这些步骤是否检查了真正需求。若需求把“发货”与“送达”混为一谈，代码与测试一致也可能同时背离业务事实。"
+          "下一课通过实际运行的本地服务演示 v1→v2→v1 的版本切换。回退恢复文案，不会撤销包裹发货等外部效果。测试通过后，仍需部署、观察运行情况，并确认恢复方案与当前状态兼容。课程静态网站不运行 Python 进程；本机回环演示也不包含生产环境所需的 TLS、身份认证或公开托管。",
+          "AI 能提出补丁并生成测试，但测试可能重复补丁的错误理解。要依据原始接口契约检查边界情况、依赖和构建包是否一致，不能只相信 AI 生成的说明。代码生成越方便，小幅可审查修改与可复现检查越重要。这是在当下 AI 开发中应用工程原则，不声称某个模型或自动化流程保证可靠。自动化负责重复执行声明的步骤，人仍需判断这些步骤是否检查了真正需求。若需求把“发货”与“送达”混为一谈，代码与测试一致也可能同时背离业务事实。"
         ]
       }
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "软件怎样稳定地被修改",
+      "title": "一次文案修改的检查与交付流程",
       "nodes": [
         {
           "label": "契约",
-          "detail": "shipped事实不变，版本改变文案"
+          "detail": "已发货的事实不变，发布版本决定显示文案"
         },
         {
           "label": "边界",
-          "detail": "领域事实、呈现与HTTP职责分离"
+          "detail": "分开处理业务事实、显示文案与 HTTP 交互"
         },
         {
           "label": "检查",
-          "detail": "小规则检查加实际连通请求"
+          "detail": "既检查单个规则，也发送真实请求"
         },
         {
           "label": "产物",
-          "detail": "已知修订与输入；标识并测试包"
+          "detail": "记录源码版本和输入，标识并测试构建包"
         },
         {
           "label": "交付",
-          "detail": "同一产物、合法配置、观察与兼容恢复"
+          "detail": "发布已测试的同一个包，校验配置并观察运行情况"
         }
       ],
-      "caption": "文案从Shipped改成With carrier，status=shipped保持不变；证据链把契约、小规则、实际请求和可识别交付产物连接起来。",
-      "alt": "文案从Shipped改成With carrier，status=shipped保持不变；证据链把契约、小规则、实际请求和可识别交付产物连接起来。"
+      "caption": "文案从 Shipped 改成 With carrier，status=shipped 保持不变；从接口契约出发，依次检查单个规则、真实请求和待交付的构建包。",
+      "alt": "文案从 Shipped 改成 With carrier，status=shipped 保持不变；从接口契约出发，依次检查单个规则、真实请求和待交付的构建包。"
     },
     "walkthrough": [
       {
@@ -252,39 +256,39 @@
         "text": "订单标识、发货事实与更新时间不随文案变化。"
       },
       {
-        "title": "检查两层",
-        "text": "先检查选择规则，再实际请求包含事实与文案的HTTP响应。"
+        "title": "检查规则和真实请求",
+        "text": "先检查选择规则，再实际请求包含事实与文案的 HTTP 响应。"
       },
       {
         "title": "标识产物",
         "text": "记录修订和文件摘要，不把哈希当作签名。"
       },
       {
-        "title": "一致交付",
-        "text": "配置要兼容，实际行为要检查，回退不会撤销发货。"
+        "title": "发布已测试的包",
+        "text": "确认配置兼容并检查实际行为；回退软件版本不会撤销已经发生的发货。"
       }
     ],
     "misconceptions": [
       {
-        "claim": "CI绿勾证明线上服务正确。",
-        "correction": "它说明某修订的既定检查结果；产物、配置与运行行为仍需核对。"
+        "claim": "CI 的通过标记证明线上服务正确。",
+        "correction": "它说明某个源码版本通过了预先定义的检查；构建包、配置与实际运行行为仍需核对。"
       },
       {
         "claim": "依赖锁让所有重建完全相同且安全。",
-        "correction": "它约束选定包；运行时、平台、构建输入、可信哈希与升级审查仍重要。"
+        "correction": "它固定选中的依赖包；运行环境、平台、构建输入、可信摘要与升级审查仍会影响结果。"
       }
     ],
     "industry": {
       "title": "小修改也跨越职责边界",
-      "body": "文案影响顾客理解、客服、响应契约与发布配置。分离事实和呈现，避免改措辞时悄悄改变业务状态。"
+      "body": "文案会影响顾客理解、客服工作、接口响应约定与发布配置。分离事实和呈现，避免改措辞时悄悄改变业务状态。"
     },
     "ai": {
-      "title": "生成的修改需要相同证据",
-      "body": "AI补丁进入同一契约、测试与产物链。依据同一错误前提生成的测试仍需审查。"
+      "title": "AI 生成的修改也要接受同样的检查",
+      "body": "AI 生成的补丁也应经过接口契约审查、测试和构建包检查。依据同一错误前提生成的测试仍需审查。"
     },
     "takeaways": [
       "明确改变什么以及保留哪些事实。",
-      "单元与集成证据各有检查范围。",
+      "单元测试检查单个规则，集成测试检查组件之间的交互。",
       "追踪运行时、配置、依赖与具体产物。"
     ],
     "glossary": [
@@ -294,27 +298,33 @@
       },
       {
         "term": "单元测试",
-        "definition": "对小规则及其受控依赖的检查。"
+        "definition": "在依赖受控的条件下，对单个规则进行的检查。"
       },
       {
         "term": "集成测试",
-        "definition": "对真实连通组件间交互的检查。"
+        "definition": "对实际连接起来的组件之间如何交互进行的检查。"
       },
       {
         "term": "持续集成",
-        "definition": "为确定源修订自动重复声明的检查。"
+        "definition": "针对某个源码版本，自动重复运行预先定义的检查。"
       },
       {
         "term": "产物",
-        "definition": "用于交付的可标识打包文件。"
+        "definition": "准备交付、并能确认其具体内容的打包文件。"
       },
       {
         "term": "依赖锁",
-        "definition": "记录已选依赖版本，常包含间接包及分发文件哈希。"
+        "definition": "记录选定的依赖版本，通常也包括间接依赖和分发文件哈希。"
       }
     ]
   },
   "current_context_ids": [
     "behavior-preserving-delivery"
-  ]
+  ],
+  "original_title_zh": "软件怎样稳定地被修改",
+  "original_title_en": "Changing software reliably",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

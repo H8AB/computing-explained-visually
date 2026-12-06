@@ -1,0 +1,6 @@
+Use case: text-localization / scientific-educational infographic edit.
+Edit target: the supplied current Simplified Chinese lesson 02 poster. Use the built-in GPT image editor. Preserve 1024×1536 pixels, original opaque background, illustration style, layout and mechanism diagrams.
+Main title (verbatim): “计算任务的输入与输出”. Replace the existing top headline with this direct computing-topic title. Use clear natural typography; if needed wrap a long English headline into two readable lines within the existing top title region, without covering diagrams.
+Confirmed language edits: 主标题用指定文字。把不自然的“输出：21 个货币单位”改为“输出：21 元”，与本课三件商品 12 元、8 元、3 元的中文例子一致。副标题、账单条件、图注和其余正文均保留。所有数值不变，元是本教学价格的单位。
+Strict invariants: Preserve amounts12/8/3, running total0→12→20→23, threshold20, exactly one discount2 and result21; the input/process/output representation and excluded delivery boundary. No arithmetic or branch change.
+Read and retain all remaining labels, examples, arrows, code, values, conditions, counterexamples, results, boundaries and captions. Do not regenerate a simpler diagram, remove detail, add exercises or a detached contemporary-news card. All changes are title/wording edits only. Keep formulas, bit strings, program indentation, branch semantics and arrow directions exactly correct. Do not invent facts or measurements.

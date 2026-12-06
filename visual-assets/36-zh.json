@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/36-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected route versus authorization, exact public question and KB-PHOTO-v2 quote/citation in both languages, excluded v1/restricted/deleted records, lexical matching and paraphrase caveat, unsupported-weather refusal and fixed cases. Explicit offline/no LLM and caller input is not authentication. English footer edited to remove production instructions and retain citation-applicability limit."
+  "review_notes": "Inspected route versus authorization, exact public question and KB-PHOTO-v2 quote/citation in both languages, excluded v1/restricted/deleted records, lexical matching and paraphrase caveat, unsupported-weather refusal and fixed cases. Explicit offline/no LLM and caller input is not authentication. English footer edited to remove production instructions and retain citation-applicability limit. Title/language review: 副标题改为“训练过的微型分类器＋资料筛选与检索＋原文引用”。把“可访问的受众”改为“用户可访问的资料类别”。把图中两处“没有有据可答的内容。”统一改成真实示例现已采用的“没有找到可支持回答的资料。”；底部主句可写“缺少支持资料，就不作无依据的回答”。把“调用方身份不是认证”改为“调用方参数不能证明真实身份”。保留主题中心/照片与报销、photo路由、先过滤再排序、全部KB标识及版本、逐字引用“取得同意后才能分享。”与出处、天气拒答、固定案例和离线不联网不调用大模型边界。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. Exact Chinese refusal now matches owner-updated executable and fixtures: 没有找到可支持回答的资料。 Kept the lack-of-eligible-support boundary and no hidden publication-date disclosure.",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/36-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07"
 }

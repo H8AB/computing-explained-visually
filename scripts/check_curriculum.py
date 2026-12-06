@@ -27,9 +27,11 @@ for season in seasons['seasons']:
         assert all(p in unit_to_lesson for p in units[uid]['prerequisites']),uid
         expected=[unit_to_lesson[p] for p in units[uid]['prerequisites']]
         assert all(int(p)<int(i) for p in expected),(i,expected)
+        if 'original_title_zh' in l:
+            assert l['original_title_zh']==units[uid]['title'],(i,'Original title trace lost')
         if season['id']>1:
             assert l['season']==season['id'] and l['unit_id']==uid
-            assert l['zh']['title']==units[uid]['title'],(i,'Original title changed')
+            assert l.get('original_title_zh',l['zh']['title'])==units[uid]['title'],(i,'Original title trace lost')
             assert l['prerequisites']==expected,(i,'Original prerequisites changed')
     if season.get('current_context_path'):
         context=read(season['current_context_path']);ids=set(season['lesson_ids'])

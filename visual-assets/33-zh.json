@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/33-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected numerical flow, separate representative Transformer and diffusion branches, training/inference/context distinction, token caveat and attention arithmetic 2/3*(3,0)+1/3*(0,3)=(2,1). Gradient descent direction explicitly corrected to step opposite local gradient. No model architecture or performance claim."
+  "review_notes": "Inspected numerical flow, separate representative Transformer and diffusion branches, training/inference/context distinction, token caveat and attention arithmetic 2/3*(3,0)+1/3*(0,3)=(2,1). Gradient descent direction explicitly corrected to step opposite local gradient. No model architecture or performance claim. Title/language review: 把“共同积木”改为“共同基础”；把“向量表示输入，网络用学到的权重变换它”改为“向量表示输入，网络用学到的权重进行计算”。副标题改为“模型通过数值计算生成结果，生成不等于核实事实”。其他机制文字与图示不变，特别保留注意力 2/3 × (3,0) + 1/3 × (0,3) = (2,1)、训练循环、Transformer 与扩散并列、分词示意和训练／推理区别。 Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. ",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/33-zh-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-06"
 }

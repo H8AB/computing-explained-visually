@@ -13,27 +13,30 @@
       "title": "SQLite: Transactional behavior",
       "url": "https://www.sqlite.org/transactional.html",
       "supports": "Transactions group related changes so that they complete together or do not take effect.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对事务如何把相关变更作为整体处理：一起完成，或都不生效。"
     },
     {
       "id": "s2",
       "title": "SQLite: Foreign key support",
       "url": "https://www.sqlite.org/foreignkeys.html",
       "supports": "Foreign keys enforce relationships between records; enforcement must be enabled when required by the SQLite configuration.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对外键如何约束记录关系，以及 SQLite 在需要时必须正确启用外键检查。"
     },
     {
       "id": "s3",
       "title": "SQLite: Isolation",
       "url": "https://www.sqlite.org/isolation.html",
       "supports": "Visibility of concurrent changes depends on database isolation behavior and configuration.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对并发变更的可见性与数据库的隔离行为和配置有关。"
     }
   ],
   "zh": {
-    "title": "为什么订单不能只放在一个表格里",
+    "title": "数据库的作用",
     "dek": "从一张销售清单出发，理解数据库为什么关心关系、规则和同时发生的事情。",
-    "scenario": "小店每天收到十几张订单时，一张电子表格很方便。后来客服修改地址、仓库扣减库存、财务核对付款，三个人都在改变同一批事实。困难从“把数字放进格子”变成了“让大家看到彼此一致、可以追溯的结果”。",
+    "scenario": "小店每天收到十几张订单时，一张电子表格很方便。后来客服修改地址、仓库扣减库存、财务核对付款，多个人同时更新相关业务记录。困难从“把数字放进格子”变成了“让各方看到相互一致、可以追溯的业务记录”。",
     "sections": [
       {
         "heading": "表格擅长观察，系统还要守住规则",
@@ -45,7 +48,7 @@
       {
         "heading": "把不同事实分开，再用标识连接",
         "paragraphs": [
-          "一个简化模型包含客户、商品、订单和订单明细。客户有客户编号，订单用客户编号指向客户，明细用订单编号与商品编号说明谁买了什么。编号负责稳定地指认记录，名称负责让人读懂。",
+          "一个简化模型包含客户、商品、订单和订单明细。客户有客户编号，订单用客户编号指向客户，明细用订单编号与商品编号说明谁买了什么。编号提供稳定的记录标识，名称则便于阅读。",
           "这像给物件贴编号后建立目录，但数据库还可以检查某条订单所引用的客户是否存在。这类关系约束需要正确配置；例如 SQLite 的外键支持不能仅因写了表结构就假定已经启用。成交快照和当前资料如何区分，仍由业务设计决定。"
         ]
       },
@@ -54,7 +57,7 @@
         "paragraphs": [
           "假设只剩一件商品，两位顾客几乎同时购买。若两个操作都先读到“库存为一”，然后各自写入一个订单，系统可能卖出两件。单独看每一行都像正确，放在一起却违反了库存规则。",
           "事务把需要一起成功的数据库变化组织起来，例如创建订单、写明细、扣库存。系统还必须选择合适的隔离方式，并通过条件更新或锁等机制保护业务规则。数据库提供能力，正确使用这些能力才形成可靠的下单过程。",
-          "一个具体保护办法是：在创建订单的同一事务里，仅当当前库存不少于所购数量时才扣减。初始库存为一，第一笔成功扣减后变成零，第二笔就不再满足条件，不能继续创建成功订单。程序还要检查这次受条件保护的修改是否真的发生；先读出一、过一会儿再写零，并不能守住并发规则。这里给出的是事务机制轨迹，不是完整可运行的结账实现。"
+          "一个具体保护办法是：在创建订单的同一事务里，仅当当前库存不少于所购数量时才扣减。初始库存为一，第一笔成功扣减后变成零，第二笔购买就不满足扣减条件，不能按成功订单提交。程序还要检查这次受条件保护的修改是否真的发生；先读出一、过一会儿再写零，并不能守住并发规则。这里给出的是事务机制轨迹，不是完整可运行的结账实现。"
         ]
       },
       {
@@ -103,7 +106,7 @@
         "text": "商品 P01 的库存为 1。顾客 C07 的资料存在，界面显示这件商品可以购买。"
       },
       {
-        "title": "共同提交",
+        "title": "在事务中提交相关变更",
         "text": "系统在受保护的事务中检查并扣减剩余库存，创建订单 O15 和一条指向 P01 的明细，保存数量 1 与当时单价。"
       },
       {
@@ -130,7 +133,7 @@
       "body": "零售、物流、医疗和企业软件都要定义哪些事实必须一致、哪些人能修改、故障后如何恢复。数据建模与业务沟通因此同样重要。小型系统也可能使用嵌入式数据库，不必一开始就购买庞大的云服务。"
     },
     "ai": {
-      "title": "AI 能生成查询，数据规则仍是底座",
+      "title": "AI 查询仍需遵守数据规则",
       "body": "自然语言助手可以帮助表达查询，但一次看起来流畅的回答不证明查询权限、指标口径或记录关系正确。订单数据提供给 AI 前仍需限定可访问范围，核对生成的查询，并检查答案是否对应真实记录。"
     },
     "takeaways": [
@@ -162,7 +165,7 @@
     ]
   },
   "en": {
-    "title": "When orders outgrow a spreadsheet",
+    "title": "What a database does",
     "dek": "A sales list reveals why databases care about relationships, rules, and things happening at the same time.",
     "scenario": "A small shop can manage a few daily orders in a spreadsheet. Later, customer support changes addresses, the warehouse updates stock, and finance reconciles payments. The challenge changes: everyone needs a consistent, explainable view of shared facts.",
     "sections": [
@@ -292,7 +295,7 @@
       }
     ]
   },
-  "revised_at": "2026-12-06",
+  "revised_at": "2026-12-07",
   "depth_review_id": "depth-2026-12-06",
   "verified_at": "2026-12-06",
   "review_due_at": "2027-06-06",
@@ -300,5 +303,10 @@
   "unit_id": "T07-L0",
   "current_context_ids": [
     "conversational-data"
-  ]
+  ],
+  "original_title_zh": "为什么订单不能只放在一个表格里",
+  "original_title_en": "When orders outgrow a spreadsheet",
+  "title_language_review_id": "title-language-2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

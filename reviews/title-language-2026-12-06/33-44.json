@@ -1,0 +1,2771 @@
+{
+  "review_id": "title-language-2026-12-06",
+  "release_version": "0.4.1",
+  "base_commit": "c74e1028b6ffa1c52d4e0f5ff8a2779699d3372c",
+  "scope": {
+    "lesson_ids": [
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "reviewed": [
+      "All bilingual prose fields, section headings, captions, glossary, scenarios and worked examples",
+      "Both current GPT-generated primary posters before revision",
+      "Both final GPT-generated primary posters after revision",
+      "Chinese explanations of source support"
+    ]
+  },
+  "started_at": "2026-12-06",
+  "completed_at": "2026-12-07",
+  "method": "AI-assisted editorial and visual review. Existing posters were inspected and edited with the built-in GPT image-generation tool; generated final posters were individually inspected. This record does not claim independent human review.",
+  "preserved_contract": [
+    "Original course units, order, slugs, prerequisites, context IDs and original_title fields",
+    "Technical mechanisms, assumptions, counterexamples, traces and numerical examples except the explicitly requested yuan interpretation in lesson 37",
+    "Source URLs, titles, English support statements and original checked dates",
+    "Two-language field structure; examples remain explanatory rather than exercises"
+  ],
+  "scope_limits": [
+    "No new source research was performed for this language review; supports_zh translates the existing support scope and does not expand source claims. Earlier source checked dates are preserved.",
+    "This review checks editorial clarity and preservation of the teaching mechanisms, not a new formal proof of every claim or a production security/performance certification.",
+    "Example executable code and shared site/catalog/build/publication files are outside this delegated edit scope. Lesson 36 wording changes were coordinated with the owner, who updated and tested its executable fixture."
+  ],
+  "lessons": [
+    {
+      "lesson_id": "33",
+      "old_title": {
+        "zh": "从向量到生成模型",
+        "en": "From vectors to generative models"
+      },
+      "display_title": {
+        "zh": "神经网络与生成模型",
+        "en": "Neural networks and generative models"
+      },
+      "revised_at": "2026-12-06",
+      "language_findings": [
+        "The main title described a journey rather than naming neural networks. Chinese building-block and generation-route phrasing was sometimes abstract or stiff; one takeaway compressed the evidence condition awkwardly."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "dek",
+            "before": "数值经过变换，生成不等于查证。",
+            "after": "模型通过数值计算生成结果，但生成不等于核实事实。"
+          },
+          {
+            "field": "diagram.alt",
+            "before": "两种代表性生成路线共享数值思想。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，合理结果不是现实事件的证据。",
+            "after": "两种代表性的生成方法都使用数值表示与计算。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，看似合理的结果，不足以证明现实中发生过对应事件。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "两种代表性生成路线共享数值思想。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，合理结果不是现实事件的证据。",
+            "after": "两种代表性的生成方法都使用数值表示与计算。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，看似合理的结果，不足以证明现实中发生过对应事件。"
+          },
+          {
+            "field": "diagram.title",
+            "before": "数值经过变换，生成不等于查证。",
+            "after": "模型通过数值计算生成结果，但生成不等于核实事实。"
+          },
+          {
+            "field": "glossary[5].definition",
+            "before": "学习去噪相关生成过程的一类模型。",
+            "after": "通过学习去噪等任务来生成样本的一类模型。"
+          },
+          {
+            "field": "sections[0].heading",
+            "before": "向量与网络是数值积木",
+            "after": "向量表示输入，神经网络计算变换"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "图像路线与文本路线并列，而不是必须先生成文字才能扩散。扩散系统也可以采用 Transformer、条件信息和其他组件，图像生成方法也不只有扩散。生成的猫可以很逼真，却没有拍摄对应真实事件。模型架构、事实核验与内容来源，仍需分别讨论。",
+            "after": "这里把图像生成与文本生成并列展示，不表示生成图像必须先生成文字。扩散系统也可以采用 Transformer、条件信息和其他组件，图像生成方法也不只有扩散。生成的猫可以很逼真，却没有拍摄对应真实事件。模型架构、事实核验与内容来源，仍需分别讨论。"
+          },
+          {
+            "field": "takeaways[2]",
+            "before": "Transformer 与扩散展示不同生成路线，结果可信仍要有证据。",
+            "after": "Transformer 与扩散展示不同生成路线，判断结果是否可信，仍要检查证据。"
+          },
+          {
+            "field": "title",
+            "before": "从向量到生成模型",
+            "after": "神经网络与生成模型"
+          }
+        ],
+        "en": [
+          {
+            "field": "dek",
+            "before": "Numbers are transformed; generation does not verify truth.",
+            "after": "Models transform numbers to generate outputs; factual claims still need evidence."
+          },
+          {
+            "field": "diagram.title",
+            "before": "Numbers are transformed; generation does not verify truth.",
+            "after": "Models transform numbers to generate outputs; factual claims still need evidence."
+          },
+          {
+            "field": "title",
+            "before": "From vectors to generative models",
+            "after": "Neural networks and generative models"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+          "supports": "Layered transformations, nonlinear patterns and neural-network training.",
+          "supports_zh": "核对神经网络的分层变换、非线性模式与训练机制。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+          "supports": "Local slopes guide parameter updates; learning rate affects the update.",
+          "supports_zh": "核对用局部斜率调整参数的梯度下降方法，以及学习率对更新的影响。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://arxiv.org/html/1706.03762v7",
+          "supports": "Attention combines value representations; Transformer layers use attention and feed-forward networks.",
+          "supports_zh": "核对注意力如何组合值向量，以及 Transformer 中注意力和前馈网络的作用。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "url": "https://hojonathanho.github.io/diffusion/",
+          "supports": "Diffusion training and sampling give a representative denoising-based image-generation route.",
+          "supports_zh": "核对扩散模型如何学习去噪，并通过反复去噪生成样本。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s5",
+          "url": "https://www.youtube.com/watch?v=my5wFNQpFO0",
+          "supports": "Learned embeddings provide numerical representations of relationships.",
+          "supports_zh": "核对嵌入如何用学到的数值表示表达关系。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/33.png",
+          "previous_sha256": "6f47175a11969083506cc59f645db66fc69746ea6be9ab96fe587747d69bf7e0",
+          "final_sha256": "de0b6ccd0bd808b891730994e0cb689dda1d1926bb10e2c11f542d22d4b1e5f4",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/33-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-06",
+          "wording_changes": "Replace the subtitle with \"Models transform numbers. Generated outputs still need verification.\" Keep the illustrative next-token probabilities 0.68/0.17/0.08 and remaining probability mass, the exact attention arithmetic 2/3 × (3,0) + 1/3 × (0,3) = (2,1), parallel Transformer/diffusion routes, training/inference distinction and all loop arrows unchanged.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": ""
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/33.png",
+          "previous_sha256": "542bc1d09c70a5a073bd0365d267f3790d3c864a18bf12e8144b1de386ad577d",
+          "final_sha256": "edcd7597300dfd35b644c0ca0df388e92f41cda8e5257af70e4464618e1a9c84",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/33-zh-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-06",
+          "wording_changes": "把“共同积木”改为“共同基础”；把“向量表示输入，网络用学到的权重变换它”改为“向量表示输入，网络用学到的权重进行计算”。副标题改为“模型通过数值计算生成结果，生成不等于核实事实”。其他机制文字与图示不变，特别保留注意力 2/3 × (3,0) + 1/3 × (0,3) = (2,1)、训练循环、Transformer 与扩散并列、分词示意和训练／推理区别。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": ""
+        }
+      },
+      "mechanism_and_unit_check": "The attention weights sum to one and yield (2,1); training updates weights, ordinary inference uses current input. Transformer text generation and diffusion are parallel representative routes, not a universal architecture."
+    },
+    {
+      "lesson_id": "34",
+      "old_title": {
+        "zh": "从数据库走向数据与搜索系统",
+        "en": "From databases to data and search systems"
+      },
+      "display_title": {
+        "zh": "数据处理与搜索系统",
+        "en": "Data processing and search systems"
+      },
+      "revised_at": "2026-12-06",
+      "language_findings": [
+        "The title described a transition between systems. Chinese source-view/source-identity wording was opaque, freshness and cutoff phrases were stiff, and the ETL definition did not state clearly what was being moved."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "dek",
+            "before": "可搜索的集合，是需要维护的来源视图。",
+            "after": "搜索资料来自原始文档，需要持续更新并保留出处。"
+          },
+          {
+            "field": "diagram.nodes[4].detail",
+            "before": "相关性、新鲜度与延迟",
+            "after": "相关性、时效性与延迟"
+          },
+          {
+            "field": "diagram.title",
+            "before": "可搜索的集合，是需要维护的来源视图。",
+            "after": "搜索资料来自原始文档，需要持续更新并保留出处。"
+          },
+          {
+            "field": "glossary[0].definition",
+            "before": "把来源提取、转换并加载进目标系统。",
+            "after": "从原始资料中提取数据，经过转换后写入目标系统。"
+          },
+          {
+            "field": "industry.body",
+            "before": "搜索质量需要来源负责人、数据工程师、搜索开发者与定义相关性的人共同维护。清理标识、追踪更新所花的工作，会影响团队能有多大把握使用结果。",
+            "after": "搜索质量需要来源负责人、数据工程师、搜索开发者与定义相关性的人共同维护。标识是否清楚、更新能否追踪，会影响搜索结果能否可靠地用于工作。"
+          },
+          {
+            "field": "misconceptions[1].correction",
+            "before": "索引是需要更新、删除和新鲜度规则的派生视图。",
+            "after": "索引是需要更新、删除和时效性规则的派生视图。"
+          },
+          {
+            "field": "sections[0].heading",
+            "before": "资料进入系统是持续变换，不是复制一次就结束",
+            "after": "数据导入需要持续维护，不是复制一次就结束"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "公司的照片分享规定、图片说明表与文件目录，通常具有不同格式。提取、转换、加载（ETL）把资料变成可用集合的步骤明确出来：读取来源、校验字段、按规则规范化，再写入目标存储。清洗后的文字仍应带有原始身份和版本，不能为了方便展示就丢掉出处。",
+            "after": "公司的照片分享规定、图片说明表与文件目录，通常具有不同格式。提取、转换、加载（ETL）把资料变成可用集合的步骤明确出来：读取来源、校验字段、按规则规范化，再写入目标存储。清洗后的文字仍应带有原始标识和版本，不能为了方便展示就丢掉出处。"
+          },
+          {
+            "field": "sections[1].heading",
+            "before": "血缘把每段可搜索资料连回来源",
+            "after": "用数据血缘追踪来源和处理过程"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "混合检索通过两条路线取得候选，再按明确方法组合排名。不同方法的原始分数不一定共用同一尺度，不能直接相加后就认为合理。可以采用排名融合或另行设计的评分，再继续重排。候选要按来源身份去重，重复切片不能被当成更多独立支持。",
+            "after": "混合检索通过两条路线取得候选，再按明确方法组合排名。不同方法的原始分数不一定共用同一尺度，不能直接相加后就认为合理。可以采用排名融合或另行设计的评分，再继续重排。候选要按来源标识去重，重复切片不能被当成更多独立支持。"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "完整流程还需要在明确条件下测延迟、新鲜度和资源使用。最终一句话正确，可能掩盖检索失败，因为模型也许凭旧知识答对；找对了段落，也可能在引用时出错。来源选择、权限与答案支持关系要分别检查，还要包含无匹配问题，而非只有漂亮示范。",
+            "after": "完整流程还需要在明确条件下测延迟、时效性和资源使用。最终一句话正确，可能掩盖检索失败，因为模型也许凭旧知识答对；找对了段落，也可能在引用时出错。来源选择、权限与答案支持关系要分别检查，还要包含无匹配问题，而非只有漂亮示范。"
+          },
+          {
+            "field": "sections[3].paragraphs[2]",
+            "before": "用一组虚构标注说明分母：某个问题已知有四篇相关文档，系统前面返回的三篇中有两篇相关，那么 precision@3＝2/3，recall@3＝2/4。前一个问返回资料有多准，后一个问相关资料找全多少；还有两篇未进入这个截断范围。这些数字仅为解释口径，不是部署实测，也不是统计质量估计。",
+            "after": "用一组虚构标注说明分母：某个问题已知有四篇相关文档，系统前面返回的三篇中有两篇相关，那么 precision@3＝2/3，recall@3＝2/4。前一个问返回资料有多准，后一个问相关资料找全多少；还有两篇没有出现在前三条结果中。这些数字仅为解释口径，不是部署实测，也不是统计质量估计。"
+          },
+          {
+            "field": "title",
+            "before": "从数据库走向数据与搜索系统",
+            "after": "数据处理与搜索系统"
+          }
+        ],
+        "en": [
+          {
+            "field": "ai.title",
+            "before": "Grounding starts before generation",
+            "after": "Answers need retrievable evidence"
+          },
+          {
+            "field": "dek",
+            "before": "A searchable collection is a maintained view of source material.",
+            "after": "Searchable copies need updates and a traceable link to their sources."
+          },
+          {
+            "field": "diagram.title",
+            "before": "A searchable collection is a maintained view of source material.",
+            "after": "Searchable copies need updates and a traceable link to their sources."
+          },
+          {
+            "field": "title",
+            "before": "From databases to data and search systems",
+            "after": "Data processing and search systems"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://www.ibm.com/think/topics/etl",
+          "supports": "Extraction, transformation and loading distinguish pipeline responsibilities.",
+          "supports_zh": "核对提取、转换与加载三个阶段各自承担的数据处理职责。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://www.ibm.com/think/topics/data-lineage",
+          "supports": "Lineage tracks data origins, transformations and downstream use.",
+          "supports_zh": "核对数据血缘如何记录来源、转换过程与下游用途。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://www.elastic.co/docs/solutions/search/hybrid-search",
+          "supports": "Full-text and vector candidates can be combined through rank fusion.",
+          "supports_zh": "核对全文与向量检索候选如何通过排名融合进行组合。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "url": "https://nlp.stanford.edu/IR-book/",
+          "supports": "Inverted indexes and explicit precision/recall evaluation provide foundational retrieval concepts.",
+          "supports_zh": "核对倒排索引，以及用明确的精确率和召回率评估检索的基础概念。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/34.png",
+          "previous_sha256": "d71edc09a74a0cf4f90bbbcd282227874062b4b8d527b5b94c9a6e9ed82522cd",
+          "final_sha256": "5dd3157ad5e6bae63ed3462ea6598190cd7cadf2608746e7ba174e2a968dad97",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/34-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-06",
+          "wording_changes": "Replace the subtitle with \"Build searchable copies; keep their sources and updates traceable.\" Keep ETL stages, batch/stream branches, source/version lineage, keyword/vector candidate paths, fusion/deduplication/reranking and retrieval-versus-answer checks unchanged.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": ""
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/34.png",
+          "previous_sha256": "af72af3989c7e4276933bec9d8a89b9272e26b309dafbc9a368c68c652b58385",
+          "final_sha256": "8278a54a99cb70cdbf053353be193c30997a56e1aa7898c00b395a0d45ac3e54",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/34-zh-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-06",
+          "wording_changes": "副标题改为“建立可搜索的副本，持续更新并保留来源记录”。把“资料卡（来源视图）”改为“原始资料”；把“主数据（权威记录）”改为“原始记录（正式来源）”；把“政策原文（规范出处，唯一真源）”改为“正式政策原文（以当前有效版本为准）”；把“新鲜度”改为“时效性”；底部主句改为“索引是派生视图，要保留来源和处理记录”。保留文档ID/修订、批与流、ETL、血缘三种表示、关键词/向量两路检索、融合去重重排、权限检查和非实测边界。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": ""
+        }
+      },
+      "mechanism_and_unit_check": "Preserved separate canonical and derived records, exact versus similarity matching, score-scale/fusion caveat, and precision@3=2/3 versus recall@3=2/4 with four relevant documents and two found in three results."
+    },
+    {
+      "lesson_id": "35",
+      "old_title": {
+        "zh": "AI 为什么需要持续治理的数据",
+        "en": "Why AI needs continuously governed data"
+      },
+      "display_title": {
+        "zh": "AI 数据治理",
+        "en": "Data governance for AI"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The title asked an indirect why question. Chinese permitted evidence was rendered as merely usable; source family, freshness, resurrected data and consequential wording needed clearer subjects and familiar expressions."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "ai.body",
+            "before": "接入更多来源，会使更正、撤权和出处追踪更有后果。新的产品控制应按有日期的范围、配置和实际行为核对，不能视为普遍保证。",
+            "after": "接入的来源越多，及时更正、撤销权限和追踪出处就越重要。产品新增的控制功能，应结合发布日期、适用范围、配置和实际行为核对，不能视为普遍保证。"
+          },
+          {
+            "field": "dek",
+            "before": "回答需要最新、可用且可追溯的证据。",
+            "after": "回答需要现行有效、获准使用且可追溯的证据。"
+          },
+          {
+            "field": "diagram.title",
+            "before": "回答需要最新、可用且可追溯的证据。",
+            "after": "回答需要现行有效、获准使用且可追溯的证据。"
+          },
+          {
+            "field": "glossary[1].definition",
+            "before": "生产者与使用者对结构、含义、质量和可用性的约定。",
+            "after": "数据提供方与使用方对结构、含义、质量和可用性的约定。"
+          },
+          {
+            "field": "industry.body",
+            "before": "知识负责人定义含义与修订规则，数据团队维护转换，应用团队执行权限，运营团队验证延迟和失败行为。AI 界面让访问显得轻松，却没有消除这些责任。",
+            "after": "资料负责人定义含义与修订规则，数据团队维护转换，应用团队执行权限，运营团队验证延迟和失败行为。AI 界面让访问显得轻松，却没有消除这些责任。"
+          },
+          {
+            "field": "misconceptions[0].correction",
+            "before": "索引、缓存、备份与模型已学权重具有不同生命周期机制。",
+            "after": "索引、缓存、备份与模型权重的更新和删除机制各不相同。"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "检索增强生成（RAG）在回答时把选出的来源资料提供给生成模型。更新这些资料，可以改变应用提供的上下文，而不必重新训练模型。于是出处与新鲜度成为明确的设计问题：这次回答究竟使用了哪个政策、哪个修订号、哪一段内容？不能只问有没有接入一个知识库。",
+            "after": "检索增强生成（RAG）在回答时把选出的来源资料提供给生成模型。更新这些资料，可以改变应用提供的上下文，而不必重新训练模型。于是出处与时效性成为明确的设计问题：这次回答究竟使用了哪个政策、哪个修订号、哪一段内容？不能只问有没有接入一个知识库。"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "虚构的照片规定从 v1 改成 v2，仅把新版加入索引，并不能保证旧版不会再被找到。需要稳定的来源家族标识、修订号与当前生效版本规则。更新后仍引用 v1，即使文字流畅也没有满足实际需求。“当前”是相对于来源维护流程而言，不是所有情境下都正确的保证。",
+            "after": "虚构的照片规定从 v1 改成 v2，仅把新版加入索引，并不能保证旧版不会再被找到。需要同一文档各版本共用的标识、修订号与当前生效版本规则。更新后仍引用 v1，即使文字流畅也没有满足实际需求。“当前”是相对于来源维护流程而言，不是所有情境下都正确的保证。"
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "数据契约约定生产者和使用者能期待什么，包括字段结构、标识含义、负责人、质量校验、更新要求与访问元数据。一串像日期的文字，可能采用了错误时区；缺失权限字段，也不能默认为公开。结构校验能发现一部分问题，但不等于业务含义已经全部正确。",
+            "after": "数据契约约定数据提供方与使用方各自应提供和可以期待什么，包括字段结构、标识含义、负责人、质量校验、更新要求与访问元数据。一串像日期的文字，可能采用了错误时区；缺失权限字段，也不能默认为公开。结构校验能发现一部分问题，但不等于业务含义已经全部正确。"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "复制进索引的权限元数据可能在撤权后过时，需要说明变更怎样传播，无法确定新鲜度时又如何处理。命中缓存时也应核对当前用户权限和资料版本；为甲缓存的结果，不会自动对乙安全。中间步骤的标题、摘要或命中数量也可能暴露隐藏资料，不能只保护最终回答。",
+            "after": "复制进索引的权限元数据可能在撤权后过时，需要说明变更怎样传播，无法确定时效性时又如何处理。命中缓存时也应核对当前用户权限和资料版本；为甲缓存的结果，不会自动对乙安全。中间步骤的标题、摘要或命中数量也可能暴露隐藏资料，不能只保护最终回答。"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "边界还需要明确范围和时间。索引、缓存、审计日志与备份可以采用不同保留与恢复策略；恢复备份不能悄悄复活已撤回资料。移除 RAG 来源，也不等于擦除模型权重中已经学到的知识，或撤销过去输出。这些是不同技术过程，不能承诺所有位置立即、绝对地消失。",
+            "after": "边界还需要明确范围和时间。索引、缓存、审计日志与备份可以采用不同保留与恢复策略；恢复备份后，仍须执行已撤销的访问限制和已生效的删除规则。移除 RAG 来源，也不等于擦除模型权重中已经学到的知识，或撤销过去输出。这些是不同技术过程，不能承诺所有位置立即、绝对地消失。"
+          },
+          {
+            "field": "sections[4].heading",
+            "before": "新鲜度、成本与追踪能力需要运营选择",
+            "after": "在数据时效性、成本与追溯能力之间作出取舍"
+          },
+          {
+            "field": "title",
+            "before": "AI 为什么需要持续治理的数据",
+            "after": "AI 数据治理"
+          }
+        ],
+        "en": [
+          {
+            "field": "industry.title",
+            "before": "Governance has identifiable work owners",
+            "after": "Assign owners for data governance"
+          },
+          {
+            "field": "title",
+            "before": "Why AI needs continuously governed data",
+            "after": "Data governance for AI"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+          "supports": "RAG supplies source evidence and requires access and freshness controls.",
+          "supports_zh": "核对 RAG 如何提供来源证据，以及访问权限和资料时效性控制的必要性。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+          "supports": "Query-time caller identity, indexed permission metadata and update-freshness limits.",
+          "supports_zh": "核对查询时的调用者身份、索引中的权限元数据及更新延迟的限制。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+          "supports": "Deleting a source does not automatically delete a derived search document; configured deletion detection matters.",
+          "supports_zh": "核对删除原文件不会自动删除派生搜索文档，以及配置删除检测的重要性。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "url": "https://www.ibm.com/think/topics/data-contract",
+          "supports": "Producers and consumers agree on schema, semantics, quality and availability.",
+          "supports_zh": "核对数据提供方与使用方如何约定结构、含义、质量和可用性。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/35.png",
+          "previous_sha256": "328edfced9dcd9384706bb6d0d4c584a4670698859c9681da6b1e43d3f82eab2",
+          "final_sha256": "aa9185ebde2c10fc2d13566db13a1ffc7d620dc76db307cf46e29deac4bdc928",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/35-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Replace the awkward checklist label \"Notify affected data\" with \"Update derived copies\". Preserve v1→v2, per-request permission/current-version/deletion gates, quarantine, lineage-based removal of chunks/vectors/caches, permission recheck on cache hits, cost tradeoffs and RAG-versus-retraining boundary.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": ""
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/35.png",
+          "previous_sha256": "55b09aa7f06df20f2f702ce07a062a562f8a71dd6049aad91ae7a3f770385a26",
+          "final_sha256": "cb49a0129d8d5ba295d7a707dd8b81aea9df49a5200cb865b850ac6c03366410",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/35-zh-title-language-2026-12-06.txt",
+            "visual-assets/prompts/35-zh-title-language-correction-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "副标题改为“回答需要现行有效、获准使用且可追溯的证据”。把“治理的知识库（数据机器人）”改为“持续维护的知识库”；把“新鲜度”改为“时效性”；把“处理凭证／审计记录”改为“处理记录与审计日志”；把“按治理策略升级”改为“按规则更新版本”。保留v1/v2、每次请求身份/权限/版本/删除门禁、先过滤再检索、隔离拒收、删除传播到切片/向量/缓存、缓存重新查权、成本取舍和检索增强不等于重新训练的边界。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": ""
+        }
+      },
+      "mechanism_and_unit_check": "Access checks still precede evidence exposure; topic scores confer no permission. Versions remain v1→v2, deletion propagates to derived representations, cache reuse rechecks caller access and no model-weight erasure is implied."
+    },
+    {
+      "lesson_id": "36",
+      "old_title": {
+        "zh": "亲手验证一个 AI 工作流",
+        "en": "Following an AI workflow end to end"
+      },
+      "display_title": {
+        "zh": "AI 分类与资料检索",
+        "en": "AI classification and document retrieval"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The title hid classification and retrieval. Chinese had reversed large-language-model wording, unclear audience terminology and an awkward repeated-you refusal string; the exact output was coordinated with owner code and fixture updates. Some held-out and consequence phrases were literal translations."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "dek",
+            "before": "训练分流器、过滤检索与原文引用，全部离线运行。",
+            "after": "用训练过的分类器选择主题，筛选资料后引用原文；整个流程离线运行。"
+          },
+          {
+            "field": "diagram.title",
+            "before": "训练分流器、过滤检索与原文引用，全部离线运行。",
+            "after": "用训练过的分类器选择主题，筛选资料后引用原文；整个流程离线运行。"
+          },
+          {
+            "field": "glossary[4].term",
+            "before": "保留评估资料",
+            "after": "预留测试资料"
+          },
+          {
+            "field": "industry.body",
+            "before": "来源负责人提供虚构政策，数据处理保留版本和受众，应用执行权限与拒答。团队可以先观察这些边界，再接入更大模型或更有后果的资料。",
+            "after": "来源负责人提供虚构政策，数据处理保留版本和受众，应用执行权限与拒答。团队可以先观察这些边界，再接入更大模型或错误使用后果更严重的资料。"
+          },
+          {
+            "field": "misconceptions[1].correction",
+            "before": "它只说明一组很小的虚构回归资料上的行为，具有明确限制。",
+            "after": "它只检查了一小组合成回归案例中的行为，适用范围有限。"
+          },
+          {
+            "field": "sections[0].heading",
+            "before": "从单独资料训练一个微型分流模型",
+            "after": "用独立训练样本建立主题分类器"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "预测时，把问题向量与各主题中心计算余弦相似度。只有最高分达到教学阈值 0.10 才选该主题，否则返回未知。它是训练过的分类器，却不是语言大模型。阈值是项目设定，不是校准后的置信概率；训练词汇不足时，换种表达就可能被分错或拒答。",
+            "after": "预测时，把问题向量与各主题中心计算余弦相似度。只有最高分达到教学阈值 0.10 才选该主题，否则返回未知。它是训练过的分类器，却不是大语言模型。阈值是项目设定，不是校准后的置信概率；训练词汇不足时，换种表达就可能被分错或拒答。"
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "主线问题是“我可以分享团队照片吗？”，分流结果为 photo。应用随后先检查调用者受众、来源版本和删除状态，再计算检索得分。公开的 KB-PHOTO-v2 符合条件；KB-PHOTO-v1 已过时，KB-CLIENT-v1 仅供员工，KB-DELETED-v1 已删除。即使分类器认为它们都属于照片，也不能跳过这些条件。",
+            "after": "主线问题是“我可以分享团队照片吗？”，分流结果为 photo。应用随后先检查用户可访问的资料类别、来源版本和删除状态，再计算检索得分。公开的 KB-PHOTO-v2 符合条件；KB-PHOTO-v1 已过时，KB-CLIENT-v1 仅供员工，KB-DELETED-v1 已删除。即使分类器认为它们都属于照片，也不能跳过这些条件。"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "被选记录直接返回保存的句子“取得同意后才能分享。”，并附 [KB-PHOTO-v2]；英文返回 Share only after consent.。标识让支持关系可以检查，但不能证明虚构规定完整、适用所有情境或满足法律要求。逐字引用限制了本例自由编造答案，却不能修复错误来源或误选段落。",
+            "after": "被选记录直接返回保存的句子“取得同意后才能分享。”，并附 [KB-PHOTO-v2]；英文返回“Share only after consent.”。标识让支持关系可以检查，但不能证明虚构规定完整、适用所有情境或满足法律要求。逐字引用限制了本例自由编造答案，却不能修复错误来源或误选段落。"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "“明天天气怎样？”在集合里没有可支持的答案，因此返回“没有有据可答的内容。”。公开用户询问受限的客户解禁日期也会拒答。这不证明资料在世界上不存在，只说明当前流程缺少合格的支持材料；不能为了说明拒答，反过来把隐藏文档的内容泄露出去。",
+            "after": "“明天天气怎样？”在集合里没有可支持的答案，因此返回“没有找到可支持回答的资料。”公开用户问“客户照片何时可以公开？”时，也会得到同样的拒答，因为当前流程没有获准使用的支持资料。这不证明资料在世界上不存在，只说明当前流程缺少合格的支持材料；不能为了说明拒答，反过来把隐藏文档的内容泄露出去。"
+          },
+          {
+            "field": "sections[4].heading",
+            "before": "固定保留问题是回归证据，不是普遍分数",
+            "after": "固定测试问题可检查回归，但不能代表普遍准确率"
+          },
+          {
+            "field": "title",
+            "before": "亲手验证一个 AI 工作流",
+            "after": "AI 分类与资料检索"
+          },
+          {
+            "field": "walkthrough[3].text",
+            "before": "天气问题返回“没有有据可答的内容。”，固定问题分别核对答案、出处与拒答。",
+            "after": "天气问题返回“没有找到可支持回答的资料。”，固定问题分别核对答案、出处与拒答。"
+          }
+        ],
+        "en": [
+          {
+            "field": "sections[0].heading",
+            "before": "Learn a tiny routing model from a separate fixture",
+            "after": "Train a small topic classifier on separate examples"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "The weather question has no supported answer in the supplied collection, so the workflow returns “No supported answer.” A public question about the restricted client embargo also refuses. This does not prove the information does not exist; it says the current workflow lacks eligible supporting evidence. Do not reveal a hidden document’s contents merely to explain the refusal.",
+            "after": "The weather question has no supported answer in the supplied collection, so the workflow returns “No supported answer.” For a public user, “When can the client photos be published?” also returns a refusal because the relevant source is restricted. This does not prove the information does not exist; it says the current workflow lacks eligible supporting evidence. Do not reveal a hidden document’s contents merely to explain the refusal."
+          },
+          {
+            "field": "title",
+            "before": "Following an AI workflow end to end",
+            "after": "AI classification and document retrieval"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.NearestCentroid.html",
+          "supports": "Centroids learned from labeled classes provide a simple classification idea; the project implements its own cosine-based router without this dependency.",
+          "supports_zh": "核对从带标签类别样本学习中心向量的简单分类思想；本项目自行实现余弦相似度分流，不依赖该软件包。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+          "supports": "Keep learning and evaluation roles separate; repeated evaluation use weakens independence.",
+          "supports_zh": "核对训练与评估资料的不同用途，以及反复使用评估资料会削弱独立性。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://www-nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html",
+          "supports": "Evaluate retrieval against explicit relevance judgments rather than answer fluency.",
+          "supports_zh": "核对检索应依据明确的相关性判断进行评估，而不能只看回答是否流畅。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/36.png",
+          "previous_sha256": "cda79172e4fb6d267fd905f410b811bc836d5fe86141894fc881ad77f4de77eb",
+          "final_sha256": "b3797bbd1f13695d0cf16328f80a48fb3f616704faa887e382cdd913757719ab",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/36-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Replace the main title only as specified; preserve the trained topic router, topic centroids, photo route, separate authorization/version/deletion filters, exact quote \"Share only after consent.\" with [KB-PHOTO-v2], matching words team/photo, weather refusal \"No supported answer.\" and all source IDs. In the footer replace \"Caller identity is not authentication\" with \"Caller input is not authentication\" to identify the demonstration boundary clearly. No model/LLM service call is added.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Exact Chinese refusal now matches owner-updated executable and fixtures: 没有找到可支持回答的资料。 Kept the lack-of-eligible-support boundary and no hidden publication-date disclosure."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/36.png",
+          "previous_sha256": "4581a8dcd6891e362569d3f981cb93e4938dcc095b0b2221a538e42d06b0f90b",
+          "final_sha256": "6f4473251ebd32481369160df74665a9d2091628f6ec3df712d139b530437f8a",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/36-zh-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "副标题改为“训练过的微型分类器＋资料筛选与检索＋原文引用”。把“可访问的受众”改为“用户可访问的资料类别”。把图中两处“没有有据可答的内容。”统一改成真实示例现已采用的“没有找到可支持回答的资料。”；底部主句可写“缺少支持资料，就不作无依据的回答”。把“调用方身份不是认证”改为“调用方参数不能证明真实身份”。保留主题中心/照片与报销、photo路由、先过滤再排序、全部KB标识及版本、逐字引用“取得同意后才能分享。”与出处、天气拒答、固定案例和离线不联网不调用大模型边界。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Exact Chinese refusal now matches owner-updated executable and fixtures: 没有找到可支持回答的资料。 Kept the lack-of-eligible-support boundary and no hidden publication-date disclosure."
+        }
+      },
+      "mechanism_and_unit_check": "The owner updated the Chinese refusal output in executable/heldout fixtures and verified it. This review preserves 12 training examples, threshold 0.10, separate topic and permission checks, minimum lexical overlap, exact KB-PHOTO-v2 quotations and four fixed evaluation cases per language; refusal states lack of eligible support in this workflow, not nonexistence elsewhere.",
+      "owner_coordination": "Exact Chinese refusal is 没有找到可支持回答的资料。 The client-photo question is 客户照片何时可以公开？ / When can the client photos be published? The owner updated the executable fixture and verified four tests/eight fixed cases, public refusal without citation and staff-only source/date behavior. This lesson text/image review does not expose the private date in the public refusal."
+    },
+    {
+      "lesson_id": "37",
+      "old_title": {
+        "zh": "怎样相信一个过程是对的",
+        "en": "Why a procedure can be trusted"
+      },
+      "display_title": {
+        "zh": "程序正确性证明",
+        "en": "Proving program correctness"
+      },
+      "revised_at": "2026-12-06",
+      "language_findings": [
+        "The vague title concealed program correctness. The vending example used invented coin amounts and could confuse money with item or coin counts; several Chinese sentences used compressed specification and atomicity wording.",
+        "Owner requested explicit grammatical subjects in the induction boxes, whole-yuan units and a complete negative-balance explanation."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "dek",
+            "before": "把直觉分成状态、守卫与归纳，明确一个结论究竟保证什么。",
+            "after": "用状态、不变量和数学归纳，在明确前提下证明规则始终成立。"
+          },
+          {
+            "field": "diagram.alt",
+            "before": "两币售货模型记录累计投入、出货、退款和余额，受守卫约束的转移保持守恒式；图中展示负余额反例，并把 AI 提议规则接入同样的核对过程。",
+            "after": "每件2元的售货模型记录累计投入金额、出货件数、累计退款金额与余额，受守卫约束的转移保持守恒式；图中展示负余额反例，并把 AI 提议规则接入同样的核对过程。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "等式与非负条件共同推出 2D ≤ P。模型假定转移原子、记录准确；没有证明真实送达或最终进展。",
+            "after": "等式与非负条件共同推出 2D ≤ P。模型假定每次转移不可分割且记录准确；没有证明实物已交付或最终一定有进展。"
+          },
+          {
+            "field": "diagram.nodes[2].detail",
+            "before": "币额守恒与非负整数",
+            "after": "金额守恒与非负整数条件"
+          },
+          {
+            "field": "diagram.title",
+            "before": "沿着受守卫约束的步骤追踪币额",
+            "after": "按出货条件追踪金额变化"
+          },
+          {
+            "field": "industry.body",
+            "before": "财务定义币额口径，产品和运维定义什么算付款、交付与恢复。先把含义写清，才能发现服务或政策核验遗漏了哪些条件。",
+            "after": "财务定义金额的计算口径，产品和运维定义什么算付款、交付与恢复。先把含义写清，才能发现服务或政策核验遗漏了哪些条件。"
+          },
+          {
+            "field": "industry.title",
+            "before": "规格使职责可核对",
+            "after": "规格说明使职责可核对"
+          },
+          {
+            "field": "scenario",
+            "before": "虚构售货机每件商品收两枚相同的币。我们要解释：记录中的出货价值为什么不会超过累计投入币额？几次购物顺利只是有用观察，无法覆盖任意长、任意顺序的投币、出货和退款过程。",
+            "after": "虚构售货机每件商品2元，每次投入1元。我们要证明：记录中的出货价值不会超过累计投入金额。几次购物顺利只是有用观察，无法覆盖任意长、任意顺序的投币、出货和退款过程。"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "把状态写成 (P,D,R,C)：P 是累计投入币额，D 是累计出货件数，R 是累计退款币额，C 是剩余余额。四项都是非负整数，初态全为零。P、R、C 的单位是币，2D 则把件数换算成同一单位，不能直接把币数与商品件数相加。",
+            "after": "把状态写成 (P,D,R,C)：P 是累计投入金额，D 是累计出货件数，R 是累计退款金额，C 是余额。P、R、C 的单位是元，D 的单位是件。四项初始值均为零，都是非负整数；本教学模型按整元计算。每件2元，因此 2D 表示 D 件商品的价值，单位也是元，不能把金额与件数直接相加。"
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "投币使 P、C 各加一。出货只在 C ≥ 2 时允许，随后 D 加一、C 减二。退款把旧的 C 加到 R，再将 C 置零；其他计数不变。每次转移在数学模型里是一个原子步骤，不允许另一个事件只看到更新了一半的状态。",
+            "after": "每次投入1元，使 P、C 各增加1元。出货只在 C ≥ 2 时允许，随后 D 增加1件、C 减少2元。退款把旧的 C 加到 R，再将 C 置零；其他计数不变。每次转移在数学模型里是一个原子步骤，不允许另一个事件只看到更新了一半的状态。"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "C ≥ 2 是守卫条件。余额为一时，请求出货不改变状态，而不是先欠下一币或默许以后补款。真实服务还要另外定义输入资格、授权和传感器是否可信。AI 提议一条转移规则，也必须经过同样的规格与守卫检查；听起来合理的文字不会自行使动作具备执行条件。",
+            "after": "C ≥ 2 是守卫条件。余额为1元时，请求出货不改变状态，而不是先欠1元或默许以后补款。真实服务还要另外定义输入资格、授权和传感器是否可信。AI 提议一条转移规则，也必须经过同样的规格说明与守卫检查；听起来合理的文字不会自行使动作具备执行条件。"
+          },
+          {
+            "field": "sections[2].paragraphs[0]",
+            "before": "令性质 I 为 P = 2D + R + C，并且四计数均为非负整数：投入币额分布在商品价值、退款与可用余额中。给定解释后有真假的陈述称为命题；I 的真假取决于状态，因此也称谓词。“若 I 在此前成立，则每种允许步骤之后仍成立”是一个蕴含关系，不是对历史频率的估计。",
+            "after": "令性质 I 为 P = 2D + R + C，并且四个状态量均为非负整数：投入金额分别计入商品价值、退款金额与可用余额。给定解释后有真假的陈述称为命题；I 的真假取决于状态，因此也称谓词。“若 I 在此前成立，则每种允许步骤之后仍成立”是一个蕴含关系，不是对历史频率的估计。"
+          },
+          {
+            "field": "sections[3].heading",
+            "before": "用归纳覆盖任意有限步数",
+            "after": "用数学归纳法证明任意有限步后的不变量"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "基础：全零初态满足 I。保持：假设任意一次允许转移前 I 成立。投币让等式两侧都加一；出货使右侧变化 +2−2=0；退款只是把 R+C 换成 (R+C)+0。逐类检查覆盖了全部规则。出货守卫保证 C 不会变负，其他更新也保持非负与整数性质。",
+            "after": "初始状态：所有值为零，满足不变量 I。保持步骤：假设某次按规则转移之前 I 成立。投币让等式两侧都加一；出货使右侧变化 +2−2=0；退款只是把 R+C 换成 (R+C)+0。逐类检查覆盖了全部规则。出货守卫保证 C 不会变负，其他更新也保持非负与整数性质。"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "安全不代表活性，例如最终出货或退款：永远不操作也保留该不变量。实物动作与记录之间崩溃、并发更新、有限整数范围和实现错误，都需要追加模型及检查。当代 AI 政策核验还依赖自然语言被正确转成规格；相对于错误规则的证明，仍不是业务想要的保证。数学论证、测试和运行证据各有作用。",
+            "after": "安全不代表活性，例如最终出货或退款：永远不操作也保留该不变量。实物动作与记录之间崩溃、并发更新、有限整数范围和实现错误，都需要追加模型及检查。当代 AI 政策核验还依赖自然语言被正确转成规格说明；相对于错误规则的证明，仍不是业务想要的保证。数学论证、测试和运行证据各有作用。"
+          },
+          {
+            "field": "takeaways[2]",
+            "before": "守卫、模型前提、安全与最终进展是不同责任。",
+            "after": "守卫条件、模型前提、安全性质与最终进展需要分别核对和论证。"
+          },
+          {
+            "field": "title",
+            "before": "怎样相信一个过程是对的",
+            "after": "程序正确性证明"
+          },
+          {
+            "field": "walkthrough[0].text",
+            "before": "P、R、C 是币额，D 是件数，初态 (0,0,0,0)。",
+            "after": "P、R、C 的单位是元，D 的单位是件；每件2元，每次投入1元，初态 (0,0,0,0)。"
+          }
+        ],
+        "en": [
+          {
+            "field": "dek",
+            "before": "State, guards and induction turn a plausible story into a claim with explicit boundaries.",
+            "after": "Use states, invariants and induction to prove a claim under explicit assumptions."
+          },
+          {
+            "field": "diagram.alt",
+            "before": "A two-coin vending model tracks inserted coins, dispensed items, refunds and credit; guarded transitions preserve their value equation, with an unguarded negative-credit counterexample and an AI-proposed rule entering the same verification step.",
+            "after": "A vending model with a ¥2 item price tracks the amounts inserted and refunded, items dispensed and the balance; guarded transitions preserve their value equation, with an unguarded negative-credit counterexample and an AI-proposed rule entering the same verification step."
+          },
+          {
+            "field": "scenario",
+            "before": "A fictional vending machine sells one item for two identical coins. We want to explain why its recorded goods cannot exceed the value inserted. A few successful purchases are useful observations, but they do not cover every length or ordering of insert, dispense and refund events.",
+            "after": "A fictional vending machine charges ¥2 per item and accepts ¥1 at each insert step. We want to prove that the value of recorded goods cannot exceed the total amount inserted. A few successful purchases are useful observations, but they do not cover every length or ordering of insert, dispense and refund events."
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "Write a state as (P,D,R,C). P is the total number of coins inserted so far; D counts items dispensed; R counts coins refunded so far; C is the remaining credit in coins. All four are nonnegative integers and initially zero. P, R and C are coin amounts, whereas 2D converts item count into the same coin unit.",
+            "after": "Write a state as (P,D,R,C). P is the total amount inserted; D is the number of items dispensed; R is the total amount refunded; C is the remaining balance. P, R and C are amounts in yuan; D is measured in items. All four start at zero and are nonnegative integers: this teaching model uses amounts in whole yuan. At ¥2 per item, 2D is the value of D items in yuan."
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "A state machine describes possible next states, not necessarily a finite collection of states. These cumulative counters are unbounded in the mathematical model. We omit stock shortages, multiple customers, counterfeit coins and broken sensors; calling a counter “dispensed” does not establish physical delivery. What is remembered must match what the intended claim needs.",
+            "after": "A state machine describes possible next states, not necessarily a finite collection of states. These cumulative counters are unbounded in the mathematical model. We omit stock shortages, multiple customers, counterfeit coins and broken sensors; calling a counter “dispensed” does not establish physical delivery. The state must retain the information needed to evaluate the claim."
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "Insert adds one to P and C. Dispense is enabled only when C ≥ 2, then adds one to D and subtracts two from C. Refund adds the old C to R and sets C to zero. Other counters remain unchanged. Each transition is one atomic mathematical step: another event cannot observe only half of its update.",
+            "after": "Each insert step adds 1 yuan to P and C. Dispense is enabled only when C ≥ 2, then adds one item to D and subtracts 2 yuan from C. Refund adds the old C to R and sets C to zero. Other state values remain unchanged. Each transition is one atomic mathematical step: another event cannot observe only half of its update."
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "The condition C ≥ 2 is a guard. With C=1, a dispense request leaves the model state unchanged rather than borrowing a coin or promising later payment. Input eligibility, authorization and sensor accuracy would need separate rules in a real service. An AI-proposed transition must pass the same guard and specification checks; prose suggesting a reasonable action does not enable it.",
+            "after": "The condition C ≥ 2 is a guard. With a balance of 1 yuan, a dispense request leaves the model state unchanged rather than borrowing 1 yuan or promising later payment. Input eligibility, authorization and sensor accuracy would need separate rules in a real service. An AI-proposed transition must pass the same guard and specification checks; prose suggesting a reasonable action does not enable it."
+          },
+          {
+            "field": "title",
+            "before": "Why a procedure can be trusted",
+            "after": "Proving program correctness"
+          },
+          {
+            "field": "walkthrough[0].text",
+            "before": "P, R and C are coins; D is item count. Start (0,0,0,0).",
+            "after": "P, R and C are amounts in yuan; D is an item count. Each item costs ¥2 and each insert adds ¥1. Start (0,0,0,0)."
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+          "supports": "Propositions, induction on steps, state machines and preserved invariants; correctness and termination have different obligations. Original vending example developed for this course.",
+          "supports_zh": "核对命题、按步骤归纳、状态机与不变量的保持，并区分正确性和终止性的证明要求；售货机算例为本课程原创。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+          "supports": "Validating translated content against an explicitly defined policy has scope limits; it does not by itself protect against prompt injection or establish arbitrary real-world truth.",
+          "supports_zh": "核对依据明确政策检查形式化内容的适用范围；这种检查不自动防止提示注入，也不证明任意现实陈述为真。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/address-failed-automated-reasoning-tests.html",
+          "supports": "Wrong natural-language translation and wrong formal rules are distinct failure sources; inspect the translation as well as the mathematical result.",
+          "supports_zh": "核对自然语言翻译错误与形式化规则错误的区别；既要检查翻译，也要检查数学结果。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/37.png",
+          "previous_sha256": "a08f8f72bb5b876b31e813e5ceae092bb3c1be1616f46c2ba0e14469131a3fe4",
+          "final_sha256": "f810602c529949100aca0818216399ee66cf96865c3c40b94b716f1f121c9fcc",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/37-en-title-language-2026-12-06.txt",
+            "visual-assets/prompts/37-en-title-language-correction-2026-12-06.txt",
+            "visual-assets/prompts/37-en-title-language-correction2-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-06",
+          "wording_changes": "Use subtitle \"A vending machine: ¥2 per item, ¥1 per insert\". Replace EVERY monetary coin-count label throughout the poster with amounts in yuan: P = \"total amount inserted (yuan)\"; D = \"items dispensed\"; R = \"total refunded (yuan)\"; C = \"balance (yuan)\". Both price labels become \"¥2 per item\". Under P, R and C in the invariant label units \"yuan\"; under 2D use \"item value (yuan)\". State \"Amounts are whole yuan; D counts items. All values are nonnegative integers.\" The insert panel becomes \"Insert ¥1: P + 1, C + 1\". Coins may remain as illustrations but any marked coin should say ¥1, never redefine P as coin count. Keep P = 2D + R + C and 2D ≤ P, exact zero-to-(3,1,1,0) trace and 3 = 2 × 1 + 1 + 0, C ≥ 2 guard, old-C refund, base/step/induction and removed-guard (0,0,0,0) → (0,1,0,−2) counterexample unchanged. Clarify counterexample negative C means −2 yuan. Preserve atomicity/model/safety-versus-liveness limits. No occurrences of \"two-coin\", \"coins/item\" or coin-based units should remain.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Final owner-requested fluency pass: explicit subjects in all three induction boxes; whole-yuan phrasing, unchanged other values and complete negative-balance sentence. All original tuples, amounts, conservation equations and arrows rechecked."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/37.png",
+          "previous_sha256": "c2325b31d6a1dd81b498d44b9212f08f234ef7903cc59253e17eda581bab5eef",
+          "final_sha256": "d1c39a31dd9c2c02a99b925b615ba3c88f23cf35899a632ecc01773fc74ba0a8",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/37-zh-title-language-2026-12-06.txt",
+            "visual-assets/prompts/37-zh-title-language-correction-2026-12-06.txt",
+            "visual-assets/prompts/37-zh-title-language-correction2-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-06",
+          "wording_changes": "主标题必须为“程序正确性证明”。副标题改为“每件2元的售货机：用不变量与归纳证明金额守恒”。全图所有金额单位改成自然的“元”，不能出现“2币”“币额”或“币/件”。两处商品标价均为“每件2元”。变量定义必须清楚：P：累计投入金额（元）；D：累计出货件数（件）；R：累计退款金额（元）；C：余额（元）。注明“教学按整元计算，各状态量为非负整数”。投入步骤写“每次投入1元：P + 1，C + 1”；投币动作可保留常用词，金额标签用元，硬币插画可留，每枚标1元。把“为什么它一直是对的”改为“用数学归纳证明不变量”；把“仍需核对规格与守卫”改为“仍需核对规则说明与出货条件”。所有“投入币额”改为“投入金额”。务必原样保留 P = 2D + R + C、2D ≤ P、完整五步状态轨迹、3 = 2 × 1 + 1 + 0、C ≥ 2、退款使用旧C、初态/保持/归纳和去掉守卫时 (0,0,0,0) → (0,1,0,−2) 的负余额反例（−2为元）。保留安全不等于最终送达及模型假设。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Final owner-requested fluency pass: explicit subjects in all three induction boxes; whole-yuan phrasing, unchanged other values and complete negative-balance sentence. All original tuples, amounts, conservation equations and arrows rechecked."
+        }
+      },
+      "mechanism_and_unit_check": "Amounts P/R/C are yuan; D is items. Price is 2 yuan/item and each insert is 1 yuan; all state components are nonnegative integers in the whole-yuan model. All original tuples, conservation proof by transition cases, 2D≤P conclusion and unguarded negative-balance counterexample remain mathematically unchanged.",
+      "requested_unit_revision": "Every item costs 2 yuan; each deposit adds 1 yuan. P, R and C are whole-yuan amounts; D counts items. All remain nonnegative integers. P=2D+R+C and 2D≤P, all six trace tuples, the old-balance refund update and the no-guard negative-balance counterexample are preserved. Coin references in model omissions or the action name do not define a coin-count unit.",
+      "final_fluency_corrections": {
+        "zh": [
+          "每件商品 2 元：用不变量与数学归纳法证明金额守恒",
+          "初始状态满足不变量",
+          "每次按规则转移，都保持不变量",
+          "任意有限次转移后，不变量仍成立"
+        ],
+        "en": [
+          "Each item costs ¥2; each deposit adds ¥1.",
+          "Amounts are in whole yuan; D counts items. All values are nonnegative integers.",
+          "Other values unchanged.",
+          "The equation holds, but a balance of −2 yuan violates nonnegativity."
+        ]
+      }
+    },
+    {
+      "lesson_id": "38",
+      "old_title": {
+        "zh": "亲手造一个规则世界",
+        "en": "Build a small rule-based world"
+      },
+      "display_title": {
+        "zh": "有限状态机",
+        "en": "Finite-state machines"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The original metaphor concealed finite-state machines. Chinese alternated between event symbols, words and strings in ways that could confuse accepted sequences with individual events; several headings and the invented poster term state reader were unnatural."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "dek",
+            "before": "用一张完整有限转移表，识别明确规定的订单事件语言。",
+            "after": "用完整的状态转移表，判断订单事件序列是否符合规则。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "完整表只接受三个词，ERROR 吸收后续已知事件。枚举覆盖长度 0–5；真实付款、授权和送达均不在模型内。",
+            "after": "完整表只接受三种事件序列，ERROR 吸收后续已知事件。枚举覆盖长度 0–5；真实付款、授权和送达均不在模型内。"
+          },
+          {
+            "field": "diagram.nodes[1].detail",
+            "before": "NEW 与五种有限后续状态",
+            "after": "NEW 等六个状态"
+          },
+          {
+            "field": "glossary[3].term",
+            "before": "确定有限自动机",
+            "after": "确定性有限自动机"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "有限状态集 Q={NEW,PAID,SHIPPED,DELIVERED,CANCELED,ERROR}，初态 q₀=NEW，接受态集合 F={DELIVERED,CANCELED}。确定有限自动机可以写成 (Q,Σ,δ,q₀,F)，δ 为每个“状态、符号”对指定唯一下一状态。“有限”指状态数有限，不是输入只能有固定最大长度。",
+            "after": "有限状态集 Q={NEW,PAID,SHIPPED,DELIVERED,CANCELED,ERROR}，初态 q₀=NEW，接受态集合 F={DELIVERED,CANCELED}。确定性有限自动机可以写成 (Q,Σ,δ,q₀,F)，δ 为每个“状态、符号”对指定唯一下一状态。“有限”指状态数有限，不是输入只能有固定最大长度。"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "表是规格；world.py 先把所有格子初始化为 ERROR，再覆盖五个允许转移。transition 校验参数后查一个格子；simulate 从 NEW 开始，记录每次“此前状态、事件、此后状态”，读完全部输入才检查最终状态是否属于 F。不能一到接受态就忽略后续符号。",
+            "after": "转移表就是本例的规则说明；world.py 先把所有格子初始化为 ERROR，再覆盖五个允许转移。transition 校验参数后查一个格子；simulate 从 NEW 开始，记录每次“此前状态、事件、此后状态”，读完全部输入才检查最终状态是否属于 F。不能一到接受态就忽略后续符号。"
+          },
+          {
+            "field": "sections[3].heading",
+            "before": "把转移结构、代码与有界证据对齐",
+            "after": "对照转移规则、代码和有限范围内的测试"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "接受语言恰为 {cancel, pay cancel, pay ship deliver}：检查从 NEW 到两个接受态的全部路线，再看接受态后任一事件都进入吸收态 ERROR，就能排除其他词。图中没有能产生更多接受词的非错误环。这是针对本自动机任意长度输入的结构性解释。",
+            "after": "该自动机识别的语言恰为 {cancel, pay cancel, pay ship deliver}：检查从 NEW 到两个接受态的全部路线，再看接受态后任一事件都进入吸收态 ERROR，就能排除其他事件序列。除 ERROR 外不存在循环路径，因此不会产生其他可接受的事件序列。这是针对本自动机任意长度输入的结构性解释。"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "另外，unittest 核对表的完备性、吸收态、轨迹与输入错误；bounded_check 枚举长度 0 到 5 的全部串，与独立声明的三词集合比较：1+4+16+64+256+1024=1365 次，接受三个。有界测试只直接说明所选范围，不能单独证明所有长度。expected-output.txt 来自实际执行，不是手写答案。",
+            "after": "另外，unittest 核对表的完备性、吸收态、轨迹与输入错误；bounded_check 枚举长度 0 到 5 的全部串，与独立声明的三种事件序列的集合比较：1+4+16+64+256+1024=1365 次，其中三种被接受。有界测试只直接说明所选范围，不能单独证明所有长度。expected-output.txt 来自实际执行，不是手写答案。"
+          },
+          {
+            "field": "sections[4].heading",
+            "before": "抽象的价值依赖于记住它省略了什么",
+            "after": "使用抽象模型时，要说明省略了什么"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "对 AI 智能体，这给出清楚的候选事件边界：先校验符号，再检查当前状态是否允许。通过识别器也不授予权限、不执行工具。当前自动推理系统仍须区分自然语言翻译与形式规则核验；表被完美模拟，也可能实现了错误需求。规格、实现与真实效果需要分别核对。",
+            "after": "对 AI 智能体，这给出清楚的候选事件边界：先校验符号，再检查当前状态是否允许。通过识别器也不授予权限、不执行工具。当前自动推理系统仍须区分自然语言翻译与形式规则核验；表被完美模拟，也可能实现了错误需求。规则说明、程序实现与真实效果需要分别核对。"
+          },
+          {
+            "field": "takeaways[2]",
+            "before": "吸收态、边界错误、未完成前缀与真实业务失败含义不同。",
+            "after": "吸收态、未知输入错误、未完成前缀与真实业务失败含义不同。"
+          },
+          {
+            "field": "title",
+            "before": "亲手造一个规则世界",
+            "after": "有限状态机"
+          },
+          {
+            "field": "walkthrough[1].title",
+            "before": "运行完整词",
+            "after": "运行完整序列"
+          },
+          {
+            "field": "walkthrough[3].text",
+            "before": "图的结构说明只有三个接受词；程序另核对 1365 个有界输入。",
+            "after": "图的结构说明只有三种事件序列会被接受；程序另核对 1365 个有界输入。"
+          }
+        ],
+        "en": [
+          {
+            "field": "sections[3].heading",
+            "before": "Relate the graph, code and bounded evidence",
+            "after": "Compare the transition rules with the program’s checks"
+          },
+          {
+            "field": "takeaways[2]",
+            "before": "A sink, a boundary error, an incomplete prefix and a real business failure mean different things.",
+            "after": "A sink state, an unknown input symbol, an incomplete sequence and a real business failure mean different things."
+          },
+          {
+            "field": "title",
+            "before": "Build a small rule-based world",
+            "after": "Finite-state machines"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://web.stanford.edu/class/cs103/lectures/15/Condensed%20Lecture%20Slides.pdf",
+          "supports": "Alphabet, finite strings including epsilon, languages, total deterministic transition functions, tabular simulation and end-of-input acceptance. Accessed Autumn 2026 edition.",
+          "supports_zh": "核对字母表、空串与形式语言、完整的确定性转移函数、按表模拟及输入结束时的接受判断；所阅为2026年秋季版。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://docs.python.org/3.9/library/unittest.html",
+          "supports": "Standard-library test cases, assertions, exception checks and reproducible test execution.",
+          "supports_zh": "核对标准库测试用例、断言、异常检查和可重复的测试运行方法。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/address-failed-automated-reasoning-tests.html",
+          "supports": "Wrong natural-language translation and wrong formal rules are distinct failure sources; inspect the translation as well as the mathematical result.",
+          "supports_zh": "核对自然语言翻译错误与形式化规则错误的区别；既要检查翻译，也要检查数学结果。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/38.png",
+          "previous_sha256": "2590de7232680f45399c1ef4d76e3340efdbafb12572e072f8b5e0bb4e5c3cc2",
+          "final_sha256": "6f79cc45cc7ee80541b92d8596205a0833e068195f18891034dbce470a0ec707",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/38-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-06",
+          "wording_changes": "Replace the subtitle with \"Recognize valid order-event sequences\". Replace the monitor label \"Deterministic state reader (DFA)\" with \"Deterministic finite automaton (DFA)\". Replace \"One word = one event symbol\" with \"Each event name is one symbol\". Preserve all 24 table cells, state names, starting arrow, accepting stars, alphabet, δ: Q × Σ → Q, six-states-times-four count, successful pay/ship/deliver and rejecting ship/pay traces, final-input requirement, three accepted sequences, refund-outside-alphabet input error and 1,365 checks of lengths 0–5.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Inspected all 24 transition cells against the pre-edit table, four event names, six states, start arrow/accepting stars, complete and rejecting traces, three accepted sequences and 1365 bounded cases. No DFA mechanism, code or counts changed."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/38.png",
+          "previous_sha256": "667c840e3ba19b1b0817f4358f518088f00d5ea93db7d8abd2f78bd7b6754758",
+          "final_sha256": "d9d74abcd90b5cdd61aafd6fb482b082ef91447797b3876f75029d8f1e634bd8",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/38-zh-title-language-2026-12-06.txt",
+            "visual-assets/prompts/38-zh-title-language-correction-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "副标题改为“用订单事件序列理解状态、转移与接受条件”。把“状态读取器（确定性）”改为“确定性有限自动机（DFA）”；把“一个事件词就是一个符号”改为“每个事件名称表示一个符号”；把“接受的订单事件”改为“接受的事件序列”，把“拒绝的订单事件”改为“拒绝的事件序列”；把底部“有界测试不等于任意长度证明”改为“有限范围内的测试，不等于对所有长度的证明”。保留全部24个表格值、6个状态、4个符号、初态箭头、接受态星号、δ关系、两条轨迹、读完整串后判断、三种接受序列、refund未知输入错误、长度0–5与1,365/3计数以及真实支付/重试边界。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Preserved the already natural line 读完全部符号，再检查最终状态。 at owner request; no transition, trace, count or other label changed in this correction."
+        }
+      },
+      "mechanism_and_unit_check": "The six states and four symbols still define exactly 24 transitions. Acceptance occurs only after all input; language remains {cancel, pay cancel, pay ship deliver}; ERROR absorbs known symbols, refund is outside the alphabet, and 1+4+16+64+256+1024=1365 bounded cases are not an all-length proof.",
+      "final_fluency_correction": "Retained the natural, accurate original instruction 读完全部符号，再检查最终状态。 DFA table, 24 transitions, accepting states and all finite-test limits remain unchanged."
+    },
+    {
+      "lesson_id": "39",
+      "old_title": {
+        "zh": "沿着图走一遍算法",
+        "en": "Following an algorithm through a graph"
+      },
+      "display_title": {
+        "zh": "排序、查找与图算法",
+        "en": "Sorting, searching and graph algorithms"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The journey title hid sorting/search/graph algorithms. Chinese optimization and complexity headings were compressed, one-edge wording lacked a classifier, and the takeaway did not distinguish merge preconditions from binary-search preconditions clearly."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "ai.body",
+            "before": "主图让 AI 提议路线先经过目标选择及边和成本检查。自动算法搜索也需要可靠评价器；优化错误评分可能让数字变好、真实任务变差。有日期的材料另记录当前实践；本固定图不是复现前沿性能基准。",
+            "after": "主图让 AI 提议路线先经过目标选择及边和成本检查。用自动化方法搜索新算法，也需要可靠的评估方法；优化错误评分可能让数字变好、真实任务变差。有日期的材料另记录当前实践；本固定图不是复现前沿性能基准。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "共用图固定且有向；BFS 最少边数，Dijkstra 最低非负可加成本。排序及二分体现保持的事实，AI 候选路线也经过相同目标和边检查。",
+            "after": "共用图固定且有向；BFS 最少边数，Dijkstra 在非负边权下使总成本最低。排序及二分体现保持的事实，AI 候选路线也经过相同目标和边检查。"
+          },
+          {
+            "field": "sections[2].heading",
+            "before": "BFS 优化有向边数",
+            "after": "BFS 寻找边数最少的有向路径"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "展开 B 不增加未发现节点；D 出队时前驱为 A，重建得 A→D：一跳、成本 8。先进先出的分层保证后发现路线不可能有更少边；入队即标记避免重复与环。邻接表中每节点最多入队一次，每出边最多检查一次，搜索最坏时间 O(V+E)，额外搜索存储 O(V)。",
+            "after": "展开 B 不增加未发现节点；D 出队时前驱为 A，重建得 A→D：一跳、成本 8。先进先出的分层保证后发现路线不可能有更少边；入队即标记避免重复与环。邻接表中每节点最多入队一次，每条出边最多检查一次，搜索最坏时间 O(V+E)，额外搜索存储 O(V)。"
+          },
+          {
+            "field": "sections[3].heading",
+            "before": "Dijkstra 优化非负边权之和",
+            "after": "Dijkstra 在非负边权下寻找总成本最低的路径"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "初始 A 距离为零，其他节点未知。取出当前最小候选，再松弛它的出边：经此节点的新路线更便宜才替换。A 先提出 B=1、C=4、D=8；取出 B=1 后，C 改为 2、D 改为 6；取出 C=2 后，D 改为 3。最后 D=3 出堆，重建 A→B→C→D，三跳、总成本 1+1+1=3。",
+            "after": "初始 A 距离为零，其他节点未知。取出当前距离最小的候选节点，再松弛它的出边：经此节点的新路线更便宜才替换。A 先提出 B=1、C=4、D=8；取出 B=1 后，C 改为 2、D 改为 6；取出 C=2 后，D 改为 3。最后 D=3 出堆，重建 A→B→C→D，三跳、总成本 1+1+1=3。"
+          },
+          {
+            "field": "sections[4].heading",
+            "before": "实现、目标与分析必须对齐",
+            "after": "分析效率时，要明确实现方法和优化目标"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "在本带权图中，BFS 与 Dijkstra 本来就不该给出同样目标值。若所有边权为一，最少跳数也就是最低成本，可用作核对性质。真实配送、交通与 AI 路线建议还需先定单位、允许边和约束；漂亮路线可能根本不存在、不具备无障碍通行条件，或优化错了目标。要核对图与目标，也核对返回成本。",
+            "after": "两种算法优化的指标不同，因此在本带权图中会选出不同路线。若所有边权为一，最少跳数也就是最低成本，可用作核对性质。真实配送、交通与 AI 路线建议还需先定单位、允许边和约束；漂亮路线可能根本不存在、不具备无障碍通行条件，或优化错了目标。要核对图与目标，也核对返回成本。"
+          },
+          {
+            "field": "takeaways[0]",
+            "before": "排序和二分需要由有序性与保持的事实支撑。",
+            "after": "归并要求两半已经有序；二分要求数组有序，并持续缩小候选区间。"
+          },
+          {
+            "field": "takeaways[1]",
+            "before": "BFS 最少跳，Dijkstra 最低非负可加成本。",
+            "after": "BFS 最少跳，Dijkstra 在非负边权下使总成本最低。"
+          },
+          {
+            "field": "title",
+            "before": "沿着图走一遍算法",
+            "after": "排序、查找与图算法"
+          }
+        ],
+        "en": [
+          {
+            "field": "takeaways[0]",
+            "before": "Ordering and maintained facts justify sorting and binary-search steps.",
+            "after": "Merge requires sorted halves; binary search requires a sorted array and a shrinking candidate interval."
+          },
+          {
+            "field": "title",
+            "before": "Following an algorithm through a graph",
+            "after": "Sorting, searching and graph algorithms"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://algs4.cs.princeton.edu/22mergesort/",
+          "supports": "Recursive divide/sort/merge, sorted-subarray preconditions and O(n log n) time with O(n) auxiliary storage for the standard array implementation. Reverified indexed primary page.",
+          "supports_zh": "核对递归拆分、排序与归并，两段输入须已排序的前提，以及标准数组实现的 O(n log n) 时间和 O(n) 辅助空间。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://algs4.cs.princeton.edu/11model/",
+          "supports": "Binary search takes a sorted array and narrows an index interval; source is a Java implementation, while the lesson traces the language-independent mechanism.",
+          "supports_zh": "核对二分查找如何在有序数组中缩小索引区间；原资料使用 Java，本课展示不依赖语言的机制。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://algs4.cs.princeton.edu/42digraph/",
+          "supports": "Adjacency-list representation and breadth-first search for shortest directed paths measured by edge count. Reverified through the indexed primary-source page after direct open was unavailable.",
+          "supports_zh": "核对邻接表表示，以及按边数计算最短有向路径的广度优先搜索。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "url": "https://algs4.cs.princeton.edu/44sp/",
+          "supports": "Weighted directed paths, relaxation, nonnegative-weight Dijkstra and explicit unreachable cases. Source implementation details differ from this course's lazy Python heap.",
+          "supports_zh": "核对带权有向路径、松弛、非负边权下的 Dijkstra 和不可达情况；原实现细节与本课程的 Python 懒更新堆不同。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/39.png",
+          "previous_sha256": "dd29feafc9443a7c52d5f8f7f2f508fe4870f32ef62c737bc545602cbe09b714",
+          "final_sha256": "0bafeda5b29f7236377414889d800333c0bcce818cf2353198bde92fee39f117",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/39-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Change the main title only. Preserve the latest corrected Dijkstra result exactly \"3 hops, cost 3\" for A→B→C→D, versus BFS \"1 hop; cost 8\" for A→D. Preserve ALL six directed edges A→B=1, B→C=1, C→D=1, A→D=8, A→C=4, B→D=5; sorted arrays and bounds; queue [B,D,C]; C:4→2, D:8→6→3; nonnegative-weight, finalization and complexity conditions. Do not regress to an earlier two-hop image.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Latest three-hop Dijkstra correction preserved; inspected every graph edge, array, bound, queue, relaxation and result label."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/39.png",
+          "previous_sha256": "01886fe524ee57474e70749b9e018f87652114d48da409956b4080e020505016",
+          "final_sha256": "937cfb7a1feac62c3418128a5709824bed472be1f262416cc20eff7acf99e4ad",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/39-zh-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "主标题改为指定主题，保留自然副标题“先确定目标，再讨论哪条路最短”。把“首次发现确定跳数；不比较边权”改为“首次入队时确定最少跳数；不比较边权”；把“按当前最小距离出堆（确定）”改为“取出当前距离最小的节点”。其余排序/二分、六条有向边、所有数字、BFS A→D一跳成本8、Dijkstra A→B→C→D三跳成本3、候选改进、AI目标核对、非负边权与复杂度条件保持不变。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Latest three-hop Dijkstra correction preserved; inspected every graph edge, array, bound, queue, relaxation and result label."
+        }
+      },
+      "mechanism_and_unit_check": "Rechecked all six edges, sorted lists and binary-search bounds, BFS one-hop cost 8 versus Dijkstra three-hop cost 3, queue and relaxation sequence, nonnegative-weight precondition and distinction between asymptotic counts and timing."
+    },
+    {
+      "lesson_id": "40",
+      "old_title": {
+        "zh": "做一个可测量的路线规划器",
+        "en": "A measurable route planner"
+      },
+      "display_title": {
+        "zh": "路线规划算法",
+        "en": "Route-planning algorithms"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The title emphasized measurability rather than route-planning algorithms. Chinese representation, outgoing-neighbor and integer-teaching-unit phrases were awkward; one oracle heading lacked an object, toy wording was unsuitable, and elapsed interval wording was literal."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "ai.body",
+            "before": "主图把 AI 代码放在契约与独立枚举器之前。当前算法搜索同样依赖评价器和约束；发表的提升不会验证本玩具，也不免除人对目标的责任。来源日期与观察边界保留在补充证据中。",
+            "after": "主图把 AI 代码放在契约与独立枚举器之前。当前算法搜索同样依赖评价器和约束；发表的性能提升不能证明本教学示例正确，也不免除人对目标的责任。来源日期与观察边界保留在补充证据中。"
+          },
+          {
+            "field": "glossary[5].definition",
+            "before": "返回整数纳秒、用于测量经过区间的 Python 时钟。",
+            "after": "返回整数纳秒值、用于测量时间间隔的 Python 时钟。"
+          },
+          {
+            "field": "scenario",
+            "before": "把同一张 A 到 D 的图变成 Python 标准库程序。planner.py 与 graph.json 展示表示、输入契约、队列/堆操作及返回路径，不含在线地图或模型服务。演示和实际输出完整提供，不设置读者作业。",
+            "after": "把同一张 A 到 D 的图变成 Python 标准库程序。planner.py 与 graph.json 展示图的存储方式、输入要求、队列/堆操作及返回路径，不含在线地图或模型服务。仓库提供完整演示及实际运行输出。"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "graph.json 将节点映射到出邻居字典：A 有 B:1、D:8、C:4，B 有 C:1、D:5，C 有 D:1，D 没有出边。V=4、E=6。缺少 D→A 意味着不能这样反向走，不是成本为零。边权是固定、可加的整数教学单位，不是实际行程时间。",
+            "after": "graph.json 记录每个节点的出边及其成本：A 有 B:1、D:8、C:4，B 有 C:1、D:5，C 有 D:1，D 没有出边。V=4、E=6。缺少 D→A 意味着不能这样反向走，不是成本为零。边权是用于教学的固定非负整数，路径成本为沿途边权之和，不是实际测得的行程时间。"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "每次搜索前校验整个图，包括不可达部分。图须非空，节点名须为非空字符串，所有邻居及请求起终点都要登记。边权精确类型须为 int 且 ≥0，排除 bool、包括 NaN/无穷大的浮点数、字符串和空值。连 1.0 也拒绝是整数单位契约，不是 Dijkstra 数学限制。邻接字典每个有序点对至多表示一条边。",
+            "after": "每次搜索前校验整个图，包括不可达部分。图须非空，节点名须为非空字符串，所有邻居及请求起终点都要登记。边权精确类型须为 int 且 ≥0，排除 bool、包括 NaN/无穷大的浮点数、字符串和空值。连 1.0 也拒绝，是因为本例规定边权必须为整数，并非 Dijkstra 在数学上不允许小数。邻接字典每个有序点对至多表示一条边。"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "两函数返回不可变 Result：路径节点、成本之和、跳数、有效弹出节点数、检查出边数。沿前驱反向追踪再倒序得到路径，累加实际路径边得到报告成本。不可达返回空路径、成本及跳数 None；A 到 A 则为单节点路径 (A,)、成本零、跳数零。不修改图，不发网络请求。",
+            "after": "两函数返回不可变 Result：路径节点、成本之和、跳数、有效取出节点数、检查出边数。沿前驱反向追踪再倒序得到路径，累加实际路径边得到报告成本。不可达返回空路径、成本及跳数 None；A 到 A 则为单节点路径 (A,)、成本零、跳数零。不修改图，不发网络请求。"
+          },
+          {
+            "field": "sections[3].heading",
+            "before": "用独立微型核对，不把示意图当答案来源",
+            "after": "用独立方法核对小图的结果，不把示意图当答案"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "测试枚举无自环三节点图的六条可能有向边，各取缺边/0/1，共 3^6=729 图。每图九对起终点，共 6561 次 Dijkstra 与枚举器距离核对。另有各边取缺边/单位权的 2^6=64 图，共 576 查询比较 BFS 跳数、Dijkstra 成本及独立答案。有并列最优路径时比目标值与边是否合法，不强求路径相同。这些有限集合不是普遍证明或道路导航认证。",
+            "after": "测试枚举无自环三节点图的六条可能有向边，各取缺边/0/1，共 3^6=729 图。每图九对起终点，共 6561 次 Dijkstra 与枚举器距离核对。另有各边取缺边/单位权的 2^6=64 图，共 576 查询比较 BFS 跳数、Dijkstra 成本及独立答案。有并列最优路径时比目标值与边是否合法，不强求路径相同。这些测试只覆盖有限的图集合，不是普遍证明，也不构成道路导航认证。"
+          },
+          {
+            "field": "title",
+            "before": "做一个可测量的路线规划器",
+            "after": "路线规划算法"
+          }
+        ],
+        "en": [
+          {
+            "field": "scenario",
+            "before": "The same A-to-D graph now runs as a Python standard-library program. planner.py and graph.json expose the representation, input contract, queue/heap operations and returned route. It contains no live map or model service. The demonstration and its expected output are complete, with no reader assignment.",
+            "after": "The same A-to-D graph now runs as a Python standard-library program. planner.py and graph.json expose the representation, input contract, queue/heap operations and returned route. It contains no live map or model service. The repository includes a complete demonstration and its captured output."
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "graph.json maps each node to its outgoing-neighbor dictionary: A has B:1, D:8 and C:4; B has C:1 and D:5; C has D:1; D has none. V=4 and E=6. Absence of D→A means that reverse route is unavailable, not that its cost is zero. Costs are fixed, additive integer teaching units, not actual travel times.",
+            "after": "graph.json maps each node to its outgoing-neighbor dictionary: A has B:1, D:8 and C:4; B has C:1 and D:5; C has D:1; D has none. V=4 and E=6. Absence of D→A means that reverse route is unavailable, not that its cost is zero. Edge weights are fixed nonnegative integers used for illustration; path cost is their sum, not a measured travel time."
+          },
+          {
+            "field": "title",
+            "before": "A measurable route planner",
+            "after": "Route-planning algorithms"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://docs.python.org/3.9/library/heapq.html",
+          "supports": "Min-heap push/pop operations and maintaining heap ordering; 3.9 documents the compatibility floor, not a recommended supported runtime.",
+          "supports_zh": "核对最小堆的插入、取出及堆序维护；3.9文档说明兼容下限，并非推荐运行版本。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://docs.python.org/3.9/library/time.html",
+          "supports": "perf_counter_ns measures elapsed intervals using integer nanoseconds; unit and clock resolution are distinct.",
+          "supports_zh": "核对 perf_counter_ns 如何用整数纳秒测量时间间隔，以及输出单位与时钟分辨率的区别。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://docs.python.org/3.9/library/collections.html",
+          "supports": "Efficient append and popleft support a FIFO queue without repeated front deletion from an array list.",
+          "supports_zh": "核对 deque 的 append 与 popleft 如何高效实现先进先出队列，避免反复删除数组列表首项。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "url": "https://docs.python.org/3.9/library/unittest.html",
+          "supports": "Standard-library test cases, assertions, exception checks and reproducible test execution.",
+          "supports_zh": "核对标准库测试用例、断言、异常检查及可重复的测试执行。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s5",
+          "url": "https://algs4.cs.princeton.edu/44sp/",
+          "supports": "Weighted directed paths, relaxation, nonnegative-weight Dijkstra and explicit unreachable cases. Source implementation details differ from this course's lazy Python heap.",
+          "supports_zh": "核对带权有向路径、松弛、非负边权下的 Dijkstra 和不可达情况；原实现细节与本课程的 Python 懒更新堆不同。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/40.png",
+          "previous_sha256": "a2146175370bdb93490a8cdda2d16a2c4f6f7be9dc1c75a3d580f0e454fddb7a",
+          "final_sha256": "ac0d32019a6852b65f3c5bf552809d5179de498ef28b56b14c5fe4add8fc32ce",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/40-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Use subtitle \"Validate input → search → check independently → measure\". Replace \"integer teaching-cost units\" in the graph label with \"illustrative integer edge weights\". Preserve all six directed edges, V=4/E=6, BFS 1 hop/cost8 with3 popped/5 examined, Dijkstra3 hops/cost3 with4/6, unreachable and A→A cases, input type rejections,729×9=6561 checks,64 unit-weight graphs, independent oracle and actual perf_counter_ns interval boundaries.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Checked both graph routes, hops/costs, 3/5 and4/6 counts, 6561 checks and actual timing scope; corrected the generated Chinese work-counter label to name both counts explicitly."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/40.png",
+          "previous_sha256": "e22289d1b281759ce7cc3a959e059b1706515910269caf177600c8f68d062aca",
+          "final_sha256": "44a7b60986e40726f4da051026fdbfafa07d21dbc37cdc811ed94f940975c371",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/40-zh-title-language-2026-12-06.txt",
+            "visual-assets/prompts/40-zh-title-language-correction-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "副标题改为“检查输入 → 执行搜索 → 独立核对 → 实际计时”。把图下“整数教学成本单位”改为“整数边权（教学示例）”；把“独立核对（不依赖实现）”改为“独立核对（不重复使用被测算法）”；把工作量标签中的“有效弹出／检查出边”改为“有效取出节点／检查的出边”。保留所有六条有向边、4节点/6边、BFS1跳成本8及3/5、Dijkstra3跳成本3及4/6、不可达与零距离、输入拒绝、729×9=6561、64单位权图、独立枚举及实际计时范围，不加固定毫秒或性能优胜声明。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Checked both graph routes, hops/costs, 3/5 and4/6 counts, 6561 checks and actual timing scope; corrected the generated Chinese work-counter label to name both counts explicitly."
+        }
+      },
+      "mechanism_and_unit_check": "No algorithm or fixture changed. Preserved 4 vertices/6 edges, all costs/routes/counters, 729×9=6561 and 64×9=576 query comparisons, nonnegative integer input contract, stale-entry handling and timing region covering validation/search/reconstruction but excluding I/O/printing."
+    },
+    {
+      "lesson_id": "41",
+      "old_title": {
+        "zh": "给一台微型 CPU 做体检",
+        "en": "Inspecting a miniature CPU"
+      },
+      "display_title": {
+        "zh": "CPU 模拟器与缓存",
+        "en": "A CPU simulator and cache model"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The medical metaphor hid the CPU simulator/cache topic. Chinese had a literal wall-clock-speed expression, an awkward accelerator-predictor phrase, and a potentially misleading truncation term for saturation; dense Latin/Chinese spacing made state descriptions harder to read."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "ai.body",
+            "before": "权重与激活要经过内存层级。带日期的资源背景将这一机制连接AI工作负载，不把五次访问当成加速器预测器。",
+            "after": "权重与激活要经过内存层级。有日期的产业资料把这一基础机制与 AI 工作负载联系起来；五次访问的教学模型不能预测真实加速器的性能。"
+          },
+          {
+            "field": "ai.title",
+            "before": "AI也需要搬运数据",
+            "after": "AI 也需要搬运数据"
+          },
+          {
+            "field": "diagram.alt",
+            "before": "指令列表与数据RAM分离；另一个独立缓存模型跟踪0、1、0、4、0，结果依次为未命中、命中、命中、未命中、未命中。",
+            "after": "指令列表与数据 RAM 分离；另一个独立缓存模型跟踪0、1、0、4、0，结果依次为未命中、命中、命中、未命中、未命中。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "指令列表与数据RAM分离；另一个独立缓存模型跟踪0、1、0、4、0，结果依次为未命中、命中、命中、未命中、未命中。",
+            "after": "指令列表与数据 RAM 分离；另一个独立缓存模型跟踪0、1、0、4、0，结果依次为未命中、命中、命中、未命中、未命中。"
+          },
+          {
+            "field": "glossary[1].definition",
+            "before": "直接写在指令中的常量，而非从RAM读取。",
+            "after": "直接写在指令中的常量，而非从 RAM 读取。"
+          },
+          {
+            "field": "misconceptions[0].claim",
+            "before": "8位加法一定会回绕。",
+            "after": "8 位加法一定会回绕。"
+          },
+          {
+            "field": "misconceptions[1].claim",
+            "before": "命中两次就证明CPU程序更快。",
+            "after": "命中两次就证明 CPU 程序更快。"
+          },
+          {
+            "field": "misconceptions[1].correction",
+            "before": "缓存轨迹独立且没有计时模型，仅凭计数不能判断墙钟速度。",
+            "after": "缓存轨迹独立且没有计时模型，仅凭访问计数不能判断实际耗时。"
+          },
+          {
+            "field": "scenario",
+            "before": "照片工具把一个教学亮度值增加2。先逐步检查CPU的状态变化，再用独立缓存模型解释访问顺序，避免用最后一个正确答案代替过程证据。",
+            "after": "照片工具把一个教学亮度值增加2。先逐步检查 CPU 的状态变化，再用独立缓存模型解释访问顺序，避免用最后一个正确答案代替过程证据。"
+          },
+          {
+            "field": "sections[0].heading",
+            "before": "先规定机器，才能相信输出",
+            "after": "先定义模拟器的状态与指令规则"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "模拟器只有寄存器R1和四个数据RAM单元，均保存0到255的8位无符号整数。指令位于另一份Python列表；程序计数器PC表示指令序号。初始PC=0、R1=0、RAM=[40,0,0,0]，尚未停止。这是本项目自定义的教学指令集，不是ARM、x86或MIT的Beta处理器。",
+            "after": "模拟器只有寄存器 R1 和四个数据 RAM 单元，均保存0 到255 的8 位无符号整数。指令位于另一份 Python 列表；程序计数器 PC 表示指令序号。初始 PC=0、R1=0、RAM=[40,0,0,0]，尚未停止。这是本项目自定义的教学指令集，不是 ARM、x86 或 MIT 的 Beta 处理器。"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "每一步先按PC取指，识别操作与参数，检查是否合法，再更新状态。LOAD从RAM复制到R1；ADD加上指令中的立即数；STORE从R1复制到RAM；HALT停止。前三种成功后PC加1。这里没有分支、二进制指令编码、流水线或时钟周期，目的是让每一步可核查。指令中的[0]指数据地址0，指令表中的序号0则定位LOAD，两种索引恰好都写成0，含义不同。ALU负责运算，寄存器保存操作数，不能把CPU、寄存器与RAM视为同一个容器。",
+            "after": "每一步先按 PC 取指，识别操作与参数，检查是否合法，再更新状态。LOAD 从 RAM 复制到 R1；ADD 加上指令中的立即数；STORE 从 R1 复制到 RAM；HALT 停止。前三种成功后 PC 加1。这里没有分支、二进制指令编码、流水线或时钟周期，目的是让每一步可核查。指令中的[0]指数据地址0，指令表中的序号0 则定位 LOAD，两种索引恰好都写成0，含义不同。ALU 负责运算，寄存器保存操作数，不能把 CPU、寄存器与 RAM 视为同一个容器。"
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "序号0执行LOAD R1,[0]，读数据地址0的40，R1变40，PC变1。序号1执行ADD R1,2，计算40+2=42，R1变42，PC变2。序号2执行STORE R1,[1]，把42写入地址1，RAM变[40,42,0,0]，PC变3。",
+            "after": "序号0 执行 LOAD R1,[0]，读数据地址0 的40，R1 变40，PC 变1。序号1 执行 ADD R1,2，计算40+2=42，R1 变42，PC 变2。序号2 执行 STORE R1,[1]，把42 写入地址1，RAM 变[40,42,0,0]，PC 变3。"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "序号3执行HALT，停止标志变真，PC特意保持3。这是本模型约定，不是所有硬件的规则。LOAD没有擦除RAM[0]，STORE也没有清空R1。记录每步前后状态，可以识别“最后恰好得到42，中间却算错”的实现；单元测试比较初态与四次执行后的完整序列。尤其要核对STORE的箭头从R1指向RAM[1]，而不是从内存回到寄存器。PC从0推进到3并不等于数据从地址0移动到地址3，控制位置与数据位置分别变化。",
+            "after": "序号3 执行 HALT，停止标志变真，PC 特意保持3。这是本模型约定，不是所有硬件的规则。LOAD 没有擦除 RAM[0]，STORE 也没有清空 R1。记录每步前后状态，可以发现“最后恰好得到42，中间却算错”的问题；单元测试比较初态与四次执行后的完整序列。尤其要核对 STORE 的箭头从 R1 指向 RAM[1]，而不是从内存回到寄存器。PC 从0 推进到3 并不等于数据从地址0 移动到地址3，控制位置与数据位置分别变化。"
+          },
+          {
+            "field": "sections[2].paragraphs[0]",
+            "before": "Python整数不会自动停在255，所以模拟器必须主动限制位宽。载入255后执行ADD R1,2会报溢出错误，不回绕成1，也不截断为255；失败指令保持PC、R1、RAM和停止标志不变。其他机器或语言操作可以选择别的规则，相似指令名称并不代表语义相同。",
+            "after": "Python 整数不会自动停在255，所以模拟器必须主动限制位宽。载入255 后执行 ADD R1,2 会报溢出错误，不回绕成1，也不把结果限制为255；失败指令保持 PC、R1、RAM 和停止标志不变。其他机器或语言操作可以选择别的规则，相似指令名称并不代表语义相同。"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "未知操作、错误寄存器、参数格式不符、负地址、数据地址4和越出程序的取指均被拒绝。先校验再修改，避免半条指令已生效。步数上限防止执行失控。这些是教学机器的契约，并未模拟特权异常、操作系统恢复、电路故障或真实处理器的全部安全边界。例如溢出发生前PC=1、R1=255，报错后仍是这两个值；程序不能一边声称拒绝加法，一边先把PC加到2。输入检查不是装饰，而是保证失败语义成立的一部分。",
+            "after": "未知操作、错误寄存器、参数格式不符、负地址、数据地址4 和越出程序的取指均被拒绝。先校验再修改，避免半条指令已生效。步数上限防止执行失控。这些是教学机器的契约，并未模拟特权异常、操作系统恢复、电路故障或真实处理器的全部安全边界。例如溢出发生前 PC=1、R1=255，报错后仍是这两个值；程序不能一边声称拒绝加法，一边先把 PC 加到2。输入检查不是装饰，而是保证失败语义成立的一部分。"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "缓存演示不连接上述CPU。它只模拟读取地址：两个直接映射缓存行，每块2字节，开始都无效。块号=地址//2，行号=块号%2，标签=块号//2。选中行必须有效且标签匹配才命中；未命中便装入所需块，替换同一行的旧块。",
+            "after": "缓存演示不连接上述 CPU。它只模拟读取地址：两个直接映射缓存行，每块2 字节，开始都无效。块号=地址//2，行号=块号%2，标签=块号//2。选中行必须有效且标签匹配才命中；未命中便装入所需块，替换同一行的旧块。"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "访问0、1、0、4、0：首次0未命中，把含地址0和1的块0装入行0；1因空间复用命中，第二次0因时间复用命中。4属于块2，也映射行0但标签为1，因此替掉块0；最后0再次未命中。合计2次命中、3次未命中。行1仍空，也不能消除行0的映射冲突。标签不是缓存里的数据值，而是用来辨别这一行目前属于哪个内存块。访问1之所以命中，不是因为它此前出现过，而是首次访问0时整块已经带来了相邻字节1。",
+            "after": "访问0、1、0、4、0：首次0 未命中，把含地址0 和1 的块0 装入行0；1 因空间复用命中，第二次0 因时间复用命中。4 属于块2，也映射行0 但标签为1，因此替掉块0；最后0 再次未命中。合计2 次命中、3 次未命中。行1 仍空，也不能消除行0 的映射冲突。标签不是缓存里的数据值，而是用来辨别这一行目前属于哪个内存块。访问1 之所以命中，不是因为它此前出现过，而是首次访问0 时整块已经带来了相邻字节1。"
+          },
+          {
+            "field": "sections[4].paragraphs[0]",
+            "before": "运行examples/tiny-cpu/cpu.py，与expected-output.txt对照。测试检查完整状态、拒绝后不变、溢出、整块复用及冲突替换。指令数和命中结果是可复现的模型观察，不是物理指令延迟、内存带宽、应用速度、能耗或芯片排行榜。",
+            "after": "运行 examples/tiny-cpu/cpu.py，与 expected-output.txt 对照。测试检查完整状态、拒绝后不变、溢出、整块复用及冲突替换。指令数和命中结果是可复现的模型观察，不是物理指令延迟、内存带宽、应用速度、能耗或芯片排行榜。"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "照片处理和AI推理中，即使计算结果不变，数据布局与访问顺序仍可能改变搬运成本。这个样例说明为何需要追问数据移动，却不能证明某厂商加速倍数。真实比较还需工作负载、数值精度、缓存结构、编译器、设备、预热与测量方法；正确性和性能证据分别成立。换一组访问顺序会改变命中轨迹，所以报告必须保留输入顺序和初始空缓存条件，不能只公布一个百分比。重复观察同一模型会得到同样计数，并不会因此获得真实芯片计时证据。先明确问题，再选择证据。",
+            "after": "照片处理和 AI 推理中，即使计算结果不变，数据布局与访问顺序仍可能改变搬运成本。这个样例说明为何需要追问数据移动，却不能证明某厂商加速倍数。真实比较还需工作负载、数值精度、缓存结构、编译器、设备、预热与测量方法；正确性和性能证据分别成立。换一组访问顺序会改变命中轨迹，所以报告必须保留输入顺序和初始空缓存条件，不能只公布一个百分比。重复观察同一模型会得到同样计数，并不会因此获得真实芯片计时证据。先明确问题，再选择证据。"
+          },
+          {
+            "field": "title",
+            "before": "给一台微型 CPU 做体检",
+            "after": "CPU 模拟器与缓存"
+          },
+          {
+            "field": "walkthrough[0].text",
+            "before": "8位无符号数，溢出报错；PC表示指令序号。",
+            "after": "8 位无符号数，溢出报错；PC 表示指令序号。"
+          },
+          {
+            "field": "walkthrough[1].text",
+            "before": "LOAD、ADD、STORE修改指定目标，HALT把PC留在3。",
+            "after": "LOAD、ADD、STORE 修改指定目标，HALT 把 PC 留在3。"
+          },
+          {
+            "field": "walkthrough[1].title",
+            "before": "从40走到42",
+            "after": "从40 走到42"
+          },
+          {
+            "field": "walkthrough[2].text",
+            "before": "块0与块2争抢行0，行1空着也无济于事。",
+            "after": "块0 与块2 争抢行0，行1 空着也无济于事。"
+          }
+        ],
+        "en": [
+          {
+            "field": "scenario",
+            "before": "A photo tool adds two to a teaching brightness value. Instead of guessing what the CPU did, inspect every state change, then separately explain how access order affects a tiny cache.",
+            "after": "A photo tool adds two to an illustrative brightness value. Instead of guessing what the CPU did, inspect every state change, then separately explain how access order affects a tiny cache."
+          },
+          {
+            "field": "title",
+            "before": "Inspecting a miniature CPU",
+            "after": "A CPU simulator and cache model"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://computationstructures.org/lectures/beta/beta.html",
+          "supports": "Datapath, control and architectural instruction execution; our ISA is an explicitly different teaching design.",
+          "supports_zh": "核对数据通路、控制与体系结构层面的指令执行；本课使用明确不同的自定义教学指令集。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://computationstructures.org/lectures/caches/caches.html",
+          "supports": "Blocks, direct mapping, tags, valid bits, locality and the distinction between access counts and timing.",
+          "supports_zh": "核对缓存块、直接映射、标签、有效位、局部性，以及访问计数与实际计时的区别。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/41.png",
+          "previous_sha256": "03206b6efcaf44af3c669a41c3859c436519b675f86afe555d8be32c1458e209",
+          "final_sha256": "ea5f0935a7758685a3836a41bc1027efe57f8342ba5cce5d768064eb3273f453",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/41-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Replace \"Instruction index PC is not byte address.\" with \"PC indexes instructions; it is not a byte address.\" Otherwise keep the 4-instruction ISA, separate instruction/data spaces, LOAD/ADD/STORE/HALT labels and arrows, all PC/R1/RAM states and overflow contract. Preserve the separate two-line direct-mapped cache, block size2, mapping formulas, access0,1,0,4,0, miss/hit/hit/miss/miss and2 hits/3 misses; no hardware timing is implied.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Inspected all four instruction states and STORE direction, separate cache formula and five-address trace; 2 hits/3 misses preserved with no hardware timing claim."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/41.png",
+          "previous_sha256": "18975d5df044fbc1f892bc624ddfbe24a37c5c463c4a842230c3907db806ab0c",
+          "final_sha256": "4e6f9bc2b5124e58552263ae34299e39ad97057bad69dfd64cf2c700e5a835ff",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/41-zh-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "副标题改为“跟踪指令执行与缓存访问，明确模型的适用范围”。把“教学计数不能预测加速器性能”改为“模型中的访问计数不能预测真实加速器性能”。保留四条指令及所有PC/R1/RAM值、指令与数据空间区别、STORE从R1指向RAM[1]、HALT的PC=3、8位0–255及溢出报错不回绕、独立缓存两行/每块2字节、块/行/标签公式、0/1/0/4/0序列、2命中/3未命中与所有替换箭头。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Inspected all four instruction states and STORE direction, separate cache formula and five-address trace; 2 hits/3 misses preserved with no hardware timing claim."
+        }
+      },
+      "mechanism_and_unit_check": "Preserved 8-bit 0..255 state, PC0→1→2→3→3, R1 0→40→42, RAM[1]=42, unchanged-on-overflow behavior, independent cache mapping block=address//2,line=block%2,tag=block//2, and miss/hit/hit/miss/miss totaling2/3."
+    },
+    {
+      "lesson_id": "42",
+      "old_title": {
+        "zh": "操作系统怎样安排和保护资源",
+        "en": "Scheduling and protecting resources"
+      },
+      "display_title": {
+        "zh": "操作系统的资源管理",
+        "en": "Operating system resource management"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The title did not identify operating-system resource management. English address-trace identifiers were glued to words. Chinese translation/result, shared-update and progress phrases needed explicit objects and clearer subjects while retaining paging/synchronization detail."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "ai.body",
+            "before": "推理需要搬运模型数据、CPU协调，有时使用加速器。调度与保护仍不可少；虚拟地址不是额外RAM或显存。",
+            "after": "推理需要搬运模型数据、CPU 协调，有时使用加速器。调度与保护仍不可少；虚拟地址不是额外 RAM 或显存。"
+          },
+          {
+            "field": "ai.title",
+            "before": "AI争用不止一种资源",
+            "after": "AI 争用不止一种资源"
+          },
+          {
+            "field": "dek",
+            "before": "处理器时间、地址、设备与共享更新，需要不同的协调机制。",
+            "after": "处理器时间、地址、设备与共享数据更新，需要不同的协调机制。"
+          },
+          {
+            "field": "diagram.alt",
+            "before": "就绪、地址翻译、I/O完成和锁归属解决不同问题；4KiB示例把虚拟地址0x1234映射到物理地址0x5234。",
+            "after": "就绪、地址转换、I/O 完成和锁归属解决不同问题；4KiB 示例把虚拟地址0x1234 映射到物理地址0x5234。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "就绪、地址翻译、I/O完成和锁归属解决不同问题；4KiB示例把虚拟地址0x1234映射到物理地址0x5234。",
+            "after": "就绪、地址转换、I/O 完成和锁归属解决不同问题；4KiB 示例把虚拟地址0x1234 映射到物理地址0x5234。"
+          },
+          {
+            "field": "diagram.nodes[0].detail",
+            "before": "有资格竞争CPU",
+            "after": "有资格竞争 CPU"
+          },
+          {
+            "field": "diagram.nodes[1].detail",
+            "before": "正在使用CPU执行上下文",
+            "after": "正在 CPU 上执行"
+          },
+          {
+            "field": "glossary[2].definition",
+            "before": "地址翻译缓存，与数据缓存不同。",
+            "after": "地址转换缓存，与数据缓存不同。"
+          },
+          {
+            "field": "industry.body",
+            "before": "照片与业务软件可能受CPU、内存或I/O限制。增加算力不会修复权限错误、锁循环或存储等待。",
+            "after": "照片与业务软件可能受 CPU、内存或 I/O 限制。增加算力不会修复权限错误、锁循环或存储等待。"
+          },
+          {
+            "field": "misconceptions[0].correction",
+            "before": "按需清零与写时复制可在RAM中完成；权限异常也可能直接拒绝。",
+            "after": "按需清零与写时复制可在 RAM 中完成；权限异常也可能直接拒绝。"
+          },
+          {
+            "field": "misconceptions[1].claim",
+            "before": "I/O完成任务就立即运行。",
+            "after": "I/O 完成任务就立即运行。"
+          },
+          {
+            "field": "misconceptions[1].correction",
+            "before": "完成通常只让任务回到就绪，仍需调度器分配CPU。",
+            "after": "完成通常只让任务回到就绪，仍需调度器分配 CPU。"
+          },
+          {
+            "field": "scenario",
+            "before": "照片导出、视频通话与AI助手共用电脑。“卡住”可能分别来自等待CPU、等待I/O、页面未驻留或等待锁，不能只用一个速度指标解释。",
+            "after": "照片导出、视频通话与 AI 助手共用电脑。“卡住”可能分别来自等待 CPU、等待 I/O、页面未驻留或等待锁，不能只用一个速度指标解释。"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "调度器为CPU选择可运行线程。上下文切换保存原任务的寄存器、指令位置等，再恢复另一任务。定时器可把运行任务送回就绪队列；等待尚未到达的I/O结果则属于阻塞，继续分配CPU也不会凭空产生所需数据。",
+            "after": "调度器为 CPU 选择可运行线程。上下文切换保存原任务的寄存器、指令位置等，再恢复另一任务。定时器可把运行任务送回就绪队列；等待尚未到达的 I/O 结果则属于阻塞，继续分配 CPU 也不会凭空产生所需数据。"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "跟踪照片读取：A运行时通过系统调用请求文件，若必须等待便阻塞，B可使用CPU；设备完成后由中断处理程序处理，A回到就绪，等再次被选中才运行。策略要平衡响应、吞吐与公平；切换本身消耗工作，还可能扰动缓存，没有策略能对所有负载和目标同时最优。就绪队列中的任务已经具备继续执行条件，只是在等分配；阻塞任务缺少外部事件或资源。把两者混淆，会误以为提高CPU频率就能立刻缩短网络返回或设备完成时间。",
+            "after": "跟踪照片读取：A 运行时通过系统调用请求文件，若必须等待便阻塞，B 可使用 CPU；设备完成后由中断处理程序处理，A 回到就绪，等再次被选中才运行。策略要平衡响应、吞吐与公平；切换本身消耗工作，还可能扰动缓存，没有策略能对所有负载和目标同时最优。就绪队列中的任务已经具备继续执行条件，只是在等分配；阻塞任务缺少外部事件或资源。把两者混淆，会误以为提高 CPU 频率就能立刻缩短网络返回或设备完成时间。"
+          },
+          {
+            "field": "sections[1].heading",
+            "before": "虚拟地址需要翻译与检查",
+            "after": "虚拟地址需要转换并检查权限"
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "分页把进程虚拟空间分为页，把物理RAM分为同样大小的页框。以4096字节页为例，虚拟地址0x1234拆成页号1与偏移0x234；本进程页表规定页1映射页框5、已驻留且可读。保留偏移后，物理地址=5×4096+0x234=0x5234。",
+            "after": "分页把进程虚拟空间分为页，把物理 RAM 分为同样大小的页框。以4096 字节页为例，虚拟地址0x1234 拆成页号1 与偏移0x234；本进程页表规定页1 映射页框5、已驻留且可读。保留偏移后，物理地址=5×4096+0x234=0x5234。"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "内存管理硬件检查映射与权限。另一进程的页1可映射其他位置，相同虚拟编号并不等于共享数据。TLB缓存近期翻译；TLB未命中可能只需查页表，不代表缺页。页表占内存，翻译有成本，页大小也不统一；隔离依靠硬件与操作系统正确执行权限，而非地址数字保密。页号与页框号可以不同，页内偏移不能随意改变，否则会读到同一页中另一个字节。这里的十六进制写法只是紧凑地显示地址，并不改变分页的乘加关系。",
+            "after": "内存管理硬件检查映射与权限。另一进程的页1 可映射其他位置，相同虚拟编号并不等于共享数据。TLB 缓存最近使用的地址转换结果；TLB 未命中可能只需查页表，不代表缺页。页表占内存，地址转换有成本，页大小也不统一；隔离依靠硬件与操作系统正确执行权限，而非地址数字保密。页号与页框号可以不同，页内偏移不能随意改变，否则会读到同一页中另一个字节。这里的十六进制写法只是紧凑地显示地址，并不改变分页的乘加关系。"
+          },
+          {
+            "field": "sections[2].paragraphs[0]",
+            "before": "页面未驻留可触发缺页处理程序。合法的新匿名页可能只需分配并清零RAM；写时复制可能复制已有共享页；文件映射或换出的页才可能需要存储I/O。因此缺页不一定读磁盘，权限异常也不意味着应当替程序补齐权限。",
+            "after": "页面未驻留可触发缺页处理程序。合法的新匿名页可能只需分配并清零 RAM；写时复制可能复制已有共享页；文件映射或换出的页才可能需要存储 I/O。因此缺页不一定读磁盘，权限异常也不意味着应当替程序补齐权限。"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "合法缺页处理成功后建立映射、更新相关翻译状态并重试指令，需要读存储时任务可暂时阻塞；非法或越权访问则可拒绝。RAM紧张时需回收页框，修改过的数据可能先写回；反复换出又取回会产生抖动。宽广虚拟地址不能创造物理内存、存储带宽或无限成功的分配。同样叫异常，后续也可能完全不同：正常按需分配允许重试，越权读写可能终止任务。不能看到“缺页”二字就假定程序出错，更不能把所有异常都当成可以安全重试。",
+            "after": "合法缺页处理成功后建立映射、更新相关地址转换状态并重试指令，需要读存储时任务可暂时阻塞；非法或越权访问则可拒绝。RAM 紧张时需回收页框，修改过的数据可能先写回；反复换出又取回会产生抖动。宽广虚拟地址不能创造物理内存、存储带宽或无限成功的分配。同样叫异常，后续也可能完全不同：正常按需分配允许重试，越权读写可能终止任务。不能看到“缺页”二字就假定程序出错，更不能把所有异常都当成可以安全重试。"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "驱动把操作系统请求转换为设备操作。中断可通知完成，DMA可在设备与内存间搬运数据而不让CPU逐字节复制；权限、缓冲区归属和完成处理仍不可少。轮询在某些负载下也适用，中断同样有开销。若文件读由内存缓存满足，甚至无需发出物理设备请求。",
+            "after": "驱动把操作系统请求转换为设备操作。中断可通知完成，DMA 可在设备与内存间搬运数据而不让 CPU 逐字节复制；权限、缓冲区归属和完成处理仍不可少。轮询在某些负载下也适用，中断同样有开销。若文件读由内存缓存满足，甚至无需发出物理设备请求。"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "共享内存则可能丢失更新：两个线程都读计数0，各自加1再写1，最终只增加一次。互斥锁必须覆盖完整“读—改—写”，串行得到0→1→2；只锁最后赋值仍可能读到同一个旧值。条件变量或同步队列协调条件与数据的等待，不自动让周围任意业务操作都具备原子性。锁必须由所有参与同一共享状态更新的线程共同遵守，只有一个线程加锁并不能排除另一个线程直接修改。等待条件与持有锁的范围也要设计，否则会阻止本应制造条件的线程。条件变量等待会在睡眠时释放关联锁，返回前重新取得；醒来仍要在循环中检查条件，通知不保证条件此刻仍成立。",
+            "after": "共享内存则可能丢失更新：两个线程都读计数0，各自加1 再写1，最终只增加一次。互斥锁必须覆盖完整“读—改—写”，串行得到0→1→2；只锁最后赋值仍可能读到同一个旧值。条件变量或同步队列协调条件与数据的等待，不自动让周围任意业务操作都具备原子性。锁必须由所有参与同一共享状态更新的线程共同遵守，只有一个线程加锁并不能排除另一个线程直接修改。等待条件与持有锁的范围也要设计，否则会阻止本应制造条件的线程。条件变量等待会在睡眠时释放关联锁，返回前重新取得；醒来仍要在循环中检查条件，通知不保证条件此刻仍成立。"
+          },
+          {
+            "field": "sections[4].heading",
+            "before": "正确保护之后，还要保证能前进",
+            "after": "保护数据的同时，也要保证任务能继续执行"
+          },
+          {
+            "field": "sections[4].paragraphs[0]",
+            "before": "T1持有L1等L2，T2持有L2等L1，就形成死锁。互斥、持有并等待、资源不可强夺和循环等待共同维持这个局面。规定两者都先取L1再取L2，可破坏循环；超时有助恢复，但必须清理，不能自动撤销已经改变的状态。",
+            "after": "T1 持有 L1 等 L2，T2 持有 L2 等 L1，就形成死锁。互斥、持有并等待、资源不能被强制收回和循环等待共同维持这个局面。规定两者都先取 L1 再取 L2，可破坏循环；超时有助恢复，但必须清理，不能自动撤销已经改变的状态。"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "忙碌AI助手会分别争用CPU、RAM、设备带宽和锁，增加线程或购买更快加速器无法解决所有瓶颈。先观察卡在哪种资源，再保留隔离、限制排队、选择策略。本课解释机制，并非描述每种现行系统的精确实现；带日期的产业背景补充当前应用及证据边界。有锁意味着限制某些交错，并不意味着不会死锁或饥饿。分析时应同时画出谁持有资源、谁正在等待什么，才能区别普通繁忙与一组任务彼此堵住的局面。",
+            "after": "忙碌 AI 助手会分别争用 CPU、RAM、设备带宽和锁，增加线程或购买更快加速器无法解决所有瓶颈。先观察卡在哪种资源，再保留隔离、限制排队、选择策略。本课解释机制，并非描述每种现行系统的精确实现；带日期的产业背景补充当前应用及证据边界。有锁意味着限制某些交错，并不意味着不会死锁或饥饿。分析时应同时画出谁持有资源、谁正在等待什么，才能区别普通繁忙与一组任务彼此堵住的局面。"
+          },
+          {
+            "field": "takeaways[1]",
+            "before": "地址翻译保留页内偏移并检查权限。",
+            "after": "地址转换保留页内偏移并检查权限。"
+          },
+          {
+            "field": "title",
+            "before": "操作系统怎样安排和保护资源",
+            "after": "操作系统的资源管理"
+          },
+          {
+            "field": "walkthrough[0].text",
+            "before": "A请求缺少的文件数据，设备工作时B可占用CPU。",
+            "after": "A 请求缺少的文件数据，设备工作时 B 可占用 CPU。"
+          },
+          {
+            "field": "walkthrough[0].title",
+            "before": "等待I/O",
+            "after": "等待 I/O"
+          },
+          {
+            "field": "walkthrough[1].text",
+            "before": "页1映射页框5，偏移0x234不变，得到0x5234。",
+            "after": "页1 映射页框5，偏移0x234 不变，得到0x5234。"
+          },
+          {
+            "field": "walkthrough[1].title",
+            "before": "翻译地址",
+            "after": "转换地址"
+          },
+          {
+            "field": "walkthrough[3].title",
+            "before": "保护并前进",
+            "after": "保护数据并避免死锁"
+          }
+        ],
+        "en": [
+          {
+            "field": "diagram.alt",
+            "before": "CPU readiness, address translation, I/O completion and lock ownership solve different problems. The worked 4KiB translation maps VA0x1234 to PA0x5234.",
+            "after": "CPU readiness, address translation, I/O completion and lock ownership solve different problems. The worked 4 KiB translation maps VA 0x1234 to PA 0x5234."
+          },
+          {
+            "field": "diagram.caption",
+            "before": "CPU readiness, address translation, I/O completion and lock ownership solve different problems. The worked 4KiB translation maps VA0x1234 to PA0x5234.",
+            "after": "CPU readiness, address translation, I/O completion and lock ownership solve different problems. The worked 4 KiB translation maps VA 0x1234 to PA 0x5234."
+          },
+          {
+            "field": "title",
+            "before": "Scheduling and protecting resources",
+            "after": "Operating system resource management"
+          },
+          {
+            "field": "walkthrough[1].text",
+            "before": "VPN1 maps to frame5; offset0x234 is preserved, producing0x5234.",
+            "after": "VPN 1 maps to frame 5; offset 0x234 is preserved, producing 0x5234."
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+          "supports": "Runnable scheduling, policies, response objectives and switching tradeoffs.",
+          "supports_zh": "核对可运行任务的调度、调度策略、响应目标和上下文切换的取舍。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf",
+          "supports": "Per-process page tables, page/frame translation and preserved offsets.",
+          "supports_zh": "核对每进程页表、虚拟页到物理页框的地址转换，以及页内偏移保持不变。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+          "supports": "Resident mappings, fault handling and backing-store I/O.",
+          "supports_zh": "核对页面驻留、异常处理及后备存储 I/O 等内存管理机制。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+          "supports": "Device requests, interrupts, polling and DMA.",
+          "supports_zh": "核对设备请求、中断、轮询和 DMA 的作用。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s5",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf",
+          "supports": "Atomicity errors, deadlock conditions and lock ordering.",
+          "supports_zh": "核对原子性错误、死锁条件与统一取锁顺序。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s6",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+          "supports": "Wait releases and reacquires the associated lock; predicates require loop checks; bounded-buffer coordination.",
+          "supports_zh": "核对条件变量等待如何释放并重新取得关联锁、为何要循环检查条件，以及有界缓冲区的协调。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/42.png",
+          "previous_sha256": "71326aea409d0828e7fbb953aadb208e0521ddfd69688dca6906b03cec1d05f5",
+          "final_sha256": "8cfc7c3787fcdfe2b8eda42c97915f8beb6c8aa39210445f090344501bdbd88b",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/42-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Change only the main title to the specified topic. Preserve the latest corrected COW branch: a resident shared page can fault on WRITE and be copied in RAM; page fault is not always disk I/O. Preserve ready/running/blocked transition directions; VA0x1234→VPN1+offset0x234→frame5→PA0x5234 with4096-byte pages; all lost-update0→1 versus serialized0→1→2 states. Crucially preserve corrected deadlock SOLID ownership arrows T1→L1 and T2→L2 and DASHED wait arrows T1→L2 and T2→L1, with legend, and consistent L1-then-L2 remedy. Do not revert to any older arrow or absent-only-fault layout.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Inspected latest resident-COW-write fault branch, exact address translation, state-cycle directions, full read-modify-write protection, and all solid ownership/dashed wait arrows plus lock-order remedy. Restored full Chinese shared-update heading after generation shortened it."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/42.png",
+          "previous_sha256": "9e706c9433818228576722b01ec5157886b9d2454dbd274f50827655a16e013f",
+          "final_sha256": "450c8d275c22ef51ff1bf929579991a255632de3aea536ce31aa42a94c8cc0a1",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/42-zh-title-language-2026-12-06.txt",
+            "visual-assets/prompts/42-zh-title-language-correction-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "把内存面板标题“翻译地址并检查权限”改为“转换地址并检查权限”，TLB说明中的“地址翻译”改为“地址转换”。把“共享更新”改为“共享数据更新”。把“完成通知只让A有资格再次竞争CPU”改为“设备完成后，A只是回到就绪，还要等待CPU调度”。必须保留最近修正的写时复制说明：已驻留共享页也可能因写入触发异常并在RAM复制；保留所有就绪/运行/阻塞方向、4096及0x1234/0x234/页框5/0x5234换算、丢失更新与互斥锁串行结果、所有死锁实线持有与虚线等待箭头：T1持L1等L2，T2持L2等L1；两者先L1后L2破坏循环。不要改变或退回旧图结构。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Inspected latest resident-COW-write fault branch, exact address translation, state-cycle directions, full read-modify-write protection, and all solid ownership/dashed wait arrows plus lock-order remedy. Restored full Chinese shared-update heading after generation shortened it."
+        }
+      },
+      "mechanism_and_unit_check": "Preserved offset0x234 and VA0x1234→PA0x5234 under4096-byte pages/frame5, present read mapping versus COW-write fault, TLB miss distinction, ready versus blocked states, lost update1 versus mutex2 and exact solid/dashed lock ownership/wait relationships."
+    },
+    {
+      "lesson_id": "43",
+      "old_title": {
+        "zh": "做一个调度与并发实验",
+        "en": "Following a scheduling and concurrency example"
+      },
+      "display_title": {
+        "zh": "CPU 调度与线程通信",
+        "en": "CPU scheduling and thread communication"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "The original title described an activity rather than CPU scheduling/thread communication. English metric labels glued numbers to words, while the poster subtitle said to measure questions. Chinese wall-clock/ownership/work-in-progress phrases needed more natural objects and the buffered queue was incorrectly called a cache.",
+        "Final local inspection found compressed Chinese queue labels 有界交接 and 完成链; replaced them with explicit task handoff and completion wording without changing synchronization semantics."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "ai.body",
+            "before": "预处理排队、首次调度、模型首次输出与全部完成是不同问题；本CPU模型不能替代模型服务延迟。",
+            "after": "预处理排队、首次调度、模型首次输出与全部完成是不同问题；本 CPU 模型不能替代模型服务延迟。"
+          },
+          {
+            "field": "ai.title",
+            "before": "AI指标要讲清测什么",
+            "after": "AI 指标要讲清测什么"
+          },
+          {
+            "field": "dek",
+            "before": "比较等待、首次响应与安全交接，不凭模型虚构性能结论。",
+            "after": "比较等待时间、首次响应和线程间的数据交接，区分模拟结果与实测结果。"
+          },
+          {
+            "field": "diagram.alt",
+            "before": "模拟时间线完全确定；真实队列交错可变，但FIFO平方结果与退出规则明确。",
+            "after": "模拟时间线完全确定；真实队列交错可变，但 FIFO 平方结果与退出规则明确。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "模拟时间线完全确定；真实队列交错可变，但FIFO平方结果与退出规则明确。",
+            "after": "模拟时间线完全确定；真实队列交错可变，但 FIFO 平方结果与退出规则明确。"
+          },
+          {
+            "field": "diagram.nodes[0].detail",
+            "before": "A5、B3、C1；到达0；单CPU",
+            "after": "A5、B3、C1；到达0；单 CPU"
+          },
+          {
+            "field": "diagram.nodes[3].detail",
+            "before": "平均等待均13/3；平均响应13/3与2",
+            "after": "平均等待均13/3；平均响应13/3 与2"
+          },
+          {
+            "field": "glossary[0].definition",
+            "before": "模型中任务完成前所需的CPU工作量。",
+            "after": "模型中任务完成前所需的 CPU 工作量。"
+          },
+          {
+            "field": "glossary[0].term",
+            "before": "CPU工作段",
+            "after": "CPU 工作段"
+          },
+          {
+            "field": "glossary[1].definition",
+            "before": "轮转策略一次最多授予未完成任务的CPU时间。",
+            "after": "轮转策略一次最多授予未完成任务的 CPU 时间。"
+          },
+          {
+            "field": "glossary[2].definition",
+            "before": "可运行但未执行的时间；本纯CPU模型为完成减到达再减工作量。",
+            "after": "可运行但未执行的时间；本纯 CPU 模型为完成减到达再减工作量。"
+          },
+          {
+            "field": "glossary[3].definition",
+            "before": "本课指到达到首次CPU分配，不是首次可见输出。",
+            "after": "本课指到达到首次 CPU 分配，不是首次可见输出。"
+          },
+          {
+            "field": "industry.body",
+            "before": "照片与文档流水线需要明确等待发生在哪里。有限队列限制缓存项目，却不会创造处理能力。",
+            "after": "照片与文档流水线需要明确等待发生在哪里。有限队列限制等待处理的项目数，却不会增加处理能力。"
+          },
+          {
+            "field": "industry.title",
+            "before": "限制在途工作",
+            "after": "限制排队和正在处理的工作量"
+          },
+          {
+            "field": "misconceptions[0].claim",
+            "before": "响应改善说明RR永远更快。",
+            "after": "响应改善说明 RR 永远更快。"
+          },
+          {
+            "field": "misconceptions[0].correction",
+            "before": "只有此负载的平均首次分配改善；等待均值相同，A反而更晚完成。",
+            "after": "只有此负载的平均首次分配改善；等待均值相同，A 反而更晚完成。"
+          },
+          {
+            "field": "misconceptions[1].claim",
+            "before": "Queue.join返回说明线程已退出。",
+            "after": "Queue.join 返回说明线程已退出。"
+          },
+          {
+            "field": "misconceptions[1].correction",
+            "before": "它只表示排队任务均已确认完成，线程退出要单独join。",
+            "after": "它只表示排队任务均已确认完成，线程退出要单独 join。"
+          },
+          {
+            "field": "scenario",
+            "before": "设A准备照片，B为AI助手预处理文档，C处理消息。先给任务指定虚构CPU工作量，对照两种调度策略，再独立运行真实的有界线程队列。",
+            "after": "设 A 准备照片，B 为 AI 助手预处理文档，C 处理消息。先给任务指定虚构 CPU 工作量，对照两种调度策略，再独立运行真实的有界线程队列。"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "确定性模型只有一个CPU，任务全部在时刻0到达，按A、B、C入队，分别需要5、3、1个CPU时间单位。单位是抽象的；不含I/O、切换成本、优先级、多核与工作量预测误差。这使每个区间都能计算，但不代表本机操作系统真的这样调度Python线程。",
+            "after": "确定性模型只有一个 CPU，任务全部在时刻0 到达，按 A、B、C 入队，分别需要5、3、1 个 CPU 时间单位。单位是抽象的；不含 I/O、切换成本、优先级、多核与工作量预测误差。这使每个区间都能计算，但不代表本机操作系统真的这样调度 Python 线程。"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "先来先服务FCFS让当前任务完成才换；轮转RR每次最多运行两个单位，未完成者回到队尾。[开始,结束)含开始不含结束，相邻区间不会重复占用CPU。两种策略都必须完成总共9单位有效工作，改变顺序不能让计算凭空消失。输入中的5、3、1是人为指定需求，不是事后由机器测得的运行时间。任务名字可以换，但若改变到达时间或加入设备等待，就必须相应修改模型与计算公式的使用条件。",
+            "after": "先来先服务 FCFS 让当前任务完成才换；轮转 RR 每次最多运行两个单位，未完成者回到队尾。[开始,结束)含开始不含结束，相邻区间不会重复占用 CPU。两种策略都必须完成总共9 单位有效工作，改变顺序不能让计算凭空消失。输入中的5、3、1 是人为指定需求，不是事后由机器测得的运行时间。任务名字可以换，但若改变到达时间或加入设备等待，就必须相应修改模型与计算公式的使用条件。"
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "FCFS依次A[0,5)、B[5,8)、C[8,9)。RR先A[0,2)，剩3；B[2,4)，剩1；C[4,5)完成；再A[5,7)，剩1；B[7,8)完成；A[8,9)完成。因此RR完成时刻为A=9、B=8、C=5。这由队列顺序决定，不靠线程随机抢跑。",
+            "after": "FCFS 依次 A[0,5)、B[5,8)、C[8,9)。RR 先 A[0,2)，剩3；B[2,4)，剩1；C[4,5)完成；再 A[5,7)，剩1；B[7,8)完成；A[8,9)完成。因此 RR 完成时刻为 A=9、B=8、C=5。这由队列顺序决定，不靠线程随机抢跑。"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "本纯CPU模型中，等待=完成−到达−CPU工作量。FCFS等待0、5、8；RR等待4、5、4，平均都为13/3。首次响应=首次运行−到达：FCFS为0、5、8，平均13/3；RR为0、2、4，平均2。RR在这里改善平均首次响应，却没有改善平均等待；A更晚完成，C更早完成。例如RR中A在0到2运行后，先等B与C共3单位，再在7到8等B一单位，合计等4；C在0到4从未运行，首次响应4且等待也是4，两者相同只因它一次便完成。",
+            "after": "本纯 CPU 模型中，等待=完成−到达−CPU 工作量。FCFS 等待0、5、8；RR 等待4、5、4，平均都为13/3。首次响应=首次运行−到达：FCFS 为0、5、8，平均13/3；RR 为0、2、4，平均2。RR 在这里改善平均首次响应，却没有改善平均等待；A 更晚完成，C 更早完成。例如 RR 中 A 在0 到2 运行后，先等 B 与 C 共3 单位，再在7 到8 等 B 一单位，合计等4；C 在0 到4 从未运行，首次响应4 且等待也是4，两者相同只因它一次便完成。"
+          },
+          {
+            "field": "sections[2].paragraphs[0]",
+            "before": "本课响应指首次获得CPU，不是用户看到答案，更不是AI请求完成。周转时间=完成−到达，包含直到结束的全部时间。改变到达时刻、工作长度、时间片和切换开销，结论都可能改变。时间片大过所有任务时，此模型等同FCFS；更短时间片意味着更多切换机会，真实机器上也可能增加开销。",
+            "after": "本课响应指首次获得 CPU，不是用户看到答案，更不是 AI 请求完成。周转时间=完成−到达，包含直到结束的全部时间。改变到达时刻、工作长度、时间片和切换开销，结论都可能改变。时间片大过所有任务时，此模型等同 FCFS；更短时间片意味着更多切换机会，真实机器上也可能增加开销。"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "运行examples/scheduling/scheduling.py复现时间线与精确分数。测试核对全部区间、各任务指标、CPU连续覆盖，以及不同时间片下工作量守恒。证据只验证模拟器，不是操作系统基准，也不证明RR普遍最优。照片、AI与消息标签提供工作情境，不是真实负载测量。比较两个均值还应查看单项：B完成时刻都为8，A从5延后到9，C从9提前到5。总工作仍为9不代表每个人体验相同，也不代表增加真实切换开销后结束时刻仍然相同。",
+            "after": "运行 examples/scheduling/scheduling.py 复现时间线与精确分数。测试核对全部区间、各任务指标、CPU 连续覆盖，以及不同时间片下工作量守恒。证据只验证模拟器，不是操作系统基准，也不证明 RR 普遍最优。照片、AI 与消息标签提供工作情境，不是真实负载测量。比较两个均值还应查看单项：B 完成时刻都为8，A 从5 延后到9，C 从9 提前到5。总工作仍为9 不代表每个人体验相同，也不代表增加真实切换开销后结束时刻仍然相同。"
+          },
+          {
+            "field": "sections[3].heading",
+            "before": "真实有界队列怎样完成交接",
+            "after": "用有限队列在线程之间传递任务"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "第二个样例使用queue.Queue(maxsize=2)，只有一个生产者与一个消费者线程。生产者依次放入0到4，再放唯一停止哨兵；消费者取出并保存平方[0,1,4,9,16]。队满时put等待，队空时get等待；队列内部同步保护交接，结果列表只有消费者写，主线程在线程退出后才读。",
+            "after": "第二个样例使用 queue.Queue(maxsize=2)，只有一个生产者与一个消费者线程。生产者依次放入0 到4，再放唯一停止哨兵；消费者取出并保存平方[0,1,4,9,16]。队满时 put 等待，队空时 get 等待；队列内部的同步机制保护数据传递，结果列表只有消费者写，主线程在线程退出后才读。"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "每次get，包括哨兵，都在finally中执行task_done。queue.join等未完成任务计数归零，worker.join等线程终止，两者不同。单生产者与单消费者保证这里FIFO输出，具体交错仍可变化。没有用sleep或反复碰运气制造竞争演示；队列也不自动保护其他共享计数器。哨兵不是第六个普通数字，消费者识别其身份后退出，不计算平方；但它同样增加未完成任务计数，因此也必须确认。漏掉一次task_done可能让等待完成的主线程一直挂住。",
+            "after": "每次 get，包括哨兵，都在 finally 中执行 task_done。queue.join 等未完成任务计数归零，worker.join 等线程终止，两者不同。单生产者与单消费者保证这里 FIFO 输出，具体交错仍可变化。没有用 sleep 或反复碰运气制造竞争演示；队列也不自动保护其他共享计数器。哨兵不是第六个普通数字，消费者识别其身份后退出，不计算平方；但它同样增加未完成任务计数，因此也必须确认。漏掉一次 task_done 可能让等待完成的主线程一直挂住。"
+          },
+          {
+            "field": "sections[4].heading",
+            "before": "资源观察不是容量评级",
+            "after": "资源观测值不代表处理能力"
+          },
+          {
+            "field": "sections[4].paragraphs[0]",
+            "before": "可选--observe报告墙钟秒数、进程CPU秒数、工作结束后存活Python线程数与工作线程是否退出。perf_counter含等待，process_time累计本进程消耗的CPU时间；active_count只是Python线程对象的快照，不是系统可运行任务、加速器利用率或剩余算力。数值随环境变化，因此不进入稳定期望输出。",
+            "after": "可选--observe 报告实际经过时间（秒）、进程 CPU 秒数、工作结束后存活 Python 线程数与工作线程是否退出。perf_counter 含等待，process_time 累计本进程消耗的 CPU 时间；active_count 只是 Python 线程对象的快照，不是系统可运行任务、加速器利用率或剩余算力。数值随环境变化，因此不进入稳定期望输出。"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "当文档预处理向AI服务送数据时，有界交接限制内存积压，但可能把等待推向上游。这个队列不持久化、不支持崩溃恢复，也不保证端到端恰好一次处理。实际流水线还需取消、错误传播、准入限制与归属规则；多开线程本身不证明并行提速，也无法解决持续过载。队列容量2只限制队内项目数，消费者已经取走但尚在处理的项目可能另占内存。真实背压设计还要关注项目大小与正在执行的数量，不能把容量数字直接当成整个服务的内存上限。",
+            "after": "当文档预处理向 AI 服务送数据时，设置队列容量上限可以限制内存积压，但可能把等待推向上游。这个队列不持久化、不支持崩溃恢复，也不保证端到端恰好一次处理。实际流水线还需要取消任务、传播错误、限制接收量，并明确谁负责修改共享数据；多开线程本身不证明并行提速，也无法解决持续过载。队列容量2 只限制队内项目数，消费者已经取走但尚在处理的项目可能另占内存。真实背压设计还要关注项目大小与正在执行的数量，不能把容量数字直接当成整个服务的内存上限。"
+          },
+          {
+            "field": "title",
+            "before": "做一个调度与并发实验",
+            "after": "CPU 调度与线程通信"
+          },
+          {
+            "field": "walkthrough[0].text",
+            "before": "时间片2下A未完成便排到B、C后，C完成后不再入队。",
+            "after": "时间片2 下 A 未完成便排到 B、C 后，C 完成后不再入队。"
+          },
+          {
+            "field": "walkthrough[1].text",
+            "before": "RR等待4、5、4，响应0、2、4；平均等待与FCFS相同。",
+            "after": "RR 等待4、5、4，响应0、2、4；平均等待与 FCFS 相同。"
+          },
+          {
+            "field": "walkthrough[2].text",
+            "before": "队列保护传递，单个消费者拥有输出列表。",
+            "after": "队列同步传递数据，结果列表只由一个消费者写入。"
+          },
+          {
+            "field": "walkthrough[2].title",
+            "before": "交接归属",
+            "after": "明确由谁写入结果"
+          }
+        ],
+        "en": [
+          {
+            "field": "diagram.nodes[0].detail",
+            "before": "A5, B3, C1; arrivals0; one CPU",
+            "after": "CPU work: A=5, B=3, C=1; all arrive at 0; one CPU"
+          },
+          {
+            "field": "diagram.nodes[3].detail",
+            "before": "Mean wait both13/3; first response13/3 vs2",
+            "after": "Mean wait: both 13/3; mean first response: 13/3 vs 2"
+          },
+          {
+            "field": "title",
+            "before": "Following a scheduling and concurrency example",
+            "after": "CPU scheduling and thread communication"
+          },
+          {
+            "field": "walkthrough[0].text",
+            "before": "With quantum2, unfinished A goes behind B and C; completed C is not requeued.",
+            "after": "With quantum 2, unfinished A goes behind B and C; completed C is not requeued."
+          },
+          {
+            "field": "walkthrough[1].text",
+            "before": "RR gives waits4,5,4 and responses0,2,4; mean waiting ties FCFS.",
+            "after": "RR gives waits of 4, 5, 4 and first responses of 0, 2, 4; mean waiting ties FCFS."
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+          "supports": "FCFS, RR, response definition, quantum and workload-dependent policy tradeoffs.",
+          "supports_zh": "核对先来先服务、轮转调度、响应时间定义、时间片，以及不同工作负载下的策略取舍。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://docs.python.org/3.9/library/queue.html",
+          "supports": "Bounded synchronized Queue, task_done and join; APIs compatible with minimum runtime.",
+          "supports_zh": "核对有界同步队列 Queue、task_done 与 join 的职责；所用接口兼容示例的最低运行版本。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://docs.python.org/3.9/library/time.html",
+          "supports": "perf_counter includes waiting; process_time measures process CPU time rather than elapsed time.",
+          "supports_zh": "核对 perf_counter 包含等待时间，而 process_time 度量进程消耗的 CPU 时间，不是实际经过时间。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/43.png",
+          "previous_sha256": "ba82720d949fdf11acb49619886de34adddf1f6009da0aed3c17324e53f33f2f",
+          "final_sha256": "9d9c5ef18d0f3147aac33ddd77db042a89485543a847de22ddd0057c5a0f0160",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/43-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Replace the subtitle with \"Use different models and metrics for different questions.\" In the three job descriptions keep the separate A/B/C badges, but use plain labels \"Photo batch\", \"AI preprocessing\" and \"Message task\" without duplicated A/B/C letters. Preserve the latest equal-width NINE tiles in EACH timeline: FCFS A A A A A B B B C; RR A A B B C A A B A, intervals0–1 through8–9, each tile1 CPU unit, quantum2. Keep all wait/response pairs,13/3 and2 means, queue capacity2,0..4→0,1,4,9,16, STOP acknowledgment, task_done→queue.join→worker.join→read results and observation limits.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Verified nine equal-width time slots in both FCFS/RR timelines, all waiting/response metrics, bounded-queue ownership and STOP acknowledgement/join sequence."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/43.png",
+          "previous_sha256": "dc6a250821adebb631e369ead1c781d9e65a80835d095c78108869e9a4be5ae5",
+          "final_sha256": "bba2651022e93fb30efc0fd8f80280d9d558c7f4a6e7d33074baf949ce265177",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/43-zh-title-language-2026-12-06.txt",
+            "visual-assets/prompts/43-zh-title-language-correction-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "保留自然副标题“不同问题，需要不同模型与指标”。只把下方“墙钟时间”改为“实际经过时间”，把“Queue保护交接；单个消费者拥有结果。”改为“Queue同步交接；只有消费者写入结果。”。必须原样保留最新两行各九个等宽格：FCFS A A A A A B B B C；RR A A B B C A A B A；各1单位/0–9、时间片2、全部等待与响应值、13/3及2均值、队列容量2、五个数字与停止哨兵、平方结果、task_done/queue.join/worker.join完成顺序、线程退出及非性能基准边界。不要合并时间格或改变宽度。",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Final Chinese fluency correction inspected: 用有限队列传递任务, Queue 同步传递数据, 等待任务完成 and processing-before-task_done wording. All nine FCFS/RR tiles, numbers, arrows and completion ordering retained."
+        }
+      },
+      "mechanism_and_unit_check": "Both timelines still contain nine equal one-unit tiles and total work9. FCFS waits0/5/8 and RR4/5/4 both average13/3; first responses0/5/8 versus0/2/4 average13/3 versus2. Queue capacity2, values0..4 and squares0/1/4/9/16, sentinel acknowledgment and queue-versus-worker joins remain distinct.",
+      "final_fluency_correction": "Final Chinese queue labels name the concrete operation: 用有限队列传递任务, Queue 同步传递数据, 等待任务完成, and 每项处理后调用 task_done，包括停止哨兵. Both nine-tile time lines and all metrics remain unchanged."
+    },
+    {
+      "lesson_id": "44",
+      "old_title": {
+        "zh": "软件怎样稳定地被修改",
+        "en": "Changing software reliably"
+      },
+      "display_title": {
+        "zh": "软件测试与持续集成",
+        "en": "Software testing and continuous integration"
+      },
+      "revised_at": "2026-12-07",
+      "language_findings": [
+        "Original subject title described a desired outcome rather than naming testing and CI directly.",
+        "Chinese phrases such as 整团程序、提升同一个包、确定修订 and repeated compressed noun chains made the workflow harder to follow.",
+        "Package promotion needed plain language while preserving the distinction between source revision, file hashes and the limited standard-library bundle.",
+        "English had an awkward opening heading and Lesson45 without a space; translated Chinese needed complete subjects for failure/configuration and test-scope statements.",
+        "Normalized spacing between Chinese text and Latin identifiers in prose, preserving literal HTTP paths and response labels."
+      ],
+      "prose_changes": {
+        "zh": [
+          {
+            "field": "ai.body",
+            "before": "AI补丁进入同一契约、测试与产物链。依据同一错误前提生成的测试仍需审查。",
+            "after": "AI 生成的补丁也应经过接口契约审查、测试和构建包检查。依据同一错误前提生成的测试仍需审查。"
+          },
+          {
+            "field": "ai.title",
+            "before": "生成的修改需要相同证据",
+            "after": "AI 生成的修改也要接受同样的检查"
+          },
+          {
+            "field": "dek",
+            "before": "模块边界、测试、配置与可追溯产物，把一次修改变成可审查的证据。",
+            "after": "明确模块职责，结合测试、配置与可追溯的构建包，为审查软件修改提供依据。"
+          },
+          {
+            "field": "diagram.alt",
+            "before": "文案从Shipped改成With carrier，status=shipped保持不变；证据链把契约、小规则、实际请求和可识别交付产物连接起来。",
+            "after": "文案从 Shipped 改成 With carrier，status=shipped 保持不变；从接口契约出发，依次检查单个规则、真实请求和待交付的构建包。"
+          },
+          {
+            "field": "diagram.caption",
+            "before": "文案从Shipped改成With carrier，status=shipped保持不变；证据链把契约、小规则、实际请求和可识别交付产物连接起来。",
+            "after": "文案从 Shipped 改成 With carrier，status=shipped 保持不变；从接口契约出发，依次检查单个规则、真实请求和待交付的构建包。"
+          },
+          {
+            "field": "diagram.nodes[0].detail",
+            "before": "shipped事实不变，版本改变文案",
+            "after": "已发货的事实不变，发布版本决定显示文案"
+          },
+          {
+            "field": "diagram.nodes[1].detail",
+            "before": "领域事实、呈现与HTTP职责分离",
+            "after": "分开处理业务事实、显示文案与 HTTP 交互"
+          },
+          {
+            "field": "diagram.nodes[2].detail",
+            "before": "小规则检查加实际连通请求",
+            "after": "既检查单个规则，也发送真实请求"
+          },
+          {
+            "field": "diagram.nodes[3].detail",
+            "before": "已知修订与输入；标识并测试包",
+            "after": "记录源码版本和输入，标识并测试构建包"
+          },
+          {
+            "field": "diagram.nodes[4].detail",
+            "before": "同一产物、合法配置、观察与兼容恢复",
+            "after": "发布已测试的同一个包，校验配置并观察运行情况"
+          },
+          {
+            "field": "diagram.title",
+            "before": "软件怎样稳定地被修改",
+            "after": "一次文案修改的检查与交付流程"
+          },
+          {
+            "field": "glossary[1].definition",
+            "before": "对小规则及其受控依赖的检查。",
+            "after": "在依赖受控的条件下，对单个规则进行的检查。"
+          },
+          {
+            "field": "glossary[2].definition",
+            "before": "对真实连通组件间交互的检查。",
+            "after": "对实际连接起来的组件之间如何交互进行的检查。"
+          },
+          {
+            "field": "glossary[3].definition",
+            "before": "为确定源修订自动重复声明的检查。",
+            "after": "针对某个源码版本，自动重复运行预先定义的检查。"
+          },
+          {
+            "field": "glossary[4].definition",
+            "before": "用于交付的可标识打包文件。",
+            "after": "准备交付、并能确认其具体内容的打包文件。"
+          },
+          {
+            "field": "glossary[5].definition",
+            "before": "记录已选依赖版本，常包含间接包及分发文件哈希。",
+            "after": "记录选定的依赖版本，通常也包括间接依赖和分发文件哈希。"
+          },
+          {
+            "field": "industry.body",
+            "before": "文案影响顾客理解、客服、响应契约与发布配置。分离事实和呈现，避免改措辞时悄悄改变业务状态。",
+            "after": "文案会影响顾客理解、客服工作、接口响应约定与发布配置。分离事实和呈现，避免改措辞时悄悄改变业务状态。"
+          },
+          {
+            "field": "misconceptions[0].claim",
+            "before": "CI绿勾证明线上服务正确。",
+            "after": "CI 的通过标记证明线上服务正确。"
+          },
+          {
+            "field": "misconceptions[0].correction",
+            "before": "它说明某修订的既定检查结果；产物、配置与运行行为仍需核对。",
+            "after": "它说明某个源码版本通过了预先定义的检查；构建包、配置与实际运行行为仍需核对。"
+          },
+          {
+            "field": "misconceptions[1].correction",
+            "before": "它约束选定包；运行时、平台、构建输入、可信哈希与升级审查仍重要。",
+            "after": "它固定选中的依赖包；运行环境、平台、构建输入、可信摘要与升级审查仍会影响结果。"
+          },
+          {
+            "field": "scenario",
+            "before": "商店想把订单文案从“Shipped”改成“With carrier”，包裹已发货的事实应保持不变。看似微小的呈现修改，也需要完整、受控的软件变更过程。",
+            "after": "商店想把订单文案从“Shipped”改成“With carrier”，包裹已发货的事实应保持不变。即使只是修改显示文案，也需要明确哪些行为可以改变，哪些事实必须保留。"
+          },
+          {
+            "field": "sections[0].heading",
+            "before": "把承诺的行为从整团程序中分出来",
+            "after": "明确模块职责与接口契约"
+          },
+          {
+            "field": "sections[0].paragraphs[0]",
+            "before": "模块把相关职责放在接口之后。下一课本地服务中，status=shipped是领域事实，发布版本选择显示文案；HTTP解析与响应编码属于传输边界，读取虚构订单和版本配置又是其他职责。调用者能依赖契约而不必理解全部内部实现，边界才有价值。",
+            "after": "模块通过接口提供一组相关功能。接口契约说明调用者可以依赖的行为，使调用者不必了解全部内部实现。下一课的本地服务将职责分开：status=shipped 记录订单已发货这一业务事实，发布版本决定显示文案；HTTP 请求解析与响应编码负责网络交互，读取虚构订单数据和版本配置则是另外的职责。边界是否有用，取决于这些职责及其交互是否清楚。"
+          },
+          {
+            "field": "sections[0].paragraphs[1]",
+            "before": "先写清修改：v1显示Shipped，v2显示With carrier，而订单标识、shipped状态和updated_at不变。未知版本应拒绝，不能混搭。避免把文案复制散落在处理器与测试中，多个硬编码副本可能不一致。小模块便于局部推理，但拆成大量文件或网络服务也会增加协调成本，并非越碎越好。契约既说明成功输出，也包括失败方式和哪些事实不能改变。先定义这些约束，才能判断一次重构只是替换内部实现，还是已经改变外部调用者的预期。",
+            "after": "先写清修改：v1 显示 Shipped，v2 显示 With carrier，而订单标识、shipped 状态和 updated_at 不变。应明确拒绝未知版本，避免意外混用不同版本的规则。避免把文案复制散落在处理器与测试中，多个硬编码副本可能不一致。小模块便于局部推理，但拆成大量文件或网络服务也会增加协调成本，并非越碎越好。接口契约既说明成功时的输出，也包括失败方式和必须保留的事实。先定义这些约束，才能判断一次重构只是替换内部实现，还是已经改变外部调用者的预期。"
+          },
+          {
+            "field": "sections[1].paragraphs[0]",
+            "before": "单元测试隔离一个小规则：给定shipped和v2，文案应为With carrier；未知版本应失败。替身能固定依赖，也可能复制实现的错误假设。文案函数在替身下通过，不能证明真实请求处理器选对版本或编码出有效响应。",
+            "after": "单元测试隔离一个小规则：给定 shipped 和 v2，文案应为 With carrier；未知版本应失败。替身能固定依赖，也可能复制实现的错误假设。文案函数在使用测试替身时通过检查，不能证明真实请求处理器选对版本或编码出有效响应。"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "集成测试检查连起来的组件。第45课向/health和/orders/O15发送实际回环HTTP请求，同时核对版本、未变的订单事实与随版本改变的文案，还检查不存在路由。健康检查可能成功而业务行为仍错。失败输入同样重要；测试只覆盖选定情况，覆盖率或CI绿勾不证明未来所有输入与环境都正确。真实连接会暴露接口不一致，例如一层返回字符串而另一层期待整数。只把两端都替换为同一套假设的替身，很可能让这种不一致在检查中消失。",
+            "after": "集成测试检查连起来的组件。第 45 课的示例向 /health 和 /orders/O15 发送实际的本机回环 HTTP 请求，同时核对版本、未变的订单事实与随版本改变的文案，还检查请求不存在的路由时如何响应。健康检查可能成功而业务行为仍错。失败输入同样重要；测试只覆盖选定情况，测试覆盖率或 CI 的通过标记，不能证明程序在未来所有输入与环境中都正确。真实连接会暴露接口不一致，例如一层返回字符串而另一层期待整数。只把两端都替换为同一套假设的替身，很可能让这种不一致在检查中消失。"
+          },
+          {
+            "field": "sections[2].heading",
+            "before": "CI为一个确定修订重复检查",
+            "after": "CI 针对同一源码版本重复运行检查"
+          },
+          {
+            "field": "sections[2].paragraphs[0]",
+            "before": "持续集成在提出或集成变更时运行声明的检查。干净检出避免依赖开发者机器上未跟踪的文件；要记录源修订、运行时与测试命令。行为错误必须让任务失败，忽略错误的流程会产生误导绿勾；本地检查仍有助定位故障。",
+            "after": "持续集成会在提出或合入修改时，自动运行预先定义的检查。从仓库重新检出源码，可以避免意外依赖开发者机器上未被版本控制的文件；同时要记录源码版本、运行环境与测试命令。检查发现行为错误时，任务必须失败；如果流程忽略错误，通过标记就会产生误导。本地运行同样的检查仍有助于定位故障。"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "发布应标识真正检查过的产物：打包代码与所需数据，记录清单和摘要，在新位置测试，再提升同一个包，避免批准后重建未知字节。摘要只能相对可信参考识别改变，不是发布者签名。下一课教学包也没有封装Python、操作系统或主机配置，不能据此声称整个环境可复制。提交号标识源码历史，产物摘要标识这次包的字节，它们不是同一个东西；构建参数或所带数据改变时，同一源修订也可能产生不同包。教学包清单记录文件摘要与最低Python版本；绑定源修订是后续交付集成步骤，当前打包函数尚未执行。",
+            "after": "发布时，应能确认拿到的正是通过检查的构建产物，也就是准备交付的打包文件。先将代码与所需数据打包，记录文件清单和摘要，在新的目录中测试，再发布同一个包，避免审批后重新构建出内容不同的包。摘要只能帮助发现包相对于可信参考是否改变，并不是发布者签名。下一课的教学包不包含 Python、操作系统或主机配置，因此不能据此声称整个环境都能复现。提交号对应源码历史，产物摘要对应这次打包后的具体字节；即使源码版本相同，构建参数或所带数据变化也可能产生不同的包。教学包清单记录文件摘要与最低 Python 版本；当前打包函数还未绑定源码提交号，这需要在交付流程中另行完成。"
+          },
+          {
+            "field": "sections[3].paragraphs[0]",
+            "before": "配置选择监听地址、大小限制或版本等环境设置。启动时解析并校验，非法值应明确失败，不要意外回退。秘密不进入源码与常规日志。代码和配置必须兼容，只有配置变化也能破坏服务，因此要版本化、可审查并测试，不能把设置视为无害文字。",
+            "after": "配置选择监听地址、大小限制或版本等环境设置。启动时解析并校验，非法值应明确失败，不要意外回退。密钥等秘密值不应进入源码与常规日志。代码和配置必须兼容，即使只改配置也可能导致服务故障，因此配置也要纳入版本管理、审查与测试。"
+          },
+          {
+            "field": "sections[3].paragraphs[1]",
+            "before": "第三方依赖约束声明允许范围，锁文件或完整固定集合记录选中的直接与间接版本，哈希标识下载分发文件。这改善可重复性，却不证明软件安全，也不能让不同平台相同。还要记录运行时和构建输入，审查升级，不能永久冻结有漏洞依赖。本地服务仅用标准库，没有第三方锁文件，仍有Python最低版本要求。锁定也要连同间接依赖考虑，只固定顶层库而允许底层库浮动，仍可能在没有改源码时改变行为；完全复现还需考虑平台相关的二进制分发文件。",
+            "after": "第三方依赖的版本约束声明允许使用的版本范围；锁文件或完整固定的版本清单则记录最终选定的直接和间接依赖版本，哈希用于标识下载的分发文件。这有助于重复安装同一组依赖，但不能证明软件安全，也不能消除平台差异。还要记录运行环境和构建输入，并审查升级，不能一直保留已知有漏洞的依赖。本地服务仅用标准库，没有第三方锁文件，仍有 Python 最低版本要求。锁定也要连同间接依赖考虑，只固定顶层库而允许底层库浮动，仍可能在没有改源码时改变行为；完全复现还需考虑平台相关的二进制分发文件。"
+          },
+          {
+            "field": "sections[4].heading",
+            "before": "把证据连接交付与AI辅助修改",
+            "after": "将检查结果用于交付与 AI 辅助开发"
+          },
+          {
+            "field": "sections[4].paragraphs[0]",
+            "before": "下一课真实本地服务演示v1→v2→v1。回退恢复文案，不会撤销包裹发货等外部效果。测试后仍需部署、观察与兼容恢复。课程静态网站不运行Python进程；回环演示不等于生产TLS、认证或公开托管。",
+            "after": "下一课通过实际运行的本地服务演示 v1→v2→v1 的版本切换。回退恢复文案，不会撤销包裹发货等外部效果。测试通过后，仍需部署、观察运行情况，并确认恢复方案与当前状态兼容。课程静态网站不运行 Python 进程；本机回环演示也不包含生产环境所需的 TLS、身份认证或公开托管。"
+          },
+          {
+            "field": "sections[4].paragraphs[1]",
+            "before": "AI能提出补丁并生成测试，但测试可能重复补丁的错误理解。要依据原始契约检查边界、依赖与产物身份，不能只相信生成说明。代码生成越方便，小幅可审查修改与可复现检查越重要。这是在当下AI开发中应用工程原则，不声称某个模型或自动化流程保证可靠。自动化负责重复执行声明的步骤，人仍需判断这些步骤是否检查了真正需求。若需求把“发货”与“送达”混为一谈，代码与测试一致也可能同时背离业务事实。",
+            "after": "AI 能提出补丁并生成测试，但测试可能重复补丁的错误理解。要依据原始接口契约检查边界情况、依赖和构建包是否一致，不能只相信 AI 生成的说明。代码生成越方便，小幅可审查修改与可复现检查越重要。这是在当下 AI 开发中应用工程原则，不声称某个模型或自动化流程保证可靠。自动化负责重复执行声明的步骤，人仍需判断这些步骤是否检查了真正需求。若需求把“发货”与“送达”混为一谈，代码与测试一致也可能同时背离业务事实。"
+          },
+          {
+            "field": "takeaways[1]",
+            "before": "单元与集成证据各有检查范围。",
+            "after": "单元测试检查单个规则，集成测试检查组件之间的交互。"
+          },
+          {
+            "field": "title",
+            "before": "软件怎样稳定地被修改",
+            "after": "软件测试与持续集成"
+          },
+          {
+            "field": "walkthrough[1].text",
+            "before": "先检查选择规则，再实际请求包含事实与文案的HTTP响应。",
+            "after": "先检查选择规则，再实际请求包含事实与文案的 HTTP 响应。"
+          },
+          {
+            "field": "walkthrough[1].title",
+            "before": "检查两层",
+            "after": "检查规则和真实请求"
+          },
+          {
+            "field": "walkthrough[3].text",
+            "before": "配置要兼容，实际行为要检查，回退不会撤销发货。",
+            "after": "确认配置兼容并检查实际行为；回退软件版本不会撤销已经发生的发货。"
+          },
+          {
+            "field": "walkthrough[3].title",
+            "before": "一致交付",
+            "after": "发布已测试的包"
+          }
+        ],
+        "en": [
+          {
+            "field": "dek",
+            "before": "Module boundaries, tests, configuration and a traceable artifact turn a patch into reviewable evidence.",
+            "after": "Clear module boundaries, tests, configuration and a traceable package provide evidence for reviewing a software change."
+          },
+          {
+            "field": "diagram.nodes[3].detail",
+            "before": "Known revision and inputs; identify and test the package",
+            "after": "Known source revision and inputs; identify and test the package"
+          },
+          {
+            "field": "diagram.title",
+            "before": "Changing software reliably",
+            "after": "The checks behind a label change"
+          },
+          {
+            "field": "sections[0].heading",
+            "before": "Make the promised behavior smaller than the whole program",
+            "after": "Define module responsibilities and their contracts"
+          },
+          {
+            "field": "sections[1].paragraphs[1]",
+            "before": "An integration test exercises connected components. Lesson45’s example sends real loopback requests to /health and /orders/O15. It checks the selected release and the unchanged order fact alongside its version-specific label, and checks missing routes. A health response alone can pass while business behavior fails. Keep failure cases as first-class evidence. Passing tests cover chosen cases; coverage percentages or a green CI mark cannot prove all future inputs and environments correct. A real boundary can expose a string-versus-integer mismatch that two mutually consistent substitutes would hide.",
+            "after": "An integration test exercises connected components. Lesson 45’s example sends real loopback requests to /health and /orders/O15. It checks the selected release and the unchanged order fact alongside its version-specific label, and checks missing routes. A health response alone can pass while business behavior fails. Keep failure cases as first-class evidence. Passing tests cover chosen cases; coverage percentages or a green CI mark cannot prove all future inputs and environments correct. A real boundary can expose a string-versus-integer mismatch that two mutually consistent substitutes would hide."
+          },
+          {
+            "field": "sections[2].heading",
+            "before": "CI repeats checks for a particular revision",
+            "after": "CI repeats checks for a particular source revision"
+          },
+          {
+            "field": "sections[2].paragraphs[1]",
+            "before": "The release should identify the exact artifact that was checked. Package source files and required data, record a manifest and digests, test the package in a fresh location, and promote that same package rather than rebuilding unknown bytes after approval. A digest detects a change relative to a trusted reference; it is not a publisher signature. In the coming teaching service, the bundle does not capture Python, the operating system or host configuration. A source revision identifies history; a digest identifies package bytes. Changed build parameters or bundled data can alter the artifact at the same revision. Its manifest records file hashes and minimum Python; binding a source revision is a further delivery-integration step, not something that packaging function currently performs.",
+            "after": "The release should identify the exact artifact that was checked. Package source files and required data, record a manifest and digests, test the package in a fresh location, and release that same package rather than rebuilding it with potentially different contents after approval. A digest detects a change relative to a trusted reference; it is not a publisher signature. In the coming teaching service, the bundle does not capture Python, the operating system or host configuration. A source revision identifies history; a digest identifies package bytes. Changed build parameters or bundled data can alter the artifact at the same revision. Its manifest records file hashes and minimum Python; binding a source revision is a further delivery-integration step, not something that packaging function currently performs."
+          },
+          {
+            "field": "takeaways[1]",
+            "before": "Use unit and integration evidence for their different scopes.",
+            "after": "Use unit tests for individual rules and integration tests for connected components."
+          },
+          {
+            "field": "title",
+            "before": "Changing software reliably",
+            "after": "Software testing and continuous integration"
+          },
+          {
+            "field": "walkthrough[3].title",
+            "before": "Deliver coherently",
+            "after": "Release the checked package"
+          }
+        ]
+      },
+      "sources_support_zh": [
+        {
+          "id": "s1",
+          "url": "https://sre.google/sre-book/testing-reliability/",
+          "supports": "Unit versus integration testing, configuration testing and limits of passing tests.",
+          "supports_zh": "用于核对单元测试与集成测试的区别、配置测试，以及测试通过所能证明的范围。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s2",
+          "url": "https://sre.google/sre-book/release-engineering/",
+          "supports": "Known source/build inputs, traceable release artifacts and configuration compatibility; organizational example rather than universal implementation.",
+          "supports_zh": "用于核对已知源码与构建输入、可追溯的发布产物及配置兼容性；书中流程是组织实践示例，并非唯一实现。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s3",
+          "url": "https://pip.pypa.io/en/stable/topics/repeatable-installs/",
+          "supports": "Pinning direct and transitive dependencies, distribution hashes and platform-specific build boundaries.",
+          "supports_zh": "用于核对直接与间接依赖的版本固定、分发文件哈希，以及不同平台对构建结果的影响。",
+          "checked_date_preserved": "2026-12-06"
+        },
+        {
+          "id": "s4",
+          "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+          "supports": "Keep secret values separate from repository source and avoid disclosing them through workflow logs.",
+          "supports_zh": "用于核对秘密值应与仓库源码分开保存，以及工作流日志应避免泄露秘密。",
+          "checked_date_preserved": "2026-12-06"
+        }
+      ],
+      "posters": {
+        "en": {
+          "decision": "revised",
+          "path": "visual-assets/en/44.png",
+          "previous_sha256": "8fdae0bd0319c3b0b8200c4ae7c88304cc0b25a440ba2a19c3912d6769e3737d",
+          "final_sha256": "078461db931899869fa7c7aae0701fb8353eb13698d4726a557ba87f12c08559",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/44-en-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Use the main title exactly as specified, naturally wrapped. In both delivery chains replace promote / PROMOTE / promote SAME artifact with release / RELEASE / release SAME package (same checked package, not a rebuild). Keep package commit + digest conceptual and all footnotes about the standard-library example. Change the bottom source-page label \"Editable papers (source)\" to \"Editable source files\". Keep the complete shipped-versus-display-label example, O15, v1/v2/unknown release, the actual HTTP paths and the test-package-before-release ordering. The small AI chain uses the same checks; generated tests may repeat an incorrect assumption.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Inspected O15, unchanged shipped fact and updated_at, both version-specific labels and unknown-release rejection, unit/integration HTTP routes, test-package-before-release ordering, hashes/locks/config/secrets caveats and rollback not undoing shipment."
+        },
+        "zh": {
+          "decision": "revised",
+          "path": "visual-assets/zh/44.png",
+          "previous_sha256": "addbe20b6cb28df208e01cf3d2f2ac8b1fb67999a22e64a117ac5f9c6ecf03ab",
+          "final_sha256": "51d7d1e50c1e92cb71d07672c25069df8000658819ecb2a8e22556c567450a87",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "revision_tool": "built-in image_gen",
+          "prompts": [
+            "visual-assets/prompts/44-zh-title-language-2026-12-06.txt"
+          ],
+          "current_poster_inspected_before_edit": true,
+          "final_generated_poster_individually_inspected": true,
+          "inspected_revision_date": "2026-12-07",
+          "wording_changes": "Main title exactly 软件测试与持续集成. Keep subtitle 小修改，也需要一条证据链. Replace 改变呈现，保留发货事实 with 修改文案，保留已发货的事实. Replace 领域事实 with 业务事实, 呈现规则 with 文案规则. The CI heading should read 持续集成 CI：对同一源码版本重复运行检查 (wrap naturally if needed). In the CI steps replace 干净检出 with 重新检出源码; 已知Python＋已锁第三方依赖 with 已知 Python 版本＋已固定的依赖版本; 提升同一个产物 and 提升(同一个产物) with 发布同一个包 and 发布(同一个包). Replace 经校验配置清单（与包同行） with 经校验的配置清单（随包交付）. Bottom 原样“AI生成改动也要走相同检查” can be smoothly phrased as AI 生成的修改也要经过同样的检查; retain generated-tests caveat. Footer 运行时、平台、配置仍影响结果 should be 运行环境、平台和配置仍会影响结果. Keep every HTTP route, version, order fact, hash, lock/config/secrets boundary and test-before-release order.",
+          "inspection_points": [
+            "Exact display title",
+            "Idiomatic wording",
+            "Preserved mechanism/arrows/identifiers",
+            "Preserved arithmetic and units",
+            "1024x1536 final PNG"
+          ],
+          "additional_final_inspection": "Inspected O15, unchanged shipped fact and updated_at, both version-specific labels and unknown-release rejection, unit/integration HTTP routes, test-package-before-release ordering, hashes/locks/config/secrets caveats and rollback not undoing shipment."
+        }
+      },
+      "mechanism_and_unit_check": "Order O15 status=shipped and updated_at are unchanged across v1 Shipped / v2 With carrier; unknown releases fail. Unit/integration scopes, package tested before release, source-commit versus digest, trusted-reference versus signature, standard-library runtime boundary, lock direct/transitive dependencies, secret references and rollback not undoing shipment all retained."
+    }
+  ],
+  "validation": {
+    "lesson_jsons": 12,
+    "primary_posters": 24,
+    "all_primary_posters_dimensions": "1024x1536",
+    "all_display_titles_match_plan": true,
+    "bilingual_structure_preserved": true,
+    "curriculum_and_identity_fields_preserved": true,
+    "source_titles_urls_english_support_checked_dates_preserved": true,
+    "all_sources_have_supports_zh": true,
+    "poster_hashes_match_saved_progress": true,
+    "poster_prompt_metadata_present": true,
+    "poster_revision": "0.4.1"
+  }
+}

@@ -16,39 +16,44 @@
       "title": "MDN — WebGL model view projection",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
       "supports": "Model, view and projection transformations map scene geometry toward screen space; projection and later rasterization are distinct steps.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对模型、视图和投影变换如何把场景几何映向屏幕空间，并区分投影与后续栅格化。"
     },
     {
       "id": "s2",
       "title": "MDN — Pixel manipulation with canvas",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Pixel_manipulation_with_canvas",
       "supports": "Pixel samples, smoothing and direct sample manipulation help distinguish geometry from a sampled image.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对像素采样、平滑和直接样本处理，以区分几何描述与采样图像。"
     },
     {
       "id": "s3",
       "title": "NVIDIA — Ray Tracing",
       "url": "https://developer.nvidia.com/discover/ray-tracing",
       "supports": "Camera rays, intersections, material and lighting computations explain the ray-tracing route to pixel color; this does not assert perfect rendering.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对相机光线、相交、材质与光照计算如何得到像素颜色；不据此声称渲染完全准确。"
     },
     {
       "id": "s4",
       "title": "MDN — JavaScript execution model",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
       "supports": "Jobs run to completion in an agent; queues and host scheduling explain why long work can delay other activity.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对同一执行上下文中任务运行至完成的规则，以及队列和宿主调度下长任务造成的延迟。"
     },
     {
       "id": "s5",
       "title": "W3C WAI — Understanding Status Messages",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
       "supports": "The visible outcome also needs meaningful status communication, including nonvisual notification when appropriate.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对可见结果中的状态反馈，以及适用时向非视觉使用者传达状态。"
     }
   ],
   "en": {
-    "title": "How an image and an interface are formed",
+    "title": "Graphics rendering and event loops",
     "dek": "Follow geometry toward pixels, then follow an input event toward a visible and understandable result.",
     "scenario": "A crop outline moves over a photograph. Rendering must place its geometry correctly, while the interface must respond to an action and explain the result. A three-dimensional scene has additional projection and lighting steps; the two cases share ideas without being the same pipeline.",
     "sections": [
@@ -76,15 +81,15 @@
       {
         "heading": "The event loop connects actions to updated views",
         "paragraphs": [
-          "In the simplified interface path, a click leads to a queued event, a handler updates application state, and the browser later has an opportunity to render the changed view. Within a JavaScript execution thread, a task normally runs to completion before another queued task. Here the execution context is not an AI agent. A long handler can therefore delay another input and a visible paint, even if the graphics calculations themselves are simple. A timer delay is not a guarantee of immediate execution.",
+          "In the simplified interface path, a click leads to a queued event, a handler updates application state, and the browser later has an opportunity to render the changed view. Within a JavaScript execution thread, a task normally runs to completion before another queued task. A long handler can therefore delay another input and a visible paint, even if the graphics calculations themselves are simple. A timer delay is not a guarantee of immediate execution.",
           "Rendering opportunities depend on the host and workload; not every individual state change becomes a distinct displayed frame. Several updates can be combined before paint. Dividing work into suitable pieces or moving appropriate computation to a worker can help responsiveness, but coordination and data transfer also cost work. The application should retain a coherent state rather than rely on an animation frame as the only record of a user action."
         ]
       },
       {
-        "heading": "Information encoding is part of correctness for people",
+        "heading": "Visual encoding helps people interpret the result",
         "paragraphs": [
           "A displayed mark has both a computed position and an interpreted meaning. Shape, position, grouping and text guide attention; overloaded decoration or too many competing signals add cognitive burden. In a photo editor, a check symbol and Saved text distinguish success from a warning triangle and Failed text without requiring color discrimination. The same principle helps charts: a numerical difference should not be exaggerated by an unexplained scale or hidden baseline.",
-          "A team can compute every pixel correctly yet still leave users unable to tell whether their edit was saved. Conversely, a friendly message can conceal an incorrect transform or storage failure. Current AI-assisted graphics and interface tools make both questions relevant: verify the rendering and data, then evaluate what a person can perceive, operate and infer. The course separates these implementation checks from unperformed user-study claims."
+          "A team can compute every pixel correctly yet still leave users unable to tell whether their edit was saved. Conversely, a friendly message can conceal an incorrect transform or storage failure. Current AI-assisted graphics and interface tools make both questions relevant: verify the rendering and data, then evaluate what a person can perceive, operate and infer. These implementation checks do not establish that a user study has taken place."
         ]
       }
     ],
@@ -177,21 +182,21 @@
     ]
   },
   "zh": {
-    "title": "一张图和一个界面如何形成",
+    "title": "图形渲染与事件循环",
     "dek": "先跟踪几何怎样变成像素，再跟踪输入事件怎样变成可见、可理解的结果。",
     "scenario": "裁剪框在照片上移动，既要把几何位置算对，也要响应操作并说明结果。三维场景还增加了投影与光照步骤；两者共享一些思想，却不是完全相同的流水线。",
     "sections": [
       {
         "heading": "先变换几何，再判断给哪些采样着色",
         "paragraphs": [
-          "几何描述位置和关系。变换可以平移、旋转或缩放对象，而且顺序通常会影响结果：先旋转再移动，一般不等同于先移动再绕同一个原点旋转。独立的二维示例把一点的两个坐标各加一，让一点从一、一变成二、二；本例横轴向右、纵轴向下，因此是向右一、向下一。这只是位置变化，并没有创造新的图像细节。",
+          "几何描述位置和关系。变换可以平移、旋转或缩放对象，而且顺序通常会影响结果：先旋转再移动，一般不等同于先移动再绕同一个原点旋转。独立的二维示例把一点的两个坐标各加一，让点从 (1,1) 移到 (2,2)；本例横轴向右、纵轴向下，因此是向右一、向下一。这只是位置变化，并没有创造新的图像细节。",
           "三维渲染还需要描述对象与相机的关系，并把几何投向图像平面。在简化针孔模型中，位于相机前方的一点，其屏幕位置与 fX/Z 和 fY/Z 成比例；f 是焦距尺度，深度 Z 增大时，同样大小的对象显得更小。真实流水线还要处理坐标约定、裁剪与视口映射。这是有假设的直觉说明，不是所有浏览器都能直接套用的公式；普通二维裁剪控件也未必经过三维相机。"
         ]
       },
       {
         "heading": "栅格化把投影几何变成采样贡献",
         "paragraphs": [
-          "几何映到屏幕空间后，栅格化判断采样覆盖。考虑顶点为二、二，四、二，二、四的三角形，在六乘六的单位网格里取每格中心作为采样。教学规则是：中心横纵坐标都不小于二，且两者之和不超过六，就填充。得到的格子索引为二、二，三、二，二、三；对应中心二点五、二点五，三点五、二点五，二点五、三点五。后两个中心恰在斜边上，本例明确把它们包括进去。",
+          "几何映到屏幕空间后，栅格化判断采样覆盖。考虑顶点为(2,2)、(4,2)、(2,4)的三角形，在 6×6 的单位网格里取每格中心作为采样。教学规则是：中心满足 x≥2、y≥2、x+y≤6，就填充。得到的格子索引为(2,2)、(3,2)、(2,3)；对应中心(2.5,2.5)、(3.5,2.5)、(2.5,3.5)。后两个中心恰在斜边上，本例明确把它们包括进去。",
           "这不是所有硬件栅格化器的通用边缘约定。真实系统还要让相邻三角形共享边时有一致规则，并处理深度、插值与着色。多重采样等抗锯齿方式会改变覆盖估计。一个形状穿过格子，并不意味着整格一定使用形状未经修改的纯色。覆盖判断与最后颜色计算有关联，却是不同的决定，不能只画一个涂色网格就把它们当成已经完全解释。"
         ]
       },
@@ -205,12 +210,12 @@
       {
         "heading": "事件循环把操作连接到更新后的视图",
         "paragraphs": [
-          "简化界面路径是：点击带来排队事件，处理函数更新应用状态，浏览器以后获得渲染机会时再呈现变化。同一个执行代理中的 JavaScript 工作通常运行至完成，才执行后面的排队工作。因此长处理函数即使没有复杂图形计算，也可能推迟下一次输入与可见绘制。给定一个定时器延迟，并不保证时间一到就立刻执行。",
+          "简化界面路径是：点击带来排队事件，处理函数更新应用状态，浏览器以后获得渲染机会时再呈现变化。同一个 JavaScript 执行线程中的任务通常先运行至完成，再执行后面的排队任务。因此长处理函数即使没有复杂图形计算，也可能推迟下一次输入与可见绘制。给定一个定时器延迟，并不保证时间一到就立刻执行。",
           "是否获得绘制机会取决于宿主和负载，不是每次状态变化都对应一帧显示；多次修改可能在绘制前合并。适当拆分工作，或者把合适的计算交给工作线程，有助于响应，但协调与传数据也有代价。应用应该保留一致的明确状态，不能把某个动画帧当成用户操作的唯一记录，否则卡顿或暂停后就可能失去可解释的过程。"
         ]
       },
       {
-        "heading": "信息编码也是对人正确的一部分",
+        "heading": "信息编码也影响人能否正确理解",
         "paragraphs": [
           "显示出来的标记既有计算位置，也有被人理解的含义。位置、形状、分组和文字帮助分配注意力；装饰过载或太多竞争信号增加认知负担。照片编辑器用勾号加“已保存”，用警告三角形加“失败”，就不必要求人仅凭颜色判断。图表也类似：数值差异不应该被没有说明的尺度或隐去的基线夸大。",
           "一个团队可以把像素全部算对，却仍让使用者不知道编辑是否已经保存；反过来，友好提示也可能掩盖错误变换或存储失败。当前 AI 辅助图形与界面工具让两类问题都值得关注：先核实计算与资料，再评价人能否感知、操作并正确推断结果。课程会把这些实现检查与尚未进行的真实用户研究分开，不能用程序没报错代替人的理解证据。"
@@ -219,7 +224,7 @@
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "几何与事件走向有意义的视图",
+      "title": "从几何与事件到可理解的视图",
       "nodes": [
         {
           "label": "变换与投影",
@@ -244,15 +249,15 @@
     "walkthrough": [
       {
         "title": "移动几何",
-        "text": "把二维三角形向右一、向下一，顶点变成二、二，四、二，二、四。"
+        "text": "把二维三角形向右一、向下一，顶点变成(2,2)、(4,2)、(2,4)。"
       },
       {
         "title": "检查中心",
-        "text": "按包含边界的教学规则，合格中心为二点五、二点五，三点五、二点五，二点五、三点五。"
+        "text": "按包含边界的教学规则，合格中心为(2.5,2.5)、(3.5,2.5)、(2.5,3.5)。"
       },
       {
         "title": "得到采样结果",
-        "text": "填充索引二、二，三、二，二、三；真实系统还有覆盖、着色和边缘约定。"
+        "text": "填充索引(2,2)、(3,2)、(2,3)；真实系统还有覆盖、着色和边缘约定。"
       },
       {
         "title": "响应事件后显示",
@@ -307,5 +312,11 @@
   },
   "current_context_ids": [
     "image-editing-evidence"
-  ]
+  ],
+  "original_title_zh": "一张图和一个界面如何形成",
+  "original_title_en": "How an image and an interface are formed",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

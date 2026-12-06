@@ -6,5 +6,13 @@
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
   "review_notes": "Inspected client-owned trust anchors and expected-name/chain/validity/key proof, valid C2 session followed by independent ownership DENY for C1 order, blocked read, negative-quantity rejection, distinct secret lifetimes, least privilege/shared kernel and no universal guarantee. AI-generated intent is inside the actual action trace. Corrected EN TLS path to pass session before policy; clarified ZH denied-event audit log.",
-  "correction_prompt_path": "visual-assets/prompts/46-en-correction.txt"
+  "correction_prompt_path": "visual-assets/prompts/46-en-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/46-en-title-language.txt",
+  "title_language_revision_prompt_paths": [
+    "visual-assets/prompts/46-en-title-language.txt"
+  ],
+  "title_language_revised_at": "2026-12-07",
+  "title_language_review_notes": "Direct TLS/session/access-control title; explained session fixation, natural endpoint-compromise wording, removed an accidentally duplicated negation in the Chinese speech bubble. Expected service name, certificate chain and possession, valid C2 session still denied for C1 order, negative quantity rejected, key/token lifetimes, external authorization and shared-kernel isolation limits.",
+  "title_language_final_inspected": true
 }

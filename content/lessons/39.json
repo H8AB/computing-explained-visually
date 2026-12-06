@@ -17,32 +17,36 @@
       "title": "Princeton Algorithms — Mergesort",
       "url": "https://algs4.cs.princeton.edu/22mergesort/",
       "supports": "Recursive divide/sort/merge, sorted-subarray preconditions and O(n log n) time with O(n) auxiliary storage for the standard array implementation. Reverified indexed primary page.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对递归拆分、排序与归并，两段输入须已排序的前提，以及标准数组实现的 O(n log n) 时间和 O(n) 辅助空间。"
     },
     {
       "id": "s2",
       "title": "Princeton Algorithms — Programming Model: Binary search",
       "url": "https://algs4.cs.princeton.edu/11model/",
       "supports": "Binary search takes a sorted array and narrows an index interval; source is a Java implementation, while the lesson traces the language-independent mechanism.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对二分查找如何在有序数组中缩小索引区间；原资料使用 Java，本课展示不依赖语言的机制。"
     },
     {
       "id": "s3",
       "title": "Princeton Algorithms — Directed Graphs",
       "url": "https://algs4.cs.princeton.edu/42digraph/",
       "supports": "Adjacency-list representation and breadth-first search for shortest directed paths measured by edge count. Reverified through the indexed primary-source page after direct open was unavailable.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对邻接表表示，以及按边数计算最短有向路径的广度优先搜索。"
     },
     {
       "id": "s4",
       "title": "Princeton Algorithms — Shortest Paths",
       "url": "https://algs4.cs.princeton.edu/44sp/",
       "supports": "Weighted directed paths, relaxation, nonnegative-weight Dijkstra and explicit unreachable cases. Source implementation details differ from this course's lazy Python heap.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对带权有向路径、松弛、非负边权下的 Dijkstra 和不可达情况；原实现细节与本课程的 Python 懒更新堆不同。"
     }
   ],
   "en": {
-    "title": "Following an algorithm through a graph",
+    "title": "Sorting, searching and graph algorithms",
     "dek": "Sorting, binary search and two graph algorithms reveal why objectives and preconditions matter.",
     "scenario": "A fictional route from A to D has several alternatives. “Shortest” might mean fewest connections or lowest summed cost. Before following the graph, a small sorting/search example shows the same discipline: data organization, maintained facts and the question being answered determine which steps are valid.",
     "sections": [
@@ -143,7 +147,7 @@
       "body": "The poster routes an AI-proposed path through objective choice and edge/cost checks. Automated algorithm search also needs a valid evaluator: optimizing a flawed score can improve the measured number while harming the intended task. The course’s dated sources discuss such practices separately; this fixed graph is not a reproduced frontier benchmark."
     },
     "takeaways": [
-      "Ordering and maintained facts justify sorting and binary-search steps.",
+      "Merge requires sorted halves; binary search requires a sorted array and a shrinking candidate interval.",
       "BFS minimizes hops; Dijkstra minimizes nonnegative additive costs.",
       "Correctness, complexity and measured speed answer different questions."
     ],
@@ -175,7 +179,7 @@
     ]
   },
   "zh": {
-    "title": "沿着图走一遍算法",
+    "title": "排序、查找与图算法",
     "dek": "排序、二分查找与两种图算法，说明目标和前提为什么决定过程。",
     "scenario": "虚构路线从 A 到 D 有几种走法。“最短”可能指连接数最少，也可能指总成本最低。先看一个排序与查找的小例子，再跟随图算法：数据组织、始终保持的事实以及要回答的问题，共同决定哪些步骤是可靠的。",
     "sections": [
@@ -194,24 +198,24 @@
         ]
       },
       {
-        "heading": "BFS 优化有向边数",
+        "heading": "BFS 寻找边数最少的有向路径",
         "paragraphs": [
           "共用固定图有六条边：A→B=1、B→C=1、C→D=1、A→D=8、A→C=4、B→D=5，不能自动反向通行。BFS 忽略边权，用先进先出队列，并在入队时记录节点。展开 A 后，按示例邻接次序队列为 [B,D,C]，三者均为一跳。",
-          "展开 B 不增加未发现节点；D 出队时前驱为 A，重建得 A→D：一跳、成本 8。先进先出的分层保证后发现路线不可能有更少边；入队即标记避免重复与环。邻接表中每节点最多入队一次，每出边最多检查一次，搜索最坏时间 O(V+E)，额外搜索存储 O(V)。"
+          "展开 B 不增加未发现节点；D 出队时前驱为 A，重建得 A→D：一跳、成本 8。先进先出的分层保证后发现路线不可能有更少边；入队即标记避免重复与环。邻接表中每节点最多入队一次，每条出边最多检查一次，搜索最坏时间 O(V+E)，额外搜索存储 O(V)。"
         ]
       },
       {
-        "heading": "Dijkstra 优化非负边权之和",
+        "heading": "Dijkstra 在非负边权下寻找总成本最低的路径",
         "paragraphs": [
-          "初始 A 距离为零，其他节点未知。取出当前最小候选，再松弛它的出边：经此节点的新路线更便宜才替换。A 先提出 B=1、C=4、D=8；取出 B=1 后，C 改为 2、D 改为 6；取出 C=2 后，D 改为 3。最后 D=3 出堆，重建 A→B→C→D，三跳、总成本 1+1+1=3。",
+          "初始 A 距离为零，其他节点未知。取出当前距离最小的候选节点，再松弛它的出边：经此节点的新路线更便宜才替换。A 先提出 B=1、C=4、D=8；取出 B=1 后，C 改为 2、D 改为 6；取出 C=2 后，D 改为 3。最后 D=3 出堆，重建 A→B→C→D，三跳、总成本 1+1+1=3。",
           "发现时只是暂定候选；非负边权下，当前最小距离出堆才支持确定距离，因为尚未见到的延伸不能降低前缀成本。不能首次发现目标就停止。另一个图 A→B=2、A→C=5、C→B=−4 中，过早确定 B 会错过成本 1。配套实现因此拒绝负权，但允许零权边。"
         ]
       },
       {
-        "heading": "实现、目标与分析必须对齐",
+        "heading": "分析效率时，要明确实现方法和优化目标",
         "paragraphs": [
           "下一课实现用懒更新最小堆：改进后插入新候选，旧候选出堆时跳过，不原地 decrease-key。含图校验的保守界为 O(V+E log(E+1)) 时间、O(V+E) 额外空间，假设字典操作及边权运算按常数成本计。存储选择和算术成本都重要；复杂度表达式不是实测耗时。",
-          "在本带权图中，BFS 与 Dijkstra 本来就不该给出同样目标值。若所有边权为一，最少跳数也就是最低成本，可用作核对性质。真实配送、交通与 AI 路线建议还需先定单位、允许边和约束；漂亮路线可能根本不存在、不具备无障碍通行条件，或优化错了目标。要核对图与目标，也核对返回成本。"
+          "两种算法优化的指标不同，因此在本带权图中会选出不同路线。若所有边权为一，最少跳数也就是最低成本，可用作核对性质。真实配送、交通与 AI 路线建议还需先定单位、允许边和约束；漂亮路线可能根本不存在、不具备无障碍通行条件，或优化错了目标。要核对图与目标，也核对返回成本。"
         ]
       }
     ],
@@ -236,7 +240,7 @@
           "detail": "最小候选：三跳、成本 3"
         }
       ],
-      "caption": "共用图固定且有向；BFS 最少边数，Dijkstra 最低非负可加成本。排序及二分体现保持的事实，AI 候选路线也经过相同目标和边检查。",
+      "caption": "共用图固定且有向；BFS 最少边数，Dijkstra 在非负边权下使总成本最低。排序及二分体现保持的事实，AI 候选路线也经过相同目标和边检查。",
       "alt": "组合图展示归并排序、二分查找、六边有向图、BFS 与 Dijkstra 候选变化，并将 AI 路线提议接入目标及成本核验。"
     },
     "walkthrough": [
@@ -273,11 +277,11 @@
     },
     "ai": {
       "title": "生成的候选也必须说明目标",
-      "body": "主图让 AI 提议路线先经过目标选择及边和成本检查。自动算法搜索也需要可靠评价器；优化错误评分可能让数字变好、真实任务变差。有日期的材料另记录当前实践；本固定图不是复现前沿性能基准。"
+      "body": "主图让 AI 提议路线先经过目标选择及边和成本检查。用自动化方法搜索新算法，也需要可靠的评估方法；优化错误评分可能让数字变好、真实任务变差。有日期的材料另记录当前实践；本固定图不是复现前沿性能基准。"
     },
     "takeaways": [
-      "排序和二分需要由有序性与保持的事实支撑。",
-      "BFS 最少跳，Dijkstra 最低非负可加成本。",
+      "归并要求两半已经有序；二分要求数组有序，并持续缩小候选区间。",
+      "BFS 最少跳，Dijkstra 在非负边权下使总成本最低。",
       "正确性、复杂度与实测快慢回答不同问题。"
     ],
     "glossary": [
@@ -310,5 +314,11 @@
   "review_due_at": "2027-06-06",
   "current_context_ids": [
     "algorithm-search-and-objectives"
-  ]
+  ],
+  "original_title_zh": "沿着图走一遍算法",
+  "original_title_en": "Following an algorithm through a graph",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

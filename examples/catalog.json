@@ -3,36 +3,36 @@
     "folder": "rule-world",
     "entrypoint": "world.py",
     "en": "A complete finite-state recognizer with legal, illegal and unknown-token cases. The 1,365 enumerated strings are a bounded check, not a proof for all lengths.",
-    "zh": "完整有限状态识别器展示合法、非法与未知输入。枚举 1,365 个字符串是有界核对，不是对所有长度的证明。"
+    "zh": "完整有限状态识别器分别处理顺序合法、顺序错误和未定义的事件。程序实际枚举 1,365 个字符串；这个检查只覆盖设定的长度范围，不能据此证明所有长度都正确。"
   },
   "40": {
     "folder": "route-planner",
     "entrypoint": "planner.py",
     "en": "A fixed directed graph separates fewest hops from least nonnegative cost. Optional timing measures this machine; an independent small-graph oracle checks distances.",
-    "zh": "固定有向图区分边数最少与非负总成本最低。可选计时测量本机；独立小图枚举核对最短距离。"
+    "zh": "在一张边权非负的固定有向图上，比较边数最少与总成本最低的路线。独立的小图枚举核对最短距离，可选计时模式则报告本机实际耗时。"
   },
   "41": {
     "folder": "tiny-cpu",
     "entrypoint": "cpu.py",
     "en": "A deliberately tiny instruction machine and a separate direct-mapped cache simulator. Instruction and hit counts are model results, not real CPU timings.",
-    "zh": "刻意缩小的指令机与独立直接映射缓存模拟器。指令和命中计数是模型结果，不是真实 CPU 耗时。"
+    "zh": "两个独立模拟器分别跟踪 CPU 指令和直接映射缓存。执行步数和命中次数来自模拟，不代表真实硬件耗时。"
   },
   "43": {
     "folder": "scheduling",
     "entrypoint": "scheduling.py",
     "en": "Two scheduling policies use the same three jobs. A bounded producer–consumer queue follows separately; simulated waiting time differs from measured local process time.",
-    "zh": "两种调度策略使用相同三个任务，另展示有界生产者消费者队列。模拟等待时间与本地测量的进程时间分开。"
+    "zh": "用相同的三个任务比较两种 CPU 调度策略，再跟踪一个有容量上限的生产者与消费者队列。模拟时间和实际测量时间分开列出。"
   },
   "45": {
     "folder": "service-delivery",
     "entrypoint": "service.py",
     "en": "A real loopback HTTP service changes v1 to v2 and back while keeping the business status shipped. No public service or container deployment is claimed.",
-    "zh": "真实回环 HTTP 服务从 v1 切到 v2 再切回，业务状态始终为 shipped。不声称公开服务或容器部署已经完成。"
+    "zh": "在本机 HTTP 服务中从 v1 切到 v2，再切回 v1；订单状态始终为 shipped。真实请求在本机回环地址运行，容器仅作概念解释。"
   },
   "47": {
     "folder": "security-check",
     "entrypoint": "check.py",
-    "en": "Synthetic identities check object-level access, redacted logs and an actual restore in temporary files. Trusted principals are fixtures; the separately held digest checks integrity.",
-    "zh": "虚构身份核对对象权限、脱敏日志，并在临时文件中实际恢复。可信身份为测试夹具；单独保管的摘要核对完整性。"
+    "en": "Fictional identities are preset to check order access and redacted logs. The example restores actual temporary files and checks them against a separately trusted digest; it does not implement login.",
+    "zh": "用虚构身份核对订单访问权限与日志脱敏，并实际从备份恢复临时文件。身份由示例预设，未实现登录认证；完整性校验使用单独保管的可信摘要。"
   }
 }

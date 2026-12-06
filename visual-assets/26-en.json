@@ -5,5 +5,8 @@
   "prompt_path": "visual-assets/prompts/26-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected ADD R1,2 toy notation, before40/after42, fetch/decode/write-back, cache-hit nearby-copy and miss-memory paths, staggered F/D/E pipeline and CPU/GPU tendencies. Three-cycle and universal-speed claims explicitly excluded; prose retains hazards, locality and movement tradeoffs."
+  "review_notes": "Inspected ADD R1,2 toy notation, before40/after42, fetch/decode/write-back, cache-hit nearby-copy and miss-memory paths, staggered F/D/E pipeline and CPU/GPU tendencies. Three-cycle and universal-speed claims explicitly excluded; prose retains hazards, locality and movement tradeoffs. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Toy ADDR1,2: R1before40/ALU40+2=42/writebackR1=42; fetch/decode/executeresponsibilities notthreecycles; Cachehit/missRAM andlocality; staggeredI1/I2/I3FDEpipeline; dependency/stall/forwarding/speculation caveats; CPU/GPUtendencies, transfer/setup/memorylimits, latency≠throughput, nopeakrankings retained",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/26-en-title-language-2026-12-06.txt"
 }

@@ -5,6 +5,9 @@
   "prompt_path": "visual-assets/prompts/31-zh.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Reviewed transform/project/rasterize/display flow, separate 2D translation, parallel rasterization/ray-tracing routes, camera-to-scene sample rays, queued event→handler→state→rendering flow, blocking-work warning and non-color feedback. Supplement preserves coverage/shading and event/paint boundaries. Corrected the ray-tracing panel to one straight primary ray through one image-plane sample and a separately labeled schematic light query, avoiding a false reflection claim or bending at the image plane.",
-  "correction_prompt_path": "visual-assets/prompts/31-zh-correction.txt"
+  "review_notes": "Reviewed transform/project/rasterize/display flow, separate 2D translation, parallel rasterization/ray-tracing routes, camera-to-scene sample rays, queued event→handler→state→rendering flow, blocking-work warning and non-color feedback. Supplement preserves coverage/shading and event/paint boundaries. Corrected the ray-tracing panel to one straight primary ray through one image-plane sample and a separately labeled schematic light query, avoiding a false reflection claim or bending at the image plane. Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. 2Dtranslate(1,1)→(2,2); projectionfX/Z,fY/Z withpinhole/infrontassumptions; Trianglevertices(2,2),(4,2),(2,4) on6×6; centers(2.5,2.5),(3.5,2.5),(2.5,3.5) satisfyx≥2,y≥2,x+y≤6; cells(2,2),(3,2),(2,3), boundaryexplicitincluded; Rasterization/raytracingalternativesorcombinednotserialmandatory; queuedhandler→state→laterrender; noper-eventpaintguarantee retained",
+  "correction_prompt_path": "visual-assets/prompts/31-zh-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-07",
+  "title_language_revision_prompt_path": "visual-assets/prompts/31-zh-title-language-2026-12-06.txt"
 }

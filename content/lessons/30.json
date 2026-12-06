@@ -16,28 +16,32 @@
       "title": "MDN — SVG Positions",
       "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Positions",
       "supports": "Default SVG coordinates begin at the upper left, with x increasing right and y increasing down; units and transforms define the coordinate system.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对SVG默认左上原点、横轴向右与纵轴向下，以及单位和变换对坐标系的定义。"
     },
     {
       "id": "s2",
       "title": "MDN — Pixel manipulation with canvas",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Pixel_manipulation_with_canvas",
       "supports": "ImageData exposes pixel-channel values; enlarged raster samples and smoothing are different from newly measured detail.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对ImageData像素通道值，并区分位图放大、平滑处理与新采集的细节。"
     },
     {
       "id": "s3",
       "title": "MDN — SVG viewBox",
       "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox",
       "supports": "The viewBox defines a user-space rectangle mapped to the viewport; logical units need not be physical display pixels.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对viewBox如何把用户坐标区域映射到视口，以及逻辑单位与物理像素的区别。"
     },
     {
       "id": "s4",
       "title": "W3C WAI — Understanding Status Messages",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
       "supports": "Loading, results and errors need meaningful state feedback, including programmatic notification when appropriate.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "用于核对加载、结果与错误的状态反馈，并在适用时向辅助技术提供程序通知。"
     }
   ],
   "en": {
@@ -177,21 +181,21 @@
       {
         "heading": "位图采样与矢量描述不是同一种表示",
         "paragraphs": [
-          "位图用网格上的采样来描述图像，常见做法是为每个采样保存多个颜色通道；矢量图则用点、路径、填充等几何信息描述形状。照片编辑器可以把位图照片与类似矢量的裁剪框组合。它们最终都要显示，但保存的内容不同。压缩文件里的字节也不一定直接等同于未压缩像素网格，需要按格式解码才能重建相应采样。",
+          "位图用网格上的采样点来描述图像，常见做法是为每个采样点保存多个颜色通道；矢量图则用点、路径、填充等几何信息描述形状。照片编辑器可以把位图照片与类似矢量的裁剪框组合。它们最终都要显示，但保存的内容不同。压缩文件里的字节也不一定直接等同于未压缩像素网格，需要按格式解码才能重建相应采样。",
           "放大已有位图，是改变有限采样在输出区域里的分配方式。最近邻会重复采样，插值会估计中间值，两者都没有重新测量真实场景。矢量几何可以在另一种输出尺寸重新计算，但最终边缘仍受输出采样密度和抗锯齿方式影响。把矢量画面截成截图后，得到的是位图结果，不能把它当成原来的可编辑几何。"
         ]
       },
       {
         "heading": "先声明坐标到底在指什么",
         "paragraphs": [
-          "主图的网格有四列四行。列从左到右编号零到三，行从上到下编号零到三，红色采样的索引是“列二、行一”。这里命名的是采样索引，并不宣称它在连续几何中的中心恰好是坐标二、一。如果每个格子边长为一，那个格子的中心会是二点五、一点五。把索引与格子中心分清，可以避免半个单位的位置误差。",
+          "主图的网格有四列四行。列从左到右编号零到三，行从上到下编号零到三，红色采样点的索引是“列 2、行 1”。这里命名的是采样索引，并不宣称它在连续几何中的中心恰好是坐标 (2,1)。如果每个格子边长为一，那个格子的中心会是(2.5,1.5)。把索引与格子中心分清，可以避免半个单位的位置误差。",
           "独立的平移示例把两个坐标都加一；在本例纵轴向下增大的规则里，就是向右一、向下一。另一些坐标系纵轴向上，相同代数操作的视觉方向就不同。SVG 用户单位、CSS 布局像素和显示器物理像素也不是一回事。viewBox 把逻辑区域映到视口，高密度屏幕可能用多个物理像素显示一个 CSS 像素，不能只凭坐标数值推断物理位置。"
         ]
       },
       {
         "heading": "颜色数值要配合通道与解释方式",
         "paragraphs": [
-          "主图的不透明红色采用八位 RGB 通道，数值为二百五十五、零、零。八位可以表示二百五十六个整数级别，这是常用表示之一，不是所有图像的唯一格式。若再使用八位透明度通道，二百五十五通常表示完全不透明，零表示完全透明。透明度控制合成时的贡献，不是第四种与红绿蓝并列的颜色成分；其他格式或处理过程也可能使用不同精度和表示。",
+          "主图的不透明红色采用八位 RGB 通道，数值为 (255,0,0)。8 位可以表示 256 个整数级别，这是常用表示之一，不是所有图像的唯一格式。若再使用八位透明度通道，255 通常表示完全不透明，0 表示完全透明。透明度控制合成时的贡献，不是第四种与红绿蓝并列的颜色成分；其他格式或处理过程也可能使用不同精度和表示。",
           "只有三个数字还没有说明全部外观。色彩空间赋予通道数值具体含义，显示设备、转换和观看条件也影响结果。因此同样写着 RGB 的三个数字，不能被当成所有屏幕上完全相同的物理颜色。修改通道值、对颜色做变换、给相同数值指派另一种解释，是不同操作。工作中的图片处理需要保留相应信息，而不只是观察当前屏幕是否看起来顺眼。"
         ]
       },
@@ -231,8 +235,8 @@
           "detail": "事件改变并保留应用条件"
         }
       ],
-      "caption": "四乘四网格里红色采样索引是列二、行一；索引不同于连续格子中心。加载路径是简化状态机。",
-      "alt": "照片采样网格对比矢量形状；红色格子列二行一，横轴向右、纵轴向下。打开照片让空闲进入加载中，再进入就绪或出错。"
+      "caption": "四乘四网格里红色采样点索引是列 2、行 1；索引不同于连续格子中心。加载路径是简化状态机。",
+      "alt": "照片采样网格对比矢量形状；红色格子位于列 2、行 1，横轴向右、纵轴向下。打开照片让空闲进入加载中，再进入就绪或出错。"
     },
     "walkthrough": [
       {
@@ -241,11 +245,11 @@
       },
       {
         "title": "定位采样",
-        "text": "按左上原点、从零编号的规则读列二行一；单位格中心为二点五、一点五。"
+        "text": "按左上原点、从零编号的规则读列 2、行 1；单位格中心为(2.5,1.5)。"
       },
       {
         "title": "解释数值",
-        "text": "RGB二百五十五、零、零是采用指定色彩解释的不透明红色八位教学采样。"
+        "text": "RGB (255,0,0)是采用指定色彩解释的不透明红色 8 位教学采样。"
       },
       {
         "title": "跟踪事件",
@@ -300,5 +304,10 @@
   },
   "current_context_ids": [
     "image-editing-evidence"
-  ]
+  ],
+  "original_title_zh": "像素、坐标与交互状态",
+  "original_title_en": "Pixels, coordinates and interaction state",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-06",
+  "language_reviewed_at": "2026-12-07"
 }

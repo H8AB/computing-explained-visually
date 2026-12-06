@@ -5,6 +5,9 @@
   "prompt_path": "visual-assets/prompts/35-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Inspected per-request permission/current-version/deletion gates before retrieval, blocked sources outside answer path, data contracts, malformed-record quarantine, deletion propagation to chunks/vectors/cache, cache permission recheck, cost and propagation-time limits. Chinese restricted-label typo corrected; English ungrounded date replaced by policy-defined freshness. Supplement explains backups/logs/weights and no immediate universal erasure.",
-  "correction_prompt_path": "visual-assets/prompts/35-en-correction.txt"
+  "review_notes": "Inspected per-request permission/current-version/deletion gates before retrieval, blocked sources outside answer path, data contracts, malformed-record quarantine, deletion propagation to chunks/vectors/cache, cache permission recheck, cost and propagation-time limits. Chinese restricted-label typo corrected; English ungrounded date replaced by policy-defined freshness. Supplement explains backups/logs/weights and no immediate universal erasure. Title/language review: Replace the awkward checklist label \"Notify affected data\" with \"Update derived copies\". Preserve v1→v2, per-request permission/current-version/deletion gates, quarantine, lineage-based removal of chunks/vectors/caches, permission recheck on cache hits, cost tradeoffs and RAG-versus-retraining boundary. Final generated image inspected for wording, identifiers, numerical examples, mechanism and arrow preservation. ",
+  "correction_prompt_path": "visual-assets/prompts/35-en-correction.txt",
+  "title_language_review_id": "title-language-2026-12-06",
+  "title_language_revision_prompt_path": "visual-assets/prompts/35-en-title-language-2026-12-06.txt",
+  "revised_at": "2026-12-07"
 }

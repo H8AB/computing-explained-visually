@@ -17,40 +17,45 @@
       "title": "Google ML Crash Course — Neural networks",
       "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
       "supports": "Layered transformations, nonlinear patterns and neural-network training.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对神经网络的分层变换、非线性模式与训练机制。"
     },
     {
       "id": "s2",
       "title": "Google ML Crash Course — Gradient descent",
       "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
       "supports": "Local slopes guide parameter updates; learning rate affects the update.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对用局部斜率调整参数的梯度下降方法，以及学习率对更新的影响。"
     },
     {
       "id": "s3",
       "title": "Vaswani et al. — Attention Is All You Need",
       "url": "https://arxiv.org/html/1706.03762v7",
       "supports": "Attention combines value representations; Transformer layers use attention and feed-forward networks.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对注意力如何组合值向量，以及 Transformer 中注意力和前馈网络的作用。"
     },
     {
       "id": "s4",
       "title": "Ho, Jain and Abbeel — Denoising Diffusion Probabilistic Models",
       "url": "https://hojonathanho.github.io/diffusion/",
       "supports": "Diffusion training and sampling give a representative denoising-based image-generation route.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对扩散模型如何学习去噪，并通过反复去噪生成样本。"
     },
     {
       "id": "s5",
       "title": "Google for Developers — Machine Learning Crash Course: Embeddings",
       "url": "https://www.youtube.com/watch?v=my5wFNQpFO0",
       "supports": "Learned embeddings provide numerical representations of relationships.",
-      "checked": "2026-12-06"
+      "checked": "2026-12-06",
+      "supports_zh": "核对嵌入如何用学到的数值表示表达关系。"
     }
   ],
   "en": {
-    "title": "From vectors to generative models",
-    "dek": "Numbers are transformed; generation does not verify truth.",
+    "title": "Neural networks and generative models",
+    "dek": "Models transform numbers to generate outputs; factual claims still need evidence.",
     "scenario": "A photo assistant can describe a cat and generate another picture. Both actions involve numerical representations, but they need not use the same architecture or produce evidence that a statement is true.",
     "sections": [
       {
@@ -92,7 +97,7 @@
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "Numbers are transformed; generation does not verify truth.",
+      "title": "Models transform numbers to generate outputs; factual claims still need evidence.",
       "nodes": [
         {
           "label": "Represent",
@@ -187,12 +192,12 @@
     ]
   },
   "zh": {
-    "title": "从向量到生成模型",
-    "dek": "数值经过变换，生成不等于查证。",
+    "title": "神经网络与生成模型",
+    "dek": "模型通过数值计算生成结果，但生成不等于核实事实。",
     "scenario": "相册助手既能描述猫，也能生成另一张猫图。两种能力都要处理数值表示，却不必采用相同架构，也都不能仅凭结果逼真，就证明一句话为真或一件事曾经发生。",
     "sections": [
       {
-        "heading": "向量与网络是数值积木",
+        "heading": "向量表示输入，神经网络计算变换",
         "paragraphs": [
           "向量是一组有顺序的数值。(2,1) 只有两个坐标，便于画出来；实际嵌入可以有很多维。学习得到的表示会保留对某项任务有用的关系，却不是逐项写着人类含义的字典。距离近也只是在特定表示和度量下接近，不能直接解释为事实正确。",
           "神经网络把带参数的变换组织成多层，通常还包含非线性运算。权重改变，网络计算的函数也会改变。图中的彩色节点表示数值依赖，不是大脑结构的完整模拟。不同模型可以共享向量和层的思想，而没有完全相同的内部组件。"
@@ -224,13 +229,13 @@
         "heading": "扩散展示另一条生成路线",
         "paragraphs": [
           "扩散模型利用数据与确定的加噪过程学习去噪相关任务。一种典型生成过程从噪声状态出发，反复执行模型引导的步骤，逐渐得到样本。图中把训练时加入已知噪声，与生成时使用学到的去噪能力分开，三张小图压缩了更长的数值过程。",
-          "图像路线与文本路线并列，而不是必须先生成文字才能扩散。扩散系统也可以采用 Transformer、条件信息和其他组件，图像生成方法也不只有扩散。生成的猫可以很逼真，却没有拍摄对应真实事件。模型架构、事实核验与内容来源，仍需分别讨论。"
+          "这里把图像生成与文本生成并列展示，不表示生成图像必须先生成文字。扩散系统也可以采用 Transformer、条件信息和其他组件，图像生成方法也不只有扩散。生成的猫可以很逼真，却没有拍摄对应真实事件。模型架构、事实核验与内容来源，仍需分别讨论。"
         ]
       }
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "数值经过变换，生成不等于查证。",
+      "title": "模型通过数值计算生成结果，但生成不等于核实事实。",
       "nodes": [
         {
           "label": "表示",
@@ -253,8 +258,8 @@
           "detail": "来源与适用证据"
         }
       ],
-      "caption": "两种代表性生成路线共享数值思想。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，合理结果不是现实事件的证据。",
-      "alt": "两种代表性生成路线共享数值思想。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，合理结果不是现实事件的证据。"
+      "caption": "两种代表性的生成方法都使用数值表示与计算。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，看似合理的结果，不足以证明现实中发生过对应事件。",
+      "alt": "两种代表性的生成方法都使用数值表示与计算。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，看似合理的结果，不足以证明现实中发生过对应事件。"
     },
     "walkthrough": [
       {
@@ -295,7 +300,7 @@
     "takeaways": [
       "向量与网络提供数值表示和变换。",
       "训练改变权重；普通推理把权重与当前输入结合起来。",
-      "Transformer 与扩散展示不同生成路线，结果可信仍要有证据。"
+      "Transformer 与扩散展示不同生成路线，判断结果是否可信，仍要检查证据。"
     ],
     "glossary": [
       {
@@ -320,11 +325,17 @@
       },
       {
         "term": "扩散",
-        "definition": "学习去噪相关生成过程的一类模型。"
+        "definition": "通过学习去噪等任务来生成样本的一类模型。"
       }
     ]
   },
   "current_context_ids": [
     "image-editing-evidence"
-  ]
+  ],
+  "original_title_zh": "从向量到生成模型",
+  "original_title_en": "From vectors to generative models",
+  "title_language_review_id": "title-language-2026-12-06",
+  "revised_at": "2026-12-06",
+  "poster_revision": "0.4.1",
+  "language_reviewed_at": "2026-12-07"
 }

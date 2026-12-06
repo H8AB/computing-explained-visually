@@ -1,0 +1,1709 @@
+{
+  "review_id": "title-language-2026-12-06",
+  "scope": "Lessons17–32; all user-facing EN/ZH text and each main GPT poster.",
+  "lessons": [
+    {
+      "lesson_id": "17",
+      "original_title": {
+        "zh": "互联网的地址与规则",
+        "en": "Internet addresses and rules"
+      },
+      "display_title": {
+        "zh": "互联网地址与协议",
+        "en": "Internet addresses and protocols"
+      },
+      "json_sha256_before": "4b99f1c00ceb124c9b8eb34dc0943bbe3f21872551105fe91bbc4576a6cff993",
+      "language_findings": [
+        "Public titles name rules rather than protocols; Chinese scheme translation needs its URL context.",
+        "Poster IP destination label is stiff Chinese; other URL/DNS/TLS/transport wording is clear."
+      ],
+      "language_changes": [
+        {
+          "language": "zh",
+          "before": "https 是方案，shop.example 是主机名，/orders/101 是路径。",
+          "after": "https 是 URL 方案（scheme），说明这里采用 HTTPS；shop.example 是主机名，/orders/101 是路径。"
+        },
+        {
+          "language": "zh",
+          "before": "方案是 https，主机名是 shop.example",
+          "after": "URL 方案是 https，主机名是 shop.example"
+        },
+        {
+          "language": "zh",
+          "before": "标识资源并说明访问方案等信息的统一资源定位符。",
+          "after": "统一资源定位符，用于标识资源，并说明访问方式、主机和路径等信息。"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "a11e3b184dd1e6aa1606d46d0f387a35ee51b2976202bb5f892fd94125608e32",
+          "planned_changes": "No additional wording changes; replace only the title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the title.",
+          "sha256_after": "4d0aa87691d65e69657950b26f7e717f6c2b46e151d758df2b804c27b7dc7570",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. URL https://shop.example/orders/101; DNS shop.example→192.0.2.10 only; port443; applicationauthorization independent ofTLS; Alternative HTTP1.1/2→TLS+TCP→IP and HTTP3→QUIC(usingTLS)overUDP→IP, reliableQUICstreams retained",
+          "revision_prompt_path": "visual-assets/prompts/17-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "6dd267bbda048ac6847e3885df72d3f15f5375827292839e51a3a3251afd6e0d",
+          "planned_changes": "Replace label \"方案（scheme）\" with \"URL方案（scheme）\". Replace \"IP：网络投递目标\" with \"IP：网络目的地址\". No other wording changes.",
+          "action": "revised",
+          "reason": "Replace label \"方案（scheme）\" with \"URL方案（scheme）\". Replace \"IP：网络投递目标\" with \"IP：网络目的地址\". No other wording changes.",
+          "sha256_after": "f9ae6ed1d1e0ec7633ae5fae3a60a35336bf5072cb1030e03d6b0329858df043",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. URL https://shop.example/orders/101; DNS shop.example→192.0.2.10 only; port443; applicationauthorization independent ofTLS; Alternative HTTP1.1/2→TLS+TCP→IP and HTTP3→QUIC(usingTLS)overUDP→IP, reliableQUICstreams retained",
+          "revision_prompt_path": "visual-assets/prompts/17-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "URL https://shop.example/orders/101; DNS shop.example→192.0.2.10 only; port443; applicationauthorization independent ofTLS",
+        "Alternative HTTP1.1/2→TLS+TCP→IP and HTTP3→QUIC(usingTLS)overUDP→IP, reliableQUICstreams retained"
+      ],
+      "json_sha256_after": "13416db168526dc9f5f87a83408f37f47368a2ca8f7c4c9152b6720128b914d8",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "18",
+      "original_title": {
+        "zh": "一个请求经历了什么",
+        "en": "The life of a request"
+      },
+      "display_title": {
+        "zh": "网络请求与缓存",
+        "en": "Network requests and caching"
+      },
+      "json_sha256_before": "7836b18d900a60f95df3254f69160d403dbc9f8d263c8c8abbdb90d3c1522ad1",
+      "language_findings": [
+        "Titles hide the networking and caching topic.",
+        "Chinese over/cold-start phrasing and 超时方 are mechanical; fresh HTTP/1.1 HTTPS connection and duplicate retry are awkward poster English."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "This is one explicitly scoped trace.",
+          "after": "This trace shows one possible path under those assumptions."
+        },
+        {
+          "language": "en",
+          "before": "Dated current-industry notes connect these stable dependencies to today’s service and AI-tool workflows.",
+          "after": "Dated industry examples connect these stable dependencies to service and AI-tool workflows."
+        },
+        {
+          "language": "zh",
+          "before": "采用常见的 HTTP/1.1 over TCP + TLS 路径。",
+          "after": "采用通过 TLS 和 TCP 传输 HTTP/1.1 的常见路径。"
+        },
+        {
+          "language": "zh",
+          "before": "一条冷启动轨迹",
+          "after": "一条新连接的执行轨迹"
+        },
+        {
+          "language": "zh",
+          "before": "名字解析、连接建立",
+          "after": "域名解析、连接建立"
+        },
+        {
+          "language": "zh",
+          "before": "超时方不能据此判断订单未创建。",
+          "after": "等待超时的客户端不能据此判断订单未创建。"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "a3d144a2e7a25fe7ae2b5530bc1cdeff684dbcdd97d1829f7683a4da01248139",
+          "planned_changes": "Replace header pill \"Fresh HTTP/1.1 HTTPS connection: TCP + TLS\" with \"New HTTPS connection: HTTP/1.1 over TLS + TCP\". Replace \"No reply ≠ no execution.\" with \"No reply does not mean no execution.\". Replace \"A duplicate retry could create another order.\" with \"Retrying could create another order.\". Preserve subtitle and all other text.",
+          "action": "revised",
+          "reason": "Replace header pill \"Fresh HTTP/1.1 HTTPS connection: TCP + TLS\" with \"New HTTPS connection: HTTP/1.1 over TLS + TCP\". Replace \"No reply ≠ no execution.\" with \"No reply does not mean no execution.\". Replace \"A duplicate retry could create another order.\" with \"Retrying could create another order.\". Preserve subtitle and all other text.",
+          "sha256_after": "8454c155823c8a217e9145ee35d825f9158a25e6569e3eca343278b602a075d3",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. DNS→TCP+TLS→GET/orders/101→authorization/storage→200OK+body→render under freshconnectionassumptions; Optional public-image browser/CDNcache paths; ordercreated despite lostreply; timeout≠proof ofnonexecution; no inventedlatency",
+          "revision_prompt_path": "visual-assets/prompts/18-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "5a87dc910c193ac31f71cf32ea871d28bcc06a61c34834dd2a23e782a0ac4506",
+          "planned_changes": "Replace header pill \"新建 HTTP/1.1 HTTPS 连接：TCP + TLS\" with \"新建HTTPS连接：HTTP/1.1通过TLS与TCP传输\". Replace \"没有回复 ≠ 没有执行。\" with \"没有回复，不代表没有执行。\". Replace bottom \"没收到回复，结果仍可能不确定。\" with \"未收到回复，执行结果仍不确定。\". Preserve other text.",
+          "action": "revised",
+          "reason": "Replace header pill \"新建 HTTP/1.1 HTTPS 连接：TCP + TLS\" with \"新建HTTPS连接：HTTP/1.1通过TLS与TCP传输\". Replace \"没有回复 ≠ 没有执行。\" with \"没有回复，不代表没有执行。\". Replace bottom \"没收到回复，结果仍可能不确定。\" with \"未收到回复，执行结果仍不确定。\". Preserve other text.",
+          "sha256_after": "af69be08ec55424ac467e441f3dc562d233ad2b394de95aa9d15d4f2f0553926",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. DNS→TCP+TLS→GET/orders/101→authorization/storage→200OK+body→render under freshconnectionassumptions; Optional public-image browser/CDNcache paths; ordercreated despite lostreply; timeout≠proof ofnonexecution; no inventedlatency",
+          "revision_prompt_path": "visual-assets/prompts/18-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "DNS→TCP+TLS→GET/orders/101→authorization/storage→200OK+body→render under freshconnectionassumptions",
+        "Optional public-image browser/CDNcache paths; ordercreated despite lostreply; timeout≠proof ofnonexecution; no inventedlatency"
+      ],
+      "json_sha256_after": "cf1213acd09502aa15690e1a66ed1f10fdba17df90b15fac800a2caa0c4509e7",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "19",
+      "original_title": {
+        "zh": "表、关系和查询",
+        "en": "Tables, relationships, and queries"
+      },
+      "display_title": {
+        "zh": "关系数据库与 SQL",
+        "en": "Relational databases and SQL"
+      },
+      "json_sha256_before": "dc4df954536de964e9b898672e9f4c8b803ae5cbda43ab69fa23ee700a29c195",
+      "language_findings": [
+        "Titles do not name relational databases or SQL directly.",
+        "Chinese 指认 and 美元分 are less natural than 标识 and 美分; English poster Current now and Agreed then are terse awkward labels."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "Bo:1200. Combined:6700",
+          "after": "Bo: 1200. Combined: 6700"
+        },
+        {
+          "language": "zh",
+          "before": "金额统一采用美元分。",
+          "after": "金额统一采用美分（1 美元＝100 美分）。"
+        },
+        {
+          "language": "zh",
+          "before": "美元分",
+          "after": "美分"
+        },
+        {
+          "language": "zh",
+          "before": "指认",
+          "after": "标识"
+        },
+        {
+          "language": "zh",
+          "before": "主键标识，外键关联",
+          "after": "主键标识记录，外键建立关联"
+        },
+        {
+          "language": "zh",
+          "before": "Ana5500分与Bo1200分",
+          "after": "Ana 5500 美分与 Bo 1200 美分"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "45e4761013ac10ea8ead4c9305ca9f66f3e8e7c0236c25dc670045b6dbf32f26",
+          "planned_changes": "Replace \"Current now\" with \"Current price\"; replace \"Agreed then\" with \"Agreed at purchase\". No other wording changes.",
+          "action": "revised",
+          "reason": "Replace \"Current now\" with \"Current price\"; replace \"Agreed then\" with \"Agreed at purchase\". No other wording changes.",
+          "sha256_after": "6babd714114ed517e73304f69ac9c459deb025d75a6df7b073ad057c587f9786",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Customer/order/product/orderline relationships and PK/FK fields; o101 2×2000=4000; o103 3×500=1500; o102 1×1200=1200; Ana5500/Bo1200/total6700cents=USD67.00; Historical agreedprices versus currentcatalog prices; joinedrowcount≠ordercount",
+          "revision_prompt_path": "visual-assets/prompts/19-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "3b443ed9d6753284d2938c557278fdeb872a130dbe9416ab0a7f1381f9807025",
+          "planned_changes": "Replace every badge \"PK 唯一指认\" with \"主键：唯一标识\"; replace \"FK 引用关联\" with \"外键：引用记录\". In amount labels use \"美分\" instead of \"分\" without changing any number: Ana5500美分, Bo1200美分, 总计6700美分=USD67.00. Do not translate SQL identifiers or schema fieldnames. All other wording unchanged.",
+          "action": "revised",
+          "reason": "Replace every badge \"PK 唯一指认\" with \"主键：唯一标识\"; replace \"FK 引用关联\" with \"外键：引用记录\". In amount labels use \"美分\" instead of \"分\" without changing any number: Ana5500美分, Bo1200美分, 总计6700美分=USD67.00. Do not translate SQL identifiers or schema fieldnames. All other wording unchanged.",
+          "sha256_after": "1f2c38750418e3df02c3a01918fb17640e27e71b822869e0cf18acac40ee22af",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Customer/order/product/orderline relationships and PK/FK fields; o101 2×2000=4000; o103 3×500=1500; o102 1×1200=1200; Ana5500/Bo1200/total6700cents=USD67.00; Historical agreedprices versus currentcatalog prices; joinedrowcount≠ordercount",
+          "revision_prompt_path": "visual-assets/prompts/19-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Customer/order/product/orderline relationships and PK/FK fields",
+        "o101 2×2000=4000; o103 3×500=1500; o102 1×1200=1200; Ana5500/Bo1200/total6700cents=USD67.00",
+        "Historical agreedprices versus currentcatalog prices; joinedrowcount≠ordercount"
+      ],
+      "json_sha256_after": "75d99b5c21a4740fd47d0937a2e5343a8f33af349a87073f68b9814a7f13d053",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "20",
+      "original_title": {
+        "zh": "为什么查得快，还不能记错账",
+        "en": "Fast queries, correct records"
+      },
+      "display_title": {
+        "zh": "数据库索引与事务",
+        "en": "Database indexes and transactions"
+      },
+      "json_sha256_before": "2bbe82744e8b66aec1d2ebc2b8e87f8408b85660964a2030f9bad1f1b39fc42e",
+      "language_findings": [
+        "Titles should name database indexes and transactions.",
+        "Chinese query-shape and broad-search wording is literal; durability phrasing needs a concrete subject. Other poster wording is clear."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "Like a book’s lookup directory",
+          "after": "Like a book’s index"
+        },
+        {
+          "language": "zh",
+          "before": "一项教学转移把 30 个单位从 A 转到 B",
+          "after": "一个教学用数值转移示例把 30 个单位从 A 转到 B"
+        },
+        {
+          "language": "zh",
+          "before": "查询条件的形状很重要",
+          "after": "查询条件使用哪些字段、怎样组合很重要"
+        },
+        {
+          "language": "zh",
+          "before": "更宽搜索",
+          "after": "更大范围的搜索"
+        },
+        {
+          "language": "zh",
+          "before": "数据库规划器决定怎样取得",
+          "after": "查询规划器决定怎样取得"
+        },
+        {
+          "language": "zh",
+          "before": "持久性追问在明确存储条件下成功提交对故障意味着什么",
+          "after": "持久性追问在明确存储条件下，成功提交的数据在故障后应如何保留"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "8912c6e85d1475a80393a1318fb97f09a8a2567f4759984523346e8546979b10",
+          "planned_changes": "No additional wording changes; replace only the title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the title.",
+          "sha256_after": "0a641d31a33b1d31f68bfc3449d6f1b691bcb748b4db3c7bd993a93b24c5b84a",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Indexo101→Shelf4; read/writeindexmaintenancecost distinctfromtransaction; Transfer30: A100/B50/total150→commitA70/B80/150 ORrollbackA100/B50/150; Isolation qualifiers, recoverylogs≠backup, wrongrecipientcanpreservetotal, B-tree/compositeindex/skipscan/WAL mechanisms retained",
+          "revision_prompt_path": "visual-assets/prompts/20-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "5e68c42a506cb5564061c56fbf4528706c613831bdc28e159c7eb39811f99f90",
+          "planned_changes": "No additional wording changes; replace only the title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the title.",
+          "sha256_after": "0f796b6a8bba538b19aa39a63566bd96136ffe846cf6965b2213df37b9231fc2",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Indexo101→Shelf4; read/writeindexmaintenancecost distinctfromtransaction; Transfer30: A100/B50/total150→commitA70/B80/150 ORrollbackA100/B50/150; Isolation qualifiers, recoverylogs≠backup, wrongrecipientcanpreservetotal, B-tree/compositeindex/skipscan/WAL mechanisms retained",
+          "revision_prompt_path": "visual-assets/prompts/20-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Indexo101→Shelf4; read/writeindexmaintenancecost distinctfromtransaction",
+        "Transfer30: A100/B50/total150→commitA70/B80/150 ORrollbackA100/B50/150",
+        "Isolation qualifiers, recoverylogs≠backup, wrongrecipientcanpreservetotal, B-tree/compositeindex/skipscan/WAL mechanisms retained"
+      ],
+      "json_sha256_after": "3d25b15cc3eaefb961ef8436b5e848dc916107d7bd617bc35fcc4a0b90b73aca",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "21",
+      "original_title": {
+        "zh": "建立一个可查询的小世界",
+        "en": "Build a small queryable world"
+      },
+      "display_title": {
+        "zh": "SQLite 数据导入与查询",
+        "en": "Importing and querying data with SQLite"
+      },
+      "json_sha256_before": "246e0068a0c205fdff27f8a2178d56e17616929b5cedbacf3045b93c8157f49c",
+      "language_findings": [
+        "Titles use a vague small-world metaphor instead of SQLite import/query topic.",
+        "Chinese persistent-shop and reference-check phrasing is awkward; query shape is literal. Poster date-TEXT English is unnatural and the price panel heading fails to describe both compared values."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "The complete example now loads orders.csv",
+          "after": "The complete example loads orders.csv"
+        },
+        {
+          "language": "en",
+          "before": "This small world omits those factors",
+          "after": "This small example omits those factors"
+        },
+        {
+          "language": "zh",
+          "before": "这个数据库随连接关闭而消失，不会替读者创建长期保存的店铺。",
+          "after": "这个教学数据库在连接关闭后消失，不会持久保存店铺数据。"
+        },
+        {
+          "language": "zh",
+          "before": "完整示例现在从 orders.csv",
+          "after": "完整示例从 orders.csv"
+        },
+        {
+          "language": "zh",
+          "before": "查询形状",
+          "after": "查询条件与结构"
+        },
+        {
+          "language": "zh",
+          "before": "跟踪一次接受与一次拒绝的导入",
+          "after": "跟踪一次成功导入与一次失败回滚"
+        },
+        {
+          "language": "zh",
+          "before": "参考检查把它连接到 Ana 和背包",
+          "after": "按编号检查关联记录后，可以确认它对应 Ana 和背包"
+        },
+        {
+          "language": "zh",
+          "before": "这个小世界省略了这些因素",
+          "after": "这个小型样例省略了这些因素"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "bdbbcfeef1b69d8eb92975791f806875aa6b3f7a0d9ea39aece333da5dad028f",
+          "planned_changes": "Replace right-panel heading \"Current catalog price\" with \"Historical and current prices\". Replace \"Date TEXT is not automatic date validation.\" with \"Storing a date as TEXT does not validate it.\". Replace footer words \"Synthetic USD example\" with \"Fictional USD amounts\". No other wording changes.",
+          "action": "revised",
+          "reason": "Replace right-panel heading \"Current catalog price\" with \"Historical and current prices\". Replace \"Date TEXT is not automatic date validation.\" with \"Storing a date as TEXT does not validate it.\". Replace footer words \"Synthetic USD example\" with \"Fictional USD amounts\". No other wording changes.",
+          "sha256_after": "d3ac90e0c8383b1bd74a6530d58841572f7a463c9e3ad8a3cd37bf201046203d",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. PythoninmemorySQLite; CSVtrimO101/C1; dateformat+calendar validation; integerquantity1–1000/price0–999999999 and atomicwholefileimport retained; O1014000/O1031500/O1021200cents→Ana5500/Bo1200/total6700=USD67.00; currentcatalog versus agreedhistorical price; ForeignkeysON; quantity>0/unitprice≥0; JOIN→GROUPBY→SUM; queryonlytiming notproductionbenchmark",
+          "revision_prompt_path": "visual-assets/prompts/21-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "7170838470ef336ee70cdcac6ffbe234c63a67f234ca8e0296fb4b672515d2a8",
+          "planned_changes": "Replace right-panel heading \"当前商品目录价\" with \"成交价与当前目录价\". Replace \"日期存为 TEXT，不代表自动验证日期。\" with \"日期存为TEXT，仍需校验格式与日历有效性。\". Replace footer with \"虚构美元金额 · 整数美分 · 内存SQLite · 少量数据计时不代表生产性能\". No other wording changes.",
+          "action": "revised",
+          "reason": "Replace right-panel heading \"当前商品目录价\" with \"成交价与当前目录价\". Replace \"日期存为 TEXT，不代表自动验证日期。\" with \"日期存为TEXT，仍需校验格式与日历有效性。\". Replace footer with \"虚构美元金额 · 整数美分 · 内存SQLite · 少量数据计时不代表生产性能\". No other wording changes.",
+          "sha256_after": "bdec59c36b07ee8a2aacbd0d63607c14287380217d1ac611ed39ab0fcb72c3a5",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. PythoninmemorySQLite; CSVtrimO101/C1; dateformat+calendar validation; integerquantity1–1000/price0–999999999 and atomicwholefileimport retained; O1014000/O1031500/O1021200cents→Ana5500/Bo1200/total6700=USD67.00; currentcatalog versus agreedhistorical price; ForeignkeysON; quantity>0/unitprice≥0; JOIN→GROUPBY→SUM; queryonlytiming notproductionbenchmark",
+          "revision_prompt_path": "visual-assets/prompts/21-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "PythoninmemorySQLite; CSVtrimO101/C1; dateformat+calendar validation; integerquantity1–1000/price0–999999999 and atomicwholefileimport retained",
+        "O1014000/O1031500/O1021200cents→Ana5500/Bo1200/total6700=USD67.00; currentcatalog versus agreedhistorical price",
+        "ForeignkeysON; quantity>0/unitprice≥0; JOIN→GROUPBY→SUM; queryonlytiming notproductionbenchmark"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "42f06e02adffbe302bfc2f9fa072a0a44a617752c167addc2702bbea1174fae9",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "22",
+      "original_title": {
+        "zh": "观察一次服务失败",
+        "en": "Observe a service failure"
+      },
+      "display_title": {
+        "zh": "网络超时、重试与幂等",
+        "en": "Network timeouts, retries and idempotency"
+      },
+      "json_sha256_before": "578ac13353ef56455759afa12cba3024e221bad7b05d0dbbfcf8a34076ea4b6c",
+      "language_findings": [
+        "Titles should name timeouts, retries and idempotency.",
+        "Public teaching service could be read as publicly reachable, while the sample is loopback-only; several Chinese ASCII tokens need spaces."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "This public teaching service has no authentication",
+          "after": "This openly published teaching example has no authentication"
+        },
+        {
+          "language": "zh",
+          "before": "这个公开教学服务没有认证",
+          "after": "这个开源教学样例没有认证"
+        },
+        {
+          "language": "zh",
+          "before": "只监听127.0.0.1",
+          "after": "只监听 127.0.0.1"
+        },
+        {
+          "language": "zh",
+          "before": "同一个demo-001",
+          "after": "同一个 demo-001"
+        },
+        {
+          "language": "zh",
+          "before": "原来的order-1",
+          "after": "原来的 order-1"
+        },
+        {
+          "language": "zh",
+          "before": "得到HTTP200",
+          "after": "得到 HTTP 200"
+        },
+        {
+          "language": "zh",
+          "before": "任意HTTP请求",
+          "after": "任意 HTTP 请求"
+        },
+        {
+          "language": "zh",
+          "before": "得到order-1",
+          "after": "得到 order-1"
+        },
+        {
+          "language": "zh",
+          "before": "把Python教学服务器",
+          "after": "把 Python 教学服务器"
+        },
+        {
+          "language": "zh",
+          "before": "AI助手",
+          "after": "AI 助手"
+        },
+        {
+          "language": "zh",
+          "before": "POST /orders带demo-001，内容为notebook、quantity1",
+          "after": "POST /orders 带 demo-001，内容为 notebook、quantity 1"
+        },
+        {
+          "language": "zh",
+          "before": "订单order-1",
+          "after": "订单 order-1"
+        },
+        {
+          "language": "zh",
+          "before": "返回HTTP200与order-1",
+          "after": "返回 HTTP 200 与 order-1"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "399a9e4d15b08b552ecae45a3142f8255f7e5610ee4043e24e5f7b2c635ca66c",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "95c357ffd8c49c0a3e300c2161ed07744c43b4538cab3ef098c29556b08e12cb",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Loopback127.0.0.1 POST/orders Idempotency-Keydemo-001; firstcommittedorder-1 responseclosed(defaultdisconnectnotobservedtimeout); Optionalactualtimeout serverdelay0.15s/clienttimeout0.03s; measuredelapsedseparate; Samekey+samepayload→HTTP200sameordercount1; changedpayload→409; in-memoryreceipts/lock/concurrency/restartlimits retained",
+          "revision_prompt_path": "visual-assets/prompts/22-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "5209ddb0e03d857ecb2d88335bca9379977416691bb931f7cc0dc4156f7fadba",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "2886fd358ef73557eee8397ec797d68b71fed74856f7f2c116a10b8d7d2c3bef",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Loopback127.0.0.1 POST/orders Idempotency-Keydemo-001; firstcommittedorder-1 responseclosed(defaultdisconnectnotobservedtimeout); Optionalactualtimeout serverdelay0.15s/clienttimeout0.03s; measuredelapsedseparate; Samekey+samepayload→HTTP200sameordercount1; changedpayload→409; in-memoryreceipts/lock/concurrency/restartlimits retained",
+          "revision_prompt_path": "visual-assets/prompts/22-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Loopback127.0.0.1 POST/orders Idempotency-Keydemo-001; firstcommittedorder-1 responseclosed(defaultdisconnectnotobservedtimeout)",
+        "Optionalactualtimeout serverdelay0.15s/clienttimeout0.03s; measuredelapsedseparate",
+        "Samekey+samepayload→HTTP200sameordercount1; changedpayload→409; in-memoryreceipts/lock/concurrency/restartlimits retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "84b510fc77f91d6e3c9b5bde8fdc3af627118cc77b74f6dcc0966e2ee50221cd",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "23",
+      "original_title": {
+        "zh": "安全的基础积木",
+        "en": "The building blocks of security"
+      },
+      "display_title": {
+        "zh": "密码学基础",
+        "en": "Cryptography fundamentals"
+      },
+      "json_sha256_before": "4f75c346524f851517ee9dda0bdc2fd381e9cab55fd2f780500817dea1bea60a",
+      "language_findings": [
+        "Main titles should name cryptography rather than metaphorical buildingblocks.",
+        "Hash is not reversible encryption can suggest that hashing is a form of encryption; change directly to not encryption. Nonce/failure-domain wording needs natural explanation."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "Signatures establish associations; backups enable recovery",
+          "after": "Signatures help verify origin; backups enable recovery"
+        },
+        {
+          "language": "zh",
+          "before": "签名证明关联，备份支持恢复",
+          "after": "签名核对来源，备份支持恢复"
+        },
+        {
+          "language": "zh",
+          "before": "普通快速SHA哈希",
+          "after": "普通快速 SHA 哈希"
+        },
+        {
+          "language": "zh",
+          "before": "客服C1",
+          "after": "客服 C1"
+        },
+        {
+          "language": "zh",
+          "before": "店铺A报告",
+          "after": "店铺 A 报告"
+        },
+        {
+          "language": "zh",
+          "before": "钥匙丢失",
+          "after": "密钥丢失"
+        },
+        {
+          "language": "zh",
+          "before": "认证加密可以把",
+          "after": "带认证的加密（authenticated encryption）可以把"
+        },
+        {
+          "language": "zh",
+          "before": "与原数据同属一个失败域的工作副本",
+          "after": "与原数据处于同一故障域、可能被同一事件同时损坏的工作副本"
+        },
+        {
+          "language": "zh",
+          "before": "工具型AI",
+          "after": "使用工具的 AI"
+        },
+        {
+          "language": "zh",
+          "before": "由所选方案规定的一次加密相关值，常要求在同一密钥下不重复；它不是秘密密钥。",
+          "after": "加密方案使用的辅助值，具体规则由方案规定，通常要求在同一密钥下不重复；它不是秘密密钥。"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "52d1edae8a2245bbe571f9f616dd6b71f3638450b9b56f809f59631ba8e8df90",
+          "planned_changes": "Replace hash caution \"Not reversible encryption.\" with \"A hash is not encryption.\". Replace password note with \"Password storage: salted, computationally costly hashing; not a plain SHA hash.\". Keep all other text and mechanisms.",
+          "action": "revised",
+          "reason": "Replace hash caution \"Not reversible encryption.\" with \"A hash is not encryption.\". Replace password note with \"Password storage: salted, computationally costly hashing; not a plain SHA hash.\". Keep all other text and mechanisms.",
+          "sha256_after": "d8c0ec2abe1c08cc09493049a2d064b1ca0fc7ff539bc3e839c3fa4471271688",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Authentication versus authorization; C1shopAallowed/Bdenied; leastprivilege; Hashtrustedreference versus encryptionconfidentiality versus privatekeysign/trustedpublickeyverify; signedcontentnotsecret; Saltedcostlypasswordhashing notplainSHA; backup+testedrestore retainspermissions; nonces/keymanagement and noauthorityfromAI retained",
+          "revision_prompt_path": "visual-assets/prompts/23-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "a7fc5e73a79441741c59943371251516f3307467203b4d48eb81aa4a55538e05",
+          "planned_changes": "Replace hash caution \"不是可逆加密。\" with \"哈希不是加密。\". Replace password note with \"口令存储：带盐、计算成本适当的口令哈希；不能只做普通SHA哈希。\". Replace backup wording \"保留可恢复副本，并验证恢复。\" with \"保存可恢复副本，并实际验证恢复。\". Keep other wording.",
+          "action": "revised",
+          "reason": "Replace hash caution \"不是可逆加密。\" with \"哈希不是加密。\". Replace password note with \"口令存储：带盐、计算成本适当的口令哈希；不能只做普通SHA哈希。\". Replace backup wording \"保留可恢复副本，并验证恢复。\" with \"保存可恢复副本，并实际验证恢复。\". Keep other wording.",
+          "sha256_after": "6733e4f7212ef2fcf5e3cc68e33692880cd31b29e97b4734a6cc063a3eda2b12",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Authentication versus authorization; C1shopAallowed/Bdenied; leastprivilege; Hashtrustedreference versus encryptionconfidentiality versus privatekeysign/trustedpublickeyverify; signedcontentnotsecret; Saltedcostlypasswordhashing notplainSHA; backup+testedrestore retainspermissions; nonces/keymanagement and noauthorityfromAI retained",
+          "revision_prompt_path": "visual-assets/prompts/23-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Authentication versus authorization; C1shopAallowed/Bdenied; leastprivilege",
+        "Hashtrustedreference versus encryptionconfidentiality versus privatekeysign/trustedpublickeyverify; signedcontentnotsecret",
+        "Saltedcostlypasswordhashing notplainSHA; backup+testedrestore retainspermissions; nonces/keymanagement and noauthorityfromAI retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "6f58b9d6027c46e91251f5890ceca4bd5ec28ba857192b03c6caf05f195a3532",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "24",
+      "original_title": {
+        "zh": "机器“学习”了什么",
+        "en": "What does a machine learn?"
+      },
+      "display_title": {
+        "zh": "机器学习的训练与评估",
+        "en": "Training and evaluating machine learning"
+      },
+      "json_sha256_before": "c1f92907e914af78df66c99c5e21cbb32e313f2baedb02c4cfbbb5cbc847e73c",
+      "language_findings": [
+        "Titles ask vaguely what learning is rather than naming machine-learning training and evaluation.",
+        "English predictions on new situations/unpacked claims and Chinese 数表/采到了谁 are mechanical; retain statistical distinctions and loss calculations."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "Labeled fruit examples reveal the roles of data, parameters, loss, and predictions on new situations.",
+          "after": "Labeled fruit examples show how data, parameters and loss shape predictions on new cases."
+        },
+        {
+          "language": "en",
+          "before": "so that “the model learned” can be unpacked into specific claims",
+          "after": "so that we can explain exactly what “the model learned” means"
+        },
+        {
+          "language": "en",
+          "before": "a new evaluation arrangement is required",
+          "after": "a new evaluation protocol is required"
+        },
+        {
+          "language": "zh",
+          "before": "输入可包含形状、颜色和质量等特征",
+          "after": "输入可包含形状、颜色和质量（以克等单位测得）等特征"
+        },
+        {
+          "language": "zh",
+          "before": "不能因为写进数表就变成客观而完整的现实",
+          "after": "不能因为写进数据表就变成客观而完整的现实"
+        },
+        {
+          "language": "zh",
+          "before": "代表性偏差涉及采到了谁的情况",
+          "after": "样本代表性偏差涉及收集了哪些对象和情境"
+        },
+        {
+          "language": "zh",
+          "before": "最终封存测试评估已经选定、包含预处理的完整程序",
+          "after": "最后用保留的测试集评估已选定、包含预处理的完整流程"
+        },
+        {
+          "language": "zh",
+          "before": "新的评估安排",
+          "after": "新的评估方案"
+        },
+        {
+          "language": "zh",
+          "before": "今天的AI判断",
+          "after": "今天的 AI 判断"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "3d29c86f7adbcfc6d8597d8ed4c2b15d49789b5d652075bffe6ac2401088c0a6",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "7c7880636f7b133ccb557dd10f940fbb9d8b66d175cc4a239dd04facd3c92508",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Features/labels/parameters distinct; y=1 toy squaredloss(0.8−1)²=0.04 and(0.2−1)²=0.64, notcalibratedprobabilityclaim; Traindatafitsparameters/validationselects/testheldoutuntillast; sourcegroups/cropsA1 together; noaccuracyorsplitratioinvented; Leakage/generalization/greenapplecamera-subgrouperrors/data-biasvsmodelflexibility/evaluationindependence retained",
+          "revision_prompt_path": "visual-assets/prompts/24-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "b695e39bb1a339e04ffd4901028e838b66bf66be017dd3833ac4a813935d3f46",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "6904b85619d622ea69e87e6eb64f265db57a805dd681a4bcfc97be08c55d664e",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Features/labels/parameters distinct; y=1 toy squaredloss(0.8−1)²=0.04 and(0.2−1)²=0.64, notcalibratedprobabilityclaim; Traindatafitsparameters/validationselects/testheldoutuntillast; sourcegroups/cropsA1 together; noaccuracyorsplitratioinvented; Leakage/generalization/greenapplecamera-subgrouperrors/data-biasvsmodelflexibility/evaluationindependence retained",
+          "revision_prompt_path": "visual-assets/prompts/24-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Features/labels/parameters distinct; y=1 toy squaredloss(0.8−1)²=0.04 and(0.2−1)²=0.64, notcalibratedprobabilityclaim",
+        "Traindatafitsparameters/validationselects/testheldoutuntillast; sourcegroups/cropsA1 together; noaccuracyorsplitratioinvented",
+        "Leakage/generalization/greenapplecamera-subgrouperrors/data-biasvsmodelflexibility/evaluationindependence retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "29357b7ea4dc846e78a771c86a4d9f3ea4d1601a3639d64fb0bb254370a06fa4",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "25",
+      "original_title": {
+        "zh": "从开关到一台计算机",
+        "en": "From switches to a computer"
+      },
+      "display_title": {
+        "zh": "计算机硬件组成",
+        "en": "The parts of a computer"
+      },
+      "json_sha256_before": "ff968e0947b2f50040c29ae9c0bd7c3ac6ec5f62934bb4a18cea068c9817dc58",
+      "language_findings": [
+        "Title should directly name computer hardware.",
+        "Poster subtitles translate the editing gesture into an unnatural becomes-bits phrase; CPU understands wording should state supported operations. Chinese current-connection card references are stale after the reading-experience change."
+      ],
+      "language_changes": [
+        {
+          "language": "zh",
+          "before": "CPU把控制逻辑",
+          "after": "CPU 把控制逻辑"
+        },
+        {
+          "language": "zh",
+          "before": "CPU、RAM与SSD各自做什么",
+          "after": "CPU、RAM 与 SSD 各自做什么"
+        },
+        {
+          "language": "zh",
+          "before": "带日期的当下连接补充系统新发展",
+          "after": "带日期的补充资料介绍系统新发展"
+        },
+        {
+          "language": "zh",
+          "before": "时效性的产业变化另在带日期的证据卡中维护",
+          "after": "时效性的产业变化另在带日期的补充资料中维护"
+        },
+        {
+          "language": "zh",
+          "before": "CPU的STORE指令",
+          "after": "CPU 的 STORE 指令"
+        },
+        {
+          "language": "zh",
+          "before": "AI照片工具",
+          "after": "AI 照片工具"
+        },
+        {
+          "language": "zh",
+          "before": "AI也建立",
+          "after": "AI 也建立"
+        },
+        {
+          "language": "zh",
+          "before": "CPU或加速器",
+          "after": "CPU 或加速器"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "420977235b76db560b7e6b68aeac8ae199907c26d18c5eda6cc07ee7d4b1ceb1",
+          "planned_changes": "Replace subtitle \"A photo edit becomes stored bits and controlled operations.\" with \"Follow a photo edit through gates, registers, CPU and storage.\". Replace \"Instruction set: operations the CPU understands\" with \"Instruction set: operations and rules supported by the CPU\". Preserve every circuit wire and arrow.",
+          "action": "revised",
+          "reason": "Replace subtitle \"A photo edit becomes stored bits and controlled operations.\" with \"Follow a photo edit through gates, registers, CPU and storage.\". Replace \"Instruction set: operations the CPU understands\" with \"Instruction set: operations and rules supported by the CPU\". Preserve every circuit wire and arrow.",
+          "sha256_after": "1ad9deae7bc10dc59ac2dadea5b0fc6444da66a260cf4c25ddd046d68e9b2784",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Voltage-ranges0/1 withphysicalconditions; A1/B1→XORsum0/ANDcarry1→10₂, separateinputs andnocarryin; Registersretainstate; CPUcontrol+ALU+registers; LOAD→ADD→STORE; SSDopen→RAM; saveRAM→SSD; STOREmemorynotdurablefilesave; DRAMvolatile/SSDpersistent retained",
+          "revision_prompt_path": "visual-assets/prompts/25-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "fe883a91a4957dfa9de80a5ad1d99c32799dbe86b3defb9c5636e24790530662",
+          "planned_changes": "Replace subtitle \"一次照片编辑，变成比特与受控操作。\" with \"从照片编辑，认识逻辑门、寄存器、CPU、内存与存储。\". Replace \"指令集：CPU能理解的操作\" with \"指令集：CPU支持的操作与规则\". Preserve all circuitwires, junctiondots, carry/sum arrows and exactnumbers.",
+          "action": "revised",
+          "reason": "Replace subtitle \"一次照片编辑，变成比特与受控操作。\" with \"从照片编辑，认识逻辑门、寄存器、CPU、内存与存储。\". Replace \"指令集：CPU能理解的操作\" with \"指令集：CPU支持的操作与规则\". Preserve all circuitwires, junctiondots, carry/sum arrows and exactnumbers.",
+          "sha256_after": "68f7cdc3e48ed2a41c72ec7bcdfedf0cbe6dcd9606bae28aba547bd4721b9058",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Voltage-ranges0/1 withphysicalconditions; A1/B1→XORsum0/ANDcarry1→10₂, separateinputs andnocarryin; Registersretainstate; CPUcontrol+ALU+registers; LOAD→ADD→STORE; SSDopen→RAM; saveRAM→SSD; STOREmemorynotdurablefilesave; DRAMvolatile/SSDpersistent retained",
+          "revision_prompt_path": "visual-assets/prompts/25-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Voltage-ranges0/1 withphysicalconditions; A1/B1→XORsum0/ANDcarry1→10₂, separateinputs andnocarryin",
+        "Registersretainstate; CPUcontrol+ALU+registers; LOAD→ADD→STORE",
+        "SSDopen→RAM; saveRAM→SSD; STOREmemorynotdurablefilesave; DRAMvolatile/SSDpersistent retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "a48d9fa6af718d5a3c98e289cc5097785d99658cf59af910ba4e239e23023e8a",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "26",
+      "original_title": {
+        "zh": "一条指令怎样执行",
+        "en": "How an instruction executes"
+      },
+      "display_title": {
+        "zh": "CPU 指令执行与缓存",
+        "en": "CPU instructions and caches"
+      },
+      "json_sha256_before": "919553e26b2cb95e2fa1065d0ed4eef23d30b945c17b7c7d96bd0a345b45e53c",
+      "language_findings": [
+        "Main titles should name CPU instructions and caches.",
+        "Chinese step-back/architecture-state/walkthrough phrasing is stiff; poster wording is otherwise clear."
+      ],
+      "language_changes": [
+        {
+          "language": "zh",
+          "before": "先跟踪寄存器变化，再退后一步，理解大量同类操作如何共享指令和数据。",
+          "after": "先跟踪寄存器变化，再看整张照片的处理，理解大量同类操作如何共享指令和数据。"
+        },
+        {
+          "language": "zh",
+          "before": "缓存利用时间与空间上的重复",
+          "after": "缓存利用时间局部性与空间局部性"
+        },
+        {
+          "language": "zh",
+          "before": "写回使结果进入架构可见的状态",
+          "after": "写回使结果更新到程序可见的寄存器等状态"
+        },
+        {
+          "language": "zh",
+          "before": "指示后续指令位置的架构状态。",
+          "after": "记录后续指令位置的处理器状态。"
+        },
+        {
+          "language": "zh",
+          "before": "指令走查应说明",
+          "after": "逐步跟踪指令应说明"
+        },
+        {
+          "language": "zh",
+          "before": "当下连接补充带日期的系统发展",
+          "after": "带日期的补充资料介绍系统发展"
+        },
+        {
+          "language": "zh",
+          "before": "有日期的证据卡中",
+          "after": "带日期的补充资料中"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "ac46c38c170ddf3592f6eab88fbfd62ebe74628bdf6997ba940d91a6e06fa83a",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "f2ec7560310cf57b811c79f53d51e9d982968a17992ffe5a2c4606e10af8bb07",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Toy ADDR1,2: R1before40/ALU40+2=42/writebackR1=42; fetch/decode/executeresponsibilities notthreecycles; Cachehit/missRAM andlocality; staggeredI1/I2/I3FDEpipeline; dependency/stall/forwarding/speculation caveats; CPU/GPUtendencies, transfer/setup/memorylimits, latency≠throughput, nopeakrankings retained",
+          "revision_prompt_path": "visual-assets/prompts/26-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "a3092cff131c36df59d72eef5bdb47d40bbbd64db1f3f3c9788108188268e7f7",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "3e6804643afe5e414afe816a65ce3e3933486164550dcd4136aaba33e6015653",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Toy ADDR1,2: R1before40/ALU40+2=42/writebackR1=42; fetch/decode/executeresponsibilities notthreecycles; Cachehit/missRAM andlocality; staggeredI1/I2/I3FDEpipeline; dependency/stall/forwarding/speculation caveats; CPU/GPUtendencies, transfer/setup/memorylimits, latency≠throughput, nopeakrankings retained",
+          "revision_prompt_path": "visual-assets/prompts/26-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Toy ADDR1,2: R1before40/ALU40+2=42/writebackR1=42; fetch/decode/executeresponsibilities notthreecycles",
+        "Cachehit/missRAM andlocality; staggeredI1/I2/I3FDEpipeline; dependency/stall/forwarding/speculation caveats",
+        "CPU/GPUtendencies, transfer/setup/memorylimits, latency≠throughput, nopeakrankings retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "1f4ac50b0bf9a9c6d1777e30750c40405b110f9c78984d7648d923c8d59c2ec9",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "27",
+      "original_title": {
+        "zh": "为什么能一边听歌一边工作",
+        "en": "Why music can play while you work"
+      },
+      "display_title": {
+        "zh": "操作系统的多任务处理",
+        "en": "Multitasking in an operating system"
+      },
+      "json_sha256_before": "e3e788f4e17ee0cb56518e12ac52d0616a47b1930baab1441e0b405d2f25fe93",
+      "language_findings": [
+        "Titles should name operating-system multitasking.",
+        "Poster separates work/shares resources is vague; Chinese per-application independent memory wording is overly absolute and should match the existing logical process-isolation explanation. 欠载 and 时效工作 need clearer subjects."
+      ],
+      "language_changes": [
+        {
+          "language": "zh",
+          "before": "若缓冲耗尽前没有补上新样本，播放仍会发生欠载、中断。",
+          "after": "若缓冲耗尽前没有补上新样本，就会发生缓冲区欠载，播放可能中断。"
+        },
+        {
+          "language": "zh",
+          "before": "共享资源，保留可恢复的工作",
+          "after": "共享资源，让任务可以继续执行"
+        },
+        {
+          "language": "zh",
+          "before": "时效工作所需资源",
+          "after": "对时延敏感的任务所需资源"
+        },
+        {
+          "language": "zh",
+          "before": "保护不同进程普通私有内存访问的边界。",
+          "after": "将不同进程的私有内存访问隔开的保护机制。"
+        },
+        {
+          "language": "zh",
+          "before": "AI后台索引",
+          "after": "AI 后台索引"
+        },
+        {
+          "language": "zh",
+          "before": "AI也是",
+          "after": "AI 也是"
+        },
+        {
+          "language": "zh",
+          "before": "端侧AI",
+          "after": "端侧 AI"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "9ca034796542020523d3c93c6d3286bd64a1b8bd83e500d3d39f815b71bf8220",
+          "planned_changes": "Replace subtitle \"The operating system shares resources and separates work.\" with \"The operating system schedules work and manages shared resources.\". Keep all other graphictext unchanged.",
+          "action": "revised",
+          "reason": "Replace subtitle \"The operating system shares resources and separates work.\" with \"The operating system schedules work and manages shared resources.\". Keep all other graphictext unchanged.",
+          "sha256_after": "5a824b1d96aa9fd36e4d65d97032110572b000be0a616f4ae28efe7707ecc4ef",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Singlecoreinterleaving versusmulticoreparallel; savestate→selectready→restorestate; Ready→running(selection),running→ready(preemption),running→waiting(I/O),waiting→ready(completion), notimmediaterun; 48,000frames/s×2channels×2bytes=192,000bytes/s;100ms=19,200payloadbytes; syntheticnotrecommendation; Logicaladdress-spaceisolationnotfixedphysicalpartitions; sharedfiles/resourceexhaustion andAIresourcelimits retained",
+          "revision_prompt_path": "visual-assets/prompts/27-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "5d0998ed3c042453495e2868dd4a189225c17ebef1abc68289e1d3ff3f522520",
+          "planned_changes": "Replace subtitle \"操作系统共享资源，也分隔任务。\" with \"操作系统协调共享资源，并维护任务边界。\". Replace OS explanation \"资源管理者：在多个应用之间分配和管理硬件资源，让它们安全、有序地同时运行。\" with \"资源管理者：分配硬件资源，协调任务执行与访问。\". Replace lower heading \"不同应用的内存边界\" with \"进程私有内存的逻辑边界\" and sentence \"操作系统为每个应用分配独立的内存空间，互不直接访问。\" with \"私有内存通常按进程隔离；图中表示逻辑边界。\". Keep exactstatearrows and allothertext.",
+          "action": "revised",
+          "reason": "Replace subtitle \"操作系统共享资源，也分隔任务。\" with \"操作系统协调共享资源，并维护任务边界。\". Replace OS explanation \"资源管理者：在多个应用之间分配和管理硬件资源，让它们安全、有序地同时运行。\" with \"资源管理者：分配硬件资源，协调任务执行与访问。\". Replace lower heading \"不同应用的内存边界\" with \"进程私有内存的逻辑边界\" and sentence \"操作系统为每个应用分配独立的内存空间，互不直接访问。\" with \"私有内存通常按进程隔离；图中表示逻辑边界。\". Keep exactstatearrows and allothertext.",
+          "sha256_after": "05f778816703a0d01ce9d3b03b06ffc7763b316557058644c4f6bcbdeeddba2f",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Singlecoreinterleaving versusmulticoreparallel; savestate→selectready→restorestate; Ready→running(selection),running→ready(preemption),running→waiting(I/O),waiting→ready(completion), notimmediaterun; 48,000frames/s×2channels×2bytes=192,000bytes/s;100ms=19,200payloadbytes; syntheticnotrecommendation; Logicaladdress-spaceisolationnotfixedphysicalpartitions; sharedfiles/resourceexhaustion andAIresourcelimits retained",
+          "revision_prompt_path": "visual-assets/prompts/27-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Singlecoreinterleaving versusmulticoreparallel; savestate→selectready→restorestate",
+        "Ready→running(selection),running→ready(preemption),running→waiting(I/O),waiting→ready(completion), notimmediaterun",
+        "48,000frames/s×2channels×2bytes=192,000bytes/s;100ms=19,200payloadbytes; syntheticnotrecommendation",
+        "Logicaladdress-spaceisolationnotfixedphysicalpartitions; sharedfiles/resourceexhaustion andAIresourcelimits retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "6f0a5baeb74d616a8c86fcf1e10876e6ec300a8d20229aa6bd0435a6a814cd20",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "28",
+      "original_title": {
+        "zh": "进程、线程与文件是什么",
+        "en": "Processes, threads and files"
+      },
+      "display_title": {
+        "zh": "进程、线程与文件",
+        "en": "Processes, threads and files"
+      },
+      "json_sha256_before": "408d18ea6484774ebbf214ac0347c843ba5235aa5073ccdddc29776d1c6cf46f",
+      "language_findings": [
+        "English main title already directly names processes, threads and files. Chinese title can drop 是什么.",
+        "English pathbecomes/descriptoronly and A,offset spacing are defects; Chinese 权力/打开文件描述引用整数 and AI consequences are stiff translations.",
+        "Poster Who runs uses the wrong subject, and generic handle wording should state access-mode limits; Chinese default-memory-connection wording is unnatural."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "Separate running work, shared memory and authority to access stored data.",
+          "after": "Separate running work, shared memory and permissions for accessing files."
+        },
+        {
+          "language": "en",
+          "before": "An AI tool inherits real software consequences",
+          "after": "AI tools use real software permissions"
+        },
+        {
+          "language": "en",
+          "before": "a pathbecomes an open descriptoronly after successful open",
+          "after": "a path becomes an open descriptor only after a successful open"
+        },
+        {
+          "language": "en",
+          "before": "gives A,offset 1; the next gives B,offset 2",
+          "after": "gives A, offset 1; the next gives B, offset 2"
+        },
+        {
+          "language": "zh",
+          "before": "分清运行的工作、共享的内存，以及访问存储数据的权力。",
+          "after": "分清运行的工作、共享的内存，以及访问文件所需的权限。"
+        },
+        {
+          "language": "zh",
+          "before": "一个引用打开文件描述的小整数",
+          "after": "一个小整数，用来引用内核管理的打开文件状态（open file description）"
+        },
+        {
+          "language": "zh",
+          "before": "AI工具继承真实的软件后果",
+          "after": "AI 工具同样受软件权限与失效条件约束"
+        },
+        {
+          "language": "zh",
+          "before": "可核对的文件走查",
+          "after": "可逐步核对的文件读取过程"
+        },
+        {
+          "language": "zh",
+          "before": "类Unix系统中，进程局部的打开文件描述引用整数。",
+          "after": "类 Unix 系统中，当前进程用来引用内核打开文件状态的小整数。"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "9b118f7fc827a39e38da8c88cd87460d931bd1ab635e36a0c98867d451b6ca82",
+          "planned_changes": "Keep the existing main title exactly \"Processes, threads and files\". Replace subtitle \"Who runs, what is shared, and who may open a photo?\" with \"What runs, what is shared, and who may open a photo?\". Replace handle explanation \"Permits I/O (read/write) after a successful open.\" with \"Refers to an open file; allowed operations depend on its access mode.\". No other changes.",
+          "action": "revised",
+          "reason": "Keep the existing main title exactly \"Processes, threads and files\". Replace subtitle \"Who runs, what is shared, and who may open a photo?\" with \"What runs, what is shared, and who may open a photo?\". Replace handle explanation \"Permits I/O (read/write) after a successful open.\" with \"Refers to an open file; allowed operations depend on its access mode.\". No other changes.",
+          "sha256_after": "f9b6170843999565f39db0e4182803e513902e67176ccfc1c97a6ba1898aed14",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Processaddressspaceversusthreadsharedmemory; distinctregister/stackstate notmutualmemorysecurity; Filephotos/photo.jpg→openread→examplefd3/offset0→readAoffset1→readBoffset2; checkshortread/errors/close; Systemcallkernelpermissionboundary; alreadyopenhandlerevocationlimits; readonlytextnotOSauthority retained",
+          "revision_prompt_path": "visual-assets/prompts/28-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "2df3cda297157d824b09ba6f09c61b772d7a3e3f352633c34f4ee5c265f3ec52",
+          "planned_changes": "Replace main title as specified. Replace awkward caption \"不能把两进程内存默认连接\" with \"不同进程的私有内存默认不互通\". Replace shareddata label with \"共享代码与图像数据\" (remove any stray dash). Replace fd3 explanation \"成功打开后用于进行I/O如读取、写入\" with \"引用已打开文件；可执行操作取决于打开模式。\". No other changes.",
+          "action": "revised",
+          "reason": "Replace main title as specified. Replace awkward caption \"不能把两进程内存默认连接\" with \"不同进程的私有内存默认不互通\". Replace shareddata label with \"共享代码与图像数据\" (remove any stray dash). Replace fd3 explanation \"成功打开后用于进行I/O如读取、写入\" with \"引用已打开文件；可执行操作取决于打开模式。\". No other changes.",
+          "sha256_after": "76161a42d38b4a4a7c8788f35d83e9955c5a722ce5d039e95d7fec13255f4852",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Processaddressspaceversusthreadsharedmemory; distinctregister/stackstate notmutualmemorysecurity; Filephotos/photo.jpg→openread→examplefd3/offset0→readAoffset1→readBoffset2; checkshortread/errors/close; Systemcallkernelpermissionboundary; alreadyopenhandlerevocationlimits; readonlytextnotOSauthority retained",
+          "revision_prompt_path": "visual-assets/prompts/28-zh-title-language-2026-12-06.txt",
+          "correction_prompt_path": "visual-assets/prompts/28-zh-title-language-correction.txt",
+          "correction_reason": "A second precise GPT edit removed the stray dash before 图像数据. The final shared-memory label is two clean lines; thread/process boundaries, permission arrows, fd 3 and access-mode qualification remain intact."
+        }
+      },
+      "mechanisms_preserved": [
+        "Processaddressspaceversusthreadsharedmemory; distinctregister/stackstate notmutualmemorysecurity",
+        "Filephotos/photo.jpg→openread→examplefd3/offset0→readAoffset1→readBoffset2; checkshortread/errors/close",
+        "Systemcallkernelpermissionboundary; alreadyopenhandlerevocationlimits; readonlytextnotOSauthority retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "bab3d647844aed1bd0ae10ec7b3f36b66e89b8c00ed5803cc58f2c49b6895648",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "29",
+      "original_title": {
+        "zh": "为什么有的界面一看就会用",
+        "en": "Why some interfaces feel understandable"
+      },
+      "display_title": {
+        "zh": "用户界面设计",
+        "en": "User interface design"
+      },
+      "json_sha256_before": "a6b5cc26c4db0ee2c8428b6432d0f36cfe51fa083261fe70e71dc720567b1807",
+      "language_findings": [
+        "Titles should name user-interface design directly.",
+        "Chinese working explanation is literal, accessibility wording should be consistent, and poster English Undo(back) confuses distinct navigation and editing actions."
+      ],
+      "language_changes": [
+        {
+          "language": "zh",
+          "before": "目标、真实状态、错误恢复与可访问性",
+          "after": "目标、真实状态、错误恢复与无障碍设计"
+        },
+        {
+          "language": "zh",
+          "before": "心智模型是人根据标签、经验和反馈形成的工作解释",
+          "after": "心智模型是人根据标签、经验和反馈形成的、对系统运行方式的理解"
+        },
+        {
+          "language": "zh",
+          "before": "可访问性并非只补一个属性",
+          "after": "无障碍设计并非只补一个属性"
+        },
+        {
+          "language": "zh",
+          "before": "使用者对系统怎样工作的工作解释。",
+          "after": "使用者对系统运行方式的理解。"
+        },
+        {
+          "language": "zh",
+          "before": "注明日期的当下观察中",
+          "after": "注明日期的补充资料中"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "039a49f7699c343a9dd4ca2ee8dab02c7a275f4f0ba556db3b5ece2d94bea80d",
+          "planned_changes": "Replace \"An undo (back) control lets you easily reverse a change.\" with \"Undo reverses an edit within the available history.\". Preserve all state transitions, arrows and qualifiers.",
+          "action": "revised",
+          "reason": "Replace \"An undo (back) control lets you easily reverse a change.\" with \"Undo reverses an edit within the available history.\". Preserve all state transitions, arrows and qualifiers.",
+          "sha256_after": "fdaad896f9aa86885431cf65e86fe22c9994b43d57c4b1bb32a34ab55e814c1f",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Originalprotected/croppreviewonly; Editing→Saving→Savedcopy ORknownSavefailed→Retry→Saving; Knownfailureassumesnocopy; unknownnetworkoutcomeneedsreconciliation; screenstate≠durablewrite; Keyboardvisiblefocus+text+symbolnotcoloralone; undo limitedhistory/notretractsharedphoto; nohumanusabilityvalidationclaimed",
+          "revision_prompt_path": "visual-assets/prompts/29-en-title-language-2026-12-06.txt",
+          "correction_prompt_path": "visual-assets/prompts/29-en-title-language-correction.txt",
+          "correction_reason": "A second precise GPT edit removed a duplicated subtitle introduced in the first title edit. Exactly one subtitle remains; the original/copy distinction, saving/failure/retry arrows, keyboard focus and Undo history condition remain intact."
+        },
+        "zh": {
+          "sha256_before": "097627a03b14b5279ec379d1392b7e59d3005d347677e3ab106d67e4fb18da80",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "ea8c4b05250602eb09b903523794a68115d1a21a626cedf94a9affaabf08e3b1",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. Originalprotected/croppreviewonly; Editing→Saving→Savedcopy ORknownSavefailed→Retry→Saving; Knownfailureassumesnocopy; unknownnetworkoutcomeneedsreconciliation; screenstate≠durablewrite; Keyboardvisiblefocus+text+symbolnotcoloralone; undo limitedhistory/notretractsharedphoto; nohumanusabilityvalidationclaimed",
+          "revision_prompt_path": "visual-assets/prompts/29-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "Originalprotected/croppreviewonly; Editing→Saving→Savedcopy ORknownSavefailed→Retry→Saving",
+        "Knownfailureassumesnocopy; unknownnetworkoutcomeneedsreconciliation; screenstate≠durablewrite",
+        "Keyboardvisiblefocus+text+symbolnotcoloralone; undo limitedhistory/notretractsharedphoto; nohumanusabilityvalidationclaimed"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "6cc47263e5d8149bfdabe7af6f8c2ee63a2adc4714772090309bb1895eccffaf",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "30",
+      "original_title": {
+        "zh": "像素、坐标与交互状态",
+        "en": "Pixels, coordinates and interaction state"
+      },
+      "display_title": {
+        "zh": "像素、坐标与交互状态",
+        "en": "Pixels, coordinates and interaction state"
+      },
+      "json_sha256_before": "c578e359646c77ea3bee2f82356c8244d84d47681539bd0311e81577f98937bb",
+      "language_findings": [
+        "Both existing main titles directly name the topic.",
+        "Supporting Chinese spells coordinate and RGB tuples out in words, unlike the diagrams; use conventional numeric tuples without changing values. All poster wording is reviewed separately for retention."
+      ],
+      "language_changes": [
+        {
+          "language": "zh",
+          "before": "网格上的采样来描述图像",
+          "after": "网格上的采样点来描述图像"
+        },
+        {
+          "language": "zh",
+          "before": "为每个采样保存多个颜色通道",
+          "after": "为每个采样点保存多个颜色通道"
+        },
+        {
+          "language": "zh",
+          "before": "红色采样的索引是“列二、行一”",
+          "after": "红色采样点的索引是“列 2、行 1”"
+        },
+        {
+          "language": "zh",
+          "before": "坐标二、一",
+          "after": "坐标 (2,1)"
+        },
+        {
+          "language": "zh",
+          "before": "二点五、一点五",
+          "after": "(2.5,1.5)"
+        },
+        {
+          "language": "zh",
+          "before": "数值为二百五十五、零、零",
+          "after": "数值为 (255,0,0)"
+        },
+        {
+          "language": "zh",
+          "before": "八位可以表示二百五十六个整数级别",
+          "after": "8 位可以表示 256 个整数级别"
+        },
+        {
+          "language": "zh",
+          "before": "二百五十五通常表示完全不透明，零表示完全透明",
+          "after": "255 通常表示完全不透明，0 表示完全透明"
+        },
+        {
+          "language": "zh",
+          "before": "红色采样索引是列二、行一",
+          "after": "红色采样点索引是列 2、行 1"
+        },
+        {
+          "language": "zh",
+          "before": "红色格子列二行一",
+          "after": "红色格子位于列 2、行 1"
+        },
+        {
+          "language": "zh",
+          "before": "读列二行一",
+          "after": "读列 2、行 1"
+        },
+        {
+          "language": "zh",
+          "before": "RGB二百五十五、零、零",
+          "after": "RGB (255,0,0)"
+        },
+        {
+          "language": "zh",
+          "before": "是采用指定色彩解释的不透明红色八位教学采样",
+          "after": "是采用指定色彩解释的不透明红色 8 位教学采样"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "e47e942cc200ce440f3aa62d41748d0bb18c7221b50c12c0f1db27e040abd993",
+          "action": "retained",
+          "reason": "The existing title directly names the topic and all graphic wording passed review.",
+          "sha256_after": "e47e942cc200ce440f3aa62d41748d0bb18c7221b50c12c0f1db27e040abd993",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Existing direct title and fluent graphic wording retained. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. 4×4grid, redsampleindex(column,row)=(2,1), geometricunitcellcenter(2.5,1.5), xright/ydown and+1,+1translation; 8bitRGB(255,0,0),256levels,alpha255opaque/0transparent; CSS/SVG/physicalpixels andviewBoxmapping retained; Rasterversusvector; interpolationnotnewmeasurement; Idle→open→Loading→ReadyorError; generateddetailnotmeasurement retained"
+        },
+        "zh": {
+          "sha256_before": "468b6b6181026fdf6a73d9346e7e9ee462f683fb20a5873a3874c9888908590c",
+          "action": "retained",
+          "reason": "The existing title directly names the topic and all graphic wording passed review.",
+          "sha256_after": "468b6b6181026fdf6a73d9346e7e9ee462f683fb20a5873a3874c9888908590c",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Existing direct title and fluent graphic wording retained. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. 4×4grid, redsampleindex(column,row)=(2,1), geometricunitcellcenter(2.5,1.5), xright/ydown and+1,+1translation; 8bitRGB(255,0,0),256levels,alpha255opaque/0transparent; CSS/SVG/physicalpixels andviewBoxmapping retained; Rasterversusvector; interpolationnotnewmeasurement; Idle→open→Loading→ReadyorError; generateddetailnotmeasurement retained"
+        }
+      },
+      "mechanisms_preserved": [
+        "4×4grid, redsampleindex(column,row)=(2,1), geometricunitcellcenter(2.5,1.5), xright/ydown and+1,+1translation",
+        "8bitRGB(255,0,0),256levels,alpha255opaque/0transparent; CSS/SVG/physicalpixels andviewBoxmapping retained",
+        "Rasterversusvector; interpolationnotnewmeasurement; Idle→open→Loading→ReadyorError; generateddetailnotmeasurement retained"
+      ],
+      "json_sha256_after": "993c63c1658b1a5e6a7b9489b89dff6f73555c447faeb4078f5153b5776a3c20",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "31",
+      "original_title": {
+        "zh": "一张图和一个界面如何形成",
+        "en": "How an image and an interface are formed"
+      },
+      "display_title": {
+        "zh": "图形渲染与事件循环",
+        "en": "Graphics rendering and event loops"
+      },
+      "json_sha256_before": "94f2278db10f6e3b2fee0149be9da011febb300e32084d466c251b36f270d1c8",
+      "language_findings": [
+        "Titles should directly name graphics rendering and event loops.",
+        "Chinese coordinate tuples spelled in words are hard to parse; executing agent is a mechanical translation. The English AI-agent aside is unnecessary because the paragraph already says execution thread.",
+        "Poster translated-vertex/Viewplane and Chinese raster sentence need clearer language."
+      ],
+      "language_changes": [
+        {
+          "language": "en",
+          "before": "Here the execution context is not an AI agent. ",
+          "after": ""
+        },
+        {
+          "language": "zh",
+          "before": "二点五、二点五，三点五、二点五，二点五、三点五",
+          "after": "(2.5,2.5)、(3.5,2.5)、(2.5,3.5)"
+        },
+        {
+          "language": "zh",
+          "before": "二、二，四、二，二、四",
+          "after": "(2,2)、(4,2)、(2,4)"
+        },
+        {
+          "language": "zh",
+          "before": "二、二，三、二，二、三",
+          "after": "(2,2)、(3,2)、(2,3)"
+        },
+        {
+          "language": "zh",
+          "before": "一、一，三、一，一、三",
+          "after": "(1,1)、(3,1)、(1,3)"
+        },
+        {
+          "language": "zh",
+          "before": "让一点从一、一变成二、二",
+          "after": "让点从 (1,1) 移到 (2,2)"
+        },
+        {
+          "language": "zh",
+          "before": "在六乘六的单位网格里",
+          "after": "在 6×6 的单位网格里"
+        },
+        {
+          "language": "zh",
+          "before": "中心横纵坐标都不小于二，且两者之和不超过六",
+          "after": "中心满足 x≥2、y≥2、x+y≤6"
+        },
+        {
+          "language": "zh",
+          "before": "同一个执行代理中的 JavaScript 工作通常运行至完成，才执行后面的排队工作",
+          "after": "同一个 JavaScript 执行线程中的任务通常先运行至完成，再执行后面的排队任务"
+        },
+        {
+          "language": "zh",
+          "before": "信息编码也是对人正确的一部分",
+          "after": "信息编码也影响人能否正确理解"
+        },
+        {
+          "language": "zh",
+          "before": "几何与事件走向有意义的视图",
+          "after": "从几何与事件到可理解的视图"
+        },
+        {
+          "language": "en",
+          "before": "Information encoding is part of correctness for people",
+          "after": "Visual encoding helps people interpret the result"
+        },
+        {
+          "language": "en",
+          "before": "The course separates these implementation checks from unperformed user-study claims.",
+          "after": "These implementation checks do not establish that a user study has taken place."
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "061dd310ea362ad9570188b2b4a74700183d5a19a742a62f094a4d504ab50948",
+          "planned_changes": "Replace subtitle \"Geometry becomes samples. Events become visible state.\" with \"Geometry determines sample coverage. Events update the view.\". Replace \"Viewplane\" with \"View plane\". Replace \"One 2D translated vertex (separate example)\" with \"A separate 2D translation example\". Preserve all other wording.",
+          "action": "revised",
+          "reason": "Replace subtitle \"Geometry becomes samples. Events become visible state.\" with \"Geometry determines sample coverage. Events update the view.\". Replace \"Viewplane\" with \"View plane\". Replace \"One 2D translated vertex (separate example)\" with \"A separate 2D translation example\". Preserve all other wording.",
+          "sha256_after": "16c2ccc3bd3672fd88cc22ae11a2cf18f7587ed05d7f04c29e9931debf344b52",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. 2Dtranslate(1,1)→(2,2); projectionfX/Z,fY/Z withpinhole/infrontassumptions; Trianglevertices(2,2),(4,2),(2,4) on6×6; centers(2.5,2.5),(3.5,2.5),(2.5,3.5) satisfyx≥2,y≥2,x+y≤6; cells(2,2),(3,2),(2,3), boundaryexplicitincluded; Rasterization/raytracingalternativesorcombinednotserialmandatory; queuedhandler→state→laterrender; noper-eventpaintguarantee retained",
+          "revision_prompt_path": "visual-assets/prompts/31-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "c6463827577fc5d1f4299aa824dff922bf6ee0176de9f2a65fca3f0957b99916",
+          "planned_changes": "Replace subtitle \"几何变成采样，事件变成可见状态\" with \"从几何计算像素，从事件更新界面\". Replace raster explanation \"用三角形覆盖哪些像素，并为这些像素确定颜色\" with \"确定三角形覆盖哪些采样点，再计算相应颜色\". Keep every diagram, coordinate, arrow and sampling detail unchanged.",
+          "action": "revised",
+          "reason": "Replace subtitle \"几何变成采样，事件变成可见状态\" with \"从几何计算像素，从事件更新界面\". Replace raster explanation \"用三角形覆盖哪些像素，并为这些像素确定颜色\" with \"确定三角形覆盖哪些采样点，再计算相应颜色\". Keep every diagram, coordinate, arrow and sampling detail unchanged.",
+          "sha256_after": "b6920fd003520e03f54b4df358a9cabe2e405cfd446b63c0f9276d39e2bb744a",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. 2Dtranslate(1,1)→(2,2); projectionfX/Z,fY/Z withpinhole/infrontassumptions; Trianglevertices(2,2),(4,2),(2,4) on6×6; centers(2.5,2.5),(3.5,2.5),(2.5,3.5) satisfyx≥2,y≥2,x+y≤6; cells(2,2),(3,2),(2,3), boundaryexplicitincluded; Rasterization/raytracingalternativesorcombinednotserialmandatory; queuedhandler→state→laterrender; noper-eventpaintguarantee retained",
+          "revision_prompt_path": "visual-assets/prompts/31-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "2Dtranslate(1,1)→(2,2); projectionfX/Z,fY/Z withpinhole/infrontassumptions",
+        "Trianglevertices(2,2),(4,2),(2,4) on6×6; centers(2.5,2.5),(3.5,2.5),(2.5,3.5) satisfyx≥2,y≥2,x+y≤6; cells(2,2),(3,2),(2,3), boundaryexplicitincluded",
+        "Rasterization/raytracingalternativesorcombinednotserialmandatory; queuedhandler→state→laterrender; noper-eventpaintguarantee retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "0c234edb3590c4cc474abc7a98c8cb6149bcfff9176cbc109ac537b34749a25a",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    },
+    {
+      "lesson_id": "32",
+      "original_title": {
+        "zh": "做一个可用的交互图解",
+        "en": "Making an accessible interactive explanation"
+      },
+      "display_title": {
+        "zh": "交互图形与无障碍设计",
+        "en": "Interactive graphics and accessibility"
+      },
+      "json_sha256_before": "0a480c9f8a43945e5cc0bc2bf7607353aead369f17f1fee51ed15e05c0a05836",
+      "language_findings": [
+        "Titles should name interactive graphics and accessibility.",
+        "Chinese coordinate tuples, authoritative state and degradation wording are literal or hard to follow; conventional tuples and clear state-language improve readability without altering calculations.",
+        "Chinese poster explicit-state/accessibility-semantics terminology should match the supporting text."
+      ],
+      "language_changes": [
+        {
+          "language": "zh",
+          "before": "二点五、二点五，三点五、二点五，二点五、三点五",
+          "after": "(2.5,2.5)、(3.5,2.5)、(2.5,3.5)"
+        },
+        {
+          "language": "zh",
+          "before": "二、二，四、二，二、四",
+          "after": "(2,2)、(4,2)、(2,4)"
+        },
+        {
+          "language": "zh",
+          "before": "二、二，三、二，二、三",
+          "after": "(2,2)、(3,2)、(2,3)"
+        },
+        {
+          "language": "zh",
+          "before": "一、一，三、一，一、三",
+          "after": "(1,1)、(3,1)、(1,3)"
+        },
+        {
+          "language": "zh",
+          "before": "一个完整的本地三角形转像素查看器",
+          "after": "一个完整的本地三角形栅格化演示"
+        },
+        {
+          "language": "zh",
+          "before": "先规定状态和精确过程",
+          "after": "先明确状态和每一步的规则"
+        },
+        {
+          "language": "zh",
+          "before": "让事件更新一个权威状态",
+          "after": "让事件更新统一的状态值"
+        },
+        {
+          "language": "zh",
+          "before": "同一权威状态",
+          "after": "同一状态值"
+        },
+        {
+          "language": "zh",
+          "before": "给每个顶点都加一、一",
+          "after": "给每个顶点的两个坐标各加 1"
+        },
+        {
+          "language": "zh",
+          "before": "六乘六单位网格",
+          "after": "6×6 单位网格"
+        },
+        {
+          "language": "zh",
+          "before": "列加零点五、行加零点五",
+          "after": "(列+0.5，行+0.5)"
+        },
+        {
+          "language": "zh",
+          "before": "中心横纵坐标都不小于二，且两者之和不超过六",
+          "after": "中心满足 x≥2、y≥2、x+y≤6"
+        },
+        {
+          "language": "zh",
+          "before": "选择绘图表示，但别把它当成可访问语义",
+          "after": "选择绘图表示，同时提供无障碍语义"
+        },
+        {
+          "language": "zh",
+          "before": "把六个逻辑单位组成的区域映到响应式视口",
+          "after": "把 6×6 逻辑单位区域映到响应式视口"
+        },
+        {
+          "language": "zh",
+          "before": "每一种退化方式都应该如实说明仍然可用的能力",
+          "after": "功能受限时的每种替代方式，都应该如实说明仍可使用的功能"
+        },
+        {
+          "language": "zh",
+          "before": "可访问图形只需",
+          "after": "无障碍图形只需"
+        }
+      ],
+      "posters": {
+        "en": {
+          "sha256_before": "1eea8bb51aad17530d91633d23ad50e7e03bdf4714d592115d5d1519620c3231",
+          "planned_changes": "No additional wording changes; replace only the main title.",
+          "action": "revised",
+          "reason": "No additional wording changes; replace only the main title.",
+          "sha256_after": "75de0901e2da0b479c79e19f623f462fc95cae3e0a72aaf3a3d8cb98f14f4825",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. 4states0..3; original(1,1),(3,1),(1,3)→+1,+1→(2,2),(4,2),(2,4); 6×6gridindices0..5; cellcenters(col+.5,row+.5); rulex≥2,y≥2,x+y≤6;3centers/3cells andincludedboundary retained; OneprogressstateforSVG/controls/text; BackNextbounds/Reset→0; startsPaused; reducedmotionmanual/noautoplay; languageretainsstep/noJStextalternative; Noexercise/codeassignment; implementationchecksnotindependentuserstudy; nativekeyboardfocus/accessibility evidence limits retained",
+          "revision_prompt_path": "visual-assets/prompts/32-en-title-language-2026-12-06.txt"
+        },
+        "zh": {
+          "sha256_before": "600e193189bd7a1b3491eb52bd10ae037542079fa2007c45c436d48b01285966",
+          "planned_changes": "Replace subtitle \"用同一个明确状态，驱动图形、按钮和文字\" with \"用同一个状态值，驱动图形、按钮和文字\". Replace \"SVG与Canvas都需额外提供可访问语义\" with \"SVG与Canvas都需额外提供无障碍语义\". All other wording and numerical diagrams unchanged.",
+          "action": "revised",
+          "reason": "Replace subtitle \"用同一个明确状态，驱动图形、按钮和文字\" with \"用同一个状态值，驱动图形、按钮和文字\". Replace \"SVG与Canvas都需额外提供可访问语义\" with \"SVG与Canvas都需额外提供无障碍语义\". All other wording and numerical diagrams unchanged.",
+          "sha256_after": "648b295ba62c6c89d3d7ca6d521bd79f53aed208db1d0f035f0de2b244c14eff",
+          "final_inspected": true,
+          "inspection_notes": "Title/language review: Precise GPT title/wording edit. Final image inspected for exact title, readable wording, all labels, calculations, conditions, arrow directions and prior mechanisms. 4states0..3; original(1,1),(3,1),(1,3)→+1,+1→(2,2),(4,2),(2,4); 6×6gridindices0..5; cellcenters(col+.5,row+.5); rulex≥2,y≥2,x+y≤6;3centers/3cells andincludedboundary retained; OneprogressstateforSVG/controls/text; BackNextbounds/Reset→0; startsPaused; reducedmotionmanual/noautoplay; languageretainsstep/noJStextalternative; Noexercise/codeassignment; implementationchecksnotindependentuserstudy; nativekeyboardfocus/accessibility evidence limits retained",
+          "revision_prompt_path": "visual-assets/prompts/32-zh-title-language-2026-12-06.txt"
+        }
+      },
+      "mechanisms_preserved": [
+        "4states0..3; original(1,1),(3,1),(1,3)→+1,+1→(2,2),(4,2),(2,4)",
+        "6×6gridindices0..5; cellcenters(col+.5,row+.5); rulex≥2,y≥2,x+y≤6;3centers/3cells andincludedboundary retained",
+        "OneprogressstateforSVG/controls/text; BackNextbounds/Reset→0; startsPaused; reducedmotionmanual/noautoplay; languageretainsstep/noJStextalternative",
+        "Noexercise/codeassignment; implementationchecksnotindependentuserstudy; nativekeyboardfocus/accessibility evidence limits retained"
+      ],
+      "reviewed_at": "2026-12-07",
+      "json_sha256_after": "b8c6a96a135fb3ba51dc418e281593bea9341db493ccb1c059b69e6a3217091a",
+      "supporting_text_reviewed": [
+        "title",
+        "dek",
+        "scenario",
+        "all sections",
+        "diagram labels/caption/alt",
+        "walkthrough",
+        "misconceptions",
+        "industry",
+        "ai",
+        "takeaways",
+        "glossary",
+        "sources supports/supports_zh"
+      ],
+      "review_limits": "AI-assisted language and technical-preservation checks; no independent human expert review or reader validation claimed."
+    }
+  ],
+  "completed_at": "2026-12-07",
+  "summary": {
+    "lessons_reviewed": 16,
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "posters_inspected": 32,
+    "posters_revised": 30,
+    "posters_retained": 2,
+    "retained_posters": [
+      "30-en",
+      "30-zh"
+    ],
+    "sources_supports_zh_complete": true,
+    "verification": "Every final poster was visually inspected. Automated checks preserve lesson identity, prerequisites, original titles, contexts, depth metadata, bilingual field/list shapes, all English numeric tokens and all pre-existing source fields. Chinese spoken-number tuples were converted to standard numeric notation without changing values. No code assets or shared integration files changed by this reviewer.",
+    "limits": "AI-assisted editorial review; no independent human expert review or reader study is claimed."
+  }
+}

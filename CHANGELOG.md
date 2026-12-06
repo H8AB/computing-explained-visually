@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.4.1 — 2026-12-07 · Clear titles and natural language
+
+- Reviewed all 48 published lessons in both languages, including the titles inside
+  the GPT illustrations, headings, prose, captions, examples, terms and source notes.
+- Made public titles name the actual computing topic directly. Kept the original
+  curriculum titles as traceable metadata, and preserved unit IDs and lesson URLs.
+- Replaced awkward expressions and unexplained everyday units. The vending example
+  uses a price of 2 yuan and deposits of 1 yuan; the service-cost example uses clearly
+  marked illustrative prices in yuan. Their equations, traces and results are unchanged.
+- Localized source-support descriptions on Chinese pages and improved site labels.
+- Recorded the all-season title, fluency and unit requirements as permanent rules.
+
 ## v0.4.0 — 2026-12-06 · Season 04 and reading experience
 
 - Added 12 original-plan units (37–48), 24 bilingual GPT posters and six complete,
