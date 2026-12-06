@@ -1,0 +1,27 @@
+Use case: text-localization. Edit the English lesson18 poster into FINAL Simplified Chinese, portrait1024×1536. Preserve all illustrated phones, server/store, DNS, handshake, outgoing cobalt request arrows to the right, returning teal response arrows to the left, optional public-image cache path, and lost-reply example. Translate labels naturally without changing content or adding measurements.
+Title "一个请求经历了什么"
+Subtitle "看清建立连接、处理与返回。"
+"Fresh HTTP/1.1 HTTPS connection: TCP + TLS"→"新建 HTTP/1.1 HTTPS 连接：TCP + TLS"
+"DNS lookup"→"DNS 地址查询"; keep "shop.example →192.0.2.10" and every displayed URL unchanged.
+"Connect & negotiate (TCP + TLS)"→"连接并协商（TCP + TLS）"
+"Secure connection established"→"安全连接已建立"
+"Application service (shop.example)"→"应用服务（shop.example）"
+"Check access"→"检查访问权限"
+"Order data"→"订单数据"; "Data storage"→"数据存储"
+"GET /orders/101" stays unchanged.
+"200 OK + response body"→"200 OK + 响应正文"
+"Render result"→"呈现结果"; "Order101"→"订单101"
+"Optional: cacheable content only"→"可选路径：仅限允许缓存的内容"
+"PUBLIC PRODUCT IMAGE"→"公开商品图片"
+"Browser cache(local)"→"浏览器缓存（本地）"
+"CDN(nearby)"→"CDN（边缘节点）"
+"Caches/CDNs and reused connections may skip or change parts of the fresh path."→"缓存、CDN 和连接复用，可能跳过或改变部分步骤。"
+"Create order"→"创建订单"
+"Timeout"→"超时"
+"Order created (receipt saved)"→"订单已创建（记录已保存）"
+"No reply ≠ no execution."→"没有回复 ≠ 没有执行。"
+"Retry rules depend on the operation."→"重试规则取决于具体操作。"
+"A duplicate retry could create another order."→"重复提交，可能再创建一笔订单。"
+Bottom takeaway "没收到回复，结果仍可能不确定。"
+Footer "概念流程，不是耗时测量。连接复用与 HTTP/3 会改变路径。"
+Keep successful GET reading separate from the create-order timeout scenario. Do not imply GET creates the order or private order data is publicly cached. No assignments, watermark or new labels.

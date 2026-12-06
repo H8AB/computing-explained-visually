@@ -27,6 +27,7 @@ Python 3.9+ is sufficient; no packages or API keys are needed.
 
 ```sh
 python3 scripts/check_content.py
+python3 scripts/check_curriculum.py
 python3 scripts/check_visuals.py
 python3 -m unittest discover -s examples/bill-analyzer -v
 python3 scripts/build.py
@@ -47,3 +48,5 @@ distinct contributions; record which actually occurred.
 Original content and diagrams are CC BY 4.0; source code is MIT. By contributing,
 you agree to license your original contribution under the applicable project
 license. Mark and clear any third-party material separately.
+
+Before a new season, read PROJECT_BRIEF.md, AGENTS.md and EDITORIAL.md. Preserve the original72-unit map and record the source/date/limits and lesson connections of contemporary society/industry/AI context. The requirement applies to every future season.

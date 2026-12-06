@@ -1,0 +1,24 @@
+Use case: scientific-educational. Final English lesson infographic, portrait 1024×1536, polished science-magazine illustrated poster. White/navy/cobalt/teal with amber historical-data details. Warm realistic shop, people, products and paper receipts integrate a meaningful relational model and worked query. Main image and process at least two thirds, not a wall or grid of generic text boxes. No watermark or exercises.
+
+Title "Tables, relationships, and queries"
+Subtitle "Connect the right records. Preserve their meaning."
+
+Central illustrated shop scene with FOUR distinct record objects, arranged as a relationship map on a counter (not repetitive UI cards):
+"CUSTOMER" / "customer_id (PK), name"
+"ORDER" / "order_id (PK), customer_id (FK)"
+"ORDER LINE" / "order_id (FK), product_id (FK)" / "quantity, agreed_price_cents"
+"PRODUCT" / "product_id (PK), current_price_cents"
+Connect Customer to Order and Order to Order line and Product to Order line with clear association lines; label "PK identifies" and "FK references". Do not falsely label current price as historical paid price. A physical old receipt is tagged "Agreed then", a current product price tag is tagged "Current now", with caption "Use the saved agreed price for old orders." No invented numeric current price is needed.
+
+Worked query through illustrated receipts and grouping funnels, using EXACT example data, all amounts in USD cents:
+"o101 · Ana · 2 × 2000 = 4000"
+"o103 · Ana · 3 × 500 = 1500"
+"o102 · Bo · 1 × 1200 = 1200"
+Show JOIN visually as connecting order lines to their orders and customers; GROUP BY customer visually combines Ana's two receipts and leaves Bo's one. Final results prominently:
+"Ana: 5500 cents"
+"Bo: 1200 cents"
+"Total: 6700 cents = USD 67.00"
+Small useful caption "Joined rows are not automatically order counts."
+Strong bottom takeaway "Good queries connect facts without changing their meaning."
+Footnote "Simplified teaching data. Totals exclude tax, refunds and delivery."
+All arithmetic, order IDs lower-case o101/o102/o103, FK/PK labels and money units exact. Do not replace historical line prices with today's product prices; do not imply names themselves are the foreign keys.

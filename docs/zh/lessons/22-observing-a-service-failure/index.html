@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="没有收到成功回执，不代表服务端没有完成操作。"><meta name="color-scheme" content="light"><title>观察一次服务失败 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css"><link rel="alternate" hreflang="en" href="../../../en/lessons/22-observing-a-service-failure/index.html"><meta property="og:title" content="观察一次服务失败"><meta property="og:description" content="没有收到成功回执，不代表服务端没有完成操作。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/01.png"><script defer src="../../../assets/site.js"></script></head><body data-lang="zh" data-lesson="22"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">AI 观察</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/22-observing-a-service-failure/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/22-observing-a-service-failure/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 2 期 / 22 · T06-L3</p><h1>观察一次服务失败</h1><p class="metadata prerequisite-links">相关前置阅读: <a href="../../../zh/lessons/18-the-life-of-a-request/index.html">18 · 一个请求经历了什么</a> · <a href="../../../zh/lessons/11-how-code-runs/index.html">11 · 代码为什么这样运行</a></p></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/22.png" data-open-poster><img src="../../../posters/zh/22.png" alt="第一次请求创建order-1但响应断开，客户端用demo-001重试，服务端返回相同order-1，订单总数保持1。" width="1024" height="1536" fetchpriority="high"></a><figcaption>核心内容请从图中阅读；详细解释与来源可在下方展开。图中价格与场景为教学示例。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大查看图文</button><a href="../../../posters/zh/22.png" download="22-zh.png">下载图文 PNG</a></div><aside class="current-lens"><p class="eyebrow">当下连接</p><p class="metadata"><a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic · vendor engineering report</a> · 2026-11-25</p><p>把步骤、接口、请求与失败响应连接到可观察结果；生成速度不能替代对正确性的定义。</p><a href="#notes" data-open-notes>展开证据与适用边界</a></aside><details id="notes" class="supporting-notes"><summary>补充说明、完整示例、术语与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-06 · 下次复核 2027-06-06</p><p>客户端提交创建订单的请求。服务端已经保存 order-1，却在发送响应之前主动断开连接。客户端看到连接中断，没有拿到订单编号。它现在知道通信失败，却不知道订单是否已创建。一次重试可能修复通信，也可能让一笔购买变成两笔。</p><section class="reading-section" id="section-0"><h2>把请求、执行和响应分开</h2><p>这个本地教学服务只监听127.0.0.1。第一次 POST /orders 带着 Idempotency-Key: demo-001；服务端写下一个订单和对应回执记录后，故意丢弃响应。运行时可观察到连接关闭或重置；它不是一次被测量出来的超时。</p><p>超时也可能带来相似的不确定性：截止时间到了，只能说明客户端没有在期限内获得所需结果。请求可能没到达，也可能仍在执行，或者已经完成。客户端的观察和服务端的状态是两种不同证据。</p></section><section class="reading-section" id="section-1"><h2>用同一业务意图识别重试</h2><p>第二次请求使用同一个demo-001和相同内容。服务端发现已处理过这个键，返回原来的order-1，而不是再创建订单。示例实际得到HTTP200，订单数量仍为1。去重来自应用代码，并不是给任意HTTP请求加一个头部就自动生效。</p><p>如果同一个键携带不同内容，本例返回409，避免把新意图误当旧请求。真正想创建另一笔订单，需要新的业务标识。去重不能只比较“商品相同”：顾客可能确实想买两份完全一样的东西。</p></section><section class="reading-section" id="section-2"><h2>幂等描述效果，不承诺网络只送一次</h2><p>幂等操作重复执行时，其预期业务效果与执行一次相同。本例通过记录键与结果，让同一意图的重试复用已创建订单；网络上仍然发送了两次请求，服务端也可能写下多条日志。</p><p>这里的回执表保存在进程内存，服务重启就会丢失。因此这个例子只说明同一运行过程中的去重，不提供跨崩溃、跨地域或永久的“恰好一次”保证。生产设计还需要持久化、并发保护、保存期限，以及把业务变更和去重记录作为可靠的整体保存。</p></section><section class="reading-section" id="section-3"><h2>从两边日志理解失败</h2><p>客户端记录第一次没有响应，第二次得到order-1。服务端记录先提交、再丢响应、最后复用订单。把两条轨迹按请求键关联起来，才能还原“通信失败，但业务已完成”的过程。只记录一个失败次数会隐藏这个差别。</p><p>重试还需要预算：截止时间、次数上限、退避和随机扰动，避免大量客户端一起放大故障。延迟测量也应区分单次尝试与完整业务流程。本例没有给出可移植的速度基准，也不把Python教学服务器当成生产订单服务。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>客户端发送</h3><p>POST /orders带demo-001，内容为notebook、quantity1。这个键代表本次创建意图。</p></div><div class="worked-step"><h3>服务端保存，响应断开</h3><p>订单order-1和键对应的结果进入内存记录。随后连接被故意关闭，客户端尚未知道结果。</p></div><div class="worked-step"><h3>复用意图并返回</h3><p>相同键、相同内容再次到达，服务端返回HTTP200与order-1，订单数仍为1。</p></div><div class="worked-step"><h3>区分另一个请求</h3><p>同键而不同内容返回409。没有相应去重机制时，朴素地重复创建可能变成2单；这是一种风险对照，而不是本例实际产生的结果。</p></div></section><section class="reading-section"><h2>两个需要分清的概念</h2><div class="distinction"><h3>没有成功响应，就说明没有创建订单。</h3><p>操作可能已经完成，失败的是返回路径。客户端需要查询或按约定安全重试。</p></div><div class="distinction"><h3>用了幂等键，网络就保证恰好执行一次。</h3><p>键只是协议中的标识；效果取决于服务端实现、保存范围和故障条件。</p></div></section><section class="reality"><div><p class="eyebrow">回到现实世界</p><h2>支付、订单和任务队列都要面对结果未知</h2><p>当动作有副作用时，重试策略就是业务设计的一部分。查到同一回执与重新执行动作可以产生不同结果。可靠服务需要把业务标识、权限、去重记录、监控和恢复方式一起设计。</p></div><div><p class="eyebrow">与 AI 的连接</p><h2>会调用工具的助手同样需要回执</h2><p>AI助手遇到工具连接失败，也不能立刻认定动作未执行。订单、邮件等工具应提供可核对的操作标识和状态；应用根据权限与重试契约决定下一步，而不能靠模型再次生成一条相似指令来保证安全。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>请求执行与响应到达是不同事件。</li><li>相同意图的重试可以通过服务端去重复用结果；不同意图不能混用标识。</li><li>本例去重只保存在内存，不能据此宣称跨故障的恰好一次保证。</li></ul></section><section class="reading-section"><h2>放回语境的术语</h2><dl class="glossary"><div><dt>超时</dt><dd>等待超过规定期限；并不单独证明远端操作未完成。</dd></div><div><dt>重试</dt><dd>在失败或结果未知后，再发起一次尝试。</dd></div><div><dt>幂等</dt><dd>重复执行某操作，其预期效果与执行一次相同的性质。</dd></div><div><dt>幂等键</dt><dd>应用用来识别同一业务意图的标识，需要服务端实现配合。</dd></div><div><dt>回执</dt><dd>记录某个操作结果，供之后确认或重复查询的信息。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods">IETF RFC9110 — Idempotent Methods</a><p>Idempotency concerns intended server effects of repeated requests; method semantics alone do not make arbitrary POST operations safe to retry.</p><span>来源核对 2026-12-06</span></li><li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS Builders&#x27; Library — Making retries safe with idempotent APIs</a><p>Caller-provided identifiers express retry intent; implementations need matching payload checks, retained deduplication records, and appropriate atomicity.</p><span>来源核对 2026-12-06</span></li><li><a href="https://docs.python.org/3/library/http.server.html">Python standard library — http.server</a><p>The standard library supports a local teaching server; http.server is not recommended as a production server.</p><span>来源核对 2026-12-06</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与已核对输出</h2><pre><code>First attempt: no response; outcome unknown to client
+Retry: HTTP 200, order-1
+Orders created: 1</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Observe a lost HTTP response and a deduplicated retry on loopback only.
+
+In-memory teaching server, not a production order or exactly-once system.
+&quot;&quot;&quot;
+from contextlib import contextmanager
+from http.client import HTTPConnection, RemoteDisconnected
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import socket
+from threading import Lock, Thread
+
+
+class Service(ThreadingHTTPServer):
+    daemon_threads = True
+    def __init__(self):
+        super().__init__((&quot;127.0.0.1&quot;, 0), Handler)
+        self.receipts = {}
+        self.orders = []
+        self.events = []
+        self.drop_first_response = True
+        self.state_lock = Lock()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args): pass
+
+    def respond(self, status, body):
+        data = json.dumps(body).encode(&quot;utf-8&quot;)
+        self.send_response(status)
+        self.send_header(&quot;Content-Type&quot;, &quot;application/json&quot;)
+        self.send_header(&quot;Content-Length&quot;, str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_POST(self):
+        if self.path != &quot;/orders&quot;: return self.respond(404, {&quot;error&quot;: &quot;not found&quot;})
+        key = self.headers.get(&quot;Idempotency-Key&quot;, &quot;&quot;).strip()
+        try:
+            length = int(self.headers.get(&quot;Content-Length&quot;, &quot;0&quot;))
+            if not key or not 0 &lt; length &lt;= 4096: raise ValueError(&quot;invalid request&quot;)
+            body = json.loads(self.rfile.read(length))
+            if not isinstance(body, dict) or set(body) != {&quot;product&quot;, &quot;quantity&quot;}:
+                raise ValueError(&quot;invalid fields&quot;)
+            if not isinstance(body[&#x27;product&#x27;], str) or not body[&#x27;product&#x27;].strip():
+                raise ValueError(&quot;invalid product&quot;)
+            if type(body[&#x27;quantity&#x27;]) is not int or not 0 &lt; body[&#x27;quantity&#x27;] &lt;= 100:
+                raise ValueError(&quot;invalid quantity&quot;)
+        except (ValueError, TypeError, json.JSONDecodeError):
+            return self.respond(400, {&quot;error&quot;: &quot;invalid request&quot;})
+        with self.server.state_lock:
+            previous = self.server.receipts.get(key)
+            if previous:
+                if previous[&#x27;request&#x27;] != body:
+                    return self.respond(409, {&quot;error&quot;: &quot;key already used for different input&quot;})
+                self.server.events.append(&quot;retry: reused &quot; + previous[&#x27;result&#x27;][&#x27;order_id&#x27;])
+                return self.respond(200, previous[&#x27;result&#x27;])
+            result = {&quot;order_id&quot;: f&quot;order-{len(self.server.orders)+1}&quot;}
+            self.server.orders.append(body)
+            self.server.receipts[key] = {&quot;request&quot;: body, &quot;result&quot;: result}
+            self.server.events.append(&quot;committed &quot; + result[&#x27;order_id&#x27;])
+            drop = self.server.drop_first_response
+            self.server.drop_first_response = False
+        if drop:
+            self.server.events.append(&quot;response deliberately dropped after commit&quot;)
+            self.close_connection = True
+            self.connection.shutdown(socket.SHUT_RDWR)
+            self.connection.close()
+            return
+        self.respond(201, result)
+
+
+@contextmanager
+def running_service():
+    server = Service()
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try: yield server
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def submit(server, key=&quot;demo-001&quot;, body=None):
+    if body is None: body = {&quot;product&quot;: &quot;notebook&quot;, &quot;quantity&quot;: 1}
+    connection = HTTPConnection(&quot;127.0.0.1&quot;, server.server_port, timeout=2)
+    try:
+        connection.request(&quot;POST&quot;, &quot;/orders&quot;, json.dumps(body),
+                           {&quot;Content-Type&quot;: &quot;application/json&quot;, &quot;Idempotency-Key&quot;: key})
+        response = connection.getresponse()
+        return response.status, json.loads(response.read())
+    finally: connection.close()
+
+
+def main():
+    with running_service() as server:
+        try: submit(server)
+        except (RemoteDisconnected, ConnectionResetError):
+            print(&quot;First attempt: no response; outcome unknown to client&quot;)
+        status, receipt = submit(server)
+        print(f&quot;Retry: HTTP {status}, {receipt[&#x27;order_id&#x27;]}&quot;)
+        print(f&quot;Orders created: {len(server.orders)}&quot;)
+        for event in server.events: print(&quot;SERVER: &quot; + event)
+
+
+if __name__ == &quot;__main__&quot;: main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/retry-service">GitHub 源码</a></p></section><section class="reading-section" id="current-context"><h2>基础知识与当下产业的连接</h2><article class="radar-note"><p class="eyebrow">2026-11-25 · 软件系统</p><h3>AI 写出代码之后，仍要知道怎样验证</h3><p>Anthropic 介绍了把 Messages API 迁移到 Rust，并与原有生产系统对照验证行为的过程。这是一家组织的工程经验，不代表某种语言或 AI 生成代码的普遍保证。</p><p><b>项目推论与课程联系：</b>把步骤、接口、请求与失败响应连接到可观察结果；生成速度不能替代对正确性的定义。</p><p class="metadata">厂商工程报告；不据此推断通用性能或语言优劣。</p><a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic · vendor engineering report</a><p class="metadata"><a href="../../../zh/lessons/13-why-tasks-take-different-time/index.html">13</a> · <a href="../../../zh/lessons/15-a-feature-needs-a-team/index.html">15</a> · <a href="../../../zh/lessons/17-internet-addresses-and-rules/index.html">17</a> · <a href="../../../zh/lessons/18-the-life-of-a-request/index.html">18</a> · <a href="../../../zh/lessons/22-observing-a-service-failure/index.html">22</a> · 来源核对 2026-12-06 · 下次复核 2027-01-06</p></article><article class="radar-note"><p class="eyebrow">2026-05-18 · 信任与部署</p><h3>智能体安全延伸了熟悉的系统边界</h3><p>NIST 对 AI 智能体安全征询意见的汇总指出，传统网络安全原则仍然适用，但模型输出能够驱动软件行动时需要适配。它汇总的是相关方意见，不是在认证某个产品。</p><p><b>项目推论与课程联系：</b>身份认证、授权、最小权限与可观察的重试，把模型行为连接到系统后果；请求或模型指令本身不会产生权限。</p><p class="metadata">征询意见汇总，不能证明某项控制能消除所有攻击。</p><a href="https://www.nist.gov/publications/summary-analysis-responses-request-information-regarding-security-considerations-ai">NIST · consultation-response synthesis</a><p class="metadata"><a href="../../../zh/lessons/22-observing-a-service-failure/index.html">22</a> · <a href="../../../zh/lessons/23-security-building-blocks/index.html">23</a> · 来源核对 2026-12-06 · 下次复核 2027-01-06</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/21-a-small-queryable-world/index.html"><span>上一课</span><strong>建立一个可查询的小世界</strong></a><a href="../../../zh/lessons/23-security-building-blocks/index.html"><span>下一课</span><strong>安全的基础积木</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/22.png" alt="第一次请求创建order-1但响应断开，客户端用demo-001重试，服务端返回相同order-1，订单总数保持1。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.2.0 · 2026-12-06</span></footer></body></html>

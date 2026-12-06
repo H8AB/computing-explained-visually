@@ -1,0 +1,16 @@
+Use case: scientific-educational. Make one final English illustrated teaching infographic, portrait 1024×1536. White background, navy/cobalt/teal/amber science-magazine style, polished realistic editorial illustration, large concise labels. At least two thirds visual mechanism and worked scenario, not a grid of explanatory cards. No watermark or exercises.
+
+Title "Fast queries, correct records"
+Subtitle "Finding data and changing it safely are different jobs."
+
+Upper illustrated contrast: a physical index/directory with ordered tabs helps locate an order record "o101". Highlight an efficient route to that record instead of reading every shelf. Label "INDEX + QUERY PLAN" and "Choose how to find records". Small note: "Indexes cost storage and write work". Do not show invented speed ratios or assert every query must use an index.
+
+Larger central worked transaction scene: two clearly named account-like teaching containers A and B linked by a controlled transfer of "30 units". Initial visible balances: "A: 100", "B: 50", "Total: 150". A transaction boundary encloses BOTH actions: "A − 30" and "B + 30". These are abstract teaching units, not a real banking promise.
+The transaction has two mutually exclusive outcome branches:
+green "COMMIT": "A: 70", "B: 80", "Total: 150"
+gray "ROLLBACK": "A: 100", "B: 50", "Total: 150"
+The arrows must start at the initial state, group both updates inside one boundary, and branch to exactly one complete outcome. Never suggest a successful half-transfer, subtracting30 twice, or committing both branches. Strong label on boundary: "All commit — or all roll back".
+An integrated recovery journal illustration can show protected records; label "Recovery logs ≠ backups". A short concurrency footnote near boundary: "Isolation guarantees depend on the database and settings."
+Strong bottom takeaway "An index finds faster. A transaction groups changes."
+Footer: "Correct business rules and valid input are still required. Teaching units."
+Keep numbers absolutely correct and arithmetic visible. Do not claim transactions magically ensure business intent, or that all isolation levels are serializable. Make the difference between lookup speed and atomic updates visually obvious.

@@ -1,0 +1,43 @@
+# Durable foundations, contemporary understanding / 编辑规范
+
+Applies permanently to every season, not only season two.
+
+## Three connected layers
+
+1. **Foundation**: a mechanism or concept from the accepted 72-unit map. Explain
+   assumptions, what the model omits, and a complete example. This belongs in
+   the GPT-generated core poster and its optional text explanation.
+2. **Real context**: daily life and work, people and organizational responsibilities,
+   costs, incentives and the effect of failure. Explain who uses the mechanism.
+3. **Current evidence**: a dated society/industry/AI observation that changes how
+   people apply or evaluate the foundation. Explain exactly which lesson it informs.
+
+每期都要把基础机制、真实情境和时代信息连接起来。图文不是装饰，热点不是基础知识的替代。
+
+## Evidence records
+
+- Use primary technical/research/government/organization sources where possible.
+- Record event or publication date, verification date and next review date.
+- Distinguish vendor experience, government guidance, research result, independent
+  evaluation and project inference. Preserve benchmark/task/data/region boundaries.
+- Use contemporary examples relevant to the season; do not add news only for novelty.
+- If no material recent change affects a stable concept, say why it still matters
+  and connect it to a dated current application rather than inventing a breakthrough.
+- Keep product prices, rankings and version-specific steps outside durable posters
+  unless their exact time/region/conditions are necessary and explicitly shown.
+- When evidence expires, show a review state; preserve historical records and why
+  an interpretation changed. No unattended factual rewriting is implied.
+
+## Release requirements
+
+- Every new lesson maps to an original unit; prerequisite units are already published
+  or earlier in the same release. Original titles/knowledge coverage are traceable.
+- Each new lesson includes a foundation, life/work/industry context and AI connection.
+- Each season includes a dated bilingual current-context record with source dates,
+  evidence limits, affected lesson IDs and explicit implications for the foundation.
+- Images and both languages are checked for wording, calculations and arrow semantics.
+- Examples and site behavior are checked; source, prompts, status and changelog ship together.
+
+These requirements are checked by project instructions, structured metadata and
+release validation. Editorial correctness still requires reading the actual content;
+presence of fields alone does not prove accuracy.

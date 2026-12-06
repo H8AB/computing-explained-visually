@@ -1,0 +1,24 @@
+Use case: text-localization. Edit English lesson19 into FINAL Simplified Chinese, portrait1024×1536. Preserve realistic shop/counter/receipts, four relational record objects, JOIN and grouping processes, association lines, all money arithmetic and IDs. Keep all code field identifiers unchanged in English: customer_id,name,order_id,product_id,current_price_cents,quantity,agreed_price_cents,line_total_cents, and PK/FK. Reader-facing explanatory prose must be Chinese. Ana and Bo, lower-case order IDs o101/o102/o103 and all numeric values stay exact.
+Title "表、关系和查询"
+Subtitle "连接正确的记录，保留它们的含义。"
+"CUSTOMER"→"客户"; "ORDER"→"订单"; "ORDER LINE"→"订单明细"; "PRODUCT"→"商品"
+"PK identifies"→"PK 唯一指认"; "FK references"→"FK 引用关联"
+"Coffee Beans"→"咖啡豆"; "Current now"→"当前资料"
+"Shop Receipt"→"商店收据"; "Agreed then"→"成交时约定"
+"Use the saved agreed price for old orders."→"旧订单使用保存的成交单价。"
+"Query process: JOIN → GROUP BY customer → totals"→"查询过程：连接 → 按客户分组 → 汇总"
+"JOIN"→"JOIN 连接"
+"Connect order lines to their orders and customers."→"将明细连接到对应订单和客户。"
+"GROUP BY customer"→"按客户分组"
+"Combine each customer's joined rows and sum the line totals."→"合并每位客户的记录，累加明细金额。"
+Keep the worked records:
+o101 Ana quantity2 agreed_price_cents2000 line_total_cents4000;
+o103 Ana quantity3 agreed_price_cents500 line_total_cents1500;
+o102 Bo quantity1 agreed_price_cents1200 line_total_cents1200.
+"Ana:5500 cents"→"Ana：5500 分"; "Bo:1200 cents"→"Bo：1200 分"
+"Final results:"→"汇总结果："
+"Total:6700 cents = USD67.00"→"总计：6700 分 = USD67.00"
+"Joined rows are not automatically order counts."→"连接后的行数，不一定等于订单数。"
+Bottom takeaway "好的查询连接事实，不改变事实的含义。"
+Footer "简化教学数据，金额为美元分；不含税费、退款与配送费。"
+Preserve all arithmetic 2×2000=4000,3×500=1500,1×1200=1200,Ana5500,Bo1200,total6700=67.00USD. No added prices, field names, exercises or watermark.

@@ -13,6 +13,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/check_content.py
+      - run: python scripts/check_curriculum.py
       - run: python scripts/check_visuals.py
       - run: python -m unittest discover -s examples/bill-analyzer -v
+      - run: python -m unittest discover -s examples/order-store -v
+      - run: python -m unittest discover -s examples/retry-service -v
       - run: python scripts/build.py --check

@@ -1,0 +1,18 @@
+Use case: scientific-educational. Final English infographic teaching poster, portrait 1024×1536, white/navy/cobalt/teal/amber premium science-magazine illustration. Main content is an illustrated client/network/service/store journey, not text cards. At least two thirds visual, with concise embedded labels, a worked example, and a strong takeaway. No watermark, quizzes, actual latency measurements or invented benchmarks.
+
+Title "The life of a request"
+Subtitle "Trace the setup, the work, and the reply"
+Small scope line: "Fresh HTTP/1.1 HTTPS connection: TCP + TLS"
+
+Main visual follows a phone/browser on left and an application service with data storage on right. Use an orderly vertical progression with meaningful scenes and accurately directed arrows:
+1 "DNS lookup" — only "shop.example → 192.0.2.10" (documentation example). Lookup reply returns to client.
+2 "TCP + TLS" — two-way connection/secure negotiation before application exchange.
+3 Big cobalt request arrow FROM client TO service: "GET /orders/101".
+4 Service gate "Check access", followed by service reading "Order data" from storage.
+5 Teal response arrow FROM service BACK TO client: "200 OK + response body".
+6 Phone renders "Order 101".
+Illustrate optional paths separately with thin dashed routes: a local browser cache and a nearby CDN serving a PUBLIC PRODUCT IMAGE. Label "Optional: cacheable content only". Do not show a private order response reused publicly. Caches/CDNs and reused connections may skip or change parts of the fresh path, not mandatory stages.
+Lower worked failure scene: client asks "Create order", service has already created a receipt, but reply is lost before reaching client (clear broken return arrow). Client shows "Timeout". Concise annotation "No reply ≠ no execution". A duplicate retry could create another order, so label "Retry rules depend on the operation". Do not imply GET normally creates an order.
+Bottom takeaway "A missing reply leaves the outcome uncertain."
+Footer "Conceptual trace, not timing data. Connection reuse and HTTP/3 change the path."
+Arrows must be unambiguous: outgoing requests rightward, responses leftward. Separate the successful GET example from the create-order timeout example.

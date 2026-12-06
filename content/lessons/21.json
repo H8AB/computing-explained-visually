@@ -1,0 +1,299 @@
+{
+  "id": "21",
+  "unit_id": "T07-L3",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "slug": "a-small-queryable-world",
+  "track": "T07",
+  "level": "L3",
+  "prerequisites": [
+    "20",
+    "06"
+  ],
+  "minutes": 12,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SQLite — SELECT",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "supports": "JOIN combines related input rows; GROUP BY and aggregate expressions produce customer-level results.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "SQLite — CREATE TABLE",
+      "url": "https://www.sqlite.org/lang_createtable.html",
+      "supports": "Primary keys, NOT NULL and CHECK constraints describe enforceable structural rules, not complete business validation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "SQLite — Foreign Key Support",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "supports": "Foreign keys constrain references; SQLite applications must enable enforcement when relying on it.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Python standard library — sqlite3",
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "supports": "An embedded SQLite database can be accessed through Python, including an in-memory connection and parameterized inserts.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "建立一个可查询的小世界",
+    "dek": "把三张订单连接成一份报表，同时保留每笔成交自己的历史价格。",
+    "scenario": "一家虚构小店有两位顾客和三张订单。Ana 买了两个单价 USD 20.00 的背包，后来又买了三本单价 USD 5.00 的笔记本；Bo 买了一本 USD 12.00 的笔记本。报表应该显示 Ana USD 55.00、Bo USD 12.00，合计 USD 67.00。数据库把这些数字连接起来，也保存数字为什么是这样。",
+    "sections": [
+      {
+        "heading": "把对象和事件放进明确的表",
+        "paragraphs": [
+          "示例使用 Python 的 sqlite3 模块，在内存中建立 SQLite 数据库。customers 保存顾客，products 保存当前商品目录，orders 保存订单，order_lines 保存明细。编号负责连接记录，名称只是方便人阅读。这个数据库随连接关闭而消失，不会替读者创建长期保存的店铺。",
+          "同一本笔记本出现在两笔订单中，成交单价可以不同。商品目录里的 current_price_cents 表示当前价格；明细里的 unit_price_cents 记录当时成交价。报表需要后者，否则一次调价可能让历史收入看起来改变。所有金额使用整数“美分”，显示时再格式化为美元。"
+        ]
+      },
+      {
+        "heading": "连接记录，再按顾客汇总",
+        "paragraphs": [
+          "查询从顾客找到订单，再从订单找到明细。JOIN 的连接条件把顾客编号和订单编号对齐，避免把不相关的记录任意拼接。每条明细的金额是 quantity × unit_price_cents；GROUP BY 将同一顾客的明细组织起来，SUM 再计算合计。",
+          "Ana 的 O101 是 2 × 2000 = 4000 美分，O103 是 3 × 500 = 1500 美分，因此合计 5500。Bo 的 O102 是 1 × 1200 = 1200 美分。结果为 USD 55.00、USD 12.00，总额 6700 美分，即 USD 67.00。这是三笔虚构订单的实际计算结果。"
+        ]
+      },
+      {
+        "heading": "约束保护已经讲清楚的规则",
+        "paragraphs": [
+          "外键要求订单引用存在的顾客，明细引用存在的订单和商品。示例显式启用 SQLite 外键检查；数量必须大于零，单价不能为负。这些检查帮助拒绝某些结构上不合规的写入，事务则让一组相关写入一起成功或回滚。",
+          "约束只覆盖被明确写下的条件。这里 ordered_on 是教学用 TEXT 字段，不会自动证明字符串是真实、格式正确的日历日期。从外部导入数据时，日期解析、重复记录、币种和业务口径还需要单独验证与清理。存在一个 CHECK，并不表示所有数据质量问题都已解决。"
+        ]
+      },
+      {
+        "heading": "解释结果，也解释测量边界",
+        "paragraphs": [
+          "这份查询按顾客编号排序，使报表顺序稳定；它使用内连接，所以没有订单的顾客不会出现在结果中。若产品要求同时显示零消费顾客，就要明确改变连接和空值处理方式。SQL 写法既影响执行，也表达报表口径。",
+          "附带脚本可以记录一次查询的本地耗时，但几条记录的结果不能代表生产系统速度。缓存、数据规模、索引、查询形状和运行环境都会影响表现。先核对金额、连接关系与覆盖范围，再讨论速度，才不会把一份很快生成的错误报表当作进步。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "从三笔订单到两个顾客合计",
+      "nodes": [
+        {
+          "label": "顾客",
+          "detail": "C1 Ana；C2 Bo"
+        },
+        {
+          "label": "订单",
+          "detail": "O101、O102、O103"
+        },
+        {
+          "label": "历史明细",
+          "detail": "数量 × 成交单价（美分）"
+        },
+        {
+          "label": "JOIN 与 GROUP BY",
+          "detail": "连接关系，按顾客累加"
+        },
+        {
+          "label": "报表",
+          "detail": "Ana55.00；Bo12.00；总计67.00"
+        }
+      ],
+      "caption": "示例金额单位为 USD；数据库存整数美分。历史报表使用明细成交价，不从当前商品价格重算。",
+      "alt": "Ana 的两笔订单4000和1500美分合计5500，Bo的一笔订单1200美分，总计6700美分。"
+    },
+    "walkthrough": [
+      {
+        "title": "O101 与 O103 归到 Ana",
+        "text": "通过订单中的 customer_id=C1 找到 Ana，再合计 2×2000 与 3×500，得到5500美分。"
+      },
+      {
+        "title": "O102 归到 Bo",
+        "text": "customer_id=C2 对应 Bo，1×1200 得到1200美分。笔记本在另一单卖500美分，不会改变本单成交记录。"
+      },
+      {
+        "title": "格式化报表",
+        "text": "5500显示为 USD55.00，1200显示为 USD12.00；合计6700显示为 USD67.00。计算与展示分开。"
+      },
+      {
+        "title": "解释拒绝写入",
+        "text": "不存在的顾客编号或不允许的数量会被相应约束拒绝。相关写入在事务中失败时回滚，不能把拒绝原因默默换成另一份数据。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "商品现在的售价可以直接拿来计算过去的收入。",
+        "correction": "历史报表应按其定义读取成交快照。当前目录价与明细成交价属于不同事实。"
+      },
+      {
+        "claim": "表里有日期字段，数据库就已经验证了日期。",
+        "correction": "本例日期是 TEXT；字段名称不会自动产生完整的日期或业务校验。"
+      }
+    ],
+    "industry": {
+      "title": "报表是业务口径的可执行表达",
+      "body": "电商、财务运营和数据团队要共同约定“成交金额”是否包括退款、税费、运费和未支付订单。这个小世界省略了这些因素，但展示了实际工作中的同一原则：结果必须能回到原始记录和明确口径。"
+    },
+    "ai": {
+      "title": "AI 生成 SQL 后仍要核对连接与口径",
+      "body": "AI 可以帮助起草查询，却可能误用当前价格、漏掉连接条件或把明细数当成订单数。可追溯的样例数据与预期合计，为检查生成查询提供了直接证据；执行成功本身不证明问题已被正确回答。"
+    },
+    "takeaways": [
+      "把当前目录与历史成交事实分开保存。",
+      "JOIN 对齐相关记录，GROUP BY 与 SUM 形成明确口径的汇总。",
+      "约束、导入校验和报表解释相互补充；小数据计时不能代表生产性能。"
+    ],
+    "glossary": [
+      {
+        "term": "SQLite",
+        "definition": "可嵌入应用的数据库引擎，本例在内存中使用。"
+      },
+      {
+        "term": "JOIN",
+        "definition": "按指定条件把相关表中的记录连接起来。"
+      },
+      {
+        "term": "GROUP BY",
+        "definition": "把拥有相同分组值的记录组织在一起，用于汇总。"
+      },
+      {
+        "term": "聚合",
+        "definition": "对一组记录计算合计等结果。"
+      },
+      {
+        "term": "成交快照",
+        "definition": "为了保留交易含义而记录的当时事实，例如成交单价。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Build a small queryable world",
+    "dek": "Connect three orders into a report without losing the historical price of each purchase.",
+    "scenario": "A fictional shop has two customers and three orders. Ana buys two backpacks at USD20.00 each, then three notebooks at USD5.00 each. Bo buys one notebook at USD12.00. The report should show Ana USD55.00, Bo USD12.00, and a grand total of USD67.00. A database connects these numbers while preserving why they have those values.",
+    "sections": [
+      {
+        "heading": "Give objects and events distinct records",
+        "paragraphs": [
+          "The example uses Python's sqlite3 module to create an in-memory SQLite database. customers describes customers, products holds the current catalog, orders records purchases, and order_lines stores their details. Stable identifiers connect records. This teaching database disappears when its connection closes.",
+          "The same notebook may have different agreed prices in different orders. The catalog's current_price_cents records today's price; an order line's unit_price_cents preserves its historical price. A report of purchases needs the latter. All stored amounts are integer cents, formatted as dollars for display."
+        ]
+      },
+      {
+        "heading": "Join the records, then group the results",
+        "paragraphs": [
+          "The query connects customers to orders and orders to their lines. JOIN conditions match the relevant identifiers rather than combining unrelated rows. Each line contributes quantity × unit_price_cents. GROUP BY gathers a customer's lines, and SUM calculates their total.",
+          "Ana's O101 contributes 2×2000=4000 cents; O103 contributes 3×500=1500. Her total is5500 cents. Bo's O102 contributes1×1200=1200 cents. Formatting produces USD55.00 and USD12.00, with6700 cents, or USD67.00, overall. These are calculated results from the three fictional orders."
+        ]
+      },
+      {
+        "heading": "Constraints enforce the rules actually declared",
+        "paragraphs": [
+          "Foreign keys require an order to reference an existing customer and a line to reference existing orders and products. The example enables SQLite foreign-key enforcement. Quantity must be positive and price nonnegative. A transaction groups related writes so they complete together or roll back.",
+          "These rules do not cover every data-quality problem. ordered_on is a teaching TEXT column, not an automatic calendar-date validator. Importing external data still requires appropriate date parsing, duplicate handling, currency rules, and business definitions. A constraint is evidence of a specific check, not comprehensive cleanliness."
+        ]
+      },
+      {
+        "heading": "Explain the result and the measurement boundary",
+        "paragraphs": [
+          "Ordering by customer identifier stabilizes the report's presentation. Its inner joins omit customers with no matching orders. Showing zero-spend customers would require a deliberate change to joins and empty-value handling. SQL expresses the report's meaning as well as its execution.",
+          "The script can observe one query's local elapsed time. A few rows cannot establish production performance: data size, indexes, caches, query shape, and environment all matter. Checking totals, relationships, and coverage comes before celebrating a fast result."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "Three orders become two customer totals",
+      "nodes": [
+        {
+          "label": "Customers",
+          "detail": "C1 Ana; C2 Bo"
+        },
+        {
+          "label": "Orders",
+          "detail": "O101, O102, O103"
+        },
+        {
+          "label": "Historical lines",
+          "detail": "quantity × agreed cents"
+        },
+        {
+          "label": "JOIN and GROUP BY",
+          "detail": "Connect, then add per customer"
+        },
+        {
+          "label": "Report",
+          "detail": "Ana55.00; Bo12.00; total67.00"
+        }
+      ],
+      "caption": "Amounts are USD; stored values are integer cents. Historical totals use order-line prices, not today's catalog prices.",
+      "alt": "Ana's4000 and1500 cents total5500. Bo's1200 cents brings the grand total to6700 cents."
+    },
+    "walkthrough": [
+      {
+        "title": "Connect Ana's orders",
+        "text": "Orders with customer_id C1 identify Ana. Adding2×2000 and3×500 yields5500 cents."
+      },
+      {
+        "title": "Connect Bo's order",
+        "text": "C2 identifies Bo. His1×1200 line contributes1200 cents; another order's500-cent notebook does not rewrite this price."
+      },
+      {
+        "title": "Format the report",
+        "text": "5500 becomes USD55.00 and1200 becomes USD12.00. The grand total6700 becomes USD67.00. Arithmetic and presentation remain separate."
+      },
+      {
+        "title": "Explain rejected writes",
+        "text": "An unknown customer or disallowed quantity fails its corresponding constraint. A related transaction rolls back rather than silently inventing replacement data."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Today's catalog price can reconstruct past revenue.",
+        "correction": "A historical report must use the facts its definition requires, such as agreed order-line prices."
+      },
+      {
+        "claim": "A date-named column automatically validates calendar dates.",
+        "correction": "This example stores dates as TEXT. A name alone does not supply complete date or business validation."
+      }
+    ],
+    "industry": {
+      "title": "A report makes business definitions executable",
+      "body": "Commerce, finance, and data teams need to agree whether totals include refunds, tax, shipping, or unpaid orders. This small world omits those factors, but preserves a production principle: results should trace back to records and a stated definition."
+    },
+    "ai": {
+      "title": "Generated SQL still needs semantic checks",
+      "body": "AI may draft a query while selecting current prices, omitting a join condition, or confusing line counts with order counts. Known records and expected totals provide concrete evidence for review. Successful execution alone does not establish a correct answer."
+    },
+    "takeaways": [
+      "Keep current catalog facts separate from historical transactions.",
+      "JOIN connects related records; GROUP BY and SUM produce defined summaries.",
+      "Constraints, import validation, and report interpretation complement each other; tiny-data timings do not predict production speed."
+    ],
+    "glossary": [
+      {
+        "term": "SQLite",
+        "definition": "An embeddable database engine, used in memory here."
+      },
+      {
+        "term": "JOIN",
+        "definition": "Combining related records according to specified conditions."
+      },
+      {
+        "term": "GROUP BY",
+        "definition": "Organizing records with matching group values for aggregation."
+      },
+      {
+        "term": "Aggregation",
+        "definition": "Computing a summary such as a sum over records."
+      },
+      {
+        "term": "Historical snapshot",
+        "definition": "Facts preserved to retain an event's original meaning, such as an agreed price."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "conversational-data"
+  ]
+}

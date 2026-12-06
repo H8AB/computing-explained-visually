@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把三张订单连接成一份报表，同时保留每笔成交自己的历史价格。"><meta name="color-scheme" content="light"><title>建立一个可查询的小世界 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css"><link rel="alternate" hreflang="en" href="../../../en/lessons/21-a-small-queryable-world/index.html"><meta property="og:title" content="建立一个可查询的小世界"><meta property="og:description" content="把三张订单连接成一份报表，同时保留每笔成交自己的历史价格。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/01.png"><script defer src="../../../assets/site.js"></script></head><body data-lang="zh" data-lesson="21"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">AI 观察</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/21-a-small-queryable-world/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/21-a-small-queryable-world/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 2 期 / 21 · T07-L3</p><h1>建立一个可查询的小世界</h1><p class="metadata prerequisite-links">相关前置阅读: <a href="../../../zh/lessons/20-fast-queries-correct-records/index.html">20 · 为什么查得快，还不能记错账</a> · <a href="../../../zh/lessons/06-programming-building-blocks/index.html">06 · 程序的五块积木</a></p></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/21.png" data-open-poster><img src="../../../posters/zh/21.png" alt="Ana 的两笔订单4000和1500美分合计5500，Bo的一笔订单1200美分，总计6700美分。" width="1024" height="1536" fetchpriority="high"></a><figcaption>核心内容请从图中阅读；详细解释与来源可在下方展开。图中价格与场景为教学示例。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大查看图文</button><a href="../../../posters/zh/21.png" download="21-zh.png">下载图文 PNG</a></div><aside class="current-lens"><p class="eyebrow">当下连接</p><p class="metadata"><a href="https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud">Google Cloud · product announcement</a> · 2026-12-02</p><p>无论查询由人还是 AI 生成，标识符、历史值、分组口径与访问规则仍决定答案的含义，生成的查询仍需语义核对。</p><a href="#notes" data-open-notes>展开证据与适用边界</a></aside><details id="notes" class="supporting-notes"><summary>补充说明、完整示例、术语与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-06 · 下次复核 2027-06-06</p><p>一家虚构小店有两位顾客和三张订单。Ana 买了两个单价 USD 20.00 的背包，后来又买了三本单价 USD 5.00 的笔记本；Bo 买了一本 USD 12.00 的笔记本。报表应该显示 Ana USD 55.00、Bo USD 12.00，合计 USD 67.00。数据库把这些数字连接起来，也保存数字为什么是这样。</p><section class="reading-section" id="section-0"><h2>把对象和事件放进明确的表</h2><p>示例使用 Python 的 sqlite3 模块，在内存中建立 SQLite 数据库。customers 保存顾客，products 保存当前商品目录，orders 保存订单，order_lines 保存明细。编号负责连接记录，名称只是方便人阅读。这个数据库随连接关闭而消失，不会替读者创建长期保存的店铺。</p><p>同一本笔记本出现在两笔订单中，成交单价可以不同。商品目录里的 current_price_cents 表示当前价格；明细里的 unit_price_cents 记录当时成交价。报表需要后者，否则一次调价可能让历史收入看起来改变。所有金额使用整数“美分”，显示时再格式化为美元。</p></section><section class="reading-section" id="section-1"><h2>连接记录，再按顾客汇总</h2><p>查询从顾客找到订单，再从订单找到明细。JOIN 的连接条件把顾客编号和订单编号对齐，避免把不相关的记录任意拼接。每条明细的金额是 quantity × unit_price_cents；GROUP BY 将同一顾客的明细组织起来，SUM 再计算合计。</p><p>Ana 的 O101 是 2 × 2000 = 4000 美分，O103 是 3 × 500 = 1500 美分，因此合计 5500。Bo 的 O102 是 1 × 1200 = 1200 美分。结果为 USD 55.00、USD 12.00，总额 6700 美分，即 USD 67.00。这是三笔虚构订单的实际计算结果。</p></section><section class="reading-section" id="section-2"><h2>约束保护已经讲清楚的规则</h2><p>外键要求订单引用存在的顾客，明细引用存在的订单和商品。示例显式启用 SQLite 外键检查；数量必须大于零，单价不能为负。这些检查帮助拒绝某些结构上不合规的写入，事务则让一组相关写入一起成功或回滚。</p><p>约束只覆盖被明确写下的条件。这里 ordered_on 是教学用 TEXT 字段，不会自动证明字符串是真实、格式正确的日历日期。从外部导入数据时，日期解析、重复记录、币种和业务口径还需要单独验证与清理。存在一个 CHECK，并不表示所有数据质量问题都已解决。</p></section><section class="reading-section" id="section-3"><h2>解释结果，也解释测量边界</h2><p>这份查询按顾客编号排序，使报表顺序稳定；它使用内连接，所以没有订单的顾客不会出现在结果中。若产品要求同时显示零消费顾客，就要明确改变连接和空值处理方式。SQL 写法既影响执行，也表达报表口径。</p><p>附带脚本可以记录一次查询的本地耗时，但几条记录的结果不能代表生产系统速度。缓存、数据规模、索引、查询形状和运行环境都会影响表现。先核对金额、连接关系与覆盖范围，再讨论速度，才不会把一份很快生成的错误报表当作进步。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>O101 与 O103 归到 Ana</h3><p>通过订单中的 customer_id=C1 找到 Ana，再合计 2×2000 与 3×500，得到5500美分。</p></div><div class="worked-step"><h3>O102 归到 Bo</h3><p>customer_id=C2 对应 Bo，1×1200 得到1200美分。笔记本在另一单卖500美分，不会改变本单成交记录。</p></div><div class="worked-step"><h3>格式化报表</h3><p>5500显示为 USD55.00，1200显示为 USD12.00；合计6700显示为 USD67.00。计算与展示分开。</p></div><div class="worked-step"><h3>解释拒绝写入</h3><p>不存在的顾客编号或不允许的数量会被相应约束拒绝。相关写入在事务中失败时回滚，不能把拒绝原因默默换成另一份数据。</p></div></section><section class="reading-section"><h2>两个需要分清的概念</h2><div class="distinction"><h3>商品现在的售价可以直接拿来计算过去的收入。</h3><p>历史报表应按其定义读取成交快照。当前目录价与明细成交价属于不同事实。</p></div><div class="distinction"><h3>表里有日期字段，数据库就已经验证了日期。</h3><p>本例日期是 TEXT；字段名称不会自动产生完整的日期或业务校验。</p></div></section><section class="reality"><div><p class="eyebrow">回到现实世界</p><h2>报表是业务口径的可执行表达</h2><p>电商、财务运营和数据团队要共同约定“成交金额”是否包括退款、税费、运费和未支付订单。这个小世界省略了这些因素，但展示了实际工作中的同一原则：结果必须能回到原始记录和明确口径。</p></div><div><p class="eyebrow">与 AI 的连接</p><h2>AI 生成 SQL 后仍要核对连接与口径</h2><p>AI 可以帮助起草查询，却可能误用当前价格、漏掉连接条件或把明细数当成订单数。可追溯的样例数据与预期合计，为检查生成查询提供了直接证据；执行成功本身不证明问题已被正确回答。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>把当前目录与历史成交事实分开保存。</li><li>JOIN 对齐相关记录，GROUP BY 与 SUM 形成明确口径的汇总。</li><li>约束、导入校验和报表解释相互补充；小数据计时不能代表生产性能。</li></ul></section><section class="reading-section"><h2>放回语境的术语</h2><dl class="glossary"><div><dt>SQLite</dt><dd>可嵌入应用的数据库引擎，本例在内存中使用。</dd></div><div><dt>JOIN</dt><dd>按指定条件把相关表中的记录连接起来。</dd></div><div><dt>GROUP BY</dt><dd>把拥有相同分组值的记录组织在一起，用于汇总。</dd></div><div><dt>聚合</dt><dd>对一组记录计算合计等结果。</dd></div><div><dt>成交快照</dt><dd>为了保留交易含义而记录的当时事实，例如成交单价。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.sqlite.org/lang_select.html">SQLite — SELECT</a><p>JOIN combines related input rows; GROUP BY and aggregate expressions produce customer-level results.</p><span>来源核对 2026-12-06</span></li><li><a href="https://www.sqlite.org/lang_createtable.html">SQLite — CREATE TABLE</a><p>Primary keys, NOT NULL and CHECK constraints describe enforceable structural rules, not complete business validation.</p><span>来源核对 2026-12-06</span></li><li><a href="https://www.sqlite.org/foreignkeys.html">SQLite — Foreign Key Support</a><p>Foreign keys constrain references; SQLite applications must enable enforcement when relying on it.</p><span>来源核对 2026-12-06</span></li><li><a href="https://docs.python.org/3/library/sqlite3.html">Python standard library — sqlite3</a><p>An embedded SQLite database can be accessed through Python, including an in-memory connection and parameterized inserts.</p><span>来源核对 2026-12-06</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与已核对输出</h2><pre><code>Ana: USD 55.00
+Bo: USD 12.00
+TOTAL: USD 67.00</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;A complete SQLite example; synthetic data, in memory, standard library only.&quot;&quot;&quot;
+from pathlib import Path
+import json
+import sqlite3
+import sys
+from time import perf_counter_ns
+
+HERE = Path(__file__).parent
+CUSTOMER_TOTALS = &quot;&quot;&quot;
+SELECT c.id, c.name, SUM(l.quantity * l.unit_price_cents) AS total_cents
+FROM customers AS c
+JOIN orders AS o ON o.customer_id = c.id
+JOIN order_lines AS l ON l.order_id = o.id
+GROUP BY c.id, c.name
+ORDER BY c.id
+&quot;&quot;&quot;
+
+
+def create_database():
+    db = sqlite3.connect(&quot;:memory:&quot;)
+    db.executescript((HERE / &quot;schema.sql&quot;).read_text())
+    with db:
+        db.executemany(&quot;INSERT INTO customers VALUES (?,?)&quot;, [(&quot;C1&quot;, &quot;Ana&quot;), (&quot;C2&quot;, &quot;Bo&quot;)])
+        db.executemany(&quot;INSERT INTO products VALUES (?,?,?)&quot;, [
+            (&quot;P1&quot;, &quot;backpack&quot;, 4999), (&quot;P2&quot;, &quot;notebook&quot;, 1200)])
+        db.executemany(&quot;INSERT INTO orders VALUES (?,?,?)&quot;, [
+            (&quot;O101&quot;, &quot;C1&quot;, &quot;2026-12-01&quot;), (&quot;O102&quot;, &quot;C2&quot;, &quot;2026-12-02&quot;),
+            (&quot;O103&quot;, &quot;C1&quot;, &quot;2026-12-03&quot;)])
+        db.executemany(&quot;INSERT INTO order_lines VALUES (?,?,?,?)&quot;, [
+            (&quot;O101&quot;, &quot;P1&quot;, 2, 2000), (&quot;O102&quot;, &quot;P2&quot;, 1, 1200),
+            (&quot;O103&quot;, &quot;P2&quot;, 3, 500)])
+    return db
+
+
+def report(db):
+    return [{&quot;customer_id&quot;: row[0], &quot;name&quot;: row[1], &quot;total_cents&quot;: row[2]}
+            for row in db.execute(CUSTOMER_TOTALS)]
+
+
+def usd(cents):
+    return f&quot;USD {cents // 100}.{cents % 100:02d}&quot;
+
+
+def main():
+    db = create_database()
+    try:
+        start = perf_counter_ns()
+        rows = report(db)
+        elapsed = perf_counter_ns() - start
+        for row in rows:
+            print(f&quot;{row[&#x27;name&#x27;]}: {usd(row[&#x27;total_cents&#x27;])}&quot;)
+        print(&quot;TOTAL: &quot; + usd(sum(row[&quot;total_cents&quot;] for row in rows)))
+        # Available to an observer, not presented as a portable speed benchmark.
+        if &quot;--timing&quot; in sys.argv:
+            print(json.dumps({&quot;sqlite_version&quot;: sqlite3.sqlite_version,
+                              &quot;one_query_elapsed_ns&quot;: elapsed,
+                              &quot;note&quot;: &quot;Local observation; tiny synthetic dataset.&quot;}))
+    finally:
+        db.close()
+
+
+if __name__ == &quot;__main__&quot;: main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/order-store">GitHub 源码</a></p></section><section class="reading-section" id="current-context"><h2>基础知识与当下产业的连接</h2><article class="radar-note"><p class="eyebrow">2026-12-02 · 数据与 AI</p><h3>可以用自然语言提问，仍要理解数据含义</h3><p>Google Cloud 宣布把对话式分析扩展到 Bigtable 与 Firestore。这说明一种产品发展方向；这两类非关系服务不等同于课程中的 SQLite 关系模型。</p><p><b>项目推论与课程联系：</b>无论查询由人还是 AI 生成，标识符、历史值、分组口径与访问规则仍决定答案的含义，生成的查询仍需语义核对。</p><p class="metadata">厂商产品发布，不是独立准确率证据；数据库模型与产品可用范围不同。</p><a href="https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud">Google Cloud · product announcement</a><p class="metadata"><a href="../../../zh/lessons/19-tables-relationships-and-queries/index.html">19</a> · <a href="../../../zh/lessons/20-fast-queries-correct-records/index.html">20</a> · <a href="../../../zh/lessons/21-a-small-queryable-world/index.html">21</a> · 来源核对 2026-12-06 · 下次复核 2027-01-06</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/20-fast-queries-correct-records/index.html"><span>上一课</span><strong>为什么查得快，还不能记错账</strong></a><a href="../../../zh/lessons/22-observing-a-service-failure/index.html"><span>下一课</span><strong>观察一次服务失败</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/21.png" alt="Ana 的两笔订单4000和1500美分合计5500，Bo的一笔订单1200美分，总计6700美分。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.2.0 · 2026-12-06</span></footer></body></html>

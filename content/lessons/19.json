@@ -1,0 +1,293 @@
+{
+  "id": "19",
+  "slug": "tables-relationships-and-queries",
+  "track": "T07",
+  "level": "L1",
+  "prerequisites": [
+    "09"
+  ],
+  "unit_id": "T07-L1",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "minutes": 11,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SQLite: SELECT",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "supports": "Filtering, join processing, grouping, aggregation and ordering.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "SQLite: Foreign Key Support",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "supports": "Foreign-key relationships and explicit connection-level enforcement.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "SQLite: CREATE TABLE",
+      "url": "https://www.sqlite.org/lang_createtable.html",
+      "supports": "Columns, primary keys and declared constraints.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "表、关系和查询",
+    "dek": "把客户、订单和商品分别记录，再沿明确的关系组合出想知道的结果。",
+    "scenario": "商店想知道 Ana 和 Bo 各买了多少钱。Ana 的 o101 订单是 2×2000 分，o103 是 3×500 分；Bo 的 o102 是 1×1200 分。金额统一采用美元分。答案应当是 Ana 5500 分、Bo 1200 分，总计 6700 分，也就是 67.00 美元。",
+    "sections": [
+      {
+        "heading": "表让同类记录有共同结构",
+        "paragraphs": [
+          "客户表记录客户编号与姓名，订单表记录订单编号和客户编号，商品表记录当前商品资料，订单明细记录订单、商品、数量与成交单价。表中的一行描述一条记录，一列表达一种字段含义。",
+          "这样的结构需要先设计：金额用什么单位，数量是否允许为零，哪些字段不能为空，订单保存哪一刻的地址。图片、备注等非结构化内容也可以与结构化记录关联；不能因为某段内容是文本，就认为它没有需要定义的意义。"
+        ]
+      },
+      {
+        "heading": "主键指认，外键关联",
+        "paragraphs": [
+          "主键用于唯一指认表内记录；外键把一条记录与另一条记录连接起来。订单的 customer_id 指向客户，明细的 order_id 与 product_id 指向订单和商品。姓名会重复，稳定编号更适合建立联系。",
+          "声明字段还不够，约束必须在运行环境里确实生效。例如 SQLite 的外键检查需要按连接正确启用。外键检查可以拒绝不存在的引用，但不会自动判断送货地址是否合理，或商品名称是否符合真实世界。"
+        ]
+      },
+      {
+        "heading": "查询把关系变成一个具体答案",
+        "paragraphs": [
+          "SQL 描述希望得到什么结果。筛选选出需要的行，连接按指定条件组合相关记录，分组把同一客户的多行明细合成一组，汇总再计算每组金额。排序决定显示顺序，不应靠偶然的返回顺序猜测规则。",
+          "连接有可能把一条订单展开为多条明细，所以“数行数”与“数订单”并不相同。要统计消费金额，本例累计数量乘成交单价，而不是把当前商品价格拿来重算过去的购买。查询完全执行成功，也可能回答了错误的问题。",
+          "查询条件也应明确保留哪些记录：例如没有订单的客户，是否仍应以零金额出现在报表里。这取决于连接和聚合的约定，不能靠界面自动猜出。"
+        ]
+      },
+      {
+        "heading": "沿着样例数字检查含义",
+        "paragraphs": [
+          "Ana 的两笔订单分别得到 4000 分与 1500 分，合为 5500 分；Bo 得到 1200 分。按客户分组后的两行相加是 6700 分。这里没有退款、税费、运费或多币种，范围之外的规则需要另外定义。",
+          "如果商品今天涨价，明细中已保存的成交单价仍保持原值。若错误连接让同一条明细重复出现，汇总就会变大。可靠的查询需要同时对齐记录关系、金额单位和统计口径，而不仅是写出一条没有语法错误的语句。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "从四类记录走向客户消费汇总",
+      "nodes": [
+        {
+          "label": "客户",
+          "detail": "客户编号与姓名"
+        },
+        {
+          "label": "订单",
+          "detail": "订单编号与客户编号"
+        },
+        {
+          "label": "订单明细",
+          "detail": "订单、商品、数量、成交价"
+        },
+        {
+          "label": "商品",
+          "detail": "当前商品资料"
+        },
+        {
+          "label": "连接与分组",
+          "detail": "关联记录，按客户汇总"
+        },
+        {
+          "label": "结果",
+          "detail": "Ana 5500 分；Bo 1200 分"
+        }
+      ],
+      "caption": "金额为教学用美元分；使用历史成交单价，三笔订单总额为 6700 分（USD 67.00）。",
+      "alt": "客户关联订单，订单明细关联订单和商品，再按客户对数量乘成交单价求和，得到 Ana5500分与Bo1200分。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定事实与单位",
+        "text": "o101 属于 Ana：2×2000＝4000 分；o103 属于 Ana：3×500＝1500 分；o102 属于 Bo：1×1200＝1200 分。"
+      },
+      {
+        "title": "按关系连接",
+        "text": "通过订单编号将明细连到订单，再通过客户编号找到客户，保留每条明细的历史单价。"
+      },
+      {
+        "title": "按客户汇总",
+        "text": "Ana：4000＋1500＝5500 分；Bo：1200 分。两组共 6700 分，即 USD 67.00。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "商品当前价格就是旧订单该用的价格。",
+        "correction": "本例需要使用订单明细保存的成交价；当前商品资料描述另一时刻的事实。"
+      },
+      {
+        "claim": "连接之后有三行，就代表三张订单。",
+        "correction": "明细会展开订单；必须按问题选择统计行、去重订单或金额。"
+      }
+    ],
+    "industry": {
+      "title": "指标口径是数据工作的共同语言",
+      "body": "财务、运营和产品团队会反复使用相同记录回答不同问题。客户消费、销售额和收入未必采用相同定义。关系和查询把数据组织起来，清楚的业务口径使不同报表能够解释和比较。"
+    },
+    "ai": {
+      "title": "自然语言查询仍然需要准确的数据关系",
+      "body": "AI 可以帮助生成 SQL，但不能从字段名字自动推断所有业务含义。它可能错误连接、漏掉权限或用当前价格计算历史订单。可读的数据模型、明确单位和可核对样例，是审查生成查询的重要依据。"
+    },
+    "takeaways": [
+      "表组织同类事实，键明确指认和关联。",
+      "连接、筛选与分组把记录组合为具体问题的答案。",
+      "正确汇总依赖关系、单位和历史含义一起对齐。"
+    ],
+    "glossary": [
+      {
+        "term": "主键",
+        "definition": "用于唯一指认表中记录的字段或字段组合。"
+      },
+      {
+        "term": "外键",
+        "definition": "引用相关记录，并可用于执行引用约束的字段。"
+      },
+      {
+        "term": "连接 · JOIN",
+        "definition": "按照指定关系组合来自不同记录集的行。"
+      },
+      {
+        "term": "分组 · GROUP BY",
+        "definition": "把具有相同分组键的行组织起来以便汇总。"
+      },
+      {
+        "term": "聚合",
+        "definition": "对多行数据计算总和、计数等汇总结果。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Tables, relationships, and queries",
+    "dek": "Record customers, orders, and products separately, then combine them through explicit relationships.",
+    "scenario": "A shop wants each customer’s spending. Ana has order o101, 2 × 2000 cents, and o103, 3 × 500 cents. Bo has o102, 1 × 1200 cents. All values are USD cents. The expected customer totals are 5500 and 1200: together 6700 cents, or USD 67.00.",
+    "sections": [
+      {
+        "heading": "Tables give similar records a shared structure",
+        "paragraphs": [
+          "A customer table stores identifiers and names. Orders identify a purchase and its customer. Products describe current merchandise. Order lines record an order, product, quantity, and agreed unit price. A row is a record; columns describe fields.",
+          "The design must specify units, allowed quantities, missing values, and which historical address an order preserves. Images and free-form notes can be associated with structured records too. Unstructured content still needs a defined meaning and a relationship to the business."
+        ]
+      },
+      {
+        "heading": "Primary keys identify; foreign keys connect",
+        "paragraphs": [
+          "A primary key uniquely identifies a record in its table. A foreign key references a related record. An order’s customer_id links to a customer, while order-line fields reference the order and product. Stable identifiers work better than names that can repeat or change.",
+          "Constraints must actually be enforced in the runtime configuration. SQLite foreign-key checks, for example, need to be enabled correctly for the connection. They can reject a missing reference without deciding whether a real-world address or product description is sensible."
+        ]
+      },
+      {
+        "heading": "Queries turn relationships into answers",
+        "paragraphs": [
+          "SQL describes a desired result. Filtering selects rows, joins combine related records using stated conditions, and grouping collects one customer’s lines for aggregation. An explicit sort determines presentation order.",
+          "A join may expand one order into several line rows. Counting rows and counting orders then answer different questions. Spending here is quantity multiplied by the historical agreed unit price, not today’s product price. A query can execute successfully while answering the wrong business question.",
+          "A report must also decide whether customers with no orders should appear with a zero amount. Join and aggregation choices implement that definition; the interface cannot infer it automatically."
+        ]
+      },
+      {
+        "heading": "Trace the numbers and their meaning",
+        "paragraphs": [
+          "Ana’s two orders contribute 4000 and 1500 cents, totaling 5500. Bo contributes 1200. Their grouped results sum to 6700 cents. This model excludes refunds, tax, delivery charges, and currency conversion.",
+          "A product price change leaves the stored historical line price unchanged. An incorrect join can duplicate a line and inflate the total. Reliable queries therefore align relationships, units, and metric definitions, rather than merely satisfying SQL syntax."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "Four record types become a spending report",
+      "nodes": [
+        {
+          "label": "Customer",
+          "detail": "Customer ID and name"
+        },
+        {
+          "label": "Order",
+          "detail": "Order ID and customer ID"
+        },
+        {
+          "label": "Order line",
+          "detail": "Order, product, quantity, agreed price"
+        },
+        {
+          "label": "Product",
+          "detail": "Current product information"
+        },
+        {
+          "label": "Join and group",
+          "detail": "Connect and aggregate by customer"
+        },
+        {
+          "label": "Result",
+          "detail": "Ana 5500¢; Bo 1200¢"
+        }
+      ],
+      "caption": "Teaching values in USD cents. Three orders total 6700 cents, or USD 67.00, using historical line prices.",
+      "alt": "Customer, order, order-line, and product records connect by keys; grouping quantity times agreed price gives Ana5500 and Bo1200 USD cents."
+    },
+    "walkthrough": [
+      {
+        "title": "Define facts and units",
+        "text": "Ana’s o101 is 2×2000=4000 cents, o103 is 3×500=1500, and Bo’s o102 is 1×1200=1200."
+      },
+      {
+        "title": "Join through the declared relationships",
+        "text": "Connect each line to its order, then to its customer, retaining the historical unit price."
+      },
+      {
+        "title": "Aggregate by customer",
+        "text": "Ana: 4000+1500=5500 cents. Bo:1200. Combined:6700 cents, or USD 67.00."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Today’s product price belongs in every historical order total.",
+        "correction": "This report uses the agreed price saved in each order line."
+      },
+      {
+        "claim": "Three joined rows necessarily mean three orders.",
+        "correction": "Order lines can expand an order. Count rows, distinct orders, or amounts according to the question."
+      }
+    ],
+    "industry": {
+      "title": "Metrics are a shared data language",
+      "body": "Finance, operations, and product teams reuse records for different questions. Spending, sales, and revenue may follow different definitions. Relationships organize the facts; explicit definitions make reports interpretable."
+    },
+    "ai": {
+      "title": "Natural-language queries still need a data model",
+      "body": "AI-generated SQL can join the wrong records, miss access restrictions, or apply today’s prices to old orders. Clear models, units, and checkable examples help people review its behavior."
+    },
+    "takeaways": [
+      "Tables organize facts; keys identify and connect records.",
+      "Filtering, joining, and grouping construct an answer to a specific question.",
+      "Reliable totals align relationships, units, and historical meaning."
+    ],
+    "glossary": [
+      {
+        "term": "Primary key",
+        "definition": "A field or field combination uniquely identifying a record."
+      },
+      {
+        "term": "Foreign key",
+        "definition": "A reference to a related record, usable to enforce referential constraints."
+      },
+      {
+        "term": "JOIN",
+        "definition": "Combining record sets according to a specified relationship."
+      },
+      {
+        "term": "GROUP BY",
+        "definition": "Collecting rows with the same grouping key for aggregation."
+      },
+      {
+        "term": "Aggregation",
+        "definition": "Computing summaries such as sums or counts across rows."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "conversational-data"
+  ]
+}

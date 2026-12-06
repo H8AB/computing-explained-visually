@@ -1,0 +1,13 @@
+Use case: text-localization. Input image is the final English lesson15 poster. Preserve portrait1024×1536 layout, fully illustrated collaborative workshop, all role activities, cyclic feedback arrows, phone and correct technical meanings. Translate all explanatory text into clear Simplified Chinese. Code/version strings and O15 may remain literal, but no English sentences or English role labels remain. Exact ORIGINAL main title: "一个小功能为什么需要一群人". Subtitle: "以订单发货状态为例，看看背后的不同责任。"
+Six role labels: "1 需求", "2 设计", "3 实现", "4 验证", "5 交付", "6 运营".
+Speech/request: "只能查看自己的订单"; notebook questions "谁能查看订单？" and "已发货具体指什么？".
+Design sketch labels "正常状态","加载中","错误"; "反馈清楚". Error example "暂时无法更新，请重试".
+Developer labels "界面","服务接口","订单记录"; "连接各部分".
+Central phone "订单 O15", "已发货", "更新于10:30". Key caution "已发货 ≠ 已送达". Timeout caution "超时时提示更新失败，不猜测状态。"
+Verification labels "正常订单","拒绝访问","服务超时"; "检查关键行为".
+Release package keeps "v1.3.0"; service label "已部署服务"; rollback "回退"; "识别版本，支持回退".
+Operate labels "观察使用与反馈，发现问题并改进"; feedback loops to需求.
+Person holding role badges: Chinese rolesonly and caption "一个人可以兼任多种角色。"
+Bottom takeaway "代码只是交付有用、可靠功能的一部分。"
+Footer "职责可以交叠与迭代，人数取决于具体情况。"
+Preserve distinction shippednotdelivered, timeoutexample and flexible staffing. Noquizzes.

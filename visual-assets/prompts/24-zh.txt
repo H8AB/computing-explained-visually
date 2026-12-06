@@ -1,0 +1,24 @@
+Use case:text-localization. Edit the suppliedfinal English fruit-supervisedlearningposter into SimplifiedChinese. Preserveportrait2:3,fruitshapes/colors,photocards,BEFOREtraining3waysplit,trainingloop,validationselection,heldouttestsealeduntilselectedmodel,finalevaluation,andnewgreenappleprediction. Keepallarrowscorrectandnoreportedaccuracy. Change explanatorytexttohighlylegibleSimplifiedChinese, retainingmodelparameterlettersαβγ.
+Exacttitle "机器“学习”了什么"
+Subtitle "从有标签样本中学习，再看新情况。"
+"Labeledexamples(dataset)"->"有标签样本（数据集）"
+"Features:shape,color,mass"->"特征：形状、颜色、质量"
+"Label:apple"->"标签：苹果"
+Allfruitcategorylabelsapple->"苹果",pear->"梨".
+"Coverageandlabelsshapewhatislearned"->"数据覆盖与标签，会影响学到什么。"
+"Splitthedata(beforetraining)"->"先划分数据，再开始训练"
+"TRAINING"->"训练集";"Learnfromexamples(fitthemodel)"->"从样本学习，调整模型参数".
+"VALIDATION"->"验证集";"Checkcandidatesandchoosesettings"->"比较候选模型，选择设置".
+"HELD-OUTTEST"->"封存测试集";"Keepunseenuntilamodelischosen"->"模型选择结束后，再用于最终评估".
+"Notuningontestlabels"->"测试标签不参与调参".
+"Fitparameters"->"调整参数";"Model(fitting)"->"模型（训练中）".
+Trainingloop"Prediction"->"预测","Loss"->"损失","Parameterupdate"->"参数更新".
+"Comparemodel/settings"->"比较模型与设置";"Selectamodelandsettings"->"选择模型与设置".
+"Selectedmodel(withchosensettings)"->"选定模型（设置已确定）".
+"Finalevaluation"->"最终评估".
+Newfruitmodel "选定模型";prediction"苹果？";"Humancheck(reallabel)"->"人工核对（实际标签）".
+"Newconditionscanrevealfailures"->"新情况可能暴露失败。"
+"Same-sourceduplicatescanleakanswers"->"同源重复样本可能泄漏答案。"
+Bottomtakeaway "训练表现好，不等于能够泛化。"
+Fineprint "流程示意 · 未测量准确率 · 测试不参与调优 · 图中数量不是推荐比例。"
+Thefigureteachesrolesnotmeasuredmodelperformance. Maintain testonlyintofinalevaluation,notparameterupdates. Neverinventpercentageoraccuracy. Do notaltercompositionoraddexercises.

@@ -1,0 +1,27 @@
+Use case: text-localization. Edit the English lesson17 image into its FINAL Simplified Chinese edition, portrait1024×1536. Preserve all people, streets, illustrated DNS/service scenes, URL structure, arrows, ports, IP, meaning, colors and typography hierarchy. Translate reader-facing English to concise readable Chinese. Keep https, DNS, IP, TLS, HTTP/3, QUIC, TCP, URLs and addresses exactly. Never send /orders/101 into DNS or change192.0.2.10 to a real IP.
+Title "互联网的地址与规则"
+Subtitle "一个网址，多种不同的职责。"
+"https — scheme"→"https — 方案"
+"shop.example — host"→"shop.example — 主机名"
+"/orders/101 — path"→"/orders/101 — 路径"
+"Only the host name goes to DNS."→"只有主机名参与 DNS 地址查询。"
+"The path /orders/101 does not go to DNS."→"路径 /orders/101 不交给 DNS 查询。"
+"DNS: shop.example → 192.0.2.10" stays exact.
+"IP: network destination"→"IP：网络投递目标"
+"Port443: HTTPS default"→"端口443：HTTPS 默认端口"
+"Domain Name System"→"域名系统"
+"Lookup shop.example"→"查询 shop.example"
+"Online Shop Service"→"商店在线服务"
+"Logical service port443"→"逻辑服务端口443"
+"Path: application resource"→"路径：应用资源"
+"Order Handling (/orders/...)"→"订单处理（/orders/...）"
+"TLS protects the connection"→"TLS 保护连接"
+"Access still needs authorization"→"访问仍需授权"
+"Order details (returned data)"→"订单详情（返回数据）"
+Lower steps:
+"Resolve shop.example"→"解析 shop.example"
+"Contact the service, normally port443"→"连接服务，通常使用端口443"
+"Request /orders/101"→"请求 /orders/101"
+Bottom takeaway "主机名找到服务，路径标识资源。"
+Footer "域名与 IP 仅供文档示例。HTTP/3 使用 QUIC，并非所有 HTTP 都使用 TCP。"
+Preserve all numerical values and arrow directions. No exercises, new claims or watermark.

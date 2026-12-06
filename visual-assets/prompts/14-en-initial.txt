@@ -1,0 +1,15 @@
+Use case: scientific-educational, style-transfer. Create a FINAL standalone integrated text-and-illustration educational poster, portrait2:3,1024×1536.
+Input image1 is STYLE REFERENCE ONLY: polished illustrated science-magazine realism, white paper background, navy headings, cobalt/teal/amber accents, natural people and meaningful physical mechanisms. Completely replace its subject and all words. Do not reuse the server/backpack scene.
+Illustration and visual mechanisms occupy at least two thirds of the page. Use a coherent scene with useful causality and readable concise labels integrated into objects. Include a worked example and a short takeaway. No wall of rectangular text cards, no decorative dashboard, no long prose columns, no tests/assignments for readers, no brands/watermarks or performance rankings. Exact numbers, labels, arrows and scope notes matter more than decoration. English text only except literal code strings.
+Lesson14,T03-L1: choosing data containers. Headline "Which container fits the work?" Subtitle "Choose the operations, then the organization."
+Create ONE rich data-workshop scene, not a grid of textboxes: a shop's order record moves among miniature physical structures on a workbench, with six integrated structural demonstrations of DISTINCT concepts. Use illustrated shelves, connected nodes, stack/queue mechanisms, key tags, a rooted branch and a road map.
+Group1 "ARRAY / LINKED LIST": show an array as three indexed adjacent slots0,1,2 containingA,B,C, and a linked list as three separated nodesA→B→C. Short labels "Index a position" and "Follow links". Not one is universally faster.
+Group2 "STACK • LIFO": after pushesA,B,C, show bottomA,middleB,topC; outgoing arrow takesC from TOP. Exact caption "Last in, first out: C leaves first". A ghostC can indicate the departing object, not two simultaneously storedCs.
+Group3 "QUEUE • FIFO": itemsA,B,C arrived in that order; exit at frontA, incoming end behindC. Exact caption "First in, first out: A leaves first". Arrows must not reverse FIFO.
+Group4 "MAP / HASH TABLE": key tag "O15" finds value "shipped". Tiny collision illustration of two different keys mapping to one bucket. Caption "Key → value"; caution "Hash lookup is not always one step".
+Group5 "TREE": rooted hierarchy Shop→Products and Orders; each child only oneparent; NOcycles. Caption "Hierarchy".
+Group6 "GRAPH": locationsA,B,C linked in a TRIANGLE with a visible cycle. Caption "General connections".
+Small shared note: "Stacks and queues can use arrays or linked lists."
+Bottom takeaway "The right structure matches access, order and update needs."
+Footer "Conceptual structures, not a physical-memory layout."
+Critical: include array,linkedlist,stack,queue,map/hash,tree,graph ALL7plannedstructures; sevenstructures grouped6demonstrations. Do not equate array with linkedlist or hashlookup with unconditionalO(1).

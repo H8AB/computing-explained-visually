@@ -1,0 +1,45 @@
+"""Enforce the retained curriculum and permanent editorial requirements."""
+from pathlib import Path
+from datetime import date
+import json
+
+ROOT=Path(__file__).resolve().parents[1]
+def read(path):return json.loads((ROOT/path).read_text())
+plan=read('curriculum/plan.json');seasons=read('curriculum/seasons.json')
+units={u['id']:u for t in plan['directions'] for u in t['units']}
+assert len(plan['directions'])==12 and len(units)==72
+lessons=[read(str(p.relative_to(ROOT))) for p in sorted((ROOT/'content/lessons').glob('*.json'))]
+by_id={l['id']:l for l in lessons}
+allocated=[i for season in seasons['seasons'] for i in season['lesson_ids']]
+assert len(allocated)==len(set(allocated)) and set(allocated)==set(by_id)
+unit_to_lesson={l['track']+'-'+l['level']:l['id'] for l in lessons}
+assert len(unit_to_lesson)==len(lessons),'Original units must not be duplicated.'
+for season in seasons['seasons']:
+    for i in season['lesson_ids']:
+        l=by_id[i];uid=l['track']+'-'+l['level'];assert uid in units
+        assert all(p in unit_to_lesson for p in units[uid]['prerequisites']),uid
+        expected=[unit_to_lesson[p] for p in units[uid]['prerequisites']]
+        assert all(int(p)<int(i) for p in expected),(i,expected)
+        if season['id']>1:
+            assert l['season']==season['id'] and l['unit_id']==uid
+            assert l['zh']['title']==units[uid]['title'],(i,'Original title changed')
+            assert l['prerequisites']==expected,(i,'Original prerequisites changed')
+    if season['id']>1:
+        context=read(season['current_context_path']);ids=set(season['lesson_ids'])
+        evidence={n['id']:n for n in context['notes']}
+        assert date.fromisoformat(context['verified_at'])<=date.fromisoformat(seasons['released_at'])
+        assert date.fromisoformat(context['review_due_at'])>date.fromisoformat(context['verified_at'])
+        for n in evidence.values():
+            assert n['url'].startswith('https://') and n['source'] and n['lesson_ids']
+            assert set(n['lesson_ids'])<=ids
+            assert date.fromisoformat(n['published'])<=date.fromisoformat(context['verified_at'])
+            for lang in ['en','zh']:
+                assert all(n[lang][k] for k in ['body','implication','limit'])
+        for i in ids:
+            refs=by_id[i]['current_context_ids'];assert refs
+            assert all(r in evidence and i in evidence[r]['lesson_ids'] for r in refs)
+            assert all(by_id[i][lang][k]['body'] for lang in ['en','zh'] for k in ['industry','ai'])
+for path in ['AGENTS.md','PROJECT_BRIEF.md','EDITORIAL.md','curriculum/original-blueprint.json',
+             '.cursor/rules/course-editorial.mdc']:
+    assert (ROOT/path).is_file(),('Retained context missing',path)
+print(f'{len(lessons)}/72 units: original mapping, prerequisites and dated industry/society/AI context verified.')

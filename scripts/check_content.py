@@ -8,10 +8,12 @@ from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
 files=sorted((ROOT/'content/lessons').glob('*.json'))
-assert len(files)==12, f'Expected 12 lessons, got {len(files)}'
+manifest=json.loads((ROOT/'curriculum/seasons.json').read_text())
+expected_ids=sorted(i for season in manifest['seasons'] for i in season['lesson_ids'])
+assert len(files)==len(expected_ids)
 lessons=[json.loads(p.read_text()) for p in files]
 ids=[x['id'] for x in lessons]
-assert ids==[f'{i:02d}' for i in range(1,13)]
+assert ids==expected_ids
 
 def shape(value):
     if isinstance(value,dict):return {k:shape(v) for k,v in value.items()}
@@ -35,7 +37,8 @@ for l in lessons:
     assert 2<=len(l['sources'])<=6
     for s in l['sources']:
         assert urlsplit(s['url']).scheme=='https'
-        assert s['checked']=='2026-12-02'
+        from datetime import date
+        assert date.fromisoformat(s['checked'])<=date.fromisoformat(manifest['released_at'])
         assert s['title'] and s['supports']
     assert shape(l['zh'])==shape(l['en']), ('bilingual shape',l['id'])
     for lang in ['zh','en']:
@@ -57,4 +60,4 @@ for script,expected in [('program-blocks.py','2500'),('call-trace.py','7 14')]:
     assert result.stdout.strip()==expected,(script,result.stdout)
 assert len('A中'.encode('utf-8'))==4
 assert 'A中'.encode('utf-8').hex().upper()=='41E4B8AD'
-print('12 lessons × 2 languages: complete, aligned, ordered, sourced; worked examples verified.')
+print(f'{len(lessons)} lessons × 2 languages: complete, aligned, ordered, sourced; worked examples verified.')

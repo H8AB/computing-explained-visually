@@ -1,0 +1,293 @@
+{
+  "id": "13",
+  "unit_id": "T03-L0",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "slug": "why-tasks-take-different-time",
+  "track": "T03",
+  "level": "L0",
+  "prerequisites": [],
+  "minutes": 10,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Princeton Algorithms — Programming Model: Binary Search",
+      "url": "https://algs4.cs.princeton.edu/11model/",
+      "supports": "Binary search operates on a sorted array and narrows a candidate interval.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Princeton Algorithms — Analysis of Algorithms",
+      "url": "https://algs4.cs.princeton.edu/14analysis/",
+      "supports": "Input size, chosen cost models, input-dependent behavior, running time and memory analysis.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Anthropic Cookbook — Context engineering: memory, compaction, and tool clearing",
+      "url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools",
+      "supports": "Published2026-03-20: accumulating tool results and the choice to compact, clear or persist information are a bounded resource-management example, not proof of a universally best algorithm.",
+      "checked": "2026-12-06",
+      "published_at": "2026-03-20",
+      "evidence_type": "vendor_cookbook",
+      "review_due_at": "2027-03-06"
+    }
+  ],
+  "zh": {
+    "title": "同一件事为什么有不同快慢",
+    "dek": "先数清要做多少工作，再把数据组织、输入条件和实际时间放在一起看。",
+    "scenario": "桌上有八张按从小到大排列的卡片，数字是1到8。任务是找到7。逐张看和每次看中间卡片，都能找到它；两种过程访问的卡片却不同。这个小场景帮助我们分清任务规模、方法和速度。",
+    "sections": [
+      {
+        "heading": "同一个目标，可以采用不同过程",
+        "paragraphs": [
+          "顺序查找从第一张开始，依次把卡片与目标比较。本例看到1、2、3、4、5、6、7才找到目标，共检查七张。顺序查找不要求输入有序；这里使用有序卡片，是为了让两种方法面对相同的数据。",
+          "二分查找利用已经排好序这一条件。先看中间位置，目标比它大，就排除左边一段；比它小，就排除右边。每次都缩小可能的位置。没有排序约定时，这种排除就缺少依据。"
+        ]
+      },
+      {
+        "heading": "把计数规则先说清楚",
+        "paragraphs": [
+          "本例在候选数量为偶数时选择靠左的中间位置。先看4，7比4大，候选只剩5到8；再看6，候选只剩7到8；最后看7，找到目标。访问序列是4→6→7，共三次卡片比较。",
+          "这里一次比较指把目标与一张卡片比较，不是在数程序内部每条指令或真假判断。换一个目标、另一种中间位置选择规则，或把不存在的数字作为目标，数量都可能变化。七次与三次只是这个输入的过程记录。"
+        ]
+      },
+      {
+        "heading": "输入变大时，方法的差别才更明显",
+        "paragraphs": [
+          "顺序查找在最晚找到或找不到时，可能需要看完所有卡片。二分查找每一步大致砍掉一半候选，因此随着数据增加，它需要增加的检查次数较少。此时我们关心的是工作量如何随输入规模增长。把多种规模下的过程放在一起，才能分清一次偶然表现与方法本身的增长趋势。",
+          "卡片数量是问题规模的一种表达，文件数、像素数和记录数也可以是规模。比较算法时，需要说明规模指什么、一次工作怎么算、数据具有什么性质。只比较一个小例子的数量，还不能描述所有情况。"
+        ]
+      },
+      {
+        "heading": "较少步骤，不是完整的时间账单",
+        "paragraphs": [
+          "把无序资料先排序也需要时间。如果只查一次，排序的准备成本可能不值得；若反复查询，准备工作可能被许多次查询分摊。实际程序还会等待存储、网络或内存数据，不能把卡片比较数量直接换成毫秒。",
+          "时间与空间也可能交换：保存一个额外索引要占空间，却可能缩短后续查找。索引需要建立和更新，存储不是免费的。方法是否合适，要把准备、运行、维护以及输入条件放在一起判断。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "在已排序的1到8中找7",
+      "nodes": [
+        {
+          "label": "相同输入",
+          "detail": "1 2 3 4 5 6 7 8；目标7"
+        },
+        {
+          "label": "顺序查找",
+          "detail": "1→2→3→4→5→6→7"
+        },
+        {
+          "label": "七次卡片比较",
+          "detail": "从第一张开始直到找到"
+        },
+        {
+          "label": "二分查找",
+          "detail": "4→6→7；选择靠左中间"
+        },
+        {
+          "label": "三次卡片比较",
+          "detail": "候选区间不断缩小"
+        },
+        {
+          "label": "条件与范围",
+          "detail": "二分需要有序；不是计时跑分"
+        }
+      ],
+      "caption": "计数单位是一次目标与卡片的比较。数据有序、选择靠左中间位置、目标为7，才得到此处的七次与三次。",
+      "alt": "顺序过程检查1至7共七张；二分过程在有序1至8中依次检查4、6、7，共三张。"
+    },
+    "walkthrough": [
+      {
+        "title": "第一次缩小",
+        "text": "候选为1到8，靠左中间是4。7大于4，排除1到4，保留5到8。"
+      },
+      {
+        "title": "第二次缩小",
+        "text": "5到8的靠左中间是6。7大于6，排除5和6，保留7和8。"
+      },
+      {
+        "title": "找到目标",
+        "text": "7和8的靠左中间是7，与目标相同。三次卡片比较后结束。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "二分查找不管数据怎样摆放都更快。",
+        "correction": "它需要有序等适用条件；排序准备、访问方式和任务规模也会影响实际代价。"
+      },
+      {
+        "claim": "少做几次比较，就一定少花同样比例的时间。",
+        "correction": "比较数量是一种工作量模型，运行时间还受硬件、数据访问、实现与准备成本影响。"
+      }
+    ],
+    "industry": {
+      "title": "搜索速度也有准备与维护成本",
+      "body": "商品目录、联系人和数据库查询都可能通过组织数据来节省查找。团队要同时考虑数据变化频率、查询次数与索引占用，而不只看一次演示有多快。"
+    },
+    "ai": {
+      "title": "2026年的上下文管理，也在问工作量",
+      "body": "Anthropic于2026年3月20日的Cookbook讨论长任务中不断累积的工具结果，以及压缩、清理和保存信息的选择。这是厂商实践，不能等同于卡片二分；它说明数据增长时仍需明确输入规模、组织方式与资源代价。核对日：2026-12-06。"
+    },
+    "takeaways": [
+      "同一目标可以由不同过程完成，工作量取决于方法与输入。",
+      "二分查找利用有序性；示例七次与三次不是时间基准。",
+      "准备、内存占用和维护成本都属于方法选择。"
+    ],
+    "glossary": [
+      {
+        "term": "问题规模 · input size",
+        "definition": "衡量任务输入大小的量，如记录数或像素数。"
+      },
+      {
+        "term": "顺序查找 · linear search",
+        "definition": "按顺序逐项比较，直到找到或检查结束。"
+      },
+      {
+        "term": "二分查找 · binary search",
+        "definition": "利用有序性，根据中间元素缩小候选范围。"
+      },
+      {
+        "term": "成本模型 · cost model",
+        "definition": "约定用哪些操作及单位衡量工作量。"
+      },
+      {
+        "term": "时间与空间",
+        "definition": "完成过程所需的时间，以及使用的存储资源。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Why can the same task take different amounts of time?",
+    "dek": "Count the work first, then consider organization, input conditions and elapsed time.",
+    "scenario": "Eight cards are sorted from 1 to 8. We want 7. Reading one card after another and repeatedly inspecting a middle card can both find it, but they visit different cards. This small scene separates the goal, the method and the amount of work.",
+    "sections": [
+      {
+        "heading": "One goal, different procedures",
+        "paragraphs": [
+          "Linear search begins at the first card and compares each card with the target. For this input it visits 1,2,3,4,5,6,7: seven card checks. Linear search does not require sorted data. We use sorted cards here so that both methods receive the same input.",
+          "Binary search uses the existing ordering. It inspects a middle position and uses the result to discard a region that cannot contain the target. Without an ordering agreement, that elimination would not be justified."
+        ]
+      },
+      {
+        "heading": "Define what counts as work",
+        "paragraphs": [
+          "Our example chooses the lower middle when an interval has an even number of positions. It checks 4, keeps 5–8, checks 6, keeps 7–8, and checks 7. The visited values are4→6→7: three card comparisons.",
+          "One comparison here means comparing the target with one card. We are not counting every machine instruction or Boolean condition. Another target, a different middle-selection convention, or an unsuccessful search can produce different counts. Seven versus three describes this particular trace."
+        ]
+      },
+      {
+        "heading": "How does the work grow?",
+        "paragraphs": [
+          "A linear search may inspect every card when a match is late or absent. Binary search roughly halves the remaining candidates after each unsuccessful comparison, so its inspection count grows more slowly as the data set expands. This is a statement about growth, not a measured speed ratio.",
+          "Card count is one possible input size; file count, pixels and database records are others. Analysis must identify the size measure, relevant operations and properties of the data. One small example cannot establish behavior for all inputs."
+        ]
+      },
+      {
+        "heading": "Fewer checks are not the entire time bill",
+        "paragraphs": [
+          "Sorting an unordered collection takes preparation. That may be unattractive for one lookup and worthwhile across many repeated queries. Real programs also wait for storage, networks and memory. Card counts do not translate directly into milliseconds.",
+          "Extra storage can buy faster access: an index consumes space but may shorten later searches. It also has to be built and updated. A useful choice considers preparation, execution, maintenance and input conditions together. The fastest-looking demonstration may omit an important part of that bill."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "Find7 in sorted cards1–8",
+      "nodes": [
+        {
+          "label": "Same input",
+          "detail": "1 2 3 4 5 6 7 8; target 7"
+        },
+        {
+          "label": "Linear search",
+          "detail": "1→2→3→4→5→6→7"
+        },
+        {
+          "label": "Seven card comparisons",
+          "detail": "Inspect from the beginning"
+        },
+        {
+          "label": "Binary search",
+          "detail": "4→6→7; lower middle"
+        },
+        {
+          "label": "Three card comparisons",
+          "detail": "Narrow the candidate interval"
+        },
+        {
+          "label": "Scope",
+          "detail": "Sorted input required; not a timing benchmark"
+        }
+      ],
+      "caption": "A unit is one target-to-card comparison. These counts assume sorted 1–8, target 7 and the lower-middle convention.",
+      "alt": "Linear search inspects values 1 through 7, seven cards. Binary search on sorted 1–8 inspects 4,6,7, three cards."
+    },
+    "walkthrough": [
+      {
+        "title": "First narrowing",
+        "text": "The lower middle of 1–8 is 4. Since 7 is larger, discard1–4 and keep5–8."
+      },
+      {
+        "title": "Second narrowing",
+        "text": "The lower middle of 5–8 is 6. Since 7 is larger, keep only 7–8."
+      },
+      {
+        "title": "Find the target",
+        "text": "The lower middle of 7–8 is 7. It matches. The trace ends after three card comparisons."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Binary search is faster regardless of arrangement.",
+        "correction": "It needs suitable ordering. Preparation, access method and workload size also affect its cost."
+      },
+      {
+        "claim": "Half as many comparisons means exactly half the running time.",
+        "correction": "A comparison count is a cost model. Hardware, data access, implementation and preparation affect elapsed time."
+      }
+    ],
+    "industry": {
+      "title": "Fast lookup has preparation and maintenance costs",
+      "body": "Catalogs, contacts and databases use organized data to save work. Teams weigh update frequency, query volume and index space alongside lookup behavior."
+    },
+    "ai": {
+      "title": "A 2026 context-management connection",
+      "body": "Anthropic's March 20, 2026 cookbook discusses accumulating tool results and choices to compact, clear or persist information. This vendor practice is not card-based binary search. It connects growing data to explicit size measures, organization and resource costs. Verified 2026-12-06."
+    },
+    "takeaways": [
+      "Work depends on the method and the particular input.",
+      "Binary search relies on order; seven versus three is not a timing benchmark.",
+      "Preparation, storage and maintenance belong in the choice."
+    ],
+    "glossary": [
+      {
+        "term": "Input size",
+        "definition": "A measure of how large an input is, such as record or pixel count."
+      },
+      {
+        "term": "Linear search",
+        "definition": "Comparing items in order until a match is found or the collection ends."
+      },
+      {
+        "term": "Binary search",
+        "definition": "Using ordered values and a middle position to narrow candidates."
+      },
+      {
+        "term": "Cost model",
+        "definition": "An agreement about which operations and units measure work."
+      },
+      {
+        "term": "Time and space",
+        "definition": "Elapsed or modeled work time, and the storage resources used."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "api-verification"
+  ],
+  "review_due_at": "2027-03-06"
+}

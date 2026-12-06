@@ -1,0 +1,19 @@
+Use case: scientific-educational infographic-diagram. FINAL integrated text-and-illustration CS lesson poster, portrait2:3,1024×1536 or higher. Input image1 is STYLE REFERENCE ONLY: white background, deep navy bold legible titles, cobalt/teal/amber accents, polished realistic miniature science-magazine illustration. Do not copy its shopping-phone layout or repetitive card boxes.
+Title exactly "Build a small queryable world"
+Subtitle "Connect records. Preserve the price agreed at purchase."
+Main composition >=2/3 illustration: a small shop database workbench with customer ID badges, three open order receipts, colored connection lines merging into a report printer. Make the actual example the lesson, not a decorative illustration.
+Customer badges "C1 • Ana" and "C2 • Bo". Three distinct receipts, each perfectly legible:
+"O101 • C1 • backpack" / "2 × 2000 = 4000 cents"
+"O103 • C1 • notebook" / "3 × 500 = 1500 cents"
+"O102 • C2 • notebook" / "1 × 1200 = 1200 cents"
+Use TWO colored lines from Ana's O101 andO103 receipts merging into Ana's subtotal; Bo's O102 line goes separately to Bo. Match customer IDs correctly.
+A compact connected database motif labels "customers", "orders", "order_lines"; clearly indicate "JOIN: match IDs", then "GROUP BY customer" and "SUM(quantity × unit_price_cents)". No giant code wall.
+Printed report:
+"Ana: 5500 cents = USD 55.00"
+"Bo: 1200 cents = USD 12.00"
+"TOTAL: 6700 cents = USD 67.00"
+A small side catalog card shows "Current catalog price" with a crossed-out shortcut into historical totals, labelled "Do not recalculate history from today's price". Distinguish historical order-line unit_price_cents from separate current_price_cents. Avoid inventing a new catalog numeric price; only the agreed prices above are needed.
+A small guard on the input path: "Foreign keys ON" / "quantity > 0" / "unit price ≥ 0". Keep a warning footnote "Date TEXT is not automatic date validation." Do not claim import cleaning is comprehensive.
+Bottom takeaway "A trustworthy report connects the right records under a clear definition."
+Fine print "Synthetic USD example • integer cents • in-memory SQLite • tiny-data timing is not a production benchmark."
+All arithmetic must remain exact55/12/67. Scene and connecting mechanism dominate, large concise embedded labels, no exercises, quizzes, URLs, or invented measurements.

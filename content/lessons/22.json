@@ -1,0 +1,293 @@
+{
+  "id": "22",
+  "unit_id": "T06-L3",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "slug": "observing-a-service-failure",
+  "track": "T06",
+  "level": "L3",
+  "prerequisites": [
+    "18",
+    "11"
+  ],
+  "minutes": 12,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "IETF RFC9110 — Idempotent Methods",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods",
+      "supports": "Idempotency concerns intended server effects of repeated requests; method semantics alone do not make arbitrary POST operations safe to retry.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "AWS Builders' Library — Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "supports": "Caller-provided identifiers express retry intent; implementations need matching payload checks, retained deduplication records, and appropriate atomicity.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Python standard library — http.server",
+      "url": "https://docs.python.org/3/library/http.server.html",
+      "supports": "The standard library supports a local teaching server; http.server is not recommended as a production server.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "观察一次服务失败",
+    "dek": "没有收到成功回执，不代表服务端没有完成操作。",
+    "scenario": "客户端提交创建订单的请求。服务端已经保存 order-1，却在发送响应之前主动断开连接。客户端看到连接中断，没有拿到订单编号。它现在知道通信失败，却不知道订单是否已创建。一次重试可能修复通信，也可能让一笔购买变成两笔。",
+    "sections": [
+      {
+        "heading": "把请求、执行和响应分开",
+        "paragraphs": [
+          "这个本地教学服务只监听127.0.0.1。第一次 POST /orders 带着 Idempotency-Key: demo-001；服务端写下一个订单和对应回执记录后，故意丢弃响应。运行时可观察到连接关闭或重置；它不是一次被测量出来的超时。",
+          "超时也可能带来相似的不确定性：截止时间到了，只能说明客户端没有在期限内获得所需结果。请求可能没到达，也可能仍在执行，或者已经完成。客户端的观察和服务端的状态是两种不同证据。"
+        ]
+      },
+      {
+        "heading": "用同一业务意图识别重试",
+        "paragraphs": [
+          "第二次请求使用同一个demo-001和相同内容。服务端发现已处理过这个键，返回原来的order-1，而不是再创建订单。示例实际得到HTTP200，订单数量仍为1。去重来自应用代码，并不是给任意HTTP请求加一个头部就自动生效。",
+          "如果同一个键携带不同内容，本例返回409，避免把新意图误当旧请求。真正想创建另一笔订单，需要新的业务标识。去重不能只比较“商品相同”：顾客可能确实想买两份完全一样的东西。"
+        ]
+      },
+      {
+        "heading": "幂等描述效果，不承诺网络只送一次",
+        "paragraphs": [
+          "幂等操作重复执行时，其预期业务效果与执行一次相同。本例通过记录键与结果，让同一意图的重试复用已创建订单；网络上仍然发送了两次请求，服务端也可能写下多条日志。",
+          "这里的回执表保存在进程内存，服务重启就会丢失。因此这个例子只说明同一运行过程中的去重，不提供跨崩溃、跨地域或永久的“恰好一次”保证。生产设计还需要持久化、并发保护、保存期限，以及把业务变更和去重记录作为可靠的整体保存。"
+        ]
+      },
+      {
+        "heading": "从两边日志理解失败",
+        "paragraphs": [
+          "客户端记录第一次没有响应，第二次得到order-1。服务端记录先提交、再丢响应、最后复用订单。把两条轨迹按请求键关联起来，才能还原“通信失败，但业务已完成”的过程。只记录一个失败次数会隐藏这个差别。",
+          "重试还需要预算：截止时间、次数上限、退避和随机扰动，避免大量客户端一起放大故障。延迟测量也应区分单次尝试与完整业务流程。本例没有给出可移植的速度基准，也不把Python教学服务器当成生产订单服务。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "响应丢失之后，同一个键复用同一订单",
+      "nodes": [
+        {
+          "label": "第一次提交",
+          "detail": "demo-001，相同业务内容"
+        },
+        {
+          "label": "服务端已提交",
+          "detail": "order-1；订单数1"
+        },
+        {
+          "label": "响应丢失",
+          "detail": "客户端不知道是否完成"
+        },
+        {
+          "label": "同键重试",
+          "detail": "复用已有回执"
+        },
+        {
+          "label": "第二次响应",
+          "detail": "HTTP200，order-1，仍是1单"
+        }
+      ],
+      "caption": "示例主动断开已提交操作的连接；它展示应用级去重，不能证明网络恰好传递一次或服务重启后仍可去重。",
+      "alt": "第一次请求创建order-1但响应断开，客户端用demo-001重试，服务端返回相同order-1，订单总数保持1。"
+    },
+    "walkthrough": [
+      {
+        "title": "客户端发送",
+        "text": "POST /orders带demo-001，内容为notebook、quantity1。这个键代表本次创建意图。"
+      },
+      {
+        "title": "服务端保存，响应断开",
+        "text": "订单order-1和键对应的结果进入内存记录。随后连接被故意关闭，客户端尚未知道结果。"
+      },
+      {
+        "title": "复用意图并返回",
+        "text": "相同键、相同内容再次到达，服务端返回HTTP200与order-1，订单数仍为1。"
+      },
+      {
+        "title": "区分另一个请求",
+        "text": "同键而不同内容返回409。没有相应去重机制时，朴素地重复创建可能变成2单；这是一种风险对照，而不是本例实际产生的结果。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "没有成功响应，就说明没有创建订单。",
+        "correction": "操作可能已经完成，失败的是返回路径。客户端需要查询或按约定安全重试。"
+      },
+      {
+        "claim": "用了幂等键，网络就保证恰好执行一次。",
+        "correction": "键只是协议中的标识；效果取决于服务端实现、保存范围和故障条件。"
+      }
+    ],
+    "industry": {
+      "title": "支付、订单和任务队列都要面对结果未知",
+      "body": "当动作有副作用时，重试策略就是业务设计的一部分。查到同一回执与重新执行动作可以产生不同结果。可靠服务需要把业务标识、权限、去重记录、监控和恢复方式一起设计。"
+    },
+    "ai": {
+      "title": "会调用工具的助手同样需要回执",
+      "body": "AI助手遇到工具连接失败，也不能立刻认定动作未执行。订单、邮件等工具应提供可核对的操作标识和状态；应用根据权限与重试契约决定下一步，而不能靠模型再次生成一条相似指令来保证安全。"
+    },
+    "takeaways": [
+      "请求执行与响应到达是不同事件。",
+      "相同意图的重试可以通过服务端去重复用结果；不同意图不能混用标识。",
+      "本例去重只保存在内存，不能据此宣称跨故障的恰好一次保证。"
+    ],
+    "glossary": [
+      {
+        "term": "超时",
+        "definition": "等待超过规定期限；并不单独证明远端操作未完成。"
+      },
+      {
+        "term": "重试",
+        "definition": "在失败或结果未知后，再发起一次尝试。"
+      },
+      {
+        "term": "幂等",
+        "definition": "重复执行某操作，其预期效果与执行一次相同的性质。"
+      },
+      {
+        "term": "幂等键",
+        "definition": "应用用来识别同一业务意图的标识，需要服务端实现配合。"
+      },
+      {
+        "term": "回执",
+        "definition": "记录某个操作结果，供之后确认或重复查询的信息。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Observe a service failure",
+    "dek": "A missing success response does not establish that the server did nothing.",
+    "scenario": "A client submits an order. The server creates order-1 but deliberately closes the connection before sending its response. The client sees a communication failure without receiving an order ID. It does not yet know the business outcome. Retrying may repair the conversation—or turn one purchase into two.",
+    "sections": [
+      {
+        "heading": "Separate the request, the effect, and the response",
+        "paragraphs": [
+          "The teaching server listens only on127.0.0.1. Its first POST /orders carries Idempotency-Key: demo-001. After recording an order and its receipt, the server deliberately drops the response. The observed failure is a disconnected or reset connection, not a measured timeout.",
+          "A timeout can create similar uncertainty: the caller did not obtain the required result before a deadline. The request might never have arrived, might still be executing, or might already have completed. Client observations and server state are different kinds of evidence."
+        ]
+      },
+      {
+        "heading": "Identify the business intent being retried",
+        "paragraphs": [
+          "The second request repeats demo-001 with the same payload. The server recognizes the key and returns the existing order-1 rather than creating another order. This example returns HTTP200 and retains one order. Application code supplies this behavior; an arbitrary HTTP header does not create deduplication by itself.",
+          "Reusing that key with a different payload returns409. A genuinely new order needs a new intent identifier. Comparing product details alone would be insufficient: a customer may deliberately want two identical purchases."
+        ]
+      },
+      {
+        "heading": "Idempotency concerns effects, not one network delivery",
+        "paragraphs": [
+          "An idempotent operation has the same intended effect when repeated as when performed once. Here, retained key-to-result records let a retry reuse the original order. Two requests still cross the network, and multiple log entries may be written.",
+          "The receipt map exists only in process memory. A restart loses it, so this demonstration supplies no permanent, cross-crash, or global exactly-once guarantee. Production systems need suitable persistence, concurrency protection, retention rules, and a reliable relationship between recording the intent and performing the business change."
+        ]
+      },
+      {
+        "heading": "Reconstruct the failure from both sides",
+        "paragraphs": [
+          "The client records a missing response followed by order-1. The server records a committed order, a dropped response, and a reused receipt. Linking those traces by request key reveals that communication failed after the business operation succeeded. A single failure counter would hide this distinction.",
+          "Retries also need budgets: deadlines, attempt limits, backoff, and jitter can prevent clients from amplifying an outage together. Latency should distinguish an attempt from the full business workflow. This example claims no portable speed benchmark and is not a production order server."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "A lost response, a repeated key, one order",
+      "nodes": [
+        {
+          "label": "First attempt",
+          "detail": "demo-001 with one payload"
+        },
+        {
+          "label": "Server commits",
+          "detail": "order-1; count1"
+        },
+        {
+          "label": "Response lost",
+          "detail": "Client outcome unknown"
+        },
+        {
+          "label": "Retry same key",
+          "detail": "Reuse retained receipt"
+        },
+        {
+          "label": "Return result",
+          "detail": "HTTP200; order-1; count1"
+        }
+      ],
+      "caption": "The connection is deliberately closed after the operation commits. Application deduplication does not prove exactly-once network delivery or survival across restarts.",
+      "alt": "The first request createsorder-1 but its response is dropped. A retry withdemo-001 returns the sameorder-1 and leaves one order."
+    },
+    "walkthrough": [
+      {
+        "title": "Submit the intent",
+        "text": "POST /orders sendsdemo-001 with notebook and quantity1. The key identifies this creation intent."
+      },
+      {
+        "title": "Commit, then disconnect",
+        "text": "The server retainsorder-1 and its key-linked result in memory, then closes the connection before the client knows the outcome."
+      },
+      {
+        "title": "Reuse and respond",
+        "text": "The same key and payload return HTTP200 withorder-1. The number of created orders stays1."
+      },
+      {
+        "title": "Distinguish different intent",
+        "text": "A changed payload with the same key returns409. Without deduplication, a naive repeated creation could produce2 orders; that is a risk comparison, not this example's observed result."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "No success response means no order was created.",
+        "correction": "The operation may have completed before its response failed. Confirmation or a contracted safe retry is needed."
+      },
+      {
+        "claim": "An idempotency key guarantees exactly-once execution.",
+        "correction": "A key identifies intent. Its effect depends on server implementation, retained state, and failure assumptions."
+      }
+    ],
+    "industry": {
+      "title": "Unknown outcomes are business-design problems",
+      "body": "Payments, orders, and background jobs all combine communication with side effects. Returning an existing receipt differs from repeating an action. Intent identifiers, authorization, deduplication, monitoring, and recovery belong in the same design."
+    },
+    "ai": {
+      "title": "Tool-using assistants need receipts too",
+      "body": "After a tool connection fails, an AI assistant cannot assume an action never happened. Tools should expose operation identifiers and inspectable status. The application follows its permission and retry contracts; generating a similar command again supplies no safety guarantee."
+    },
+    "takeaways": [
+      "Executing a request and receiving its response are separate events.",
+      "Server-side deduplication can reuse a result for the same intent; new intent requires a distinct identifier.",
+      "This demo retains receipts in memory and establishes no cross-failure exactly-once guarantee."
+    ],
+    "glossary": [
+      {
+        "term": "Timeout",
+        "definition": "A deadline expires while waiting; this alone does not establish a remote operation's outcome."
+      },
+      {
+        "term": "Retry",
+        "definition": "A further attempt after a failure or unknown result."
+      },
+      {
+        "term": "Idempotency",
+        "definition": "Repeated operations have the same intended effect as one operation."
+      },
+      {
+        "term": "Idempotency key",
+        "definition": "An application identifier for an intent, requiring cooperating server behavior."
+      },
+      {
+        "term": "Receipt",
+        "definition": "Information identifying an operation's result for later confirmation or lookup."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "api-verification",
+    "agent-security"
+  ]
+}

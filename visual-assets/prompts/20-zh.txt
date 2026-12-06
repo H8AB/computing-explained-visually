@@ -1,0 +1,25 @@
+Use case: text-localization. Edit English lesson20 into FINAL Simplified Chinese, portrait1024×1536. Preserve all scene objects, index-directory lookup, record o101, containers A/B, balances, arrows, transaction boundary, green commit branch and gray rollback branch. All numbers stay exact. Do not turn the two alternative outcomes into a sequence or change abstract units into currency. Translate only explanatory text.
+Title "为什么查得快，还不能记错账"
+Subtitle "快速查找与安全修改，是不同的职责。"
+"INDEX + QUERY PLAN"→"索引 + 查询计划"
+"Choose how to find records"→"选择查找记录的方式"
+"Order Index (by Order ID)"→"订单索引（按订单编号）"
+"Shelf3"→"书架3"; "Shelf4"→"书架4"; "Shelf5"→"书架5"; keep all o099/o100/o101/o102/o103 identifiers exact.
+"o101(order record)"→"o101（订单记录）"
+"Indexes cost storage and write work"→"索引需要空间和写入维护"
+"Transfer30 units(from A to B)"→"从 A 向 B 转移30个单位"
+"Total:150"→"总量：150"
+"Recovery Logs"→"恢复日志"
+"Txn T1(transfer30)"→"事务 T1（转移30）"
+"A −30(recorded)"→"A −30（已记录）"
+"B +30(recorded)"→"B +30（已记录）"
+"Recovery logs ≠ backups"→"恢复日志 ≠ 备份"
+"All commit — or all roll back"→"全部提交，或全部回滚"
+"TRANSACTION"→"事务"
+Preserve arithmetic labels "A −30" and "B +30".
+"Isolation guarantees depend on the database and settings."→"隔离保证取决于数据库和配置。"
+"COMMIT"→"提交"; "ROLLBACK"→"回滚"
+Initial A100,B50,total150; committed A70,B80,total150; rolled-back A100,B50,total150. All must remain correct.
+Bottom takeaway "索引帮助查找，事务组织相关变更。"
+Footer "仍需正确的业务规则与有效输入。数值仅为教学单位。"
+Preserve conditional alternatives and avoid suggesting half a transfer is success, every index always helps, or all transactions are serializable. No watermark or exercises.

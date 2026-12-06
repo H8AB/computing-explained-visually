@@ -4,10 +4,11 @@ import json
 import struct
 
 ROOT=Path(__file__).resolve().parents[1]
-ids=[f'{i:02d}' for i in range(1,13)]
+manifest=json.loads((ROOT/'curriculum/seasons.json').read_text())
+ids=sorted(i for season in manifest['seasons'] for i in season['lesson_ids'])
 for lang in ['en','zh']:
     files=sorted((ROOT/'visual-assets'/lang).glob('*.png'))
-    assert [p.stem for p in files]==ids,(lang,'Expected 12 final posters')
+    assert [p.stem for p in files]==ids,(lang,'Poster inventory must match published lessons')
     for p in files:
         header=p.read_bytes()[:24]
         assert header[:8]==b'\x89PNG\r\n\x1a\n',p
@@ -23,4 +24,4 @@ for lang in ['en','zh']:
         for key,value in meta.items():
             if key.endswith('_prompt_path'):
                 assert (ROOT/value).is_file(),(p,key,value)
-print('24 high-resolution GPT-generated bilingual posters; prompts and review records present.')
+print(f'{len(ids)*2} high-resolution GPT-generated bilingual posters; prompts and review records present.')

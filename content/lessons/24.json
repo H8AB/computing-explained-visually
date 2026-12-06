@@ -1,0 +1,307 @@
+{
+  "id": "24",
+  "unit_id": "T09-L1",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "slug": "what-a-machine-learns",
+  "track": "T09",
+  "level": "L1",
+  "prerequisites": [
+    "04"
+  ],
+  "minutes": 12,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Google — Supervised Learning",
+      "url": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+      "supports": "Labeled examples connect features and target labels; trained models make predictions on new inputs.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Google ML Crash Course — Dividing the original dataset",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+      "supports": "Training, validation and test data have distinct roles; representative held-out evaluation and avoiding duplicate overlap matter.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Google ML Crash Course — Loss",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+      "supports": "Loss numerically represents disagreement between predictions and labels; its choice shapes optimization.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Google ML Crash Course — Types of bias",
+      "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+      "supports": "Human choices in data selection and labeling can introduce bias; machine learning predictions are not inherently objective.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "机器“学习”了什么",
+    "dek": "从有标签的水果样本出发，分清数据、参数、损失，以及对新情况的判断。",
+    "scenario": "一个虚构的水果分拣器要区分苹果和梨。每张样本图片都有“苹果”或“梨”的标签，输入可包含形状、颜色和质量等特征。我们并没有测量这个教学分拣器的准确率；它只是把监督学习的过程摊开，让“模型学会了”变成几项可以分别讨论的事情。",
+    "sections": [
+      {
+        "heading": "样本包含特征，标签定义要预测什么",
+        "paragraphs": [
+          "在监督学习里，一个样本提供模型能看到的输入特征，以及训练时用于比较的目标标签。水果图片的像素可以是特征，人工测得的质量也可以是特征；苹果或梨是这个任务的类别标签。改变标签的定义，就改变了任务。",
+          "特征必须是在实际预测时可获得的信息。若训练时把写着“苹果”的文件名、标签贴纸或人工答案一起提供，模型可能学到答案的捷径，却没有学会识别新水果。训练资料中的便利线索，有时会在实际使用时消失。"
+        ]
+      },
+      {
+        "heading": "训练调整参数，损失定义差错",
+        "paragraphs": [
+          "模型把特征转换成预测，参数控制这条转换如何进行。训练过程比较预测和标签，用损失表示某种差错，再根据学习算法调整参数。这里的“学习”是参数在数据与目标影响下变化，不意味着获得了人类对水果的全部常识。",
+          "选择不同损失会改变优化所重视的错误；降低训练损失也不等于真实使用效果必然提高。一个模型可能记住已见样本，或者只抓住训练拍摄环境中的背景颜色。这种对训练情况表现好、对新情况表现差的现象，需要从新数据来判断。"
+        ]
+      },
+      {
+        "heading": "训练、验证、测试承担不同角色",
+        "paragraphs": [
+          "教学图把样本先分成三份：训练集用于学习参数，验证集用于比较模型或调整设置，测试集在这些选择确定前保持封存，用来做最终的独立数据评估。测试时可以读取输入做预测，但不能把测试标签用于调参。",
+          "同一水果的重复照片或裁剪图若跨越这些集合，结果可能被高估。划分需要尊重实际来源、时间和对象关系，而不只是随机切几行。小样本图仅示意角色，不提供一种适用于所有问题的固定比例，也不能从一两个测试例子估计可靠准确率。"
+        ]
+      },
+      {
+        "heading": "泛化需要适用的数据，也需要持续观察",
+        "paragraphs": [
+          "模型处理新的、相关的情况仍有效，称为具备相应的泛化能力。若训练中只有红苹果和黄梨，绿色苹果或不同光照就可能暴露问题。数据覆盖、标签质量、特征选择和使用环境共同影响表现，更多数据也不自动消除偏差。",
+          "实际系统还要关心不同群体、设备、地点或时间下的错误差异。最终测试只回答特定数据和条件下的问题，不能永久保证后续效果。能力是否偶尔出现、是否稳定完成、是否适用于新分布，也是不同判断，需要相应的评测设计，而不是一个漂亮演示。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "先分开数据，再学习与评估",
+      "nodes": [
+        {
+          "label": "有标签样本",
+          "detail": "水果特征与苹果/梨标签"
+        },
+        {
+          "label": "训练集",
+          "detail": "预测、损失、调整参数"
+        },
+        {
+          "label": "验证集",
+          "detail": "选择模型与设置"
+        },
+        {
+          "label": "封存测试集",
+          "detail": "不参与调参，最后评估"
+        },
+        {
+          "label": "新水果预测",
+          "detail": "观察泛化与失败"
+        }
+      ],
+      "caption": "水果分拣是流程示意，没有测得的准确率。测试标签不参与训练或模型选择；重复来源和答案泄漏会使结果失真。",
+      "alt": "有标签样本先划分训练、验证和测试角色；训练调整参数，验证用于选择，封存测试最后评估，再观察新水果的预测。"
+    },
+    "walkthrough": [
+      {
+        "title": "描述一个样本",
+        "text": "一张苹果图片与“苹果”标签配对。输入只包括真实预测时能取得的特征，不把标签贴纸当作水果属性。"
+      },
+      {
+        "title": "训练与选择",
+        "text": "模型从训练样本产生预测，根据损失调整参数；验证样本帮助比较候选设置，不被当成最终成绩。"
+      },
+      {
+        "title": "最后才打开测试",
+        "text": "模型选择结束后，在未用于调参的测试输入上预测，再与保留标签比较。图中没有足够样本来报告真实准确率。"
+      },
+      {
+        "title": "遇到新情况",
+        "text": "绿色苹果、不同背景或光照可能导致失败。结果提示数据覆盖或特征有问题，需要新证据，而不是把那张测试图片搬进训练后仍称原评估有效。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "训练集表现好，就说明模型真正理解了所有同类事物。",
+        "correction": "它可能依赖记忆或捷径；泛化要用合适的新数据评估。"
+      },
+      {
+        "claim": "多次查看测试结果，再不断调到最好，不影响测试独立性。",
+        "correction": "测试结果一旦参与选择，就不再是原意义上未参与调优的证据，需要新的评估安排。"
+      }
+    ],
+    "industry": {
+      "title": "把“效果好”拆成可维护的指标",
+      "body": "商品识别、风控和需求预测都需要定义标签、可用特征和错误代价。上线后资料来源与行为变化还会改变模型条件。数据质量、模型开发和业务人员因此要一起解释什么算成功，以及失败发生在哪些样本上。"
+    },
+    "ai": {
+      "title": "基础学习概念也适用于今天的AI判断",
+      "body": "对生成模型或工具型助手，训练表现、基准表现、真实任务效果与稳定性也不能混为一谈。模型可能完成一次困难任务，却在重复运行、换资料或换权限条件后失败。当前应用评测需要保留任务条件、数据范围和失败记录；具体前沿事件另以有日期的雷达资料更新。"
+    },
+    "takeaways": [
+      "特征是可用输入，标签定义预测目标，参数由学习过程调整。",
+      "损失、验证选择和最终测试是不同环节。",
+      "泛化与偏差需要相关的新证据；演示中的成功不是全面或永久的保证。"
+    ],
+    "glossary": [
+      {
+        "term": "特征",
+        "definition": "模型在预测时使用的输入信息。"
+      },
+      {
+        "term": "标签",
+        "definition": "监督学习中要预测的目标或比较答案。"
+      },
+      {
+        "term": "参数",
+        "definition": "模型内部可在学习过程中调整的数值。"
+      },
+      {
+        "term": "损失",
+        "definition": "按指定规则计算的预测差错数值。"
+      },
+      {
+        "term": "泛化",
+        "definition": "在相关而未用于训练的新情况上仍保持有效的能力。"
+      },
+      {
+        "term": "数据泄漏",
+        "definition": "评估或预测时本不应可用的信息进入训练或选择，造成误导的效果估计。"
+      }
+    ]
+  },
+  "en": {
+    "title": "What does a machine learn?",
+    "dek": "Labeled fruit examples reveal the roles of data, parameters, loss, and predictions on new situations.",
+    "scenario": "A fictional fruit sorter distinguishes apples from pears. Example pictures have apple or pear labels, while usable inputs may include shape, color, or measured mass. We have not measured this teaching sorter's accuracy. It illustrates supervised learning so that “the model learned” can be unpacked into specific claims.",
+    "sections": [
+      {
+        "heading": "Features describe input; labels define the target",
+        "paragraphs": [
+          "A supervised example pairs input features with a target label used for comparison. Pixels can be features, as can a measured mass. Apple or pear is this task's category label. Changing the target definition changes the task itself.",
+          "Features must be available when real predictions are made. If training includes an answer-bearing filename, label sticker, or a later human decision, a model can learn a shortcut rather than fruit recognition. Convenient training information may disappear in use."
+        ]
+      },
+      {
+        "heading": "Training adjusts parameters against a loss",
+        "paragraphs": [
+          "A model transforms features into predictions; parameters control that transformation. Training compares predictions with labels, expresses disagreement using a loss, and adjusts parameters through a learning procedure. This does not imply acquiring all human knowledge about fruit.",
+          "Different losses emphasize different errors. Reducing training loss does not guarantee improvement in use: a model may memorize examples or rely on a background color. Strong performance on familiar data needs separate evidence of performance on new situations."
+        ]
+      },
+      {
+        "heading": "Training, validation, and testing have distinct roles",
+        "paragraphs": [
+          "The illustration divides data before learning. Training examples fit parameters. Validation examples guide model or setting choices. Test data remains held out from those decisions until the final evaluation. Test inputs can be read for prediction; their labels must not guide tuning.",
+          "Repeated photos or crops of the same fruit across splits can inflate results. Splits should respect source, time, and object relationships, not merely shuffle rows. The small drawing illustrates roles, not a universally recommended split ratio or enough observations for a reliable accuracy estimate."
+        ]
+      },
+      {
+        "heading": "Generalization needs relevant evidence",
+        "paragraphs": [
+          "Generalization means working on relevant new cases beyond the training examples. A collection containing only red apples and yellow pears may fail on green apples or changed lighting. Coverage, label quality, feature choices, and the deployment environment matter; additional data does not automatically remove bias.",
+          "A real system also needs to examine errors across devices, groups, locations, and time. Final testing answers a bounded question, not every future question. Occasional capability, consistent performance, and behavior under a new distribution require different evaluation designs rather than one impressive demonstration."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Separate data roles before learning",
+      "nodes": [
+        {
+          "label": "Labeled examples",
+          "detail": "Fruit features and apple/pear labels"
+        },
+        {
+          "label": "Training",
+          "detail": "Predict, measure loss, adjust"
+        },
+        {
+          "label": "Validation",
+          "detail": "Choose model and settings"
+        },
+        {
+          "label": "Held-out test",
+          "detail": "No tuning; evaluate last"
+        },
+        {
+          "label": "New prediction",
+          "detail": "Observe generalization and failure"
+        }
+      ],
+      "caption": "Illustrative fruit workflow, with no measured accuracy. Test labels do not guide training or selection; repeated sources and answer leakage can mislead evaluation.",
+      "alt": "Labeled fruit data is split into training, validation, and held-out testing. Parameter learning and model selection precede final evaluation and new predictions."
+    },
+    "walkthrough": [
+      {
+        "title": "Describe one example",
+        "text": "An apple image is paired with an apple label. Features should be obtainable in use; an answer sticker is not a reliable fruit property."
+      },
+      {
+        "title": "Learn and select",
+        "text": "Predictions on training data produce losses for parameter updates. Validation data compares candidate choices rather than supplying the final score."
+      },
+      {
+        "title": "Open the held-out test last",
+        "text": "After choices are fixed, predictions on untouched test inputs are compared with retained labels. This illustration contains no measured accuracy claim."
+      },
+      {
+        "title": "Encounter a new situation",
+        "text": "A green apple or different background may reveal a failure. New evidence is needed; moving a failed test image into training does not preserve the original evaluation's independence."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Strong training performance establishes complete understanding.",
+        "correction": "It may reflect memorization or shortcuts. Generalization needs suitable new-data evaluation."
+      },
+      {
+        "claim": "Repeatedly tuning against test results leaves the test independent.",
+        "correction": "Once those results guide choices, they no longer serve as untouched evidence; a new evaluation arrangement is required."
+      }
+    ],
+    "industry": {
+      "title": "Make “works well” a maintainable claim",
+      "body": "Product recognition, risk assessment, and demand forecasting need defined labels, available features, and error costs. Data sources and behavior can change after deployment. Data, modeling, and business teams must jointly explain success and which cases fail."
+    },
+    "ai": {
+      "title": "These foundations still matter for current AI",
+      "body": "For generative models and tool-using assistants, training results, benchmark scores, task usefulness, and consistency remain distinct. A difficult task completed once may fail on repetition or altered information. Current evaluations need explicit conditions, data scope, and failure records; dated frontier events belong in separately maintained radar notes."
+    },
+    "takeaways": [
+      "Features are usable inputs; labels define targets; learning adjusts parameters.",
+      "Loss, validation choices, and final testing serve different roles.",
+      "Generalization and bias require relevant evidence; one demonstration gives no universal or permanent guarantee."
+    ],
+    "glossary": [
+      {
+        "term": "Feature",
+        "definition": "Input information a model uses to predict."
+      },
+      {
+        "term": "Label",
+        "definition": "The supervised target or comparison answer."
+      },
+      {
+        "term": "Parameter",
+        "definition": "An internal numerical value adjustable through learning."
+      },
+      {
+        "term": "Loss",
+        "definition": "A numerical disagreement calculated under a specified rule."
+      },
+      {
+        "term": "Generalization",
+        "definition": "Effective behavior on relevant new cases beyond training."
+      },
+      {
+        "term": "Data leakage",
+        "definition": "Information unavailable in a legitimate evaluation or prediction influences training or selection and misleads performance estimates."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "reliability-benchmark",
+    "work-and-skills"
+  ]
+}

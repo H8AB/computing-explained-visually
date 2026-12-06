@@ -11,11 +11,13 @@ import tempfile
 import textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
-DATE = "2026-12-02"
+DATE = "2026-12-06"
+SEASONS = json.loads((ROOT/"curriculum/seasons.json").read_text())
+ROADMAP = json.loads((ROOT/"curriculum/roadmap.json").read_text())
 REPO = "https://github.com/H8AB/computing-explained-visually"
 SITE = "https://h8ab.github.io/computing-explained-visually"
 LESSONS = sorted([json.loads(p.read_text()) for p in (ROOT/"content/lessons").glob("*.json")], key=lambda l:l["id"])
-RADAR = json.loads((ROOT/"radar/2026-12-02.json").read_text())
+RADAR = json.loads((ROOT/"radar/2026-12-06.json").read_text())
 T = {
  "en": {"brand":"Computing, Explained Visually", "series":"FIRST SEASON", "title":"See the system behind everyday life.", "intro":"Twelve illustrated lessons connect everyday questions to computer science, real work, and AI. Follow complete examples at your own pace.", "start":"Start reading", "all":"Explore the lessons", "lessons":"Lessons", "about":"About the project", "radar":"AI field notes", "source":"Source on GitHub", "read":"Read lesson", "min":"min · estimated", "search":"Find a lesson", "placeholder":"Search titles and topics", "diagram":"The visual explanation", "worked":"A complete example", "misconceptions":"Two distinctions that matter", "takeaways":"What to remember", "glossary":"Terms in context", "sources":"Sources and verification", "previous":"Previous lesson", "next":"Next lesson", "contents":"On this page", "updated":"Verified", "review":"Next review", "prior":"Useful earlier reading", "svg":"Open editable SVG", "story":"Start with something familiar", "code":"The example, from input to output", "input":"Synthetic input · USD", "output":"Actual output", "implementation":"Complete Python implementation", "code_note":"This worked example runs locally with Python 3.9+ and the standard library. It uses synthetic purchases, makes no network requests, and writes a new output file. No setup is needed to read the explanation.", "footer":"Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.", "empty":"No matching lessons. Try a different term.", "edition":"Season 01 · 12 lessons · English / 中文", "intro1":"Understand the landscape", "intro2":"Open the system", "intro3":"Follow the program", "method":"One question. A clear diagram. A worked example.", "method_body":"Each lesson shows what happens, why it happens, and where the explanation stops. There are no assignments or quizzes. Read the two languages independently, or switch languages within the same lesson.", "about_body":"An open course for curious people, with no assumed university mathematics or programming background. Four recurring stories—messages, purchases, photos, and AI assistants—connect concepts that are often taught separately.", "about_scope":"The full roadmap has 12 directions and six depths. This first season establishes a shared vocabulary and follows a small automation tool all the way to a checked result. This release has editorial and implementation checks; independent classroom or reader validation has not yet been completed.", "current":"Dated observations, not a model leaderboard", "radar_intro":"These short notes separate announcements, evidence, and implications for the course. Publication dates and verification dates are recorded separately.", "implication":"What it changes in the course", "evidence":"Evidence and limits", "checked":"Source checked", "title404":"This page is not here", "back":"Return to the course", "home":"Course home", "status":"Published", "note":"Editorial note", "note_body":"Written and translated with AI assistance, then checked for consistency, sources and example behavior. Corrections are welcome through GitHub Issues. This edition does not claim independent expert peer review.", "diagram_key":"Read each labeled block as a distinct part. Lines show the relationships described in the caption; placement does not represent physical distance or measured time."},
  "zh": {"brand":"图解计算机世界", "series":"第一季", "title":"看见日常生活背后的计算机系统。", "intro":"12 篇图解，从生活问题走进计算机原理、现实工作和 AI。通过完整示例，按自己的节奏理解数字世界。", "start":"开始阅读", "all":"浏览课程", "lessons":"课程", "about":"关于项目", "radar":"AI 观察", "source":"GitHub 源码", "read":"阅读本课", "min":"分钟 · 预计", "search":"查找课程", "placeholder":"搜索标题和知识点", "diagram":"图解：打开这个系统", "worked":"完整示例", "misconceptions":"两个需要分清的概念", "takeaways":"值得记住的结论", "glossary":"放回语境的术语", "sources":"来源与核对记录", "previous":"上一课", "next":"下一课", "contents":"本课目录", "updated":"资料核对", "review":"下次复核", "prior":"相关前置阅读", "svg":"打开可编辑 SVG", "story":"从一个熟悉的情景开始", "code":"这个示例，从输入走到输出", "input":"虚构输入数据 · 美元", "output":"实际运行结果", "implementation":"完整 Python 实现", "code_note":"这个完整示例使用 Python 3.9 及以上版本和标准库，在本地运行。数据为虚构购买记录，不访问网络，只创建新的输出文件。只阅读讲解无需安装环境。", "footer":"原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。", "empty":"没有匹配的课程，可以换一个关键词。", "edition":"第一季 · 12 课 · English / 中文", "intro1":"建立世界地图", "intro2":"打开系统内部", "intro3":"跟踪程序运行", "method":"一个问题，一张主图，一个完整示例。", "method_body":"每课解释发生了什么、为什么发生，以及解释适用的边界。没有作业和测验。两种语言可独立阅读，也可以在同一课中切换。", "about_body":"面向有好奇心的大众，不预设大学数学或编程基础。用消息、购物、照片和 AI 助手四条生活线索，把常被分开讲授的概念连接起来。", "about_scope":"长期地图包含 12 个方向和 6 种深度。首期建立共同语言，并完整展示一个生活自动化工具。本版已做编辑一致性与程序检查，尚未完成独立读者试学或课堂验证。", "current":"有日期的观察，不做模型排行榜", "radar_intro":"这些短札区分发布消息、证据与课程启示，分别记录资料发布日期和核对日期。", "implication":"对课程的启示", "evidence":"证据与边界", "checked":"来源核对", "title404":"这个页面不存在", "back":"返回课程", "home":"课程首页", "status":"已发布", "note":"编辑说明", "note_body":"内容与翻译由 AI 辅助制作，已检查双语结构、来源与示例行为。欢迎通过 GitHub Issue 纠错。本版不声称经过独立专家同行审阅。", "diagram_key":"每个带标签的块表示一个组成部分，连线关系以图注为准；位置不代表实际距离或实测时间。"}
@@ -34,12 +36,13 @@ def write(out, path, content):
 def shell(lang,path,title,description,content,otherpath,lesson_id=None):
     t=T[lang];pre=root_prefix(path);other='zh' if lang=='en' else 'en'
     nav=''.join(f'<a href="{pre}{lang}/index.html#{anchor}">{e(t[key])}</a>' for anchor,key in [('lessons','lessons'),('radar','radar'),('about','about')])
+    nav+=f'<a href="{pre}{lang}/curriculum/index.html">{"课程地图" if lang=="zh" else "Curriculum"}</a>'
     languages=''
     for code,label in [('en','English'),('zh','中文')]:
         current='aria-current="page"' if code==lang else ''
         href=pre+(path if code==lang else otherpath)
         languages+=f'<a data-language="{code}" lang="{code}" hreflang="{code if code=="en" else "zh-CN"}" href="{href}" {current}>{label}</a>'
-    return f'''<!doctype html><html lang="{'en' if lang=='en' else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}"><meta name="color-scheme" content="light"><title>{e(title)} · {e(t['brand'])}</title><link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="alternate" hreflang="{'zh-CN' if other=='zh' else 'en'}" href="{pre}{otherpath}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}/posters/{lang}/01.png"><script defer src="{pre}assets/site.js"></script></head><body data-lang="{lang}" data-lesson="{lesson_id or ''}"><a class="skip" href="#main">{'Skip to content' if lang=='en' else '跳到正文'}</a><header class="site-header"><a class="brand" href="{pre}{lang}/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>{e(t['brand'])}</span></a><nav class="main-nav" aria-label="{'Main navigation' if lang=='en' else '主导航'}">{nav}</nav><nav class="languages" aria-label="{'Language' if lang=='en' else '语言'}">{languages}</nav></header>{content}<footer class="site-footer"><div><b>{e(t['brand'])}</b><p>{e(t['footer'])}</p></div><a href="{REPO}">{e(t['source'])}</a><span>v0.1.0 · 2026-12-06</span></footer></body></html>'''
+    return f'''<!doctype html><html lang="{'en' if lang=='en' else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}"><meta name="color-scheme" content="light"><title>{e(title)} · {e(t['brand'])}</title><link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="alternate" hreflang="{'zh-CN' if other=='zh' else 'en'}" href="{pre}{otherpath}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}/posters/{lang}/01.png"><script defer src="{pre}assets/site.js"></script></head><body data-lang="{lang}" data-lesson="{lesson_id or ''}"><a class="skip" href="#main">{'Skip to content' if lang=='en' else '跳到正文'}</a><header class="site-header"><a class="brand" href="{pre}{lang}/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>{e(t['brand'])}</span></a><nav class="main-nav" aria-label="{'Main navigation' if lang=='en' else '主导航'}">{nav}</nav><nav class="languages" aria-label="{'Language' if lang=='en' else '语言'}">{languages}</nav></header>{content}<footer class="site-footer"><div><b>{e(t['brand'])}</b><p>{e(t['footer'])}</p></div><a href="{REPO}">{e(t['source'])}</a><span>v0.2.0 · 2026-12-06</span></footer></body></html>'''
 
 def wrapped(text,width):
     # East-Asian characters get roughly twice the width of Latin glyphs.
@@ -90,17 +93,6 @@ def diagram_svg(d,lang,uid):
     pieces.append('</g></svg>')
     return ''.join(pieces)
 
-def home(lang,path):
-    t=T[lang];pre=root_prefix(path);other='zh' if lang=='en' else 'en'
-    rowgroups=[]
-    for start,end,key in [(0,4,'intro1'),(4,10,'intro2'),(10,12,'intro3')]:
-        rows=''.join(f'''<a class="lesson-row" data-course data-search="{e(l[lang]['title']+' '+l[lang]['dek'])}" href="{pre}{lesson_path(l,lang)}"><span class="lesson-index">{l['id']}</span><div><h3>{e(l[lang]['title'])}</h3><p>{e(l[lang]['dek'])}</p></div><span class="lesson-time">{l['minutes']} {e(t['min'])}</span></a>''' for l in LESSONS[start:end])
-        rowgroups.append(f'<section class="lesson-group"><h2>{e(t[key])}</h2>{rows}</section>')
-    cover=f'{pre}diagrams/{lang}/01.svg'
-    radar=''.join(f'<article class="radar-note"><p class="eyebrow">{e(note["published"])} · {e(note[lang]["category"])}</p><h3>{e(note[lang]["title"])}</h3><p>{e(note[lang]["body"])}</p><p><b>{e(t["implication"])}:</b> {e(note[lang]["implication"])}</p><a href="{e(note["url"])}">{e(note["source"])}</a><p class="metadata">{e(t["checked"])} {DATE}</p></article>' for note in RADAR['notes'])
-    content=f'''<main id="main" class="home"><section class="hero"><div class="hero-copy"><p class="eyebrow">{e(t['edition'])}</p><h1>{e(t['title'])}</h1><p class="hero-dek">{e(t['intro'])}</p><div class="hero-actions"><a class="button" href="{pre}{lesson_path(LESSONS[0],lang)}">{e(t['start'])}</a><a class="text-link" href="#lessons">{e(t['all'])}</a></div></div><figure class="hero-figure"><img src="{cover}" alt="{e(LESSONS[0][lang]['diagram']['alt'])}"><figcaption>{e(LESSONS[0][lang]['diagram']['caption'])}</figcaption></figure></section><section class="method"><p class="eyebrow">{e(t['series'])}</p><h2>{e(t['method'])}</h2><p>{e(t['method_body'])}</p></section><div id="lessons" class="course-head"><h2>{e(t['lessons'])}</h2><label><span class="sr-only">{e(t['search'])}</span><input id="course-search" type="search" placeholder="{e(t['placeholder'])}" autocomplete="off"></label></div><div class="course-list">{''.join(rowgroups)}<p id="search-empty" hidden>{e(t['empty'])}</p></div><section id="radar" class="radar"><p class="eyebrow">{DATE} · {e(t['radar'])}</p><h2>{e(t['current'])}</h2><p class="section-dek">{e(t['radar_intro'])}</p>{radar}</section><section id="about" class="about"><div><p class="eyebrow">OPEN KNOWLEDGE</p><h2>{e(t['about'])}</h2></div><div><p>{e(t['about_body'])}</p><p>{e(t['about_scope'])}</p><p><a href="{REPO}">{e(t['source'])}</a></p><details><summary>{e(t['note'])}</summary><p>{e(t['note_body'])}</p></details></div></section></main>'''
-    return shell(lang,path,t['brand'],t['intro'],content,f'{other}/index.html')
-
 def lesson_page(l,lang):
     t=T[lang];v=l[lang];path=lesson_path(l,lang);pre=root_prefix(path);other='zh' if lang=='en' else 'en'
     sections=''.join(f'<section class="reading-section" id="section-{i}"><h2>{e(s["heading"])}</h2>{paragraphs(s["paragraphs"])}</section>' for i,s in enumerate(v['sections']))
@@ -129,17 +121,65 @@ def lesson_page(l,lang):
 # explanations remain available in a closed supplement for accessibility/depth.
 supplement_page = lesson_page
 
-def home(lang,path):
+def season_for(l):
+    return next(season for season in SEASONS['seasons'] if l['id'] in season['lesson_ids'])
+
+def season_name(number,lang):
+    return f'第 {number} 期' if lang=='zh' else f'Season {number:02d}'
+
+def recent_context(lang,pre,lesson_id=None):
+    notes=[n for n in RADAR['notes'] if lesson_id is None or lesson_id in n['lesson_ids']]
+    result=''
+    for note in notes:
+        related=' · '.join(f'<a href="{pre}{lesson_path(next(x for x in LESSONS if x["id"]==i),lang)}">{i}</a>' for i in note['lesson_ids'])
+        label='项目推论与课程联系' if lang=='zh' else 'Course connection · project inference'
+        result+=f'<article class="radar-note"><p class="eyebrow">{e(note["published"])} · {e(note[lang]["category"])}</p><h3>{e(note[lang]["title"])}</h3><p>{e(note[lang]["body"])}</p><p><b>{label}：</b>{e(note[lang]["implication"])}</p><p class="metadata">{e(note[lang]["limit"])}</p><a href="{e(note["url"])}">{e(note["source"])}</a><p class="metadata">{related} · {T[lang]["checked"]} {RADAR["verified_at"]} · {T[lang]["review"]} {RADAR["review_due_at"]}</p></article>'
+    return result
+
+def home(lang,path,selected_season=None):
     t=T[lang];pre=root_prefix(path);other='zh' if lang=='en' else 'en'
     title='先看懂一张图，再打开一个世界。' if lang=='zh' else 'Understand the picture. See the system.'
-    intro='12 课图文信息图，把核心原理、过程和例子直接画出来。中英文可切换，详细文字按需展开。' if lang=='zh' else 'Twelve illustrated explainers put the concepts, processes and examples inside the picture. Choose English or Chinese; open the supporting text when you want more.'
-    cards=''.join(f'<a class="poster-card" data-course data-search="{e(l[lang]["title"]+" "+l[lang]["dek"])}" href="{pre}{lesson_path(l,lang)}"><img src="{pre}posters/{lang}/{l["id"]}.png" alt="{e(l[lang]["diagram"]["alt"])}" width="1024" height="1536" loading="{"eager" if int(l["id"])<=3 else "lazy"}"><div class="poster-card-caption"><span>{l["id"]} · {l["level"]}</span><h2>{e(l[lang]["title"])}</h2></div></a>' for l in LESSONS)
-    notes=''.join(f'<article class="radar-note"><p class="eyebrow">{e(note["published"])} · {e(note[lang]["category"])}</p><h3>{e(note[lang]["title"])}</h3><p>{e(note[lang]["body"])}</p><p>{e(note[lang]["implication"])}</p><a href="{e(note["url"])}">{e(note["source"])}</a></article>' for note in RADAR['notes'])
-    content=f'<main id="main" class="visual-home"><header class="gallery-intro"><p class="eyebrow">{e(t["edition"])}</p><h1>{e(title)}</h1><p>{e(intro)}</p></header><section id="lessons"><div class="course-head"><h2>{e(t["lessons"])}</h2><label><span class="sr-only">{e(t["search"])}</span><input id="course-search" type="search" placeholder="{e(t["placeholder"])}"></label></div><div class="poster-grid">{cards}</div><p id="search-empty" hidden>{e(t["empty"])}</p></section><section id="radar" class="home-supplement"><details><summary>{e(t["radar"])} · {DATE}</summary><p>{e(t["radar_intro"])}</p>{notes}</details></section><section id="about" class="home-supplement"><details><summary>{e(t["about"])}</summary><p>{e(t["about_body"])}</p><p>{e(t["about_scope"])}</p><p>{e(t["note_body"])}</p><p><a href="{REPO}">{e(t["source"])}</a></p></details></section></main>'
-    return shell(lang,path,t['brand'],intro,content,f'{other}/index.html')
+    intro='沿原规划逐层展开，用图文连接通用机制、生活工作和当代产业。中英文可切换，详细文字按需展开。' if lang=='zh' else 'Follow the original curriculum from durable mechanisms to everyday work and current industry. Choose English or Chinese; open supporting text when you want more.'
+    edition=f'{len(SEASONS["seasons"])} 期 · {len(LESSONS)} 课 · English / 中文' if lang=='zh' else f'{len(SEASONS["seasons"])} seasons · {len(LESSONS)} lessons · English / 中文'
+    navigation=f'<a href="{pre}{lang}/index.html">'+('全部课程' if lang=='zh' else 'All lessons')+'</a>'
+    for season in SEASONS['seasons']:
+        active='aria-current="page"' if selected_season==season['id'] else ''
+        navigation+=f'<a {active} href="{pre}{lang}/seasons/{season["id"]:02d}/index.html">{season_name(season["id"],lang)}</a>'
+    groups=''
+    for season in reversed(SEASONS['seasons']):
+        if selected_season and selected_season!=season['id']:continue
+        items=[l for l in LESSONS if l['id'] in season['lesson_ids']]
+        cards=''.join(f'<a class="poster-card" data-course data-search="{e(l[lang]["title"]+" "+l[lang]["dek"])}" href="{pre}{lesson_path(l,lang)}"><img src="{pre}posters/{lang}/{l["id"]}.png" alt="{e(l[lang]["diagram"]["alt"])}" width="1024" height="1536" loading="{"eager" if l in items[:3] else "lazy"}"><div class="poster-card-caption"><span>{l["id"]} · {l["level"]}</span><h3>{e(l[lang]["title"])}</h3></div></a>' for l in items)
+        groups+=f'<section class="season-group" id="season-{season["id"]}"><header><p class="eyebrow">{season_name(season["id"],lang)} · {len(items)} {"课" if lang=="zh" else "lessons"}</p><h2>{e(season["title_zh" if lang=="zh" else "title_en"])}</h2></header><div class="poster-grid">{cards}</div></section>'
+    notes_title='与当下连接 · 有日期的产业与 AI 观察' if lang=='zh' else 'The contemporary connection · dated industry and AI notes'
+    content=f'<main id="main" class="visual-home"><header class="gallery-intro"><p class="eyebrow">{edition}</p><h1>{e(title)}</h1><p>{e(intro)}</p><nav class="season-tabs">{navigation}</nav></header><div id="lessons" class="course-head"><h2>{e(t["lessons"])}</h2><label><span class="sr-only">{e(t["search"])}</span><input id="course-search" type="search" placeholder="{e(t["placeholder"])}"></label></div>{groups}<p id="search-empty" hidden>{e(t["empty"])}</p><section id="radar" class="home-supplement"><details><summary>{notes_title} · {DATE}</summary><p>{e(t["radar_intro"])}</p>{recent_context(lang,pre)}</details></section><section id="about" class="home-supplement"><details><summary>{e(t["about"])}</summary><p>{e(t["about_body"])}</p><p>{e(t["note_body"])}</p><p><a href="{pre}{lang}/curriculum/index.html">{("查看原规划与发布进度" if lang=="zh" else "Original curriculum and publication progress")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与长期要求" if lang=="zh" else "Original brief and permanent requirements")}</a></p></details></section></main>'
+    alternate=f'{other}/seasons/{selected_season:02d}/index.html' if selected_season else f'{other}/index.html'
+    return shell(lang,path,t['brand'],intro,content,alternate)
+
+def curriculum_page(lang):
+    path=f'{lang}/curriculum/index.html';pre=root_prefix(path);other='zh' if lang=='en' else 'en'
+    title='原规划课程地图 · 72 个单元' if lang=='zh' else 'The original curriculum · 72 units'
+    info='12 个方向、6 种深度。已发布单元可点击；其余保留在原规划中。新课必须满足原定前置知识。' if lang=='zh' else 'Twelve directions, six depths. Published units link to lessons; the rest retain their place in the original plan. New lessons must satisfy its prerequisites.'
+    labels=[level['name_zh' if lang=='zh' else 'name_en'] for level in ROADMAP['levels']]
+    rows=''
+    for track in ROADMAP['tracks']:
+        cells=''
+        for unit in track['units']:
+            name=unit['title_zh' if lang=='zh' else 'title_en'];uid=unit['id']
+            published=next((l for l in LESSONS if l['track']+'-'+l['level']==uid),None)
+            if published:
+                item=f'<a href="{pre}{lesson_path(published,lang)}">{e(name)}</a><small>{season_name(season_for(published)["id"],lang)} · {published["id"]}</small>'
+            else:item=f'<span>{e(name)}</span><small>{"待发布" if lang=="zh" else "Planned"}</small>'
+            cells+=f'<td><code>{uid}</code>{item}</td>'
+        rows+=f'<tr><th>{track["id"]}<br>{e(track["name_zh" if lang=="zh" else "name_en"])}</th>{cells}</tr>'
+    content=f'<main id="main" class="visual-home curriculum-page"><header class="gallery-intro"><p class="eyebrow">{len(LESSONS)} / 72 · {"已发布" if lang=="zh" else "published"}</p><h1>{title}</h1><p>{info}</p></header><div class="curriculum-table"><table><thead><tr><th>{"方向" if lang=="zh" else "Direction"}</th>'+''.join(f'<th>L{i} · {name}</th>' for i,name in enumerate(labels))+f'</tr></thead><tbody>{rows}</tbody></table></div><p><a href="{REPO}/blob/main/curriculum/original-blueprint.json">{("完整原始规划" if lang=="zh" else "Full original blueprint")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与已确认要求" if lang=="zh" else "Original brief and accepted requirements")}</a></p></main>'
+    return shell(lang,path,title,info,content,f'{other}/curriculum/index.html')
 
 def lesson_page(l,lang):
     t=T[lang];v=l[lang];path=lesson_path(l,lang);pre=root_prefix(path);other='zh' if lang=='en' else 'en'
+    season=season_for(l); unit_id=l['track']+'-'+l['level']
+    verified=l.get('verified_at',max(src['checked'] for src in l['sources']))
+    review='2027-06-06' if season['id']>1 else '2027-06-02'
     original=supplement_page(l,lang)
     body=re.search(r'<article class="lesson">(.*?)</article>',original,re.S).group(1)
     body=re.sub(r'<header class="lesson-header">.*?</header>','',body,count=1,flags=re.S)
@@ -151,10 +191,31 @@ def lesson_page(l,lang):
     download='下载图文 PNG' if lang=='zh' else 'Download the poster'
     close='关闭放大图' if lang=='zh' else 'Close enlarged poster'
     caption='核心内容请从图中阅读；详细解释与来源可在下方展开。图中价格与场景为教学示例。' if lang=='zh' else 'Read the core explanation inside the image. Supporting text and sources are below. Prices and scenes are teaching examples.'
+    if l['id']=='24':
+        caption=('图中展示监督学习的简化示例，不代表机器学习的全部范式。详解、来源与当下连接见下方。' if lang=='zh' else 'The poster illustrates supervised learning, one machine-learning approach. Explanation, sources and contemporary context are below.')
     image=f'{pre}posters/{lang}/{l["id"]}.png'
     previous=next((x for x in LESSONS if int(x['id'])==int(l['id'])-1),None);following=next((x for x in LESSONS if int(x['id'])==int(l['id'])+1),None)
     nav=''.join(f'<a href="{pre}{lesson_path(x,lang)}"><span>{e(t[key])}</span><strong>{e(x[lang]["title"])}</strong></a>' for x,key in [(previous,'previous'),(following,'next')] if x)
-    content=f'<main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">{e(t["series"])} / {l["id"]} · {l["level"]}</p><h1>{e(v["title"])}</h1></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="{image}" data-open-poster><img src="{image}" alt="{e(v["diagram"]["alt"])}" width="1024" height="1536" fetchpriority="high"></a><figcaption>{e(caption)}</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>{e(enlarge)}</button><a href="{image}" download="{l["id"]}-{lang}.png">{e(download)}</a></div><details id="notes" class="supporting-notes"><summary>{e(supplement_title)}</summary><div class="supplement-content"><p class="metadata">{e(t["updated"])} {DATE} · {e(t["review"])} 2027-06-02</p><p>{prose(v["scenario"])}</p>{body}</div></details><nav class="page-nav">{nav}</nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>{e(close)}</button></form><img src="{image}" alt="{e(v["diagram"]["alt"])}"></dialog></main>'
+    if l['id'] in ['21','22']:
+        folder=ROOT/'examples'/('order-store' if l['id']=='21' else 'retry-service')
+        script=folder/('report.py' if l['id']=='21' else 'demo.py')
+        output='Ana: USD 55.00\nBo: USD 12.00\nTOTAL: USD 67.00' if l['id']=='21' else 'First attempt: no response; outcome unknown to client\nRetry: HTTP 200, order-1\nOrders created: 1'
+        demo_title='完整示例与已核对输出' if lang=='zh' else 'Complete example and checked output'
+        body+=f'<section id="code" class="reading-section"><h2>{demo_title}</h2><pre><code>{e(output)}</code></pre><details><summary>{T[lang]["implementation"]}</summary><pre><code>{e(script.read_text())}</code></pre></details><p><a href="{REPO}/tree/main/examples/{folder.name}">{T[lang]["source"]}</a></p></section>'
+    if season['id']>1:
+        context_title='基础知识与当下产业的连接' if lang=='zh' else 'Connecting the foundation to current industry'
+        body+=f'<section class="reading-section" id="current-context"><h2>{context_title}</h2>{recent_context(lang,pre,l["id"])}</section>'
+    prerequisite_links=' · '.join(f'<a href="{pre}{lesson_path(next(x for x in LESSONS if x["id"]==i),lang)}">{i} · {e(next(x for x in LESSONS if x["id"]==i)[lang]["title"])}</a>' for i in l['prerequisites'])
+    prerequisite_text=(f'<p class="metadata prerequisite-links">{T[lang]["prior"]}: {prerequisite_links}</p>' if prerequisite_links else '')
+    lens=''
+    if season['id']>1:
+        candidates=[n for n in RADAR['notes'] if l['id'] in n['lesson_ids']]
+        preferred={'15':'work-and-skills','16':'source-control','24':'reliability-benchmark'}.get(l['id'])
+        n=next((n for n in candidates if n['id']==preferred),candidates[0])
+        label='当下连接' if lang=='zh' else 'The contemporary connection'
+        more='展开证据与适用边界' if lang=='zh' else 'Open evidence and limits'
+        lens=f'<aside class="current-lens"><p class="eyebrow">{label}</p><p class="metadata"><a href="{e(n["url"])}">{e(n["source"])}</a> · {n["published"]}</p><p>{e(n[lang]["implication"])}</p><a href="#notes" data-open-notes>{more}</a></aside>'
+    content=f'<main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">{season_name(season["id"],lang)} / {l["id"]} · {unit_id}</p><h1>{e(v["title"])}</h1>{prerequisite_text}</header><figure id="visual" class="teaching-poster"><a class="poster-open" href="{image}" data-open-poster><img src="{image}" alt="{e(v["diagram"]["alt"])}" width="1024" height="1536" fetchpriority="high"></a><figcaption>{e(caption)}</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>{e(enlarge)}</button><a href="{image}" download="{l["id"]}-{lang}.png">{e(download)}</a></div>{lens}<details id="notes" class="supporting-notes"><summary>{e(supplement_title)}</summary><div class="supplement-content"><p class="metadata">{e(t["updated"])} {verified} · {e(t["review"])} {review}</p><p>{prose(v["scenario"])}</p>{body}</div></details><nav class="page-nav">{nav}</nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>{e(close)}</button></form><img src="{image}" alt="{e(v["diagram"]["alt"])}"></dialog></main>'
     return shell(lang,path,v['title'],v['dek'],content,lesson_path(l,other),l['id'])
 
 
@@ -162,9 +223,14 @@ def build(out):
     out.mkdir(parents=True,exist_ok=True)
     for lang in ['en','zh']:
         write(out,f'{lang}/index.html',home(lang,f'{lang}/index.html'))
+        for season in SEASONS['seasons']:
+            path=f'{lang}/seasons/{season["id"]:02d}/index.html'
+            write(out,path,home(lang,path,season["id"]))
+        write(out,f'{lang}/curriculum/index.html',curriculum_page(lang))
         for l in LESSONS:
             write(out,lesson_path(l,lang),lesson_page(l,lang))
-            write(out,f'diagrams/{lang}/{l["id"]}.svg',diagram_svg(l[lang]['diagram'],lang,l['id']))
+            if int(l['id'])<=12:
+                write(out,f'diagrams/{lang}/{l["id"]}.svg',diagram_svg(l[lang]['diagram'],lang,l['id']))
     write(out,'index.html',home('en','index.html'))
     write(out,'404.html',shell('en','404.html',T['en']['title404'],'Page not found',f'<main id="main" class="not-found"><h1>{T["en"]["title404"]}</h1><a href="en/index.html">{T["en"]["back"]}</a></main>','zh/index.html'))
     shutil.copytree(ROOT/'site-assets',out/'assets',dirs_exist_ok=True)
@@ -172,7 +238,7 @@ def build(out):
         shutil.copytree(ROOT/'visual-assets'/lang,out/'posters'/lang,dirs_exist_ok=True)
     write(out,'.nojekyll','')
     write(out,'robots.txt','User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n')
-    urls=['en/index.html','zh/index.html']+[lesson_path(l,lang) for l in LESSONS for lang in ['en','zh']]
+    urls=['en/index.html','zh/index.html']+[f'{lang}/seasons/{season["id"]:02d}/index.html' for lang in ['en','zh'] for season in SEASONS['seasons']]+[f'{lang}/curriculum/index.html' for lang in ['en','zh']]+[lesson_path(l,lang) for l in LESSONS for lang in ['en','zh']]
     write(out,'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{p}</loc><lastmod>2026-12-06</lastmod></url>' for p in urls)+'</urlset>')
 
 def fingerprints(path):
@@ -187,4 +253,4 @@ if __name__=='__main__':
         print('Generated site matches all source files.')
     else:
         if (ROOT/'docs').exists():shutil.rmtree(ROOT/'docs')
-        build(ROOT/'docs');print(f'Built {len(LESSONS)*2} lesson pages, 24 SVG diagrams and bilingual homepages.')
+        build(ROOT/'docs');print(f'Built {len(LESSONS)*2} poster-led lessons, season galleries and curriculum maps.')

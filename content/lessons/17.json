@@ -1,0 +1,292 @@
+{
+  "id": "17",
+  "slug": "internet-addresses-and-rules",
+  "track": "T06",
+  "level": "L1",
+  "prerequisites": [
+    "08"
+  ],
+  "unit_id": "T06-L1",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "minutes": 11,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "IETF RFC 1034: Domain Names — Concepts and Facilities",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+      "supports": "DNS names, records, caching and address lookup.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "IETF RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "supports": "HTTP resource identifiers, HTTPS default port443 and request/response responsibilities.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "IETF RFC 9114: HTTP/3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9114.html",
+      "supports": "HTTP/3 maps HTTP semantics over QUIC rather than TCP.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "IETF RFC 5737: IPv4 Address Blocks Reserved for Documentation",
+      "url": "https://www.rfc-editor.org/rfc/rfc5737.html",
+      "supports": "192.0.2.0/24 is reserved for documentation examples.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "互联网的地址与规则",
+    "dek": "网址、域名、IP、端口和路径各管一件事，协议让不同设备按共同规则协作。",
+    "scenario": "浏览器里输入 https://shop.example/orders/101，看起来是一串地址，实际上包含几种不同的说明：采用什么协议、访问哪个主机、请求什么资源。下面的域名和 192.0.2.10 都只用于教学，不代表一个可访问的真实商店。",
+    "sections": [
+      {
+        "heading": "一个网址，几种不同的职责",
+        "paragraphs": [
+          "https 是方案，shop.example 是主机名，/orders/101 是路径。它们共同组成这次访问的 URL。路径通常由应用解释，可以表示第 101 号订单；它不必对应服务器磁盘上的同名文件。",
+          "HTTPS 没有显式写端口时默认使用 443。端口是传输端点上的逻辑编号，不是数据中心的一扇实体门。同一主机可以承载多种服务；一个 IP 也不必只对应一个网站。"
+        ]
+      },
+      {
+        "heading": "DNS 查名字，IP 帮助网络投递",
+        "paragraphs": [
+          "浏览器需要获得可用的网络地址。DNS 解析在本例中把主机名 shop.example 对应到示意 IP 192.0.2.10；发给 DNS 的地址查询不会把 /orders/101 当成主机名的一部分。DNS 还支持其他记录，不只是名字与 IP 的简单对照表。",
+          "一个名字可以有多个地址，结果也可能随位置和时间变化。解析结果可以缓存，因而每次点击不一定重新查询。IP 地址帮助网络把数据送向目标；它本身不说明用户有权访问哪张订单。"
+        ]
+      },
+      {
+        "heading": "分层让各部分只解决自己的问题",
+        "paragraphs": [
+          "Wi-Fi 或蜂窝网络负责接入，IP 处理跨网络投递，传输协议帮助应用之间交换数据，HTTP 定义请求与响应的含义。这样的分工让网页应用不必自己控制每一段无线信号。",
+          "分层是一种理解职责的方法，不能把所有实现硬塞进完全相同的流水线。HTTP/1.1 和 HTTP/2 常使用 TCP；HTTP/3 使用 QUIC。把“HTTP 一定等于 TCP”记成规则，就会错过这些实现差异。",
+          "真实部署中，域名对应的地址还可能属于代理或边缘节点，后面再连接其他服务。因此图中的“目标主机”不必等于保存订单的那台机器。地址、连接与应用角色需要分别理解，不能由一个域名推断完整部署结构。"
+        ]
+      },
+      {
+        "heading": "TLS 保护连接，应用仍要判断权限",
+        "paragraphs": [
+          "HTTPS 使用安全连接保护传输中的机密性和完整性，并通过证书等机制验证所连接服务的身份。它不是让业务自动正确的开关：服务端仍需要检查登录状态与订单权限，不能因为路径中有 101 就返回任何人的资料。",
+          "本例的工作分工是：DNS 找到主机地址，连接使用目标地址和通常的 443 端口，HTTP 请求携带资源路径，应用决定如何回应。这些规则让设备能够合作，也帮助我们定位“名字找不到”“连接失败”和“业务拒绝”之间的区别。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "把一个网址拆成职责",
+      "nodes": [
+        {
+          "label": "URL",
+          "detail": "https://shop.example/orders/101"
+        },
+        {
+          "label": "DNS",
+          "detail": "shop.example → 192.0.2.10"
+        },
+        {
+          "label": "连接目标",
+          "detail": "示意 IP，通常端口 443"
+        },
+        {
+          "label": "HTTP 资源",
+          "detail": "/orders/101"
+        },
+        {
+          "label": "应用规则",
+          "detail": "检查权限并准备响应"
+        }
+      ],
+      "caption": "域名用于解析，路径由应用解释。地址均为文档示例；HTTP/3 使用 QUIC，不能把所有 HTTP 都画成 TCP。",
+      "alt": "URL 中的主机名经 DNS 获得示意 IP，连接通常使用 HTTPS 443 端口，路径作为 HTTP 请求的一部分交给应用。"
+    },
+    "walkthrough": [
+      {
+        "title": "分解网址",
+        "text": "方案是 https，主机名是 shop.example，资源路径是 /orders/101。URL 未另写端口。"
+      },
+      {
+        "title": "查到示意网络地址",
+        "text": "教学 DNS 结果采用 192.0.2.10；它来自文档保留网段，不是让读者实际连接的商店。"
+      },
+      {
+        "title": "访问服务与资源",
+        "text": "浏览器建立适当的安全连接，通常以 443 为目标端口，再请求 /orders/101；服务端仍需授权检查。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "DNS 把完整网址翻译成一个 IP。",
+        "correction": "本例的地址解析针对主机名；/orders/101 这样的资源路径不由 DNS 查找。"
+      },
+      {
+        "claim": "HTTPS 说明网站的所有业务行为都可靠。",
+        "correction": "连接保护与业务逻辑、授权和数据质量属于不同职责。"
+      }
+    ],
+    "industry": {
+      "title": "一条地址连接多种技术工作",
+      "body": "域名运营、网络接入、证书、流量路由和应用接口需要共同配合。服务迁移时，名字、地址与实际后端可以分别变化；清楚区分它们，有助于排查故障而不盲目重装应用。"
+    },
+    "ai": {
+      "title": "AI 工具调用也必须访问明确的目标",
+      "body": "助手调用一个服务时，仍然依赖 URL、网络协议和授权规则。模型理解了用户意图，不代表它访问到了正确域名，也不代表目标服务已授予数据权限。"
+    },
+    "takeaways": [
+      "主机名、IP、端口与路径负责不同层面的定位。",
+      "DNS 地址解析不处理应用资源路径。",
+      "协议分工可以演进，连接安全也不能代替业务授权。"
+    ],
+    "glossary": [
+      {
+        "term": "URL",
+        "definition": "标识资源并说明访问方案等信息的统一资源定位符。"
+      },
+      {
+        "term": "DNS",
+        "definition": "查询域名相关记录的分布式系统。"
+      },
+      {
+        "term": "IP 地址",
+        "definition": "网络层用于寻址和投递的地址。"
+      },
+      {
+        "term": "端口",
+        "definition": "传输端点上区分应用通信的逻辑编号。"
+      },
+      {
+        "term": "TLS",
+        "definition": "用于保护通信机密性、完整性及验证服务身份的安全协议。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Internet addresses and rules",
+    "dek": "A URL, host name, IP address, port, and path each have a different job.",
+    "scenario": "Enter https://shop.example/orders/101 in a browser. One apparent address contains several instructions: which scheme to use, which host to contact, and which resource to request. The domain and 192.0.2.10 in this lesson are documentation examples, not a real shop to visit.",
+    "sections": [
+      {
+        "heading": "One URL carries several responsibilities",
+        "paragraphs": [
+          "The scheme is https, the host name is shop.example, and the path is /orders/101. The application interprets that path: it might identify order 101 without corresponding to a physical file with the same name.",
+          "When an HTTPS URL does not specify another port, its default is 443. A port is a logical transport-endpoint number, not a literal door in a data center. One host can support several services, while one IP address can serve several websites."
+        ]
+      },
+      {
+        "heading": "DNS looks up names; IP supports delivery",
+        "paragraphs": [
+          "A client needs a usable network destination. Our illustrative DNS lookup maps shop.example to 192.0.2.10. The address query does not treat /orders/101 as part of the host name. DNS also provides other record types, so it is more than a simple name-to-address dictionary.",
+          "One name can have multiple addresses, and answers may change with location or time. Cached results mean that every click need not trigger a new lookup. IP addressing helps route data toward a destination; it does not establish permission to read an order."
+        ]
+      },
+      {
+        "heading": "Layers separate cooperating responsibilities",
+        "paragraphs": [
+          "Wi-Fi or a cellular network provides access. IP supports delivery across networks. Transport protocols support data exchange between applications, and HTTP defines request and response meanings. A shopping application does not have to control each radio signal itself.",
+          "These layers describe responsibilities rather than one immutable implementation. HTTP/1.1 and HTTP/2 commonly use TCP, while HTTP/3 uses QUIC. Treating all HTTP as TCP would confuse application semantics with a particular transport.",
+          "A resolved destination may belong to a proxy or edge service that contacts other systems behind it. The host reached by the client need not be the machine storing the order. One domain name does not reveal the entire deployment."
+        ]
+      },
+      {
+        "heading": "TLS protects a connection, not every business decision",
+        "paragraphs": [
+          "HTTPS protects data in transit and uses mechanisms such as certificates to authenticate the service endpoint. The application must still validate a session and determine whether that user may read the requested order. A resource identifier does not grant access.",
+          "The worked path separates the jobs: DNS supplies an address; the connection uses that address and normally port 443; HTTP carries the resource path; the application decides how to respond. The separation helps distinguish lookup failures, connection failures, and business-level rejection."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Separate the jobs inside one URL",
+      "nodes": [
+        {
+          "label": "URL",
+          "detail": "https://shop.example/orders/101"
+        },
+        {
+          "label": "DNS",
+          "detail": "shop.example → 192.0.2.10"
+        },
+        {
+          "label": "Connection target",
+          "detail": "Example IP, usually port 443"
+        },
+        {
+          "label": "HTTP resource",
+          "detail": "/orders/101"
+        },
+        {
+          "label": "Application rules",
+          "detail": "Authorize and respond"
+        }
+      ],
+      "caption": "DNS resolves the host, while the application interprets the path. Addresses are documentation examples. HTTP/3 uses QUIC.",
+      "alt": "The host name is resolved to an example IP, the HTTPS connection normally uses port 443, and the resource path is sent in an HTTP request."
+    },
+    "walkthrough": [
+      {
+        "title": "Parse the URL",
+        "text": "The scheme is https, the host is shop.example, and the resource path is /orders/101. No alternate port is specified."
+      },
+      {
+        "title": "Obtain an example address",
+        "text": "The illustrative DNS result is 192.0.2.10, from a range reserved for documentation, not a public shop to connect to."
+      },
+      {
+        "title": "Contact a service and request a resource",
+        "text": "The browser establishes an appropriate secure connection, normally to port 443, and requests /orders/101. The service still checks authorization."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "DNS translates the entire URL into an IP address.",
+        "correction": "This address lookup concerns the host name, not the application path /orders/101."
+      },
+      {
+        "claim": "HTTPS proves all business behavior is reliable.",
+        "correction": "Connection protection, authorization, application logic, and data quality have different responsibilities."
+      }
+    ],
+    "industry": {
+      "title": "Addresses connect several kinds of work",
+      "body": "Domain operations, connectivity, certificates, routing, and application interfaces cooperate. Names, addresses, and backend services can change separately during a migration. Keeping their roles distinct improves diagnosis."
+    },
+    "ai": {
+      "title": "A tool call still needs the right destination",
+      "body": "An AI assistant accessing a service depends on URLs, protocols, and permission rules. Understanding a request does not prove it contacted the right host or received authorization to use the data."
+    },
+    "takeaways": [
+      "Host names, IP addresses, ports, and paths locate things at different layers.",
+      "DNS address lookup does not interpret an application resource path.",
+      "Protocol implementations evolve, and connection security does not replace authorization."
+    ],
+    "glossary": [
+      {
+        "term": "URL",
+        "definition": "A resource identifier including a scheme and other location information."
+      },
+      {
+        "term": "DNS",
+        "definition": "A distributed system for querying records associated with domain names."
+      },
+      {
+        "term": "IP address",
+        "definition": "A network-layer address used for addressing and delivery."
+      },
+      {
+        "term": "Port",
+        "definition": "A logical transport-endpoint number distinguishing application communication."
+      },
+      {
+        "term": "TLS",
+        "definition": "A protocol protecting communication confidentiality and integrity and supporting endpoint authentication."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "api-verification"
+  ]
+}

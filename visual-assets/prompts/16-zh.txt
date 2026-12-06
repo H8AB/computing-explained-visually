@@ -1,0 +1,10 @@
+Use case: text-localization. Input is the final English lesson16 poster. Preserve portrait1024×1536 illustration, exact Git graph, all arrowheads, commit labels and branch labels, relative layout and intended semantics. Translate all English instructional text to clear Simplified Chinese. Code identifiers,C0/C1/C2/C3,main,feature,status,state,API,Git may remain literal; no English sentences remain.
+Exact ORIGINAL main title "协作开发的共同语言". Subtitle "记录版本，约定行为。"
+Main upper labels "工作区","暂存区 · 所选内容","提交 · 已记录快照"; arrows "选择内容","记录快照"; note "后续编辑不会自动进入暂存区。"
+File names may remain literal.
+Graph legend "箭头从子提交指向父提交". Time axis "时间向右推进". Branch definition "分支是可移动的引用". C3subtitle "合并：两个父提交". Keep C3→C1,C2; C1,C2→C0; main→C3; feature→C2 EXACTLY, do notreversearrows.
+Lower artifacts "接口：status字段"; "依赖"; "测试"; testitems "构建","单元","集成"; "文档"; "预期／实际"; expectedstatus andactualstate unchangedidentifiers.
+Worked-example strip "完整示例：接口不一致"; "界面读取 status"; "服务返回 state"; warning "无合并冲突 ≠ 行为正确".
+Bottom takeaway "历史记录变更，评审与检查提供证据。"
+Footer "Git概念示意；合并成功不能替代测试。"
+Core: working/staged/committed statesremain distinct;branchlabels are pointers,notcopies; mergeisnottest. English screen comments translate when readable, code syntax preserved.

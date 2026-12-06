@@ -1,0 +1,301 @@
+{
+  "id": "15",
+  "unit_id": "T08-L0",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "slug": "a-feature-needs-a-team",
+  "track": "T08",
+  "level": "L0",
+  "prerequisites": [],
+  "minutes": 10,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Google Engineering Practices — What to look for in a code review",
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+      "supports": "Reviewing design, user-facing functionality, complexity, tests and documentation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Google SRE — Release Engineering",
+      "url": "https://sre.google/sre-book/release-engineering/",
+      "supports": "Building, testing, packaging and releasing identifiable software versions.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Google SRE — Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "supports": "Observing running services and detecting user-relevant problems after delivery.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Google Cloud — Announcing the second edition of Site Reliability Engineering",
+      "url": "https://cloud.google.com/blog/products/devops-sre/sre-book-second-edition",
+      "supports": "Dated contemporary context:2026-10-12 announcement discusses AI-era reliability, evolving organization and continuing human responsibility; a Google account, not a universal staffing rule.",
+      "checked": "2026-12-06",
+      "published_at": "2026-10-12",
+      "evidence_type": "vendor_engineering",
+      "review_due_at": "2027-03-06"
+    }
+  ],
+  "zh": {
+    "title": "一个小功能为什么需要一群人",
+    "dek": "一个订单状态标签，需要有人定义含义、设计体验、实现逻辑、核对行为、交付版本并持续运行。",
+    "scenario": "顾客只想知道：“我的订单发货了吗？”页面上可能只多一行“已发货”。但这行字需要回答谁能看、数据来自哪里、信息有多新，以及出错时显示什么。本课用虚构订单O15展示功能背后的不同责任。",
+    "sections": [
+      {
+        "heading": "需求先定义什么才算帮到了用户",
+        "paragraphs": [
+          "需求工作把模糊愿望变成明确行为。这里约定：顾客只能看到自己的订单；已发货表示系统收到出库确认，不表示已经送达；状态旁显示更新时间。没有这些约定，不同参与者可能交付看似相同、含义不同的标签。",
+          "设计工作把规则变成可以使用的体验：状态文字是否清楚，等待时显示什么，失败是否提供重试或帮助入口。对于颜色辨识或读屏用户，也需要有文字表达。设计不仅是选择按钮颜色，还要让边界与反馈可理解。"
+        ]
+      },
+      {
+        "heading": "实现把界面、服务与记录连接起来",
+        "paragraphs": [
+          "代码要读取正确订单、核对访问权限、解释状态并更新界面。页面需要与服务约定字段名称及含义，服务又依赖订单记录。任何一处把“已发货”误解为“已送达”，都可能让顾客得到错误信息。",
+          "一个人可以承担这些工作，但职责仍然存在。团队规模、专业分工和风险不同，参与人数也会不同。这张角色地图说明需要考虑哪些工作，不是在规定每个小功能都必须雇用六个人。"
+        ]
+      },
+      {
+        "heading": "核对行为与交付版本是不同工作",
+        "paragraphs": [
+          "验证要检查正常状态，也要检查订单不存在、权限不足、服务超时和旧数据等情况。代码看起来合理，不足以证明顾客使用时会看到正确结果。自动检查与人工观察各有作用，检查通过也有自己的覆盖范围。",
+          "发布工作把已选择的代码、配置和依赖组成可识别版本，并决定怎样让用户获得它。出现问题时，要知道正在运行哪个版本，是否能撤回或降级。把代码合并进仓库，不等于功能已经安全地交付。"
+        ]
+      },
+      {
+        "heading": "上线以后，工作仍在继续",
+        "paragraphs": [
+          "运营与运行维护要观察状态查询是否失败、更新是否滞后、顾客是否误解文案。真实使用带来的反馈可能促使需求与设计重新调整。开发可以迭代，实际工作也会并行，不一定机械地经过一次单向流水线。",
+          "为了赶演示而把状态写死，可能短期可用，却留下以后接入真实数据和验证的工作。技术债描述某些当前选择怎样增加未来修改成本；它不意味着所有简化都错误。关键是知道省略了什么、谁来处理，以及何时重新评估。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "cycle",
+      "title": "订单状态功能的六种责任",
+      "nodes": [
+        {
+          "label": "需求",
+          "detail": "自己的订单；已发货≠已送达"
+        },
+        {
+          "label": "设计",
+          "detail": "清楚状态、等待与错误反馈"
+        },
+        {
+          "label": "实现",
+          "detail": "连接界面、服务与记录"
+        },
+        {
+          "label": "验证",
+          "detail": "正常、拒绝、超时与旧数据"
+        },
+        {
+          "label": "交付",
+          "detail": "可识别版本与回退方案"
+        },
+        {
+          "label": "运营",
+          "detail": "观察问题，把反馈带回需求"
+        }
+      ],
+      "caption": "六种责任可以由一人或多人承担，迭代时也可交叠进行；图示并非固定编制或严格瀑布流程。",
+      "alt": "需求、设计、实现、验证、交付与运营共同围绕订单状态功能工作，运行反馈回到需求。"
+    },
+    "walkthrough": [
+      {
+        "title": "约定状态含义",
+        "text": "O15收到出库确认，因此可以显示已发货；没有签收证据，不能改成已送达。"
+      },
+      {
+        "title": "把失败纳入体验",
+        "text": "服务超时时，页面显示暂时无法更新及上次更新时间，不悄悄编造一个新状态。"
+      },
+      {
+        "title": "发布后继续观察",
+        "text": "团队记录查询失败和数据滞后，并依据真实反馈改进。版本记录使问题可以对应到具体变更。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "功能只有一行字，所以只需要写一行代码。",
+        "correction": "文字背后可能有规则、权限、数据新鲜度、失败处理和维护责任。"
+      },
+      {
+        "claim": "这里有六种角色，就必须有六个人。",
+        "correction": "角色说明责任；一人可以兼任，实际分工取决于规模与风险。"
+      }
+    ],
+    "industry": {
+      "title": "2026年的变化，仍连接着长期责任",
+      "body": "Google在2026年10月12日介绍新版SRE书时，讨论了AI、平台工程与组织方式的变化，也强调可靠性中的人和文化。它是企业自身经验；对本例的启发是，交付速度变化时，验证、运行与责任分配仍需明确。核对日：2026-12-06。"
+    },
+    "ai": {
+      "title": "AI生成代码后，谁对含义与结果负责",
+      "body": "AI可以协助实现和解释日志，但不能仅凭生成速度决定已发货的业务含义。结合上述2026年可靠性讨论，团队还需要规格、评审、检查与故障反馈；这里不据此推断固定的岗位数量或效率增幅。"
+    },
+    "takeaways": [
+      "小功能也需要清楚的业务含义、使用体验与系统连接。",
+      "需求到运营是责任地图，一人可以承担多个角色。",
+      "交付后持续观察；把简化留下的未来工作说清楚。"
+    ],
+    "glossary": [
+      {
+        "term": "需求 · requirement",
+        "definition": "用户目标及系统应表现出的行为与约束。"
+      },
+      {
+        "term": "验证 · verification",
+        "definition": "检查实现的行为是否符合明确约定。"
+      },
+      {
+        "term": "交付 · release",
+        "definition": "把选定版本及配置提供给实际使用环境。"
+      },
+      {
+        "term": "运行维护 · operations",
+        "definition": "持续观察、支持和恢复正在运行的系统。"
+      },
+      {
+        "term": "技术债 · technical debt",
+        "definition": "当前选择带来的未来修改与维护负担。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Why can a small feature involve a whole team?",
+    "dek": "One order-status label needs clear meaning, usable design, implementation, checks, delivery and ongoing operation.",
+    "scenario": "A customer asks whether an order has shipped. The screen may gain just one label. That label still needs a data source, access rules, a freshness policy and failure behavior. Fictional order O15 reveals the responsibilities behind a small feature.",
+    "sections": [
+      {
+        "heading": "Requirements define useful behavior",
+        "paragraphs": [
+          "Our example allows customers to view only their own orders. Shipped means an outbound confirmation has been recorded, not that a parcel was delivered. The interface also shows an update time. Without these agreements, similar-looking labels can communicate different promises.",
+          "Design turns the rules into an understandable experience. It covers readable status text, waiting states, failure feedback and accessible alternatives to color. These decisions determine whether a customer can interpret both the result and its limits."
+        ]
+      },
+      {
+        "heading": "Implementation connects several parts",
+        "paragraphs": [
+          "Code retrieves the correct order, checks access and presents its state. The interface and service must agree on fields and meanings; the service depends on stored records. Confusing shipped with delivered at any boundary can mislead the customer.",
+          "One person may perform all this work. Team size and specialization depend on scale, risk and organization. A responsibility map explains work that must be considered; it does not prescribe six employees for every feature."
+        ]
+      },
+      {
+        "heading": "Checking behavior differs from delivering a version",
+        "paragraphs": [
+          "Verification considers normal results and cases such as missing orders, denied access, timeouts and stale information. Plausible code is insufficient evidence about the user's experience. Automated checks and human observation can contribute, each with a limited scope.",
+          "Release work assembles selected code, configuration and dependencies into an identifiable version and controls how it reaches users. If something fails, operators need to identify what is running and how to roll back or degrade gracefully. Merging code is not the same as successful delivery."
+        ]
+      },
+      {
+        "heading": "Work continues after launch",
+        "paragraphs": [
+          "Operations observes failed queries, delayed updates and confusing behavior. Feedback can change requirements or design. Real development is iterative, and responsibilities can overlap rather than passing through a rigid one-way sequence.",
+          "Hard-coding a status for a demonstration may postpone real-data integration and validation. Technical debt describes future change costs created by some present choices. Simplification is not automatically wrong; teams need to know what was deferred, who owns it and when to reconsider it."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "cycle",
+      "title": "Six responsibilities behind an order-status feature",
+      "nodes": [
+        {
+          "label": "Request",
+          "detail": "Own order; shipped is not delivered"
+        },
+        {
+          "label": "Design",
+          "detail": "Clear status, waiting and failure feedback"
+        },
+        {
+          "label": "Code",
+          "detail": "Connect interface, service and records"
+        },
+        {
+          "label": "Verify",
+          "detail": "Normal, denied, delayed and stale cases"
+        },
+        {
+          "label": "Release",
+          "detail": "Identifiable version and rollback"
+        },
+        {
+          "label": "Operate",
+          "detail": "Observe and feed changes back"
+        }
+      ],
+      "caption": "One person can fill several roles. Responsibilities can overlap and repeat; the illustration does not prescribe staffing or a waterfall process.",
+      "alt": "Request, design, code, verify, release and operate surround an order-status feature, with operational feedback returning to requirements."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the label",
+        "text": "O15 has an outbound confirmation, so shipped is supported. Without delivery evidence, delivered is not."
+      },
+      {
+        "title": "Design for failure",
+        "text": "A timeout produces an update warning and last-update time rather than an invented fresh status."
+      },
+      {
+        "title": "Continue after release",
+        "text": "The team observes failures and stale data. Version records help relate problems to concrete changes."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "One line of interface text needs only one line of work.",
+        "correction": "Rules, access, freshness, failure behavior and maintenance may sit behind it."
+      },
+      {
+        "claim": "Six roles require six different people.",
+        "correction": "Roles describe responsibilities. Staffing depends on the system and its risks."
+      }
+    ],
+    "industry": {
+      "title": "A contemporary change, enduring responsibilities",
+      "body": "Google's October 12, 2026 SRE-book announcement discusses AI, platform engineering and changing organizational models while retaining the importance of people and culture. It is a company account. The connection here is clear responsibility for verification and operation as delivery practices change. Verified 2026-12-06."
+    },
+    "ai": {
+      "title": "Generated code still needs accountable meaning",
+      "body": "AI can help implement a feature or explain logs. Generation speed does not establish what shipped means. The 2026 reliability discussion connects new tools to specifications, review, checks and failure feedback, without establishing a universal staffing or productivity figure."
+    },
+    "takeaways": [
+      "Small features depend on clear meaning, experience and system connections.",
+      "The lifecycle maps responsibilities; one person can fill several roles.",
+      "Observe after launch and make deferred work explicit."
+    ],
+    "glossary": [
+      {
+        "term": "Requirement",
+        "definition": "A user goal with required behavior and constraints."
+      },
+      {
+        "term": "Verification",
+        "definition": "Checking behavior against explicit agreements."
+      },
+      {
+        "term": "Release",
+        "definition": "Providing a selected version and configuration for actual use."
+      },
+      {
+        "term": "Operations",
+        "definition": "Observing, supporting and recovering a running system."
+      },
+      {
+        "term": "Technical debt",
+        "definition": "Future change and maintenance costs created by present choices."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "api-verification",
+    "work-and-skills"
+  ],
+  "review_due_at": "2027-03-06"
+}

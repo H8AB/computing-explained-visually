@@ -1,0 +1,312 @@
+{
+  "id": "16",
+  "unit_id": "T08-L1",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "slug": "shared-language-of-development",
+  "track": "T08",
+  "level": "L1",
+  "prerequisites": [
+    "15"
+  ],
+  "minutes": 12,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Pro Git — What is Git?",
+      "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+      "supports": "Snapshots, working tree, staging and recorded commits.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Pro Git — Branches in a Nutshell",
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+      "supports": "Commit parent links and branches as movable references to commits.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Pro Git — Basic Branching and Merging",
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "supports": "Divergent branches, merge commits with multiple parents, and conflict resolution.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Anthropic — Redesigning source control at Anthropic",
+      "url": "https://www.anthropic.com/research/redesigning-source-control",
+      "supports": "2026-10-13 company engineering account, updated October15: agent-heavy development changes source-control/build/CI demands; its unusual scale is explicitly not universal.",
+      "checked": "2026-12-06",
+      "published_at": "2026-10-13",
+      "updated_at": "2026-10-15",
+      "evidence_type": "vendor_engineering",
+      "review_due_at": "2027-03-06"
+    }
+  ],
+  "zh": {
+    "title": "协作开发的共同语言",
+    "dek": "版本记录说明改过什么；接口、依赖、测试、文档与缺陷记录帮助人们判断这些改变意味着什么。",
+    "scenario": "两位同事同时修改订单状态功能：一位调整界面，一位修改服务返回字段。如果只互相发送“最终版2”文件，很难确认哪些变化已经组合。Git为变化提供记录，但协作还需要对行为与证据的共同理解。",
+    "sections": [
+      {
+        "heading": "工作区、暂存区与提交不是同一状态",
+        "paragraphs": [
+          "工作区是正在编辑的文件。暂存区记录准备放进下一次提交的内容。提交保存一个版本快照，并带有说明、作者等元数据及父提交关系。暂存之后继续编辑，新增修改不会自动进入刚才暂存的内容。",
+          "这不是把文件从一个文件夹搬进另一个文件夹的流程。图中的箭头表示选择和记录内容。Git以快照理解版本；实现可以复用未变内容，并不意味着每次提交都把所有文件完整复制一遍。"
+        ]
+      },
+      {
+        "heading": "分支是指向提交的名字",
+        "paragraphs": [
+          "分支是一个可移动的引用，指向某个提交。新提交建立后，当前分支通常向前移动。两条分支可以从同一祖先发展出不同提交，分别记录界面和服务的变化。分支名称与提交本身应当分开理解。",
+          "示例中C1和C2都以C0为父提交。把两条开发线合并为C3时，C3可以有C1和C2两个父提交。提交关系箭头从子提交指向父提交；时间前进方向与这种箭头的方向不同。图例必须说明画的是哪一种关系。"
+        ]
+      },
+      {
+        "heading": "合并代码，不等于验证行为",
+        "paragraphs": [
+          "Git可以组合文本变化，也可能要求处理冲突。即使没有文本冲突，界面读取status、服务却返回state，仍可能造成行为缺陷。一次成功合并说明版本整合完成了某些工作，不证明功能满足需求。",
+          "接口约定不同部分怎样交互，包括字段、类型、含义和失败方式。依赖是运行或构建所需的其他组件及版本。测试检查部分明确条件；文档保留用法与限制；缺陷记录说明预期、实际结果和复现条件。这些词连接了代码以外的协作。"
+        ]
+      },
+      {
+        "heading": "让变更成为可以讨论的对象",
+        "paragraphs": [
+          "好的变更说明交代修改原因和用户可见行为，便于同事比较前后差异。小而连贯的提交、可追踪问题和检查结果，有助于把讨论指向具体证据，而不是只依赖“我这里能运行”。",
+          "版本历史同样不能自动保证资料完整、密钥未泄露或程序可靠。需要评审、权限与相应检查。即使AI参与写代码，仍应记录它改变了哪些接口、依赖与行为，并让团队知道哪些结论经过验证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "记录内容与记录历史",
+      "nodes": [
+        {
+          "label": "工作区",
+          "detail": "正在编辑的文件"
+        },
+        {
+          "label": "暂存区",
+          "detail": "下一次提交所选内容"
+        },
+        {
+          "label": "提交快照",
+          "detail": "保存版本与元数据"
+        },
+        {
+          "label": "分支引用",
+          "detail": "main或feature指向提交"
+        },
+        {
+          "label": "父提交关系",
+          "detail": "C3→C1、C2；C1/C2→C0"
+        },
+        {
+          "label": "行为检查",
+          "detail": "合并完成仍需评审与测试"
+        }
+      ],
+      "caption": "上排表示内容选择与记录。提交图的箭头另有含义：子提交指向父提交；分支标签指向提交。两种箭头不可混用。",
+      "alt": "工作区内容被选择到暂存区，再记录为提交；分支引用指向提交，合并提交C3有父提交C1和C2，后者都指向祖先C0。"
+    },
+    "walkthrough": [
+      {
+        "title": "并行的变化",
+        "text": "C1记录界面改动，C2记录服务改动，它们的共同父提交为C0。"
+      },
+      {
+        "title": "记录整合",
+        "text": "普通双亲合并产生C3，父关系是C3→C1和C3→C2；main引用指向C3。这里不展示快进或变基。"
+      },
+      {
+        "title": "检查真实约定",
+        "text": "即使合并没有文本冲突，也要检查界面与服务是否采用同一个字段及状态含义。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "分支就是把全部文件复制出一份。",
+        "correction": "Git分支是指向提交的引用；工作区与存储实现是不同概念。"
+      },
+      {
+        "claim": "没有合并冲突，就说明功能已经正确。",
+        "correction": "文本能够组合，仍可能违反接口或业务约定，需要相应检查。"
+      }
+    ],
+    "industry": {
+      "title": "2026年，版本系统也面对新的工作量",
+      "body": "Anthropic在2026年10月13日的文章中描述了代理密集开发对版本控制、构建与CI的压力，并说明其场景规模特殊。它是公司自身经验，不能推出所有团队都应更换Git。核对日：2026-12-06。"
+    },
+    "ai": {
+      "title": "更多代码，需要更清楚的变更证据",
+      "body": "上述2026年案例把AI生成代码与协作基础设施联系起来。对本课的小团队，启发是保留明确提交、接口说明、依赖和检查结果；不是把合并数量当作软件价值，也不是把机器生成视为自动通过评审。"
+    },
+    "takeaways": [
+      "工作区、暂存内容和已记录提交是不同状态。",
+      "分支指向提交；提交指向父提交，合并可以有多个父提交。",
+      "版本整合之外，还需要接口、依赖、测试、文档与缺陷沟通。"
+    ],
+    "glossary": [
+      {
+        "term": "提交 · commit",
+        "definition": "记录版本快照、元数据及父关系的对象。"
+      },
+      {
+        "term": "暂存区 · staging area",
+        "definition": "准备进入下一次提交的内容状态。"
+      },
+      {
+        "term": "分支 · branch",
+        "definition": "指向某个提交、可随开发移动的引用。"
+      },
+      {
+        "term": "接口 · interface",
+        "definition": "不同部分进行交互的约定。"
+      },
+      {
+        "term": "依赖 · dependency",
+        "definition": "构建或运行所需的其他组件。"
+      },
+      {
+        "term": "缺陷 · bug",
+        "definition": "实际行为与所需行为之间的偏差。"
+      }
+    ]
+  },
+  "en": {
+    "title": "The shared language of collaborative development",
+    "dek": "History records what changed. Interfaces, dependencies, tests, documentation and bug reports explain what those changes mean.",
+    "scenario": "Two colleagues change an order-status feature: one updates the interface, the other a service field. Exchanging files named final-version2 makes their combined state unclear. Git records changes, while collaboration also needs agreement about behavior and evidence.",
+    "sections": [
+      {
+        "heading": "Working files, staging and commits differ",
+        "paragraphs": [
+          "The working tree contains editable files. The staging area represents content selected for the next commit. A commit records a version snapshot, metadata and parent relationships. Editing again after staging does not automatically add the new content to that selected state.",
+          "This is not a process that moves files between three physical folders. The arrows represent selecting and recording content. Git treats versions as snapshots, while its implementation can reuse unchanged data rather than copying every file in full each time."
+        ]
+      },
+      {
+        "heading": "A branch is a name pointing to a commit",
+        "paragraphs": [
+          "A branch is a movable reference. Creating a new commit normally advances the current branch. Two branches can develop from one ancestor, recording interface and service changes separately. A branch name and the commit it identifies are different things.",
+          "In our graph, C1 and C2 both have parent C0. An ordinary merge creates C3 with parents C1 and C2. Parent arrows point from child commit to parent commit. Time advances in the opposite direction, so the legend must establish which relationship arrows represent."
+        ]
+      },
+      {
+        "heading": "Merging is not behavior verification",
+        "paragraphs": [
+          "Git can combine text and may require conflict resolution. A conflict-free merge can still fail if the interface expects status while the service returns state. Integration history does not establish that a feature fulfills its requirement.",
+          "An interface defines interaction: fields, types, meanings and failures. Dependencies are components needed to build or run software. Tests examine selected conditions; documentation preserves usage and limitations; bug reports connect expected behavior, actual behavior and reproduction conditions. These concepts extend collaboration beyond file history."
+        ]
+      },
+      {
+        "heading": "Make a change discussable",
+        "paragraphs": [
+          "A useful change description explains why behavior changed and what users will observe. Coherent commits, traceable issues and check results let colleagues discuss evidence instead of relying on “it works here.” A version identifier helps connect a finding to a particular state.",
+          "History alone cannot guarantee complete documentation, protected secrets or reliable software. Appropriate review, permissions and checks are still required. AI-authored changes need the same account of altered interfaces, dependencies, behavior and verified conclusions."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "comparison",
+      "title": "Recording content and recording history",
+      "nodes": [
+        {
+          "label": "Working tree",
+          "detail": "Editable files"
+        },
+        {
+          "label": "Staging area",
+          "detail": "Selected next-snapshot content"
+        },
+        {
+          "label": "Commit snapshot",
+          "detail": "Version and metadata"
+        },
+        {
+          "label": "Branch references",
+          "detail": "main or feature points to a commit"
+        },
+        {
+          "label": "Parent relationships",
+          "detail": "C3→C1,C2; C1/C2→C0"
+        },
+        {
+          "label": "Behavior checks",
+          "detail": "Merge still needs review and tests"
+        }
+      ],
+      "caption": "Content-flow arrows describe selection and recording. History arrows mean child-to-parent relationships; branch labels point to commits. These meanings are different.",
+      "alt": "Working content is selected into staging and recorded as a commit. Branches reference commits; merge C3 has parents C1 and C2, each with ancestor C0."
+    },
+    "walkthrough": [
+      {
+        "title": "Separate changes",
+        "text": "C1 records the interface change and C2 the service change. Both have parent C0."
+      },
+      {
+        "title": "Record integration",
+        "text": "An ordinary two-parent merge creates C3. Parent links are C3→C1 andC3→C2; main points to C3. Fast-forward and rebase are outside this illustration."
+      },
+      {
+        "title": "Check the contract",
+        "text": "Even without text conflicts, the interface and service must agree on the field name and meaning."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A branch is a complete separate copy of every file.",
+        "correction": "A Git branch is a reference to a commit; working files and storage representation are separate concerns."
+      },
+      {
+        "claim": "No merge conflict means the feature is correct.",
+        "correction": "Text can integrate while violating an interface or business rule. Relevant checks are still needed."
+      }
+    ],
+    "industry": {
+      "title": "Version systems face changing workloads in 2026",
+      "body": "Anthropic's October 13, 2026 account describes agent-heavy pressure on source control, builds and CI, while noting its unusual scale. This company experience does not establish that every team should replace Git. Verified 2026-12-06."
+    },
+    "ai": {
+      "title": "More code needs clearer evidence",
+      "body": "The 2026 case connects generated code to collaboration infrastructure. For a small team, the useful lesson is explicit commits, interface documentation, dependencies and check results. Merge volume is not software value, and machine-generated content does not automatically pass review."
+    },
+    "takeaways": [
+      "Working files, staged content and recorded commits are different states.",
+      "Branches reference commits; commits reference parents, and merges can have several.",
+      "Integration also needs shared interfaces, dependencies, tests, documentation and bug reports."
+    ],
+    "glossary": [
+      {
+        "term": "Commit",
+        "definition": "An object recording a version snapshot, metadata and parent relationships."
+      },
+      {
+        "term": "Staging area",
+        "definition": "The content state prepared for the next commit."
+      },
+      {
+        "term": "Branch",
+        "definition": "A movable reference to a commit."
+      },
+      {
+        "term": "Interface",
+        "definition": "An agreement for interaction between components."
+      },
+      {
+        "term": "Dependency",
+        "definition": "Another component needed to build or run software."
+      },
+      {
+        "term": "Bug",
+        "definition": "A mismatch between actual and required behavior."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "source-control",
+    "work-and-skills"
+  ],
+  "review_due_at": "2027-03-06"
+}

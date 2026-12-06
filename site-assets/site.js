@@ -19,7 +19,7 @@ if (input) input.addEventListener('input', () => {
     row.hidden = !matches;
     if (matches) count++;
   });
-  document.querySelectorAll('.lesson-group').forEach(group => {
+  document.querySelectorAll('.lesson-group, .season-group').forEach(group => {
     group.hidden = ![...group.querySelectorAll('[data-course]')].some(row => !row.hidden);
   });
   document.getElementById('search-empty').hidden = count !== 0;
@@ -32,3 +32,5 @@ if(location.hash && location.hash!=='#visual'){
   const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if(notes && target && (target===notes||notes.contains(target))){notes.open=true;target.scrollIntoView();}
 }
+
+document.querySelectorAll("[data-open-notes]").forEach(link=>link.addEventListener("click",()=>{document.getElementById("notes").open=true;}));

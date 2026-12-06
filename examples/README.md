@@ -27,3 +27,19 @@ Input cannot be the output; an existing output file is never overwritten.
 数据为虚构购买记录，只含美元；类别由输入提供，没有自动推断。金额只接受非负值、
 至多两位小数；单笔与总额均不超过 999999999.99 美元。程序不会覆盖输入或已有输出，
 数据错误时在创建输出之前停止。示例范围不含退款、税务、汇率和生产记账功能。
+
+
+## Season02 complete examples / 第二期完整示例
+
+- `order-store/report.py`: synthetic in-memory SQLite records, JOIN/GROUP BY,
+  historical integer-cent prices and foreign-key/check constraints. Output:
+  Ana USD55.00, Bo USD12.00, total USD67.00. `--timing` records one local
+  observation and SQLite version; it is not a portable performance claim.
+- `retry-service/demo.py`: loopback HTTP service commits an order then deliberately
+  drops its response. A retry with the same key returns order-1, with one order
+  created. Reusing that key for different data returns409. The record is volatile
+  process memory; a restart loses deduplication history. This is not durable
+  exactly-once processing or a production order service.
+
+第二期示例是完整演示，不是练习。运行不需要AI服务或第三方Python包，不访问外部网络；
+HTTP仅使用本机回环接口。数据库示例用虚构数据，金额为整数分，不包含税费、退款和完整记账。

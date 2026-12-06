@@ -1,0 +1,227 @@
+{
+  "release_version": "0.2.0",
+  "released_at": "2026-12-06",
+  "seasons": [
+    {
+      "id": 1,
+      "title_en": "See the computing world",
+      "title_zh": "看见计算机世界",
+      "lesson_ids": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "released_at": "2026-12-06",
+      "current_context_path": "radar/2026-12-02.json"
+    },
+    {
+      "id": 2,
+      "title_en": "From organized data to reliable requests",
+      "title_zh": "从数据组织到可靠请求",
+      "lesson_ids": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "rationale_zh": "依原规划优先延续消息与购物两条案例，补齐数据组织、软件协作、请求、查询、故障、安全与学习基础。",
+      "released_at": "2026-12-06",
+      "current_context_path": "radar/2026-12-06.json"
+    }
+  ],
+  "season2_units": [
+    {
+      "id": "13",
+      "unit_id": "T03-L0",
+      "track": "T03",
+      "level": "L0",
+      "slug": "why-tasks-take-different-time",
+      "title_zh": "同一件事为什么有不同快慢",
+      "prerequisites": [],
+      "plan_prerequisites": [],
+      "knowledge": "问题规模、步骤数量、数据组织；时间与空间的直觉。"
+    },
+    {
+      "id": "14",
+      "unit_id": "T03-L1",
+      "track": "T03",
+      "level": "L1",
+      "slug": "choosing-data-containers",
+      "title_zh": "数据要放在哪一种容器里",
+      "prerequisites": [
+        "13"
+      ],
+      "plan_prerequisites": [
+        "T03-L0"
+      ],
+      "knowledge": "数组、链表、栈、队列、哈希表、树与图；常用操作。"
+    },
+    {
+      "id": "15",
+      "unit_id": "T08-L0",
+      "track": "T08",
+      "level": "L0",
+      "slug": "a-feature-needs-a-team",
+      "title_zh": "一个小功能为什么需要一群人",
+      "prerequisites": [],
+      "plan_prerequisites": [],
+      "knowledge": "需求、设计、实现、验证、交付、运营；技术债的直觉。"
+    },
+    {
+      "id": "16",
+      "unit_id": "T08-L1",
+      "track": "T08",
+      "level": "L1",
+      "slug": "shared-language-of-development",
+      "title_zh": "协作开发的共同语言",
+      "prerequisites": [
+        "15"
+      ],
+      "plan_prerequisites": [
+        "T08-L0"
+      ],
+      "knowledge": "Git、版本、分支、接口、依赖、测试、文档、缺陷。"
+    },
+    {
+      "id": "17",
+      "unit_id": "T06-L1",
+      "track": "T06",
+      "level": "L1",
+      "slug": "internet-addresses-and-rules",
+      "title_zh": "互联网的地址与规则",
+      "prerequisites": [
+        "08"
+      ],
+      "plan_prerequisites": [
+        "T06-L0"
+      ],
+      "knowledge": "分层、IP、端口、DNS、HTTP、传输协议、TLS 的用途。"
+    },
+    {
+      "id": "18",
+      "unit_id": "T06-L2",
+      "track": "T06",
+      "level": "L2",
+      "slug": "the-life-of-a-request",
+      "title_zh": "一个请求经历了什么",
+      "prerequisites": [
+        "17"
+      ],
+      "plan_prerequisites": [
+        "T06-L1"
+      ],
+      "knowledge": "DNS 查询、连接、传输、重试、缓存、CDN；顺序与重复。"
+    },
+    {
+      "id": "19",
+      "unit_id": "T07-L1",
+      "track": "T07",
+      "level": "L1",
+      "slug": "tables-relationships-and-queries",
+      "title_zh": "表、关系和查询",
+      "prerequisites": [
+        "09"
+      ],
+      "plan_prerequisites": [
+        "T07-L0"
+      ],
+      "knowledge": "主键、外键、关系模型、SQL、结构化与非结构化数据。"
+    },
+    {
+      "id": "20",
+      "unit_id": "T07-L2",
+      "track": "T07",
+      "level": "L2",
+      "slug": "fast-queries-correct-records",
+      "title_zh": "为什么查得快，还不能记错账",
+      "prerequisites": [
+        "19"
+      ],
+      "plan_prerequisites": [
+        "T07-L1"
+      ],
+      "knowledge": "索引、查询计划、事务、隔离级别、日志与数据质量。"
+    },
+    {
+      "id": "21",
+      "unit_id": "T07-L3",
+      "track": "T07",
+      "level": "L3",
+      "slug": "a-small-queryable-world",
+      "title_zh": "建立一个可查询的小世界",
+      "prerequisites": [
+        "20",
+        "06"
+      ],
+      "plan_prerequisites": [
+        "T07-L2",
+        "T02-L1"
+      ],
+      "knowledge": "SQLite、连接/分组查询、约束、导入清洗、查询计时。"
+    },
+    {
+      "id": "22",
+      "unit_id": "T06-L3",
+      "track": "T06",
+      "level": "L3",
+      "slug": "observing-a-service-failure",
+      "title_zh": "观察一次服务失败",
+      "prerequisites": [
+        "18",
+        "11"
+      ],
+      "plan_prerequisites": [
+        "T06-L2",
+        "T02-L2"
+      ],
+      "knowledge": "本地客户端/服务端、超时、重试、幂等、日志与延迟测量。"
+    },
+    {
+      "id": "23",
+      "unit_id": "T10-L1",
+      "track": "T10",
+      "level": "L1",
+      "slug": "security-building-blocks",
+      "title_zh": "安全的基础积木",
+      "prerequisites": [
+        "10"
+      ],
+      "plan_prerequisites": [
+        "T10-L0"
+      ],
+      "knowledge": "身份认证、授权、最小权限、哈希、加密、签名、备份。"
+    },
+    {
+      "id": "24",
+      "unit_id": "T09-L1",
+      "track": "T09",
+      "level": "L1",
+      "slug": "what-a-machine-learns",
+      "title_zh": "机器“学习”了什么",
+      "prerequisites": [
+        "04"
+      ],
+      "plan_prerequisites": [
+        "T09-L0"
+      ],
+      "knowledge": "样本、标签、特征、参数、损失、训练/验证/测试、泛化与偏差。"
+    }
+  ]
+}

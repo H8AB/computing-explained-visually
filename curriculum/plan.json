@@ -1,0 +1,749 @@
+{
+  "version": "original-2026-12-02",
+  "directions": [
+    {
+      "id": "T01",
+      "name": "信息、数学与计算理论",
+      "units": [
+        {
+          "id": "T01-L0",
+          "title": "计算机究竟在“计算”什么",
+          "knowledge": "任务、表示、过程、结果；模型与现实的差别。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T01-L1",
+          "title": "信息怎样变成比特",
+          "knowledge": "二进制、编码、布尔逻辑、集合与函数；压缩的直觉。",
+          "prerequisites": [
+            "T01-L0"
+          ],
+          "math_cards": [
+            "M01"
+          ]
+        },
+        {
+          "id": "T01-L2",
+          "title": "怎样相信一个过程是对的",
+          "knowledge": "状态机、逻辑命题、不变量、归纳证明；用具体状态验证推理。",
+          "prerequisites": [
+            "T01-L1"
+          ],
+          "math_cards": [
+            "M07"
+          ]
+        },
+        {
+          "id": "T01-L3",
+          "title": "亲手造一个规则世界",
+          "knowledge": "有限状态自动机、形式语言入门；抽象、模拟与测试。",
+          "prerequisites": [
+            "T01-L2",
+            "T02-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T01-L4",
+          "title": "快、难、做不到是三回事",
+          "knowledge": "渐近复杂度；可计算性；P、NP 与归约的初步直觉；停机问题。",
+          "prerequisites": [
+            "T01-L3"
+          ],
+          "math_cards": [
+            "M02",
+            "M07"
+          ]
+        },
+        {
+          "id": "T01-L5",
+          "title": "怎样判断“突破了计算极限”",
+          "knowledge": "已证明结论、未解问题与实验主张；量子计算的适用范围；近似与启发式。",
+          "prerequisites": [
+            "T01-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "编程语言与编程思维",
+      "units": [
+        {
+          "id": "T02-L0",
+          "title": "程序怎样把想法变成动作",
+          "knowledge": "程序、算法、语言与运行环境；说明需求和执行步骤。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T02-L1",
+          "title": "程序的五块积木",
+          "knowledge": "值与类型、变量、条件、循环、函数；输入输出；异常初识。",
+          "prerequisites": [
+            "T02-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T02-L2",
+          "title": "代码为什么这样运行",
+          "knowledge": "调用栈、递归、作用域、状态与副作用；解释器与编译器。",
+          "prerequisites": [
+            "T02-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T02-L3",
+          "title": "做一个生活自动化工具",
+          "knowledge": "Python 文件/CSV 处理、模块、异常、断言；避免覆盖原文件。",
+          "prerequisites": [
+            "T02-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T02-L4",
+          "title": "怎样让复杂程序更容易推理",
+          "knowledge": "接口与抽象、类型约束、函数式思想、内存安全与所有权概念。",
+          "prerequisites": [
+            "T02-L3"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T02-L5",
+          "title": "AI 写代码后，人还负责什么",
+          "knowledge": "需求规格、上下文、代码阅读、测试证据、依赖与许可；新语言特性跟踪。",
+          "prerequisites": [
+            "T02-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "数据结构与算法",
+      "units": [
+        {
+          "id": "T03-L0",
+          "title": "同一件事为什么有不同快慢",
+          "knowledge": "问题规模、步骤数量、数据组织；时间与空间的直觉。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T03-L1",
+          "title": "数据要放在哪一种容器里",
+          "knowledge": "数组、链表、栈、队列、哈希表、树与图；常用操作。",
+          "prerequisites": [
+            "T03-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T03-L2",
+          "title": "沿着图走一遍算法",
+          "knowledge": "排序、二分查找、BFS、最短路；复杂度与正确性的初步分析。",
+          "prerequisites": [
+            "T03-L1",
+            "T01-L1"
+          ],
+          "math_cards": [
+            "M02",
+            "M08"
+          ]
+        },
+        {
+          "id": "T03-L3",
+          "title": "做一个可测量的路线规划器",
+          "knowledge": "图表示、算法实现、计时、输入规模、正确性测试。",
+          "prerequisites": [
+            "T03-L2",
+            "T02-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T03-L4",
+          "title": "最优解、够好解与算得动",
+          "knowledge": "分治、贪心、动态规划、随机与近似；最坏情况和平均表现。",
+          "prerequisites": [
+            "T03-L3"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T03-L5",
+          "title": "AI 检索为什么也需要算法",
+          "knowledge": "向量相似度、近似最近邻、召回率/延迟/内存；基准与真实数据分布。",
+          "prerequisites": [
+            "T03-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "硬件与计算机体系结构",
+      "units": [
+        {
+          "id": "T04-L0",
+          "title": "手机为什么会快、卡、热",
+          "knowledge": "处理器、内存、存储、网络和电池；区分延迟与吞吐。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T04-L1",
+          "title": "从开关到一台计算机",
+          "knowledge": "逻辑门、加法器、寄存器、指令集、CPU、RAM、SSD。",
+          "prerequisites": [
+            "T04-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T04-L2",
+          "title": "一条指令怎样执行",
+          "knowledge": "取指/译码/执行、流水线、缓存与局部性；GPU 并行的直觉。",
+          "prerequisites": [
+            "T04-L1",
+            "T01-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T04-L3",
+          "title": "给一台微型 CPU 做体检",
+          "knowledge": "简化指令机、指令追踪、访问顺序与测量方法。",
+          "prerequisites": [
+            "T04-L2",
+            "T02-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T04-L4",
+          "title": "算力为什么不等于实际速度",
+          "knowledge": "带宽与计算瓶颈、Amdahl 定律、并行效率、低精度与量化误差。",
+          "prerequisites": [
+            "T04-L3"
+          ],
+          "math_cards": [
+            "M02"
+          ]
+        },
+        {
+          "id": "T04-L5",
+          "title": "一颗 AI 芯片背后的产业链",
+          "knowledge": "设计、制造、封装、HBM、互连、软件栈、能耗与供给约束。",
+          "prerequisites": [
+            "T04-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "操作系统与系统软件",
+      "units": [
+        {
+          "id": "T05-L0",
+          "title": "为什么能一边听歌一边工作",
+          "knowledge": "资源共享、任务切换、隔离；应用与操作系统。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T05-L1",
+          "title": "进程、线程与文件是什么",
+          "knowledge": "进程、线程、地址空间、文件、权限、系统调用。",
+          "prerequisites": [
+            "T05-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T05-L2",
+          "title": "操作系统怎样安排和保护资源",
+          "knowledge": "调度、虚拟内存、分页、I/O、同步与死锁。",
+          "prerequisites": [
+            "T05-L1",
+            "T04-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T05-L3",
+          "title": "做一个调度与并发实验",
+          "knowledge": "调度模拟、等待时间、互斥、生产者消费者、资源监测。",
+          "prerequisites": [
+            "T05-L2",
+            "T02-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T05-L4",
+          "title": "虚拟机、容器与系统可靠性",
+          "knowledge": "隔离边界、资源限制、文件系统持久化、崩溃恢复。",
+          "prerequisites": [
+            "T05-L3"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T05-L5",
+          "title": "AI 任务如何改变系统需求",
+          "knowledge": "异构调度、显存与卸载、检查点、沙箱；内核与运行时演进。",
+          "prerequisites": [
+            "T05-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "网络、互联网与分布式系统",
+      "units": [
+        {
+          "id": "T06-L0",
+          "title": "一条消息怎样到达朋友手机",
+          "knowledge": "终端、路由、运营网络、服务端、推送；端到端链路。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T06-L1",
+          "title": "互联网的地址与规则",
+          "knowledge": "分层、IP、端口、DNS、HTTP、传输协议、TLS 的用途。",
+          "prerequisites": [
+            "T06-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T06-L2",
+          "title": "一个请求经历了什么",
+          "knowledge": "DNS 查询、连接、传输、重试、缓存、CDN；顺序与重复。",
+          "prerequisites": [
+            "T06-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T06-L3",
+          "title": "观察一次服务失败",
+          "knowledge": "本地客户端/服务端、超时、重试、幂等、日志与延迟测量。",
+          "prerequisites": [
+            "T06-L2",
+            "T02-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T06-L4",
+          "title": "多台机器怎样协作",
+          "knowledge": "复制、分区、共识、一致性模型、故障；CAP 的成立条件。",
+          "prerequisites": [
+            "T06-L3",
+            "T05-L2",
+            "T07-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T06-L5",
+          "title": "实时 AI 与全球服务怎样部署",
+          "knowledge": "流式传输、边缘与云、跨区域路由、数据位置、成本与 SLA。",
+          "prerequisites": [
+            "T06-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "数据库、数据工程与检索",
+      "units": [
+        {
+          "id": "T07-L0",
+          "title": "为什么订单不能只放在一个表格里",
+          "knowledge": "记录、查询、多人协作、约束、恢复；数据库的角色。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T07-L1",
+          "title": "表、关系和查询",
+          "knowledge": "主键、外键、关系模型、SQL、结构化与非结构化数据。",
+          "prerequisites": [
+            "T07-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T07-L2",
+          "title": "为什么查得快，还不能记错账",
+          "knowledge": "索引、查询计划、事务、隔离级别、日志与数据质量。",
+          "prerequisites": [
+            "T07-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T07-L3",
+          "title": "建立一个可查询的小世界",
+          "knowledge": "SQLite、连接/分组查询、约束、导入清洗、查询计时。",
+          "prerequisites": [
+            "T07-L2",
+            "T02-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T07-L4",
+          "title": "从数据库走向数据与搜索系统",
+          "knowledge": "ETL、批与流、数据血缘、倒排/向量/混合检索、排序与评估。",
+          "prerequisites": [
+            "T07-L3"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T07-L5",
+          "title": "AI 为什么需要持续治理的数据",
+          "knowledge": "RAG 数据更新、权限过滤、删除传播、数据契约、成本与可追溯性。",
+          "prerequisites": [
+            "T07-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "软件工程、云与可靠性",
+      "units": [
+        {
+          "id": "T08-L0",
+          "title": "一个小功能为什么需要一群人",
+          "knowledge": "需求、设计、实现、验证、交付、运营；技术债的直觉。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T08-L1",
+          "title": "协作开发的共同语言",
+          "knowledge": "Git、版本、分支、接口、依赖、测试、文档、缺陷。",
+          "prerequisites": [
+            "T08-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T08-L2",
+          "title": "软件怎样稳定地被修改",
+          "knowledge": "模块边界、单元/集成测试、CI、配置、构建与依赖锁定。",
+          "prerequisites": [
+            "T08-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T08-L3",
+          "title": "把一个小服务交付出去",
+          "knowledge": "最小 Web 服务、测试、CI、容器概念、部署、日志与回滚。",
+          "prerequisites": [
+            "T08-L2",
+            "T02-L3",
+            "T06-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T08-L4",
+          "title": "可靠性与成本如何一起设计",
+          "knowledge": "SLO/SLI、可观测性、容量、弹性、故障演练、云账单和技术债。",
+          "prerequisites": [
+            "T08-L3",
+            "T05-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T08-L5",
+          "title": "AI 开发团队如何验证交付",
+          "knowledge": "AI 编程工作流、代理执行轨迹、代码评审、供应链与质量证据。",
+          "prerequisites": [
+            "T08-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "人工智能、机器学习与智能体",
+      "units": [
+        {
+          "id": "T09-L0",
+          "title": "AI 是怎样参与一次回答的",
+          "knowledge": "传统规则、机器学习、生成模型；训练/推理；回答与事实。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T09-L1",
+          "title": "机器“学习”了什么",
+          "knowledge": "样本、标签、特征、参数、损失、训练/验证/测试、泛化与偏差。",
+          "prerequisites": [
+            "T09-L0"
+          ],
+          "math_cards": [
+            "M04"
+          ]
+        },
+        {
+          "id": "T09-L2",
+          "title": "从向量到生成模型",
+          "knowledge": "向量、神经网络、梯度、token、注意力/Transformer；扩散模型直觉。",
+          "prerequisites": [
+            "T09-L1",
+            "T01-L1"
+          ],
+          "math_cards": [
+            "M03",
+            "M04",
+            "M05"
+          ]
+        },
+        {
+          "id": "T09-L3",
+          "title": "亲手验证一个 AI 工作流",
+          "knowledge": "微型分类器、简单检索问答、证据引用、测试集；小模型或离线演示。",
+          "prerequisites": [
+            "T09-L2",
+            "T02-L3",
+            "T07-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T09-L4",
+          "title": "从会回答到可靠地做事",
+          "knowledge": "预训练/后训练、微调/RAG、上下文工程、工具调用/智能体、评测、权限和成本。",
+          "prerequisites": [
+            "T09-L3",
+            "T07-L2",
+            "T10-L1"
+          ],
+          "math_cards": [
+            "M06"
+          ]
+        },
+        {
+          "id": "T09-L5",
+          "title": "读懂新一轮 AI 发展",
+          "knowledge": "推理时计算、多模态、长任务代理、端侧模型、具身/科学 AI；模型开放程度与评测可信度。",
+          "prerequisites": [
+            "T09-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "安全、隐私与可信系统",
+      "units": [
+        {
+          "id": "T10-L0",
+          "title": "系统为什么会信错人",
+          "knowledge": "资产、攻击者、攻击面、信任边界；安全与隐私的区别。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T10-L1",
+          "title": "安全的基础积木",
+          "knowledge": "身份认证、授权、最小权限、哈希、加密、签名、备份。",
+          "prerequisites": [
+            "T10-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T10-L2",
+          "title": "一把锁为什么还不够",
+          "knowledge": "TLS 信任、密钥生命周期、会话、输入校验、隔离与纵深防护。",
+          "prerequisites": [
+            "T10-L1",
+            "T06-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T10-L3",
+          "title": "在封闭样例中检查安全设计",
+          "knowledge": "依赖审查、权限配置、日志脱敏、备份恢复；本地教学样例。",
+          "prerequisites": [
+            "T10-L2",
+            "T08-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T10-L4",
+          "title": "AI 系统增加了哪些信任问题",
+          "knowledge": "提示注入、工具越权、敏感数据外传、模型输出不可信、供应链与审计。",
+          "prerequisites": [
+            "T10-L3",
+            "T09-L3"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T10-L5",
+          "title": "怎样读懂安全与治理主张",
+          "knowledge": "风险测量、责任分配、隐私技术、标准与法规跟踪；后量子迁移概念。",
+          "prerequisites": [
+            "T10-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "人机交互、图形与可视化",
+      "units": [
+        {
+          "id": "T11-L0",
+          "title": "为什么有的界面一看就会用",
+          "knowledge": "用户目标、心智模型、反馈、可见性、错误恢复和可访问性。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T11-L1",
+          "title": "像素、坐标与交互状态",
+          "knowledge": "像素/矢量、坐标、颜色、采样、界面状态与事件。",
+          "prerequisites": [
+            "T11-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T11-L2",
+          "title": "一张图和一个界面如何形成",
+          "knowledge": "变换、投影、栅格化/光线追踪直觉；事件循环、认知负荷与信息编码。",
+          "prerequisites": [
+            "T11-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T11-L3",
+          "title": "做一个可用的交互图解",
+          "knowledge": "SVG/Canvas 概念、动画状态、键盘操作、替代文本、用户任务测试。",
+          "prerequisites": [
+            "T11-L2",
+            "T02-L2"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T11-L4",
+          "title": "怎样评价人与 AI 协作",
+          "knowledge": "可用性实验、可解释性、误信/依赖、确认与撤销、隐私和无障碍。",
+          "prerequisites": [
+            "T11-L3"
+          ],
+          "math_cards": [
+            "M06"
+          ]
+        },
+        {
+          "id": "T11-L5",
+          "title": "生成式与空间交互走向哪里",
+          "knowledge": "生成图形、实时语音、多模态与空间界面；版权来源与内容真实性。",
+          "prerequisites": [
+            "T11-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "计算产业、技术社会与职业地图",
+      "units": [
+        {
+          "id": "T12-L0",
+          "title": "一次点击背后有哪些行业",
+          "knowledge": "终端、芯片、网络、云、软件、数据与服务；角色和价值流。",
+          "prerequisites": [],
+          "math_cards": []
+        },
+        {
+          "id": "T12-L1",
+          "title": "技术产业怎样创造和获取价值",
+          "knowledge": "研发与运维成本、边际成本、订阅/按量计费、平台与网络效应、开放许可。",
+          "prerequisites": [
+            "T12-L0"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T12-L2",
+          "title": "技术系统怎样塑造社会结果",
+          "knowledge": "标准与互操作、锁定与迁移、隐私、公平、可访问性与外部成本。",
+          "prerequisites": [
+            "T12-L1"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T12-L3",
+          "title": "做一份基于证据的技术调查",
+          "knowledge": "一手资料、统计口径、时间窗口、单位、样本偏差、事实与推断。",
+          "prerequisites": [
+            "T12-L2"
+          ],
+          "math_cards": [
+            "M06"
+          ]
+        },
+        {
+          "id": "T12-L4",
+          "title": "怎样评价技术投入是否值得",
+          "knowledge": "自建/购买、总体拥有成本、流程重组、岗位任务变化、能耗和机会成本。",
+          "prerequisites": [
+            "T12-L3",
+            "T08-L3"
+          ],
+          "math_cards": []
+        },
+        {
+          "id": "T12-L5",
+          "title": "怎样阅读产业变化而不追风口",
+          "knowledge": "年度数据、厂商声明与独立评估、技术周期、监管和组织适应。",
+          "prerequisites": [
+            "T12-L4"
+          ],
+          "math_cards": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+# Project brief and retained decisions / 项目原始需求与已确认要求
+
+This is durable project context for all future seasons. Read it together with
+`AGENTS.md`, `EDITORIAL.md` and the curriculum files before continuing.
+
+## Original user request / 最初需求原文
+
+> 规划一个项目：用图解的形式向大众传达计算机科学技术相关的知识，帮助对计算机科学技术感兴趣的人进行学习，要有系统性，由浅入深，理论联系实际生活和工作、产业情况，融入最新AI发展信息，保持信息最新状态。你可以先规划设置哪些方向的课，用什么层次展开，各个层次设置哪些知识，最终计划开源到GitHub。可以参考斯坦福、MIT、普林斯顿、卡内基梅隆等大学的相关课程，但是要有自己的思路和风格。
+
+## Accepted plan / 已有内容规划
+
+- Name: 图解计算机世界 / Computing, Explained Visually.
+- 12 directions × six depths = 72 planned teaching units.
+- Depths: notice phenomena, build concepts, explain mechanisms, follow complete
+  implementations, compare system tradeoffs, and judge frontiers/industry evidence.
+- Four recurring cases: a message's journey, a purchase/bill, a photo's life,
+  and a reliable knowledge assistant.
+- Mathematics is supplied when needed through eight supporting concept cards.
+- First release: 12 lessons. Later seasons extend existing units, initially
+  prioritizing message and shopping cases, then photos and knowledge assistants.
+- Main teaching method: familiar problem, intuition, mechanism, complete example,
+  tradeoffs, and a return to real-world decisions.
+- Reference universities: Stanford, MIT, Princeton, CMU; use them to check coverage,
+  dependencies and rigor while retaining original explanation, artwork and style.
+
+The COMPLETE original planning artifact is retained verbatim as
+[`curriculum/original-blueprint.json`](curriculum/original-blueprint.json).
+The canonical extracted unit/dependency map is
+[`curriculum/plan.json`](curriculum/plan.json).
+The bilingual published/planned map is
+[`curriculum/roadmap.json`](curriculum/roadmap.json).
+Release allocations are in [`curriculum/seasons.json`](curriculum/seasons.json).
+
+The archive includes early exercise/experiment and implementation proposals.
+The later confirmed requirements below take precedence where they differ;
+the archive remains an honest record of the accepted planning work.
+
+## Confirmed production requirements / 后续已确认的制作要求
+
+- Make core lessons predominantly integrated graphics and text inside real
+  GPT-generated teaching posters. A text-first article with a small box diagram
+  does not meet the requested format.
+- Long-form prose, code, glossary and references supplement the graphics and are
+  collapsed by default. Complete examples remain; exercises/quizzes are omitted.
+- English and Chinese are selectable, each with its own localized poster and text.
+- Produce and publish requested completed seasons directly to
+  `https://github.com/H8AB/computing-explained-visually` and its GitHub Pages site.
+- Follow the prior curriculum overall. Each season records exact original unit
+  IDs, prerequisites and published status instead of replacing the plan.
+
+## Permanent contemporary-context requirement / 后续所有期次的长期要求
+
+> 内容在普及长期通用的底层常识的同时，也要紧跟时代变化，结合当下社会情况和产业发展新动态。
+
+The user explicitly confirmed this applies to ALL later seasons and asked that
+both the original request and previous content plan be retained.
+
+Each season must therefore combine durable fundamentals, concrete daily/work
+contexts, and current industry/society/AI evidence. Clearly explain their
+connection. Do not turn the course into either timeless abstractions without
+real context or short-lived news without an underlying mechanism.
+
+Current evidence needs publication/verification dates, source and uncertainty;
+update it without rewriting stable principles merely to chase a headline.
+
+## Publication and review / 发布与审校
+
+Keep original prompts, selected images, review notes and exact example outputs.
+Run relevant checks, preserve prior season URLs, and verify publication.
+The course has AI-assisted editorial checks; independent human expert review
+and learner-study validation must not be implied without actual evidence.

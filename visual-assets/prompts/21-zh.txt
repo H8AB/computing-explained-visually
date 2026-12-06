@@ -1,0 +1,21 @@
+Use case:text-localization. Edit the supplied English FINAL infographic into Simplified Chinese, preserving its portrait2:3,shop scene, people, IDbadges, three order receipts, databaseconnections, groupings, reportprinter, cautionlabels, all IDs and every numerical value. Human-readable explanatory text becomes crisp natural Chinese. Keep technical names customers/orders/order_lines/unit_price_cents/current_price_cents, JOIN/GROUP BY/SUM, SQLite andUSD unchanged.
+Exacttitle "建立一个可查询的小世界"
+Subtitle "连接相关记录，保留成交时约定的价格。"
+"Small Shop DB"->"小店数据库"
+"C1 • Ana","C2 • Bo"unchanged.
+Receipts retainO101 C1 backpack2×2000=4000cents;O103 C1 notebook3×500=1500cents;O102 C2 notebook1×1200=1200cents. Translatebackpack to"背包",notebook to"笔记本",cents to"美分". Keep values andIDassociation exact.
+"JOIN: match IDs"->"JOIN：按编号连接"
+"GROUP BY customer"->"GROUP BY：按顾客分组"
+KeepmathexpressionSUM(quantity × unit_price_cents)unchanged.
+"Foreign keys ON"->"启用外键检查"
+"quantity > 0"->"数量 > 0"
+"unit price ≥ 0"->"单价 ≥ 0"
+Reportmustshow "Ana：5500美分 = USD 55.00" / "Bo：1200美分 = USD 12.00" / "总计：6700美分 = USD 67.00".
+Sidecatalogtitle "当前商品目录价".
+"order_lines (unit_price_cents)"stayscode; adjacentexplanation "成交时约定的单价（用于历史汇总）".
+"catalog (current_price_cents)"stayscode;adjacentexplanation "当前价格（另存，不重算历史）".
+Crossed-outshortcuttext "用当前价格重算历史";caution "不要用今天的售价重算过去的成交金额。"
+Datecaution "日期存为 TEXT，不代表自动验证日期。"
+Bottomtakeaway "可信报表，要连接正确记录，并使用清楚的统计口径。"
+Fineprint "虚构 USD 示例 · 整数美分 · 内存 SQLite · 微型数据计时不是生产性能基准。"
+Onlylocalizetextandadjustlinebreaks. Preserveallarithmetic67.00,twodistinctAnarecords,Bo'srecord,pricehistory/currentdistinction. Noexercises,newfactsorlayoutchanges.

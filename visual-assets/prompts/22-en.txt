@@ -1,0 +1,14 @@
+Use case: scientific-educational infographic-diagram. FINAL English integrated lesson poster, portrait2:3 1024×1536. Image1 STYLE REFERENCE ONLY, matching white/navy/cobalt/teal/amber realistic science-magazine illustration; create a distinct process scene with two attempts, not repetitive boxed paragraphs.
+Title "Observe a service failure"
+Subtitle "No response does not mean no order."
+Main worked scene >=2/3image: client laptop left, local order server right, two time-ordered request/response paths between them. Upper first attempt arrow goes client toserver labelled "POST /orders" and "Idempotency-Key: demo-001". Server visibly creates one order card "order-1" and stores a small receipt-map entry "demo-001 → order-1". A return response line is visibly BROKEN/stopped before it reaches the client, labelled "Response deliberately dropped AFTER commit". Client thoughtbubble "Outcome unknown". This is a lost/disconnected response, not a measured timeout.
+Lower second attempt, same client tosame server: blue request arrow "Retry: same key + same payload". Server checks the stored receipt instead of making a new order. Teal response arrow returns FROM serverTOclient, labelled "HTTP 200 • order-1". A large physically illustrated counter near server says "Orders created: 1". Do not show actualcounter2; a small separate caution may say "Without deduplication, retrying may duplicate work."
+Clearly distinguish executing the operation from receiving its result. The request key identifies one intent; it is NOT an authentication credential. A small callout "Same key + different payload: 409" is correct for this teaching server.
+Lower worked-log inset with three short actual events:
+"Committed order-1"
+"Dropped response"
+"Retry reused order-1"
+Label "Server trace"; align these in time.
+Bottom takeaway "Communication can fail after work succeeds. Safe retries need a contract."
+Fine print "Loopback teaching demo • receipts live in process memory • restart loses deduplication • no exactly-once guarantee."
+A small AI-tool note "A tool error may leave the action's outcome unknown." Do not imply automatic retries are always safe. No exercises, no fake measured latency, no source URLs. Legible characters and arrow direction are critical.

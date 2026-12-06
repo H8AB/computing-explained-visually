@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.0 — 2026-12-06
+
+- Published season02, lessons13–24:12 original-plan units and24 new bilingual GPT posters.
+- Added dedicated season galleries and the full72-unit curriculum with published links.
+- Enforced original titles/unit IDs/prerequisites in content checks.
+- Added complete SQLite order reporting and local lost-response/retry examples.
+- Added six dated contemporary society/industry/AI notes linked to all12 new lessons.
+- Preserved the original user brief, complete blueprint and permanent editorial rules
+  in PROJECT_BRIEF.md, AGENTS.md, EDITORIAL.md and an always-apply project rule.
+- Kept image-led reading, selectable languages, optional supporting prose and no exercises.
+
 ## v0.1.0 — 2026-12-06
 
 - Reworked the release around 24 GPT-generated text-and-illustration posters.

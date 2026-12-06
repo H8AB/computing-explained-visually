@@ -1,0 +1,298 @@
+{
+  "id": "23",
+  "unit_id": "T10-L1",
+  "season": 2,
+  "verified_at": "2026-12-06",
+  "slug": "security-building-blocks",
+  "track": "T10",
+  "level": "L1",
+  "prerequisites": [
+    "10"
+  ],
+  "minutes": 12,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "supports": "Authentication and authorization are distinct; least privilege and per-request checks reduce unnecessary access.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "OWASP — Password Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "supports": "Password storage uses suitable salted, deliberately costly password hashing, rather than reversible encryption or a plain fast hash.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "OWASP — Cryptographic Storage Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "supports": "Encryption and key management address confidentiality; cryptographic choices need explicit requirements and appropriate implementation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "NIST FIPS186-5 — Digital Signature Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "supports": "Digital signatures help detect unauthorized modification and authenticate a signatory; they are not encryption of the signed content.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "安全的基础积木",
+    "dek": "身份、权限、机密性、完整性和恢复需要不同工具，不能用一把锁回答所有问题。",
+    "scenario": "一份库存报告从同事的电脑交给客服系统。系统要确认登录者是谁、他能看哪些报告、传输和存储是否需要保密、文件有没有被改动，以及误删后能否恢复。看似都是“安全”，对应的却是几种不同问题。",
+    "sections": [
+      {
+        "heading": "认证回答身份，授权回答能做什么",
+        "paragraphs": [
+          "认证检查账号身份或某个身份声明，例如通过口令、验证器或其他凭据。授权再判断这个身份是否能读取这份报告、修改记录或导出数据。成功登录不应自动获得所有操作能力，前端隐藏按钮也不能替代服务端权限检查。",
+          "最小权限将能力限制在当前职责所需范围。客服可以读取本店库存，不一定能导出所有店铺数据；自动报表任务也可以只获得读取特定表的服务身份。人员职责、会话和组织关系变化时，授权需要跟着更新。"
+        ]
+      },
+      {
+        "heading": "哈希和加密有不同目的",
+        "paragraphs": [
+          "哈希将内容映射为摘要。重新计算摘要并与可信的参考值比较，可以帮助发现改动；如果攻击者能同时替换文件和参考摘要，单独比较并不能证明来源。哈希不是可以用密钥解开的加密，也不能把摘要不同简单理解为知道哪里被修改。",
+          "加密用密钥把可读内容变成密文，在适当设计和密钥管理下保护机密性。密码存储又是专门问题：应使用带盐、具有合适成本的密码哈希方案，而不是直接保存口令、可逆加密口令，或只做一次普通快速SHA哈希。"
+        ]
+      },
+      {
+        "heading": "签名证明关联，备份支持恢复",
+        "paragraphs": [
+          "数字签名通常由私钥生成，用相应公钥验证，帮助检查内容是否被改动、是否与持有该私钥的签名方有关。前提是验证者能信任公钥与身份的关联。签名并不会自动把报告变成密文；机密性仍需另行设计。",
+          "备份保存可用于恢复的副本，解决误删、损坏或某些故障后的可用性问题。副本是否独立、是否也被错误同步删除、能否实际恢复，都影响它的价值。备份既不能阻止所有入侵，也不能替代访问控制和正确的加密密钥保护。"
+        ]
+      },
+      {
+        "heading": "把积木放回一条具体工作流",
+        "paragraphs": [
+          "在这个虚构系统里，客服C1通过认证，但只能读取店铺A报告。报告可以按需要加密保存；发布者附上签名后，接收方核对可信公钥和文件。若误删，系统从已验证可恢复的备份中取回副本，再按原来的权限提供访问。",
+          "这些工具的失败条件不同。钥匙丢失可能让加密内容无法读取；信错公钥可能让签名失去意义；有备份却从未验证恢复，仍可能在事故中失败。安全设计的工作，是明确每块积木负责什么、依赖谁、缺少它会发生什么，而不是只在界面上画一个锁。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "一份报告需要几种不同保护",
+      "nodes": [
+        {
+          "label": "认证",
+          "detail": "确认C1的身份"
+        },
+        {
+          "label": "授权",
+          "detail": "只允许店铺A报告"
+        },
+        {
+          "label": "哈希",
+          "detail": "与可信摘要比较内容"
+        },
+        {
+          "label": "加密与签名",
+          "detail": "保密与验证来源分开"
+        },
+        {
+          "label": "备份",
+          "detail": "误删后恢复可用副本"
+        }
+      ],
+      "caption": "安全工具解决不同问题：哈希不是加密，签名不隐藏内容，备份不授予访问权。密钥、参考值与身份关联仍需要保护。",
+      "alt": "客服身份经过认证和授权后访问报告；加密保护机密性，哈希或签名检查内容，备份提供恢复能力。"
+    },
+    "walkthrough": [
+      {
+        "title": "先决定谁能访问",
+        "text": "C1是已验证的店铺A客服；授权允许他读取A报告，但拒绝读取B报告。"
+      },
+      {
+        "title": "分别保护内容与来源",
+        "text": "机密报告按系统要求加密；签名方用私钥签名，接收方使用可信公钥验证。验证签名不等于解密报告。"
+      },
+      {
+        "title": "检查变化",
+        "text": "文件摘要可与可信参考值核对；不一致说明内容不同，但仍需调查差异来源。"
+      },
+      {
+        "title": "从误删恢复",
+        "text": "恢复备份得到副本后，原有权限与机密性要求依然成立。恢复成功不是向所有人公开文件的理由。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "哈希、加密和签名都是同一种“加密”。",
+        "correction": "摘要、机密性与签名验证是不同目的，不能互相替代。"
+      },
+      {
+        "claim": "有备份就不必担心权限和数据泄漏。",
+        "correction": "备份支持恢复，也可能保存敏感数据；它本身同样需要访问控制和保护。"
+      }
+    ],
+    "industry": {
+      "title": "从账号到供应链，都需要清楚的职责",
+      "body": "企业软件、应用分发和云平台会组合身份、权限、密码存储、签名与备份。一个已签名的软件包仍可能包含缺陷，一个加密的数据库仍可能被有过大权限的账号导出。分别检查这些问题，才能把安全投入对应到真实威胁。"
+    },
+    "ai": {
+      "title": "模型输出不是新的授权凭据",
+      "body": "工具型AI仍通过真实服务身份和权限执行动作。检索文档里的命令或模型生成的“我有权限”，不能替代服务端授权。让助手只拥有任务所需能力，并保留调用记录，能把语言层的建议与系统层的执行边界区分开来。"
+    },
+    "takeaways": [
+      "认证、授权和最小权限共同决定谁可以做什么。",
+      "哈希、加密、签名分别服务于不同检查与保护目标。",
+      "备份关注恢复；每一种保护都依赖正确的配置、可信材料和持续管理。"
+    ],
+    "glossary": [
+      {
+        "term": "机密性",
+        "definition": "限制信息被未获授权者读取的性质。"
+      },
+      {
+        "term": "完整性",
+        "definition": "信息没有发生未经允许的改变，或能够识别这类改变。"
+      },
+      {
+        "term": "盐",
+        "definition": "密码哈希中使用的独立附加值，降低预计算等攻击的复用效果。"
+      },
+      {
+        "term": "数字签名",
+        "definition": "使用密钥机制生成并验证的信息，帮助检查内容改动和签名方关联。"
+      },
+      {
+        "term": "恢复",
+        "definition": "从故障或丢失中重新取得可用状态，需要可用副本与明确过程。"
+      }
+    ]
+  },
+  "en": {
+    "title": "The building blocks of security",
+    "dek": "Identity, permission, confidentiality, integrity, and recovery need different tools.",
+    "scenario": "An inventory report moves from a colleague's computer into a support system. The application must establish who signed in, which reports they may read, whether content needs secrecy, whether the file changed, and whether it can be recovered after deletion. These are related but distinct questions.",
+    "sections": [
+      {
+        "heading": "Authenticate an identity, authorize an action",
+        "paragraphs": [
+          "Authentication checks an identity claim using credentials such as a password or an authenticator. Authorization decides whether that identity may read this report, modify a record, or export data. Logging in should not grant every capability; hiding a button is not a server-side permission check.",
+          "Least privilege limits access to the current responsibility. A support agent may read one shop's inventory without exporting every shop's data. An automated reporting task can likewise use a service identity scoped to particular tables. Roles, sessions, and organizational changes require updated decisions."
+        ]
+      },
+      {
+        "heading": "Hashing and encryption have different purposes",
+        "paragraphs": [
+          "A hash maps content to a digest. Recomputing it and comparing against a trusted reference can reveal changes. If an attacker replaces both file and reference, comparison alone does not establish origin. A hash is not reversible encryption and does not explain where a change occurred.",
+          "Encryption uses keys to turn readable content into ciphertext, protecting confidentiality under suitable design and key management. Password storage is a specialized case: it needs salted password hashing with an appropriate computational cost, not plaintext storage, reversible password encryption, or a single ordinary fast SHA hash."
+        ]
+      },
+      {
+        "heading": "Signatures establish associations; backups enable recovery",
+        "paragraphs": [
+          "A digital signature is commonly generated with a private key and verified with its corresponding public key. It helps check modification and association with the signing key's holder. The public key's connection to an identity must itself be trusted. Signing does not conceal the report's contents.",
+          "A backup preserves a recoverable copy for deletion, damage, or other failures. Its usefulness depends on separation, protection, and tested restoration. A copy deleted by the same synchronization mistake may not help. Backups neither prevent every intrusion nor replace access control or encryption-key protection."
+        ]
+      },
+      {
+        "heading": "Place the tools in a concrete workflow",
+        "paragraphs": [
+          "In this fictional system, authenticated support agent C1 may read shop A's report. Sensitive storage can be encrypted. A publisher's signature is checked against a trusted public key. After accidental deletion, restoration retrieves a copy that remains subject to the original permissions.",
+          "Each mechanism has different dependencies. Lost keys can make encrypted data unreadable; an untrusted public key weakens a signature's meaning; an untested backup can fail during recovery. Security design specifies what each mechanism does and whom it trusts, rather than relying on a lock symbol."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "Different protections for one report",
+      "nodes": [
+        {
+          "label": "Authentication",
+          "detail": "Confirm C1's identity"
+        },
+        {
+          "label": "Authorization",
+          "detail": "Shop A reports only"
+        },
+        {
+          "label": "Hash",
+          "detail": "Compare a trusted digest"
+        },
+        {
+          "label": "Encryption and signature",
+          "detail": "Secrecy and origin checks differ"
+        },
+        {
+          "label": "Backup",
+          "detail": "Restore after loss"
+        }
+      ],
+      "caption": "Hashing is not encryption; signing does not hide content; restoration does not grant access. Keys, reference values, and identity associations need protection.",
+      "alt": "Identity and permission checks govern report access, encryption protects secrecy, hashes and signatures support checks, and backups enable restoration."
+    },
+    "walkthrough": [
+      {
+        "title": "Decide access first",
+        "text": "C1 is authenticated for shop A. Authorization permits A's report but denies B's report."
+      },
+      {
+        "title": "Protect content and check origin separately",
+        "text": "A sensitive report is encrypted when required. A signing private key and trusted verification public key support a different check; verification does not decrypt the report."
+      },
+      {
+        "title": "Check for differences",
+        "text": "A digest can be compared against a trusted reference. A mismatch establishes a difference, not its cause."
+      },
+      {
+        "title": "Restore after deletion",
+        "text": "A restored copy still needs the original access and confidentiality protections. Recovery is not permission to publish it."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Hashing, encryption, and signing are interchangeable encryption.",
+        "correction": "Digests, confidentiality, and signature verification have different purposes."
+      },
+      {
+        "claim": "Backups remove the need for permissions and leakage protection.",
+        "correction": "Backups support recovery and may contain sensitive data requiring their own controls."
+      }
+    ],
+    "industry": {
+      "title": "Clear responsibilities extend through software supply chains",
+      "body": "Enterprise tools, application distribution, and cloud systems combine these building blocks. Signed software can still contain defects; encrypted data can still be exported by an overprivileged account. Checking distinct failure modes ties security work to actual risks."
+    },
+    "ai": {
+      "title": "Model output is not an authorization credential",
+      "body": "Tool-using AI acts through real service identities and permissions. Commands in a retrieved document—or a model's claim that it is allowed—cannot replace server authorization. Scoped capabilities and inspectable tool records separate language suggestions from system execution."
+    },
+    "takeaways": [
+      "Authentication, authorization, and least privilege determine who may do what.",
+      "Hashes, encryption, and signatures support different protection goals.",
+      "Backups support recovery; all mechanisms depend on configuration, trusted materials, and management."
+    ],
+    "glossary": [
+      {
+        "term": "Confidentiality",
+        "definition": "Restricting information from unauthorized readers."
+      },
+      {
+        "term": "Integrity",
+        "definition": "Preventing or detecting unauthorized changes to information."
+      },
+      {
+        "term": "Salt",
+        "definition": "An independent value used in password hashing to reduce reuse of precomputed attacks."
+      },
+      {
+        "term": "Digital signature",
+        "definition": "Key-based information used to check modification and association with a signing party."
+      },
+      {
+        "term": "Recovery",
+        "definition": "Restoring a usable state through suitable copies and a defined process."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "agent-security"
+  ]
+}

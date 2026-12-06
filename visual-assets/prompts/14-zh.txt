@@ -1,0 +1,13 @@
+Use case: text-localization. Input is the FINAL technically corrected English lesson14 poster. Create its Simplified Chinese edition, preserving1024×1536 portrait, illustrated shopworkbench, exactcorrect structure shapes/positions, meaningful arrows, allA/B/Cpositions, graph arrows/captionorder and amounts. All explanatory English is translated to concise readable Chinese; only identifiers A,B,C,O15,K1,K9, indices0/1/2 may stay literal. No English sentences. Keep image-primaryillustrated composition, nottextcolumns.
+Exact ORIGINAL main title "数据要放在哪一种容器里". Subtitle "先看需要什么操作，再选数据组织方式。"
+Top demonstration title "数组／链表"; arraylabel "数组"; linkedlistlabel "链表". Array indices0,1,2 aboveA,B,C unchanged; linkednodesA→B→C unchanged. Captions "按位置访问","沿链接访问"; note "没有一种方式在所有情况下都更快。"
+STACKheading "栈 · 后进先出"; pushlabel "依次压入 A、B、C"; caption "最后进入的C先出". PreservebottomA,middleB,topC and outgoingghostCfromtop.
+QUEUEheading "队列 · 先进先出"; arrival "按顺序到达 A、B、C"; preserve belt left-to-right C,B,A, A atRIGHTFRONT, departingghostA atRIGHT. Incominglabel atLEFT "入队端：接在C后面"; rightfrontlabel "队头：移出"; caption "最早进入的A先出". Do NOTreverseCBAblockorder.
+MAPheading "映射／哈希表"; keyvaluecaption "键 → 值"; O15→"已发货". Collisionbucket labels "桶0","桶1","桶2"; K1andK9 bothpointtobucket1; distinctfromO15valuepath. Caution "哈希查找不保证每次只需一步。"
+TREEheading "树"; root "店铺", children "商品","订单"; caption "层级关系"; note "每个非根节点只有一个父节点。" No addedcycles.
+GRAPHheading "图"; locationsA/B/C and yellowdirections unchanged: A→C,C→B,B→A. Caption "一般连接关系"; cyclelabel "一个环：A → C → B → A". Do notchange toABCorder.
+Shared note "栈和队列都可以用数组或链表实现。"
+Bottom workedexample title "完整示例：依次放入A、B、C"; splitbranches "栈：C先出" and "队列：A先出". KeepstackbottomA/middleB/topC, outputC. Keeptinyqueueleft-to-rightC,B,A, rightwardremoveoutputA. Labels pop→"弹出", remove→"移出". These are parallel operationpolicies,notsequentialsteps.
+Bottom takeaway "合适的结构，要匹配访问、顺序与更新需求。"
+Footer "结构概念示意，并非实际内存布局。"
+Critical: includeallseven structures, LIFO/FIFO and rootedtree correct, exactcyclecorrect, hashcostqualified. Do not add anyneworder→shippedsequence.

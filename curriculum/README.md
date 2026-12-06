@@ -1,7 +1,7 @@
 # Curriculum map / 课程地图
 
 `roadmap.json` is a bilingual map of 72 planned units: 12 directions × 6 depths.
-Its `status` and `lesson_id` distinguish published season-one material from future
+Its `status` and `lesson_id` distinguish published material across seasons from future
 scope. A unit is a teaching module, not a promise of a single article or a fixed
 number of study hours.
 
@@ -29,3 +29,9 @@ complete examples and deliberately omits exercises and quizzes.
 Checked 2026-12-02. Requirements can vary by year/cohort. These inform coverage
 and prerequisite thinking; the prose, diagrams, examples and sequencing are
 original. No university endorsement or degree equivalence is implied.
+
+## Retained plan and release mapping
+
+`original-blueprint.json` is the complete original planning archive; later confirmed requirements override exercise/format proposals in that archive. `plan.json` extracts all72 original units and prerequisites. `seasons.json` assigns original units to releases. `scripts/check_curriculum.py` checks that new titles, units and prerequisites follow the accepted plan and each new season includes dated contemporary context.
+
+原始需求与长期要求见项目根目录 `PROJECT_BRIEF.md`、`AGENTS.md` 与 `EDITORIAL.md`。第二期按照原有消息/购物优先案例展开，不另建替代课程结构。
