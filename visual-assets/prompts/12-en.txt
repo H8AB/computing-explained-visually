@@ -1,0 +1,35 @@
+INITIAL GENERATION PROMPT
+
+Use case: scientific-educational / infographic-diagram.
+Asset: FINAL integrated text+illustration lesson poster, portrait 2:3 high resolution, English only.
+Input image 1 is STYLE REFERENCE ONLY: white paper, deep navy bold legible titles, cobalt and teal processes with amber caution, polished science-magazine realistic miniature illustration. New composition with a clear small CSV worksheet, visible calculation streams and an output report, not repetitive box cards and not a code wall.
+Exact title: "Turn records into a useful summary"
+Subtitle: "A small automation with rules you can inspect"
+Hero worked-example illustration occupies at least two thirds. A paper CSV worksheet on left/top flows through a validation sieve then into four colored aggregation channels and finally into a NEW output sheet on right/bottom. Raw input sheet stays visibly unchanged with a small "Original preserved" label. Show six input rows legibly with header "date | category | amount"; use these exact synthetic USD rows:
+2026-11-01 | groceries | 12.40
+2026-11-02 | transport | 3.50
+2026-11-03 | groceries | 7.60
+2026-11-04 | books | 18.90
+2026-11-05 | transport | 2.50
+2026-11-06 | software | 9.99
+Clearly label "Synthetic data • USD". Amounts are illustrative dollar values, not exchange rates.
+Validation sieve label "VALIDATE" and short annotation "Valid date • nonempty category • nonnegative amount, max 2 decimals". Invalid input branches to a stopped amber sign "Error → no summary". Only valid data continues.
+Aggregation mechanism labelled "DECIMAL • group and add". Show paired grocery slips 12.40 + 7.60 = 20.00 and paired transport slips 3.50 + 2.50 = 6.00 visibly merging. Single books18.90 and software9.99 keep their values.
+NEW summary sheet filename "summary.csv" shows sorted rows exactly:
+books          18.90
+groceries      20.00
+software        9.99
+transport       6.00
+Bold total "TOTAL USD 54.89". Absolutely no 54.99 or other incorrect sum.
+Compact labels near output: "Write a new file" and "Existing files are not overwritten". Do not imply an output file is created before all input validation succeeds.
+Small AI context at bottom: "Categories are supplied, not guessed. This tool needs no AI service."
+Bottom takeaway band: "Clear inputs + validation + traceable arithmetic = useful automation"
+Fine print: "Teaching example • one currency • refunds excluded • bounded decimal arithmetic"
+Emphasize real worksheet lines, physical papers and clear data-flow merging. Keep all digits, CSV headers, totals and code-like names perfectly legible. No exercises, no quiz, no screenshots of existing products, no source URLs, no tiny prose blocks.
+
+TARGETED FINAL CORRECTION PROMPT
+
+Use case: precise-object-edit / text correction. Edit ONLY THREE small text areas of this existing final English infographic; preserve the entire composition, people, illustrations, all arrows, every date/amount/category, and all other text exactly. CRITICAL correction: replace the WHOLE bottom blue takeaway sentence, including its mathematical operator, with the following unambiguous exact prose: "Clear inputs, validation and traceable arithmetic make useful automation." There must be NO equals/not-equals or other relation symbol in this sentence. It may wrap to two lines within the blue band for legibility.
+Second: change the input paper's filename from "expenses.csv" to "purchases.csv".
+Third: change ONLY the output summary.csv table's right column header from "amount" to "amount_USD". The input table's headers date,category,amount stay unchanged.
+All six input rows remain groceries12.40,transport3.50,groceries7.60,books18.90,transport2.50,software9.99. Four output rows remain books18.90,groceries20.00,software9.99,transport6.00 and TOTAL USD54.89. Keep all labels about validation, Decimal, original preservation, no overwrite and no AI service. No other changes; portrait2:3.

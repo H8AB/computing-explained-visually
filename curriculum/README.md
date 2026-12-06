@@ -1,0 +1,31 @@
+# Curriculum map / 课程地图
+
+`roadmap.json` is a bilingual map of 72 planned units: 12 directions × 6 depths.
+Its `status` and `lesson_id` distinguish published season-one material from future
+scope. A unit is a teaching module, not a promise of a single article or a fixed
+number of study hours.
+
+`roadmap.json` 保存 12 个方向、6 种深度的双语地图。`status` 与 `lesson_id` 区分
+已发布内容和未来规划。教学单元可以拆成多篇文章，不代表固定学习时长。
+
+## Organizing idea / 编排方法
+
+Notice a phenomenon, build vocabulary, explain its mechanism, follow a complete
+implementation, compare system tradeoffs, and assess frontiers. Revisit messages,
+purchases, photos and AI assistants at increasing depth. This edition uses
+complete examples and deliberately omits exercises and quizzes.
+
+从现象、概念和机制出发，跟踪完整实现，再比较系统取舍、判断前沿。
+反复打开消息、购物、照片和 AI 助手四条生活线索。本版采用完整示例，不设练习和测验。
+
+## Coverage references / 覆盖面参考
+
+- [Stanford undergraduate requirements](https://www.cs.stanford.edu/bs-degree-requirements): foundations, core, depth and projects.
+- [MIT 6-3](https://catalog.mit.edu/degree-charts/computer-science-engineering-course-6-3/): programming, algorithms, computation structures and systems.
+- [Princeton undergraduate requirements](https://www.cs.princeton.edu/ugrad/undergraduate-degrees-requirements): introductory, systems and algorithm foundations, with independent work.
+- [CMU computer science](https://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/undergraduatecomputerscience/computer-science-bs/): programming paradigms, systems, algorithms and theory.
+- [Stanford CS336](https://cs336.stanford.edu/): the full language-model creation chain as a deeper reference.
+
+Checked 2026-12-02. Requirements can vary by year/cohort. These inform coverage
+and prerequisite thinking; the prose, diagrams, examples and sequencing are
+original. No university endorsement or degree equivalence is implied.

@@ -1,0 +1,317 @@
+{
+  "id": "08",
+  "slug": "a-message-journey",
+  "track": "T06",
+  "level": "L0",
+  "prerequisites": [
+    "01",
+    "05"
+  ],
+  "minutes": 11,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "IETF RFC 9293: Transmission Control Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "supports": "TCP provides a reliable ordered byte stream; transport delivery is different from application-level message status.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s2",
+      "title": "Signal: Terms of Service & Privacy Policy",
+      "url": "https://signal.org/legal/",
+      "supports": "Signal can queue encrypted messages for temporarily offline devices; end-to-end encryption and service operation have different roles.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s3",
+      "title": "Signal Support: How do I know if my message was delivered or read?",
+      "url": "https://support.signal.org/hc/en-us/articles/360007320751-How-do-I-know-if-my-message-was-delivered-or-read",
+      "supports": "Signal distinguishes sent to the service, delivered to a recipient device, and read receipts when both sides enable them.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s4",
+      "title": "Signal Support: Is it private? Can I trust it?",
+      "url": "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it",
+      "supports": "Signal conversation contents use end-to-end encryption; this is a specific product example, not a claim about all messengers.",
+      "checked": "2026-12-02"
+    }
+  ],
+  "zh": {
+    "title": "一条消息怎样到达朋友手机",
+    "dek": "发送、到达设备和显示已读，是不同阶段发生的事。网络把它们连接起来，却不能把它们混为一谈。",
+    "scenario": "你发出“六点见”，手机显示已发送，朋友却迟迟没有回复。消息可能已被服务接收，也可能还在等朋友的设备联网。本课用常见的服务转发聊天模式画出路径，并以 Signal 的状态说明作具体例子；不同产品的实现和状态含义可能不同。",
+    "sections": [
+      {
+        "heading": "文字先成为可以传输的数据",
+        "paragraphs": [
+          "聊天应用先把文字按编码规则变成字节，还会组织收件人、消息标识等必要信息。使用端到端加密的系统会在发送端加密内容，让中间转发环节处理密文。",
+          "这里要区分内容与投递信息：把正文锁起来，并不意味着系统不需要知道怎样把数据送到收件设备。具体暴露哪些信息取决于设计，不能从一个锁形图标推断全部隐私属性。"
+        ]
+      },
+      {
+        "heading": "联网不是两部手机直接拉了一根线",
+        "paragraphs": [
+          "发送端通过 Wi-Fi 或蜂窝网络进入互联网，数据经过多个网络设备到达消息服务。在这种模式里，服务负责转交，收件人不必与发送者同时保持在线。",
+          "例如，Signal 的官方说明描述了为暂时离线设备排队保存加密消息的行为。这不等于无限期永久保存，也不代表所有聊天产品都采用同样架构；点对点和联邦系统会有不同路径。"
+        ]
+      },
+      {
+        "heading": "传输可靠，不等于朋友已经看到",
+        "paragraphs": [
+          "网络传输会面对丢失、延迟和连接中断。TCP 这样的传输协议向应用提供有序、可靠的字节流，但它保证的层次是连接上的字节传输，不是“这个人理解了这条消息”。聊天应用也可能采用其他传输机制。",
+          "完整体验还需要应用处理发送失败、离线等待、重新连接和重复尝试。一个确认迟到时，发送方可能暂时无法区分“对方没收到”和“对方收到但确认还没回来”。这正是分布式系统难点的日常版本。"
+        ]
+      },
+      {
+        "heading": "每一种状态只说明一个有限事实",
+        "paragraphs": [
+          "按 Signal 的公开说明，“已发送”表示消息到达 Signal 服务，“已送达”表示到达收件设备。双方启用已读回执时，已读状态再提供另一个阶段的信息。",
+          "传输层确认、服务接收确认、设备送达和已读回执都不相同。即使界面显示已读，也不能证明对方认真阅读或接受了内容。状态应按产品明确说明解释，而不能把所有勾号都理解成同一个保证。",
+          "通知设置又带来另一层区别：消息可以到达设备，却没有显示横幅。是否提醒、是否打开会话和是否回复，属于应用与人的行为，不能用网络数据是否到达来代替。"
+        ]
+      },
+      {
+        "heading": "端到端是加密边界，也是产品设计边界",
+        "paragraphs": [
+          "端到端加密保护内容在发送端与接收端之间的机密性；消息服务可以转发密文。收件端最终要解密显示，因此设备安全、选对联系人和接收方的后续分享仍然影响隐私。",
+          "如果客户端把已解密的聊天记录交给另一项云端 AI 服务做摘要，就新增了一次数据共享。原聊天通道受到保护，不足以证明新增服务也无法获取正文。理解数据流向，比记住某一个安全术语更有帮助。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "服务转发模式下的一条消息",
+      "nodes": [
+        {
+          "label": "发送端文字",
+          "detail": "“六点见”"
+        },
+        {
+          "label": "编码与加密",
+          "detail": "内容变成待发送数据"
+        },
+        {
+          "label": "接入网络",
+          "detail": "Wi-Fi 或蜂窝网络"
+        },
+        {
+          "label": "消息服务",
+          "detail": "转发；必要时排队"
+        },
+        {
+          "label": "收件设备",
+          "detail": "接收与解密"
+        },
+        {
+          "label": "界面显示",
+          "detail": "通知或打开会话"
+        }
+      ],
+      "caption": "这是简化的端到端加密转发示意。回执沿返回路径传递；服务接收、设备送达与已读是不同状态。",
+      "alt": "文字在发送端编码并加密，经接入网络到达消息服务，再转交收件设备解密和显示。不同阶段可产生不同含义的返回确认。"
+    },
+    "walkthrough": [
+      {
+        "title": "服务接收，朋友暂时离线",
+        "text": "在这个教学场景中，消息服务接收了密文，收件设备没有联网。“已发送”可以成立，“已送达”还不能成立。"
+      },
+      {
+        "title": "设备恢复联网",
+        "text": "收件设备获取待投递数据并处理消息。设备送达回执返回后，发送端才能据此更新对应状态。"
+      },
+      {
+        "title": "确认晚到，避免把重试当新内容",
+        "text": "假设示例服务把消息编号设为 m42，并约定同一编号的重试不重复显示。这样即使确认延迟导致再次发送，也仍对应同一条内容；这是教学设计，不是对 Signal 内部实现的描述。"
+      },
+      {
+        "title": "对话打开，状态仍有边界",
+        "text": "若产品支持且双方开启已读回执，界面可显示已读。它反映应用报告的状态，不证明对方已经理解、同意或记住这句话。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "已发送就表示已经到达朋友手机。",
+        "correction": "不同状态描述不同阶段；Signal 的“已发送”只表示到达服务，设备送达另有状态。"
+      },
+      {
+        "claim": "端到端加密让任何环节都不可能泄露内容。",
+        "correction": "加密有明确边界。终端可读的内容仍可能被设备上其他操作或接收方后续分享暴露。"
+      }
+    ],
+    "industry": {
+      "title": "即时通信是一项持续运行的系统工程",
+      "body": "聊天、客服和订单通知都需要处理离线设备、状态同步、重试、延迟和可用性。成功投递率只是其中一个指标；是否错误重复、多久可见、哪些数据被保留，也属于产品与基础设施的共同设计。"
+    },
+    "ai": {
+      "title": "让 AI 参与对话，会新增一条数据路径",
+      "body": "自动翻译和摘要可以在设备本地完成，也可以请求云端处理，具体取决于产品。判断隐私与延迟，需要看正文在哪里处理、交给了谁，以及用户是否清楚这一步；原有聊天加密并不能替新增路径作保证。"
+    },
+    "takeaways": [
+      "消息从应用表示走向网络传输，再回到另一端的应用。",
+      "服务接收、设备送达与已读是不同层次的事实。",
+      "可靠性和隐私都要沿完整数据路径分析。"
+    ],
+    "glossary": [
+      {
+        "term": "协议 · protocol",
+        "definition": "参与通信的各方遵循的一组消息格式与行为规则。"
+      },
+      {
+        "term": "回执 · receipt",
+        "definition": "报告某个处理阶段已发生的返回信息。"
+      },
+      {
+        "term": "重试 · retry",
+        "definition": "未得到明确结果时，再次尝试发送或处理。"
+      },
+      {
+        "term": "端到端加密",
+        "definition": "由通信端点加密和解密，使中间转发方不能直接读取受保护内容。"
+      },
+      {
+        "term": "消息标识 · message ID",
+        "definition": "用于区分或关联某一条应用消息的标记。"
+      }
+    ]
+  },
+  "en": {
+    "title": "A message’s journey",
+    "dek": "Sent, delivered to a device, and marked as read describe different events. A network connects those events without making them equivalent.",
+    "scenario": "You send “See you at six.” Your phone shows it as sent, but your friend does not reply. The service may have accepted it while their device is still offline. This lesson illustrates a common service-relayed chat design, using Signal’s documented status meanings as a specific example. Other products can differ.",
+    "sections": [
+      {
+        "heading": "Text becomes data that can travel",
+        "paragraphs": [
+          "The application encodes the text as bytes and organizes information such as the recipient and a message identifier. An end-to-end encrypted system encrypts the content at the sending endpoint, so intermediate delivery systems handle ciphertext.",
+          "Content and delivery information are different. Locking the body does not remove the need to route it to a recipient. What information is exposed depends on the design; a lock icon alone does not establish every privacy property."
+        ]
+      },
+      {
+        "heading": "Being online does not create a direct wire between phones",
+        "paragraphs": [
+          "Wi-Fi or a cellular connection carries data into the Internet, across network equipment, and to the messaging service. In this design, the service relays the message, so sender and recipient need not be online simultaneously.",
+          "Signal’s official policy describes queueing encrypted messages for temporarily offline devices. That does not imply unlimited permanent storage or a universal chat architecture. Peer-to-peer and federated systems can follow different paths."
+        ]
+      },
+      {
+        "heading": "Reliable transport is not proof that a person saw the message",
+        "paragraphs": [
+          "Transmission faces loss, delay, and broken connections. TCP provides applications with a reliable, ordered byte stream, but its promise concerns transport over a connection. It does not promise that a person has understood a message. Chat applications may also use other transport mechanisms.",
+          "Applications still need to handle failures, offline waiting, reconnection, and repeated attempts. A delayed confirmation can leave the sender unable to distinguish “not received” from “received, but the confirmation has not returned.” This is a familiar version of a distributed-systems problem."
+        ]
+      },
+      {
+        "heading": "Each status establishes a limited fact",
+        "paragraphs": [
+          "Signal documents “sent” as reaching the Signal service, and “delivered” as reaching the recipient’s device. When both parties enable read receipts, a read status provides information about another stage.",
+          "Transport acknowledgments, service acceptance, device delivery, and read receipts are distinct. Even a read indicator does not establish careful attention or agreement. Status icons should be interpreted using the product’s documented meaning.",
+          "Notification settings create another distinction: a message can reach a device without producing a visible alert. Whether the recipient sees a banner, opens a conversation, or responds belongs to the application and user experience, not to packet delivery."
+        ]
+      },
+      {
+        "heading": "End-to-end describes a protection boundary",
+        "paragraphs": [
+          "End-to-end encryption protects content between the sending and receiving endpoints while the service relays ciphertext. The recipient device must eventually decrypt it. Device security, correct recipient selection, and later sharing still affect privacy.",
+          "Sending decrypted chat history to a separate cloud AI summarizer adds another data-sharing path. Protection of the original chat channel does not prove that the new service cannot access the text. Following the data is more useful than treating one security term as a universal guarantee."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "One message in a service-relayed design",
+      "nodes": [
+        {
+          "label": "Sender’s text",
+          "detail": "“See you at six”"
+        },
+        {
+          "label": "Encode and encrypt",
+          "detail": "Prepare outgoing data"
+        },
+        {
+          "label": "Access network",
+          "detail": "Wi-Fi or cellular"
+        },
+        {
+          "label": "Messaging service",
+          "detail": "Relay or queue"
+        },
+        {
+          "label": "Recipient device",
+          "detail": "Receive and decrypt"
+        },
+        {
+          "label": "Display",
+          "detail": "Notification or chat"
+        }
+      ],
+      "caption": "A simplified end-to-end encrypted relay design. Receipts travel back; service acceptance, device delivery, and read status describe different events.",
+      "alt": "Text is encoded and encrypted at the sender, passes through an access network and messaging service, then reaches a recipient device for decryption and display. Different stages can generate different confirmations."
+    },
+    "walkthrough": [
+      {
+        "title": "The service accepts; the friend is offline",
+        "text": "In this teaching scenario, the service holds the ciphertext while the recipient has no connection. “Sent” can be true while “delivered” is not yet true."
+      },
+      {
+        "title": "The device reconnects",
+        "text": "The recipient device obtains and processes pending data. A returned delivery receipt gives the sender evidence for updating the corresponding status."
+      },
+      {
+        "title": "A delayed confirmation need not create duplicate content",
+        "text": "Suppose our example service assigns the identifier m42 and treats repeated submissions with that identifier as the same message. It can avoid displaying a retry twice. This is an illustrative design, not a claim about Signal’s internal implementation."
+      },
+      {
+        "title": "The conversation opens",
+        "text": "If the product supports read receipts and both parties enable them, it may report a read status. This is an application-reported state, not proof of understanding, agreement, or memory."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Sent means the message is already on my friend’s phone.",
+        "correction": "Statuses can describe different stages. In Signal, sent means it reached the service; device delivery has its own status."
+      },
+      {
+        "claim": "End-to-end encryption makes content exposure impossible everywhere.",
+        "correction": "Encryption has a boundary. Content readable at an endpoint can still be exposed through device activity or subsequent sharing."
+      }
+    ],
+    "industry": {
+      "title": "Messaging is an ongoing systems problem",
+      "body": "Chat, support, and order notifications must handle offline devices, synchronization, retries, delay, and availability. Delivery rate is only one measure. Duplicate handling, time to visibility, and retention practices are product and infrastructure decisions too."
+    },
+    "ai": {
+      "title": "An AI participant adds a data path",
+      "body": "Translation and summarization can run locally or request cloud processing, depending on the product. Privacy and latency depend on where the text is processed and who receives it. The original chat’s encryption does not establish the properties of that additional path."
+    },
+    "takeaways": [
+      "A message moves from an application representation through transport and back into an application.",
+      "Service acceptance, device delivery, and read status establish different facts.",
+      "Analyze reliability and privacy across the complete data path."
+    ],
+    "glossary": [
+      {
+        "term": "Protocol",
+        "definition": "Shared message formats and behavior rules for communicating participants."
+      },
+      {
+        "term": "Receipt",
+        "definition": "Returned information reporting that a particular stage occurred."
+      },
+      {
+        "term": "Retry",
+        "definition": "Another attempt when an earlier outcome is not yet clear."
+      },
+      {
+        "term": "End-to-end encryption",
+        "definition": "Encryption and decryption at the communication endpoints, keeping protected content unreadable to intermediate relays."
+      },
+      {
+        "term": "Message ID",
+        "definition": "An application-level identifier used to distinguish or associate a message."
+      }
+    ]
+  }
+}

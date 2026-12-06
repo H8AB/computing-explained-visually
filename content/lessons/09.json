@@ -1,0 +1,279 @@
+{
+  "id": "09",
+  "slug": "beyond-spreadsheets",
+  "track": "T07",
+  "level": "L0",
+  "prerequisites": [
+    "03"
+  ],
+  "minutes": 10,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SQLite: Transactional behavior",
+      "url": "https://www.sqlite.org/transactional.html",
+      "supports": "Transactions group related changes so that they complete together or do not take effect.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s2",
+      "title": "SQLite: Foreign key support",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "supports": "Foreign keys enforce relationships between records; enforcement must be enabled when required by the SQLite configuration.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s3",
+      "title": "SQLite: Isolation",
+      "url": "https://www.sqlite.org/isolation.html",
+      "supports": "Visibility of concurrent changes depends on database isolation behavior and configuration.",
+      "checked": "2026-12-02"
+    }
+  ],
+  "zh": {
+    "title": "为什么订单不能只放在一个表格里",
+    "dek": "从一张销售清单出发，理解数据库为什么关心关系、规则和同时发生的事情。",
+    "scenario": "小店每天收到十几张订单时，一张电子表格很方便。后来客服修改地址、仓库扣减库存、财务核对付款，三个人都在改变同一批事实。困难从“把数字放进格子”变成了“让大家看到彼此一致、可以追溯的结果”。",
+    "sections": [
+      {
+        "heading": "表格擅长观察，系统还要守住规则",
+        "paragraphs": [
+          "电子表格让人自由排序、计算和标注，适合个人分析及许多协作场景。并非所有表格工具都缺少权限、校验或版本功能。这里比较的是一张自由编辑的订单清单，与专门管理共享业务记录的数据库系统。",
+          "订单中的“商品名称、价格、客户地址”并不是同一种事实。商品会改名，客户会搬家，订单需要保留成交时的价格和收货信息。先弄清一条记录到底代表什么，比换用哪个工具更重要。"
+        ]
+      },
+      {
+        "heading": "把不同事实分开，再用标识连接",
+        "paragraphs": [
+          "一个简化模型包含客户、商品、订单和订单明细。客户有客户编号，订单用客户编号指向客户，明细用订单编号与商品编号说明谁买了什么。编号负责稳定地指认记录，名称负责让人读懂。",
+          "这像给物件贴编号后建立目录，但数据库还可以检查某条订单所引用的客户是否存在。这类关系约束需要正确配置；例如 SQLite 的外键支持不能仅因写了表结构就假定已经启用。成交快照和当前资料如何区分，仍由业务设计决定。"
+        ]
+      },
+      {
+        "heading": "下单是一组相关变化",
+        "paragraphs": [
+          "假设只剩一件商品，两位顾客几乎同时购买。若两个操作都先读到“库存为一”，然后各自写入一个订单，系统可能卖出两件。单独看每一行都像正确，放在一起却违反了库存规则。",
+          "事务把需要一起成功的数据库变化组织起来，例如创建订单、写明细、扣库存。系统还必须选择合适的隔离方式，并通过条件更新或锁等机制保护业务规则。数据库提供能力，正确使用这些能力才形成可靠的下单过程。"
+        ]
+      },
+      {
+        "heading": "记录正确，还要能够恢复和解释",
+        "paragraphs": [
+          "如果订单保存到一半时断电，结果不应随意停在一个无法解释的中间状态。事务处理和持久化机制帮助数据库应对这类故障；备份则用于设备丢失、误删等更大的恢复需求，两者不能互相替代。",
+          "随着业务增长，查询、权限、变更记录和数据质量会成为日常工作。数据库并不会自动理解退货、折扣或税费的含义；这些含义仍需要人把规则讲清楚，再让程序和数据库共同执行。",
+          "报表也需要明确口径。一个订单有三条明细，按行计数得到三，按订单编号计数得到一；退货是否扣减收入、成交金额是否包含运费，都不是数据库可以替业务决定的。关系设计帮助连接记录，清楚的指标定义才让统计有共同含义。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "一笔订单连接四种事实",
+      "nodes": [
+        {
+          "label": "客户",
+          "detail": "客户编号与当前资料"
+        },
+        {
+          "label": "订单",
+          "detail": "成交时间、客户编号"
+        },
+        {
+          "label": "订单明细",
+          "detail": "数量与成交单价"
+        },
+        {
+          "label": "商品",
+          "detail": "商品编号与当前库存"
+        }
+      ],
+      "caption": "这是简化的关系模型：客户关联订单，订单和商品通过明细连接。成交快照与当前资料需要分别设计。",
+      "alt": "客户、订单、订单明细、商品四类记录通过编号关联，明细保存数量和成交单价。"
+    },
+    "walkthrough": [
+      {
+        "title": "购买前",
+        "text": "商品 P01 的库存为 1。顾客 C07 的资料存在，界面显示这件商品可以购买。"
+      },
+      {
+        "title": "共同提交",
+        "text": "系统在受保护的事务中检查并扣减剩余库存，创建订单 O15 和一条指向 P01 的明细，保存数量 1 与当时单价。"
+      },
+      {
+        "title": "并发与失败",
+        "text": "另一笔购买必须重新满足库存条件；如果本次事务中途失败，相关数据库变化回滚，避免只留下半笔订单。"
+      },
+      {
+        "title": "之后查询",
+        "text": "客服可从订单找到客户，仓库查到商品，财务读取成交金额。商品以后改价，也不应改写 O15 的成交快照。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "换成数据库，就不会出现业务错误。",
+        "correction": "数据库可以执行已声明的约束和事务规则，但遗漏的业务规则、错误的并发处理和错误的数据仍会造成问题。"
+      },
+      {
+        "claim": "所有信息放在一张大表里最简单。",
+        "correction": "一开始容易阅读，之后可能重复保存同一事实。分离记录与保留必要快照，需要依据真实业务关系设计。"
+      }
+    ],
+    "industry": {
+      "title": "数据库工作连接产品、业务与工程",
+      "body": "零售、物流、医疗和企业软件都要定义哪些事实必须一致、哪些人能修改、故障后如何恢复。数据建模与业务沟通因此同样重要。小型系统也可能使用嵌入式数据库，不必一开始就购买庞大的云服务。"
+    },
+    "ai": {
+      "title": "AI 能生成查询，数据规则仍是底座",
+      "body": "自然语言助手可以帮助表达查询，但一次看起来流畅的回答不证明查询权限、指标口径或记录关系正确。订单数据提供给 AI 前仍需限定可访问范围，核对生成的查询，并检查答案是否对应真实记录。"
+    },
+    "takeaways": [
+      "数据库管理共享事实，也执行明确声明的规则。",
+      "关系模型用稳定标识连接记录，同时保留需要的历史快照。",
+      "事务与并发控制帮助相关变化保持一致；业务设计和备份仍不可省略。"
+    ],
+    "glossary": [
+      {
+        "term": "记录",
+        "definition": "描述一个对象或一次事件的一组字段。"
+      },
+      {
+        "term": "主键",
+        "definition": "在表中用于唯一识别一条记录的字段或字段组合。"
+      },
+      {
+        "term": "外键",
+        "definition": "把记录与另一张表中的记录关联起来，并可用于约束关系的字段。"
+      },
+      {
+        "term": "事务",
+        "definition": "作为一个整体处理的一组数据库操作。"
+      },
+      {
+        "term": "隔离",
+        "definition": "规定并发操作在何时能看到彼此变化的机制与规则。"
+      }
+    ]
+  },
+  "en": {
+    "title": "When orders outgrow a spreadsheet",
+    "dek": "A sales list reveals why databases care about relationships, rules, and things happening at the same time.",
+    "scenario": "A small shop can manage a few daily orders in a spreadsheet. Later, customer support changes addresses, the warehouse updates stock, and finance reconciles payments. The challenge changes: everyone needs a consistent, explainable view of shared facts.",
+    "sections": [
+      {
+        "heading": "A useful grid is only the beginning",
+        "paragraphs": [
+          "Spreadsheets make sorting, calculation, and annotation accessible. Many also provide collaboration, validation, and access controls. The comparison here is between a freely edited order list and a database-backed application designed to manage shared business records.",
+          "A product name, a customer address, and an order price describe different facts. Products can be renamed and customers can move, while an order may need to preserve its agreed price and shipping details. Understanding what each record represents matters before choosing a tool."
+        ]
+      },
+      {
+        "heading": "Separate facts, then connect them",
+        "paragraphs": [
+          "A simple model contains customers, products, orders, and order lines. Each customer and product has an identifier. An order points to a customer; its lines connect products, quantities, and prices. Identifiers provide stable references even when human-readable names change.",
+          "Database constraints can check that a referenced customer exists. Such checks require correct configuration: SQLite foreign-key enforcement, for example, must be enabled when the application relies on it. The design must also distinguish current customer details from the historical snapshot an order needs."
+        ]
+      },
+      {
+        "heading": "A purchase changes several things together",
+        "paragraphs": [
+          "Imagine one item remains and two shoppers buy it almost simultaneously. Both operations might read a stock count of one and create separate orders. Each row can look reasonable while the combined result violates the stock rule.",
+          "A transaction groups related database changes, such as creating an order, adding its lines, and reducing stock. Appropriate isolation and mechanisms such as a conditional update or locking protect the rule during concurrent access. A database supplies capabilities; the application must use them correctly."
+        ]
+      },
+      {
+        "heading": "Correct records need recovery and meaning",
+        "paragraphs": [
+          "If power fails halfway through a purchase, the database should not leave an arbitrary partial transaction. Transaction and persistence mechanisms address this problem. Backups address other recovery needs, such as a lost device or accidental deletion; they serve a different purpose.",
+          "As a shop grows, queries, permissions, change history, and data quality become everyday concerns. A database does not invent the meaning of a refund or discount. People define those rules, then software and database mechanisms put them into effect.",
+          "A report also needs a clear definition. An order with three lines produces three rows but represents one purchase. Counting lines and counting distinct orders answer different questions. Whether refunds reduce reported revenue, or whether a total includes shipping, must be specified as well. A relational model helps connect the right records; it does not decide which business question a chart should answer. This is why a perfectly executed query can still produce a misleading report."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "An order connects four kinds of facts",
+      "nodes": [
+        {
+          "label": "Customer",
+          "detail": "Stable ID and current details"
+        },
+        {
+          "label": "Order",
+          "detail": "Purchase time and customer ID"
+        },
+        {
+          "label": "Order line",
+          "detail": "Quantity and agreed unit price"
+        },
+        {
+          "label": "Product",
+          "detail": "Stable ID and current stock"
+        }
+      ],
+      "caption": "In this simplified relational model, a customer has orders, and order lines connect orders to products. Historical snapshots need an explicit design.",
+      "alt": "Customer, order, order-line, and product records connect through identifiers; order lines preserve quantities and agreed prices."
+    },
+    "walkthrough": [
+      {
+        "title": "Before the purchase",
+        "text": "Product P01 has one item in stock. Customer C07 exists, and the interface shows that the product is available."
+      },
+      {
+        "title": "Commit related changes",
+        "text": "Within a protected transaction, the application checks and reduces the remaining stock, creates order O15, and stores a line for P01 with quantity one and the agreed price."
+      },
+      {
+        "title": "Handle competition or failure",
+        "text": "A competing purchase must still satisfy the stock condition. A failure rolls back related database changes rather than leaving half an order."
+      },
+      {
+        "title": "Read it later",
+        "text": "Support can trace the customer, the warehouse can identify the product, and finance can read the transaction amount. A later price change should not rewrite O15's historical price."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A database automatically prevents business mistakes.",
+        "correction": "It can enforce declared rules. Missing business constraints, incorrect concurrency handling, and bad input can still produce errors."
+      },
+      {
+        "claim": "One large table is always simplest.",
+        "correction": "It can be easy to read initially but may repeat facts. Separating records and preserving necessary snapshots require a model of the business."
+      }
+    ],
+    "industry": {
+      "title": "Data work connects business and engineering",
+      "body": "Retail, logistics, healthcare, and enterprise software all need to specify which facts must agree, who may change them, and how recovery works. Small applications can use an embedded database; a large cloud service is not the starting requirement."
+    },
+    "ai": {
+      "title": "AI can write a query; it does not define the rules",
+      "body": "A fluent database answer does not establish that its query used the right permissions, relationships, or metric definitions. An AI interface still needs scoped access, reviewed queries, and answers checked against actual records."
+    },
+    "takeaways": [
+      "Databases manage shared facts and explicitly declared rules.",
+      "Stable identifiers connect records while snapshots preserve historical meaning.",
+      "Transactions and concurrency control support consistency; business design and backups remain necessary."
+    ],
+    "glossary": [
+      {
+        "term": "Record",
+        "definition": "A set of fields describing an object or event."
+      },
+      {
+        "term": "Primary key",
+        "definition": "A field or combination that uniquely identifies a record in a table."
+      },
+      {
+        "term": "Foreign key",
+        "definition": "A reference connecting records, which can also enforce their relationship."
+      },
+      {
+        "term": "Transaction",
+        "definition": "A group of database operations handled as one unit."
+      },
+      {
+        "term": "Isolation",
+        "definition": "Rules and mechanisms controlling when concurrent operations see each other's changes."
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+Use case: text-localization. Edit target is the corrected English lesson06 poster. Create a FINAL Simplified Chinese version, portrait 2:3 high resolution. Preserve the checkout scene, basket, items, receipts, correct one-time initialization, downward unrolled execution path, arithmetic, arrows, branch highlights, colors and overall illustration. Translate all reader-facing English labels into natural Simplified Chinese. Code identifiers subtotal and shipping_for(subtotal) must remain spelled exactly; all numbers and units stay correct. There must be no return arrow into subtotal = 0. The actual branch remains NO because 2000 is below 3000. No new code or exercises.
+Exact translations:
+Title "程序的五块积木"
+Subtitle "一个购物车，一条清楚的执行路径"
+"VALUES & TYPES" → "值与类型"; "Integer cents: [1200, 800]" → "整数分：[1200, 800]"
+"VARIABLE" → "变量"; preserve "subtotal: 0 → 1200 → 2000"
+"LOOP" → "循环"; "Add each item once" → "每件商品累加一次"
+"Start program" → "开始执行"; preserve "subtotal = 0"
+"For each item in [1200, 800]:" → "逐个处理 [1200, 800]："
+"Add 1200" → "加上 1200"; "Add 800" → "加上 800"
+"FUNCTION" → "函数"; "shipping_for(subtotal) returns the fee" → "shipping_for(subtotal) 返回配送费"
+"CONDITION" → "条件"; preserve "subtotal ≥ 3000?"
+"Yes: shipping 0" → "是：配送费 0"; "No: shipping 500" → "否：配送费 500"
+"Total = subtotal + shipping" → "总额 = 小计 + 配送费"; preserve "= 2000 + 500 = 2500"
+"Worked path (this program, this input)" → "完整示例：这段程序、这组输入"
+"Items: 1200 + 800 = 2000" → "商品：1200 + 800 = 2000"
+"Delivery: 500" → "配送费：500"
+"Total: 2000 + 500 = 2500 cents" → "总额：2000 + 500 = 2500 分"
+"RECEIPT" → "收据"; "Item 1" → "商品 1"; "Item 2" → "商品 2"; "Subtotal" → "小计"; "Delivery" → "配送费"; "Total" → "总额"; "cents" → "分"; "MILK" → "牛奶"
+Bottom takeaway "清楚的规则，让执行过程有迹可循。"
+Footer "教学金额以分计，不含税费与优惠。"
+Ensure all receipt totals remain 2500, item amounts 1200 and 800, subtotal 2000, fee 500. Keep visual emphasis on the illustrated process rather than text boxes.

@@ -1,0 +1,302 @@
+{
+  "id": "06",
+  "slug": "programming-building-blocks",
+  "track": "T02",
+  "level": "L1",
+  "prerequisites": [
+    "03",
+    "05"
+  ],
+  "minutes": 11,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python Tutorial: An Informal Introduction to Python",
+      "url": "https://docs.python.org/3/tutorial/introduction.html",
+      "supports": "Numbers, strings, lists, assignment, and basic calculation examples.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s2",
+      "title": "Python Tutorial: More Control Flow Tools",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "supports": "Conditions, iteration, function definitions, parameters, and return values.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s3",
+      "title": "Python: Built-in Types",
+      "url": "https://docs.python.org/3/library/stdtypes.html",
+      "supports": "Data types, truth values, and the different meanings of operations on numbers and sequences.",
+      "checked": "2026-12-02"
+    }
+  ],
+  "zh": {
+    "title": "程序的五块积木",
+    "dek": "值与类型、变量、条件、循环和函数，能把一个购物规则拆成清楚的计算过程。",
+    "scenario": "一家虚构商店规定：商品小计达到 3000 分免配送费，否则收 500 分。购物车里有 1200 分和 800 分两件商品。这个例子只使用非负整数分，不考虑税、退款和优惠。规则很小，却足够看见程序的基本结构。",
+    "sections": [
+      {
+        "heading": "值与类型：先弄清手里是什么",
+        "paragraphs": [
+          "1200 是整数值，“1200”则可以是一段文本。类型决定哪些操作有意义。在 Python 中，数字 12 加 8 得到 20；文本“12”加“8”会拼接成“128”。外形相似，不代表能用同样的方式处理。",
+          "本例把金额写成整数分，避免把货币小数的表示问题混进第一段程序。真实系统还需要明确币种、舍入、输入是否合法，以及异常情况怎样处理。类型提供线索，但不能代替业务规则。"
+        ]
+      },
+      {
+        "heading": "变量：给当前状态一个名字",
+        "paragraphs": [
+          "变量让程序可以引用需要继续使用的值。subtotal 最初关联 0；处理第一件商品后关联 1200；再加第二件后关联 2000。这一串变化就是程序状态的一部分。",
+          "把变量想成带标签的格子有助于入门，但 Python 的名字实际关联对象，并不保证每次赋值都复制一份数据。当前只需抓住：某个时刻这个名字对应哪个值，下一条语句会怎样改变它。"
+        ]
+      },
+      {
+        "heading": "条件：让规则产生不同路径",
+        "paragraphs": [
+          "条件根据真或假选择后续动作。小计若至少 3000 分，配送费为 0；否则为 500。恰好 3000 分属于免配送费路径，因此“大于”和“大于等于”会产生不同结果。",
+          "规则中的边界要写进条件。“附近”“差不多够了”这样的表达需要进一步定义。计算机能精确执行明确条件，却不会自动知道商店真正想采用哪条边界。"
+        ]
+      },
+      {
+        "heading": "循环：对一组数据重复同一操作",
+        "paragraphs": [
+          "循环按顺序取出每个商品金额，把它加到小计。本例的状态轨迹是 0、1200、2000。写一次“取出金额并累加”的规则，就能处理更长的购物车。",
+          "循环不是无条件地一直重复：它需要清楚的继续和结束方式。这里在所有商品处理完后结束。空购物车会让循环一次也不执行，所以小计保留 0；是否应当收配送费，属于额外的业务决定。"
+        ]
+      },
+      {
+        "heading": "函数：给一段规则划出边界",
+        "paragraphs": [
+          "shipping_for 接收小计这个参数，根据门槛返回配送费。主流程负责汇总商品，再调用函数，最后把小计与配送费相加。把规则放进函数，能让同一个含义在不同地方复用。",
+          "返回值是交给调用方继续使用的数据，打印只是把内容显示出来，两者不是同一件事。函数也不会天然保证正确；输入约定、边界条件和实际需求仍然需要对齐。五块积木组合起来，才形成可读、可追踪的程序。",
+          "本例在商品全部累加后才调用配送费函数，所以它收到完整小计，而不是中间结果。执行顺序也是规则的一部分。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "购物计算中的五块积木",
+      "nodes": [
+        {
+          "label": "值与类型",
+          "detail": "金额采用整数分"
+        },
+        {
+          "label": "变量",
+          "detail": "subtotal 保存当前小计"
+        },
+        {
+          "label": "条件",
+          "detail": "是否达到 3000 分"
+        },
+        {
+          "label": "循环",
+          "detail": "逐件累计商品金额"
+        },
+        {
+          "label": "函数",
+          "detail": "按小计返回配送费"
+        }
+      ],
+      "caption": "五种概念协同工作，不是必须按图中顺序依次执行的五个步骤。示例金额与门槛均为教学假设。",
+      "alt": "五块程序积木分别对应整数金额、名为 subtotal 的小计、配送费门槛条件、逐件累加的循环，以及返回配送费的函数。"
+    },
+    "walkthrough": [
+      {
+        "title": "准备清楚的数据",
+        "text": "商品金额是 [1200, 800]，单位都是分。subtotal 初始化为 0。"
+      },
+      {
+        "title": "重复累加并留下状态轨迹",
+        "text": "循环处理 1200 后小计为 1200；再处理 800 后为 2000。循环结束，汇总阶段完成。"
+      },
+      {
+        "title": "让条件决定配送费",
+        "text": "函数收到 2000。2000 ≥ 3000 为假，因此返回 500 分。"
+      },
+      {
+        "title": "组合结果",
+        "text": "主流程把 2000 与 500 相加，得到总计 2500 分，也就是 25.00 个主货币单位；示例未指定真实币种。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "变量赋值和数学等式完全一样。",
+        "correction": "程序中的赋值会改变名字与值的关联；subtotal = subtotal + 1200 描述一次状态更新，不是要求一个数学等式成立。"
+      },
+      {
+        "claim": "函数有名字，就一定实现了名字描述的需求。",
+        "correction": "名字帮助理解，实际行为由实现决定。代码可能采用错误门槛、单位或边界。"
+      }
+    ],
+    "industry": {
+      "title": "规则藏在每一个工作流程里",
+      "body": "报销、库存和排班系统都会处理类型、状态、条件、重复与复用。很多看似“程序错误”的问题，其实源于单位不清、边界漏写或不同团队对同一字段的理解不同。清楚表达规则，是技术协作的一部分。"
+    },
+    "ai": {
+      "title": "AI 可以生成语句，执行仍然依赖规则",
+      "body": "AI 编程工具可以提出函数和循环，但不能替商店决定“满额”究竟包含哪些金额。语言解释器按语法和运行时规则执行代码。把单位、输入约定和预期结果说清楚，能让人工与 AI 协作都有明确依据。"
+    },
+    "takeaways": [
+      "类型决定如何解释和处理值。",
+      "变量与循环让状态随执行逐步变化，条件选择路径。",
+      "函数封装一段约定明确的行为，名字本身不保证正确性。"
+    ],
+    "glossary": [
+      {
+        "term": "类型 · type",
+        "definition": "描述值的类别及相关操作规则。"
+      },
+      {
+        "term": "变量 · variable",
+        "definition": "程序中用于引用值的名字。"
+      },
+      {
+        "term": "条件 · condition",
+        "definition": "可用于选择执行路径的真假判断。"
+      },
+      {
+        "term": "循环 · loop",
+        "definition": "根据规定的范围或条件重复执行一段操作。"
+      },
+      {
+        "term": "函数 · function",
+        "definition": "可被调用、接收参数并执行一段行为的程序单位。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Five building blocks of a program",
+    "dek": "Values and types, variables, conditions, loops, and functions turn a shopping rule into a process we can follow.",
+    "scenario": "A fictional shop offers free delivery when the item subtotal reaches 3,000 minor currency units (100 per major unit); otherwise delivery costs 500. Two items cost 1,200 and 800. This teaching example uses nonnegative integers and excludes tax, refunds, and discounts. A small rule is enough to reveal a program’s structure.",
+    "sections": [
+      {
+        "heading": "Values and types: know what you are holding",
+        "paragraphs": [
+          "The integer 1200 and the text “1200” can look similar while behaving differently. In Python, 12 + 8 produces 20; joining the strings “12” and “8” produces “128”. A type helps determine which operations a value supports.",
+          "Our amounts use integer minor units so that decimal money representation does not distract from the first program. A real system must also specify currency, rounding, valid inputs, and exceptional cases. Types help, but they do not define the business policy."
+        ]
+      },
+      {
+        "heading": "Variables: name the current state",
+        "paragraphs": [
+          "A variable lets the program refer to a value it needs again. The name subtotal first refers to 0, then 1200 after the first item, then 2000 after the second. These changes form part of the program’s state.",
+          "A labeled box is a useful first analogy, but Python names refer to objects: assignment does not promise to create a separate copy. For now, follow which value a name refers to at each moment, and how the next statement changes it."
+        ]
+      },
+      {
+        "heading": "Conditions: choose a path",
+        "paragraphs": [
+          "A condition selects an action according to a true-or-false result. A subtotal of at least 3000 gets delivery for 0; otherwise the fee is 500. Exactly 3000 qualifies, so “greater than” and “greater than or equal to” implement different rules.",
+          "Boundaries must become explicit. Expressions such as “roughly enough” need a definition before execution. The machine can follow a precise condition without knowing whether that condition matches the shop’s intention."
+        ]
+      },
+      {
+        "heading": "Loops: repeat a rule across data",
+        "paragraphs": [
+          "A loop takes each item amount and adds it to the subtotal. Here the state moves through 0, 1200, and 2000. One addition rule can handle a longer cart without a separately written statement for every item.",
+          "Repetition also needs an ending. This loop stops when all items have been processed. An empty cart runs the body zero times, leaving the subtotal at 0. Whether an empty order should incur delivery is a separate policy decision."
+        ]
+      },
+      {
+        "heading": "Functions: put a boundary around behavior",
+        "paragraphs": [
+          "A function called shipping_for receives a subtotal and returns the delivery fee. The main flow adds the items, calls the function, and combines the two amounts. Packaging a rule helps the same meaning be reused in several places.",
+          "A returned value becomes data for the caller; printing merely displays something. Functions do not automatically make a rule correct. Inputs, boundary cases, and the intended behavior still have to agree. Together, the five building blocks create a process that can be read and traced.",
+          "The fee function is called after every item has been added, so it receives the completed subtotal rather than an intermediate value. Execution order is part of the behavior."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Five building blocks in one purchase",
+      "nodes": [
+        {
+          "label": "Values and types",
+          "detail": "Integer amounts"
+        },
+        {
+          "label": "Variables",
+          "detail": "Current subtotal"
+        },
+        {
+          "label": "Conditions",
+          "detail": "At least 3000?"
+        },
+        {
+          "label": "Loops",
+          "detail": "Add each item"
+        },
+        {
+          "label": "Functions",
+          "detail": "Return delivery fee"
+        }
+      ],
+      "caption": "These concepts work together; the diagram is not a mandatory execution sequence. Amounts and the delivery threshold are fictional teaching assumptions.",
+      "alt": "Five program concepts map to integer amounts, a subtotal variable, a delivery threshold, a loop over items, and a function returning a fee."
+    },
+    "walkthrough": [
+      {
+        "title": "Make the data explicit",
+        "text": "The item amounts are [1200, 800], both in minor units. Initialize subtotal to 0."
+      },
+      {
+        "title": "Follow the changing state",
+        "text": "After the loop processes 1200, subtotal is 1200. After 800, it is 2000. The loop then ends."
+      },
+      {
+        "title": "Select the fee",
+        "text": "The function receives 2000. The condition 2000 ≥ 3000 is false, so it returns 500."
+      },
+      {
+        "title": "Combine the result",
+        "text": "The main flow adds 2000 and 500, yielding 2500 minor units: 25.00 major currency units. This example does not specify a real currency."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Assignment means exactly the same thing as a mathematical equation.",
+        "correction": "Assignment changes which value a name refers to. subtotal = subtotal + 1200 describes a state update, not a mathematical equality to be solved."
+      },
+      {
+        "claim": "A named function must do what its name promises.",
+        "correction": "A name communicates intent, while the implementation determines behavior. It may use the wrong threshold, units, or boundary."
+      }
+    ],
+    "industry": {
+      "title": "Every workflow contains rules",
+      "body": "Expenses, inventory, and scheduling systems all depend on types, state, decisions, repetition, and reuse. Many apparent programming failures begin with ambiguous units or unstated boundaries. Expressing a policy clearly is part of technical teamwork."
+    },
+    "ai": {
+      "title": "AI can propose code; execution still follows rules",
+      "body": "An AI coding tool can suggest a function or loop, but it cannot decide which amounts the shop intends to include in its threshold. The interpreter follows language rules. Explicit units, inputs, and expected results give both people and AI a concrete basis for collaboration."
+    },
+    "takeaways": [
+      "Types guide the interpretation and processing of values.",
+      "Variables and loops expose changing state; conditions choose paths.",
+      "Functions package behavior, but their names do not guarantee correctness."
+    ],
+    "glossary": [
+      {
+        "term": "Type",
+        "definition": "A category of values with associated operation rules."
+      },
+      {
+        "term": "Variable",
+        "definition": "A program name used to refer to a value."
+      },
+      {
+        "term": "Condition",
+        "definition": "A true-or-false decision used to select a path."
+      },
+      {
+        "term": "Loop",
+        "definition": "Repetition governed by a range or condition."
+      },
+      {
+        "term": "Function",
+        "definition": "A callable unit of behavior that can receive arguments and return a result."
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id":"02",
+  "slug":"what-is-computation",
+  "track":"T01",
+  "level":"L0",
+  "prerequisites":["01"],
+  "minutes":10,
+  "sources":[
+    {"id":"s1","title":"MIT 6.0001 — Lecture 1: What is Computation?","url":"https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/e921a690079369751bcce3e34da6c6ee_MIT6_0001F16_Lec1.pdf","supports":"Computational thinking, procedures, algorithms and the relationship between a problem and its computational expression.","checked":"2026-12-02"},
+    {"id":"s2","title":"Princeton COS126 — Algorithms","url":"https://www.cs.princeton.edu/courses/archive/fall24/cos126/static/lectures/42Algorithms.pdf","supports":"Algorithms as defined processes with inputs and outputs; computational procedures beyond elementary arithmetic.","checked":"2026-12-02"},
+    {"id":"s3","title":"Python Tutorial — An Informal Introduction to Python","url":"https://docs.python.org/3/tutorial/introduction.html","supports":"Values, arithmetic, names and simple computational expressions.","checked":"2026-12-02"}
+  ],
+  "zh":{
+    "title":"计算机究竟在“计算”什么",
+    "dek":"计算不只是在算数字，而是在一种表示上，按规则改变状态。",
+    "scenario":"三件商品的标价是 12 元、8 元和 3 元。购物车满 20 元减 2 元。页面最后显示 21 元，看起来只是一次加减法。真正让计算机能完成这件事的，是我们先把商品、金额和优惠规则说得足够清楚。",
+    "sections":[
+      {"heading":"先把现实变成可处理的表示","paragraphs":["计算机接触的是数字、文字、图像等表示，不是商品本身。“这件东西很划算”尚不足以计算；商品编号、金额和适用的优惠规则，才构成这个任务可以处理的输入。选择表示，就是决定保留哪些信息。","这份简化账单用整数表示金额，省略税费、配送费、退款和多币种。它可以准确回答自己的小问题，却不能直接代替完整结算系统。表示越清楚，结果的含义和适用边界就越容易判断。"]},
+      {"heading":"规则让一步接上下一步","paragraphs":["这个任务的过程是：从总额 0 开始，依次加入三个金额；若总额达到 20，就减去 2；最后显示结果。我们把能够明确执行的步骤组织成算法。程序则用某种编程语言，把这些步骤表达给运行环境。","算法不必只处理数字。按日期整理文件、在地图上找路线、根据文字生成回答，都会改变某种信息表示。不同任务的规则可能人工编写，也可能包含由训练数据学得的模型；它们仍要在机器上通过计算执行。"]},
+      {"heading":"状态记录“进行到哪里了”","paragraphs":["在加总过程中，总额依次是 0、12、20、23。每一步的中间结果就是状态的一部分；下一个要读取的商品位置也是状态。只看最终的 21，无法解释过程，沿着状态变化却能看清优惠何时应用。","状态也有自己的约束。例如每次加入一件商品后，总额应等于已经读过的金额之和。这样的关系可以帮助我们发现漏算或重复计算。以后讲程序正确性时，我们会把这些始终应成立的关系称为不变量。"]},
+      {"heading":"算得正确，还要问算的是否是对的问题","paragraphs":["如果配送费未被输入，程序无法凭空把它计入。一个过程完全遵循既定规则，并不说明规则完整，也不说明输入真实。检查结果时，需要分别检查输入、规则、执行过程，以及输出是否回答了原先的问题。","“输入—处理—输出”是理解有限任务的好入口。音乐播放器、聊天服务和操作系统则会持续接收新事件，没有一个日常意义上的最终结束。它们仍在反复读取信息、改变状态并产生输出。"]}
+    ],
+    "diagram":{
+      "kind":"pipeline",
+      "title":"一份账单如何成为计算结果",
+      "nodes":[{"label":"现实问题","detail":"结算三件商品"},{"label":"输入表示","detail":"12、8、3；优惠规则"},{"label":"状态变化","detail":"0 → 12 → 20 → 23"},{"label":"规则判断","detail":"23 ≥ 20，减 2"},{"label":"输出解释","detail":"应付 21 元；不含运费"}],
+      "caption":"这是一个有明确结束条件的教学模型。规则把输入变为结果；“不含运费”的说明提醒我们，正确结果依赖所选择的模型。",
+      "alt":"账单计算的五个阶段：现实问题、输入表示、状态加总、优惠判断和带适用范围的结果。"
+    },
+    "walkthrough":[
+      {"title":"读取与累加","text":"总额从 0 开始。加入 12 后为 12，加入 8 后为 20，加入 3 后为 23。三个金额都参与一次。"},
+      {"title":"应用一次优惠","text":"商品总额 23 达到 20 元门槛，因此减 2 元。这里的规则是一单减一次，不是每满 20 元累减。"},
+      {"title":"给结果加上语义","text":"输出 21 不是一个无单位的数字，而是这个模型中、不含配送费的应付金额：21 元。"}
+    ],
+    "misconceptions":[
+      {"claim":"计算机科学就是把算术算得更快。","correction":"计算还包括信息表示、查找、规划、图像处理与语言生成；算术是其中的基础工具。"},
+      {"claim":"程序没有报错，结果就一定符合现实。","correction":"程序可能忠实执行了不完整的规则，或处理了错误输入。运行成功与问题被正确解决，是两个判断。"}
+    ],
+    "industry":{"title":"需求中的一句话，可能改变整个结果","body":"工作中常见的问题并非机器不会加法，而是“销售额”“活跃用户”或“准时送达”的定义不一致。业务规则、统计口径和数据来源属于计算的一部分。先明确它们，才能比较不同系统的数字，也才能定位结果为何不同。"},
+    "ai":{"title":"AI 也需要一个被明确表达的任务","body":"“帮我算便宜一点”给不出优惠叠加、配送费和限制条件。AI 可以协助整理需求或生成过程，但仍需明确输入、规则和结果含义。对于这类规则明确的账单，让确定的计算程序处理金额，可以提供更容易核对的执行轨迹。"},
+    "takeaways":["计算从选择信息表示开始，而不从敲代码开始。","算法通过步骤改变状态；程序表达并执行这些步骤。","结果正确既依赖执行，也依赖输入、规则和现实问题之间的对应。"],
+    "glossary":[{"term":"表示 · representation","definition":"把现实信息表达成可处理形式的方式。"},{"term":"输入与输出 · input/output","definition":"过程接收的信息，以及过程产生的结果或动作。"},{"term":"算法 · algorithm","definition":"为解决问题而组织的明确、可执行的步骤。"},{"term":"状态 · state","definition":"描述过程当前情况的信息，例如总额和读取位置。"},{"term":"模型 · model","definition":"为回答某类问题而保留部分特征、简化现实的表示。"}]
+  },
+  "en":{
+    "title":"What does a computer compute?",
+    "dek":"Computation follows rules to change representations and state. Arithmetic is only one example.",
+    "scenario":"Three items cost 12, 8 and 3 currency units. An order of at least 20 receives a discount of 2. The checkout displays 21. Simple arithmetic explains the number, but computing this answer first requires precise representations of the items, amounts and discount rule.",
+    "sections":[
+      {"heading":"Turn a real situation into a representation","paragraphs":["A computer handles representations: numbers, text, images and other encoded information. It does not encounter the physical products themselves. “This is a good deal” is too vague for our task. Item identifiers, amounts and an applicable discount rule provide usable inputs.","Our small model uses whole-number amounts and leaves out taxes, delivery charges, refunds and multiple currencies. It can answer its own question accurately without being a complete checkout system. Choosing a representation means deciding which information the result will reflect."]},
+      {"heading":"Rules connect one step to the next","paragraphs":["The procedure starts with a total of zero, adds each amount, subtracts 2 if the total reaches 20, then displays the result. An algorithm organizes definite, executable steps. A program expresses such steps in a programming language for a running system.","Computing is broader than arithmetic. Organizing files, finding routes and producing text all transform representations. Some operations follow hand-written rules; others use a model learned from data. Both must be executed through computations on a machine."]},
+      {"heading":"State records where the process has reached","paragraphs":["During addition, the total becomes 0, 12, 20 and 23. These intermediate values are part of the state. The position of the next item is another part. The final number 21 hides the process; a state trace shows exactly when the discount was applied.","State can obey useful constraints. After each addition, the total should equal the sum of the amounts already read. This relationship helps reveal missing or duplicated items. Later, we will call a relationship that should remain true at the relevant steps an invariant."]},
+      {"heading":"A correct process can answer an incomplete question","paragraphs":["If delivery costs were never supplied, the process cannot include them reliably. Following its rules exactly does not establish that those rules are complete or that the inputs are true. Inputs, rules, execution and the meaning of the answer require separate checks.","Input–processing–output is a useful introduction to a finite task. A music player, chat service or operating system may instead keep accepting events. There need not be one final answer: the system repeatedly receives information, changes state and produces outputs."]}
+    ],
+    "diagram":{
+      "kind":"pipeline",
+      "title":"From a bill to a computational result",
+      "nodes":[{"label":"Real question","detail":"Charge for three items"},{"label":"Represent inputs","detail":"12, 8, 3; discount rule"},{"label":"Change state","detail":"0 → 12 → 20 → 23"},{"label":"Apply the rule","detail":"23 ≥ 20; subtract 2"},{"label":"Interpret output","detail":"21 units; delivery excluded"}],
+      "caption":"This teaching model has a definite stopping point. Rules transform its inputs into a result. Stating that delivery is excluded makes the model's boundary visible.",
+      "alt":"Five stages of a bill calculation: the question, represented inputs, running totals, a discount decision and an interpreted output."
+    },
+    "walkthrough":[
+      {"title":"Read and accumulate","text":"The total starts at 0. Adding 12 gives 12; adding 8 gives 20; adding 3 gives 23. Every item contributes once."},
+      {"title":"Apply one discount","text":"The item total reaches the threshold, so 2 is subtracted. This rule grants one discount per order, not another discount for every multiple of 20."},
+      {"title":"Attach meaning to the number","text":"The output is 21 currency units payable under this model, with delivery excluded. Its unit and scope are part of the answer."}
+    ],
+    "misconceptions":[
+      {"claim":"Computer science is just faster arithmetic.","correction":"Computation includes representing information, searching, planning, processing images and generating language. Arithmetic supports many of these tasks."},
+      {"claim":"If a program reports no error, its answer must match reality.","correction":"A program may faithfully execute incomplete rules or process inaccurate inputs. Successful execution and solving the intended problem are separate claims."}
+    ],
+    "industry":{"title":"A definition can change the answer","body":"Teams may disagree about what counts as revenue, an active user or an on-time delivery. Business rules, measurement definitions and data sources are part of the computation. Making them explicit helps explain why two systems report different numbers."},
+    "ai":{"title":"AI needs a well-expressed task too","body":"“Find the cheaper option” leaves discount combinations, delivery costs and constraints unresolved. AI may help clarify a request, but the inputs and meaning of success still matter. For an explicit billing rule, a deterministic calculation offers a trace that is straightforward to inspect."},
+    "takeaways":["Computation begins with a representation of information.","Algorithms change state through steps; programs express and execute those steps.","A useful result depends on execution, inputs, rules and their fit to the real question."],
+    "glossary":[{"term":"Representation","definition":"A form used to express information so that a process can handle it."},{"term":"Input / output","definition":"Information a process receives, and results or actions it produces."},{"term":"Algorithm","definition":"Definite, executable steps organized to solve a problem."},{"term":"State","definition":"Information describing the current situation of a process, such as a total and reading position."},{"term":"Model","definition":"A simplified representation that retains selected features to answer a class of questions."}]
+  }
+}

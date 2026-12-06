@@ -1,0 +1,15 @@
+Use case: text-localization. Input image is the FINAL English teaching poster, edit target. Produce its Simplified Chinese edition. Preserve the entire portrait2:3 layout, polished illustrated scene, people, objects, semantic arrows, technical relationships, quantities, colors and visual hierarchy. Replace every English explanatory phrase with concise, readable Simplified Chinese. File names, Unicode, UTF-8, byte hex and standard code strings remain literal. No bilingual paragraphs or leftover English sentences. Adjust line breaks and text size slightly to fit cleanly; do not lose legibility or add dense text. Preserve the image-dominant composition and all technical invariants. No added logos/watermark, no exercises.
+Main title: "信息怎样变成比特"
+Subtitle: "比特组合的意义，来自共同的解释规则。"
+Upper label: "Unicode 码点"
+Keep exact examples "A中", "A → U+0041 → 41", "中 → U+4E2D → E4 B8 AD".
+Encoding machine: "UTF-8 编码"
+Byte tiles remain EXACTLY FOUR: "41", "E4", "B8", "AD", with A's one-byte path separated from 中's three-byte path.
+Four-byte bracket text: "4个UTF-8字节 = 32比特"
+Magnifying glass label: "1字节 = 8比特"
+The eight binary cells remain exactly "0 1 0 0 0 0 0 1" representing hexadecimal41.
+Reverse process label: "UTF-8 解码", restoring exact text "A中".
+Caution: "可见字符、码点、字节和词元，是不同的单位。"
+Scope note: "只计算文本字节，不含文件头。"
+Bottom takeaway: "同一组比特，可以按不同规则解释。"
+Critical: All exact mappings, four-byte total,32bits and eight bitcells preserved. No fixed token conversion and no remaining English sentences. Extensions ".txt" and standard terms Unicode/UTF-8 may stay literal.

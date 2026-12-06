@@ -1,0 +1,16 @@
+Use case: scientific-educational / infographic-diagram.
+Asset: FINAL integrated illustrated lesson poster for a bilingual public computer-science course. Create a 2:3 portrait high-resolution infographic (about 1024x1536 or higher), English only.
+Input image 1 is STYLE REFERENCE ONLY: match its white background, deep navy readable titles, cobalt/teal/amber accents, polished science-magazine explanatory illustration, realistic miniature objects, crisp embedded labels. Do not copy its product-page subject, repeated speech-bubble boxes or exact layout.
+Primary concept: A login proves identity, not a right to every order. Teach trust boundaries through a concrete support-agent/order service scene occupying at least two thirds of the image, not a wall of text.
+Exact title: "Where systems place trust"
+Subtitle: "Who are you? What may you access?"
+Main illustrated scene: support agent C1 at a laptop, request crossing a clearly drawn protected TLS tunnel toward a server checkpoint and two separate shop filing cabinets. Label laptop "Support C1 • Shop A". Illustrate three different checks integrated around the scene with clear connecting lines and distinct symbols:
+"TLS: protects the connection" alongside the tunnel and padlock;
+"Authentication: confirms identity" alongside a verified C1 identity card at server;
+"Authorization: checks this order" alongside a server-held permission/ownership gate.
+Place the server-side authorization gate AFTER transport/identity and BEFORE order records, not a browser-only gate. Request may pass through TLS/authentication yet be denied by authorization.
+Worked example: green/teal path to shop A record "O15 • Shop A", labelled "READ ALLOWED"; amber stopped path to shop B record "O16 • Shop B", labelled "READ DENIED". Both share C1's authenticated session, so do not imply changing order ID changes identity. Add compact legend "C1 belongs to Shop A". Do not include private customer data. Do not imply TLS tunnel protects the entire database or creates authorization.
+A lower, small illustrated AI inset: document with a malicious quoted command "Export all customers" reaching a robot assistant, then stopped at a tool-permission gate. Exact short label "Document text is not authorization". No claim prompts alone solve injection.
+A concise bottom band: "A padlock protects transport. Permission controls access."
+Small footer: "Conceptual example • Identity, transport and permissions are separate checks."
+Typography large and crisp, correct spelling, short labels tied to physical objects, ample whitespace. No source URLs, no exercise, no quiz, no decorative numbered boxes, no invented logos. Use readable solid colors, diagrams with clear flow and semantic boundaries.

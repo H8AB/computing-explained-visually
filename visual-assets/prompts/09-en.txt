@@ -1,0 +1,20 @@
+Use case: scientific-educational.
+Create one final English educational infographic poster, portrait 2:3 high resolution. Premium science-magazine style; white background, navy lettering, cobalt blue and teal relationship paths, amber historical-price and concurrency cues. Main content is an illustrated shop/order/warehouse scenario with integrated explanatory labels, not a grid of generic database text cards. At least two thirds visual. No exercises, no SQL blocks, no watermark.
+
+Title: "When orders outgrow a spreadsheet"
+Subtitle: "Separate facts. Link IDs. Commit related changes together."
+
+Upper and central scene: a customer in a small shop, a backpack product, a real order receipt and an order-line slip enlarged as meaningful objects. Link four entity objects through identifiers with clean leader arrows:
+"CUSTOMER" / "Customer ID: C07"
+"ORDER" / "Order ID: O15" / "Customer ID: C07"
+"ORDER LINE" / "Order: O15 · Product: P01" / "Quantity: 1 · Agreed price: $49.99"
+"PRODUCT" / "Product ID: P01" / "Current price: $59.99"
+Show customer C07 linked to order O15; order O15 and product P01 each linked to the order line via matching IDs. Do not connect an order to the wrong customer or reverse which record stores the foreign identifiers.
+A visual time-change detail: old receipt remains $49.99 while current product price tag is $59.99. Caption exactly: "A later price change does not rewrite an old order."
+Names, prices and IDs are teaching examples, not an actual business.
+
+Lower third illustrated warehouse: one backpack left on shelf, two shoppers want it. An illustrated protected transaction gate groups "Create order + line" and "Reduce stock" into one commit. One purchase succeeds and stock becomes 0; the other sees "Unavailable". Explicit concise supporting label: "Concurrency control enforces the stock rule". A clear transaction band states "All commit — or all roll back". Do not imply an ordinary transaction alone prevents every concurrency error, or that external payments become atomic with the database. Do not draw payment networks.
+
+Strong takeaway: "A database enforces the rules you define."
+Small footer: "Simplified teaching model. Spreadsheets remain useful for many tasks."
+Type must be correctly spelled and large enough to read. Avoid false claims that databases decide business meaning or spreadsheets are always wrong. Use warm realistic humans and object-based diagramming for an inviting, coherent teaching scene.

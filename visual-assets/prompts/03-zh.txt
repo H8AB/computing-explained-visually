@@ -1,0 +1,16 @@
+Use case: text-localization. Input image is the FINAL English teaching poster, edit target. Produce its Simplified Chinese edition. Preserve the entire portrait2:3 layout, polished illustrated scene, people, objects, semantic arrows, technical relationships, quantities, colors and visual hierarchy. Replace every English explanatory phrase with concise, readable Simplified Chinese. File names, Unicode, UTF-8, byte hex and standard code strings remain literal. No bilingual paragraphs or leftover English sentences. Adjust line breaks and text size slightly to fit cleanly; do not lose legibility or add dense text. Preserve the image-dominant composition and all technical invariants. No added logos/watermark, no exercises.
+Main title: "程序怎样把想法变成动作"
+Subtitle: "把愿望变成明确规则、步骤和可追踪的动作。"
+Person's speech: "帮我整理文件。"
+Specification notebook title: "明确规格"
+Rules: "按扩展名分类"; ".jpg → 图片"; ".pdf → 文档"; "其他 → 待检查"; "忽略字母大小写".
+Machine title: "文件分类程序"
+Source folder: "原始文件"; file names remain EXACT "beach.JPG", "notes.pdf", "data.csv".
+Each moving ghost twin labelled "副本" plus its unchanged filename.
+Destination folders: "图片", "文档", "待检查".
+Safety captions: "保留原件"; "复制，不移动"; "不覆盖已有文件"; "记录处理结果".
+Outcome log: "保留3份原件 · 分类3份副本".
+Small note: "扩展名是线索，不能证明文件内容。"
+Small explanatory text: "beach.JPG 按 jpg 处理。文件名不能验证内部格式。示例规则未定义 CSV，因此归入待检查。"
+Bottom takeaway: "写代码前，先定义成功、例外与安全行为。"
+Critical: Keep all three originals visibly present. Copy beach.JPG to 图片, notes.pdf to 文档, data.csv to 待检查. Keep unknown CSV interpretation explicitly limited to this teaching rule. No accidental English category labels.

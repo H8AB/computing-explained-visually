@@ -1,0 +1,23 @@
+Use case: scientific-educational.
+Create one final English illustrated teaching poster, portrait 2:3, preferably 1536x2304 or highest available resolution. This is the main lesson, not a decorative cover. A premium science-magazine illustrated infographic: crisp large readable typography, white background, dark navy type, cobalt blue and teal data paths, amber accents; realistic polished 3D/editorial illustrations of a real shopping checkout, receipts, baskets and code concepts. At least two thirds of the page is a meaningful continuous illustrated process, not a grid of text boxes. No watermark, no fake logo, no exercises.
+
+Title exactly: "Five building blocks of a program"
+Subtitle: "One shopping cart, one clear execution path"
+
+Main visual: two physical shopping items with price tags "1200 cents" and "800 cents" enter a checkout conveyor. Trace one simple program through that scene. Thoughtful leader lines connect five distinct programming concepts to what actually happens:
+"VALUES & TYPES" / "Integer cents: [1200, 800]"
+"VARIABLE" / "subtotal: 0 → 1200 → 2000"
+"LOOP" / "Add each item once"
+"FUNCTION" / "shipping_for(subtotal) returns the fee"
+"CONDITION" / "subtotal ≥ 3000?"
+Draw the condition as a real clear diamond in the fee function, two outgoing routes: "Yes: shipping 0" (unused faint route), "No: shipping 500" (highlighted actual route). The example input subtotal is 2000, so actual path MUST be No, fee 500. Do not reverse arrows or highlight yes. The fee is calculated after both items are added.
+The visuals should show mutable working subtotal and a loop returning to take next item, then exit to fee calculation; all numbers accurate. The five concept labels should be integrated as concise callouts of varied shape, not five identical text cards.
+
+Lower third: a beautifully illustrated checkout receipt and a compact worked path:
+"Items: 1200 + 800 = 2000"
+"Delivery: 500"
+"Total: 2000 + 500 = 2500 cents"
+Show a final receipt with total "2500 cents". No dollar symbol unless explicitly showing $25.00 equivalence, which is unnecessary.
+Prominent bottom takeaway: "Clear rules make behavior traceable."
+Small footnote: "Teaching amounts in cents. Taxes and discounts excluded."
+All labels must be precise, legible and correctly spelled. Function name must be shipping_for, never delivery_fee. Avoid dense paragraphs, generic computer screens, equations without units, and arithmetic errors.

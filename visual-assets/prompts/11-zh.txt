@@ -1,0 +1,17 @@
+Use case: text-localization. Edit this English function-call infographic into a FINAL Simplified Chinese poster. Preserve composition, portrait2:3, person, code notebook, exact Python source, two distinct caller/local-frame workspaces, call arrow, return arrow, number tokens7and14, three trace moments, printed output7 14, polished science-magazine palette. Do NOT change any code identifiers or code lines: def double(x):, result = x * 2, return result, price = 7, answer = double(price), print(price, answer).
+Translate only explanatory human-readable text with crisp Simplified Chinese. Use these exact replacements:
+Title "跟着一次函数调用走"
+Subtitle "同一次计算，不同的局部名称。"
+Notebook speech bubble "追踪调用：看名称在哪里使用，哪个值被返回。"
+"CALLER" -> "调用方"
+"double(x) • LOCAL FRAME" -> "double(x) · 局部环境"
+"Call: double(price)" -> "调用：double(price)"
+"x refers to 7" -> "x 指向 7"
+"Return 14" -> "返回 14"
+Trace1 label "调用前：price = 7"
+Trace2 label "函数内：x = 7，result = 14"
+Trace3 label "返回后：price = 7，answer = 14"
+"Printed output" -> "打印结果"
+Bottom takeaway "每次调用都有局部环境；返回一个值，不会重新绑定 price。"
+Fine print "这是名称与值的概念轨迹，不是实际内存布局。CPython 通常先编译为字节码；不同实现可能不同。"
+Keep Python book name as Python if present. All value links and directions MUST be unchanged: callerprice7, localx7, localresult14, return14toanswer14; price never becomes14. The diagram is a conceptual execution trace, not physical memory. Text-only localization with necessary line reflow, no other changes.

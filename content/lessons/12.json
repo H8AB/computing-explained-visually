@@ -1,0 +1,288 @@
+{
+  "id": "12",
+  "slug": "a-bill-analyzer",
+  "track": "T02",
+  "level": "L3",
+  "prerequisites": [
+    "11"
+  ],
+  "minutes": 12,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python standard library: csv",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "supports": "DictReader reads CSV records by column name; CSV handling needs format-aware parsing rather than splitting on commas.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s2",
+      "title": "Python standard library: decimal",
+      "url": "https://docs.python.org/3/library/decimal.html",
+      "supports": "Decimal represents decimal input directly and supports precision and rounding rules; binary floating point cannot exactly represent many decimal fractions.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s3",
+      "title": "Python standard library: datetime",
+      "url": "https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat",
+      "supports": "Date parsing can validate calendar dates instead of accepting any date-shaped string.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s4",
+      "title": "Python standard library: pathlib",
+      "url": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.open",
+      "supports": "Path objects and file-opening modes support separate input/output paths and exclusive creation rather than overwriting an existing file.",
+      "checked": "2026-12-02"
+    }
+  ],
+  "zh": {
+    "title": "做一个生活自动化工具",
+    "dek": "看完一个账单分类器的完整示例：真正被自动化的是一套清楚、可核对的规则。",
+    "scenario": "六笔虚构的美元支出分散在 CSV 文件里：食品 12.40、交通 3.50、食品 7.60、书籍 18.90、交通 2.50、软件 9.99。一个小工具将它们按类别合计，得到食品 20.00、交通 6.00、书籍 18.90、软件 9.99，总额 54.89。下面展示的是已经定义好输入、规则和结果的完整过程。",
+    "sections": [
+      {
+        "heading": "先让“整理账单”有明确含义",
+        "paragraphs": [
+          "输入限定为一份包含 date、category、amount 三列的 CSV。这个教学样例只处理同一种货币 USD，金额非负且最多两位小数；退款、多币种、汇率和税务不在它的模型内。日期采用明确的 ISO 日历日期形式，类别不能为空。",
+          "输出是一份独立的分类汇总，类别按名称排序，同时展示总额。原始文件和已有输出都不能被覆盖。这样的规格把“帮我整理一下”变成了可以逐项检查的行为，也解释了小工具为什么不需要智能模型。"
+        ]
+      },
+      {
+        "heading": "先读懂格式，再检查内容",
+        "paragraphs": [
+          "CSV 表面上是逗号分隔文本，但字段本身可能包含逗号、引号或换行。程序使用标准库 csv.DictReader，按列名读取记录，避免用简单的逗号切分破坏结构。",
+          "程序随后检查必需表头、真实有效的日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。"
+        ]
+      },
+      {
+        "heading": "用适合规则的数字表示",
+        "paragraphs": [
+          "金额从原始字符串直接转换为 Decimal，而不是先经过 float。许多十进制小数不能被二进制浮点数精确表示；转换到 Decimal 之后也不会自动消除之前引入的误差。",
+          "本例保持两位小数并按类别累加，数值范围很小，结果可精确核对。Decimal 仍有精度和舍入设置，更大的金额、乘除运算或更复杂的业务需要额外制定规则。选对类型是在兑现规格，并不是给任何规模的数据作保证。"
+        ]
+      },
+      {
+        "heading": "让结果能够解释，让原始资料保持完整",
+        "paragraphs": [
+          "读完并验证六条记录后，程序才准备输出。它将每个类别的合计写入新的 summary.csv；输出文件已存在时拒绝覆盖。分类顺序固定，使同样输入的结果容易比较。",
+          "结果的可信度来自可追踪的过程：两笔食品合为 20.00，两笔交通合为 6.00，再加书籍和软件得到 54.89。结构校验不能发现所有业务错误；若一笔有效记录被重复导入，本工具仍会重复累计，除非以后增加明确的记录标识与去重规则。",
+          "这里的类别已经由样例输入提供。程序没有从商户名称猜测消费用途，因此汇总数值正确，不等于类别本身就符合某个人的记账习惯。若要增加自动分类，需要另行定义类别规则和判断标准；原来的读取与求和流程可以保留。",
+          "这个教学程序还把单笔金额和总额限制在 999999999.99 美元以内，超出就停止；这个明确边界避免把有限精度的 Decimal 误当作任意大小的精确算术。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "从六条记录到一份可解释的汇总",
+      "nodes": [
+        {
+          "label": "读取 CSV",
+          "detail": "按列名识别三种字段"
+        },
+        {
+          "label": "验证记录",
+          "detail": "日期、类别、金额符合规则"
+        },
+        {
+          "label": "分类累计",
+          "detail": "用 Decimal 汇总"
+        },
+        {
+          "label": "独立输出",
+          "detail": "新文件与总额 54.89"
+        }
+      ],
+      "caption": "所有输入验证完成后才生成输出。金额单位在本例中固定为 USD，原始文件和已有输出保持不变。",
+      "alt": "CSV 记录依次经过按列读取、字段验证、Decimal 分类累计，最后写入独立汇总文件，总额为 USD 54.89。"
+    },
+    "walkthrough": [
+      {
+        "title": "第一笔建立状态",
+        "text": "groceries 的第一条记录是 12.40，类别累计从 0.00 变成 12.40。程序仍继续读取，没有生成最终文件。"
+      },
+      {
+        "title": "相同类别继续相加",
+        "text": "下一条 groceries 是 7.60，因此该类别变为 20.00；transport 的 3.50 与 2.50 合为 6.00。"
+      },
+      {
+        "title": "得到固定顺序的结果",
+        "text": "按类别名称排序后依次为 books 18.90、groceries 20.00、software 9.99、transport 6.00，总额是 USD 54.89。"
+      },
+      {
+        "title": "处理失败路径",
+        "text": "如果任一日期无效、类别为空或金额不符合规则，程序在输出之前报错；如果 summary.csv 已存在，也不会覆盖原文件。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "能运行一次，就已经可靠地完成了自动化。",
+        "correction": "清楚的输入范围、失败行为、结果核对与文件保护，才使一个可运行的脚本成为可理解的工具。"
+      },
+      {
+        "claim": "Decimal 能自动解决所有金额问题。",
+        "correction": "它提供十进制数值工具；精度、舍入、币种、退款和重复记录等规则仍需定义。"
+      }
+    ],
+    "industry": {
+      "title": "许多办公自动化，都是这条流程的扩展",
+      "body": "报表、库存导入和日志汇总常采用读取、校验、转换、累计与输出的结构。规模扩大后还会增加权限、调度、监控、版本和数据质量管理。小脚本与数据工程之间的联系，就藏在这些可解释的步骤里。"
+    },
+    "ai": {
+      "title": "让 AI 帮助写规则明确的代码",
+      "body": "AI 可以协助起草脚本、解释错误和补充边界情况。最终是否正确，仍由实际输入、代码行为与核对结果决定。这个工具运行时不需要 AI 服务、不上传数据，也没有调用网络；教学数据全部虚构。"
+    },
+    "takeaways": [
+      "自动化从清楚的规格开始，而不是从选择模型开始。",
+      "解析、验证、数值表示和失败行为共同决定结果的可信度。",
+      "本例的四个类别合计为 USD 54.89，输出与原始资料分开保存。"
+    ],
+    "glossary": [
+      {
+        "term": "CSV",
+        "definition": "用记录和字段表达表格数据的文本格式，需要按其引号与分隔规则解析。"
+      },
+      {
+        "term": "输入验证",
+        "definition": "在处理前检查数据是否符合约定结构和内容规则。"
+      },
+      {
+        "term": "Decimal",
+        "definition": "Python 标准库提供的十进制数值类型，具有可配置的精度与舍入行为。"
+      },
+      {
+        "term": "聚合",
+        "definition": "把多条记录按某种规则合并为汇总结果。"
+      },
+      {
+        "term": "可重复",
+        "definition": "在明确条件下，同样的输入可得到一致、可比较的结果。"
+      }
+    ]
+  },
+  "en": {
+    "title": "A small tool for everyday work",
+    "dek": "A complete bill-summary example shows that automation starts with explicit, checkable rules.",
+    "scenario": "A CSV contains six fictional purchases in USD: groceries 12.40, transport 3.50, groceries 7.60, books 18.90, transport 2.50, and software 9.99. A small program groups them into groceries 20.00, transport 6.00, books 18.90, and software 9.99: a total of 54.89. The example follows the whole process from a defined input to an explainable result.",
+    "sections": [
+      {
+        "heading": "Give “organize my bills” a precise meaning",
+        "paragraphs": [
+          "The input is a CSV with date, category, and amount columns. This teaching example assumes one currency, USD, with nonnegative amounts and at most two decimal places. Refunds, exchange rates, and tax treatment are outside its model. Dates use a defined ISO calendar-date form, and categories cannot be empty.",
+          "The output is a separate category summary, sorted by category name, with a grand total. Neither the original file nor an existing output may be overwritten. These decisions turn a vague request into checkable behavior. They also explain why the tool does not need a trained model."
+        ]
+      },
+      {
+        "heading": "Parse the format, then validate the content",
+        "paragraphs": [
+          "CSV fields can contain commas, quotes, or line breaks. The program uses the standard library's csv.DictReader to read fields by name, rather than treating every comma as a safe place to split text.",
+          "It checks required headers, valid calendar dates, nonempty categories, and permitted amounts. An invalid record stops processing before a summary is produced. The tool does not silently replace an unrecognized amount with zero or present a partial result as a completed report."
+        ]
+      },
+      {
+        "heading": "Choose a number representation that fits the rules",
+        "paragraphs": [
+          "Amounts are converted directly from their text into Decimal values, without first passing through float. Many decimal fractions lack an exact binary floating-point representation. Converting an already rounded float to Decimal would not automatically remove that earlier error.",
+          "These small, two-decimal inputs can be added and checked exactly. Decimal still has precision and rounding settings. Larger values, division, or more complex business rules require additional decisions; choosing a type does not promise correctness at every scale."
+        ]
+      },
+      {
+        "heading": "Explain the result and preserve its source",
+        "paragraphs": [
+          "Only after all six rows have been read and validated does the program prepare output. It writes a new summary.csv and refuses to overwrite an existing output. A fixed category order makes repeated results easy to compare.",
+          "The totals remain traceable: two grocery entries make 20.00, two transport entries make 6.00, and the remaining entries bring the total to 54.89. Structural validation cannot catch every business error. A duplicated but valid purchase would still be counted twice without an explicit record-ID and deduplication rule.",
+          "The categories already exist in the input. The tool does not infer spending purpose from a merchant name, so a correct sum does not establish that every label matches someone’s bookkeeping preference. Adding automatic classification would require another specification: a category system, rules or a model for assigning labels, and a way to judge mistakes. The existing parsing and summation stages could remain unchanged. Keeping these responsibilities separate makes the tool easier to explain and extend.",
+          "The teaching program also caps each amount and the grand total at USD 999999999.99, rejecting larger values. This explicit boundary avoids treating finite-precision Decimal arithmetic as unlimited exact arithmetic."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Six records become an explainable summary",
+      "nodes": [
+        {
+          "label": "Read CSV",
+          "detail": "Identify named fields"
+        },
+        {
+          "label": "Validate",
+          "detail": "Check dates, categories, amounts"
+        },
+        {
+          "label": "Aggregate",
+          "detail": "Add Decimal values by category"
+        },
+        {
+          "label": "Write separately",
+          "detail": "New output; total 54.89"
+        }
+      ],
+      "caption": "All input is validated before output is created. This example fixes the currency as USD and preserves original and existing files.",
+      "alt": "CSV records pass through named-field parsing, validation, Decimal aggregation, and separate output creation, totaling USD 54.89."
+    },
+    "walkthrough": [
+      {
+        "title": "Establish the first total",
+        "text": "The first groceries row adds 12.40 to an initial 0.00. Reading continues; no final output has been created."
+      },
+      {
+        "title": "Combine matching categories",
+        "text": "The second groceries value, 7.60, brings that category to 20.00. Transport's 3.50 and 2.50 combine to 6.00."
+      },
+      {
+        "title": "Produce a stable result",
+        "text": "Sorted categories are books 18.90, groceries 20.00, software 9.99, and transport 6.00. Their total is USD 54.89."
+      },
+      {
+        "title": "Follow the failure path",
+        "text": "An invalid date, empty category, or disallowed amount causes an error before output. An existing summary.csv is not overwritten."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Running successfully once makes a script reliable automation.",
+        "correction": "Input boundaries, defined failure behavior, verifiable totals, and file protection make its behavior understandable."
+      },
+      {
+        "claim": "Decimal automatically solves every money-related problem.",
+        "correction": "It supplies decimal arithmetic tools. Precision, rounding, currencies, refunds, and duplicate-record rules remain design decisions."
+      }
+    ],
+    "industry": {
+      "title": "Everyday automation grows into data engineering",
+      "body": "Reports, inventory imports, and log summaries often follow the same structure: read, validate, transform, aggregate, and write. Larger systems add access control, scheduling, monitoring, versioning, and data-quality management."
+    },
+    "ai": {
+      "title": "AI can help write code with explicit rules",
+      "body": "AI can draft code and suggest edge cases. Actual inputs, execution behavior, and checked results determine whether it works. This tool makes no network calls, needs no AI service, and uses entirely fictional teaching data."
+    },
+    "takeaways": [
+      "Automation starts with a clear specification.",
+      "Parsing, validation, numeric representation, and failure behavior all affect trustworthiness.",
+      "The four category totals sum to USD 54.89, saved separately from the source data."
+    ],
+    "glossary": [
+      {
+        "term": "CSV",
+        "definition": "A text format for records and fields, parsed according to delimiter and quoting rules."
+      },
+      {
+        "term": "Input validation",
+        "definition": "Checking that data follows an agreed structure and content rules before processing."
+      },
+      {
+        "term": "Decimal",
+        "definition": "Python's standard-library decimal numeric type with configurable precision and rounding."
+      },
+      {
+        "term": "Aggregation",
+        "definition": "Combining multiple records into summaries according to a rule."
+      },
+      {
+        "term": "Repeatability",
+        "definition": "Obtaining consistent, comparable results from the same inputs under defined conditions."
+      }
+    ]
+  }
+}

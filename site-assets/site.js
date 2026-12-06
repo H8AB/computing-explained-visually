@@ -1,0 +1,34 @@
+"use strict";
+// Language links are ordinary links, so reading works without JavaScript.
+// Preserve the visible section when switching languages in the same lesson.
+document.querySelectorAll('[data-language]').forEach(link => {
+  link.addEventListener('click', () => {
+    if (!document.body.dataset.lesson) return;
+    const readingLine = document.querySelector('.site-header').getBoundingClientRect().bottom + 40;
+    const visible = [...document.querySelectorAll('article section[id], article figure[id]')]
+      .filter(el => el.getBoundingClientRect().top <= readingLine).pop();
+    if (document.getElementById("notes")?.open) { link.hash = visible?.id || "notes"; } else if (visible) { link.hash = "visual"; }
+  });
+});
+const input = document.getElementById('course-search');
+if (input) input.addEventListener('input', () => {
+  const query = input.value.trim().toLocaleLowerCase();
+  let count = 0;
+  document.querySelectorAll('[data-course]').forEach(row => {
+    const matches = row.dataset.search.toLocaleLowerCase().includes(query);
+    row.hidden = !matches;
+    if (matches) count++;
+  });
+  document.querySelectorAll('.lesson-group').forEach(group => {
+    group.hidden = ![...group.querySelectorAll('[data-course]')].some(row => !row.hidden);
+  });
+  document.getElementById('search-empty').hidden = count !== 0;
+});
+
+const posterDialog=document.getElementById('poster-zoom');
+if(posterDialog)document.querySelectorAll('[data-open-poster]').forEach(control=>control.addEventListener('click',event=>{event.preventDefault();posterDialog.showModal();}));
+if(location.hash && location.hash!=='#visual'){
+  const notes=document.getElementById('notes');
+  const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(notes && target && (target===notes||notes.contains(target))){notes.open=true;target.scrollIntoView();}
+}

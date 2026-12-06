@@ -1,0 +1,23 @@
+Use case: scientific-educational / infographic-diagram.
+Asset: FINAL integrated illustrated lesson poster for a public CS course, portrait 2:3 high-resolution, English only.
+Input image 1 is STYLE REFERENCE ONLY. Preserve white/navy/cobalt/teal/amber editorial palette, realistic miniature illustrated objects and extremely legible integrated typography. Create a new varied composition, NOT product-page phones and NOT repetitive boxes or a prose poster.
+Primary concept: Trace a single Python function call with explicit caller names versus function-local names and returned value. At least two thirds of poster is an actual worked visual trace: an open notebook/code page on left, a magnified two-workspace call illustration in the center, a bright return ribbon connecting result back to caller on right. Clear arrows and active execution marker show the sequence.
+Exact title: "Follow a function call"
+Subtitle: "Same computation. Separate local names."
+Show this tiny code listing precisely, in a modest clean code strip, not dominating image:
+def double(x):
+    result = x * 2
+    return result
+
+price = 7
+answer = double(price)
+print(price, answer)
+Use code punctuation and indentation correctly.
+Visual caller workspace label "CALLER": name tag "price" linked to a numeric token "7", and later name tag "answer" linked to token "14". Do not show price changing to 14.
+Visual function workspace label "double(x) • LOCAL FRAME": local name tag "x" linked to token "7"; calculation "7 × 2 = 14"; local name tag "result" linked to token "14".
+A call arrow label "Call: double(price)" goes from caller into local frame and annotates "x refers to 7". A return arrow label "Return 14" goes from function-local result BACK to caller's answer. Keep the direction unambiguous.
+Below main illustration use three compact, illustrated trace moments: "Before: price = 7", "Inside: x = 7, result = 14", "After: price = 7, answer = 14".
+A terminal-shaped output area shows exact text "7 14" and label "Printed output".
+Bottom takeaway: "A call gets a local context. Returning a value does not rebind price."
+Fine print: "Conceptual name-and-value trace, not a physical RAM layout. CPython commonly compiles to bytecode; implementations differ."
+Do NOT imply variables are literal physical boxes or all languages run one line at a time. Do not turn numbers into outputs other than 7 and 14. Not a recursion lesson, no extra calls or unrelated branches. No exercise, quiz, source URLs, or invented claims. Bold readable title and concise concrete labels, enough white margins.

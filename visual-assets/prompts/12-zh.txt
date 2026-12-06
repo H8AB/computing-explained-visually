@@ -1,0 +1,29 @@
+INITIAL LOCALIZATION PROMPT
+
+Use case: text-localization. Edit the supplied English automation infographic into FINAL Simplified Chinese. Preserve its portrait2:3 layout, all physical paper worksheets, six exact input rows/dates/categories/amounts, validation sieve, four aggregation channels, merging dataflow, sorted output and totalUSD54.89, original-preserved marker, separatefile creation, person and composition. Use crisp legible Simplified Chinese typography for explanatory text; keep CSV code headers date/category/amount, filenames expenses.csv/summary.csv, raw category identifiers groceries/transport/books/software, all numbers/dates, and Decimal as code vocabulary unchanged. Do not change any values or add new transactions.
+Exact Chinese text:
+Title "把账单变成清晰汇总"
+Subtitle "一个规则明确、结果可核对的小工具"
+"Synthetic data • USD" -> "虚构教学数据 · USD"
+"Original preserved" -> "原始文件保留"
+"VALIDATE" -> "验证输入"
+Validation callout -> "日期有效 · 类别非空 · 金额非负且最多两位小数"
+"Error → no summary" -> "发现错误：不生成汇总"
+"Valid data" -> "有效记录"
+"DECIMAL • group and add" -> "Decimal：按类别累加"
+In the four channel header tabs, replace only large labels with "食品" / "交通" / "书籍" / "软件"; leave raw category identifiers on underlying receipts unchanged.
+"Write a new file" -> "写入独立新文件"
+"Existing files are not overwritten" -> "不覆盖已有文件"
+"TOTAL USD 54.89" -> "合计 USD 54.89"
+AI context strip -> "类别来自输入，不由 AI 猜测；这个工具无需 AI 服务。"
+Bottom takeaway -> "清楚的输入、严格的验证、可追踪的计算，让自动化有用。"
+Fineprint -> "教学示例：单一币种，不含退款；十进制计算有明确范围。"
+All exact data remain:
+2026-11-01 groceries12.40;2026-11-02 transport3.50;2026-11-03 groceries7.60;2026-11-04 books18.90;2026-11-05 transport2.50;2026-11-06 software9.99.
+Groceries12.40+7.60=20.00;transport3.50+2.50=6.00;books18.90;software9.99.
+Sorted summary books18.90,groceries20.00,software9.99,transport6.00,TOTAL54.89.
+Validation finishes before output; error means no summary; original and pre-existing outputs remain unchanged. Preserve all of these invariants.
+
+TARGETED FINAL CORRECTION PROMPT
+
+Use case: precise-object-edit / text correction. Make ONLY TWO tiny text changes to this existing final Simplified Chinese infographic. Preserve everything else, especially all Chinese text, bottom prose takeaway (NO mathematical relation symbols), layout, arrows, objects, numbers, dates and sums. First change the input paper's filename "expenses.csv" to "purchases.csv". Second change ONLY the summary.csv output table's right column header from "amount" to "amount_USD". Leave input CSV headers date/category/amount unchanged. Keep total USD54.89 and exact sorted rows books18.90,groceries20.00,software9.99,transport6.00, all original six records and grouping arithmetic. Keep Chinese sentence "清楚的输入、严格的验证、可追踪的计算，让自动化有用。" unchanged. Change no other content. Portrait2:3, same high resolution and type clarity.

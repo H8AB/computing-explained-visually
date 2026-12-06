@@ -1,0 +1,21 @@
+Use case: text-localization. Edit target image is the English lesson09 educational poster. Produce a FINAL Simplified Chinese version, portrait 2:3 high resolution. Preserve all illustrations, realistic shop/warehouse scenes, people, object positions, arrows, meaningful visual relationships, style, white/navy/cobalt/teal/amber palette, historical/current prices, IDs and numbers. Replace all explanatory English with natural, precise, legible Simplified Chinese; no English headings should remain. Identifiers C07, O15, P01 and monetary figures remain unchanged. Never change 49.99 to 59.99 on the historical order. Reflow Chinese typography within existing space without turning the design into text boxes.
+
+Use these exact translations:
+Title "当订单管理超出一张表格"
+Subtitle "区分事实，用编号关联，让相关变更一起提交"
+"CUSTOMER" → "客户"; "Customer ID:" → "客户编号："
+"ORDER" → "订单"; "Order ID:" → "订单编号："
+"ORDER LINE" → "订单明细"; "Order:" → "订单："; "Product:" → "商品："
+"Quantity: 1 · Agreed price: $49.99" → "数量：1 · 成交单价：$49.99"
+"PRODUCT" → "商品"; "Product ID:" → "商品编号："; "Current price:" → "当前价格："
+"Order Receipt" → "订单收据"; "Items:" → "商品："; "P01 Backpack × 1" → "P01 双肩包 × 1"; "Total:" → "合计："; "Date: Mar 10, 2025" → "日期：2025-03-10"
+"Order Line (detail)" → "订单明细"; "Quantity:" → "数量："; "Agreed price:" → "成交单价："; "Backpack (P01)" → "双肩包（P01）"
+"A later price change does not rewrite an old order." → "后来的改价，不会改写旧订单的成交价。"
+"Stock: 1" → "库存：1"; "I'll buy it!" → "我买！"; "I'll buy it too!" → "我也买！"
+"TRANSACTION" → "事务"; "Create order + line" → "创建订单与明细"; "Reduce stock (-1)" → "扣减库存（-1）"
+"Purchase succeeds" → "购买成功"; "Stock becomes: 0" → "库存变为：0"; "Unavailable" → "暂时无货"
+"All commit — or all roll back" → "全部提交，或全部回滚"
+"Concurrency control enforces the stock rule" → "并发控制守住库存规则"
+Bottom takeaway "数据库执行你定义的规则。"
+Small footer "简化教学模型。电子表格仍适用于许多任务。"
+Keep precise customer/order/order-line/product links and the protected transaction example. No exercises, watermark or new claims.

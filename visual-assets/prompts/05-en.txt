@@ -1,0 +1,20 @@
+Use case: scientific-educational, style-transfer.
+Asset: FINAL standalone integrated text-and-illustration teaching poster, portrait 2:3, at least 1024×1536, crisp readable typography.
+Input image 1 is a STYLE REFERENCE ONLY: its polished illustrated science-magazine realism, clear white paper, navy headline, cobalt blue/teal/amber accents. Transform its subject completely into this next lesson. Do not reuse its rectangular callout layout, server scene, backpack or old wording.
+Create a coherent explanatory scene with generous illustration, visual causality, meaningful arrows and concise captions integrated into the objects. Illustrations and visual processes occupy at least two thirds of the page. Make this useful without reading a web article. Use a strong large headline, a short subtitle, one fully worked example, and a brief bottom takeaway. No worksheets, quizzes, decorative UI panels, text columns, repeating card grid, extra slogans, dense paragraphs, watermark or brands. Every visible explanatory label must be accurate. No invented results or performance claims.
+
+Topic: HOW INFORMATION BECOMES BITS.
+Visual story: an elegant close-up illustration of the visible text "A中" on a paper or screen being transformed through an encoding lens into a ribbon of EXACTLY FOUR large clearly separated byte tiles, then into tiny binary switch cells. A follows one path and 中 follows another path, color-coordinated so A connects to ONE byte and 中 to THREE bytes. The reverse decoding ribbon reconstructs "A中" on a second screen. Around the mechanism show tiny file/pixel icons, but keep the worked text example dominant and clear.
+Exact headline: "How information becomes bits"
+Exact subtitle: "Bit patterns need an agreed interpretation."
+Exact text and mappings:
+"A → U+0041 → 41"
+"中 → U+4E2D → E4 B8 AD"
+The four-byte ribbon must read precisely "41 | E4 | B8 | AD".
+A bracket under all four tiles: "4 UTF-8 bytes = 32 bits".
+A magnifying lens shows ONE byte (41) as eight binary cells "0 1 0 0 0 0 0 1", with label "1 byte = 8 bits". Exactly eight cells, not seven or nine.
+Short process labels: "Unicode code points"; "UTF-8 encoding"; "UTF-8 decoding".
+Small caution: "A visible character, a code point, a byte and a token are different units."
+Tiny scope note: "Text bytes only; no file header."
+Bottom takeaway: "The same bits can mean different things under different rules."
+Critical invariants: U+0041 is A; U+4E2D is 中; UTF-8 bytes are 41 E4 B8 AD; four bytes total, 32 bits. NEVER display U+4E2D as a single UTF-8 byte, and do not convert tokens at a fixed ratio. English instructional text, with Chinese 中 appearing only as the example character.

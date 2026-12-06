@@ -1,0 +1,325 @@
+{
+  "id": "07",
+  "slug": "why-devices-get-slow",
+  "track": "T04",
+  "level": "L0",
+  "prerequisites": [
+    "01",
+    "05"
+  ],
+  "minutes": 10,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Intel: What Is CPU Clock Speed?",
+      "url": "https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html",
+      "supports": "Clock cycles are not identical to instructions completed; architecture, cache, power, and workload affect performance.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s2",
+      "title": "Android Developers: Overview of memory management",
+      "url": "https://developer.android.com/topic/performance/memory-overview",
+      "supports": "Application memory, memory reclamation, and the effect of memory pressure on app behavior.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s3",
+      "title": "Apple Support: If your iPhone or iPad gets too hot or too cold",
+      "url": "https://support.apple.com/en-us/118431",
+      "supports": "Temperature-management behavior and possible reductions in performance under high internal temperatures.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s4",
+      "title": "NVIDIA: CUDA C++ Programming Guide",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html",
+      "supports": "Parallel GPU execution and the relationship between processing and memory movement.",
+      "checked": "2026-12-02"
+    }
+  ],
+  "zh": {
+    "title": "手机为什么会快、卡、热",
+    "dek": "一次等待可能来自计算、取数、网络或温度限制；先找到瓶颈，才能理解速度。",
+    "scenario": "同一部手机，打开一张照片很快，搜索整个相册却要等待；拍摄一段视频后，界面还可能变得不流畅。“手机慢”是一种体验描述，背后可能是几种完全不同的资源正在受限。",
+    "sections": [
+      {
+        "heading": "一次动作需要很多资源接力",
+        "paragraphs": [
+          "点击相册后，系统可能读取缩略图、把数据放入内存、解码图像，再交给图形系统显示。如果原图只在云端，还要经过网络。一次点击并非只让 CPU 做一道算术题。",
+          "总耗时取决于哪些步骤必须等待、哪些能同时进行，以及数据是否已经就绪。同样的照片第二次打开可能更快，因为一部分结果留在内存或缓存里；这不意味着硬件突然变强。",
+          "不同阶段还可能重叠：下载一张图片时，可以解码另一张。因此，各部件忙碌时间相加，不一定等于用户等待时间；要看通向所需结果的依赖关系。"
+        ]
+      },
+      {
+        "heading": "存储、内存与缓存分工不同",
+        "paragraphs": [
+          "存储保存应用和文件，即使正常关机后也能保留。RAM 内存是运行时使用的工作区域，应用把正在处理的数据放在这里。处理器附近还有容量更小、访问更快的缓存，减少重复取数的等待。",
+          "这是一种分工示意，不是说所有数据只能沿单一通道移动。现代手机还可能让 CPU、GPU 等共享物理内存。应用也不能把所有照片永远放在 RAM：空间有限，系统会回收资源，之后可能需要重新读取或处理。"
+        ]
+      },
+      {
+        "heading": "CPU 与 GPU 擅长的工作不同",
+        "paragraphs": [
+          "CPU 执行程序指令，适合承担控制流程和多种通用任务。GPU 能并行处理许多相似操作，常用于图形与适合并行的数值计算。把任务拆成很多份需要成本，不是任何程序交给 GPU 都会更快。",
+          "时钟频率描述每秒有多少周期，不等于每秒完成多少有用工作。每周期能做什么、数据是否及时到达、任务是否能并行，都会影响结果。只比较一个 GHz 数字，无法完整判断实际体验。"
+        ]
+      },
+      {
+        "heading": "瓶颈是当前拖住任务的地方",
+        "paragraphs": [
+          "延迟是完成一次任务要等多久；吞吐量是一段时间内能完成多少任务。相册搜索可能受图像计算限制，云端照片下载可能受网络限制，切回应用时的重新加载又可能与内存压力有关。",
+          "升级一个不受限的部件，常常只能带来很小改善。若原图还没从网络到达，更快的计算单元仍得等数据。分析性能需要说清任务、输入规模、冷热启动和测量环境，而不能只说“跑分更高”。"
+        ]
+      },
+      {
+        "heading": "速度要服从功耗与温度边界",
+        "paragraphs": [
+          "芯片工作会消耗能量，其中相当一部分成为热量。高负载、充电、无线通信和环境温度会共同影响设备温度，手感发热并不能单独说明哪个部件或软件出了问题。",
+          "设备需要在性能、电池续航和散热能力之间调节。内部温度过高时，系统可能降低处理性能、屏幕亮度或充电速度。短时间的高速度与长时间维持的速度，因此可能不同；“所有卡顿都由发热引起”也同样不成立。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "一次相册搜索依赖哪些资源",
+      "nodes": [
+        {
+          "label": "CPU",
+          "detail": "安排流程与通用计算"
+        },
+        {
+          "label": "GPU",
+          "detail": "适合并行的图像运算"
+        },
+        {
+          "label": "RAM 与缓存",
+          "detail": "保存正在使用的数据"
+        },
+        {
+          "label": "持久存储",
+          "detail": "保存照片与程序"
+        },
+        {
+          "label": "网络",
+          "detail": "获取云端内容"
+        },
+        {
+          "label": "电力与散热",
+          "detail": "限制可持续的工作强度"
+        }
+      ],
+      "caption": "这是相关资源图，不是六个必须依次经过的步骤。具体数据流因设备、应用和照片所在位置而异。",
+      "alt": "相册搜索与 CPU、GPU、RAM 和缓存、持久存储、网络以及电力和散热相互关联；任何受限资源都可能影响体验。"
+    },
+    "walkthrough": [
+      {
+        "title": "场景：先看一张本地照片",
+        "text": "文件从存储读取，进入内存，经过解码和显示。再次打开时，已有缓存可能缩短等待。此处描述机制，不提供假设的实测速度。"
+      },
+      {
+        "title": "任务变成搜索整座相册",
+        "text": "需要处理更多图片或读取已有索引。计算量、取数方式和索引是否就绪，可能比单张照片大小更重要。"
+      },
+      {
+        "title": "原图放在云端",
+        "text": "即使缩略图已显示，高清原图仍可能等待下载。本地芯片还有余量，也不能跳过网络传输。"
+      },
+      {
+        "title": "持续处理遇到资源边界",
+        "text": "长时间高负载可能增加温度；系统按设备策略调节工作强度。要区分网络等待、内存压力与温度限制，需要观察相应证据。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "存储空间多，就代表运行内存也多。",
+        "correction": "文件存储和运行时内存承担不同职责，容量不能相互替代。"
+      },
+      {
+        "claim": "频率越高，任何应用都越快。",
+        "correction": "架构、数据访问、并行能力、功耗限制和具体工作负载都会影响结果。"
+      }
+    ],
+    "industry": {
+      "title": "产品体验来自系统搭配",
+      "body": "手机、电脑和数据中心都需要搭配计算、内存、存储、网络与冷却。产品开发者会根据目标任务选择硬件和软件；用户等待多久、设备能持续工作多久，往往比单个部件的峰值参数更有意义。"
+    },
+    "ai": {
+      "title": "AI 性能也受取数和部署位置影响",
+      "body": "本地模型需要存放权重并不断读取数据，处理器速度之外，内存容量、带宽和能耗也很关键。云端 AI 把部分计算移到服务端，同时引入网络和排队等待。端侧或云端的选择，要放回具体任务与设备条件。"
+    },
+    "takeaways": [
+      "一次操作通常依赖多个部件与软件步骤。",
+      "RAM、持久存储、缓存和网络有不同职责。",
+      "性能取决于当前瓶颈和可持续的功耗、温度条件。"
+    ],
+    "glossary": [
+      {
+        "term": "CPU",
+        "definition": "执行通用程序指令与控制流程的处理器。"
+      },
+      {
+        "term": "GPU",
+        "definition": "适合同时执行大量相似操作的处理器。"
+      },
+      {
+        "term": "RAM",
+        "definition": "运行中程序使用的工作内存。"
+      },
+      {
+        "term": "缓存 · cache",
+        "definition": "保留可能再次使用的数据或结果，减少重复获取的开销。"
+      },
+      {
+        "term": "瓶颈 · bottleneck",
+        "definition": "当前限制任务整体表现的资源或步骤。"
+      },
+      {
+        "term": "延迟与吞吐量",
+        "definition": "单次任务的等待时间，与单位时间完成的任务数量。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Why devices get fast, slow, and hot",
+    "dek": "A delay may come from computation, data access, the network, or thermal limits. Speed makes sense only in the context of a task.",
+    "scenario": "A phone opens one photo quickly but pauses while searching the entire library. After recording video, its interface may also feel less smooth. “The phone is slow” describes an experience; several different resource limits can produce it.",
+    "sections": [
+      {
+        "heading": "One action needs several resources",
+        "paragraphs": [
+          "Opening a photo may involve reading a thumbnail, placing data in memory, decoding the image, and displaying it. If the original lives in the cloud, the network is involved too. A tap does much more than ask the CPU to calculate a number.",
+          "Elapsed time depends on what must wait, what can overlap, and what data is already available. Opening the same photo again may be quicker because memory or a cache retains useful data. The hardware has not suddenly become more powerful.",
+          "Several stages can overlap. Downloading one image may proceed while another is decoded, so adding every component’s busy time does not necessarily give the user’s wait. The relevant delay follows the dependencies on the path to the requested result."
+        ]
+      },
+      {
+        "heading": "Storage, RAM, and caches have different jobs",
+        "paragraphs": [
+          "Persistent storage holds applications and files across normal shutdowns. RAM provides working space for running programs. Smaller, faster caches near processors can reduce repeated trips to fetch data.",
+          "This is a model of responsibilities, not a universal single-file path. Modern devices may let CPUs and GPUs share physical memory. RAM is still limited: the system reclaims resources, and an application may later have to reload or regenerate data."
+        ]
+      },
+      {
+        "heading": "CPUs and GPUs suit different kinds of work",
+        "paragraphs": [
+          "A CPU executes instructions and handles control flow and varied general tasks. A GPU can process many similar operations in parallel, which is useful for graphics and suitable numerical workloads. Splitting work and moving data also cost time, so a GPU cannot make every program faster.",
+          "Clock frequency counts cycles per second, not useful instructions completed. Architecture, available data, and parallelism matter too. A single GHz number cannot fully describe the performance a person experiences."
+        ]
+      },
+      {
+        "heading": "A bottleneck is what currently holds the task back",
+        "paragraphs": [
+          "Latency is the wait for one task; throughput is the amount completed per unit of time. Photo search might be limited by computation. Downloading an original might be limited by the network. An app reloading after a switch might reflect memory pressure.",
+          "Improving an unconstrained component may do little. A faster processor still waits if the necessary photo has not arrived. A meaningful comparison specifies the workload, input size, first or repeated use, and measurement conditions."
+        ]
+      },
+      {
+        "heading": "Performance operates within power and thermal limits",
+        "paragraphs": [
+          "Working chips consume energy, much of which becomes heat. Processing load, charging, wireless communication, and ambient conditions can all contribute to temperature. A warm surface alone does not identify a particular software or hardware problem.",
+          "Devices balance performance, battery life, and cooling capacity. High internal temperatures can lead to reduced processing performance, screen brightness, or charging speed. Short bursts and sustained performance can differ. Equally, not every delay is caused by heat."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "Resources behind a photo search",
+      "nodes": [
+        {
+          "label": "CPU",
+          "detail": "Control and general work"
+        },
+        {
+          "label": "GPU",
+          "detail": "Parallel image operations"
+        },
+        {
+          "label": "RAM and caches",
+          "detail": "Data currently in use"
+        },
+        {
+          "label": "Persistent storage",
+          "detail": "Photos and programs"
+        },
+        {
+          "label": "Network",
+          "detail": "Cloud-hosted content"
+        },
+        {
+          "label": "Power and cooling",
+          "detail": "Sustainable work rate"
+        }
+      ],
+      "caption": "These are related resources, not six mandatory sequential steps. The actual data path depends on the device, application, and location of the photos.",
+      "alt": "Photo search relates to CPU, GPU, RAM and caches, persistent storage, network, and power and cooling. Any constrained resource may affect the experience."
+    },
+    "walkthrough": [
+      {
+        "title": "Start with one local photo",
+        "text": "Data is read from storage, decoded, and displayed. A later view may benefit from a cache. This is a mechanism illustration, not a measured speed claim."
+      },
+      {
+        "title": "Change the task to a library-wide search",
+        "text": "More images must be processed, or an existing index must be read. The algorithm, data access, and whether indexing is complete may matter more than one image’s size."
+      },
+      {
+        "title": "Place the original in the cloud",
+        "text": "A visible thumbnail does not mean the full-resolution image is available. A processor with spare capacity cannot eliminate download time."
+      },
+      {
+        "title": "Continue under sustained load",
+        "text": "Temperature may rise and the system may adjust its work rate. Distinguishing network waiting, memory pressure, and thermal limits requires evidence about each resource."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "More file storage also means more working memory.",
+        "correction": "Persistent storage and RAM serve different purposes. Their capacities are not interchangeable."
+      },
+      {
+        "claim": "A higher clock rate makes every application faster.",
+        "correction": "Architecture, data access, parallelism, power limits, and the particular workload also affect performance."
+      }
+    ],
+    "industry": {
+      "title": "A product is a system of choices",
+      "body": "Phones, computers, and data centers must balance processing, memory, storage, networking, and cooling. Developers choose a combination for target workloads. Waiting time and sustained operation often matter more than one component’s peak specification."
+    },
+    "ai": {
+      "title": "AI also depends on moving data",
+      "body": "A local model needs space for its weights and repeated access to data. Memory capacity, bandwidth, and energy therefore matter alongside arithmetic speed. Cloud AI relocates some computation while adding network and queueing delays. The right location depends on the task and device."
+    },
+    "takeaways": [
+      "One action usually depends on several hardware and software steps.",
+      "RAM, persistent storage, caches, and networks have different jobs.",
+      "Current bottlenecks and sustainable operating limits determine performance."
+    ],
+    "glossary": [
+      {
+        "term": "CPU",
+        "definition": "A processor for general instructions and control flow."
+      },
+      {
+        "term": "GPU",
+        "definition": "A processor suited to many similar operations in parallel."
+      },
+      {
+        "term": "RAM",
+        "definition": "Working memory used by running programs."
+      },
+      {
+        "term": "Cache",
+        "definition": "Retained data or results that reduce the cost of fetching or producing them again."
+      },
+      {
+        "term": "Bottleneck",
+        "definition": "The resource or step currently limiting a task’s overall performance."
+      },
+      {
+        "term": "Latency and throughput",
+        "definition": "The wait for one task, and the number of tasks completed per unit of time."
+      }
+    ]
+  }
+}

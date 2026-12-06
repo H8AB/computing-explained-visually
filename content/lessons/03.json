@@ -1,0 +1,75 @@
+{
+  "id":"03",
+  "slug":"from-intent-to-program",
+  "track":"T02",
+  "level":"L0",
+  "prerequisites":["02"],
+  "minutes":10,
+  "sources":[
+    {"id":"s1","title":"Stanford CS106A — Syllabus","url":"https://web.stanford.edu/class/cs106a/syllabus","supports":"Programming as problem solving for beginners and decomposition into understandable parts.","checked":"2026-12-02"},
+    {"id":"s2","title":"Python Tutorial — More Control Flow Tools","url":"https://docs.python.org/3/tutorial/controlflow.html","supports":"Conditional execution, iteration and functions as ways to express program behavior.","checked":"2026-12-02"},
+    {"id":"s3","title":"Princeton — Your First Program","url":"https://introcs.cs.princeton.edu/python/11hello/","supports":"Distinguishing writing program text from executing it in a language environment; statements and errors.","checked":"2026-12-02"}
+  ],
+  "zh":{
+    "title":"程序怎样把想法变成动作",
+    "dek":"“帮我整理文件”只是一个愿望。程序需要知道分类依据、具体动作和例外处理。",
+    "scenario":"一个文件夹里有 beach.JPG、notes.pdf 和 data.csv。你希望图片与文档分开，原文件还要保留。人可以从这句话推测很多细节；程序需要把这些推测变成明确的约定。这里先用三个虚构文件展示从意图到过程的转换。",
+    "sections":[
+      {"heading":"把愿望写成可观察的行为","paragraphs":["“整理好”没有唯一含义。它可以指按日期、地点、人物或文件类型分类。这个例子选择文件名扩展名：jpg、jpeg、png 归入图片，pdf 归入文档，其余归入待检查。大小写不影响分类，分类只是根据名字，并不验证文件内部格式。","同时约定只复制，不移动原文件；若目标名称已存在，就生成新名称；每次处理都留下记录。这样的约定描述程序应有的行为，称为规格。规格清晰之后，才有办法判断程序的结果是否符合预期。"]},
+      {"heading":"把大动作拆成小步骤","paragraphs":["整理文件可以拆成读取文件列表、取得扩展名、选择类别、确定目标名称、复制并记录。每一步只负责一件相对明确的事。以后可以把这些步骤写成函数，让复杂任务通过小部件组合起来。","步骤之间还有依赖关系：确定类别后才能决定目标目录，确认目标名称后才能复制。如果把“记录成功”放在实际复制之前，日志就可能说成功而文件没有到达。程序的顺序直接影响它承诺了什么。"]},
+      {"heading":"选择、重复与运行环境","paragraphs":["遇到 jpg 就选图片目录，遇到 pdf 就选文档目录，这叫条件选择。把同一套步骤应用到列表中的每个文件，这叫循环。把分类规则封装为可以重复调用的部分，则用到了函数。后续课程会逐一展开这些积木。","写下代码还不等于动作已经发生。运行环境读取程序，并调用文件系统提供的能力。缺少读取权限、目标磁盘空间不足，或文件处理中途被移走，都可能让某一步失败。因此错误处理与结果说明也是程序行为的一部分。"]},
+      {"heading":"好程序让人知道它做了什么","paragraphs":["对于这三个虚构文件，预期结果是：beach.JPG 的副本进入图片，notes.pdf 的副本进入文档，data.csv 的副本进入待检查。原文件保留。结果清单把输入、采用的规则和产生的副本连接起来，便于追踪。","同一个目标可以有多种算法与程序。按文件名分类速度快，却可能误判；读取内部格式更可靠一些，但增加工作量；按画面内容分类还能用到 AI，却引入模型错误。设计程序不仅要考虑能不能做，还要考虑怎样解释结果、处理失败和撤销变更。"]}
+    ],
+    "diagram":{
+      "kind":"pipeline",
+      "title":"从模糊愿望到可追踪的动作",
+      "nodes":[{"label":"意图","detail":"把文件整理好"},{"label":"明确规格","detail":"按扩展名分类，保留原件"},{"label":"拆解步骤","detail":"读取、分类、命名、复制"},{"label":"执行程序","detail":"调用文件系统并处理失败"},{"label":"核对结果","detail":"副本、日志与原件状态"}],
+      "caption":"规格定义什么算完成；算法描述步骤；程序在运行环境中执行步骤；结果记录说明实际发生了什么。这个例子展示行为设计，不会操作读者的文件。",
+      "alt":"五个阶段从意图到结果：明确规格、拆解步骤、执行程序，以及核对副本、日志和原件。"
+    },
+    "walkthrough":[
+      {"title":"beach.JPG","text":"把扩展名统一为小写后得到 jpg，选择图片目录。确定一个不会覆盖已有文件的目标名，再复制并记录。"},
+      {"title":"notes.pdf","text":"扩展名是 pdf，选择文档目录。仍遵循同样的命名、复制与记录流程，不需要另写整套程序。"},
+      {"title":"data.csv","text":"扩展名没有出现在已知分类中，副本进入待检查目录。程序明确承认规则的边界，而不假装知道每个文件的用途。"}
+    ],
+    "misconceptions":[
+      {"claim":"写程序就是把想法直接翻译成代码。","correction":"需要先消除歧义、约定结果与例外，再选择步骤、数据和实现方式。"},
+      {"claim":"只要主流程能跑通，程序就完成了。","correction":"权限、重复名称、部分失败与结果记录都会影响实际行为，需要纳入设计。"}
+    ],
+    "industry":{"title":"需求、实现与维护是连续的工作","body":"在真实团队中，需求描述、程序实现和上线维护可能由不同角色参与。接口、规格和日志帮助他们对同一行为建立共同理解。一个小工具是否值得使用，往往取决于它能否保留原数据、解释结果，并在失败后恢复。"},
+    "ai":{"title":"AI 能生成代码，规格仍由需求决定","body":"AI 可以把文字描述转换为程序草稿。但“整理文件”的歧义不会自动消失。它生成的程序也可能覆盖文件、忽略权限或把未知类型分类错误。清晰的规格与可核对的结果，同样是审查 AI 代码的依据。"},
+    "takeaways":["规格把“做得好”变成可以观察的行为约定。","分解、条件、循环与函数把大任务组织成小步骤。","程序的成功、失败、记录和恢复都属于需要设计的行为。"],
+    "glossary":[{"term":"规格 · specification","definition":"描述程序应有行为、约束和完成条件的约定。"},{"term":"分解 · decomposition","definition":"把复杂任务拆成职责较明确的小任务。"},{"term":"条件 · conditional","definition":"根据条件选择接下来执行的步骤。"},{"term":"循环 · loop","definition":"按规则重复执行一组步骤的结构。"},{"term":"运行环境 · runtime environment","definition":"让程序执行并使用系统能力所需的软件环境。"}]
+  },
+  "en":{
+    "title":"From intent to a program",
+    "dek":"“Organize my files” expresses a wish. A program needs rules for classification, actions and exceptions.",
+    "scenario":"A folder contains beach.JPG, notes.pdf and data.csv. You want pictures separated from documents while keeping the originals. A person can infer many unstated details. A program needs explicit decisions. These three fictional files show how intent becomes a defined process.",
+    "sections":[
+      {"heading":"Describe observable behavior","paragraphs":["“Organized” might mean grouped by date, location, person or file type. Our example chooses filename extensions: jpg, jpeg and png count as pictures; pdf counts as a document; everything else goes to review. Case is ignored. This rule reads names; it does not verify the files' internal formats.","We also decide to copy rather than move originals, create a new name if the destination exists, and record every outcome. These decisions form a specification: an agreement about behavior. Once the agreement is clear, there is something concrete against which to judge results."]},
+      {"heading":"Break the large action into smaller steps","paragraphs":["The task becomes reading a file list, obtaining an extension, choosing a category, selecting a destination name, copying and recording. Each part has a relatively clear responsibility. Later, functions will let us name reusable parts and combine them into a larger program.","Order matters. The category determines the destination directory. A safe destination name must be selected before copying. If the program records success before the copy finishes, its log can claim something that never happened. Sequence affects what the system can truthfully promise."]},
+      {"heading":"Choose, repeat and execute","paragraphs":["Selecting a pictures directory for jpg and a documents directory for pdf uses a conditional. Applying the same steps to every file uses a loop. Packaging the classification rule as a reusable operation uses a function. Later lessons will unpack these building blocks.","Written code does not perform actions by itself. A running language environment executes it and uses operating-system facilities. Missing permissions, a full destination disk or a file disappearing midway can cause failure. Handling and reporting those failures is part of the program's behavior."]},
+      {"heading":"Make the result understandable","paragraphs":["For our three fictional files, copies of beach.JPG and notes.pdf enter pictures and documents. A copy of data.csv enters review. Originals remain. A result record connects each input to the rule used and the copy produced, making the action traceable.","Many implementations can serve the same goal. Extension-based classification is cheap but fallible. Inspecting file contents adds work. Classifying what a photo depicts could use AI and introduce model errors. Program design includes choosing appropriate rules and explaining, recovering from or reversing their consequences."]}
+    ],
+    "diagram":{
+      "kind":"pipeline",
+      "title":"From an ambiguous wish to traceable actions",
+      "nodes":[{"label":"Intent","detail":"Organize the files"},{"label":"Specification","detail":"Use extensions; keep originals"},{"label":"Decomposition","detail":"Read, classify, name, copy"},{"label":"Execution","detail":"Use the file system; handle failure"},{"label":"Result record","detail":"Copies, logs and original state"}],
+      "caption":"The specification defines completion; the algorithm describes steps; a program executes them in an environment; records show what actually happened. This example describes behavior and does not manipulate the reader's files.",
+      "alt":"Five stages connect intent to a result: specification, decomposition, program execution and records of copies, logs and originals."
+    },
+    "walkthrough":[
+      {"title":"beach.JPG","text":"Normalizing the extension gives jpg, selecting pictures. A destination name that will not overwrite an existing file is chosen before copying and recording the outcome."},
+      {"title":"notes.pdf","text":"The extension selects documents. Naming, copying and recording follow the same procedure; the whole program need not be rewritten for this file."},
+      {"title":"data.csv","text":"The extension is outside the known categories, so a copy enters review. The behavior acknowledges the rule's boundary instead of pretending every file's purpose is known."}
+    ],
+    "misconceptions":[
+      {"claim":"Programming directly translates a thought into code.","correction":"Ambiguities, outcomes and exceptions must first become decisions. Steps, data and an implementation follow."},
+      {"claim":"A working happy path means the program is finished.","correction":"Permissions, duplicate names, partial failures and outcome records also affect real behavior."}
+    ],
+    "industry":{"title":"Requirements, implementation and maintenance connect","body":"Different people may describe requirements, implement software and operate it. Specifications, interfaces and logs help them agree about behavior. Even a small tool becomes more useful when it preserves source data, explains outcomes and supports recovery."},
+    "ai":{"title":"AI-generated code still needs a specification","body":"AI can turn a description into a program draft. It does not automatically resolve the ambiguity of “organize.” Generated code may overwrite files, overlook permissions or misclassify unknown types. Explicit behavior and inspectable results provide a basis for reviewing it."},
+    "takeaways":["A specification turns “done well” into observable behavior.","Decomposition, conditions, loops and functions organize a large task.","Success, failure, records and recovery all belong in program design."],
+    "glossary":[{"term":"Specification","definition":"An agreement describing required behavior, constraints and completion conditions."},{"term":"Decomposition","definition":"Breaking a complex task into smaller parts with clearer responsibilities."},{"term":"Conditional","definition":"A structure selecting subsequent steps according to a condition."},{"term":"Loop","definition":"A structure that repeats steps according to a rule."},{"term":"Runtime environment","definition":"Software that enables a program to execute and use system facilities."}]
+  }
+}

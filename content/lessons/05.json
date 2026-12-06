@@ -1,0 +1,300 @@
+{
+  "id": "05",
+  "slug": "bits-and-encoding",
+  "track": "T01",
+  "level": "L1",
+  "prerequisites": [
+    "02"
+  ],
+  "minutes": 10,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Unicode: UTF-8, UTF-16, UTF-32 & BOM FAQ",
+      "url": "https://www.unicode.org/faq/utf_bom.html",
+      "supports": "Unicode code points, UTF-8 encoding, and the difference between characters and encoding units.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s2",
+      "title": "IETF RFC 3629: UTF-8",
+      "url": "https://www.rfc-editor.org/rfc/rfc3629.html",
+      "supports": "UTF-8 uses one to four octets for a Unicode scalar value; ASCII compatibility.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s3",
+      "title": "W3C: PNG Specification, Third Edition",
+      "url": "https://www.w3.org/TR/png-3/",
+      "supports": "Pixels, image representation, and PNG lossless compression.",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "s4",
+      "title": "Hugging Face Transformers: Tokenizer summary",
+      "url": "https://huggingface.co/docs/transformers/main/tokenizer_summary",
+      "supports": "Language models tokenize text into model-specific units; tokens are not identical to characters or bytes.",
+      "checked": "2026-12-02"
+    }
+  ],
+  "zh": {
+    "title": "信息怎样变成比特",
+    "dek": "从一个字母到一张照片：数字设备先约定表示方法，再保存和处理比特。",
+    "scenario": "同样写着“A中”，一份文件显示正常，另一份却出现乱码。文字没有突然变坏，通常是读取方用了不匹配的解释规则。理解比特，需要同时看到保存下来的状态和解释状态的约定。",
+    "sections": [
+      {
+        "heading": "比特表示两种可区分的状态",
+        "paragraphs": [
+          "比特（bit）是二进制信息的基本单位，取值记作 0 或 1。设备用可区分的物理状态来承载它，例如电路中的电压范围；0 和 1 是约定的符号，不是机器里飘着的小数字。",
+          "一个比特有两种取值，两个有四种，八个有 256 种。位数增加，能区分的组合数就增加。它们可以代表数字、颜色、指令或别的东西，意义取决于约定。"
+        ]
+      },
+      {
+        "heading": "一个字节有八个比特，但没有固定含义",
+        "paragraphs": [
+          "现代计算中，一个字节（byte）通常指八个比特。00100001 可以按无符号整数读作 33，也可以在 ASCII 或 UTF-8 文本中表示感叹号。看到一串比特，并不能自动知道它是什么。",
+          "文件格式像一份阅读说明：哪些字节是尺寸，哪些是颜色，哪些是内容。文件扩展名是线索，实际内容和读取程序是否匹配才决定能否正确解释。",
+          "例如，文件大小用兆字节表示、下载速率用兆比特每秒表示时，需要先处理八倍的单位关系，再考虑协议开销和实际速度波动。"
+        ]
+      },
+      {
+        "heading": "字符编号与存储编码是两步",
+        "paragraphs": [
+          "Unicode 为字符分配码点，例如 A 是 U+0041，中是 U+4E2D。UTF-8 则规定怎样把这些码点写成字节：A 写成十六进制 41，中写成 E4 B8 AD。“A中”因此占四个 UTF-8 字节，不计文件头等额外内容。",
+          "十六进制只是更紧凑地书写比特，每位对应四个比特。人眼看到的一个字符还可能由多个码点组成，例如字母加组合重音。因此，显示字符数、码点数和字节数不能混用。"
+        ]
+      },
+      {
+        "heading": "图片也需要一套表示方法",
+        "paragraphs": [
+          "一幅最简单的彩色位图可以把画面分成像素，并为每个像素保存红、绿、蓝三个通道。假设每通道一个字节，一张 2×2 图的原始颜色数据需要 2×2×3＝12 字节；这不包括尺寸、颜色说明或透明度等信息。",
+          "真实文件通常还会压缩。无损压缩改变表示方式，解码后恢复相同数据；有损压缩允许丢失一些信息来换取更小体积。PNG 的压缩是无损的，但把原图先缩小再存成 PNG，已经丢失的细节不会回来。"
+        ]
+      },
+      {
+        "heading": "编码让系统协作，也让错误有迹可循",
+        "paragraphs": [
+          "乱码、颜色错误和文件无法打开，经常出在约定不一致或数据受损。解决问题的起点是确认格式、编码和单位，而不是随意改一串内容。",
+          "AI 处理文字时还常使用 token：它可能对应一个词、一部分词或其他片段，具体取决于模型的分词器。token、字符和字节是不同层次，不能用固定比例换算。数字系统能够交换数据，靠的是这些层次之间明确的转换。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "“A中”从字符到字节",
+      "nodes": [
+        {
+          "label": "可见文本",
+          "detail": "A中"
+        },
+        {
+          "label": "Unicode 码点",
+          "detail": "U+0041 · U+4E2D"
+        },
+        {
+          "label": "UTF-8 编码",
+          "detail": "按规则生成字节"
+        },
+        {
+          "label": "保存的字节",
+          "detail": "41 E4 B8 AD"
+        },
+        {
+          "label": "按 UTF-8 解码",
+          "detail": "恢复 A中"
+        }
+      ],
+      "caption": "例子不计文件头；十六进制的每两位表示一个字节。换一种解码规则，结果可能不同。",
+      "alt": "文本 A中先对应两个 Unicode 码点，再编码为四个 UTF-8 字节 41 E4 B8 AD，按相同规则解码后恢复原文本。"
+    },
+    "walkthrough": [
+      {
+        "title": "先确定要表达的内容",
+        "text": "例子只有一个拉丁字母 A 和一个汉字中；屏幕上是两个可见字符。"
+      },
+      {
+        "title": "采用明确的编码约定",
+        "text": "UTF-8 将 A 编成一个字节 41，将中编成三个字节 E4 B8 AD，共四字节，也就是 32 比特。"
+      },
+      {
+        "title": "接收方按相同规则读取",
+        "text": "解码器识别字节序列并恢复码点，字体再负责把它们画成字形。编码正确与字体是否有对应字形是两个问题。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "一个字符永远占一个字节。",
+        "correction": "UTF-8 是变长编码；可见字符还可能由多个码点构成。"
+      },
+      {
+        "claim": "文件越小，里面的信息一定越少。",
+        "correction": "无损压缩可以用更短的表示保存相同数据；有损处理才允许丢弃信息，体积本身不能说明是哪种情况。"
+      }
+    ],
+    "industry": {
+      "title": "格式是一种协作基础设施",
+      "body": "从电子发票到视频平台，格式和编码决定不同软件能否交换内容。选用公开格式、保留编码信息，并清楚区分字节数和传输速率，可以减少迁移、存储和接口对接中的误解。"
+    },
+    "ai": {
+      "title": "token 不是文字的通用计量单位",
+      "body": "同一段中英文，在不同分词器下可能产生不同 token 数。模型的上下文容量与计费口径需要查具体说明；不能把“一个 token 等于一个字”当作普遍规则。"
+    },
+    "takeaways": [
+      "比特组合负责表示，约定负责赋予意义。",
+      "Unicode 码点、UTF-8 字节和可见字符是不同层次。",
+      "压缩、格式转换和 AI 分词都需要明确的规则与单位。"
+    ],
+    "glossary": [
+      {
+        "term": "比特 · bit",
+        "definition": "取值为 0 或 1 的二进制信息单位。"
+      },
+      {
+        "term": "字节 · byte",
+        "definition": "现代通用计算中通常为八个比特。"
+      },
+      {
+        "term": "码点 · code point",
+        "definition": "Unicode 编码空间中的一个编号，如 U+4E2D。"
+      },
+      {
+        "term": "编码 · encoding",
+        "definition": "把一种表示转换为另一种表示的规则。"
+      },
+      {
+        "term": "像素 · pixel",
+        "definition": "栅格图像中的一个采样位置及其颜色等数值。"
+      }
+    ]
+  },
+  "en": {
+    "title": "How information becomes bits",
+    "dek": "A letter and a photograph both need an agreed representation before a device can store or process them.",
+    "scenario": "One file displays “A中” correctly; another shows garbled text. The intended words have not mysteriously changed. Often the reader is interpreting the stored bytes using a different rule. Understanding bits means keeping the physical representation and its interpretation in view.",
+    "sections": [
+      {
+        "heading": "A bit distinguishes two states",
+        "paragraphs": [
+          "A bit is a unit of binary information, written as 0 or 1. Hardware carries it using distinguishable physical states, such as ranges of electrical voltage. The digits are our notation; they are not tiny written numbers inside a chip.",
+          "One bit has two possible values. Two bits have four combinations, and eight have 256. More positions allow more distinctions. Those combinations might represent a number, a color, or an instruction. Their meaning comes from a convention."
+        ]
+      },
+      {
+        "heading": "A byte has eight bits, but no built-in meaning",
+        "paragraphs": [
+          "In modern general-purpose computing, a byte usually means eight bits. The pattern 00100001 can mean the unsigned integer 33, or an exclamation mark in ASCII and UTF-8 text. A pattern does not announce which interpretation is intended.",
+          "A file format provides reading instructions: these bytes describe dimensions, those describe colors, and these contain the content. A filename extension is a clue, while the actual data and the reading software determine whether interpretation succeeds.",
+          "A download rate in megabits per second cannot be compared directly with a file size in megabytes. The factor of eight comes before network overhead or variations in actual throughput."
+        ]
+      },
+      {
+        "heading": "Character identity and storage encoding are separate",
+        "paragraphs": [
+          "Unicode assigns code points, such as U+0041 for A and U+4E2D for 中. UTF-8 specifies how to encode them as bytes: hexadecimal 41 for A, and E4 B8 AD for 中. Together, “A中” takes four UTF-8 bytes, excluding any header or surrounding data.",
+          "Hexadecimal is compact notation for bits: one hex digit corresponds to four bits. A single visible character can also combine several code points, such as a letter followed by a combining accent. Visible characters, code points, and bytes are different counts."
+        ]
+      },
+      {
+        "heading": "Pictures need representation rules too",
+        "paragraphs": [
+          "A simple color bitmap divides an image into pixels and stores red, green, and blue values for each. With one byte per channel, the raw color data for a 2-by-2 image takes 2 × 2 × 3 = 12 bytes. Dimensions, color information, transparency, and other overhead are outside this estimate.",
+          "Compression can reduce storage. Lossless compression allows the same data to be recovered. Lossy compression permits some information to disappear. PNG compression is lossless, but saving an already reduced image as PNG cannot restore details removed earlier."
+        ]
+      },
+      {
+        "heading": "Clear conversions make cooperation possible",
+        "paragraphs": [
+          "Garbled text, wrong colors, and unreadable files often involve mismatched rules or damaged data. Identifying the format, encoding, and units is more useful than changing arbitrary bytes.",
+          "AI language models commonly add another representation: tokens. A token may correspond to a word, part of a word, or another fragment, depending on the tokenizer. Tokens, characters, and bytes belong to different layers; there is no universal fixed conversion ratio."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "From “A中” to stored bytes",
+      "nodes": [
+        {
+          "label": "Visible text",
+          "detail": "A中"
+        },
+        {
+          "label": "Unicode code points",
+          "detail": "U+0041 · U+4E2D"
+        },
+        {
+          "label": "UTF-8 encoding",
+          "detail": "Apply byte rules"
+        },
+        {
+          "label": "Stored bytes",
+          "detail": "41 E4 B8 AD"
+        },
+        {
+          "label": "UTF-8 decoding",
+          "detail": "Recover A中"
+        }
+      ],
+      "caption": "Headers are excluded. Every pair of hexadecimal digits represents one byte. A different decoding rule can produce a different result.",
+      "alt": "The text A中 maps to two Unicode code points, then to four UTF-8 bytes: 41 E4 B8 AD. Decoding with UTF-8 recovers the original text."
+    },
+    "walkthrough": [
+      {
+        "title": "Identify the content",
+        "text": "This example contains the Latin letter A and the Chinese character 中: two visible characters."
+      },
+      {
+        "title": "Choose a storage rule",
+        "text": "UTF-8 encodes A as 41 and 中 as E4 B8 AD. Together they occupy four bytes, or 32 bits."
+      },
+      {
+        "title": "Interpret the bytes consistently",
+        "text": "The decoder recovers code points, and a font draws the glyphs. Correct encoding and having a font that can display a character are separate concerns."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Every character occupies one byte.",
+        "correction": "UTF-8 is variable-length, and a visible character can contain multiple code points."
+      },
+      {
+        "claim": "A smaller file must contain less information.",
+        "correction": "Lossless compression can represent the same data more compactly. File size alone does not tell you whether information was discarded."
+      }
+    ],
+    "industry": {
+      "title": "Formats are cooperation infrastructure",
+      "body": "Invoices, design tools, and video services rely on shared representations. Open formats, explicit encodings, and clear distinctions between byte counts and transfer rates reduce friction when systems exchange or migrate data."
+    },
+    "ai": {
+      "title": "A token is not a universal text unit",
+      "body": "Different tokenizers can split the same bilingual passage differently. Context limits and billing units must be read for the particular model or service; “one token equals one character” is not a general rule."
+    },
+    "takeaways": [
+      "Bit patterns provide representation; conventions provide meaning.",
+      "Unicode code points, UTF-8 bytes, and visible characters are different layers.",
+      "Compression, format conversion, and AI tokenization all depend on explicit rules and units."
+    ],
+    "glossary": [
+      {
+        "term": "Bit",
+        "definition": "A binary information unit whose value is 0 or 1."
+      },
+      {
+        "term": "Byte",
+        "definition": "Usually eight bits in modern general-purpose computing."
+      },
+      {
+        "term": "Code point",
+        "definition": "A numbered position in the Unicode code space, such as U+4E2D."
+      },
+      {
+        "term": "Encoding",
+        "definition": "A rule for converting one representation into another."
+      },
+      {
+        "term": "Pixel",
+        "definition": "A sampled position in a raster image, with color and possibly other values."
+      }
+    ]
+  }
+}

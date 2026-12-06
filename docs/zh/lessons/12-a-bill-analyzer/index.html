@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="看完一个账单分类器的完整示例：真正被自动化的是一套清楚、可核对的规则。"><meta name="color-scheme" content="light"><title>做一个生活自动化工具 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css"><link rel="alternate" hreflang="en" href="../../../en/lessons/12-a-bill-analyzer/index.html"><meta property="og:title" content="做一个生活自动化工具"><meta property="og:description" content="看完一个账单分类器的完整示例：真正被自动化的是一套清楚、可核对的规则。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/01.png"><script defer src="../../../assets/site.js"></script></head><body data-lang="zh" data-lesson="12"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">AI 观察</a><a href="../../../zh/index.html#about">关于项目</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/12-a-bill-analyzer/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/12-a-bill-analyzer/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第一季 / 12 · L3</p><h1>做一个生活自动化工具</h1></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/12.png" data-open-poster><img src="../../../posters/zh/12.png" alt="CSV 记录依次经过按列读取、字段验证、Decimal 分类累计，最后写入独立汇总文件，总额为 USD 54.89。" width="1024" height="1536" fetchpriority="high"></a><figcaption>核心内容请从图中阅读；详细解释与来源可在下方展开。图中价格与场景为教学示例。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大查看图文</button><a href="../../../posters/zh/12.png" download="12-zh.png">下载图文 PNG</a></div><details id="notes" class="supporting-notes"><summary>补充说明、完整示例、术语与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-02 · 下次复核 2027-06-02</p><p>六笔虚构的美元支出分散在 CSV 文件里：食品 12.40、交通 3.50、食品 7.60、书籍 18.90、交通 2.50、软件 9.99。一个小工具将它们按类别合计，得到食品 20.00、交通 6.00、书籍 18.90、软件 9.99，总额 54.89。下面展示的是已经定义好输入、规则和结果的完整过程。</p><section class="reading-section" id="section-0"><h2>先让“整理账单”有明确含义</h2><p>输入限定为一份包含 date、category、amount 三列的 CSV。这个教学样例只处理同一种货币 USD，金额非负且最多两位小数；退款、多币种、汇率和税务不在它的模型内。日期采用明确的 ISO 日历日期形式，类别不能为空。</p><p>输出是一份独立的分类汇总，类别按名称排序，同时展示总额。原始文件和已有输出都不能被覆盖。这样的规格把“帮我整理一下”变成了可以逐项检查的行为，也解释了小工具为什么不需要智能模型。</p></section><section class="reading-section" id="section-1"><h2>先读懂格式，再检查内容</h2><p>CSV 表面上是逗号分隔文本，但字段本身可能包含逗号、引号或换行。程序使用标准库 csv.DictReader，按列名读取记录，避免用简单的逗号切分破坏结构。</p><p>程序随后检查必需表头、真实有效的日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。</p></section><section class="reading-section" id="section-2"><h2>用适合规则的数字表示</h2><p>金额从原始字符串直接转换为 Decimal，而不是先经过 float。许多十进制小数不能被二进制浮点数精确表示；转换到 Decimal 之后也不会自动消除之前引入的误差。</p><p>本例保持两位小数并按类别累加，数值范围很小，结果可精确核对。Decimal 仍有精度和舍入设置，更大的金额、乘除运算或更复杂的业务需要额外制定规则。选对类型是在兑现规格，并不是给任何规模的数据作保证。</p></section><section class="reading-section" id="section-3"><h2>让结果能够解释，让原始资料保持完整</h2><p>读完并验证六条记录后，程序才准备输出。它将每个类别的合计写入新的 summary.csv；输出文件已存在时拒绝覆盖。分类顺序固定，使同样输入的结果容易比较。</p><p>结果的可信度来自可追踪的过程：两笔食品合为 20.00，两笔交通合为 6.00，再加书籍和软件得到 54.89。结构校验不能发现所有业务错误；若一笔有效记录被重复导入，本工具仍会重复累计，除非以后增加明确的记录标识与去重规则。</p><p>这里的类别已经由样例输入提供。程序没有从商户名称猜测消费用途，因此汇总数值正确，不等于类别本身就符合某个人的记账习惯。若要增加自动分类，需要另行定义类别规则和判断标准；原来的读取与求和流程可以保留。</p><p>这个教学程序还把单笔金额和总额限制在 999999999.99 美元以内，超出就停止；这个明确边界避免把有限精度的 Decimal 误当作任意大小的精确算术。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>第一笔建立状态</h3><p>groceries 的第一条记录是 12.40，类别累计从 0.00 变成 12.40。程序仍继续读取，没有生成最终文件。</p></div><div class="worked-step"><h3>相同类别继续相加</h3><p>下一条 groceries 是 7.60，因此该类别变为 20.00；transport 的 3.50 与 2.50 合为 6.00。</p></div><div class="worked-step"><h3>得到固定顺序的结果</h3><p>按类别名称排序后依次为 books 18.90、groceries 20.00、software 9.99、transport 6.00，总额是 USD 54.89。</p></div><div class="worked-step"><h3>处理失败路径</h3><p>如果任一日期无效、类别为空或金额不符合规则，程序在输出之前报错；如果 summary.csv 已存在，也不会覆盖原文件。</p></div></section><section class="reading-section" id="code"><h2>这个示例，从输入走到输出</h2><p>这个完整示例使用 Python 3.9 及以上版本和标准库，在本地运行。数据为虚构购买记录，不访问网络，只创建新的输出文件。只阅读讲解无需安装环境。</p><h3>虚构输入数据 · 美元</h3><pre><code>date,category,amount
+2026-11-01,groceries,12.40
+2026-11-02,transport,3.50
+2026-11-03,groceries,7.60
+2026-11-04,books,18.90
+2026-11-05,transport,2.50
+2026-11-06,software,9.99
+</code></pre><h3>实际运行结果</h3><pre><code>books: USD 18.90
+groceries: USD 20.00
+software: USD 9.99
+transport: USD 6.00
+TOTAL: USD 54.89</code></pre><details class="code-details"><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;A deterministic teaching example. Python 3.9+, standard library only.&quot;&quot;&quot;
+import argparse
+import csv
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+import re
+
+MAX_TOTAL = Decimal(&quot;999999999.99&quot;)  # Explicit teaching scope, not arbitrary-size accounting.
+
+
+def summarize(source):
+    totals = {}
+    running_total = Decimal(&quot;0.00&quot;)
+    with Path(source).open(encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != [&quot;date&quot;, &quot;category&quot;, &quot;amount&quot;]:
+            raise ValueError(&quot;Expected exactly: date,category,amount&quot;)
+        for number, row in enumerate(reader, start=2):
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f&quot;Row {number}: wrong number of columns&quot;)
+            try:
+                if not re.fullmatch(r&quot;\d{4}-\d{2}-\d{2}&quot;, row[&quot;date&quot;]):
+                    raise ValueError(&quot;date must use YYYY-MM-DD&quot;)
+                date.fromisoformat(row[&quot;date&quot;])
+                category = row[&quot;category&quot;].strip()
+                amount_text = row[&quot;amount&quot;].strip()
+                if not category:
+                    raise ValueError(&quot;category is empty&quot;)
+                if not re.fullmatch(r&quot;\d+(?:\.\d{1,2})?&quot;, amount_text):
+                    raise ValueError(&quot;amount must be nonnegative with at most 2 decimals&quot;)
+                amount = Decimal(amount_text)
+                if not amount.is_finite():
+                    raise ValueError(&quot;amount must be finite&quot;)
+                if amount &gt; MAX_TOTAL:
+                    raise ValueError(&quot;amount exceeds USD 999999999.99 teaching limit&quot;)
+                running_total += amount
+                if running_total &gt; MAX_TOTAL:
+                    raise ValueError(&quot;total exceeds USD 999999999.99 teaching limit&quot;)
+            except (ValueError, InvalidOperation) as exc:
+                raise ValueError(f&quot;Row {number}: {exc}&quot;) from exc
+            totals[category] = totals.get(category, Decimal(&quot;0.00&quot;)) + amount
+    return totals
+
+
+def write_summary(source, destination):
+    source, destination = Path(source), Path(destination)
+    if source.resolve() == destination.resolve():
+        raise ValueError(&quot;Output must be different from input&quot;)
+    totals = summarize(source)  # Validate the whole input before creating output.
+    grand_total = sum(totals.values(), Decimal(&quot;0.00&quot;))
+    with destination.open(&quot;x&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as handle:
+        writer = csv.writer(handle)
+        writer.writerow([&quot;category&quot;, &quot;amount_USD&quot;])
+        for category, amount in sorted(totals.items()):
+            writer.writerow([category, f&quot;{amount:.2f}&quot;])
+        writer.writerow([&quot;TOTAL&quot;, f&quot;{grand_total:.2f}&quot;])
+    return totals, grand_total
+
+
+def main():
+    parser = argparse.ArgumentParser(description=&quot;Summarize synthetic USD purchases.&quot;)
+    parser.add_argument(&quot;source&quot;, type=Path)
+    parser.add_argument(&quot;destination&quot;, type=Path)
+    args = parser.parse_args()
+    try:
+        totals, grand = write_summary(args.source, args.destination)
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f&quot;Error: {exc}\n&quot;)
+    for category, amount in sorted(totals.items()):
+        print(f&quot;{category}: USD {amount:.2f}&quot;)
+    print(f&quot;TOTAL: USD {grand:.2f}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/bill-analyzer">GitHub 源码</a></p></section><section class="reading-section"><h2>两个需要分清的概念</h2><div class="distinction"><h3>能运行一次，就已经可靠地完成了自动化。</h3><p>清楚的输入范围、失败行为、结果核对与文件保护，才使一个可运行的脚本成为可理解的工具。</p></div><div class="distinction"><h3>Decimal 能自动解决所有金额问题。</h3><p>它提供十进制数值工具；精度、舍入、币种、退款和重复记录等规则仍需定义。</p></div></section><section class="reality"><div><p class="eyebrow">回到现实世界</p><h2>许多办公自动化，都是这条流程的扩展</h2><p>报表、库存导入和日志汇总常采用读取、校验、转换、累计与输出的结构。规模扩大后还会增加权限、调度、监控、版本和数据质量管理。小脚本与数据工程之间的联系，就藏在这些可解释的步骤里。</p></div><div><p class="eyebrow">与 AI 的连接</p><h2>让 AI 帮助写规则明确的代码</h2><p>AI 可以协助起草脚本、解释错误和补充边界情况。最终是否正确，仍由实际输入、代码行为与核对结果决定。这个工具运行时不需要 AI 服务、不上传数据，也没有调用网络；教学数据全部虚构。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>自动化从清楚的规格开始，而不是从选择模型开始。</li><li>解析、验证、数值表示和失败行为共同决定结果的可信度。</li><li>本例的四个类别合计为 USD 54.89，输出与原始资料分开保存。</li></ul></section><section class="reading-section"><h2>放回语境的术语</h2><dl class="glossary"><div><dt>CSV</dt><dd>用记录和字段表达表格数据的文本格式，需要按其引号与分隔规则解析。</dd></div><div><dt>输入验证</dt><dd>在处理前检查数据是否符合约定结构和内容规则。</dd></div><div><dt>Decimal</dt><dd>Python 标准库提供的十进制数值类型，具有可配置的精度与舍入行为。</dd></div><div><dt>聚合</dt><dd>把多条记录按某种规则合并为汇总结果。</dd></div><div><dt>可重复</dt><dd>在明确条件下，同样的输入可得到一致、可比较的结果。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://docs.python.org/3/library/csv.html">Python standard library: csv</a><p>DictReader reads CSV records by column name; CSV handling needs format-aware parsing rather than splitting on commas.</p><span>来源核对 2026-12-02</span></li><li><a href="https://docs.python.org/3/library/decimal.html">Python standard library: decimal</a><p>Decimal represents decimal input directly and supports precision and rounding rules; binary floating point cannot exactly represent many decimal fractions.</p><span>来源核对 2026-12-02</span></li><li><a href="https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat">Python standard library: datetime</a><p>Date parsing can validate calendar dates instead of accepting any date-shaped string.</p><span>来源核对 2026-12-02</span></li><li><a href="https://docs.python.org/3/library/pathlib.html#pathlib.Path.open">Python standard library: pathlib</a><p>Path objects and file-opening modes support separate input/output paths and exclusive creation rather than overwriting an existing file.</p><span>来源核对 2026-12-02</span></li></ol></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/11-how-code-runs/index.html"><span>上一课</span><strong>代码为什么这样运行</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/12.png" alt="CSV 记录依次经过按列读取、字段验证、Decimal 分类累计，最后写入独立汇总文件，总额为 USD 54.89。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.1.0 · 2026-12-06</span></footer></body></html>

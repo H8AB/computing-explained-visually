@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A complete bill-summary example shows that automation starts with explicit, checkable rules."><meta name="color-scheme" content="light"><title>A small tool for everyday work · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/12-a-bill-analyzer/index.html"><meta property="og:title" content="A small tool for everyday work"><meta property="og:description" content="A complete bill-summary example shows that automation starts with explicit, checkable rules."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/01.png"><script defer src="../../../assets/site.js"></script></head><body data-lang="en" data-lesson="12"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">AI field notes</a><a href="../../../en/index.html#about">About the project</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/12-a-bill-analyzer/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/12-a-bill-analyzer/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">FIRST SEASON / 12 · L3</p><h1>A small tool for everyday work</h1></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/12.png" data-open-poster><img src="../../../posters/en/12.png" alt="CSV records pass through named-field parsing, validation, Decimal aggregation, and separate output creation, totaling USD 54.89." width="1024" height="1536" fetchpriority="high"></a><figcaption>Read the core explanation inside the image. Supporting text and sources are below. Prices and scenes are teaching examples.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustrated explanation</button><a href="../../../posters/en/12.png" download="12-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Supporting explanation, complete examples, terms and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-02 · Next review 2027-06-02</p><p>A CSV contains six fictional purchases in USD: groceries 12.40, transport 3.50, groceries 7.60, books 18.90, transport 2.50, and software 9.99. A small program groups them into groceries 20.00, transport 6.00, books 18.90, and software 9.99: a total of 54.89. The example follows the whole process from a defined input to an explainable result.</p><section class="reading-section" id="section-0"><h2>Give “organize my bills” a precise meaning</h2><p>The input is a CSV with date, category, and amount columns. This teaching example assumes one currency, USD, with nonnegative amounts and at most two decimal places. Refunds, exchange rates, and tax treatment are outside its model. Dates use a defined ISO calendar-date form, and categories cannot be empty.</p><p>The output is a separate category summary, sorted by category name, with a grand total. Neither the original file nor an existing output may be overwritten. These decisions turn a vague request into checkable behavior. They also explain why the tool does not need a trained model.</p></section><section class="reading-section" id="section-1"><h2>Parse the format, then validate the content</h2><p>CSV fields can contain commas, quotes, or line breaks. The program uses the standard library&#x27;s csv.DictReader to read fields by name, rather than treating every comma as a safe place to split text.</p><p>It checks required headers, valid calendar dates, nonempty categories, and permitted amounts. An invalid record stops processing before a summary is produced. The tool does not silently replace an unrecognized amount with zero or present a partial result as a completed report.</p></section><section class="reading-section" id="section-2"><h2>Choose a number representation that fits the rules</h2><p>Amounts are converted directly from their text into Decimal values, without first passing through float. Many decimal fractions lack an exact binary floating-point representation. Converting an already rounded float to Decimal would not automatically remove that earlier error.</p><p>These small, two-decimal inputs can be added and checked exactly. Decimal still has precision and rounding settings. Larger values, division, or more complex business rules require additional decisions; choosing a type does not promise correctness at every scale.</p></section><section class="reading-section" id="section-3"><h2>Explain the result and preserve its source</h2><p>Only after all six rows have been read and validated does the program prepare output. It writes a new summary.csv and refuses to overwrite an existing output. A fixed category order makes repeated results easy to compare.</p><p>The totals remain traceable: two grocery entries make 20.00, two transport entries make 6.00, and the remaining entries bring the total to 54.89. Structural validation cannot catch every business error. A duplicated but valid purchase would still be counted twice without an explicit record-ID and deduplication rule.</p><p>The categories already exist in the input. The tool does not infer spending purpose from a merchant name, so a correct sum does not establish that every label matches someone’s bookkeeping preference. Adding automatic classification would require another specification: a category system, rules or a model for assigning labels, and a way to judge mistakes. The existing parsing and summation stages could remain unchanged. Keeping these responsibilities separate makes the tool easier to explain and extend.</p><p>The teaching program also caps each amount and the grand total at USD 999999999.99, rejecting larger values. This explicit boundary avoids treating finite-precision Decimal arithmetic as unlimited exact arithmetic.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Establish the first total</h3><p>The first groceries row adds 12.40 to an initial 0.00. Reading continues; no final output has been created.</p></div><div class="worked-step"><h3>Combine matching categories</h3><p>The second groceries value, 7.60, brings that category to 20.00. Transport&#x27;s 3.50 and 2.50 combine to 6.00.</p></div><div class="worked-step"><h3>Produce a stable result</h3><p>Sorted categories are books 18.90, groceries 20.00, software 9.99, and transport 6.00. Their total is USD 54.89.</p></div><div class="worked-step"><h3>Follow the failure path</h3><p>An invalid date, empty category, or disallowed amount causes an error before output. An existing summary.csv is not overwritten.</p></div></section><section class="reading-section" id="code"><h2>The example, from input to output</h2><p>This worked example runs locally with Python 3.9+ and the standard library. It uses synthetic purchases, makes no network requests, and writes a new output file. No setup is needed to read the explanation.</p><h3>Synthetic input · USD</h3><pre><code>date,category,amount
+2026-11-01,groceries,12.40
+2026-11-02,transport,3.50
+2026-11-03,groceries,7.60
+2026-11-04,books,18.90
+2026-11-05,transport,2.50
+2026-11-06,software,9.99
+</code></pre><h3>Actual output</h3><pre><code>books: USD 18.90
+groceries: USD 20.00
+software: USD 9.99
+transport: USD 6.00
+TOTAL: USD 54.89</code></pre><details class="code-details"><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;A deterministic teaching example. Python 3.9+, standard library only.&quot;&quot;&quot;
+import argparse
+import csv
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+import re
+
+MAX_TOTAL = Decimal(&quot;999999999.99&quot;)  # Explicit teaching scope, not arbitrary-size accounting.
+
+
+def summarize(source):
+    totals = {}
+    running_total = Decimal(&quot;0.00&quot;)
+    with Path(source).open(encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != [&quot;date&quot;, &quot;category&quot;, &quot;amount&quot;]:
+            raise ValueError(&quot;Expected exactly: date,category,amount&quot;)
+        for number, row in enumerate(reader, start=2):
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f&quot;Row {number}: wrong number of columns&quot;)
+            try:
+                if not re.fullmatch(r&quot;\d{4}-\d{2}-\d{2}&quot;, row[&quot;date&quot;]):
+                    raise ValueError(&quot;date must use YYYY-MM-DD&quot;)
+                date.fromisoformat(row[&quot;date&quot;])
+                category = row[&quot;category&quot;].strip()
+                amount_text = row[&quot;amount&quot;].strip()
+                if not category:
+                    raise ValueError(&quot;category is empty&quot;)
+                if not re.fullmatch(r&quot;\d+(?:\.\d{1,2})?&quot;, amount_text):
+                    raise ValueError(&quot;amount must be nonnegative with at most 2 decimals&quot;)
+                amount = Decimal(amount_text)
+                if not amount.is_finite():
+                    raise ValueError(&quot;amount must be finite&quot;)
+                if amount &gt; MAX_TOTAL:
+                    raise ValueError(&quot;amount exceeds USD 999999999.99 teaching limit&quot;)
+                running_total += amount
+                if running_total &gt; MAX_TOTAL:
+                    raise ValueError(&quot;total exceeds USD 999999999.99 teaching limit&quot;)
+            except (ValueError, InvalidOperation) as exc:
+                raise ValueError(f&quot;Row {number}: {exc}&quot;) from exc
+            totals[category] = totals.get(category, Decimal(&quot;0.00&quot;)) + amount
+    return totals
+
+
+def write_summary(source, destination):
+    source, destination = Path(source), Path(destination)
+    if source.resolve() == destination.resolve():
+        raise ValueError(&quot;Output must be different from input&quot;)
+    totals = summarize(source)  # Validate the whole input before creating output.
+    grand_total = sum(totals.values(), Decimal(&quot;0.00&quot;))
+    with destination.open(&quot;x&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as handle:
+        writer = csv.writer(handle)
+        writer.writerow([&quot;category&quot;, &quot;amount_USD&quot;])
+        for category, amount in sorted(totals.items()):
+            writer.writerow([category, f&quot;{amount:.2f}&quot;])
+        writer.writerow([&quot;TOTAL&quot;, f&quot;{grand_total:.2f}&quot;])
+    return totals, grand_total
+
+
+def main():
+    parser = argparse.ArgumentParser(description=&quot;Summarize synthetic USD purchases.&quot;)
+    parser.add_argument(&quot;source&quot;, type=Path)
+    parser.add_argument(&quot;destination&quot;, type=Path)
+    args = parser.parse_args()
+    try:
+        totals, grand = write_summary(args.source, args.destination)
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f&quot;Error: {exc}\n&quot;)
+    for category, amount in sorted(totals.items()):
+        print(f&quot;{category}: USD {amount:.2f}&quot;)
+    print(f&quot;TOTAL: USD {grand:.2f}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/bill-analyzer">Source on GitHub</a></p></section><section class="reading-section"><h2>Two distinctions that matter</h2><div class="distinction"><h3>Running successfully once makes a script reliable automation.</h3><p>Input boundaries, defined failure behavior, verifiable totals, and file protection make its behavior understandable.</p></div><div class="distinction"><h3>Decimal automatically solves every money-related problem.</h3><p>It supplies decimal arithmetic tools. Precision, rounding, currencies, refunds, and duplicate-record rules remain design decisions.</p></div></section><section class="reality"><div><p class="eyebrow">IN THE REAL WORLD</p><h2>Everyday automation grows into data engineering</h2><p>Reports, inventory imports, and log summaries often follow the same structure: read, validate, transform, aggregate, and write. Larger systems add access control, scheduling, monitoring, versioning, and data-quality management.</p></div><div><p class="eyebrow">THE AI CONNECTION</p><h2>AI can help write code with explicit rules</h2><p>AI can draft code and suggest edge cases. Actual inputs, execution behavior, and checked results determine whether it works. This tool makes no network calls, needs no AI service, and uses entirely fictional teaching data.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Automation starts with a clear specification.</li><li>Parsing, validation, numeric representation, and failure behavior all affect trustworthiness.</li><li>The four category totals sum to USD 54.89, saved separately from the source data.</li></ul></section><section class="reading-section"><h2>Terms in context</h2><dl class="glossary"><div><dt>CSV</dt><dd>A text format for records and fields, parsed according to delimiter and quoting rules.</dd></div><div><dt>Input validation</dt><dd>Checking that data follows an agreed structure and content rules before processing.</dd></div><div><dt>Decimal</dt><dd>Python&#x27;s standard-library decimal numeric type with configurable precision and rounding.</dd></div><div><dt>Aggregation</dt><dd>Combining multiple records into summaries according to a rule.</dd></div><div><dt>Repeatability</dt><dd>Obtaining consistent, comparable results from the same inputs under defined conditions.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://docs.python.org/3/library/csv.html">Python standard library: csv</a><p>DictReader reads CSV records by column name; CSV handling needs format-aware parsing rather than splitting on commas.</p><span>Source checked 2026-12-02</span></li><li><a href="https://docs.python.org/3/library/decimal.html">Python standard library: decimal</a><p>Decimal represents decimal input directly and supports precision and rounding rules; binary floating point cannot exactly represent many decimal fractions.</p><span>Source checked 2026-12-02</span></li><li><a href="https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat">Python standard library: datetime</a><p>Date parsing can validate calendar dates instead of accepting any date-shaped string.</p><span>Source checked 2026-12-02</span></li><li><a href="https://docs.python.org/3/library/pathlib.html#pathlib.Path.open">Python standard library: pathlib</a><p>Path objects and file-opening modes support separate input/output paths and exclusive creation rather than overwriting an existing file.</p><span>Source checked 2026-12-02</span></li></ol></section></div></details><nav class="page-nav"><a href="../../../en/lessons/11-how-code-runs/index.html"><span>Previous lesson</span><strong>How code runs</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/12.png" alt="CSV records pass through named-field parsing, validation, Decimal aggregation, and separate output creation, totaling USD 54.89."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.1.0 · 2026-12-06</span></footer></body></html>
