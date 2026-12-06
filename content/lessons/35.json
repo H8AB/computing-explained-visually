@@ -1,0 +1,320 @@
+{
+  "id": "35",
+  "unit_id": "T07-L5",
+  "slug": "governed-data-for-ai",
+  "track": "T07",
+  "level": "L5",
+  "prerequisites": [
+    "34"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 14,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Microsoft Learn — Retrieval-augmented generation",
+      "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "supports": "RAG supplies source evidence and requires access and freshness controls.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Microsoft Learn — Query-time ACL and RBAC enforcement",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+      "supports": "Query-time caller identity, indexed permission metadata and update-freshness limits.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Microsoft Learn — Change and delete detection",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+      "supports": "Deleting a source does not automatically delete a derived search document; configured deletion detection matters.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "IBM — What is a data contract?",
+      "url": "https://www.ibm.com/think/topics/data-contract",
+      "supports": "Producers and consumers agree on schema, semantics, quality and availability.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Why AI needs continuously governed data",
+    "dek": "Answers need current, permitted and traceable evidence.",
+    "scenario": "A company changes a photo-sharing policy and revokes access to a client folder. An assistant that keeps returning old passages has a data-system problem even when the model can write clearly.",
+    "sections": [
+      {
+        "heading": "RAG brings evidence into context; it does not settle governance",
+        "paragraphs": [
+          "Retrieval-augmented generation supplies selected source material to a generative model at answer time. Updating that material can change what the application provides without retraining the model. This makes provenance and freshness visible design problems: which policy, revision and passage did the system actually make available for this answer?",
+          "The fictional photo policy changes from v1 to v2. Merely adding v2 leaves v1 searchable unless a rule excludes superseded revisions. Store stable source families, revision identifiers and a current-version rule. If an answer cites v1 after the update, a fluent response has not solved the actual business requirement. Current means current under a defined source process, not automatically correct in every context."
+        ]
+      },
+      {
+        "heading": "A data contract states responsibilities before ingestion",
+        "paragraphs": [
+          "A data contract specifies what producers and consumers can expect: field structure, the meaning of identifiers, owner, quality checks, update expectations and relevant access metadata. A string that looks like a date may still use the wrong time zone; a missing access field must not quietly become public. A schema validates structure, not every business interpretation.",
+          "For the teaching policy record, required fields include source ID, revision, audience and deletion state. Malformed or conflicting records should be quarantined or rejected under an explicit rule instead of guessed into the index. Define who resolves the issue and how consumers know an update failed. Contract changes themselves need versioning and compatibility decisions."
+        ]
+      },
+      {
+        "heading": "Permission is a separate gate before evidence reaches an answer",
+        "paragraphs": [
+          "A topic classifier can help route a request, and a search score can rank relevant text, but neither grants access. The application needs a trusted caller identity and applicable authorization rules. Filter unauthorized, deleted and superseded sources before they enter the retrieval results supplied to the answer process. Changing the model prompt is not an equivalent enforcement boundary.",
+          "Copied access metadata can become stale after revocation. Specify how permission updates propagate and what happens if freshness cannot be established. A cache hit also needs the current caller’s authorization and version checks; a result cached for one user is not automatically safe for another. Avoid leaking hidden document titles or counts through supposedly harmless intermediate output."
+        ]
+      },
+      {
+        "heading": "Deletion must reach derived representations and retained copies",
+        "paragraphs": [
+          "Deleting the original file does not by itself remove extracted chunks, vector entries or cached answers. A source ID and lineage make these dependencies identifiable. Tombstones can tell ingestion processes that a record has been removed, while invalidation and deletion steps stop downstream systems from continuing to serve old evidence. Test that the unwanted source no longer appears at the intended boundary.",
+          "The boundary needs an explicit scope and timing. Search indexes, caches, audit logs and backups can have different retention and restoration policies. Restoring a backup must not silently resurrect revoked evidence. Removing a RAG source also does not erase information already learned in model weights or undo previous outputs. These are distinct technical processes, not a promise of universal immediate erasure."
+        ]
+      },
+      {
+        "heading": "Freshness, cost and traceability need an operational choice",
+        "paragraphs": [
+          "Reembedding every document after every small change spends computation and may delay availability. Updating only changed sources reduces work but depends on reliable change detection. Fetching longer context can improve coverage while increasing latency, token cost and the amount of information exposed to the answer process. Choose a bounded policy for the task rather than assuming maximum context is always better.",
+          "Record source IDs, revisions, retrieval conditions and the answer’s support relationship while minimizing sensitive logging. The team should be able to explain an error and identify affected answers after a correction. Track actual update delay and serving behavior with stated conditions; a vendor feature announcement or this design illustration is not proof that a deployed system meets that policy."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Answers need current, permitted and traceable evidence.",
+      "nodes": [
+        {
+          "label": "Define",
+          "detail": "Owner, contract, source ID and revision"
+        },
+        {
+          "label": "Maintain",
+          "detail": "Validate, update and track lineage"
+        },
+        {
+          "label": "Gate",
+          "detail": "Check identity, access, revision and deletion"
+        },
+        {
+          "label": "Serve",
+          "detail": "Retrieve permitted evidence and cite it"
+        },
+        {
+          "label": "Propagate",
+          "detail": "Invalidate derived copies and review"
+        }
+      ],
+      "caption": "A continuous governance loop maintains source versions and enforces access before evidence is served. Deletion propagates to derived chunks, vectors and caches under a defined policy; it does not erase learned model knowledge.",
+      "alt": "A continuous governance loop maintains source versions and enforces access before evidence is served. Deletion propagates to derived chunks, vectors and caches under a defined policy; it does not erase learned model knowledge."
+    },
+    "walkthrough": [
+      {
+        "title": "Publish an update",
+        "text": "A source owner changes KB-PHOTO from v1 to v2; current-version metadata makes v1 ineligible."
+      },
+      {
+        "title": "Check each request",
+        "text": "Use the caller’s actual authorization to filter before retrieval or context construction; topic and similarity are not permissions."
+      },
+      {
+        "title": "Process deletion",
+        "text": "Use source lineage to invalidate related chunks, vector entries and cached results, then verify the serving boundary."
+      },
+      {
+        "title": "Investigate a result",
+        "text": "Trace the cited source revision and applicable decision without assuming a citation proves the rule was complete or relevant."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Removing a source file removes every derived or remembered copy.",
+        "correction": "Indexes, caches, backups and learned model weights have different lifecycle mechanisms."
+      },
+      {
+        "claim": "A cached answer is safe because someone previously retrieved it.",
+        "correction": "The current user, current version and applicable access rules still need checks."
+      }
+    ],
+    "industry": {
+      "title": "Governance has identifiable work owners",
+      "body": "Knowledge owners define meaning and revision rules; data teams maintain transformations; application teams enforce access; operations teams verify delay and failure behavior. These responsibilities remain even when an AI interface makes access look effortless."
+    },
+    "ai": {
+      "title": "More capable assistants increase the importance of data boundaries",
+      "body": "Connecting more sources makes correction, revocation and source tracing consequential. Dated product changes can offer new controls, but their scope, configuration and actual behavior need verification rather than being treated as a universal guarantee."
+    },
+    "takeaways": [
+      "RAG changes supplied evidence without necessarily retraining weights.",
+      "Versions, contracts and per-request authorization belong in the data path.",
+      "Deletion and updates must reach derived objects within a stated scope and timing."
+    ],
+    "glossary": [
+      {
+        "term": "RAG",
+        "definition": "Retrieval-augmented generation: supplying retrieved evidence to a generative model."
+      },
+      {
+        "term": "Data contract",
+        "definition": "An agreement about structure, meaning, quality and availability between producers and consumers."
+      },
+      {
+        "term": "Tombstone",
+        "definition": "A record or marker that a source object has been deleted."
+      },
+      {
+        "term": "Revocation",
+        "definition": "Withdrawal of previously available authorization."
+      },
+      {
+        "term": "Cache invalidation",
+        "definition": "Stopping a stored derived result from being served as valid."
+      },
+      {
+        "term": "Provenance",
+        "definition": "Recorded origin and relevant history of an item or result."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 为什么需要持续治理的数据",
+    "dek": "回答需要最新、可用且可追溯的证据。",
+    "scenario": "公司修改照片分享规定，并撤回客户目录的访问权。助手如果仍返回旧段落，即使模型很会写，也暴露了数据系统的维护与权限问题。",
+    "sections": [
+      {
+        "heading": "检索增强把证据放入上下文，不会替代治理",
+        "paragraphs": [
+          "检索增强生成（RAG）在回答时把选出的来源资料提供给生成模型。更新这些资料，可以改变应用提供的上下文，而不必重新训练模型。于是出处与新鲜度成为明确的设计问题：这次回答究竟使用了哪个政策、哪个修订号、哪一段内容？不能只问有没有接入一个知识库。",
+          "虚构的照片规定从 v1 改成 v2，仅把新版加入索引，并不能保证旧版不会再被找到。需要稳定的来源家族标识、修订号与当前生效版本规则。更新后仍引用 v1，即使文字流畅也没有满足实际需求。“当前”是相对于来源维护流程而言，不是所有情境下都正确的保证。"
+        ]
+      },
+      {
+        "heading": "数据契约先把各方责任说清楚",
+        "paragraphs": [
+          "数据契约约定生产者和使用者能期待什么，包括字段结构、标识含义、负责人、质量校验、更新要求与访问元数据。一串像日期的文字，可能采用了错误时区；缺失权限字段，也不能默认为公开。结构校验能发现一部分问题，但不等于业务含义已经全部正确。",
+          "教学政策记录必须带有来源标识、修订号、受众与删除状态。字段缺失或相互矛盾时，应按规则隔离或拒收，而不是猜一个值后默默建索引。要明确谁处理异常、下游怎样知道更新失败。契约本身改变时，也需要版本和兼容安排，否则一方的“小改动”可能使所有使用者误解。"
+        ]
+      },
+      {
+        "heading": "权限是证据进入答案之前的独立门槛",
+        "paragraphs": [
+          "主题分类器可以决定请求走哪条路线，相关性分数可以排序，却都不赋予访问权限。应用需要可信的调用者身份和相应授权规则。无权访问、已经删除或被新版替代的资料，在进入提供给回答过程的检索结果之前就应被排除。只在提示词里要求模型不要泄露，不是等价的系统控制边界。",
+          "复制进索引的权限元数据可能在撤权后过时，需要说明变更怎样传播，无法确定新鲜度时又如何处理。命中缓存时也应核对当前用户权限和资料版本；为甲缓存的结果，不会自动对乙安全。中间步骤的标题、摘要或命中数量也可能暴露隐藏资料，不能只保护最终回答。"
+        ]
+      },
+      {
+        "heading": "删除要传播到派生表示与保留副本",
+        "paragraphs": [
+          "删除原始文件，不会自动清除提取切片、向量条目和缓存答案。来源标识与血缘关系让这些依赖可被定位。删除标记可以通知采集程序，失效与删除步骤则阻止下游继续提供旧证据。要在约定边界上实际检查，而不是看到来源已不见，就认定所有使用路径均已完成处理。",
+          "边界还需要明确范围和时间。索引、缓存、审计日志与备份可以采用不同保留与恢复策略；恢复备份不能悄悄复活已撤回资料。移除 RAG 来源，也不等于擦除模型权重中已经学到的知识，或撤销过去输出。这些是不同技术过程，不能承诺所有位置立即、绝对地消失。"
+        ]
+      },
+      {
+        "heading": "新鲜度、成本与追踪能力需要运营选择",
+        "paragraphs": [
+          "每次小改动都重新计算所有文档的嵌入，会消耗算力，也可能拖延可用时间。只更新变化来源可以减少工作，但依赖可靠变更检测。提供更多上下文也许改善覆盖，却会增加延迟、token 成本和暴露给回答过程的信息。应按任务定义有边界的策略，而不是默认资料越多越好。",
+          "记录来源标识、修订号、检索条件与答案支持关系，同时尽量减少敏感日志。出错时，团队应能解释发生什么，并在更正后识别受影响答案。要按实际条件跟踪更新延迟和提供资料的行为；厂商功能发布或本图设计示意，都不能证明某个部署已经达到所宣称的治理要求。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "回答需要最新、可用且可追溯的证据。",
+      "nodes": [
+        {
+          "label": "约定",
+          "detail": "负责人、契约、来源标识与修订号"
+        },
+        {
+          "label": "维护",
+          "detail": "校验、更新并追踪血缘"
+        },
+        {
+          "label": "把关",
+          "detail": "身份、权限、版本与删除检查"
+        },
+        {
+          "label": "提供",
+          "detail": "检索可用证据并引用"
+        },
+        {
+          "label": "传播",
+          "detail": "派生副本失效并复核"
+        }
+      ],
+      "caption": "持续治理维护来源版本，并在提供证据前执行权限规则。删除按明确策略传播到切片、向量与缓存，不等于擦除模型已经学到的知识。",
+      "alt": "持续治理维护来源版本，并在提供证据前执行权限规则。删除按明确策略传播到切片、向量与缓存，不等于擦除模型已经学到的知识。"
+    },
+    "walkthrough": [
+      {
+        "title": "发布更新",
+        "text": "负责人把 KB-PHOTO 从 v1 更新到 v2；当前版本元数据使 v1 不再符合条件。"
+      },
+      {
+        "title": "检查每次请求",
+        "text": "用调用者真实授权在检索或构建上下文前过滤；主题和相似度不是权限。"
+      },
+      {
+        "title": "处理删除",
+        "text": "沿血缘使相关切片、向量和缓存失效，再检查提供资料的边界。"
+      },
+      {
+        "title": "追踪一次结果",
+        "text": "找到引用版本及其处理决定，但不能凭引用就认定规则完整且适用于当前情境。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "删除来源文件，会删除所有派生或记忆副本。",
+        "correction": "索引、缓存、备份与模型已学权重具有不同生命周期机制。"
+      },
+      {
+        "claim": "答案以前被取出过，缓存就可以安全返回。",
+        "correction": "当前用户、当前版本与授权规则仍需要核对。"
+      }
+    ],
+    "industry": {
+      "title": "治理需要明确的工作负责人",
+      "body": "知识负责人定义含义与修订规则，数据团队维护转换，应用团队执行权限，运营团队验证延迟和失败行为。AI 界面让访问显得轻松，却没有消除这些责任。"
+    },
+    "ai": {
+      "title": "助手能力增强，数据边界更重要",
+      "body": "接入更多来源，会使更正、撤权和出处追踪更有后果。新的产品控制应按有日期的范围、配置和实际行为核对，不能视为普遍保证。"
+    },
+    "takeaways": [
+      "RAG 可以改变提供的证据，而不必重新训练权重。",
+      "版本、契约与每次请求的授权应进入数据路径。",
+      "更新和删除要在明确范围与时间内传播到派生对象。"
+    ],
+    "glossary": [
+      {
+        "term": "RAG",
+        "definition": "检索增强生成：把检索证据提供给生成模型。"
+      },
+      {
+        "term": "数据契约",
+        "definition": "生产者与使用者对结构、含义、质量和可用性的约定。"
+      },
+      {
+        "term": "删除标记",
+        "definition": "表示来源对象已被删除的记录或状态。"
+      },
+      {
+        "term": "撤权",
+        "definition": "撤回先前允许的访问权限。"
+      },
+      {
+        "term": "缓存失效",
+        "definition": "不再把保存的派生结果作为有效内容提供。"
+      },
+      {
+        "term": "来源追踪",
+        "definition": "记录资料或结果的起源与有关历史。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "permission-aware-search"
+  ]
+}

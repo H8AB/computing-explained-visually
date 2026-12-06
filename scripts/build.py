@@ -17,7 +17,8 @@ ROADMAP = json.loads((ROOT/"curriculum/roadmap.json").read_text())
 REPO = "https://github.com/H8AB/computing-explained-visually"
 SITE = "https://h8ab.github.io/computing-explained-visually"
 LESSONS = sorted([json.loads(p.read_text()) for p in (ROOT/"content/lessons").glob("*.json")], key=lambda l:l["id"])
-RADAR = json.loads((ROOT/"radar/2026-12-06.json").read_text())
+RADARS = {season['id']: json.loads((ROOT/season['current_context_path']).read_text())
+          for season in SEASONS['seasons']}
 T = {
  "en": {"brand":"Computing, Explained Visually", "series":"FIRST SEASON", "title":"See the system behind everyday life.", "intro":"Twelve illustrated lessons connect everyday questions to computer science, real work, and AI. Follow complete examples at your own pace.", "start":"Start reading", "all":"Explore the lessons", "lessons":"Lessons", "about":"About the project", "radar":"AI field notes", "source":"Source on GitHub", "read":"Read lesson", "min":"min · estimated", "search":"Find a lesson", "placeholder":"Search titles and topics", "diagram":"The visual explanation", "worked":"A complete example", "misconceptions":"Two distinctions that matter", "takeaways":"What to remember", "glossary":"Terms in context", "sources":"Sources and verification", "previous":"Previous lesson", "next":"Next lesson", "contents":"On this page", "updated":"Verified", "review":"Next review", "prior":"Useful earlier reading", "svg":"Open editable SVG", "story":"Start with something familiar", "code":"The example, from input to output", "input":"Synthetic input · USD", "output":"Actual output", "implementation":"Complete Python implementation", "code_note":"This worked example runs locally with Python 3.9+ and the standard library. It uses synthetic purchases, makes no network requests, and writes a new output file. No setup is needed to read the explanation.", "footer":"Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.", "empty":"No matching lessons. Try a different term.", "edition":"Season 01 · 12 lessons · English / 中文", "intro1":"Understand the landscape", "intro2":"Open the system", "intro3":"Follow the program", "method":"One question. A clear diagram. A worked example.", "method_body":"Each lesson shows what happens, why it happens, and where the explanation stops. There are no assignments or quizzes. Read the two languages independently, or switch languages within the same lesson.", "about_body":"An open course for curious people, with no assumed university mathematics or programming background. Four recurring stories—messages, purchases, photos, and AI assistants—connect concepts that are often taught separately.", "about_scope":"The full roadmap has 12 directions and six depths. This first season establishes a shared vocabulary and follows a small automation tool all the way to a checked result. This release has editorial and implementation checks; independent classroom or reader validation has not yet been completed.", "current":"Dated observations, not a model leaderboard", "radar_intro":"These short notes separate announcements, evidence, and implications for the course. Publication dates and verification dates are recorded separately.", "implication":"What it changes in the course", "evidence":"Evidence and limits", "checked":"Source checked", "title404":"This page is not here", "back":"Return to the course", "home":"Course home", "status":"Published", "note":"Editorial note", "note_body":"Written and translated with AI assistance, then checked for consistency, sources and example behavior. Corrections are welcome through GitHub Issues. This edition does not claim independent expert peer review.", "diagram_key":"Read each labeled block as a distinct part. Lines show the relationships described in the caption; placement does not represent physical distance or measured time."},
  "zh": {"brand":"图解计算机世界", "series":"第一季", "title":"看见日常生活背后的计算机系统。", "intro":"12 篇图解，从生活问题走进计算机原理、现实工作和 AI。通过完整示例，按自己的节奏理解数字世界。", "start":"开始阅读", "all":"浏览课程", "lessons":"课程", "about":"关于项目", "radar":"AI 观察", "source":"GitHub 源码", "read":"阅读本课", "min":"分钟 · 预计", "search":"查找课程", "placeholder":"搜索标题和知识点", "diagram":"图解：打开这个系统", "worked":"完整示例", "misconceptions":"两个需要分清的概念", "takeaways":"值得记住的结论", "glossary":"放回语境的术语", "sources":"来源与核对记录", "previous":"上一课", "next":"下一课", "contents":"本课目录", "updated":"资料核对", "review":"下次复核", "prior":"相关前置阅读", "svg":"打开可编辑 SVG", "story":"从一个熟悉的情景开始", "code":"这个示例，从输入走到输出", "input":"虚构输入数据 · 美元", "output":"实际运行结果", "implementation":"完整 Python 实现", "code_note":"这个完整示例使用 Python 3.9 及以上版本和标准库，在本地运行。数据为虚构购买记录，不访问网络，只创建新的输出文件。只阅读讲解无需安装环境。", "footer":"原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。", "empty":"没有匹配的课程，可以换一个关键词。", "edition":"第一季 · 12 课 · English / 中文", "intro1":"建立世界地图", "intro2":"打开系统内部", "intro3":"跟踪程序运行", "method":"一个问题，一张主图，一个完整示例。", "method_body":"每课解释发生了什么、为什么发生，以及解释适用的边界。没有作业和测验。两种语言可独立阅读，也可以在同一课中切换。", "about_body":"面向有好奇心的大众，不预设大学数学或编程基础。用消息、购物、照片和 AI 助手四条生活线索，把常被分开讲授的概念连接起来。", "about_scope":"长期地图包含 12 个方向和 6 种深度。首期建立共同语言，并完整展示一个生活自动化工具。本版已做编辑一致性与程序检查，尚未完成独立读者试学或课堂验证。", "current":"有日期的观察，不做模型排行榜", "radar_intro":"这些短札区分发布消息、证据与课程启示，分别记录资料发布日期和核对日期。", "implication":"对课程的启示", "evidence":"证据与边界", "checked":"来源核对", "title404":"这个页面不存在", "back":"返回课程", "home":"课程首页", "status":"已发布", "note":"编辑说明", "note_body":"内容与翻译由 AI 辅助制作，已检查双语结构、来源与示例行为。欢迎通过 GitHub Issue 纠错。本版不声称经过独立专家同行审阅。", "diagram_key":"每个带标签的块表示一个组成部分，连线关系以图注为准；位置不代表实际距离或实测时间。"}
@@ -42,7 +43,7 @@ def shell(lang,path,title,description,content,otherpath,lesson_id=None):
         current='aria-current="page"' if code==lang else ''
         href=pre+(path if code==lang else otherpath)
         languages+=f'<a data-language="{code}" lang="{code}" hreflang="{code if code=="en" else "zh-CN"}" href="{href}" {current}>{label}</a>'
-    return f'''<!doctype html><html lang="{'en' if lang=='en' else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}"><meta name="color-scheme" content="light"><title>{e(title)} · {e(t['brand'])}</title><link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="alternate" hreflang="{'zh-CN' if other=='zh' else 'en'}" href="{pre}{otherpath}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}/posters/{lang}/01.png"><script defer src="{pre}assets/site.js"></script></head><body data-lang="{lang}" data-lesson="{lesson_id or ''}"><a class="skip" href="#main">{'Skip to content' if lang=='en' else '跳到正文'}</a><header class="site-header"><a class="brand" href="{pre}{lang}/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>{e(t['brand'])}</span></a><nav class="main-nav" aria-label="{'Main navigation' if lang=='en' else '主导航'}">{nav}</nav><nav class="languages" aria-label="{'Language' if lang=='en' else '语言'}">{languages}</nav></header>{content}<footer class="site-footer"><div><b>{e(t['brand'])}</b><p>{e(t['footer'])}</p></div><a href="{REPO}">{e(t['source'])}</a><span>v0.2.0 · 2026-12-06</span></footer></body></html>'''
+    return f'''<!doctype html><html lang="{'en' if lang=='en' else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}"><meta name="color-scheme" content="light"><title>{e(title)} · {e(t['brand'])}</title><link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="alternate" hreflang="{'zh-CN' if other=='zh' else 'en'}" href="{pre}{otherpath}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}/posters/{lang}/01.png"><script defer src="{pre}assets/site.js"></script></head><body data-lang="{lang}" data-lesson="{lesson_id or ''}"><a class="skip" href="#main">{'Skip to content' if lang=='en' else '跳到正文'}</a><header class="site-header"><a class="brand" href="{pre}{lang}/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>{e(t['brand'])}</span></a><nav class="main-nav" aria-label="{'Main navigation' if lang=='en' else '主导航'}">{nav}</nav><nav class="languages" aria-label="{'Language' if lang=='en' else '语言'}">{languages}</nav></header>{content}<footer class="site-footer"><div><b>{e(t['brand'])}</b><p>{e(t['footer'])}</p></div><a href="{REPO}">{e(t['source'])}</a><span>v{SEASONS['release_version']} · {SEASONS['released_at']}</span></footer></body></html>'''
 
 def wrapped(text,width):
     # East-Asian characters get roughly twice the width of Latin glyphs.
@@ -127,13 +128,20 @@ def season_for(l):
 def season_name(number,lang):
     return f'第 {number} 期' if lang=='zh' else f'Season {number:02d}'
 
-def recent_context(lang,pre,lesson_id=None):
-    notes=[n for n in RADAR['notes'] if lesson_id is None or lesson_id in n['lesson_ids']]
+def context_for(lesson_id=None,season_id=None):
+    if lesson_id:
+        lesson=next(l for l in LESSONS if l['id']==lesson_id)
+        season_id=season_for(lesson)['id']
+    return RADARS[season_id or max(RADARS)]
+
+def recent_context(lang,pre,lesson_id=None,season_id=None):
+    radar=context_for(lesson_id,season_id)
+    notes=[n for n in radar['notes'] if lesson_id is None or lesson_id in n.get('lesson_ids',[])]
     result=''
     for note in notes:
-        related=' · '.join(f'<a href="{pre}{lesson_path(next(x for x in LESSONS if x["id"]==i),lang)}">{i}</a>' for i in note['lesson_ids'])
+        related=' · '.join(f'<a href="{pre}{lesson_path(next(x for x in LESSONS if x["id"]==i),lang)}">{i}</a>' for i in note.get('lesson_ids',[]))
         label='项目推论与课程联系' if lang=='zh' else 'Course connection · project inference'
-        result+=f'<article class="radar-note"><p class="eyebrow">{e(note["published"])} · {e(note[lang]["category"])}</p><h3>{e(note[lang]["title"])}</h3><p>{e(note[lang]["body"])}</p><p><b>{label}：</b>{e(note[lang]["implication"])}</p><p class="metadata">{e(note[lang]["limit"])}</p><a href="{e(note["url"])}">{e(note["source"])}</a><p class="metadata">{related} · {T[lang]["checked"]} {RADAR["verified_at"]} · {T[lang]["review"]} {RADAR["review_due_at"]}</p></article>'
+        result+=f'<article class="radar-note"><p class="eyebrow">{e(note["published"])} · {e(note[lang]["category"])}</p><h3>{e(note[lang]["title"])}</h3><p>{e(note[lang]["body"])}</p><p><b>{label}：</b>{e(note[lang]["implication"])}</p><p class="metadata">{e(note[lang].get("limit", ""))}</p><a href="{e(note["url"])}">{e(note["source"])}</a><p class="metadata">{related} · {T[lang]["checked"]} {radar["verified_at"]} · {T[lang]["review"]} {radar["review_due_at"]}</p></article>'
     return result
 
 def home(lang,path,selected_season=None):
@@ -152,7 +160,7 @@ def home(lang,path,selected_season=None):
         cards=''.join(f'<a class="poster-card" data-course data-search="{e(l[lang]["title"]+" "+l[lang]["dek"])}" href="{pre}{lesson_path(l,lang)}"><img src="{pre}posters/{lang}/{l["id"]}.png" alt="{e(l[lang]["diagram"]["alt"])}" width="1024" height="1536" loading="{"eager" if l in items[:3] else "lazy"}"><div class="poster-card-caption"><span>{l["id"]} · {l["level"]}</span><h3>{e(l[lang]["title"])}</h3></div></a>' for l in items)
         groups+=f'<section class="season-group" id="season-{season["id"]}"><header><p class="eyebrow">{season_name(season["id"],lang)} · {len(items)} {"课" if lang=="zh" else "lessons"}</p><h2>{e(season["title_zh" if lang=="zh" else "title_en"])}</h2></header><div class="poster-grid">{cards}</div></section>'
     notes_title='与当下连接 · 有日期的产业与 AI 观察' if lang=='zh' else 'The contemporary connection · dated industry and AI notes'
-    content=f'<main id="main" class="visual-home"><header class="gallery-intro"><p class="eyebrow">{edition}</p><h1>{e(title)}</h1><p>{e(intro)}</p><nav class="season-tabs">{navigation}</nav></header><div id="lessons" class="course-head"><h2>{e(t["lessons"])}</h2><label><span class="sr-only">{e(t["search"])}</span><input id="course-search" type="search" placeholder="{e(t["placeholder"])}"></label></div>{groups}<p id="search-empty" hidden>{e(t["empty"])}</p><section id="radar" class="home-supplement"><details><summary>{notes_title} · {DATE}</summary><p>{e(t["radar_intro"])}</p>{recent_context(lang,pre)}</details></section><section id="about" class="home-supplement"><details><summary>{e(t["about"])}</summary><p>{e(t["about_body"])}</p><p>{e(t["note_body"])}</p><p><a href="{pre}{lang}/curriculum/index.html">{("查看原规划与发布进度" if lang=="zh" else "Original curriculum and publication progress")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与长期要求" if lang=="zh" else "Original brief and permanent requirements")}</a></p></details></section></main>'
+    content=f'<main id="main" class="visual-home"><header class="gallery-intro"><p class="eyebrow">{edition}</p><h1>{e(title)}</h1><p>{e(intro)}</p><nav class="season-tabs">{navigation}</nav></header><div id="lessons" class="course-head"><h2>{e(t["lessons"])}</h2><label><span class="sr-only">{e(t["search"])}</span><input id="course-search" type="search" placeholder="{e(t["placeholder"])}"></label></div>{groups}<p id="search-empty" hidden>{e(t["empty"])}</p><section id="radar" class="home-supplement"><details><summary>{notes_title} · {DATE}</summary><p>{e(t["radar_intro"])}</p>{recent_context(lang,pre,season_id=selected_season)}</details></section><section id="about" class="home-supplement"><details><summary>{e(t["about"])}</summary><p>{e(t["about_body"])}</p><p>{e(t["note_body"])}</p><p><a href="{pre}{lang}/curriculum/index.html">{("查看原规划与发布进度" if lang=="zh" else "Original curriculum and publication progress")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与长期要求" if lang=="zh" else "Original brief and permanent requirements")}</a></p></details></section></main>'
     alternate=f'{other}/seasons/{selected_season:02d}/index.html' if selected_season else f'{other}/index.html'
     return shell(lang,path,t['brand'],intro,content,alternate)
 
@@ -193,6 +201,8 @@ def lesson_page(l,lang):
     caption='核心内容请从图中阅读；详细解释与来源可在下方展开。图中价格与场景为教学示例。' if lang=='zh' else 'Read the core explanation inside the image. Supporting text and sources are below. Prices and scenes are teaching examples.'
     if l['id']=='24':
         caption=('图中展示监督学习的简化示例，不代表机器学习的全部范式。详解、来源与当下连接见下方。' if lang=='zh' else 'The poster illustrates supervised learning, one machine-learning approach. Explanation, sources and contemporary context are below.')
+    if int(l['id'])>=25:
+        caption=v['diagram']['caption']
     image=f'{pre}posters/{lang}/{l["id"]}.png'
     previous=next((x for x in LESSONS if int(x['id'])==int(l['id'])-1),None);following=next((x for x in LESSONS if int(x['id'])==int(l['id'])+1),None)
     nav=''.join(f'<a href="{pre}{lesson_path(x,lang)}"><span>{e(t[key])}</span><strong>{e(x[lang]["title"])}</strong></a>' for x,key in [(previous,'previous'),(following,'next')] if x)
@@ -202,6 +212,17 @@ def lesson_page(l,lang):
         output='Ana: USD 55.00\nBo: USD 12.00\nTOTAL: USD 67.00' if l['id']=='21' else 'First attempt: no response; outcome unknown to client\nRetry: HTTP 200, order-1\nOrders created: 1'
         demo_title='完整示例与已核对输出' if lang=='zh' else 'Complete example and checked output'
         body+=f'<section id="code" class="reading-section"><h2>{demo_title}</h2><pre><code>{e(output)}</code></pre><details><summary>{T[lang]["implementation"]}</summary><pre><code>{e(script.read_text())}</code></pre></details><p><a href="{REPO}/tree/main/examples/{folder.name}">{T[lang]["source"]}</a></p></section>'
+    if l['id']=='32':
+        label='打开完整交互示例' if lang=='zh' else 'Open the complete interactive example'
+        title='三角形怎样变成像素' if lang=='zh' else 'A triangle becomes pixels'
+        note=('四个状态、三个采样格；可逐步查看、暂停或使用键盘。减少动态效果开启时只提供手动步进。这里核对的是实现行为，尚未做独立用户研究。' if lang=='zh' else 'Four states and three sampled cells, with stepping, pause and keyboard controls. Reduced-motion mode keeps manual stepping. Implementation behavior has been checked; no independent user study has been completed.')
+        body+=f'<section id="code" class="reading-section"><h2>{label}</h2><p>{note}</p><p><a href="{pre}examples/pixel-viewer/index.html?lang={lang}">{title}</a> · <a href="{REPO}/tree/main/examples/pixel-viewer">{T[lang]["source"]}</a></p><details><summary>{label}</summary><iframe class="example-frame" src="{pre}examples/pixel-viewer/index.html?lang={lang}" title="{title}" loading="lazy" width="760" height="1120"></iframe></details></section>'
+    if l['id']=='36':
+        label='完整离线实现与核对结果' if lang=='zh' else 'Complete offline implementation and checked results'
+        note=('微型分类器仅作主题路由；权限、版本和删除状态在检索评分前单独检查，回答逐字摘录资料。没有大模型调用。每种语言的四个固定虚构案例均通过，包括无权限和无依据时拒答；这不是通用准确率。' if lang=='zh' else 'A tiny trained classifier routes topics. Permissions, versions and deletion state are checked separately before retrieval scoring; answers quote a source verbatim. There is no LLM call. Four fixed synthetic cases per language pass, including access-limited and unsupported refusals; this is not a general accuracy estimate.')
+        output=('我可以分享团队照片吗？\nphoto（主题路由，不授予权限）\n取得同意后才能分享。[KB-PHOTO-v2]\n客户解禁日期：没有有据可答的内容。\n未知主题：没有有据可答的内容。' if lang=='zh' else 'May I share a team photo?\nphoto (routing, not authorization)\nShare only after consent. [KB-PHOTO-v2]\nClient embargo date: No supported answer.\nUnknown topic: No supported answer.')
+        script=ROOT/'examples/source-assistant/assistant.py'
+        body+=f'<section id="code" class="reading-section"><h2>{label}</h2><p>{note}</p><pre><code>{e(output)}</code></pre><details><summary>{T[lang]["implementation"]}</summary><pre><code>{e(script.read_text())}</code></pre></details><p><a href="{REPO}/tree/main/examples/source-assistant">{T[lang]["source"]}</a></p></section>'
     if season['id']>1:
         context_title='基础知识与当下产业的连接' if lang=='zh' else 'Connecting the foundation to current industry'
         body+=f'<section class="reading-section" id="current-context"><h2>{context_title}</h2>{recent_context(lang,pre,l["id"])}</section>'
@@ -209,7 +230,7 @@ def lesson_page(l,lang):
     prerequisite_text=(f'<p class="metadata prerequisite-links">{T[lang]["prior"]}: {prerequisite_links}</p>' if prerequisite_links else '')
     lens=''
     if season['id']>1:
-        candidates=[n for n in RADAR['notes'] if l['id'] in n['lesson_ids']]
+        candidates=[n for n in context_for(l['id'])['notes'] if l['id'] in n['lesson_ids']]
         preferred={'15':'work-and-skills','16':'source-control','24':'reliability-benchmark'}.get(l['id'])
         n=next((n for n in candidates if n['id']==preferred),candidates[0])
         label='当下连接' if lang=='zh' else 'The contemporary connection'
@@ -234,6 +255,11 @@ def build(out):
     write(out,'index.html',home('en','index.html'))
     write(out,'404.html',shell('en','404.html',T['en']['title404'],'Page not found',f'<main id="main" class="not-found"><h1>{T["en"]["title404"]}</h1><a href="en/index.html">{T["en"]["back"]}</a></main>','zh/index.html'))
     shutil.copytree(ROOT/'site-assets',out/'assets',dirs_exist_ok=True)
+    demo=ROOT/'examples/pixel-viewer'
+    for name in ['index.html','style.css','app.js','model.mjs']:
+        target=out/'examples/pixel-viewer'/name
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(demo/name,target)
     for lang in ['en','zh']:
         shutil.copytree(ROOT/'visual-assets'/lang,out/'posters'/lang,dirs_exist_ok=True)
     write(out,'.nojekyll','')

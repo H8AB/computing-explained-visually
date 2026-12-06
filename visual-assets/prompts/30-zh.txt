@@ -1,0 +1,10 @@
+Use case: scientific-educational infographic-diagram. Finished1024x1536 portrait Simplified Chinese computer-science teaching poster. Large precise readable Chinese type in navy, white background, vivid blue/teal/gold, rich realistic educational illustrations: person using photo editor, mountain-lake photo enlarged to pixel mosaic, vector triangle with handles. Main content integrated art+labels, not dense prose or generic boxes.
+Exact title: “像素、坐标与交互状态”
+Subtitle: “图像保存采样，界面记住状态”
+Top visual comparison: “位图：颜色采样网格” above a photo zoomed to visible square pixels; “矢量：用坐标描述形状” above editable triangle with control vertices. Short note “放大采样，不会找回缺失细节”.
+Central coordinate visual: exactly4columns by4rows logical pixel grid. Top-leftorigin; column indices0,1,2,3 left-to-right above grid and rowindices0,1,2,3 top-to-bottom left ofgrid. x arrow RIGHT; y arrow DOWN. Only cell column2,row1 red. Exact callout “（列，行）=（2，1）”. From this cell callout to red sample with “RGB = (255, 0, 0)” and “不透明红色 · 8位通道”. Coordinates refer to logicalsamplegrid, not physical monitor dots.
+Next visual: a point moves from “(1, 1)” to “(2, 2)” labeled “向右1，向下1”. Do not use y-up axes.
+Below illustrated photo UI-statejourney: “空闲” → button event “打开照片” → “加载中” → “就绪”; separate branch from 加载中 to “出错”. Match state icons and text; loading not success. Caption “事件改变状态，渲染显示状态”. Note “逻辑坐标不一定等于物理像素”.
+Bottom bold takeaway: “分清图像数据、坐标规则和界面状态。”
+Small scope note: “简化示例 · RGB数值需要配合色彩空间理解”
+Readability, exact grid dimensions and highlighted position are critical. No fake metrics or citations. Rich precise graphics, no giant text blocks.

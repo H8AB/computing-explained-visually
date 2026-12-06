@@ -1,0 +1,10 @@
+Use case: scientific-educational infographic-diagram. Finished1024x1536 portrait Simplified Chinese public computer-science teachingposter. Rich polished editorial illustration, cleanwhite, large readable navy Chinese labels, blue/teal/gold. Person using photoeditor, diagrams with clear semantic arrows. Integrated imageandtext, not article, no logos/citations/tinytext.
+Title verbatim: “一张图和一个界面如何形成”
+Subtitle: “几何变成采样，事件变成可见状态”
+Top mechanism3D trianglemodel→cameraviewplane→pixelimage. Stages “变换”→“投影”→“栅格化”→“显示”. Concise sublabels “放置对象”“三维映到二维”“确定采样覆盖与颜色”“呈现图像”. A separate2D localtranslation example onevertex “(1,1) → (2,2)” labeled“向右1、向下1；y向下增大”. Clearly distinguish2Dtranslationfrom3Dprojection.
+Middle two parallel panels: LEFT“栅格化”, triangle with coveredpixelgrid and “几何 → 被覆盖的采样”; RIGHT“光线追踪”, camera rays throughimageplane towardobjects, intersection andreflectlight, label“采样光线 → 相交与光照”. They are alternative/combinable routes topixelcolors, NOT sequential steps. Caption“真实渲染器可组合技术，采样与近似会影响结果”. Do not claim perfect lighting orone sample alwayssufficient.
+Bottom photoeditor eventjourney“点击”→“事件排队”→“处理函数更新状态”→“浏览器渲染”→“可见裁剪预览”. Smallblockedqueue with note“耗时处理会推迟输入响应和绘制”. No inventedtimings, no claim everyevent immediately paints.
+Informationencoding miniature: distinctsymbols AND text “已保存”with checkmarkcircle and“失败”withwarningtriangle. Label“位置、形状与文字共同传意，不只靠颜色”. Show viewer understandsphotoeditor result.
+Bottom takeaway:“像素算得对，反馈也要让人看得懂。”
+Smallscope note:“渲染与事件循环的机制示意，并非完整GPU或浏览器流水线”
+Readability and causalmeaning are critical; diagrammaticillustrations carry coreteaching.

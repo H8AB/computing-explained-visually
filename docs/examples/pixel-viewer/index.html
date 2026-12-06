@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A triangle becomes pixels · 三角形怎样变成像素</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow" id="eyebrow">Complete demonstration · 完整示例</p>
+  <label class="language-label">Language / 语言 <select id="language"><option value="en">English</option><option value="zh">中文</option></select></label>
+  <h1 id="title">A triangle becomes pixels / 三角形怎样变成像素</h1>
+  <p id="intro">Four explicit states. No autoplay. / 四个明确状态，不自动播放。</p></header>
+  <div class="illustration"><svg id="scene" viewBox="-0.8 -0.8 7.6 7.6" role="img" aria-labelledby="scene-title scene-description"><title id="scene-title">Original triangle / 原始三角形</title><desc id="scene-description">A(1,1), B(3,1), C(1,3). x rightwards, y downwards. / x 向右、y 向下。</desc><path d="M1 1L3 1L1 3Z" fill="#2554d9"/></svg></div>
+  <div class="controls" id="controls" hidden>
+    <button id="back" type="button">Back</button><button id="next" type="button">Next</button>
+    <button id="reset" type="button">Reset</button><button id="play" type="button">Play</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true">State 1 / 状态 1</p>
+  <p id="state-text">A(1,1), B(3,1), C(1,3).</p>
+  <p id="motion-note"></p>
+  <details open><summary id="text-title">Text alternative · 文字替代</summary>
+    <ol id="text-alternative">
+      <li>Original / 原始：A(1,1), B(3,1), C(1,3).</li>
+      <li>Move (+1,+1) / 平移：A(2,2), B(4,2), C(2,4).</li>
+      <li>Sample / 采样：cell center (column+0.5,row+0.5); x≥2, y≥2, x+y≤6.</li>
+      <li>Three filled cells / 三个填充格：(2,2), (3,2), (2,3).</li>
+    </ol>
+  </details>
+  <p id="boundary">Simplified center sampling includes the diagonal boundary. Real renderers have other edge and antialiasing rules. / 简化中心采样包含对角边界，实际渲染器还有其他边界与抗锯齿规则。</p>
+  <noscript><p>JavaScript is off. All four states are described above. / JavaScript 已关闭，四个状态的完整文字说明仍可阅读。</p></noscript>
+</main>
+</body></html>

@@ -7,6 +7,9 @@ planning, creating, editing, or publishing another season.
 - Preserve the original mission: accessible, systematic computer-science and
   technology education, progressing from intuition to mechanisms, implementation,
   system tradeoffs, and evidence-based frontier/industry judgment.
+- PERMANENT DEPTH REQUIREMENT: information must be substantial. Accessibility
+  must not erase essential mechanisms, assumptions, causal steps, terminology,
+  exceptions or tradeoffs. Layer explanations rather than oversimplifying them.
 - Follow the accepted 12-direction, six-depth, 72-unit curriculum. Map every new
   lesson to an existing unit and satisfy its prerequisites. Do not invent a new
   course structure to replace the accepted plan.

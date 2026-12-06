@@ -1,0 +1,13 @@
+Use case: scientific-educational infographic-diagram. Finished1024x1536 portrait English educationalposter, integrated readable navytextandrich illustrations, whitebackgroundblue/teal/gold. Public computer-science course, accessible interactiveexplainer. No densearticleor genericbox-onlydiagram, no fake usertestresults, no logos.
+Exacttitle:"Making an accessible interactive explanation"
+Subtitle:"One explicit state drives the picture, controls and text."
+Show a clean laptop containing a triangle-to-pixels stepper with native-looking buttons "Back", "Next", "Reset", "Play / Pause". Under the screen, a keyboard Tab→Enter demonstrating nativebuttons. Main diagram uses a6×6 logicalgrid, top-leftorigin,xRIGHT,yDOWN, unit1. Four orderedstates, clearly numbered0,1,2,3 as actualstateindices:
+"0 Original" trianglevertices "(1,1), (3,1), (1,3)".
+"1 Translate" trianglevertices "(2,2), (4,2), (2,4)" and label "+1 right, +1 down".
+"2 Sample" translatedtriangle on6×6gridwith center samples; concise formula "Keep centers inside or on the boundary". Highlight exactly3filledcells (column,row)=(2,2),(3,2),(2,3). Theircenters are (2.5,2.5),(3.5,2.5),(2.5,3.5). Do not fillanyothercells. Use no extra numericgridticklabelsifspace tight.
+"3 Show result" display onlythose3highlightedcells in anL, twoadjacent on row2 (columns2,3), onebelow atrow3column2; textlist "Cells: (2,2), (3,2), (2,3)". Literaltext may carry exactresultif diagram is small.
+Mechanism: one central visible statevalue "step = 2" fans out via arrows to "SVG picture", "Button states", "Text description". Explain with concise labels "Event → update state → render". SVGshowsretained shapes; Canvas paints pixels; neitherautomaticallyprovidesaccessiblemeaning.
+Bottomthree visualcards: "Keyboard + visible focus"; "No autoplay; pause available"; "Reduced motion: manual steps". Textalternativepanel lists coordinates/cells besideimage. Smallreviewcard "Check controls, states and text" / "Then test tasks with real users"; do NOT claim such a studyalreadyoccurred.
+Takeaway:"A usable explanation gives people control—and an equivalent way to understand."
+Footnote:"Teaching sampler includes boundary centers; not a universal rasterization rule."
+Highprecision coordinates, cellorientation, directionsandstate indices. Concisetextandillustrationprimary.

@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.0 — 2026-12-06
+
+- Added season 03, lessons 25–36: 12 original-plan units and 24 new bilingual GPT posters.
+- Connected photos to hardware, operating systems, graphics, interaction, generative
+  models, search and continuously governed data. All original prerequisites retained.
+- Added a complete keyboard-operable triangle/pixel stepper, with pause, text
+  alternatives, bilingual state and reduced-motion behavior.
+- Added a complete offline trained-router/retrieval assistant with source quotations,
+  request-time permission/version/deletion filters and fixed bilingual failure cases.
+- Added six dated first-party industry/AI/accessibility evidence notes, separately
+  identifying course inference, release stage and limits.
+- Made contemporary notes resolve per season, preserving earlier evidence archives.
+- Retained the new all-season requirement for substantial information and layered
+  explanations that preserve mechanisms, assumptions, exceptions and tradeoffs.
+
 ## v0.2.0 — 2026-12-06
 
 - Published season02, lessons13–24:12 original-plan units and24 new bilingual GPT posters.

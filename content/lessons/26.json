@@ -1,0 +1,321 @@
+{
+  "id": "26",
+  "unit_id": "T04-L2",
+  "slug": "how-an-instruction-executes",
+  "track": "T04",
+  "level": "L2",
+  "prerequisites": [
+    "25",
+    "05"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 15,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MIT6.004 — Building the Beta",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/",
+      "supports": "Processor datapath and control implement instructions.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "MIT6.004 — Caches and the Memory Hierarchy",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/",
+      "supports": "Cache hierarchy and locality explain hits and misses.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "MIT6.004 — Pipelining the Beta",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/",
+      "supports": "Pipelined instruction overlap requires handling dependencies and hazards.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "MIT6.004 — Parallel Processing",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/",
+      "supports": "Parallel execution opportunities depend on workload structure and costs.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "一条指令怎样执行",
+    "dek": "跟踪40变成42，再看重叠执行、数据复用与并行怎样影响整体。",
+    "scenario": "照片编辑器把一个教学亮度值增加二。先跟踪寄存器变化，再退后一步，理解大量同类操作如何共享指令和数据。",
+    "sections": [
+      {
+        "heading": "沿一条指令跟踪一个值",
+        "paragraphs": [
+          "设一个教学照片操作已经把亮度值装入寄存器R1，初始R1=40。教学指令ADD R1, 2请求做加法，结束后R1=42。这种写法为讲解而设，不是特定处理器的机器码。读取照片文件、解码、装入原值和显示结果都是另外的工作；这里把一个小步骤放大，避免把用户动作直接等同于一条指令。",
+          "取指时，程序计数器帮助定位下一条指令；译码识别操作和操作数；执行使用相应电路；写回使结果进入架构可见的状态。这些是逻辑职责，不保证恰好三个时钟周期。真实处理器可能细分、重叠或在内部拆解这些职责，指令位宽、溢出和寻址规则也取决于具体指令集。"
+        ]
+      },
+      {
+        "heading": "流水线重叠工作，但不能忽略依赖",
+        "paragraphs": [
+          "流水线可以在前一条指令译码或执行时，开始取后面的指令。图中错开的条带表示不同指令占据不同阶段。这有机会提高长串任务的完成速率，即吞吐量，却不一定让单条指令更早结束。单个任务的延迟与许多任务的吞吐是不同指标，不能把两者混成一个“快”。",
+          "如果后一条指令依赖前一条尚未产生的结果，硬件必须保持这个依赖；分支会改变下一条指令，缺少内存数据也可能导致等待。实际设计会使用停顿、转发、推测等办法处理这些情况。本图没有断言流水线总是满载，也不意味着所有CPU使用相同阶段和相同时长。"
+        ]
+      },
+      {
+        "heading": "缓存利用时间与空间上的重复",
+        "paragraphs": [
+          "缓存保存一部分数据或指令的较小、较近副本。命中时可以从缓存取得所需项；未命中时，需要从下层取得，常见来源是主内存。真实机器常有多级缓存，修改过的副本还涉及一致与写回策略。“近”描述访问层次，不能从画面的物理距离推算延迟。",
+          "时间局部性指近期访问的内容可能再次使用，空间局部性指相邻地址可能一起被访问。照片滤镜常重复读取邻近像素，所以布局和遍历顺序会影响数据复用；对大集合做随机访问则可能很不一样。缓存更大不等于可以永久存更多照片，缓存未命中也不自动等于从磁盘读取。"
+        ]
+      },
+      {
+        "heading": "并行运算需要合适的问题",
+        "paragraphs": [
+          "CPU支持灵活的指令控制，GPU把大量资源组织为适合许多相近执行模式的工作。对相互独立的像素块应用同一种亮度规则，是数据并行的一个直观例子。图中工位数量不是实测核心数或线程数，也不能理解为所有像素必定在完全相同的时刻完成。",
+          "数据要先处于执行位置，结果还可能需要传输或同步。任务太小时，启动开销可能占主要部分；分支差异和依赖链也会降低并行利用率。CPU内部同样能并行，GPU也需要控制机制。两者的区别是设计上的倾向，不能简化成“CPU只思考、GPU只重复”，更不能推出GPU适合一切工作。"
+        ]
+      },
+      {
+        "heading": "先解释瓶颈，再报告提速",
+        "paragraphs": [
+          "两个程序可能完成同一可见编辑，却采用不同访问顺序、搬运不同数量的数据，或者组织不同的并行工作。因此时钟频率和峰值运算量都不能单独决定完成时间。可信比较需要固定输入、输出质量、软件、硬件、预热条件和计时边界，再报告实际测量结果。",
+          "AI推理把模型权重、激活值、专用运算和批量任务加入同一幅系统图。当运算本身变快，原先不显眼的内存或传输限制可能成为主要瓶颈。本课把一条指令的状态变化连接到数据搬运与工作负载，具体加速器产品、厂商性能主张则放在有日期的证据卡中，避免推成普遍排名。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "把一条指令放回整个工作负载",
+      "nodes": [
+        {
+          "label": "取指",
+          "detail": "程序计数器定位指令"
+        },
+        {
+          "label": "译码",
+          "detail": "识别加法、R1与常数2"
+        },
+        {
+          "label": "执行与写回",
+          "detail": "R1从40变成42"
+        },
+        {
+          "label": "缓存与流水线",
+          "detail": "复用数据、重叠合适工作"
+        },
+        {
+          "label": "并行硬件",
+          "detail": "组织大量适合的操作"
+        }
+      ],
+      "caption": "教学指令写法与简化阶段。流水线和资源示意不提供实测时长。",
+      "alt": "教学指令ADD R1,2经过取指译码执行，使R1从40变成42；下方展示缓存命中与未命中、局部性、流水线重叠及CPU/GPU设计倾向。"
+    },
+    "walkthrough": [
+      {
+        "title": "操作前",
+        "text": "R1保存40，下一条教学指令为ADD R1,2。"
+      },
+      {
+        "title": "选取操作数",
+        "text": "译码选出加法、寄存器R1与立即数2。"
+      },
+      {
+        "title": "操作后",
+        "text": "运算得到42，写回更新R1；后续显示与保存是其他工作。"
+      },
+      {
+        "title": "扩大到整张图",
+        "text": "许多像素可以复用邻近数据或并行处理，但受到依赖与传输限制。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "三阶段图意味着每条指令都用三个时钟周期。",
+        "correction": "阶段是概念划分，实际实现与指令时长不同。"
+      },
+      {
+        "claim": "使用GPU必定让照片任务更快。",
+        "correction": "数据传输、启动成本、内存访问与依赖都可能主导结果。"
+      }
+    ],
+    "industry": {
+      "title": "性能属于完整路径",
+      "body": "图像处理与AI系统团队要一起检查执行、复用、数据传输和输出等价性。可比条件比部件宣传语更能支撑判断。"
+    },
+    "ai": {
+      "title": "AI让数据搬运更加显眼",
+      "body": "大模型权重与激活值增加容量和带宽压力。当下连接补充带日期的系统发展，不宣称未经核验的提速。"
+    },
+    "takeaways": [
+      "指令走查应说明操作前后哪些状态改变。",
+      "流水线改善重叠，缓存利用局部性，但不会消除依赖。",
+      "并行硬件需要足够合适的独立工作及可取得的数据。"
+    ],
+    "glossary": [
+      {
+        "term": "程序计数器",
+        "definition": "指示后续指令位置的架构状态。"
+      },
+      {
+        "term": "写回",
+        "definition": "把计算结果更新到规定寄存器或其他目的地。"
+      },
+      {
+        "term": "流水线",
+        "definition": "让不同工作项的阶段相互重叠的组织方式。"
+      },
+      {
+        "term": "缓存命中",
+        "definition": "在当前检查的缓存中找到所请求项。"
+      },
+      {
+        "term": "局部性",
+        "definition": "近期或相邻数据被复用的性质。"
+      },
+      {
+        "term": "数据并行",
+        "definition": "对多个数据元素执行相关操作。"
+      }
+    ]
+  },
+  "en": {
+    "title": "How an instruction executes",
+    "dek": "Trace 40 → 42, then see how overlap, reuse and parallelism change the whole workload.",
+    "scenario": "A photo editor increases a small teaching brightness value by two. Follow its register change, then step back to examine what happens when many such operations share instructions and data.",
+    "sections": [
+      {
+        "heading": "Follow a value through one instruction",
+        "paragraphs": [
+          "Imagine a toy photo operation in which a brightness value has already been loaded into register R1. Initially R1 = 40. The teaching instruction ADD R1, 2 requests an addition that leaves R1 = 42. This notation is invented for the explanation, not an encoding from a particular processor. File decoding, loading the original value and displaying the result are separate work.",
+          "Fetching uses the program counter to locate the next instruction. Decoding identifies its operation and operands. Execution uses suitable circuitry, and write-back makes the result visible in architectural state. These are logical responsibilities, not a promise of exactly three clocks: a real implementation can split, overlap or internally decompose them. Instruction width, overflow and addressing rules belong to its instruction-set specification."
+        ]
+      },
+      {
+        "heading": "Pipelines overlap work, not dependencies",
+        "paragraphs": [
+          "A pipeline can fetch a later instruction while an earlier one is being decoded or executed. The staggered strips in the poster show different instructions occupying different stages. This can improve the rate at which a long sequence completes, even when a single instruction does not finish sooner. Latency of one item and throughput of many items are different quantities.",
+          "Overlap has limits. If a later instruction needs the value the earlier instruction has not yet produced, the hardware must preserve the required dependency. Branches change which instruction comes next, and a missing memory value can cause waiting. Stalls, forwarding and speculation are among real implementation techniques; the schematic does not claim every pipeline stays full or all processors use the same stages."
+        ]
+      },
+      {
+        "heading": "Caches exploit reuse in space and time",
+        "paragraphs": [
+          "A cache stores a smaller, nearby copy of some data or instructions. A hit finds the needed item there; a miss requires obtaining it from a lower level, often main memory. Multiple cache levels are common. “Nearby” describes the access hierarchy rather than a shelf distance that can be read as a timing measurement. Managing changed copies is another part of a real design.",
+          "Temporal locality means recently used items may be used again. Spatial locality means nearby addresses may be accessed together. A photo filter often revisits neighboring pixels, so layout and traversal order can affect reuse. A large collection accessed unpredictably may behave differently. More cache is not equivalent to more capacity for all open files, and a cache miss is not automatically a disk read."
+        ]
+      },
+      {
+        "heading": "Parallel operations need a suitable problem",
+        "paragraphs": [
+          "A CPU supports flexible instruction control; a GPU organizes substantial resources for many operations with related execution patterns. Applying the same brightness rule to many independent pixel tiles illustrates useful data parallelism. The picture uses worker metaphors, not a literal count of cores, threads or an assurance that all tiles finish simultaneously.",
+          "The data must be available where the work runs, and results may need transfer or synchronization. Very small jobs can be dominated by setup overhead; irregular control flow or dependency chains can reduce useful parallelism. CPUs also execute operations in parallel internally, and GPUs also have control mechanisms. Their differences are design tendencies, not a rule that one only thinks and the other only repeats."
+        ]
+      },
+      {
+        "heading": "Explain a bottleneck before quoting a speedup",
+        "paragraphs": [
+          "Two programs can perform the same visible edit yet access data in a different order, move different amounts of memory or use different parallel work. Consequently neither clock frequency nor a peak arithmetic figure alone specifies completion time. A trustworthy comparison fixes inputs, output quality, software, hardware, warm-up and the measured boundary before reporting a result.",
+          "AI inference adds large weight and activation data, specialized arithmetic and batches of work to the same picture. Reduced arithmetic time can expose a memory or transfer bottleneck. The lesson therefore connects an instruction trace to data movement and workload structure, while leaving changing accelerator products and vendor claims in dated evidence notes rather than implying a universal CPU/GPU ranking."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "One instruction within a larger workload",
+      "nodes": [
+        {
+          "label": "Fetch",
+          "detail": "Locate the instruction using the PC"
+        },
+        {
+          "label": "Decode",
+          "detail": "Recognize add, register R1 and constant 2"
+        },
+        {
+          "label": "Execute and write back",
+          "detail": "R1 changes from 40 to 42"
+        },
+        {
+          "label": "Cache and pipeline",
+          "detail": "Reuse data; overlap independent work"
+        },
+        {
+          "label": "Parallel hardware",
+          "detail": "Organize many suitable operations"
+        }
+      ],
+      "caption": "Toy instruction notation and simplified stages. Pipeline and resource illustrations provide no measured timing.",
+      "alt": "A toy ADD R1, 2 changes R1 from 40 to 42 through fetch, decode and execution; lower panels show cache hit/miss, locality, staggered pipeline work and CPU/GPU design tendencies."
+    },
+    "walkthrough": [
+      {
+        "title": "Before",
+        "text": "R1 contains 40. The next teaching instruction is ADD R1, 2."
+      },
+      {
+        "title": "Select operands",
+        "text": "Decode selects the add operation, R1 and immediate constant 2."
+      },
+      {
+        "title": "After",
+        "text": "Execution computes 42 and write-back updates R1. Later display and saving are separate."
+      },
+      {
+        "title": "Scale up",
+        "text": "Many pixels may reuse nearby data or run in parallel; dependencies and transfers constrain this opportunity."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A three-stage drawing means every instruction takes three clocks.",
+        "correction": "Stages are conceptual; real implementations and instruction timings differ."
+      },
+      {
+        "claim": "A GPU always makes a photo task faster.",
+        "correction": "Transfer, launch cost, memory access and dependencies can dominate."
+      }
+    ],
+    "industry": {
+      "title": "Performance is a property of the whole path",
+      "body": "Image-processing and AI-system teams investigate execution, reuse, data transfers and output equivalence together. Comparable conditions matter more than a component slogan."
+    },
+    "ai": {
+      "title": "AI makes movement visible",
+      "body": "Large-model weights and activations place pressure on memory capacity and bandwidth. Dated contemporary notes connect this foundation to system developments without asserting unverified speedups."
+    },
+    "takeaways": [
+      "The instruction trace must show the state before and after.",
+      "Pipelines improve overlap; caches exploit locality; neither removes dependencies.",
+      "Parallel hardware helps workloads that supply useful independent work and data."
+    ],
+    "glossary": [
+      {
+        "term": "Program counter",
+        "definition": "Architectural state indicating the instruction location to follow."
+      },
+      {
+        "term": "Write-back",
+        "definition": "Making a computed result visible in a register or other specified destination."
+      },
+      {
+        "term": "Pipeline",
+        "definition": "An organization overlapping stages of different work items."
+      },
+      {
+        "term": "Cache hit",
+        "definition": "Finding the requested item in the cache being checked."
+      },
+      {
+        "term": "Locality",
+        "definition": "Reuse of recently accessed or nearby data."
+      },
+      {
+        "term": "Data parallelism",
+        "definition": "Applying related operations to multiple data elements."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "memory-hierarchy"
+  ]
+}

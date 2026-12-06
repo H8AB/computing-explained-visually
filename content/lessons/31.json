@@ -1,0 +1,311 @@
+{
+  "id": "31",
+  "unit_id": "T11-L2",
+  "slug": "how-images-and-interfaces-form",
+  "track": "T11",
+  "level": "L2",
+  "prerequisites": [
+    "30"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 16,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MDN — WebGL model view projection",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_model_view_projection",
+      "supports": "Model, view and projection transformations map scene geometry toward screen space; projection and later rasterization are distinct steps.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "MDN — Pixel manipulation with canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Pixel_manipulation_with_canvas",
+      "supports": "Pixel samples, smoothing and direct sample manipulation help distinguish geometry from a sampled image.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "NVIDIA — Ray Tracing",
+      "url": "https://developer.nvidia.com/discover/ray-tracing",
+      "supports": "Camera rays, intersections, material and lighting computations explain the ray-tracing route to pixel color; this does not assert perfect rendering.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "MDN — JavaScript execution model",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+      "supports": "Jobs run to completion in an agent; queues and host scheduling explain why long work can delay other activity.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "W3C WAI — Understanding Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "supports": "The visible outcome also needs meaningful status communication, including nonvisual notification when appropriate.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "How an image and an interface are formed",
+    "dek": "Follow geometry toward pixels, then follow an input event toward a visible and understandable result.",
+    "scenario": "A crop outline moves over a photograph. Rendering must place its geometry correctly, while the interface must respond to an action and explain the result. A three-dimensional scene has additional projection and lighting steps; the two cases share ideas without being the same pipeline.",
+    "sections": [
+      {
+        "heading": "Transform geometry before asking which samples to color",
+        "paragraphs": [
+          "Geometry names positions and relationships. A transformation can translate, rotate or scale an object, and these operations generally depend on order. Rotating a shape and then moving it is not usually equivalent to moving it and then rotating about the same origin. Our separate 2D example adds (1, 1) to a point at (1, 1), giving (2, 2) in a rightward-x, downward-y system. No new image detail is created by that movement.",
+          "A 3D renderer also relates objects to a camera and projects them toward an image plane. In a simplified pinhole model with a point in front of the camera, screen coordinates are proportional to fX/Z and fY/Z, where f describes a focal scale. Increasing depth Z makes an otherwise equal object appear smaller. Real pipelines choose conventions, clipping and viewport mappings; the formula is intuition under stated assumptions, not a universal browser recipe. Ordinary 2D crop controls need not pass through a 3D camera at all."
+        ]
+      },
+      {
+        "heading": "Rasterization turns projected geometry into sample contributions",
+        "paragraphs": [
+          "After geometry is mapped into screen space, rasterization determines sample coverage. Consider the translated triangle with vertices (2, 2), (4, 2), (2, 4). On a 6-by-6 unit-cell grid, sample each cell at its center (x+0.5, y+0.5). In our teaching rule, include a center when x_center≥2, y_center≥2 and x_center+y_center≤6. The filled cell indices are (2, 2), (3, 2), (2, 3). The latter two centers are exactly on the diagonal boundary and are included deliberately.",
+          "This is a teaching sampler, not the edge convention of every hardware rasterizer. Production systems need consistent shared-edge rules, depth handling, interpolation and shading. Multisampling or other antialiasing changes how coverage is estimated. A shape crossing a pixel does not necessarily mean that the whole pixel receives the shape’s unmodified color. Coverage and the later color calculation are connected but different decisions."
+        ]
+      },
+      {
+        "heading": "Ray tracing takes another route to color",
+        "paragraphs": [
+          "A ray-tracing view starts with rays associated with image samples, tests which scene geometry they intersect, and estimates material and lighting contributions. Secondary rays may help estimate reflection, shadows or indirect light. Acceleration structures reduce the number of geometric tests; many samples and denoising may be needed. One camera ray touching an object does not produce a universally correct final color.",
+          "Rasterization and ray tracing are not mandatory consecutive stages of one pipeline. Renderers can use either approach for particular work or combine them, such as rasterizing visibility and tracing selected lighting effects. The choice involves scene structure, latency, image noise, memory and computation. Generative image creation is different again: it can synthesize plausible pixels without simulating the depicted geometry or physical lighting process."
+        ]
+      },
+      {
+        "heading": "The event loop connects actions to updated views",
+        "paragraphs": [
+          "In the simplified interface path, a click leads to a queued event, a handler updates application state, and the browser later has an opportunity to render the changed view. Within a JavaScript execution thread, a task normally runs to completion before another queued task. Here the execution context is not an AI agent. A long handler can therefore delay another input and a visible paint, even if the graphics calculations themselves are simple. A timer delay is not a guarantee of immediate execution.",
+          "Rendering opportunities depend on the host and workload; not every individual state change becomes a distinct displayed frame. Several updates can be combined before paint. Dividing work into suitable pieces or moving appropriate computation to a worker can help responsiveness, but coordination and data transfer also cost work. The application should retain a coherent state rather than rely on an animation frame as the only record of a user action."
+        ]
+      },
+      {
+        "heading": "Information encoding is part of correctness for people",
+        "paragraphs": [
+          "A displayed mark has both a computed position and an interpreted meaning. Shape, position, grouping and text guide attention; overloaded decoration or too many competing signals add cognitive burden. In a photo editor, a check symbol and Saved text distinguish success from a warning triangle and Failed text without requiring color discrimination. The same principle helps charts: a numerical difference should not be exaggerated by an unexplained scale or hidden baseline.",
+          "A team can compute every pixel correctly yet still leave users unable to tell whether their edit was saved. Conversely, a friendly message can conceal an incorrect transform or storage failure. Current AI-assisted graphics and interface tools make both questions relevant: verify the rendering and data, then evaluate what a person can perceive, operate and infer. The course separates these implementation checks from unperformed user-study claims."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "From geometry and events to a meaningful view",
+      "nodes": [
+        {
+          "label": "Transform and project",
+          "detail": "Place geometry and map 3D toward 2D when needed"
+        },
+        {
+          "label": "Compute samples",
+          "detail": "Rasterization or ray-based calculations contribute colors"
+        },
+        {
+          "label": "Handle events",
+          "detail": "Queued work updates application state"
+        },
+        {
+          "label": "Render and explain",
+          "detail": "Present the state with meaningful visual and text cues"
+        }
+      ],
+      "caption": "Rendering methods can be alternatives or combined. The event path is a conceptual host-scheduling view, not one paint per event.",
+      "alt": "A transformed 3D triangle is projected and sampled, with rasterization compared to camera-ray intersections. A click is queued, updates state and eventually becomes a visible crop preview with meaningful feedback."
+    },
+    "walkthrough": [
+      {
+        "title": "Move the geometry",
+        "text": "Translate the 2D triangle by one unit right and down, giving vertices (2, 2), (4, 2), (2, 4)."
+      },
+      {
+        "title": "Evaluate centers",
+        "text": "For the teaching inclusion rule, the eligible centers are (2.5, 2.5), (3.5, 2.5), (2.5, 3.5)."
+      },
+      {
+        "title": "Produce a result",
+        "text": "Fill cells (2, 2), (3, 2), (2, 3). Real renderers have additional coverage, shading and edge conventions."
+      },
+      {
+        "title": "Show it after an event",
+        "text": "A handler changes state; a later rendering opportunity presents the result. Long work can delay the visible response."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Every 3D image must be rasterized and then ray traced.",
+        "correction": "They are different routes to some rendering computations and can be used separately or together."
+      },
+      {
+        "claim": "A completed event handler guarantees that its intermediate screen state has been painted.",
+        "correction": "The host decides rendering opportunities; multiple updates can be combined before presentation."
+      }
+    ],
+    "industry": {
+      "title": "Responsiveness spans graphics and scheduling",
+      "body": "Photo editors, games, CAD and browser dashboards balance geometric precision, sampling cost and input response. The bottleneck may be CPU scheduling, memory movement or user interpretation rather than a single GPU number."
+    },
+    "ai": {
+      "title": "Generated pixels are another production route",
+      "body": "An AI image can be useful without being the output of a scene simulator. Distinguish plausible appearance from geometric or physical verification, and inspect generated interface behavior as well as its screenshot."
+    },
+    "takeaways": [
+      "Transformations, projection, coverage and color calculation have different jobs.",
+      "Ray tracing and rasterization are alternatives or combinations, with sampling and cost tradeoffs.",
+      "An event changes state before a host presents it; meaningful feedback is part of the usable result."
+    ],
+    "glossary": [
+      {
+        "term": "Projection",
+        "definition": "A mapping from scene coordinates toward an image plane under a camera model."
+      },
+      {
+        "term": "Rasterization",
+        "definition": "Determining sample coverage from geometry mapped to screen space."
+      },
+      {
+        "term": "Ray tracing",
+        "definition": "Estimating image contributions using rays, intersections and lighting computations."
+      },
+      {
+        "term": "Event loop",
+        "definition": "Host coordination of queued work and execution opportunities."
+      },
+      {
+        "term": "Information encoding",
+        "definition": "Mapping meaning to visual or other perceptible signals."
+      }
+    ]
+  },
+  "zh": {
+    "title": "一张图和一个界面如何形成",
+    "dek": "先跟踪几何怎样变成像素，再跟踪输入事件怎样变成可见、可理解的结果。",
+    "scenario": "裁剪框在照片上移动，既要把几何位置算对，也要响应操作并说明结果。三维场景还增加了投影与光照步骤；两者共享一些思想，却不是完全相同的流水线。",
+    "sections": [
+      {
+        "heading": "先变换几何，再判断给哪些采样着色",
+        "paragraphs": [
+          "几何描述位置和关系。变换可以平移、旋转或缩放对象，而且顺序通常会影响结果：先旋转再移动，一般不等同于先移动再绕同一个原点旋转。独立的二维示例把一点的两个坐标各加一，让一点从一、一变成二、二；本例横轴向右、纵轴向下，因此是向右一、向下一。这只是位置变化，并没有创造新的图像细节。",
+          "三维渲染还需要描述对象与相机的关系，并把几何投向图像平面。在简化针孔模型中，位于相机前方的一点，其屏幕位置与 fX/Z 和 fY/Z 成比例；f 是焦距尺度，深度 Z 增大时，同样大小的对象显得更小。真实流水线还要处理坐标约定、裁剪与视口映射。这是有假设的直觉说明，不是所有浏览器都能直接套用的公式；普通二维裁剪控件也未必经过三维相机。"
+        ]
+      },
+      {
+        "heading": "栅格化把投影几何变成采样贡献",
+        "paragraphs": [
+          "几何映到屏幕空间后，栅格化判断采样覆盖。考虑顶点为二、二，四、二，二、四的三角形，在六乘六的单位网格里取每格中心作为采样。教学规则是：中心横纵坐标都不小于二，且两者之和不超过六，就填充。得到的格子索引为二、二，三、二，二、三；对应中心二点五、二点五，三点五、二点五，二点五、三点五。后两个中心恰在斜边上，本例明确把它们包括进去。",
+          "这不是所有硬件栅格化器的通用边缘约定。真实系统还要让相邻三角形共享边时有一致规则，并处理深度、插值与着色。多重采样等抗锯齿方式会改变覆盖估计。一个形状穿过格子，并不意味着整格一定使用形状未经修改的纯色。覆盖判断与最后颜色计算有关联，却是不同的决定，不能只画一个涂色网格就把它们当成已经完全解释。"
+        ]
+      },
+      {
+        "heading": "光线追踪走另一条颜色计算路线",
+        "paragraphs": [
+          "光线追踪从与图像采样相关联的光线出发，计算它们与场景几何的相交，并估计材质和光照贡献。次级光线可以帮助估计反射、阴影和间接光。加速结构降低几何相交测试数量，较好的结果可能仍需要许多采样或降噪。一条相机光线碰到对象，并不自动产生普遍准确的最终颜色。",
+          "栅格化和光线追踪并不是每张图都必须依次完成的两个步骤。渲染器可为具体工作选择不同路线，也可组合使用，例如用栅格化处理可见性，再追踪部分光照效果。选择涉及场景结构、延迟、噪声、内存和计算成本。生成式生图又是另一种过程：它能合成可信的画面，却未必模拟画面里对象的真实几何和物理光照。"
+        ]
+      },
+      {
+        "heading": "事件循环把操作连接到更新后的视图",
+        "paragraphs": [
+          "简化界面路径是：点击带来排队事件，处理函数更新应用状态，浏览器以后获得渲染机会时再呈现变化。同一个执行代理中的 JavaScript 工作通常运行至完成，才执行后面的排队工作。因此长处理函数即使没有复杂图形计算，也可能推迟下一次输入与可见绘制。给定一个定时器延迟，并不保证时间一到就立刻执行。",
+          "是否获得绘制机会取决于宿主和负载，不是每次状态变化都对应一帧显示；多次修改可能在绘制前合并。适当拆分工作，或者把合适的计算交给工作线程，有助于响应，但协调与传数据也有代价。应用应该保留一致的明确状态，不能把某个动画帧当成用户操作的唯一记录，否则卡顿或暂停后就可能失去可解释的过程。"
+        ]
+      },
+      {
+        "heading": "信息编码也是对人正确的一部分",
+        "paragraphs": [
+          "显示出来的标记既有计算位置，也有被人理解的含义。位置、形状、分组和文字帮助分配注意力；装饰过载或太多竞争信号增加认知负担。照片编辑器用勾号加“已保存”，用警告三角形加“失败”，就不必要求人仅凭颜色判断。图表也类似：数值差异不应该被没有说明的尺度或隐去的基线夸大。",
+          "一个团队可以把像素全部算对，却仍让使用者不知道编辑是否已经保存；反过来，友好提示也可能掩盖错误变换或存储失败。当前 AI 辅助图形与界面工具让两类问题都值得关注：先核实计算与资料，再评价人能否感知、操作并正确推断结果。课程会把这些实现检查与尚未进行的真实用户研究分开，不能用程序没报错代替人的理解证据。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "几何与事件走向有意义的视图",
+      "nodes": [
+        {
+          "label": "变换与投影",
+          "detail": "放置几何，必要时从三维映到二维"
+        },
+        {
+          "label": "计算采样",
+          "detail": "栅格化或光线计算贡献颜色"
+        },
+        {
+          "label": "处理事件",
+          "detail": "排队工作更新应用状态"
+        },
+        {
+          "label": "渲染并解释",
+          "detail": "用图形与文字呈现有意义的状态"
+        }
+      ],
+      "caption": "不同渲染方式可以替代或组合；事件路径是宿主调度示意，不是一事件对应一次绘制。",
+      "alt": "三维三角形经过变换、投影与采样，对比栅格化和相机光线相交；点击排队后更新状态，后来呈现裁剪预览和明确反馈。"
+    },
+    "walkthrough": [
+      {
+        "title": "移动几何",
+        "text": "把二维三角形向右一、向下一，顶点变成二、二，四、二，二、四。"
+      },
+      {
+        "title": "检查中心",
+        "text": "按包含边界的教学规则，合格中心为二点五、二点五，三点五、二点五，二点五、三点五。"
+      },
+      {
+        "title": "得到采样结果",
+        "text": "填充索引二、二，三、二，二、三；真实系统还有覆盖、着色和边缘约定。"
+      },
+      {
+        "title": "响应事件后显示",
+        "text": "处理函数改变状态，后续渲染机会才呈现结果；耗时工作会推迟可见反馈。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "三维图像都必须先栅格化，再光线追踪。",
+        "correction": "两者承担某些渲染计算的不同路线，可以分别或组合使用。"
+      },
+      {
+        "claim": "事件处理完，就保证其中每个中间状态已经画到屏幕。",
+        "correction": "宿主安排渲染机会，多次修改可能在呈现前合并。"
+      }
+    ],
+    "industry": {
+      "title": "响应速度跨越图形与调度",
+      "body": "照片编辑、游戏、CAD 和业务面板都要平衡几何精度、采样成本和输入响应。瓶颈可能在CPU调度、内存搬运或人的理解，而非单个GPU参数。"
+    },
+    "ai": {
+      "title": "生成像素是另一种生产路线",
+      "body": "AI 图像有用途，却不等于场景模拟器的输出。应区分外观可信与几何、物理核实；生成的界面也要检查行为，而不只检查截图。"
+    },
+    "takeaways": [
+      "变换、投影、覆盖和颜色计算承担不同工作。",
+      "栅格化与光线追踪可替代或组合，需要权衡采样质量与成本。",
+      "事件先改变状态，宿主再安排呈现；明确反馈是可用结果的一部分。"
+    ],
+    "glossary": [
+      {
+        "term": "投影",
+        "definition": "在相机模型下把场景坐标映向图像平面。"
+      },
+      {
+        "term": "栅格化",
+        "definition": "从屏幕空间几何判断采样覆盖。"
+      },
+      {
+        "term": "光线追踪",
+        "definition": "使用光线、相交和光照计算估计图像贡献。"
+      },
+      {
+        "term": "事件循环",
+        "definition": "宿主协调排队工作与执行机会的机制。"
+      },
+      {
+        "term": "信息编码",
+        "definition": "把含义映为图形或其他可感知信号。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "image-editing-evidence"
+  ]
+}

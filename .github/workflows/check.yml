@@ -18,4 +18,6 @@ jobs:
       - run: python -m unittest discover -s examples/bill-analyzer -v
       - run: python -m unittest discover -s examples/order-store -v
       - run: python -m unittest discover -s examples/retry-service -v
+      - run: python -m unittest discover -s examples/source-assistant -v
+      - run: node examples/pixel-viewer/test_model.mjs
       - run: python scripts/build.py --check

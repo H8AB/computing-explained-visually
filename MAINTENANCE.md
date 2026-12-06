@@ -1,11 +1,16 @@
 # Maintenance / 维护机制
 
-Dates use ISO 8601 calendar dates. The text-source verification date is 2026-12-02; the visual edition is dated 2026-12-06.
+Dates use ISO 8601 calendar dates. Season 01 text sources were checked on
+2026-12-02; seasons 02 and 03 sources and context were checked on 2026-12-06.
+Per-lesson records retain their actual verification dates rather than inheriting
+a newer site-build date. The visual release is dated 2026-12-06.
 
-- Foundations: review by 2027-06-02, then every 6–12 months; fix known errors sooner.
+- Foundations: season 01 review by 2027-06-02; seasons 02/03 by 2027-06-06,
+  then every 6–12 months; fix known errors sooner.
 - Code and browser examples: repeat checks quarterly or after relevant changes.
-- AI notes: next review 2027-01-02; collect first-party evidence, explain what it
-  changes, and preserve the original publication date.
+- AI notes: season 01 next review 2027-01-02; seasons 02/03 on 2027-01-06.
+  Collect first-party evidence, explain what it changes, preserve publication
+  dates and evidence limits, and keep each season's archive separately readable.
 - Industry data: preserve the data coverage period, units, geography, definitions
   and source version. Do not equate a report's publication year with measurement.
 
@@ -20,6 +25,12 @@ Dates use ISO 8601 calendar dates. The text-source verification date is 2026-12-
 4. Rebuild, verify and record the actual scope of review in `CHANGELOG.md`.
 5. Publish source and generated pages together. Never auto-publish unreviewed
    rewritten factual claims.
+
+Before producing a later season, read `PROJECT_BRIEF.md`, `AGENTS.md`,
+`EDITORIAL.md` and the original curriculum. Review information depth as well as
+readability: the material must retain the mechanisms, assumptions, causal steps,
+worked values, necessary terms, counterexamples and tradeoffs. Dated industry
+signals supplement this stable account rather than replacing it with news.
 
 This release has CI on repository changes. It does not contain a scheduled news
 monitor or promise unattended factual updates. Independent technical and learner

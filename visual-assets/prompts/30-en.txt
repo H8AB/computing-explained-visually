@@ -1,0 +1,10 @@
+Use case: scientific-educational infographic-diagram. Finished1024x1536 portrait English computer-science teaching poster, rich polished editorial illustrations, clean white, navy readable large type, vivid blue/teal/gold. Main teaching is integrated labeled art, not prose or generic boxes. Show a person editing a mountain-lake photo; close-up of pixel mosaic; editable vector triangle; clear coordinate axes.
+Exact title: "Pixels, coordinates and interaction state"
+Subtitle: "Pictures store samples. Interfaces remember state."
+Top two illustrated comparisons: "Raster: a grid of color samples" above a photo zoomed until square pixels are visible; "Vector: shapes described by coordinates" above a triangle with visible vertices and handles. Note "Enlarging samples does not recover missing detail".
+Center coordinate teaching: ONE square4x4 logical grid with top-left origin, columns0,1,2,3 left to right and rows0,1,2,3 top to bottom. x axis points RIGHT; y axis points DOWN. Highlight ONLY cell column2,row1 red and label "(column, row) = (2, 1)". Draw callout from highlighted cell to color sample labeled "RGB = (255, 0, 0)" and "Opaque red · 8-bit channels". Coordinates label the logical sample grid, not physical monitor dots. Keep the grid correct exactly4columns4rows.
+Below: simple move operation one point from "(1, 1)" to "(2, 2)" labeled "+1 right, +1 down". This is coordinate translation, not addition of image detail.
+Bottom illustrated UI-state sequence: "Idle" → button press labeled "Open photo" → "Loading" → "Ready"; a separate branch from Loading goes to "Error". Each state has matching icon AND text. Caption "An event changes state; rendering shows it." Another short note "Logical coordinates are not always physical pixels".
+Bottom bold takeaway: "Keep the data, coordinate system and UI state distinct."
+Scope note: "Simplified examples · RGB values depend on a color space"
+Do not confuse raster with vector, y-up with y-down, state with color. Exact labels, no invented performance numbers, no extra grid cells. Use arrow directions carefully and use concrete visual objects.

@@ -1,0 +1,327 @@
+{
+  "id": "28",
+  "unit_id": "T05-L1",
+  "slug": "processes-threads-and-files",
+  "track": "T05",
+  "level": "L1",
+  "prerequisites": [
+    "27"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 15,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OSTEP — The Abstraction: The Process",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      "supports": "A process comprises running state, memory, registers and I/O resources.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "OSTEP — Concurrency: An Introduction",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+      "supports": "Threads share an address space but retain distinct execution and stack state; shared updates need coordination.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Linux man-pages — intro(2)",
+      "url": "https://man7.org/linux/man-pages/man2/intro.2.html",
+      "supports": "System calls are controlled entrypoints into the kernel, commonly reached through library wrappers.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Linux man-pages — open(2)",
+      "url": "https://man7.org/linux/man-pages/man2/open.2.html",
+      "supports": "Successful open returns a descriptor with access modes and a corresponding open-file description; handles and path changes differ.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "Linux man-pages — credentials(7)",
+      "url": "https://man7.org/linux/man-pages/man7/credentials.7.html",
+      "supports": "Process identity and credential context affect authorization.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "进程、线程与文件是什么",
+    "dek": "分清运行的工作、共享的内存，以及访问存储数据的权力。",
+    "scenario": "编辑器一边响应点击、一边处理照片，本地助手又请求读取文件。沿执行边界与内核管理的访问路径，看清应用、线程和文件各指什么。",
+    "sections": [
+      {
+        "heading": "进程是运行中的资源上下文",
+        "paragraphs": [
+          "程序文件保存指令和初始数据，进程则是带有执行状态、由系统管理资源的运行实例。打开编辑器可能产生一个进程，也可能产生多个协作进程，所以一个可见应用并不保证与一个进程一一对应。进程标识符按照系统规则标记运行实例，也不是永久不变的产品编号。",
+          "虚拟地址空间为代码、数据、堆和栈提供地址，并不直接等同于物理RAM上的排列图。另一个进程的普通私有内存访问，不会自动取得本进程的数据；显式配置的共享内存与通信则是另一回事。进程边界提供有用的保护，但其范围仍受权限、平台机制及配置影响。"
+        ]
+      },
+      {
+        "heading": "线程共享上下文，但执行状态各自独立",
+        "paragraphs": [
+          "编辑器可以用界面线程响应事件，用工作线程处理图像。同一进程的线程共享地址空间，包括代码和图像数据；每个线程有自己的执行位置、寄存器状态和栈组织。这里“各自的栈”不意味着栈内容对同进程其他线程绝对不可见：它们仍在共享地址空间里，线程通常不是彼此之间的强安全边界。",
+          "共享便于交接，也带来协调问题。若两个线程都读到共享计数器为零，各自算出一，再都写入一，两次递增最终只得到一而不是二。这是“多个线程自然正确合作”的反例，需要同步或改变数据所有权设计。增加工作线程可能改善界面响应，却不自动证明计算安全，也不保证整体更快。"
+        ]
+      },
+      {
+        "heading": "文件路径与打开的句柄不是同一件事",
+        "paragraphs": [
+          "photos/photo.jpg通过目录结构命名文件。在类Unix模型中，成功打开后返回文件描述符：一个引用打开文件描述的小整数。图中的三只是例子，取决于该进程已有的打开项。文件承载数据，不是正在运行的线程，也不保证已包含屏幕上尚未保存的修改。",
+          "用一个本地小过程说明：文件只有AB两个字节，成功只读打开后，假设返回描述符三、偏移为零。读一个字节得到A，偏移到一；再读一个得到B，偏移到二。真实读取可能短于请求长度，也可能失败，程序必须检查返回结果。关闭句柄释放这一引用，并不自动删除对应文件，更不能把句柄整数拿到别的进程里就认为含义相同。"
+        ]
+      },
+      {
+        "heading": "系统调用跨越权限边界",
+        "paragraphs": [
+          "应用通过系统调用请求内核管理的工作，通常由库函数包装这一步。打开、读取、写入都是常见例子。内核根据相关身份、请求操作、文件与系统策略检查请求。打开失败可能返回权限不足等错误，而不是可用描述符。主图把多项检查浓缩为一个检查点，为的是突出谁有最终执行权。",
+          "读取与写入是不同权限，成功以只读方式打开，不表示可以用这个句柄写入。目录遍历、访问控制列表、沙箱约束及其他平台规则也可能参与判断。更进一步，改了路径上的权限，并不在所有系统中自动作废已经打开的每个句柄。授权存在生命周期，单箭头示意不能被误当成完整撤权算法。"
+        ]
+      },
+      {
+        "heading": "AI工具继承真实的软件后果",
+        "paragraphs": [
+          "本地助手调用文件工具，最终仍是某段软件按配置的身份和权限运行。提示语中的“只读”并不自动构成操作系统限制；如果工具持有可写句柄或宽泛凭据，就不能假定模型层的一条指令会移除这些能力。真实限制需要在工具、进程或外围系统的适当位置强制执行。",
+          "反过来，内核拒绝一个操作，并不需要先理解模型的意图。把输入文字与执行权分开，对普通自动化与AI智能体同样有用。设计仍须考虑文件内容、网络访问、资源共享及错误处理。本课提供边界概念和可核对的文件走查，更广的隔离与攻击情形留给安全单元，不能声称这个进程图已经构成完整沙箱。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "执行关系不同于授权关系",
+      "nodes": [
+        {
+          "label": "进程",
+          "detail": "地址空间与受管理资源"
+        },
+        {
+          "label": "线程",
+          "detail": "执行状态分别保存，内存共享"
+        },
+        {
+          "label": "系统调用",
+          "detail": "请求内核管理的工作"
+        },
+        {
+          "label": "权限检查",
+          "detail": "身份、操作及适用策略"
+        },
+        {
+          "label": "文件与描述符",
+          "detail": "名称不同于已打开引用"
+        }
+      ],
+      "caption": "类Unix教学模型。共享内存、句柄权利与已打开访问都需明确设计，各平台细节不同。",
+      "alt": "照片编辑器的两个线程共享进程内存，浏览器进程有独立地址空间；文件请求经过系统调用边界与权限检查，只有成功打开才取得描述符。"
+    },
+    "walkthrough": [
+      {
+        "title": "开始工作",
+        "text": "界面与图像线程处于同一进程，共享图像数据。"
+      },
+      {
+        "title": "打开文件",
+        "text": "获得允许的只读打开操作，对AB文件返回示例描述符3，偏移为0。"
+      },
+      {
+        "title": "读取并推进",
+        "text": "读一个字节得A、偏移1；再读得B、偏移2。需检查错误和实际读取长度。"
+      },
+      {
+        "title": "落实边界",
+        "text": "工具的只读声明必须由句柄、身份或其他真实控制执行，不能只依靠模型指令。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "线程各有栈，因此不能影响彼此的内存。",
+        "correction": "它们共享地址空间，各自的栈组织执行，却不构成相互内存保护。"
+      },
+      {
+        "claim": "改变文件路径的权限，总能立即撤销所有既有访问。",
+        "correction": "已打开句柄和平台特定的授权生命周期需要另外考虑。"
+      }
+    ],
+    "industry": {
+      "title": "边界让协作可以管理",
+      "body": "编辑器、浏览器与企业服务组合使用进程、线程和文件接口，它们的共享与失效特征不同。选择时要权衡通信开销、响应、隔离与协调。"
+    },
+    "ai": {
+      "title": "助手动作使用真实权限",
+      "body": "AI工具仍跨越普通软件边界。限制身份、允许操作与句柄，可以落实约束；文字指令本身不会授予或移除执行权。"
+    },
+    "takeaways": [
+      "进程是资源上下文，线程是其中的执行路径。",
+      "各自有栈的线程仍共享内存，仍需协调。",
+      "文件名称、描述符与权限属于访问生命周期的不同部分。"
+    ],
+    "glossary": [
+      {
+        "term": "进程",
+        "definition": "具有执行状态与受管理资源的程序运行实例。"
+      },
+      {
+        "term": "线程",
+        "definition": "拥有自身寄存器与栈状态、通常共享进程地址空间的执行路径。"
+      },
+      {
+        "term": "虚拟地址空间",
+        "definition": "系统提供给进程的按地址访问的内存视图。"
+      },
+      {
+        "term": "系统调用",
+        "definition": "进入内核受控功能的请求。"
+      },
+      {
+        "term": "文件描述符",
+        "definition": "类Unix系统中，进程局部的打开文件描述引用整数。"
+      },
+      {
+        "term": "授权",
+        "definition": "判断指定身份是否允许执行指定操作。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Processes, threads and files",
+    "dek": "Separate running work, shared memory and authority to access stored data.",
+    "scenario": "An editor responds to clicks while processing a photo, and a local assistant asks to read the file. Follow the execution boundaries and the kernel-mediated access path instead of treating “application,” “thread” and “file” as interchangeable names.",
+    "sections": [
+      {
+        "heading": "A process is a running resource context",
+        "paragraphs": [
+          "A program file contains instructions and initial data; a process is a running instance with execution state and managed resources. Starting an editor can create one process or several collaborating processes, so a visible application is not guaranteed to map one-to-one to a process. A process identifier names a running instance within the system’s rules, rather than permanently identifying a product.",
+          "Its virtual address space provides addresses for code, data, heaps and stacks. These virtual addresses are not a simple drawing of physical RAM placement. Ordinary private memory references in another process do not automatically address this process’s data, although explicitly configured shared memory and communication are possible. Process boundaries are useful protection mechanisms, with permissions and platform details still affecting their scope."
+        ]
+      },
+      {
+        "heading": "Threads share a context but have distinct execution state",
+        "paragraphs": [
+          "The editor may have a UI thread responding to events and a worker thread transforming an image. Threads in that process share its address space, including code and image data. Each thread has its own execution position, register state and stack organization. The separate stack labels do not mean stacks are inaccessible to other threads through the shared address space; threads are not strong mutual security boundaries.",
+          "Sharing makes handoff convenient, but it also creates coordination problems. If two threads both read a shared counter at 0, each compute 1, and both write 1, two increments leave 1 rather than 2. That interleaving is a counterexample to “separate threads automatically cooperate correctly.” Synchronization or a different ownership design is required; simply adding a worker can improve responsiveness without proving safe or faster computation."
+        ]
+      },
+      {
+        "heading": "A file path and an open handle are different things",
+        "paragraphs": [
+          "A path such as photos/photo.jpg names a file through a directory structure. In the Unix-like model, a successful open returns a file descriptor: a small integer referring to an open-file description. The number 3 is only an example; it depends on what that process already has open. A file is stored data, not a running thread or a guaranteed copy of the current screen.",
+          "For a simple local example, imagine a file containing the two bytes AB. A successful open for reading may return descriptor 3 at offset 0. Reading one byte gives A and advances the offset to 1; another read gives B and advances it to 2. Real reads can return fewer bytes than requested or fail, so correct programs check their results. Closing a handle releases that reference, not necessarily the file itself."
+        ]
+      },
+      {
+        "heading": "System calls cross a privilege boundary",
+        "paragraphs": [
+          "Applications request kernel-managed work through system calls, commonly reached through library wrappers. Opening, reading and writing are familiar examples. The kernel validates the request against the applicable identity, requested operation, file and system policy. A failed open may return an error such as permission denied rather than a usable descriptor. The diagram condenses several checks into one checkpoint to make the authority boundary clear.",
+          "Read permission and write permission are different capabilities, and opening a handle for reading does not authorize writing through it. Directory traversal, access-control lists, sandbox restrictions and other platform rules can also matter. Moreover, changing a path’s permissions does not universally invalidate every already-open handle. Authorization has a lifecycle; the one-arrow illustration must not be read as a full revocation algorithm."
+        ]
+      },
+      {
+        "heading": "An AI tool inherits real software consequences",
+        "paragraphs": [
+          "A local assistant that invokes a file-reading tool ultimately runs software with some configured identity and privileges. A sentence saying “read only” is not by itself an operating-system restriction. If the tool has a writable handle or broad credentials, a model-level instruction cannot be assumed to remove that power. Real limits need enforcement in the tool, process or surrounding system as appropriate.",
+          "Conversely, denying an operation in the kernel does not require understanding a model’s intention. Separating input text from authority is useful for both ordinary automation and AI agents. Designs must also consider file contents, network access, shared resources and errors. The lesson introduces boundaries and an inspectable file trace; later security units examine broader isolation and attack scenarios instead of claiming this simple process picture is a complete sandbox."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "Execution and authority are different relationships",
+      "nodes": [
+        {
+          "label": "Process",
+          "detail": "Address space and managed resources"
+        },
+        {
+          "label": "Threads",
+          "detail": "Distinct execution state; shared memory"
+        },
+        {
+          "label": "System call",
+          "detail": "Request kernel-managed work"
+        },
+        {
+          "label": "Permission check",
+          "detail": "Identity, operation and applicable policy"
+        },
+        {
+          "label": "File and descriptor",
+          "detail": "A name differs from an open reference"
+        }
+      ],
+      "caption": "Unix-like teaching model. Shared memory, handle rights and already-open access require explicit design; platforms differ.",
+      "alt": "Two threads share photo-editor memory inside one process; a separate browser process has its own space. File requests cross a system-call boundary and permission check; a pathbecomes an open descriptoronly after successful open."
+    },
+    "walkthrough": [
+      {
+        "title": "Start work",
+        "text": "The UI and image worker run as two threads in one process, sharing image data."
+      },
+      {
+        "title": "Open",
+        "text": "A permitted read-only open of an AB file returns example descriptor 3 at offset 0."
+      },
+      {
+        "title": "Read and advance",
+        "text": "A one-byte read gives A,offset 1; the next gives B,offset 2. Check errors and returned lengths."
+      },
+      {
+        "title": "Apply a boundary",
+        "text": "A tool’s read-only claim must be enforced by its handle, identity or other actual controls, not merely a model instruction."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Each thread has a stack, so threads cannot affect one another’s memory.",
+        "correction": "They share an address space; a separate stack organizes execution but does not establish mutual memory protection."
+      },
+      {
+        "claim": "Changing a file’s path permissions always revokes all existing access immediately.",
+        "correction": "Already-open handles and platform-specific authorization lifecycles need separate consideration."
+      }
+    ],
+    "industry": {
+      "title": "Boundaries make collaboration manageable",
+      "body": "Editors, browsers and enterprise services use processes, threads and file APIs with different sharing and failure properties. Engineering decisions trade communication overhead, responsiveness, isolation and coordination."
+    },
+    "ai": {
+      "title": "Assistant actions use real permissions",
+      "body": "An AI tool crosses ordinary software boundaries. Restricting identity, allowed operations and handles provides enforceable constraints; text instructions alone do not grant or remove authority."
+    },
+    "takeaways": [
+      "A process is a resource context; a thread is an execution path within a context.",
+      "Shared memory needs coordination, even when each thread has its own stack.",
+      "File names, descriptors and permissions are different parts of an access lifecycle."
+    ],
+    "glossary": [
+      {
+        "term": "Process",
+        "definition": "A running program instance with execution state and managed resources."
+      },
+      {
+        "term": "Thread",
+        "definition": "An execution path with its own register/stack state, usually sharing a process address space."
+      },
+      {
+        "term": "Virtual address space",
+        "definition": "The addressed memory view provided to a process."
+      },
+      {
+        "term": "System call",
+        "definition": "A controlled request to kernel-managed functionality."
+      },
+      {
+        "term": "File descriptor",
+        "definition": "A process-local integer referring to an open file description in Unix-like systems."
+      },
+      {
+        "term": "Authorization",
+        "definition": "Deciding whether a specified identity may perform a specified operation."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "agent-runtime-boundaries"
+  ]
+}

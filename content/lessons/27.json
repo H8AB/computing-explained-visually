@@ -1,0 +1,318 @@
+{
+  "id": "27",
+  "unit_id": "T05-L0",
+  "slug": "music-and-work-at-once",
+  "track": "T05",
+  "level": "L0",
+  "prerequisites": [],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 15,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OSTEP — The Abstraction: The Process",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      "supports": "Time sharing, context and process states explain concurrent programs.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "OSTEP — Limited Direct Execution",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+      "supports": "OS and hardware retain control while applications execute directly.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "OSTEP — Address Spaces",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf",
+      "supports": "Virtual address spaces provide a private memory abstraction.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "ALSA — PCM digital audio interface",
+      "url": "https://www.alsa-project.org/alsa-doc/alsa-lib/pcm.html",
+      "supports": "Frames, sample formats, buffering and underruns explain continuous playback; arithmetic uses explicitly synthetic assumptions.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "为什么能一边听歌一边工作",
+    "dek": "资源共享、任务状态与缓冲，让有限硬件支持多任务。",
+    "scenario": "照片编辑在进行，音乐没有停，浏览器也在加载页面。不必把每个窗口想成一台隐形电脑；可以跟踪操作系统怎样交错执行、等待设备并保持边界。",
+    "sections": [
+      {
+        "heading": "应用并不等于整台机器",
+        "paragraphs": [
+          "照片编辑器、音乐播放器和浏览器各自实现面向用户的功能，操作系统则管理共享硬件，提供文件、内存、设备与执行等服务。普通应用的大量指令能够在受限制的执行模式下直接运行于CPU，并不是每一步算术都由操作系统解释执行。硬件保护和进入内核的受控接口，使操作系统能够保持管理权。",
+          "图像处理突然停住，可能是编辑器等待存储，也可能是占满处理器，或者可用内存耗尽。这些情形的处理方式不同。操作系统不是另一个应用窗口，也不保证所有请求都会成功；它按照机制与策略协调有限资源，实际I/O还需要驱动程序和硬件参与。把职责分清，才能解释“卡住”发生在哪里。"
+        ]
+      },
+      {
+        "heading": "并发不要求同一时刻执行",
+        "paragraphs": [
+          "在图中的简化单核上，调度器可以让就绪工作交错执行：音乐、照片、浏览器，再轮到音乐。切换时保存当前执行上下文、恢复另一任务的上下文，任务才能从正确位置继续。上下文包括寄存器值、指令位置等执行状态。等宽色块只是示意，不是实测时间片，更不是所有系统统一采用的调度周期。",
+          "并发任务的存续时间重叠，并能共同推进；并行任务则在同一时刻真正执行。多核有机会提供并行，但仍需要适合的工作。一项任务等待I/O时，不必只为等待而占用CPU。看到三个窗口，不能证明有三条指令流同时执行；买到很多核心，也不能证明每个应用都会有效使用它们。"
+        ]
+      },
+      {
+        "heading": "就绪、运行、等待解释一次暂停",
+        "paragraphs": [
+          "就绪表示已能执行、尚在等待选择；运行表示当前正在执行；等待或阻塞表示必须等事件发生才能推进，例如读取请求完成。I/O完成可让等待任务回到就绪，调度选择让就绪转为运行，抢占可让运行转回就绪。这是简化教学状态模型，不包含各操作系统的所有细节。",
+          "例如照片工作线程请求一个尚未取得的图块，便可进入等待，让存储设备处理。调度器此时让音乐任务补充音频缓冲区；图块准备好后，照片线程重新获得运行机会。事件已完成只表示具备继续的条件，不等于立即执行：其他就绪任务、优先级和可用核心仍影响实际开始时刻。"
+        ]
+      },
+      {
+        "heading": "缓冲连接间歇计算与连续输出",
+        "paragraphs": [
+          "音频设备可以消费预先准备好的采样数据，同时CPU去做其他工作。用一个明确的教学算例：未压缩双声道每秒48000帧、每声道16位，则每秒样本数据为48000×2×2=192000字节；100毫秒缓冲承载19200字节。这里不含文件头和额外开销，不是推荐设置，也不是某台设备的实测。",
+          "若缓冲耗尽前没有补上新样本，播放仍会发生欠载、中断。增大缓冲可以容忍更长的处理间隙，却也可能增加从准备数据到听见变化的延迟。因此流畅播放来自调度、设备行为与数据供应的配合，并不说明音乐程序连续独占CPU，也不能证明系统永远不会出现卡顿。"
+        ]
+      },
+      {
+        "heading": "共享需要边界，也需要限额",
+        "paragraphs": [
+          "受保护的地址空间有助于阻止普通进程直接覆盖其他进程的私有内存。图中的分区表达逻辑隔离，并不是几个固定相邻的物理RAM格子。进程也可以通过明确允许的机制共享内存或文件；即使默认不共享内存，它们仍竞争处理器时间、内存容量和存储带宽，因此隔离本身不能消除一切干扰。",
+          "AI后台索引、本地模型推理也加入同一套资源竞争。一个工具可能完全遵守文件权限，却消耗大量内存和计算时间，令界面响应变差。所以可用系统还要设计资源限额、取消与优先级，而不只做访问控制。基础机制可以解释新工作负载，但不能据此断言不同桌面与移动系统有相同调度和沙箱行为。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "共享资源，保留可恢复的工作",
+      "nodes": [
+        {
+          "label": "应用",
+          "detail": "音乐、照片编辑与浏览器"
+        },
+        {
+          "label": "操作系统",
+          "detail": "管理共享资源与访问"
+        },
+        {
+          "label": "单核",
+          "detail": "交错执行就绪工作"
+        },
+        {
+          "label": "I/O与缓冲",
+          "detail": "已准备样本继续播放"
+        },
+        {
+          "label": "隔离与限额",
+          "detail": "内存边界不会消除资源竞争"
+        }
+      ],
+      "caption": "调度与逻辑内存边界示意。真实策略不同，缓冲和资源均有限。",
+      "alt": "音乐、照片和浏览器请求操作系统服务，单核交错执行；状态变化与音频缓冲解释连续播放，多核则提供并行机会。"
+    },
+    "walkthrough": [
+      {
+        "title": "照片等待",
+        "text": "读取图像使工作线程阻塞，数据到达前不能继续该步骤。"
+      },
+      {
+        "title": "音乐运行",
+        "text": "调度器选择就绪的音乐工作，恢复其执行状态。"
+      },
+      {
+        "title": "声音继续",
+        "text": "设备消费已经准备的音频，CPU可以转去其他工作；所述格式的100毫秒教学缓冲含19200字节样本数据。"
+      },
+      {
+        "title": "照片恢复",
+        "text": "I/O完成使线程就绪；被选择后再执行，无需把整个编辑从头重启。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "打开许多应用，意味着每个应用各有一个CPU核心。",
+        "correction": "单核可以交错推进任务，多核增加并行机会。"
+      },
+      {
+        "claim": "内存隔离可以阻止所有应用间干扰。",
+        "correction": "共享文件、资源耗尽与已授权交互仍可能影响其他工作。"
+      }
+    ],
+    "industry": {
+      "title": "响应速度是共享资源的目标",
+      "body": "媒体、办公与云系统在响应时间、吞吐、能耗和公平之间取舍。后台任务即使自己很快，也可能挤占时效工作所需资源。"
+    },
+    "ai": {
+      "title": "AI也是需要安排的工作负载",
+      "body": "端侧AI和后台索引需要内存、处理器时间及取消机制。权限边界与资源预算回答不同问题。"
+    },
+    "takeaways": [
+      "并发与并行描述不同执行关系。",
+      "等待I/O的任务不必白占一个核心。",
+      "缓冲和隔离都有帮助，也都有条件与代价。"
+    ],
+    "glossary": [
+      {
+        "term": "操作系统",
+        "definition": "管理资源并提供受控服务的系统软件。"
+      },
+      {
+        "term": "调度器",
+        "definition": "从就绪工作中选择执行对象的机制与策略。"
+      },
+      {
+        "term": "上下文切换",
+        "definition": "保存并恢复执行状态，以改变运行任务。"
+      },
+      {
+        "term": "阻塞",
+        "definition": "必须等所需事件发生才能推进。"
+      },
+      {
+        "term": "缓冲区",
+        "definition": "在数据生产与消费之间暂存已准备内容。"
+      },
+      {
+        "term": "地址空间隔离",
+        "definition": "保护不同进程普通私有内存访问的边界。"
+      }
+    ]
+  },
+  "en": {
+    "title": "Why music can play while you work",
+    "dek": "Resource sharing, task states and buffering turn limited hardware into useful multitasking.",
+    "scenario": "A photo edit runs while music plays and a browser loads a page. Instead of imagining one invisible computer per window, follow how the OS alternates work, waits for devices and preserves boundaries.",
+    "sections": [
+      {
+        "heading": "An application is not the whole machine",
+        "paragraphs": [
+          "A photo editor, music player and browser each implement user-facing work. The operating system manages the shared hardware and exposes services such as files, memory, devices and execution. Most ordinary application instructions can run directly on a CPU in a restricted execution mode; not every arithmetic step is interpreted by the OS. Hardware protection and controlled entries into the kernel help the OS retain authority.",
+          "The distinction matters when an image-processing task freezes. The editor might be waiting for storage, saturating a processor or exhausting available memory; these are different situations. The OS is not simply another app window or a guarantee that every request succeeds. It coordinates limited resources according to mechanisms and policies, while drivers and hardware participate in actual I/O."
+        ]
+      },
+      {
+        "heading": "Concurrency does not require simultaneous execution",
+        "paragraphs": [
+          "On one simplified core, the scheduler can interleave ready work: music, photo, browser, then music again. Saving the currently executing context and restoring another lets each task resume from the right place. A context includes execution state such as register values and the instruction position. The pictured equal-width slots are not measured time slices or a universal scheduling rule.",
+          "Concurrent tasks have overlapping lifetimes and make progress; parallel tasks actually execute at the same time. Multiple cores can provide parallel execution when suitable work is available. A task waiting for I/O need not consume the core merely to wait. Having three open windows therefore does not prove three CPU instruction streams are executing simultaneously, nor does having many cores ensure every app uses them well."
+        ]
+      },
+      {
+        "heading": "Ready, running and waiting explain a pause",
+        "paragraphs": [
+          "A ready task could execute but is waiting to be selected. Running means currently executing. Waiting or blocked means it cannot proceed until an event, such as a requested read completing, occurs. An I/O completion can move it back to ready; selection moves ready to running; preemption can move running back to ready. These are a simplified teaching state model, not every OS state.",
+          "Consider the photo editor requesting a missing image tile. Its worker can enter waiting while storage handles the request. The scheduler runs the music task, which refills an audio buffer, and later resumes the photo worker when its data is ready. An event becoming ready is not the same as instant execution: other ready work, priorities and available cores still affect when it runs."
+        ]
+      },
+      {
+        "heading": "Buffers bridge bursts of computation and steady output",
+        "paragraphs": [
+          "An audio device can consume already prepared samples while the CPU handles other work. As a numerical teaching example, uncompressed stereo at 48,000 frames/second with 16 bits per channel requires 48,000 × 2 × 2 = 192,000 bytes/second. A 100 millisecond buffer contains 19,200 bytes of sample payload under these assumptions. Headers and other overhead are excluded; this is not a recommended buffer setting or a device measurement.",
+          "If fresh samples do not arrive before that buffer is drained, playback can underrun. Larger buffering can tolerate longer interruptions but also increases delay between preparing and hearing a change. Thus smooth playback is a coordination result involving scheduling, device behavior and adequate data, not evidence that the music app owns a CPU continuously or that interruptions are impossible."
+        ]
+      },
+      {
+        "heading": "Sharing needs boundaries and limits",
+        "paragraphs": [
+          "Protected address spaces help keep an ordinary process from directly overwriting another process’s private memory. The poster’s separate regions express logical isolation, not fixed adjacent physical RAM partitions. Processes can deliberately share memory or files through permitted interfaces. They still compete for finite processor time, memory, storage bandwidth and other resources, so isolation alone does not eliminate every source of interference.",
+          "AI background indexing or local model inference joins this same competition. A tool can respect file permissions yet consume enough memory or processing time to hurt responsiveness. Designing a usable system therefore includes resource limits, cancellation and workload priorities alongside access control. These concepts explain present workloads without claiming that every desktop or mobile OS offers identical scheduling and sandbox behavior."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "Share resources, preserve resumable work",
+      "nodes": [
+        {
+          "label": "Applications",
+          "detail": "Music, photo editing and browsing"
+        },
+        {
+          "label": "Operating system",
+          "detail": "Manages shared resources and access"
+        },
+        {
+          "label": "One core",
+          "detail": "Interleaves ready execution"
+        },
+        {
+          "label": "I/O and buffer",
+          "detail": "Prepared samples continue to play"
+        },
+        {
+          "label": "Isolation and limits",
+          "detail": "Memory boundaries do not remove contention"
+        }
+      ],
+      "caption": "Schematic scheduling and logical memory boundaries. Real policies vary; buffers and resources are finite.",
+      "alt": "Music, photo and browser applications request OS services. One core interleaves work; state transitions and an audio buffer explain ongoing playback, while multiple cores permit parallel work."
+    },
+    "walkthrough": [
+      {
+        "title": "Photo waits",
+        "text": "An image read blocks the worker; it is not ready to advance until data arrives."
+      },
+      {
+        "title": "Music runs",
+        "text": "The scheduler selects ready music work and restores its execution state."
+      },
+      {
+        "title": "Sound continues",
+        "text": "Prepared audio is consumed by the device while the CPU moves on. A 100 ms teaching buffer holds 19,200 sample bytes under the stated format."
+      },
+      {
+        "title": "Photo resumes",
+        "text": "I/O completion makes the worker ready; it runs when selected, without restarting the entire edit."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Many open applications imply one CPU core per application.",
+        "correction": "A single core can interleave work; multiple cores add possible parallel execution."
+      },
+      {
+        "claim": "Memory isolation prevents all disruption between applications.",
+        "correction": "Shared files, resource exhaustion and authorized interaction can still affect other work."
+      }
+    ],
+    "industry": {
+      "title": "Responsiveness is a shared-resource goal",
+      "body": "Media, office and cloud systems balance response time, throughput, energy and fairness. A fast background job can still make the experience worse if it starves time-sensitive work."
+    },
+    "ai": {
+      "title": "AI is another workload to schedule",
+      "body": "Local AI and background indexing need memory, processor time and cancellation. Permission boundaries and resource budgets address different questions."
+    },
+    "takeaways": [
+      "Concurrency and parallelism describe different execution relationships.",
+      "Task state explains why waiting for I/O need not waste a core.",
+      "Buffering and isolation help, but both have limits and tradeoffs."
+    ],
+    "glossary": [
+      {
+        "term": "Operating system",
+        "definition": "System software that manages resources and exposes controlled services."
+      },
+      {
+        "term": "Scheduler",
+        "definition": "A policy/mechanism combination choosing ready execution work."
+      },
+      {
+        "term": "Context switch",
+        "definition": "Saving and restoring execution state to change the running task."
+      },
+      {
+        "term": "Blocked",
+        "definition": "Unable to advance until a required event occurs."
+      },
+      {
+        "term": "Buffer",
+        "definition": "Prepared data bridging production and consumption."
+      },
+      {
+        "term": "Address-space isolation",
+        "definition": "Protection separating ordinary private memory accesses between processes."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "agent-runtime-boundaries"
+  ]
+}

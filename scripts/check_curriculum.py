@@ -14,6 +14,13 @@ allocated=[i for season in seasons['seasons'] for i in season['lesson_ids']]
 assert len(allocated)==len(set(allocated)) and set(allocated)==set(by_id)
 unit_to_lesson={l['track']+'-'+l['level']:l['id'] for l in lessons}
 assert len(unit_to_lesson)==len(lessons),'Original units must not be duplicated.'
+roadmap=read('curriculum/roadmap.json')
+mapped={u['id']:u for track in roadmap['tracks'] for u in track['units']}
+assert set(mapped)==set(units)
+for uid,unit in mapped.items():
+    published=uid in unit_to_lesson
+    assert unit['status']==('published' if published else 'planned'),uid
+    assert unit['lesson_id']==unit_to_lesson.get(uid),(uid,'Stale publication map')
 for season in seasons['seasons']:
     for i in season['lesson_ids']:
         l=by_id[i];uid=l['track']+'-'+l['level'];assert uid in units

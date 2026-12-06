@@ -1,0 +1,327 @@
+{
+  "id": "25",
+  "unit_id": "T04-L1",
+  "slug": "from-switches-to-a-computer",
+  "track": "T04",
+  "level": "L1",
+  "prerequisites": [
+    "07"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 15,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Computation Structures — The Digital Abstraction",
+      "url": "https://computationstructures.org/notes/digitalabstraction/notes.html",
+      "supports": "Voltage ranges implement discrete logical values; digital abstraction has physical conditions.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Computation Structures — Combinational Logic",
+      "url": "https://computationstructures.org/notes/combinational_logic/notes.html",
+      "supports": "Gates compose to implement Boolean functions and arithmetic.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Computation Structures — Sequential Logic",
+      "url": "https://computationstructures.org/notes/sequential_logic/notes.html",
+      "supports": "Remembered state distinguishes sequential from purely combinational logic.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Computation Structures — Instruction Set Architectures",
+      "url": "https://computationstructures.org/notes/isas/notes.html",
+      "supports": "Instructions define a programmable interface for arithmetic, memory and control.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "OSTEP — Flash-based SSDs",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf",
+      "supports": "Flash SSDs retain data across power loss unlike typical DRAM.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "从开关到一台计算机",
+    "dek": "把一次照片编辑，拆成逻辑、状态、指令与存储的协作。",
+    "scenario": "把照片调亮并另存为新文件，界面上只是一个动作，机器内部却要表示数值、改变数值、保留中间结果，并在不同存储层之间搬运数据。图中把这些层次拆开，不用“一个晶体管编辑照片”的比喻跳过关键机制。",
+    "sections": [
+      {
+        "heading": "物理信号怎样实现逻辑值",
+        "paragraphs": [
+          "比特是两个值之间的抽象选择。在电子电路里，工程师用规定的电压范围表示这两个值，并不是所有电路都遵循“零就是没有电”。晶体管可以控制导电状态，多个晶体管组成具有明确输入输出规则的逻辑门。电压阈值、抗噪声余量、传播延迟等条件，支撑我们使用稳定的数字抽象。",
+          "与门只有在两个输入都为一时才输出一；异或门在两个输入不同时输出一。它们执行的是比特函数，并不知道输入代表照片、文字还是账单。编码和程序决定这些模式的含义。图中的门符号描述功能，并不表示芯片真的长成那个形状；理解功能与物理实现的区别，才能逐层解释计算机。"
+        ]
+      },
+      {
+        "heading": "半加器给出一个完整的小计算",
+        "paragraphs": [
+          "两个一位输入 A、B 进入半加器，和位 S 等于 A 异或 B，进位 C 等于 A 与 B。取 A=1、B=1，异或得到和位零，与门得到进位一。按进位在前、和位在后的次序写成二进制10，也就是十进制二。若输入换成零与一，结果为01。A、B仍是独立信号，不能在电路中短接。",
+          "半加器没有进位输入。多位数相加时，某一列还可能收到低位传来的进位，就需要全加器或其他等价结构。更宽的运算还必须定义位宽、溢出及数值解释。因此这个例子完整展示了一个机制，却不是完整处理器，也不是适用于所有图像格式的亮度算法。图形可简洁，成立条件不能省掉。"
+        ]
+      },
+      {
+        "heading": "记住状态，才可能连续执行",
+        "paragraphs": [
+          "纯组合逻辑在信号稳定后，由当前输入决定输出；要把多步运算接起来，还需要保持状态。寄存器保存少量比特，通常按照时钟和控制信号更新。在下一步计算进行时，寄存器保留前一步的中间值，使机器能够持续积累结果，而不是每次都从头开始。",
+          "CPU把控制逻辑、算术逻辑运算单元与寄存器组织在一起。指令集规定软件能请求哪些操作，以及这些操作对可见状态的影响。教学中的LOAD、ADD、STORE依次表示取值、修改、写回；真实指令集的操作数规则、执行资源和编译器选用方式不同。指令集是软件与硬件的接口，不是“裁剪照片”等用户功能清单。"
+        ]
+      },
+      {
+        "heading": "CPU、RAM与SSD各自做什么",
+        "paragraphs": [
+          "打开已存照片时，应用和操作系统服务把相关文件数据从持久存储带入工作内存。RAM承载活动中的代码与数据，CPU通过寄存器和存储层次处理这些值。主图为突出职责，略去了解码器、图形硬件、缓存和存储控制器；真实照片通常也不是原样像素直接从磁盘流进运算器。",
+          "常见DRAM在断电后不能保留原有内容，基于闪存的SSD则能持久保存数据。CPU的STORE指令通常把值写到某个内存地址，并不自动等于“永久保存这个文档”。文件保存还经过应用编码、缓冲和存储系统。界面上的图像已经变亮，只能说明某些状态已更新，不能单凭这一点证明持久副本已经完成。"
+        ]
+      },
+      {
+        "heading": "先跟踪数据，再选择硬件",
+        "paragraphs": [
+          "一个像素在RAM中已修改正确，原文件仍可能保持不变；应用在保存前崩溃，未保存的修改就可能丢失。反过来，换上容量更大的SSD，也不必然增加编辑器可用的RAM。这两个反例解释了为什么“内存不够”“存储不够”不能混用，更不能仅凭某个部件容量判断整体性能。",
+          "AI照片工具同样需要保存模型权重、容纳工作数据、执行数值运算并写出结果。专用加速器改变部分操作由谁执行，却没有消除编码、状态和数据搬运。实际选型还要看任务规模、软件支持、能耗及真正限制完成速度的路径。本图不给出产品性能排名，时效性的产业变化另在带日期的证据卡中维护。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "stack",
+      "title": "从逻辑功能到保存照片",
+      "nodes": [
+        {
+          "label": "信号与逻辑门",
+          "detail": "用电压范围实现比特函数"
+        },
+        {
+          "label": "半加器",
+          "detail": "1+1得到进位1与和位0"
+        },
+        {
+          "label": "寄存器",
+          "detail": "在步骤之间保持状态"
+        },
+        {
+          "label": "CPU与指令",
+          "detail": "协调运算与内存操作"
+        },
+        {
+          "label": "RAM与SSD",
+          "detail": "工作数据不同于持久文件"
+        }
+      ],
+      "caption": "分层示意。半加器没有进位输入；CPU写内存不等于文件已经持久保存。",
+      "alt": "照片编辑被拆成电压编码的比特、输出二进制10的半加器、保存状态的寄存器、CPU指令以及独立的RAM和SSD数据路径。"
+    },
+    "walkthrough": [
+      {
+        "title": "输入比特",
+        "text": "A=1、B=1分别进入异或门和与门，两个信号互相独立。"
+      },
+      {
+        "title": "得到两位结果",
+        "text": "异或得和位0，与门得进位1。进位在前写成10₂。"
+      },
+      {
+        "title": "记住并继续处理",
+        "text": "寄存器保存中间值，指令协调接下来的运算。"
+      },
+      {
+        "title": "保存结果",
+        "text": "编辑后的工作图像经过应用与存储软件路径，才能形成持久副本。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "CPU的STORE指令会自动把照片保存到SSD。",
+        "correction": "它通常修改内存。文件编码、缓冲与持久写入是另外的过程。"
+      },
+      {
+        "claim": "半加器能够直接处理任意多位加法的每一列。",
+        "correction": "它没有进位输入；更宽的加法还必须处理进位与数值位宽。"
+      }
+    ],
+    "industry": {
+      "title": "不同硬件名称对应不同约束",
+      "body": "照片编辑、电商商品图处理和办公媒体生产都依赖完整数据路径。容量、延迟、带宽、计算与持久性解决不同问题，部件名称本身不能直接指出瓶颈。"
+    },
+    "ai": {
+      "title": "AI也建立在这些基础上",
+      "body": "模型权重和激活值都是编码后的数值，推理在CPU或加速器上执行数值运算。带日期的当下连接补充系统新发展，不把短期模型排名写成基础原理。"
+    },
+    "takeaways": [
+      "逻辑门实现函数，寄存器把状态留到后续步骤。",
+      "指令集规定可见操作，硬件负责实现。",
+      "工作内存与持久存储的容量和失效特征不同。"
+    ],
+    "glossary": [
+      {
+        "term": "逻辑门",
+        "definition": "实现规定逻辑输入输出函数的电路。"
+      },
+      {
+        "term": "半加器",
+        "definition": "无进位输入、产生和位与进位的两输入一位加法器。"
+      },
+      {
+        "term": "寄存器",
+        "definition": "数字电路中保存少量比特状态的部件。"
+      },
+      {
+        "term": "指令集",
+        "definition": "处理器架构向软件提供的操作及规则。"
+      },
+      {
+        "term": "RAM",
+        "definition": "按地址访问的工作内存；常见系统DRAM具有易失性。"
+      },
+      {
+        "term": "SSD",
+        "definition": "通常基于闪存的持久存储设备。"
+      }
+    ]
+  },
+  "en": {
+    "title": "From switches to a computer",
+    "dek": "A photo edit connects logic, remembered state, instructions and storage.",
+    "scenario": "You brighten a photo and save a new copy. The screen shows one gesture, but the machine must represent values, transform them, retain intermediate results and move bytes between different kinds of storage. The cutaway separates these layers rather than pretending a single transistor edits a picture.",
+    "sections": [
+      {
+        "heading": "Physical signals implement logical values",
+        "paragraphs": [
+          "A bit is an abstract choice between two values. Electronic circuits represent that choice with specified voltage ranges, not a universal rule that zero means no electricity. A transistor can control conduction, and combinations of transistors implement gates with defined input/output behavior. Details such as voltage thresholds, noise margins and delays are engineering conditions behind the abstraction.",
+          "An AND gate produces one only when both inputs are one. XOR produces one when the two input bits differ. Those are functions on bits; they do not know whether a bit represents a photo, a letter or an account balance. The surrounding encoding and program give patterns their meaning. A gate symbol describes behavior, not the physical shape of a chip."
+        ]
+      },
+      {
+        "heading": "A half adder gives a complete small calculation",
+        "paragraphs": [
+          "For two one-bit inputs A and B, a half adder computes sum S = A XOR B and carry C = A AND B. With A=1 and B=1, S=0 and C=1, so the two-bit output written carry first is 10₂, equal to two in decimal. For inputs 0 and 1 the output is 01₂. The inputs remain separate signals.",
+          "This circuit has no carry-in. Adding a column that already receives a carry from a lower position needs a full adder or another suitable construction. Wider arithmetic combines many such logical operations and must define width and overflow behavior. Therefore the small example establishes a mechanism, not a complete processor or a universal image-brightening algorithm."
+        ]
+      },
+      {
+        "heading": "Remembered state makes sequences possible",
+        "paragraphs": [
+          "A purely combinational gate network determines outputs from current inputs after signals settle. To accumulate results across steps, the machine also needs state. Registers hold small collections of bits, typically updated according to clock and control signals. A register can retain an intermediate value while other circuitry computes what should replace it next.",
+          "The CPU combines control logic, arithmetic/logic units and registers. An instruction set specifies operations and their visible effects for software. A conceptual LOAD, ADD, STORE sequence reads a value, changes it and writes it back. Its notation is illustrative; real instruction sets, operand conventions, execution resources and compiler choices vary. The instruction set is an interface, not a list of user-level photo commands."
+        ]
+      },
+      {
+        "heading": "CPU, RAM and SSD perform different jobs",
+        "paragraphs": [
+          "Opening a stored photo requires software and operating-system services to bring relevant file data from persistent storage into working memory. RAM holds active data and code; CPU operations use registers and a memory hierarchy while processing them. The diagram omits decoding, graphics hardware, caches and storage controllers so that the roles remain visible.",
+          "Typical DRAM loses its contents without power, whereas a flash-based SSD retains stored data. STORE as a CPU instruction generally writes to an addressed memory location; it does not by itself mean “save this document permanently.” Saving a file requires a software path through buffering and the storage system. A successful-looking screen update alone is not evidence that a durable copy exists."
+        ]
+      },
+      {
+        "heading": "Follow the data before choosing hardware",
+        "paragraphs": [
+          "An edited pixel value may be correct in RAM while the original file remains unchanged. If the application crashes before saving, that unsaved work can disappear. Conversely, a large SSD provides file capacity without necessarily increasing the RAM available to an editor. These counterexamples explain why “more memory” is an ambiguous purchasing or troubleshooting statement.",
+          "AI photo tools still need stored model weights, working data, numerical operations and a route for saving outputs. Specialized accelerators change which component performs some operations; they do not remove encoding, state or data movement. Practical choices therefore depend on workload size, available memory, software support, energy and the path that actually limits completion. No performance ranking follows from this conceptual cutaway."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "stack",
+      "title": "From logical behavior to a saved photo",
+      "nodes": [
+        {
+          "label": "Signals and gates",
+          "detail": "Voltage ranges implement bit functions"
+        },
+        {
+          "label": "Half adder",
+          "detail": "1 + 1 gives carry 1 and sum 0"
+        },
+        {
+          "label": "Registers",
+          "detail": "Hold state between steps"
+        },
+        {
+          "label": "CPU and instructions",
+          "detail": "Control arithmetic and memory operations"
+        },
+        {
+          "label": "RAM and SSD",
+          "detail": "Working data differs from persistent files"
+        }
+      ],
+      "caption": "Conceptual layers. The half adder has no carry-in; memory STORE is not a guarantee of durable file saving.",
+      "alt": "A photo edit is unpacked into voltage-encoded bits, a half adder producing 10₂, state-holding registers, CPU instructions and separate RAM and SSD data paths."
+    },
+    "walkthrough": [
+      {
+        "title": "Input bits",
+        "text": "A=1 and B=1 enter both XOR and AND as separate signals."
+      },
+      {
+        "title": "Compute two outputs",
+        "text": "XOR gives sum 0; AND gives carry 1. Writing carry then sum gives 10₂."
+      },
+      {
+        "title": "Retain and process",
+        "text": "Registers hold intermediate values while instructions coordinate further operations."
+      },
+      {
+        "title": "Save the result",
+        "text": "The edited working image reaches persistent storage only through the application and storage software path."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A CPU STORE instruction automatically saves a photo to SSD.",
+        "correction": "It ordinarily updates memory. File encoding, buffering and durable storage are additional operations."
+      },
+      {
+        "claim": "A half adder handles every column of any addition.",
+        "correction": "It has no carry-in; wider addition must account for carries and numeric width."
+      }
+    ],
+    "industry": {
+      "title": "Hardware names describe different constraints",
+      "body": "Photo editing, product-image pipelines and office media work depend on the complete data path. Capacity, latency, bandwidth, computation and persistence solve different problems. A component label alone cannot identify the bottleneck."
+    },
+    "ai": {
+      "title": "AI uses the same foundations",
+      "body": "Model weights and activations are encoded values; inference executes numerical operations on CPUs or accelerators. The contemporary notes connect these durable roles to dated systems developments without putting changing model rankings in the poster."
+    },
+    "takeaways": [
+      "Gates implement functions; registers preserve state between operations.",
+      "An instruction set coordinates visible operations, while hardware implements them.",
+      "Working memory and persistent storage have different failure and capacity properties."
+    ],
+    "glossary": [
+      {
+        "term": "Logic gate",
+        "definition": "A circuit implementing a specified function on logical inputs."
+      },
+      {
+        "term": "Half adder",
+        "definition": "A two-input one-bit adder producing sum and carry, without carry-in."
+      },
+      {
+        "term": "Register",
+        "definition": "A small state-holding collection of bits within digital circuitry."
+      },
+      {
+        "term": "Instruction set",
+        "definition": "The software-visible operations and rules supported by a processor architecture."
+      },
+      {
+        "term": "RAM",
+        "definition": "Working memory with addressed access; typical system DRAM is volatile."
+      },
+      {
+        "term": "SSD",
+        "definition": "A persistent storage device, commonly based on flash memory."
+      }
+    ]
+  },
+  "current_context_ids": [
+    "memory-hierarchy"
+  ]
+}

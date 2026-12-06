@@ -4,13 +4,13 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season02: From organized data to reliable requests](https://h8ab.github.io/computing-explained-visually/en/seasons/02/) · [Original72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 03: From a photo to a knowledge assistant with sources](https://h8ab.github.io/computing-explained-visually/en/seasons/03/) · [Original72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**Two seasons: 24 image-led lessons,48 GPT teaching posters, in selectable English and Chinese.**
+**Three seasons: 36 image-led lessons, 72 GPT teaching posters, in selectable English and Chinese.**
 Each language has its own GPT-generated teaching poster with integrated explanations, examples and illustrations. The poster is the main reading surface; long-form text, terms, code and sources stay in a closed supporting section. Posters can be enlarged and downloaded. Editable SVG mechanism maps are retained as supplementary source assets. Switching languages keeps the
 current lesson and, with JavaScript enabled, its current section. There are no
 student exercises, quizzes, assignments, sign-ins or AI API requirements.
@@ -51,9 +51,26 @@ The last lesson includes complete Python code and checked synthetic results.
 
 The SQLite order example and lost-response retry example are complete, checked demonstrations, not assignments. Each new lesson links to dated contemporary industry/society/AI evidence.
 
+## The third season · original-plan units
+
+25. **T04-L1** — From switches to a computer
+26. **T04-L2** — How an instruction executes
+27. **T05-L0** — Why music can play while you work
+28. **T05-L1** — Processes, threads and files
+29. **T11-L0** — Why some interfaces feel understandable
+30. **T11-L1** — Pixels, coordinates and interaction state
+31. **T11-L2** — How an image and an interface are formed
+32. **T11-L3** — Making an accessible interactive explanation
+33. **T09-L2** — From vectors to generative models
+34. **T07-L4** — From databases to data and search systems
+35. **T07-L5** — Why AI needs continuously governed data
+36. **T09-L3** — Following an AI workflow end to end
+
+The accessible triangle-to-pixel stepper and offline source-backed assistant are complete demonstrations. The assistant combines a tiny trained topic router with permission/version/deletion filtering and exact source quotations; it does not call an LLM. Every new lesson includes dated contemporary evidence.
+
 ## Run and maintain
 
-Python 3.9+ and the standard library are sufficient. No install step is needed.
+Python 3.9+ and the standard library build the course and run the Python demonstrations. No install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
 
 ```sh
 python3 scripts/check_content.py
@@ -75,18 +92,18 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 48 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 72 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
-- `examples/`: complete worked Python examples and synthetic CSV data.
+- `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
 - `curriculum/`: long-term 72-unit map, published vs planned.
 
 ## Editorial status and future scope
 
-Version 0.2.0 (two seasons, 2026-12-06) was produced with AI assistance and checked for bilingual structure,
+Version 0.3.0 (three seasons, 2026-12-06) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
-are welcome. Season01 sources were checked on2026-12-02; season02 sources and dated context on2026-12-06. A verification date is not a claim
+are welcome. Season01 sources were checked on2026-12-02; season 02/03 sources and dated context on 2026-12-06. A verification date is not a claim
 that the underlying source was published that day.
 
 The long-term map has 12 directions and six depths: notice, name, explain, follow
@@ -109,3 +126,5 @@ Sources and names retain their own terms: [third-party notices](THIRD_PARTY_NOTI
 ## Retained project requirements
 
 Read [PROJECT_BRIEF.md](PROJECT_BRIEF.md), [AGENTS.md](AGENTS.md), and [EDITORIAL.md](EDITORIAL.md). The original user brief and full72-unit plan are retained under `curriculum/`; future seasons must follow them and combine durable fundamentals with contemporary society, work, industry and AI. This is a permanent requirement, not only a season-two theme.
+
+The permanent depth requirement also applies: explanations must be substantial. Use staged detail while retaining mechanisms, assumptions, causal steps, terms, exceptions and tradeoffs; accessibility is not a reason to remove essential knowledge.

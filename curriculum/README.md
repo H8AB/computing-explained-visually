@@ -35,3 +35,7 @@ original. No university endorsement or degree equivalence is implied.
 `original-blueprint.json` is the complete original planning archive; later confirmed requirements override exercise/format proposals in that archive. `plan.json` extracts all72 original units and prerequisites. `seasons.json` assigns original units to releases. `scripts/check_curriculum.py` checks that new titles, units and prerequisites follow the accepted plan and each new season includes dated contemporary context.
 
 原始需求与长期要求见项目根目录 `PROJECT_BRIEF.md`、`AGENTS.md` 与 `EDITORIAL.md`。第二期按照原有消息/购物优先案例展开，不另建替代课程结构。
+
+第三期按原规划继续相册与知识助手案例，包含硬件/系统、图形/交互、生成模型和
+数据/检索治理 12 个单元，累计发布 36/72 单元。信息充实度是长期要求：分层解释，
+保留完整机制、条件、因果过程、必要术语、例外和取舍，不为易懂而过度简化。

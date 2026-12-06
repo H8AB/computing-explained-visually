@@ -1,0 +1,163 @@
+{
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-01-06",
+  "notes": [
+    {
+      "id": "memory-hierarchy",
+      "published": "2026-11-05",
+      "source": "NVIDIA · vendor technical report",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "lesson_ids": [
+        "25",
+        "26"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Hardware and AI infrastructure",
+        "title": "AI makes the memory hierarchy a visible design problem",
+        "body": "NVIDIA describes coordinating GPU memory, CPU memory, storage and serving software to reuse model context. This is a vendor account of its own architecture and workloads.",
+        "implication": "Distinguishing registers, caches, working memory and persistent storage helps explain why moving and reusing data can matter as much as adding arithmetic units. These tiers have different roles and costs.",
+        "limit": "No advertised speedup, benchmark ranking or claim that storage replaces GPU memory is adopted. A server example does not establish phone performance."
+      },
+      "zh": {
+        "category": "硬件与 AI 基础设施",
+        "title": "AI 让存储层次成为看得见的设计问题",
+        "body": "NVIDIA 介绍了协调 GPU 内存、CPU 内存、存储及服务软件来复用模型上下文的设计。这是厂商对自身架构和工作负载的说明。",
+        "implication": "分清寄存器、缓存、工作内存与持久存储，才能解释为什么数据移动和复用也会决定速度，各层承担不同角色与成本。",
+        "limit": "不采用宣传中的加速比或排名，也不把存储层描述为 GPU 内存的等价替代；服务器案例不能证明手机表现。"
+      }
+    },
+    {
+      "id": "agent-runtime-boundaries",
+      "published": "2026-11-12",
+      "source": "Anthropic · private-beta product announcement",
+      "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
+      "lesson_ids": [
+        "27",
+        "28"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Operating systems and tool execution",
+        "title": "An agent's instructions need an execution boundary",
+        "body": "Anthropic announced a private beta for self-hosted Managed Agents and described separating tool-execution sandboxes, orchestration, credentials and session history.",
+        "implication": "Processes, address spaces, files and system calls are useful foundations for asking where generated code runs and what resources it can affect. A natural-language request does not itself enforce isolation or grant file access.",
+        "limit": "Product architecture and beta status as announced, not an independent security evaluation. Self-hosting alone does not guarantee containment; this lesson does not implement a sandbox."
+      },
+      "zh": {
+        "category": "操作系统与工具执行",
+        "title": "智能体的指令需要实际的执行边界",
+        "body": "Anthropic 宣布自托管 Managed Agents 的私有测试，并说明工具执行沙箱、编排、凭证和会话历史的分离方式。",
+        "implication": "进程、地址空间、文件与系统调用，帮助我们追问生成的代码在哪里运行、能影响哪些资源；自然语言请求本身不能强制隔离或授予文件权限。",
+        "limit": "按发布时的产品架构和测试状态记录，不是独立安全评估；自托管不自动保证隔离，本课也没有实现安全沙箱。"
+      }
+    },
+    {
+      "id": "accessible-ai-interfaces",
+      "published": "2026-12-02",
+      "source": "Apple · official accessibility demonstration",
+      "url": "https://www.youtube.com/watch?v=B8vBySs1oqg",
+      "lesson_ids": [
+        "29",
+        "32"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Society and accessibility",
+        "title": "More ways to perceive and control an interface",
+        "body": "Apple’s December accessibility video describes Magnifier, VoiceOver, Voice Control and other built-in features in the context of parenting with disabilities, connecting some of these features to Apple Intelligence.",
+        "implication": "A photo interface serves people with different visual, motor and reading needs. Meaningful labels, keyboard controls, text alternatives, visible status and recovery remain design responsibilities when AI adds another input or description channel.",
+        "limit": "A vendor demonstration, not an independent user study or proof of universal availability, recognition accuracy or accessibility. The video’s description, publication date and official publisher were checked; no performance result is inferred."
+      },
+      "zh": {
+        "category": "社会与无障碍",
+        "title": "感知与操作界面，可以有更多路径",
+        "body": "Apple 的 12 月无障碍视频在残障人士育儿情境中介绍放大器、旁白、语音控制等内置功能，并在说明中将部分功能与 Apple Intelligence 联系起来。",
+        "implication": "照片界面面对不同视觉、动作和阅读需求的人。AI 增加输入与描述渠道时，有意义的标签、键盘操作、文字替代、状态反馈和错误恢复仍要被设计出来。",
+        "limit": "厂商演示，不是独立用户研究，也不能证明普遍可用、识别准确或已经充分无障碍；已核对官方发布者、日期与视频说明，不据此推断效果指标。"
+      }
+    },
+    {
+      "id": "image-editing-evidence",
+      "published": "2026-11-16",
+      "source": "Google Workspace · product update",
+      "url": "https://workspaceupdates.googleblog.com/2026/11/google-pics-upgrades-to-nano-banana-21-for-higher-quality-image-generation-and-editing.html",
+      "lesson_ids": [
+        "30",
+        "31",
+        "33"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Images and generative models",
+        "title": "A better image editor still changes sampled visual content",
+        "body": "Google Workspace announced an image-model update for Google Pics, claiming improvements in visual quality, edit fidelity and text rendering.",
+        "implication": "Coordinates, sampling and rendering explain the displayed image; learned generation proposes new content rather than recovering a uniquely true scene. Inspect requested edits and surrounding details, including text, before treating the output as evidence.",
+        "limit": "Vendor product claims, not independently reproduced measurements. This announcement does not establish the model's internal architecture or justify calling every image generator a diffusion model."
+      },
+      "zh": {
+        "category": "图像与生成模型",
+        "title": "编辑器升级后，仍须核对图像内容怎样变化",
+        "body": "Google Workspace 宣布 Google Pics 的图像模型更新，并称其视觉质量、编辑保真度与文字呈现有所改善。",
+        "implication": "坐标、采样和渲染解释画面如何显示；学习式生成提出新内容，并不恢复唯一真实的场景。使用结果前，应核对目标编辑、周边细节及文字。",
+        "limit": "厂商产品主张，未独立复现实测；发布信息不证明内部模型架构，也不能把所有图像生成器都称作扩散模型。"
+      }
+    },
+    {
+      "id": "permission-aware-search",
+      "published": "2026-11-17",
+      "source": "Microsoft Foundry · product and preview announcement",
+      "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683",
+      "lesson_ids": [
+        "34",
+        "35"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Enterprise data and retrieval",
+        "title": "Grounding includes sources, relationships and permissions",
+        "body": "Microsoft announced permission-aware SharePoint grounding alongside preview knowledge graphs and a retrieval model in Foundry IQ. The announced components have different release stages.",
+        "implication": "Search quality and allowed access are separate questions. Indexes need version and lineage information, and each request must enforce the caller's current permissions before material reaches the answer context. Source changes and deletions need a propagation policy.",
+        "limit": "A vendor announcement, not a cross-product capability comparison or proof of correct access control in every deployment. The course's offline example is not an implementation of this product."
+      },
+      "zh": {
+        "category": "企业数据与检索",
+        "title": "有据检索，也包括关系与权限",
+        "body": "Microsoft 宣布 Foundry IQ 中带权限的 SharePoint 资料支持，以及处于预览阶段的知识图谱和检索模型；各项能力的发布阶段不同。",
+        "implication": "相关性与允许访问是两件事。索引需要版本和血缘，每次请求都应在资料进入回答上下文之前执行当前权限；更新和删除还要有传播规则。",
+        "limit": "厂商发布，不是跨产品比较，也不能证明任意部署的权限配置正确；课程离线示例没有复现该产品。"
+      }
+    },
+    {
+      "id": "agent-memory-evidence",
+      "published": "2026-11-06",
+      "source": "Anthropic · first-party engineering and evaluation report",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "lesson_ids": [
+        "36"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Knowledge assistants and evaluation",
+        "title": "External memory is not the same as changing model weights",
+        "body": "Anthropic describes transcripts, notes, organized memory and injected context, and reports evaluations of their contributions to agent behavior. Its definition separates stored external memory from model-weight changes.",
+        "implication": "A small source-backed assistant makes the data path inspectable: routing, allowed documents, retrieval, quoted evidence and refusal. Stored notes can become stale or wrong, so lineage and fixed evaluation cases remain necessary.",
+        "limit": "First-party experiments on specified tasks do not guarantee general improvement. Our tiny classifier and extractive retrieval demo neither reproduces the reported agents nor measures an LLM's capabilities."
+      },
+      "zh": {
+        "category": "知识助手与评测",
+        "title": "外部记忆与改变模型参数，是不同的事",
+        "body": "Anthropic 介绍了记录、笔记、组织后的记忆与注入上下文，并报告这些部分对智能体表现的评测；其定义区分了外部保存的记忆与模型参数变化。",
+        "implication": "微型有出处助手把主题路由、允许的资料、检索、引文和拒答逐步展示出来。笔记可能过时或有误，因此仍需血缘和固定评估案例。",
+        "limit": "研究方在特定任务上的实验不保证普遍改善；本课微型分类器与摘录检索没有复现该智能体，也不测量大模型能力。"
+      }
+    }
+  ]
+}

@@ -43,3 +43,18 @@ Input cannot be the output; an existing output file is never overwritten.
 
 第二期示例是完整演示，不是练习。运行不需要AI服务或第三方Python包，不访问外部网络；
 HTTP仅使用本机回环接口。数据库示例用虚构数据，金额为整数分，不包含税费、退款和完整记账。
+
+## Season 03 complete examples / 第三期完整示例
+
+- [Triangle-to-pixel stepper](pixel-viewer/README.md), lesson 32: original,
+  translated, sampled and raster states. Three explicit sampled cells, bilingual
+  text alternative, native keyboard controls, pause and reduced-motion behavior.
+  Runs locally in the browser with no external libraries.
+- [Source-backed assistant](source-assistant/README.md), lesson 36: a tiny trained
+  topic router plus authorization/version/deletion filtering, lexical retrieval
+  and exact source quotations. Python standard library, no LLM or external API.
+  Four fixed synthetic questions per language include supported answers and refusals.
+
+两者均是完整示例，不是练习。交互图解需要浏览器 JavaScript；关闭时保留静态图和
+完整文字状态。离线助手没有生成模型，检索可能漏掉相关资料，少量固定案例通过
+不代表通用准确率或生产安全保证。具体实现和边界见各目录说明。

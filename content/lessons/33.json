@@ -1,0 +1,330 @@
+{
+  "id": "33",
+  "unit_id": "T09-L2",
+  "slug": "from-vectors-to-generative-models",
+  "track": "T09",
+  "level": "L2",
+  "prerequisites": [
+    "24",
+    "05"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 14,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Google ML Crash Course — Neural networks",
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+      "supports": "Layered transformations, nonlinear patterns and neural-network training.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Google ML Crash Course — Gradient descent",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "supports": "Local slopes guide parameter updates; learning rate affects the update.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Vaswani et al. — Attention Is All You Need",
+      "url": "https://arxiv.org/html/1706.03762v7",
+      "supports": "Attention combines value representations; Transformer layers use attention and feed-forward networks.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Ho, Jain and Abbeel — Denoising Diffusion Probabilistic Models",
+      "url": "https://hojonathanho.github.io/diffusion/",
+      "supports": "Diffusion training and sampling give a representative denoising-based image-generation route.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "Google for Developers — Machine Learning Crash Course: Embeddings",
+      "url": "https://www.youtube.com/watch?v=my5wFNQpFO0",
+      "supports": "Learned embeddings provide numerical representations of relationships.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "From vectors to generative models",
+    "dek": "Numbers are transformed; generation does not verify truth.",
+    "scenario": "A photo assistant can describe a cat and generate another picture. Both actions involve numerical representations, but they need not use the same architecture or produce evidence that a statement is true.",
+    "sections": [
+      {
+        "heading": "Vectors and networks are numerical building blocks",
+        "paragraphs": [
+          "A vector is an ordered list of numbers. A two-number example, (2,1), is small enough to draw, while practical embeddings can have many coordinates. Learned embeddings make certain relationships useful to a particular task; the coordinates are not a dictionary of human meanings or a universal measure of truth.",
+          "A neural network combines parameterized transformations, often with nonlinear operations, in layers. Changing its learned weights changes the function it computes. A small colored network is an illustration of dependence between numbers, not a map of a biological brain. Different architectures share these numerical ideas without sharing every component."
+        ]
+      },
+      {
+        "heading": "Training uses loss and gradients; inference uses the resulting weights",
+        "paragraphs": [
+          "A training objective assigns a loss to predictions on examples. The gradient describes local slopes of that objective with respect to parameters. Gradient descent takes a suitably sized step in the opposite direction; a step that is too large can increase loss. Complex neural-network objectives do not promise a global minimum.",
+          "Inference runs a trained model on current input. The supplied conversation or retrieved document is context, which can influence this output without permanently changing the model weights. A product may separately store memories or run further training, but reading a document during an ordinary call is not by itself the same operation as weight training."
+        ]
+      },
+      {
+        "heading": "Tokens become representations before text is generated",
+        "paragraphs": [
+          "A text tokenizer maps text to token identifiers. Tokens may be word pieces, punctuation or other units, so the poster tiles are a toy segmentation rather than the behavior of a particular tokenizer. Embeddings turn identifiers into numerical vectors, and position information helps the model distinguish arrangements of a sequence.",
+          "A representative autoregressive Transformer produces a distribution over the next token using the available preceding context. A decoding rule chooses a token, appends it, and repeats. This can create coherent long passages, but probability under a learned model is not the same thing as a source-backed probability that a claim is true."
+        ]
+      },
+      {
+        "heading": "Attention mixes information rather than consulting an infallible database",
+        "paragraphs": [
+          "Attention computes context-dependent weights and combines value vectors. In the deliberately tiny example, weights 2/3 and 1/3 multiply (3,0) and (0,3), giving (2,1). The weights sum to one. This verifies only the illustrated arithmetic; real models use many positions, heads, transformations and additional layers.",
+          "A Transformer uses attention alongside other components such as feed-forward layers. Its internal state can combine information from the supplied context and learned parameters. An attention picture does not establish why an entire answer was produced or provide a trustworthy citation. An application still needs to retrieve and check supporting material.",
+          "In a standard scaled dot-product attention head, learned projections form queries, keys and values. Query–key scores are scaled, any applicable mask is applied, and softmax normalizes allowed positions into weights for the values. A causal mask in an autoregressive text model prevents a position from reading future tokens during that computation. The toy mix starts after those weights have already been determined."
+        ]
+      },
+      {
+        "heading": "Diffusion illustrates a different route to generation",
+        "paragraphs": [
+          "A diffusion model learns a denoising task using data and a defined noise process. During a representative generation procedure, repeated model-guided steps transform a noisy state into a sample. The poster contrasts training with known added noise and generation with learned denoising; the three tiles compress a much longer numerical procedure.",
+          "This image route is shown beside the text route, not downstream of it. Diffusion systems can use Transformers, conditioning and other components, and not all image generators use the same method. A generated cat can look convincing without depicting an event that happened. Architecture, factual verification and provenance remain separate questions."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Numbers are transformed; generation does not verify truth.",
+      "nodes": [
+        {
+          "label": "Represent",
+          "detail": "Vectors and learned transformations"
+        },
+        {
+          "label": "Learn",
+          "detail": "Loss, gradients and weight updates"
+        },
+        {
+          "label": "Generate text",
+          "detail": "Tokens, attention and repeated decoding"
+        },
+        {
+          "label": "Generate images",
+          "detail": "One diffusion-based route"
+        },
+        {
+          "label": "Check",
+          "detail": "Sources and applicable evidence"
+        }
+      ],
+      "caption": "Two representative generation routes share numerical ideas. Attention arithmetic is illustrative: 2/3×(3,0)+1/3×(0,3)=(2,1). Training and inference have different roles; a plausible result is not evidence of a real event.",
+      "alt": "Two representative generation routes share numerical ideas. Attention arithmetic is illustrative: 2/3×(3,0)+1/3×(0,3)=(2,1). Training and inference have different roles; a plausible result is not evidence of a real event."
+    },
+    "walkthrough": [
+      {
+        "title": "Represent input",
+        "text": "The toy vector (2,1) is an ordered pair, not a human-readable meaning label."
+      },
+      {
+        "title": "Check one attention mix",
+        "text": "Two-thirds of (3,0) is (2,0), and one-third of (0,3) is (0,1). Their sum is (2,1)."
+      },
+      {
+        "title": "Follow two generation routes",
+        "text": "A text model chooses another token; a representative diffusion model repeatedly denoises a state. Neither is a universal diagram of all models."
+      },
+      {
+        "title": "Separate context from weights",
+        "text": "A retrieved policy can inform this answer without updating trained parameters; verify that the answer is supported by that policy."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Every token is a whole word.",
+        "correction": "Token boundaries depend on the tokenizer; the tiles are explicitly illustrative."
+      },
+      {
+        "claim": "A plausible generated image or answer proves what happened.",
+        "correction": "Generation and factual verification solve different problems; check evidence and provenance."
+      }
+    ],
+    "industry": {
+      "title": "Work flows through representations",
+      "body": "Photo tools, search and writing assistants turn human material into numerical forms. Teams need to understand where inputs are transformed, which model is used, what a failure costs and how outputs will be checked."
+    },
+    "ai": {
+      "title": "Architectures change; distinctions stay useful",
+      "body": "New multimodal systems can combine components in new ways. Track dated architecture claims separately while preserving the distinctions among training, current context, generation and evidence. This poster does not claim to document a particular current commercial model."
+    },
+    "takeaways": [
+      "Vectors and networks provide numerical representations and transformations.",
+      "Training changes weights; ordinary inference uses weights with current input.",
+      "Transformers and diffusion illustrate different generation routes; convincing output still needs evidence."
+    ],
+    "glossary": [
+      {
+        "term": "Vector",
+        "definition": "An ordered list of numerical coordinates."
+      },
+      {
+        "term": "Embedding",
+        "definition": "A learned numerical representation useful for a task."
+      },
+      {
+        "term": "Gradient",
+        "definition": "Local derivatives of an objective with respect to parameters."
+      },
+      {
+        "term": "Token",
+        "definition": "A unit produced by a tokenizer, not necessarily a word."
+      },
+      {
+        "term": "Attention",
+        "definition": "A context-dependent combination of value representations."
+      },
+      {
+        "term": "Diffusion",
+        "definition": "A model family that learns a denoising-related generation process."
+      }
+    ]
+  },
+  "zh": {
+    "title": "从向量到生成模型",
+    "dek": "数值经过变换，生成不等于查证。",
+    "scenario": "相册助手既能描述猫，也能生成另一张猫图。两种能力都要处理数值表示，却不必采用相同架构，也都不能仅凭结果逼真，就证明一句话为真或一件事曾经发生。",
+    "sections": [
+      {
+        "heading": "向量与网络是数值积木",
+        "paragraphs": [
+          "向量是一组有顺序的数值。(2,1) 只有两个坐标，便于画出来；实际嵌入可以有很多维。学习得到的表示会保留对某项任务有用的关系，却不是逐项写着人类含义的字典。距离近也只是在特定表示和度量下接近，不能直接解释为事实正确。",
+          "神经网络把带参数的变换组织成多层，通常还包含非线性运算。权重改变，网络计算的函数也会改变。图中的彩色节点表示数值依赖，不是大脑结构的完整模拟。不同模型可以共享向量和层的思想，而没有完全相同的内部组件。"
+        ]
+      },
+      {
+        "heading": "训练用损失与梯度，推理使用已经得到的权重",
+        "paragraphs": [
+          "训练目标通过损失描述某种预测差错，梯度给出目标相对于参数的局部斜率。梯度下降选择合适步长，沿梯度的反方向调整；步子过大也可能使损失上升。复杂神经网络的训练不保证找到全局最小值，更不能把训练损失下降直接说成真实任务一定改善。",
+          "推理把当前输入送入已经训练的模型。对话或检索资料属于本次上下文，可以改变当前输出，而不必永久修改权重。产品可能另外保存记忆或安排后续训练，但普通调用中读到一份文件，与把这份文件用于参数训练，是需要分清的两件事。"
+        ]
+      },
+      {
+        "heading": "文本先成为 token 与表示，再逐步生成",
+        "paragraphs": [
+          "分词器把文本映射成 token 标识符；token 可以是词片段、标点或其他单位，不一定是完整词。图中的“一只”“猫”仅为示意，不是在宣称某个产品的实际分词结果。嵌入把标识符转换为数值向量，位置信息帮助模型区分不同排列。",
+          "一种自回归 Transformer 根据可见的前文，计算下一个 token 的概率分布。解码规则选取一个 token，把它加入已有序列，再继续计算。这个过程能够组织连贯文字，但模型认为某种文字续写概率高，不等于它已经核实其中陈述，也不等于它查到了来源。"
+        ]
+      },
+      {
+        "heading": "注意力混合信息，不是查询绝对正确的数据库",
+        "paragraphs": [
+          "注意力依据上下文计算权重，再对数值表示加权组合。图中两个值向量为 (3,0) 与 (0,3)，权重分别为 2/3 与 1/3，相加得到 (2,1)。权重之和为一。这只验证示意算术；实际系统还有许多位置、注意力头、变换和其他层。",
+          "Transformer 把注意力与前馈网络等组件结合起来。内部表示会受到当前上下文和训练权重共同影响。画出注意力连线，并不能完整解释某次回答的全部原因，也不能自动提供可靠引用。应用仍需要取得相关材料，核对材料是否真正支持答案。",
+          "在标准缩放点积注意力头中，学习到的投影先形成查询 Q、键 K 与值 V。查询与键的评分经过缩放和适用的掩码处理，再用 softmax 把允许位置规范化为权重，用于组合值。自回归文本模型采用因果掩码，使某位置在该计算中不能读取未来 token。图中的小例子从权重已经确定之后开始，不是在展示完整评分过程。"
+        ]
+      },
+      {
+        "heading": "扩散展示另一条生成路线",
+        "paragraphs": [
+          "扩散模型利用数据与确定的加噪过程学习去噪相关任务。一种典型生成过程从噪声状态出发，反复执行模型引导的步骤，逐渐得到样本。图中把训练时加入已知噪声，与生成时使用学到的去噪能力分开，三张小图压缩了更长的数值过程。",
+          "图像路线与文本路线并列，而不是必须先生成文字才能扩散。扩散系统也可以采用 Transformer、条件信息和其他组件，图像生成方法也不只有扩散。生成的猫可以很逼真，却没有拍摄对应真实事件。模型架构、事实核验与内容来源，仍需分别讨论。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "数值经过变换，生成不等于查证。",
+      "nodes": [
+        {
+          "label": "表示",
+          "detail": "向量与带权重的变换"
+        },
+        {
+          "label": "学习",
+          "detail": "损失、梯度与权重更新"
+        },
+        {
+          "label": "生成文本",
+          "detail": "token、注意力与重复解码"
+        },
+        {
+          "label": "生成图像",
+          "detail": "一种扩散路线"
+        },
+        {
+          "label": "核对",
+          "detail": "来源与适用证据"
+        }
+      ],
+      "caption": "两种代表性生成路线共享数值思想。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，合理结果不是现实事件的证据。",
+      "alt": "两种代表性生成路线共享数值思想。注意力算术仅示意：2/3×(3,0)+1/3×(0,3)=(2,1)。训练与推理不同，合理结果不是现实事件的证据。"
+    },
+    "walkthrough": [
+      {
+        "title": "表示输入",
+        "text": "(2,1) 是有顺序的数对，不是写着人类含义的标签。"
+      },
+      {
+        "title": "核对一次加权",
+        "text": "(3,0) 的三分之二是 (2,0)，(0,3) 的三分之一是 (0,1)，相加为 (2,1)。"
+      },
+      {
+        "title": "分别看两条路线",
+        "text": "文本模型继续选择 token，典型扩散过程反复去噪；两者都不是所有模型的统一结构图。"
+      },
+      {
+        "title": "分清上下文与权重",
+        "text": "检索来的规定可以影响本次回答，而无需更新参数；仍要核对它是否支持答案。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "每个 token 都是完整词。",
+        "correction": "边界取决于分词器；图中的分词明确只是示意。"
+      },
+      {
+        "claim": "逼真的生成图或回答证明了真实情况。",
+        "correction": "生成和事实核验解决不同问题，需要检查证据与来源。"
+      }
+    ],
+    "industry": {
+      "title": "工作中的数值表示",
+      "body": "相册工具、搜索与写作助手都把人的资料转换成数值表示。团队需要理解资料在哪里变换、用了什么模型、失败有什么代价，以及输出要怎样核对。"
+    },
+    "ai": {
+      "title": "架构会变，基本区分仍有用",
+      "body": "新的多模态系统会组合不同组件。具体架构主张放在有日期的资料中跟踪，同时保留训练、当前上下文、生成和证据之间的基本区分。本图不声称描述某个商业模型的当前内部实现。"
+    },
+    "takeaways": [
+      "向量与网络提供数值表示和变换。",
+      "训练改变权重；普通推理把权重与当前输入结合起来。",
+      "Transformer 与扩散展示不同生成路线，结果可信仍要有证据。"
+    ],
+    "glossary": [
+      {
+        "term": "向量",
+        "definition": "一组有顺序的数值坐标。"
+      },
+      {
+        "term": "嵌入",
+        "definition": "为某种任务学习得到的数值表示。"
+      },
+      {
+        "term": "梯度",
+        "definition": "目标相对于各参数的局部导数。"
+      },
+      {
+        "term": "token",
+        "definition": "分词器产生的单位，不一定是词。"
+      },
+      {
+        "term": "注意力",
+        "definition": "依据上下文对值表示进行加权组合。"
+      },
+      {
+        "term": "扩散",
+        "definition": "学习去噪相关生成过程的一类模型。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "image-editing-evidence"
+  ]
+}

@@ -30,6 +30,14 @@ Applies permanently to every season, not only season two.
 
 ## Release requirements
 
+The user's permanent depth requirement is: “信息要有足够的充实度，不要为了易懂太过于简化”.
+Use accessible language and staged detail while preserving the mechanism.
+For each new lesson, review that the illustration and supporting explanation
+together cover the original unit's knowledge scope, trace a concrete process,
+explain why steps cause the result, state relevant assumptions and limits, and
+develop at least one practical tradeoff or counterexample. A list of terms, a
+decorative metaphor, or extra prose without added explanation is insufficient.
+
 - Every new lesson maps to an original unit; prerequisite units are already published
   or earlier in the same release. Original titles/knowledge coverage are traceable.
 - Each new lesson includes a foundation, life/work/industry context and AI connection.

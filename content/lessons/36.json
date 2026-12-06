@@ -1,0 +1,315 @@
+{
+  "id": "36",
+  "unit_id": "T09-L3",
+  "slug": "verify-an-ai-workflow",
+  "track": "T09",
+  "level": "L3",
+  "prerequisites": [
+    "33",
+    "12",
+    "19"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 14,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "scikit-learn — NearestCentroid",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.NearestCentroid.html",
+      "supports": "Centroids learned from labeled classes provide a simple classification idea; the project implements its own cosine-based router without this dependency.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Google ML Crash Course — Dividing datasets",
+      "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+      "supports": "Keep learning and evaluation roles separate; repeated evaluation use weakens independence.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Manning, Raghavan and Schütze — Evaluation of retrieval",
+      "url": "https://www-nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html",
+      "supports": "Evaluate retrieval against explicit relevance judgments rather than answer fluency.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Following an AI workflow end to end",
+    "dek": "A trained router, filtered retrieval and exact quotations run offline.",
+    "scenario": "A fictional company helper answers a photo-policy question. The whole trace is visible and runnable with Python’s standard library. No model service, network request or LLM is involved.",
+    "sections": [
+      {
+        "heading": "Learn a tiny routing model from a separate fixture",
+        "paragraphs": [
+          "The complete offline example lives in examples/source-assistant. It trains a deliberately small topic router from twelve labeled synthetic examples: six photo examples and six billing examples across English and Chinese. English word features and overlapping Chinese two-character features form a vocabulary. Each topic’s centroid is the mean of its training feature vectors.",
+          "At prediction time, the question’s feature vector is compared with topic centroids using cosine similarity. The highest scoring topic is selected only when it reaches at least the fixed teaching threshold of 0.10; otherwise routing returns unknown. This is a trained classifier, but it is not a language model. The threshold is a project choice, not a calibrated confidence probability, and vocabulary gaps can cause wrong routing or refusal."
+        ]
+      },
+      {
+        "heading": "Keep authorization independent of the classifier",
+        "paragraphs": [
+          "The main trace asks “May I share a team photo?” and routes to photo. The application then checks the caller’s allowed audience, source revision and deletion state before computing retrieval scores. Public KB-PHOTO-v2 is eligible. KB-PHOTO-v1 is superseded, KB-CLIENT-v1 is staff-only, and KB-DELETED-v1 is marked deleted. The topic label cannot override those checks.",
+          "The demonstration supplies public or staff as a caller parameter so the filtering mechanism is visible. This is not authentication: a deployed application needs an independently trusted identity. The example uses an in-memory source store with current revision metadata and no cache, avoiding a claim that it demonstrates distributed permission propagation or production-grade identity management."
+        ]
+      },
+      {
+        "heading": "Retrieve matching evidence and quote rather than invent",
+        "paragraphs": [
+          "Lexical retrieval compares question terms with each eligible record’s retrieval text. It requires at least two overlapping terms and ranks qualifying records by normalized overlap. For the displayed English question, team and photo are among the matching words. For Chinese, the same workflow uses overlapping bigrams, not automatic translation or semantic embeddings.",
+          "The chosen record returns its stored sentence exactly: “Share only after consent.” with citation [KB-PHOTO-v2]. The Chinese edition quotes “取得同意后才能分享。” The source identifier makes the support inspectable, but it does not prove the fictional policy is complete, generally applicable or legally sufficient. Quotation prevents free-form fabrication in this example; it cannot fix bad source content."
+        ]
+      },
+      {
+        "heading": "Refusal is an observable outcome with several possible causes",
+        "paragraphs": [
+          "The weather question has no supported answer in the supplied collection, so the workflow returns “No supported answer.” A public question about the restricted client embargo also refuses. This does not prove the information does not exist; it says the current workflow lacks eligible supporting evidence. Do not reveal a hidden document’s contents merely to explain the refusal.",
+          "A paraphrase can also fail because its words do not overlap enough, even when an applicable policy exists. A wrong route may exclude the correct topic, while an overbroad lexical match may retrieve an irrelevant sentence. Separate route, permitted candidate list, match rule and citation when diagnosing failure. Adding an LLM would introduce another answer-generation stage with its own support and behavior checks."
+        ]
+      },
+      {
+        "heading": "Fixed held-out cases are regression evidence, not a universal score",
+        "paragraphs": [
+          "The repository keeps training.json separate from heldout.json. Four fixed cases per language cover a public photo quote, a billing quote, a restricted question and an unknown topic. Evaluation compares the exact answer and citation, including expected refusals. These examples demonstrate the contract and catch regressions; they are too small and constructed to estimate general accuracy.",
+          "The checks also exercise deletion and revision changes and ensure a topic choice cannot bypass filtering. Once developers inspect and adjust against a fixture, repeated passing is development evidence rather than a fresh independent test. New deployment questions, data drift, language variation, support quality, latency and authenticated access need further evaluation under their actual conditions."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "A trained router, filtered retrieval and exact quotations run offline.",
+      "nodes": [
+        {
+          "label": "Train",
+          "detail": "Labeled examples become topic centroids"
+        },
+        {
+          "label": "Route",
+          "detail": "Predict topic, never permission"
+        },
+        {
+          "label": "Filter",
+          "detail": "Audience, current revision and deletion"
+        },
+        {
+          "label": "Retrieve",
+          "detail": "Match eligible lexical evidence"
+        },
+        {
+          "label": "Answer",
+          "detail": "Exact quotation with citation, or refusal"
+        }
+      ],
+      "caption": "A trained topic router sends the question to photo; independent filters precede lexical ranking. The answer quotes KB-PHOTO-v2 exactly. Restricted, superseded and deleted records are excluded; unsupported questions refuse.",
+      "alt": "A trained topic router sends the question to photo; independent filters precede lexical ranking. The answer quotes KB-PHOTO-v2 exactly. Restricted, superseded and deleted records are excluded; unsupported questions refuse."
+    },
+    "walkthrough": [
+      {
+        "title": "Read a question",
+        "text": "Public user asks: May I share a team photo? The learned route is photo."
+      },
+      {
+        "title": "Filter before scoring",
+        "text": "Current, public, undeleted KB-PHOTO-v2 remains eligible; superseded, restricted and deleted records do not."
+      },
+      {
+        "title": "Quote the evidence",
+        "text": "Return Share only after consent. [KB-PHOTO-v2], rather than generate new policy advice."
+      },
+      {
+        "title": "Observe a refusal",
+        "text": "A weather question returns No supported answer. Fixed cases separately check answers, citations and refusals."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The classifier selecting photo authorizes every photo document.",
+        "correction": "Routing and authorization are independent; filters run before scoring."
+      },
+      {
+        "claim": "Passing four fixed examples demonstrates general real-world accuracy.",
+        "correction": "It demonstrates behavior on a tiny synthetic regression fixture, with stated limits."
+      }
+    ],
+    "industry": {
+      "title": "A small trace makes responsibilities visible",
+      "body": "Source owners provide fictional policy records; data handling retains versions and audiences; the application enforces access and refusal. Teams can inspect these boundaries before connecting larger models or more consequential sources."
+    },
+    "ai": {
+      "title": "A larger generator adds a stage, not a guarantee",
+      "body": "Modern assistants may use richer retrieval and generative synthesis. This offline example isolates training, routing, evidence selection and support so changes can be evaluated. It does not reproduce a commercial model or establish production reliability."
+    },
+    "takeaways": [
+      "A tiny classifier learns topic centroids from labeled examples.",
+      "Authorization, version and deletion checks precede evidence ranking.",
+      "An answer needs inspectable support; fixed examples and citations have limits."
+    ],
+    "glossary": [
+      {
+        "term": "Centroid",
+        "definition": "The coordinate-wise mean representation of a class’s training examples."
+      },
+      {
+        "term": "Cosine similarity",
+        "definition": "A measure of alignment between nonzero vectors."
+      },
+      {
+        "term": "Lexical retrieval",
+        "definition": "Matching through terms rather than learned semantic similarity."
+      },
+      {
+        "term": "Extractive answer",
+        "definition": "An answer using selected source text rather than newly composed text."
+      },
+      {
+        "term": "Held-out fixture",
+        "definition": "Separate fixed evaluation examples, whose reuse limits independence."
+      },
+      {
+        "term": "Refusal",
+        "definition": "An explicit result when eligible supporting evidence is not available."
+      }
+    ]
+  },
+  "zh": {
+    "title": "亲手验证一个 AI 工作流",
+    "dek": "训练分流器、过滤检索与原文引用，全部离线运行。",
+    "scenario": "虚构的公司助手回答照片规定问题。整个过程可见，可用 Python 标准库运行，不调用模型服务、不发网络请求，也没有大语言模型。",
+    "sections": [
+      {
+        "heading": "从单独资料训练一个微型分流模型",
+        "paragraphs": [
+          "完整离线示例位于 examples/source-assistant。主题分流器从十二条虚构标注样本训练：照片与报销各六条，包含英语和中文。英语单词与重叠的中文双字片段构成词项特征；训练把同主题样本的特征向量求平均，得到各自的主题中心。这里有真正由样本计算出来的参数，而不是把所有问题答案写死在判断语句里。",
+          "预测时，把问题向量与各主题中心计算余弦相似度。只有最高分达到教学阈值 0.10 才选该主题，否则返回未知。它是训练过的分类器，却不是语言大模型。阈值是项目设定，不是校准后的置信概率；训练词汇不足时，换种表达就可能被分错或拒答。"
+        ]
+      },
+      {
+        "heading": "授权独立于分类器执行",
+        "paragraphs": [
+          "主线问题是“我可以分享团队照片吗？”，分流结果为 photo。应用随后先检查调用者受众、来源版本和删除状态，再计算检索得分。公开的 KB-PHOTO-v2 符合条件；KB-PHOTO-v1 已过时，KB-CLIENT-v1 仅供员工，KB-DELETED-v1 已删除。即使分类器认为它们都属于照片，也不能跳过这些条件。",
+          "演示用 public 或 staff 参数模拟调用者，便于看清过滤机制，但这不是身份认证。真实应用需要独立可信的身份来源。本例来源与当前版本都在内存中，没有缓存，因此没有声称展示跨系统权限传播，也没有把一个可由调用方填写的身份参数当作生产级认证。"
+        ]
+      },
+      {
+        "heading": "找到匹配资料后引用，而不是编写新建议",
+        "paragraphs": [
+          "词项检索比较问题与符合条件记录的检索文字，至少有两个重叠词项才进入排名，再按规范化重叠分数排序。英文示例中的 team 与 photo 参与匹配；中文版采用重叠双字片段。系统没有自动翻译，也没有用语义向量检索，不能因为两种语言都有示例，就认为已经解决所有跨语言问答。",
+          "被选记录直接返回保存的句子“取得同意后才能分享。”，并附 [KB-PHOTO-v2]；英文返回 Share only after consent.。标识让支持关系可以检查，但不能证明虚构规定完整、适用所有情境或满足法律要求。逐字引用限制了本例自由编造答案，却不能修复错误来源或误选段落。"
+        ]
+      },
+      {
+        "heading": "拒答是可观察结果，要分别诊断原因",
+        "paragraphs": [
+          "“明天天气怎样？”在集合里没有可支持的答案，因此返回“没有有据可答的内容。”。公开用户询问受限的客户解禁日期也会拒答。这不证明资料在世界上不存在，只说明当前流程缺少合格的支持材料；不能为了说明拒答，反过来把隐藏文档的内容泄露出去。",
+          "即使规定存在，改用不重叠的说法也可能漏检。分流错误可能提前排除正确主题，过宽的匹配则可能找到不相关句子。诊断时应分别看路线、可用候选、匹配规则和引用，不能只说“AI 不会”。以后加入大模型，还会增加答案生成环节，需要单独检查支持关系和行为。"
+        ]
+      },
+      {
+        "heading": "固定保留问题是回归证据，不是普遍分数",
+        "paragraphs": [
+          "仓库把 training.json 与 heldout.json 分开。每种语言四条固定问题覆盖公开照片引用、报销引用、受限问题和未知主题。评估逐项比较答案与出处，也包括预期拒答。这些问题展示流程契约，帮助发现回归；数量小且人为构造，不能据此估计真实用户中的普遍准确率。",
+          "维护检查还验证删除、版本变更以及分类结果不能绕过过滤。开发者一旦反复查看并针对固定资料调整，通过结果就属于开发证据，而不再是全新的独立评估。部署中遇到的新问题、数据变化、语言差异、来源质量、延迟与认证，都需要按实际条件另行验证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "训练分流器、过滤检索与原文引用，全部离线运行。",
+      "nodes": [
+        {
+          "label": "训练",
+          "detail": "标注样本形成主题中心"
+        },
+        {
+          "label": "分流",
+          "detail": "预测主题，不赋予权限"
+        },
+        {
+          "label": "过滤",
+          "detail": "受众、当前版本与删除状态"
+        },
+        {
+          "label": "检索",
+          "detail": "匹配合格的词项证据"
+        },
+        {
+          "label": "回答",
+          "detail": "带出处的原文引用，或拒答"
+        }
+      ],
+      "caption": "训练的主题分流器把问题送向 photo，独立过滤后才做词项排序。答案逐字引用 KB-PHOTO-v2，受限、过时和删除记录被排除，无依据问题拒答。",
+      "alt": "训练的主题分流器把问题送向 photo，独立过滤后才做词项排序。答案逐字引用 KB-PHOTO-v2，受限、过时和删除记录被排除，无依据问题拒答。"
+    },
+    "walkthrough": [
+      {
+        "title": "读取问题",
+        "text": "公开用户问“我可以分享团队照片吗？”，学到的分流结果为 photo。"
+      },
+      {
+        "title": "先过滤再评分",
+        "text": "当前、公开、未删除的 KB-PHOTO-v2 可用；过时、受限、删除记录不可用。"
+      },
+      {
+        "title": "引用证据",
+        "text": "返回“取得同意后才能分享。”及 [KB-PHOTO-v2]，而非生成新的政策建议。"
+      },
+      {
+        "title": "观察拒答",
+        "text": "天气问题返回“没有有据可答的内容。”，固定问题分别核对答案、出处与拒答。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "分类器选了照片，就授权访问所有照片文档。",
+        "correction": "分流与授权独立，过滤在计算得分之前执行。"
+      },
+      {
+        "claim": "通过四个固定示例说明现实准确率很高。",
+        "correction": "它只说明一组很小的虚构回归资料上的行为，具有明确限制。"
+      }
+    ],
+    "industry": {
+      "title": "小型流程让责任可见",
+      "body": "来源负责人提供虚构政策，数据处理保留版本和受众，应用执行权限与拒答。团队可以先观察这些边界，再接入更大模型或更有后果的资料。"
+    },
+    "ai": {
+      "title": "更大的生成器增加环节，不提供保证",
+      "body": "现代助手可以使用更丰富的检索和生成。本离线示例分开呈现训练、分流、证据选择与答案支持，方便判断变化；它不复刻商业模型，也不证明生产可靠性。"
+    },
+    "takeaways": [
+      "微型分类器从标注样本学习主题中心。",
+      "授权、版本与删除检查在证据排序之前执行。",
+      "答案需要可检查的支持，固定示例与引用都有边界。"
+    ],
+    "glossary": [
+      {
+        "term": "主题中心",
+        "definition": "同类训练样本表示逐坐标求平均后的向量。"
+      },
+      {
+        "term": "余弦相似度",
+        "definition": "衡量非零向量方向接近程度的一种度量。"
+      },
+      {
+        "term": "词项检索",
+        "definition": "根据词项匹配，而非学习的语义相似度查找资料。"
+      },
+      {
+        "term": "抽取式答案",
+        "definition": "使用选定来源原文，而不是重新编写答案。"
+      },
+      {
+        "term": "保留评估资料",
+        "definition": "与训练分开的固定问题，反复使用会限制独立性。"
+      },
+      {
+        "term": "拒答",
+        "definition": "没有合格支持材料时给出的明确结果。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "agent-memory-evidence"
+  ]
+}

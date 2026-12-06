@@ -63,6 +63,21 @@ real context or short-lived news without an underlying mechanism.
 Current evidence needs publication/verification dates, source and uncertainty;
 update it without rewriting stable principles merely to chase a headline.
 
+## Permanent information-depth requirement / 长期信息充实度要求
+
+> 通用的新要求：信息要有足够的充实度，不要为了易懂太过于简化
+
+This applies to every future season. Explain in accessible language while
+retaining essential technical content. The core illustrations must teach actual
+mechanisms and meaningful relationships, not just category labels or analogies.
+Supporting material should carry the complete causal process, necessary terms,
+assumptions, worked values or states, exceptions, and engineering tradeoffs.
+Stage the detail from intuition to mechanism and limits; do not equate brevity,
+word count or a long glossary with sufficient explanation.
+
+后续各期以分层解释降低门槛，不删掉决定结论的条件、机制、例外与取舍。
+需要读者补齐的前置知识应明确链接；不把一个生活比喻当作完整技术解释。
+
 ## Publication and review / 发布与审校
 
 Keep original prompts, selected images, review notes and exact example outputs.

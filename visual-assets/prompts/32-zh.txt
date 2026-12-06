@@ -1,0 +1,13 @@
+Use case: scientific-educational infographic-diagram. Finished1024x1536 portrait SimplifiedChinesecomputer-scienceteachingposter. Rich polishededitorialillustrations, cleanwhite, largereadablenavyChinese, blue/teal/gold. Showlaptoptriangle-to-pixelsstepper and keyboardcontrol. No densearticle, fakeusertestresults, logosor tinytext.
+Exacttitle:“做一个可用的交互图解”
+Subtitle:“用同一个明确状态，驱动图形、按钮和文字”
+Laptopnativebuttons“上一步”“下一步”“重置”“播放 / 暂停”; keyboardTab→Enter andvisiblefocus. Mainfourorderedstates actualindices0,1,2,3 on6×6logicalgridtopleftorigin,xRIGHT,yDOWN,unit1:
+“0 原始形状”trianglevertices“(1,1), (3,1), (1,3)”.
+“1 平移”trianglevertices“(2,2), (4,2), (2,4)”with“向右1，向下1”.
+“2 采样”translatedtriangleon6×6grid, centersamples, rule“中心在内部或边界，就填充”. Exactly3filledcells(column,row)=(2,2),(3,2),(2,3). Centers(2.5,2.5),(3.5,2.5),(2.5,3.5). Noextra filledcells; avoid crowdedticklabels.
+“3 显示结果”only3coloredcellsinL: row2cols2and3, row3col2. Exacttext“格子：(2,2)、(3,2)、(2,3)”.
+Mechanismcentralvalue“step = 2”arrowsfanoutto“SVG图形”“按钮状态”“文字说明”. Caption“事件 → 更新状态 → 渲染”. SVGretainedshapesvsCanvaspixelpainting, shortlabel“SVG与Canvas都需额外提供可访问语义”.
+Bottomthreeillustratedcards“键盘与可见焦点”“不自动播放，可暂停”“减少动态效果：手动步进”. Textalternativepanelshowcoordinate/celllist. Reviewcard“检查按钮、状态和文字”“再用真实用户任务验证”; doNOTclaimuserstudyfinished.
+Takeaway:“让读者能控制过程，也能换一种方式理解。”
+Footnote:“教学采样规则包含边界中心，不代表所有栅格化器。”
+Correctcoordinatesorientationstateindicesarrows, notdecorative. Coreteachingisreadableintegrateddiagramandtext.

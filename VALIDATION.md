@@ -1,5 +1,42 @@
 # Release validation / 发布检查
 
+## v0.3.0 · Season 03 · 2026-12-06
+
+- 36 cumulative bilingual lesson sources; 36/72 original units published.
+  Exact original unit IDs, titles, prerequisites and publication-map status checked.
+- 72 final GPT-generated PNG posters, all 1024×1536. The previously published
+  48 poster hashes are unchanged. Prompts, corrections and review metadata retained.
+- 85 static HTML pages, 72 lesson routes and 2302 local references/assets/anchors checked.
+- All 12 new lessons link to six dated first-party industry/AI/accessibility notes,
+  with publication and verification dates, evidence limits and explicit course inference.
+  Each season displays its own archived contemporary evidence.
+- Chrome checks passed for every lesson route: poster first, supporting text closed,
+  original unit labels, working prerequisite links, same-lesson/open-section language
+  switching, zoom/Escape, 390px layout and JavaScript-disabled reading. No runtime errors.
+- The optional triangle viewer passed geometry/state, keyboard Enter/Space,
+  language/state retention, reduced motion, play/pause/end and narrow-layout checks.
+  Its explicit inclusive center rule yields cells (2,2), (3,2), (2,3).
+- The source-backed assistant passed four maintainer tests, including eight fixed
+  bilingual cases, independent permission filtering, current-version selection,
+  deletion and next-request permission/update effects. It runs offline, quotes
+  synthetic source text and does not call an LLM. These cases do not estimate general accuracy.
+- All 13 existing Python maintainer tests passed. The new assistant's four tests
+  and six geometry/state assertions passed; the clean-source build matches `docs/`.
+- AI-assisted source reading, bilingual review and cross-reading covered mechanism
+  depth, assumptions, causal steps, worked values, exceptions and tradeoffs.
+  Corrected half-adder wiring, cache-hit arrows, sampled-cell placement, ray direction,
+  gradient wording, source IDs and generated text artifacts before release.
+- Original brief, full 72-unit plan and all-season rules retained, including the new
+  requirement for substantial information without excessive simplification.
+- No independent human expert peer review, learner study or formal accessibility
+  audit is claimed. Earlier validation remains below and in the release history.
+
+第三期新增 12 个原规划单元、24 张双语 GPT 图解，累计 36 课、72 张主图。
+通过分层解释保留关键机制、条件、因果过程、数值、例外与工程取舍；最新一手资料
+与基础知识分别记录日期和证据边界。图形为主要学习内容，详细文字和代码默认折叠。
+
+## Previous release / 前一版本
+
 v0.2.0 · Season02 · 2026-12-06
 
 - 24 cumulative lesson sources, each with aligned English and Chinese structures.

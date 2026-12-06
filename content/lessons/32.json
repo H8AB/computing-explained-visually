@@ -1,0 +1,319 @@
+{
+  "id": "32",
+  "unit_id": "T11-L3",
+  "slug": "a-usable-interactive-explainer",
+  "track": "T11",
+  "level": "L3",
+  "prerequisites": [
+    "31",
+    "11"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 16,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MDN — SVG viewBox",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox",
+      "supports": "A logical coordinate rectangle can map responsive retained geometry into a viewport.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "MDN — Pixel manipulation with canvas",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Pixel_manipulation_with_canvas",
+      "supports": "Canvas can paint sample data, but graphics and application interaction semantics require additional implementation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "W3C WAI — Understanding Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+      "supports": "Core functionality needs a keyboard route without timing-dependent keystrokes.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "W3C WAI — Understanding Pause, Stop, Hide",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "supports": "Readers need control over automatically changing content under the criterion’s conditions; the example additionally avoids autoplay.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "W3C WAI — Complex Images",
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+      "supports": "A complex diagram needs a short identifying alternative and an equivalent textual description of essential information.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "W3C WAI — Understanding Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "supports": "State feedback can be exposed without repeatedly stealing focus.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Making an accessible interactive explanation",
+    "dek": "A complete local triangle-to-pixels viewer connects state, geometry, controls and equivalent text.",
+    "scenario": "The accompanying viewer is a complete demonstration, not an assignment. It takes a triangle through translation, center sampling and a displayed result. The same state supplies the SVG picture, button behavior and textual explanation, so readers can follow it without relying on motion or vision alone.",
+    "sections": [
+      {
+        "heading": "Define the state and the exact process first",
+        "paragraphs": [
+          "The example uses four states numbered 0 through 3. State 0 shows vertices (1, 1), (3, 1), (1, 3). State 1 translates every vertex by (1, 1), giving (2, 2), (4, 2), (2, 4). Coordinates use a top-left origin with x increasing right and y increasing down. The six-by-six unit grid has cell indices 0 through 5. These choices are part of the specification; changing the origin or interpreting indices as centers would change the result.",
+          "State 2 evaluates each cell center (col+0.5, row+0.5). A center is included when x≥2, y≥2 and x+y≤6. The three included centers are (2.5, 2.5), (3.5, 2.5), (2.5, 3.5); the last two lie on the boundary. State 3 shows cell indices (2, 2), (3, 2), (2, 3) as the final raster result. Inclusion of boundary centers is an explicit teaching convention, not a claim about every graphics API. No learner has to write code to read this process."
+        ]
+      },
+      {
+        "heading": "Make events update one authoritative state",
+        "paragraphs": [
+          "A Next event advances the bounded step value; Back reduces it, while Reset stops playback and returns to state 0. A rendering function derives the diagram, labels, controls and description from that value. This avoids keeping separate counters for the picture and text that could drift apart. At the first and last steps, controls should communicate their valid actions and avoid advancing beyond the modeled range.",
+          "Playback adds another condition: playing or paused. A timer may request the next step, but it uses the same transition logic as manual interaction and stops at the final state. Pausing cancels future scheduled advancement; it should not lose the current state. Reset is not an extra geometric transformation or a fifth state. It is a control that returns the modeled process to its initial condition."
+        ]
+      },
+      {
+        "heading": "Choose a rendering representation without confusing it with semantics",
+        "paragraphs": [
+          "SVG retains named elements such as a polygon, grid lines and sample markers. A viewBox can map the logical six-unit square into a responsive display. Canvas offers a drawing surface that can be repainted from state and can be suitable for many rapidly updated samples. The viewer uses SVG; its filled rectangles visualize raster samples rather than claiming that SVG has become a Canvas bitmap.",
+          "Neither choice automatically explains the process to someone using assistive technology. An SVG title alone cannot replace a full account of this geometry. The example supplies the current step, vertices, sample rule and filled-cell list as text, with a persistent description of the whole process. A chart or animation that looks correct but cannot convey its essential information through an alternative route remains incomplete."
+        ]
+      },
+      {
+        "heading": "Give readers control of movement and input",
+        "paragraphs": [
+          "The viewer starts paused and uses native Back, Next, Reset and Play/Pause buttons. Tab moves among available controls; Enter or Space activates the focused button. Visible focus matters because a keyboard user needs to know which action will occur. A shortcut should not be required when ordinary controls already accomplish the task, and interaction should not depend on pressing keys at a precise instant.",
+          "Reduced-motion mode uses manual stepping and suppresses timed playback, rather than merely slowing the same automatic sequence. This is a project choice beyond treating animation as decoration. State changes remain understandable without motion, and language switching retains the current step. A no-JavaScript explanation supplies all four states as text; it is a reading alternative rather than a false promise of live controls without scripting."
+        ]
+      },
+      {
+        "heading": "Verify invariants, then investigate real user tasks",
+        "paragraphs": [
+          "Implementation checks can verify that exactly three cells satisfy the sampling rule, that Back and Next stay in range, and that rendered descriptions match the current state. Browser checks can examine keyboard activation, focus, pause, a narrow viewport and reduced-motion behavior. These checks establish particular implementation properties; they do not establish that every learner understands the diagram or that the page satisfies every accessibility requirement.",
+          "A later usability study would observe whether relevant people can pause at sampling, identify the filled cells and explain why they were chosen, including with assistive technology. This course does not claim that independent study has already occurred. In current AI-assisted development, a generated animation or interface is only a candidate implementation. Checking numerical invariants and equivalent text makes the review more concrete than judging polish or accepting a model’s self-reported correctness."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "One state drives three consistent outputs",
+      "nodes": [
+        {
+          "label": "State 0",
+          "detail": "Original vertices"
+        },
+        {
+          "label": "State 1",
+          "detail": "Translate right 1 and down 1"
+        },
+        {
+          "label": "State 2",
+          "detail": "Evaluate centers including the boundary"
+        },
+        {
+          "label": "State 3",
+          "detail": "Show exactly three filled cells"
+        }
+      ],
+      "caption": "Back, Next, Reset and playback operate on explicit state; reduced-motion mode remains manual. The sampling rule is intentionally pedagogical.",
+      "alt": "Four states show an original triangle, its translation, three selected sample centers and the resulting cells. One step value drives the SVG, controls and equivalent text. Keyboard access and pausing give the reader control."
+    },
+    "walkthrough": [
+      {
+        "title": "Read state 0",
+        "text": "The original vertices are (1, 1), (3, 1), (1, 3), in a y-down six-unit coordinate square."
+      },
+      {
+        "title": "Translate to state 1",
+        "text": "Add one to both coordinates of each vertex, giving (2, 2), (4, 2), (2, 4)."
+      },
+      {
+        "title": "Sample in state 2",
+        "text": "Include centers inside or on the boundary; exactly (2.5, 2.5), (3.5, 2.5), (2.5, 3.5) qualify."
+      },
+      {
+        "title": "Show state 3",
+        "text": "The filled cell indices are (2, 2), (3, 2), (2, 3). Text repeats the essential result, and Reset returns to state 0."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An accessible picture only needs a brief alt label.",
+        "correction": "This complex process also needs equivalent essential information, operable controls and coherent state feedback."
+      },
+      {
+        "claim": "A smooth animation or passing code check proves that the explanation works for learners.",
+        "correction": "Implementation properties and human understanding require different evidence; independent user validation is not claimed."
+      }
+    ],
+    "industry": {
+      "title": "Interactive explanations are small software systems",
+      "body": "Training tools, technical documentation and business visualizations need numerical correctness, predictable control and access to equivalent meaning. A state-driven design makes those responsibilities easier to inspect together."
+    },
+    "ai": {
+      "title": "Review generated interactions against invariants",
+      "body": "AI can propose graphics and handlers, but the team should verify cell positions, state bounds, focus, pause and text agreement. A screenshot cannot demonstrate these behaviors, and an automated check cannot replace real user observation."
+    },
+    "takeaways": [
+      "Specify coordinates, states and sampling rules before rendering the illustration.",
+      "Derive picture, controls and equivalent text from the same authoritative state.",
+      "Give readers keyboard control and pause; distinguish implementation checks from user-study evidence."
+    ],
+    "glossary": [
+      {
+        "term": "State transition",
+        "definition": "A rule that produces a next state from the current state and an event."
+      },
+      {
+        "term": "Invariant",
+        "definition": "A property intended to remain true throughout the relevant states."
+      },
+      {
+        "term": "Retained graphics",
+        "definition": "Graphics represented as objects that remain available for later updates."
+      },
+      {
+        "term": "Text alternative",
+        "definition": "An equivalent textual route to the essential meaning of nontext content."
+      },
+      {
+        "term": "Task-based usability evidence",
+        "definition": "Observation of relevant people attempting meaningful actions under stated conditions."
+      }
+    ]
+  },
+  "zh": {
+    "title": "做一个可用的交互图解",
+    "dek": "一个完整的本地三角形转像素查看器，把状态、几何、控件和等价文字连接起来。",
+    "scenario": "配套查看器是已经完成的示例，不是作业。它展示三角形经过平移、中心采样和结果呈现；同一状态驱动SVG图形、按钮与文字，让理解不必只依靠动画或视觉。",
+    "sections": [
+      {
+        "heading": "先规定状态和精确过程",
+        "paragraphs": [
+          "示例有零到三共四个状态。状态零的顶点是一、一，三、一，一、三；状态一给每个顶点都加一、一，得到二、二，四、二，二、四。坐标以左上为原点，横轴向右、纵轴向下，六乘六单位网格的格子索引从零到五。原点、方向和单位都属于规格，若误把索引当中心，或者换成纵轴向上，结果就会不同，不能靠画面大致相似来代替规则。",
+          "状态二计算各格中心，即列加零点五、行加零点五。教学规则要求中心横纵坐标都不小于二，且两者之和不超过六。合格中心为二点五、二点五，三点五、二点五，二点五、三点五；后两个在边界上，明确包含。状态三显示格子索引二、二，三、二，二、三。包含边界中心是教学约定，不代表每种图形接口的通用栅格化规则。阅读者无需自己写程序，也能完整追踪过程。"
+        ]
+      },
+      {
+        "heading": "让事件更新一个权威状态",
+        "paragraphs": [
+          "下一步事件增加受边界限制的步骤值，上一步减少步骤值；重置停止播放并返回状态零。渲染函数从这个值推导图形、标签、控件和说明，避免图形与文字各自维护一个计数器而逐渐不一致。到了首尾状态，按钮应正确表达当前能做什么，并避免越出模型允许的范围。状态是过程记录，不是某一帧画面的偶然外观。",
+          "播放还增加正在播放或已经暂停的条件。定时器可以请求下一步，但应使用与手动按钮相同的转换逻辑，并在末尾停止。暂停取消后续自动推进，而不丢失当前步骤。重置不是新的几何变换，也不是第五个教学状态，而是让过程回到初始条件的控制动作。把它们分清，才容易处理播放中重置、到末尾再播放等真实交互边界。"
+        ]
+      },
+      {
+        "heading": "选择绘图表示，但别把它当成可访问语义",
+        "paragraphs": [
+          "SVG 保留多边形、网格线和采样标记等元素，viewBox 可以把六个逻辑单位组成的区域映到响应式视口。Canvas 提供可按状态重绘的表面，在大量快速更新的采样场景中可能合适。本查看器采用 SVG，画出的填色矩形是在可视化位图采样，并不意味着 SVG 自己变成了 Canvas 位图。工具选择取决于更新规模、可维护性和交互需求，不是简单的先进与落后。",
+          "两种表示都不会自动向辅助技术说明完整过程。只有一句 SVG 标题，不能代替本例几何的等价解释。因此示例另外提供当前步骤、顶点、采样规则和填充格列表，并保留整个过程的文字说明。一张图或动画即使视觉计算正确，如果没有另一条路线传达核心含义，表达仍然不完整；自动生成若干属性也不能保证语义充分。"
+        ]
+      },
+      {
+        "heading": "把运动与输入的控制权交给读者",
+        "paragraphs": [
+          "查看器加载后暂停，使用原生上一步、下一步、重置与播放或暂停按钮。Tab 在可用控件之间移动，Enter 或空格激活聚焦按钮。可见焦点让人知道下一次操作会发生在哪里。已有普通按钮可完成任务时，不应强迫人记住额外快捷键；也不应要求恰好在某个瞬间按键才能读懂一步。运动是可选呈现，不是理解的唯一通道。",
+          "减少动态效果模式保留手动步进，并禁用定时播放，而不是只把同一段自动动画放慢。这个选择让人不依赖动态也能读出状态。切换语言时保留当前步骤，避免正在比较内容的人丢失位置。无 JavaScript 时提供四个状态的完整文字说明，属于阅读替代，并不假称没有脚本也能操作实时控件。每一种退化方式都应该如实说明仍然可用的能力。"
+        ]
+      },
+      {
+        "heading": "先核查不变量，再研究真实用户任务",
+        "paragraphs": [
+          "实现检查可以核实：恰好三个格子满足采样规则，上一步和下一步不越界，渲染文字与步骤一致。浏览器检查还可以覆盖键盘激活、焦点、暂停、窄屏和减少动态效果。这些证据说明特定实现性质，并不证明每位读者都理解，也不等同于已经符合所有无障碍要求。程序测试与人对内容的理解，是需要分别取证的问题。",
+          "后续可用性研究可以观察相关人群能否停在采样状态，指出哪些格被选中，并解释原因，也应包括使用辅助技术的情境。本课程不声称这项独立研究已完成。当前 AI 辅助开发里，生成的动画或界面只是候选实现；核对数值不变量与等价文字，比只看视觉精致程度或接受模型自评更具体。但这些检查仍不能代替真实用户观察，两类证据应共同改善作品。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "一个状态驱动三种一致输出",
+      "nodes": [
+        {
+          "label": "状态零",
+          "detail": "原始顶点"
+        },
+        {
+          "label": "状态一",
+          "detail": "向右一、向下一平移"
+        },
+        {
+          "label": "状态二",
+          "detail": "计算中心并包含边界"
+        },
+        {
+          "label": "状态三",
+          "detail": "显示恰好三个填充格"
+        }
+      ],
+      "caption": "上一步、下一步、重置与播放都操作明确状态；减少动态效果时仅手动步进，采样规则为教学约定。",
+      "alt": "四个状态展示原三角形、平移、三个被选中心和结果格子。步骤值共同驱动SVG、按钮与等价文字，键盘和暂停让读者控制过程。"
+    },
+    "walkthrough": [
+      {
+        "title": "读状态零",
+        "text": "原顶点是一、一，三、一，一、三，位于纵轴向下的六单位区域。"
+      },
+      {
+        "title": "平移到状态一",
+        "text": "每个顶点的两个坐标各加一，得到二、二，四、二，二、四。"
+      },
+      {
+        "title": "状态二采样",
+        "text": "包含内部与边界中心，恰好二点五、二点五，三点五、二点五，二点五、三点五合格。"
+      },
+      {
+        "title": "状态三呈现",
+        "text": "格子索引为二、二，三、二，二、三；文字重复核心结果，重置回到状态零。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "可访问图形只需一句简短替代标签。",
+        "correction": "这种复杂过程还需要核心信息的等价说明、可操作控件和一致状态反馈。"
+      },
+      {
+        "claim": "动画流畅或代码检查通过，就证明读者学懂了。",
+        "correction": "实现性质与人的理解需要不同证据；本版未声称已完成独立用户验证。"
+      }
+    ],
+    "industry": {
+      "title": "交互图解也是一个小软件系统",
+      "body": "培训工具、技术文档和业务可视化都需要数值正确、控制可预测，并有等价含义的获取方式。状态驱动设计有助于把这些责任放在一起检查。"
+    },
+    "ai": {
+      "title": "用不变量审查生成交互",
+      "body": "AI 可以提出图形和处理函数，团队仍要核查格子位置、状态边界、焦点、暂停与文字一致。截图不能证明这些行为，自动检查也不能替代用户观察。"
+    },
+    "takeaways": [
+      "先说明坐标、状态和采样规则，再绘制图解。",
+      "让图形、控件与等价文字共同来自同一权威状态。",
+      "提供键盘与暂停控制，分清实现检查和用户研究证据。"
+    ],
+    "glossary": [
+      {
+        "term": "状态转换",
+        "definition": "根据当前状态和事件产生下一状态的规则。"
+      },
+      {
+        "term": "不变量",
+        "definition": "在相关状态中应该始终保持的性质。"
+      },
+      {
+        "term": "保留式图形",
+        "definition": "以可供后续修改的对象表示图形。"
+      },
+      {
+        "term": "文字替代",
+        "definition": "用文字提供非文本内容核心含义的等价路线。"
+      },
+      {
+        "term": "基于任务的可用性证据",
+        "definition": "在注明条件下观察相关使用者完成有意义行动的结果。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "accessible-ai-interfaces"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "release_version": "0.2.0",
+  "release_version": "0.3.0",
   "released_at": "2026-12-06",
   "seasons": [
     {
@@ -44,6 +44,28 @@
       "rationale_zh": "依原规划优先延续消息与购物两条案例，补齐数据组织、软件协作、请求、查询、故障、安全与学习基础。",
       "released_at": "2026-12-06",
       "current_context_path": "radar/2026-12-06.json"
+    },
+    {
+      "id": 3,
+      "title_en": "From a photo to a knowledge assistant with sources",
+      "title_zh": "从一张照片到有出处的知识助手",
+      "lesson_ids": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "rationale_zh": "沿原规划展开相册与知识助手两条案例：硬件与操作系统、图形与交互、生成模型及可追溯的数据和检索。",
+      "released_at": "2026-12-06",
+      "current_context_path": "radar/2026-12-06-season3.json"
     }
   ],
   "season2_units": [
@@ -222,6 +244,202 @@
         "T09-L0"
       ],
       "knowledge": "样本、标签、特征、参数、损失、训练/验证/测试、泛化与偏差。"
+    }
+  ],
+  "season3_units": [
+    {
+      "id": "25",
+      "unit_id": "T04-L1",
+      "track": "T04",
+      "level": "L1",
+      "slug": "from-switches-to-a-computer",
+      "title_zh": "从开关到一台计算机",
+      "title_en": "From switches to a computer",
+      "prerequisites": [
+        "07"
+      ],
+      "plan_prerequisites": [
+        "T04-L0"
+      ],
+      "knowledge": "逻辑门、加法器、寄存器、指令集、CPU、RAM、SSD。"
+    },
+    {
+      "id": "26",
+      "unit_id": "T04-L2",
+      "track": "T04",
+      "level": "L2",
+      "slug": "how-an-instruction-executes",
+      "title_zh": "一条指令怎样执行",
+      "title_en": "How an instruction executes",
+      "prerequisites": [
+        "25",
+        "05"
+      ],
+      "plan_prerequisites": [
+        "T04-L1",
+        "T01-L1"
+      ],
+      "knowledge": "取指/译码/执行、流水线、缓存与局部性；GPU 并行的直觉。"
+    },
+    {
+      "id": "27",
+      "unit_id": "T05-L0",
+      "track": "T05",
+      "level": "L0",
+      "slug": "music-and-work-at-once",
+      "title_zh": "为什么能一边听歌一边工作",
+      "title_en": "Why music can play while you work",
+      "prerequisites": [],
+      "plan_prerequisites": [],
+      "knowledge": "资源共享、任务切换、隔离；应用与操作系统。"
+    },
+    {
+      "id": "28",
+      "unit_id": "T05-L1",
+      "track": "T05",
+      "level": "L1",
+      "slug": "processes-threads-and-files",
+      "title_zh": "进程、线程与文件是什么",
+      "title_en": "Processes, threads and files",
+      "prerequisites": [
+        "27"
+      ],
+      "plan_prerequisites": [
+        "T05-L0"
+      ],
+      "knowledge": "进程、线程、地址空间、文件、权限、系统调用。"
+    },
+    {
+      "id": "29",
+      "unit_id": "T11-L0",
+      "track": "T11",
+      "level": "L0",
+      "slug": "interfaces-that-make-sense",
+      "title_zh": "为什么有的界面一看就会用",
+      "title_en": "Why some interfaces feel understandable",
+      "prerequisites": [],
+      "plan_prerequisites": [],
+      "knowledge": "用户目标、心智模型、反馈、可见性、错误恢复和可访问性。"
+    },
+    {
+      "id": "30",
+      "unit_id": "T11-L1",
+      "track": "T11",
+      "level": "L1",
+      "slug": "pixels-coordinates-and-states",
+      "title_zh": "像素、坐标与交互状态",
+      "title_en": "Pixels, coordinates and interaction state",
+      "prerequisites": [
+        "29"
+      ],
+      "plan_prerequisites": [
+        "T11-L0"
+      ],
+      "knowledge": "像素/矢量、坐标、颜色、采样、界面状态与事件。"
+    },
+    {
+      "id": "31",
+      "unit_id": "T11-L2",
+      "track": "T11",
+      "level": "L2",
+      "slug": "how-images-and-interfaces-form",
+      "title_zh": "一张图和一个界面如何形成",
+      "title_en": "How an image and an interface are formed",
+      "prerequisites": [
+        "30"
+      ],
+      "plan_prerequisites": [
+        "T11-L1"
+      ],
+      "knowledge": "变换、投影、栅格化/光线追踪直觉；事件循环、认知负荷与信息编码。"
+    },
+    {
+      "id": "32",
+      "unit_id": "T11-L3",
+      "track": "T11",
+      "level": "L3",
+      "slug": "a-usable-interactive-explainer",
+      "title_zh": "做一个可用的交互图解",
+      "title_en": "Making an accessible interactive explanation",
+      "prerequisites": [
+        "31",
+        "11"
+      ],
+      "plan_prerequisites": [
+        "T11-L2",
+        "T02-L2"
+      ],
+      "knowledge": "SVG/Canvas 概念、动画状态、键盘操作、替代文本、用户任务测试。"
+    },
+    {
+      "id": "33",
+      "unit_id": "T09-L2",
+      "track": "T09",
+      "level": "L2",
+      "slug": "from-vectors-to-generative-models",
+      "title_zh": "从向量到生成模型",
+      "title_en": "From vectors to generative models",
+      "prerequisites": [
+        "24",
+        "05"
+      ],
+      "plan_prerequisites": [
+        "T09-L1",
+        "T01-L1"
+      ],
+      "knowledge": "向量、神经网络、梯度、token、注意力/Transformer；扩散模型直觉。"
+    },
+    {
+      "id": "34",
+      "unit_id": "T07-L4",
+      "track": "T07",
+      "level": "L4",
+      "slug": "from-databases-to-search",
+      "title_zh": "从数据库走向数据与搜索系统",
+      "title_en": "From databases to data and search systems",
+      "prerequisites": [
+        "21"
+      ],
+      "plan_prerequisites": [
+        "T07-L3"
+      ],
+      "knowledge": "ETL、批与流、数据血缘、倒排/向量/混合检索、排序与评估。"
+    },
+    {
+      "id": "35",
+      "unit_id": "T07-L5",
+      "track": "T07",
+      "level": "L5",
+      "slug": "governed-data-for-ai",
+      "title_zh": "AI 为什么需要持续治理的数据",
+      "title_en": "Why AI needs continuously governed data",
+      "prerequisites": [
+        "34"
+      ],
+      "plan_prerequisites": [
+        "T07-L4"
+      ],
+      "knowledge": "RAG 数据更新、权限过滤、删除传播、数据契约、成本与可追溯性。"
+    },
+    {
+      "id": "36",
+      "unit_id": "T09-L3",
+      "track": "T09",
+      "level": "L3",
+      "slug": "verify-an-ai-workflow",
+      "title_zh": "亲手验证一个 AI 工作流",
+      "title_en": "Following an AI workflow end to end",
+      "prerequisites": [
+        "33",
+        "12",
+        "19"
+      ],
+      "plan_prerequisites": [
+        "T09-L2",
+        "T02-L3",
+        "T07-L1"
+      ],
+      "knowledge": "微型分类器、简单检索问答、证据引用、测试集；小模型或离线演示。"
     }
   ]
 }

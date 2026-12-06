@@ -1,0 +1,310 @@
+{
+  "id": "34",
+  "unit_id": "T07-L4",
+  "slug": "from-databases-to-search",
+  "track": "T07",
+  "level": "L4",
+  "prerequisites": [
+    "21"
+  ],
+  "season": 3,
+  "verified_at": "2026-12-06",
+  "minutes": 14,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "IBM — What is ETL?",
+      "url": "https://www.ibm.com/think/topics/etl",
+      "supports": "Extraction, transformation and loading distinguish pipeline responsibilities.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "IBM — What is data lineage?",
+      "url": "https://www.ibm.com/think/topics/data-lineage",
+      "supports": "Lineage tracks data origins, transformations and downstream use.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Elastic — Hybrid search",
+      "url": "https://www.elastic.co/docs/solutions/search/hybrid-search",
+      "supports": "Full-text and vector candidates can be combined through rank fusion.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Manning, Raghavan and Schütze — Introduction to Information Retrieval",
+      "url": "https://nlp.stanford.edu/IR-book/",
+      "supports": "Inverted indexes and explicit precision/recall evaluation provide foundational retrieval concepts.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "From databases to data and search systems",
+    "dek": "A searchable collection is a maintained view of source material.",
+    "scenario": "An employee asks a photo-policy question using different words from the policy page. The database stores official records; ingestion and search systems build additional representations to find useful evidence.",
+    "sections": [
+      {
+        "heading": "Ingestion is a maintained transformation, not a one-time copy",
+        "paragraphs": [
+          "A company photo-policy page, a caption table and a document folder do not arrive with the same structure. Extract, transform and load (ETL) makes explicit how source material becomes a useful collection: read it, validate fields, normalize chosen representations, and load a target store. Keep the original identity and version rather than quietly replacing provenance with cleaned text.",
+          "Batch processing handles groups at chosen intervals; stream processing handles arriving events continuously. Neither label automatically guarantees freshness or correct ordering. A late policy update can arrive after a newer one, and reprocessing can duplicate a record. A source ID, revision and processing rule help explain which result should be authoritative."
+        ]
+      },
+      {
+        "heading": "Lineage connects each searchable piece to its origin",
+        "paragraphs": [
+          "A search chunk should retain its parent document, revision and transformation information. This lineage makes it possible to explain why a passage exists and which downstream objects need rebuilding after a source changes. A generated summary with no source mapping may be convenient to read while becoming difficult to update or audit.",
+          "For the fictional photo policy, one original passage can produce cleaned text, a keyword index entry and an embedding. These are derived representations of one source, not three independent authorities. A correction should propagate through those representations; the database that records the official policy remains distinct from a search-optimized copy."
+        ]
+      },
+      {
+        "heading": "Keyword and vector indexes answer different matching questions",
+        "paragraphs": [
+          "An inverted index maps a term to documents or positions containing it. A query mentioning an exact policy code benefits from matching that code. A vector index instead supports similarity search over numerical representations, which can help with different phrasing. Similarity is dependent on the embedding model and does not establish factual correctness or permission to read a document.",
+          "A hybrid system obtains candidates through both routes and combines their rankings under a defined method. Raw scores from different retrieval methods do not automatically share a common scale. Rank fusion or a separately designed scoring procedure can combine candidates before reranking. Deduplicate by source identity rather than treating duplicated passages as additional evidence.",
+          "For example, an exact source code such as KB-PHOTO-v2 should not be replaced by a merely similar code. A question phrased as “posting team pictures” may benefit from semantic candidates when the policy says “sharing photos.” Hybrid retrieval can retain exact identifiers and broaden wording coverage, but whether this helps must be measured on the actual collection."
+        ]
+      },
+      {
+        "heading": "Measure retrieval separately from the final answer",
+        "paragraphs": [
+          "A test collection pairs representative questions with judgments of relevant documents. Recall at k asks what fraction of the known relevant documents appeared among the first k results; precision at k asks what fraction of those k results were relevant. The definition and relevance judgments must be stated. A small hand-picked example cannot establish general search quality.",
+          "The complete workflow also needs latency, freshness and resource measurements under stated conditions. A correct final sentence can hide a retrieval failure if it came from a model’s prior knowledge; a relevant passage can still be misquoted. Check source selection, permissions and answer support separately, including no-match queries rather than only attractive demonstrations.",
+          "A fictional relevance judgment marks four documents relevant to one question. If the top three returned documents contain two of them, precision@3 is 2/3 and recall@3 is 2/4. The remaining two relevant documents were missed at that cutoff. These are constructed counts for explaining denominators, not results measured from a deployed search engine or a statistical quality estimate."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "A searchable collection is a maintained view of source material.",
+      "nodes": [
+        {
+          "label": "Extract",
+          "detail": "Sources and revisions"
+        },
+        {
+          "label": "Transform",
+          "detail": "Validate, clean and retain lineage"
+        },
+        {
+          "label": "Index",
+          "detail": "Keyword and vector representations"
+        },
+        {
+          "label": "Rank",
+          "detail": "Fuse, deduplicate and rerank"
+        },
+        {
+          "label": "Evaluate",
+          "detail": "Relevance, freshness and latency"
+        }
+      ],
+      "caption": "Source material passes through validated transformations and derived keyword/vector indexes. Retrieval rankings and answer support require separate evaluation; the illustration reports no measured search quality.",
+      "alt": "Source material passes through validated transformations and derived keyword/vector indexes. Retrieval rankings and answer support require separate evaluation; the illustration reports no measured search quality."
+    },
+    "walkthrough": [
+      {
+        "title": "Identify a source",
+        "text": "Keep the policy document ID and revision with its cleaned passage."
+      },
+      {
+        "title": "Build two views",
+        "text": "Index exact terms and generate a numerical representation as separate derived views."
+      },
+      {
+        "title": "Combine candidates",
+        "text": "Fuse rankings under a defined rule, preserve source IDs and remove duplicates."
+      },
+      {
+        "title": "Check the result",
+        "text": "Judge relevant passages, missing evidence and actual response time separately; do not use a fluent answer as the sole retrieval test."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Vector similarity means a result is factually correct.",
+        "correction": "It describes a model-dependent relationship between representations."
+      },
+      {
+        "claim": "A search index is always the official up-to-date record.",
+        "correction": "It is a derived view that needs update, deletion and freshness rules."
+      }
+    ],
+    "industry": {
+      "title": "Data work extends beyond storage",
+      "body": "Search quality depends on source owners, ingestion engineers, search developers and people defining relevance. Time spent cleaning identifiers and tracing updates affects how confidently a team can use the result."
+    },
+    "ai": {
+      "title": "Grounding starts before generation",
+      "body": "An AI assistant can only cite evidence it can find and access. Current retrieval products may change their models and ranking methods; the need for lineage, relevance evaluation and clear data ownership remains."
+    },
+    "takeaways": [
+      "Ingestion makes transformations and versions explicit.",
+      "Keyword, vector and hybrid retrieval have different matching assumptions.",
+      "Evaluate retrieval and answer support separately under stated conditions."
+    ],
+    "glossary": [
+      {
+        "term": "ETL",
+        "definition": "Extract, transform and load source material into a target system."
+      },
+      {
+        "term": "Lineage",
+        "definition": "Recorded relationships between source data, transformations and derived objects."
+      },
+      {
+        "term": "Inverted index",
+        "definition": "A term-to-document or term-to-position lookup structure."
+      },
+      {
+        "term": "Vector search",
+        "definition": "Retrieval by similarity between numerical representations."
+      },
+      {
+        "term": "Hybrid retrieval",
+        "definition": "A defined combination of multiple retrieval methods."
+      },
+      {
+        "term": "Recall at k",
+        "definition": "Fraction of known relevant items retrieved within the first k results."
+      }
+    ]
+  },
+  "zh": {
+    "title": "从数据库走向数据与搜索系统",
+    "dek": "可搜索的集合，是需要维护的来源视图。",
+    "scenario": "员工提问时，未必使用照片分享规定的原词。数据库保存正式记录，资料管道与搜索系统则建立额外表示，帮助找到真正能支持回答的材料。",
+    "sections": [
+      {
+        "heading": "资料进入系统是持续变换，不是复制一次就结束",
+        "paragraphs": [
+          "公司的照片分享规定、图片说明表与文件目录，通常具有不同格式。提取、转换、加载（ETL）把资料变成可用集合的步骤明确出来：读取来源、校验字段、按规则规范化，再写入目标存储。清洗后的文字仍应带有原始身份和版本，不能为了方便展示就丢掉出处。",
+          "批处理按选定时间间隔处理一组资料，流处理持续处理到来的事件。两者都不自动保证足够新、顺序正确或不会重复。较旧的政策更新可能晚到，重放事件也可能再次写入。明确的来源标识、修订号和处理规则，帮助系统决定什么记录才应生效。"
+        ]
+      },
+      {
+        "heading": "血缘把每段可搜索资料连回来源",
+        "paragraphs": [
+          "搜索切片应保留所属文档、修订号以及经过的转换信息。这种数据血缘能说明一段文字为什么在这里，来源变化后又有哪些派生对象需要重建。如果只有一份没有来源映射的生成摘要，阅读也许方便，后续纠错、更新和审计却会困难。",
+          "在虚构的照片规定中，一段原文可以产生清洗文字、关键词索引项和嵌入。这是同一来源的三种表示，不是三份互相独立的证据。修正原文后，应追踪相关表示；记录正式政策的数据库，与为了搜索效率维护的副本，也承担不同职责。"
+        ]
+      },
+      {
+        "heading": "关键词和向量解决不同的匹配问题",
+        "paragraphs": [
+          "倒排索引把词项映射到出现它的文档或位置。问题包含精确政策编号时，匹配原编号往往很有帮助。向量索引支持数值表示的相似度搜索，可以处理部分不同措辞。相似度取决于嵌入模型，并不证明资料事实正确，也不表示当前用户有权阅读。",
+          "混合检索通过两条路线取得候选，再按明确方法组合排名。不同方法的原始分数不一定共用同一尺度，不能直接相加后就认为合理。可以采用排名融合或另行设计的评分，再继续重排。候选要按来源身份去重，重复切片不能被当成更多独立支持。",
+          "例如，KB-PHOTO-v2 这样的精确编号不能被一个“语义接近”的编号替代。如果问题说“发布团队图片”，原文说“分享照片”，语义候选可能帮助覆盖不同措辞。混合检索可以同时保留编号匹配与表达变化，但是否改善，仍要在实际资料集合中测量；某个近义例子成功不等于所有语言差异都已解决。"
+        ]
+      },
+      {
+        "heading": "分别测量检索与最终答案",
+        "paragraphs": [
+          "评估集合把代表性问题与相关文档判断对应起来。前 k 条的召回率衡量已知相关资料中找到了多少，前 k 条的精确率衡量返回资料中有多少相关。需要说明 k、相关性口径和标注来源；几条人工挑选的问题，不能证明整个搜索系统普遍有效。",
+          "完整流程还需要在明确条件下测延迟、新鲜度和资源使用。最终一句话正确，可能掩盖检索失败，因为模型也许凭旧知识答对；找对了段落，也可能在引用时出错。来源选择、权限与答案支持关系要分别检查，还要包含无匹配问题，而非只有漂亮示范。",
+          "用一组虚构标注说明分母：某个问题已知有四篇相关文档，系统前面返回的三篇中有两篇相关，那么 precision@3＝2/3，recall@3＝2/4。前一个问返回资料有多准，后一个问相关资料找全多少；还有两篇未进入这个截断范围。这些数字仅为解释口径，不是部署实测，也不是统计质量估计。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "可搜索的集合，是需要维护的来源视图。",
+      "nodes": [
+        {
+          "label": "提取",
+          "detail": "来源与修订号"
+        },
+        {
+          "label": "转换",
+          "detail": "校验、清洗并保留血缘"
+        },
+        {
+          "label": "索引",
+          "detail": "关键词与向量表示"
+        },
+        {
+          "label": "排序",
+          "detail": "融合、去重与重排"
+        },
+        {
+          "label": "评估",
+          "detail": "相关性、新鲜度与延迟"
+        }
+      ],
+      "caption": "来源经过校验转换，形成派生的关键词与向量索引。检索排名与答案支持关系要分别评估；图中没有报告实测搜索质量。",
+      "alt": "来源经过校验转换，形成派生的关键词与向量索引。检索排名与答案支持关系要分别评估；图中没有报告实测搜索质量。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定来源",
+        "text": "清洗后的规定段落继续携带文档标识和修订号。"
+      },
+      {
+        "title": "建立两种视图",
+        "text": "精确词项索引与数值表示是不同的派生视图。"
+      },
+      {
+        "title": "组合候选",
+        "text": "按明确规则融合排名，保留出处并删除重复。"
+      },
+      {
+        "title": "核对结果",
+        "text": "分别检查相关段落、缺失证据和实际响应时间，不能只凭回答流畅就说检索成功。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "向量相似说明资料事实正确。",
+        "correction": "它只描述某个模型表示中的相似关系。"
+      },
+      {
+        "claim": "搜索索引始终就是最新正式记录。",
+        "correction": "索引是需要更新、删除和新鲜度规则的派生视图。"
+      }
+    ],
+    "industry": {
+      "title": "数据工作不止是存起来",
+      "body": "搜索质量需要来源负责人、数据工程师、搜索开发者与定义相关性的人共同维护。清理标识、追踪更新所花的工作，会影响团队能有多大把握使用结果。"
+    },
+    "ai": {
+      "title": "有据回答开始于生成之前",
+      "body": "AI 助手只能引用它能找到且有权访问的证据。检索产品会改变模型和排序方式，但血缘、相关性评估与数据责任仍是基础。"
+    },
+    "takeaways": [
+      "资料进入系统时，要明确变换与版本。",
+      "关键词、向量和混合检索具有不同匹配假设。",
+      "在明确条件下，分别评估检索与答案支持关系。"
+    ],
+    "glossary": [
+      {
+        "term": "ETL",
+        "definition": "把来源提取、转换并加载进目标系统。"
+      },
+      {
+        "term": "数据血缘",
+        "definition": "来源、变换与派生对象之间的记录关系。"
+      },
+      {
+        "term": "倒排索引",
+        "definition": "由词项查找文档或位置的数据结构。"
+      },
+      {
+        "term": "向量搜索",
+        "definition": "按数值表示间的相似度查找资料。"
+      },
+      {
+        "term": "混合检索",
+        "definition": "按明确规则组合不同检索方法。"
+      },
+      {
+        "term": "前 k 条召回率",
+        "definition": "已知相关资料中出现在前 k 个结果的比例。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "permission-aware-search"
+  ]
+}
