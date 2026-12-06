@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.1 — 2026-12-06 · Seasons 01/02 depth revision
+
+- Reviewed all 24 first/second-season lessons in English and Chinese against the
+  original knowledge scope, mechanism, concrete trace, assumptions and tradeoffs.
+- Expanded missing explanations instead of treating a list of terms or a metaphor
+  as a complete mechanism; retained each lesson's original introductory/deeper level.
+- Revised affected GPT posters and kept original/correction prompts and provenance.
+- Added per-lesson findings and change records, including reasons for retaining artwork.
+- Added full CSV import/validation/atomic rollback to the SQLite example, and a real
+  post-commit client-timeout mode with measured elapsed time to the retry example.
+- Connected all first-season lessons to dated contemporary evidence and preserved the
+  original evidence archive. Kept all 36 unit IDs and URLs and the bilingual image-led format.
+- Preserved season 03 content and selected artwork. No new exercises or assignments.
+
 ## v0.3.0 — 2026-12-06
 
 - Added season 03, lessons 25–36: 12 original-plan units and 24 new bilingual GPT posters.

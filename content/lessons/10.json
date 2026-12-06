@@ -14,28 +14,42 @@
       "title": "OWASP: Authorization Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
       "supports": "Authentication and authorization differ; least privilege, default denial, and per-request authorization reduce unjustified trust.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s2",
       "title": "MDN: Transport Layer Security",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security",
       "supports": "TLS protects the connection between its endpoints; HTTPS does not by itself establish end-to-end message confidentiality from a service.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s3",
       "title": "OWASP: Password Storage Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
       "supports": "Password hashing is distinct from reversible encryption; suitable password-hashing methods and salts are needed.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s4",
       "title": "OWASP: LLM Prompt Injection Prevention Cheat Sheet",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
       "supports": "External content can carry adversarial instructions; model-facing safeguards need tool permission and application controls.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "OWASP — Threat Modeling Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "supports": "System modeling, trust boundaries, assets, threat identification and mitigations make assumptions inspectable.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "NIST SP 800-63A-4 — Privacy Considerations",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63a/privacy/",
+      "supports": "Informative identity-system guidance explains unnecessary personal-data collection and minimization; used as a concrete privacy-design example, not a universal legal rule.",
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -43,6 +57,13 @@
     "dek": "沿着一张订单的访问过程，找出身份、权限和数据之间的信任边界。",
     "scenario": "客服登录后台后能够查看需要处理的订单。一天，页面地址中的订单编号从 O15 变成了 O16，页面仍然返回完整资料。登录本身可能完全正常，错误发生在另一个问题上：系统为什么相信这个人有权读取这一条记录？",
     "sections": [
+      {
+        "heading": "先说清资产、可能的攻击者与攻击面",
+        "paragraphs": [
+          "威胁模型先问什么值得保护，以及什么可能出错。本例资产包括客户资料、正确的订单记录，以及为正常用户提供服务的能力。可能的攻击者可以是已经登录的另一店铺用户；被盗账号或错误的内部集成也可能越过边界。攻击者不一定是登录页面之外的陌生人。",
+          "攻击面是系统可以被影响的接口与入口集合。本例订单查询接口接受调用方提供的编号；信任边界就在请求进入服务端规则检查、资料被返回之前。说清这四件事，就能解释为什么连接上的锁头或难猜的编号不能修复组织权限缺失。它也让假设可以讨论，而不是把所有人一律当作同样危险。"
+        ]
+      },
       {
         "heading": "“你是谁”与“你能做什么”",
         "paragraphs": [
@@ -71,6 +92,13 @@
           "日志能够帮助解释发生过什么，撤销会话和恢复备份帮助应对部分错误。它们不能替代访问前的检查。好的安全设计需要同时考虑预防、发现与恢复，并写清哪些部件仍然被信任。",
           "权限还随时间变化。某位客服调离店铺后，过去有效的身份和权限组合不应永久有效。因此账号生命周期、会话失效和权限变更也属于边界的一部分。安全检查需要面对当前状态，而不能只记住这个人曾经成功登录过。"
         ]
+      },
+      {
+        "heading": "安全与隐私提出相关但不同的问题",
+        "paragraphs": [
+          "安全关注未授权披露、不希望发生的修改和服务不可用。隐私还要问：为这个任务收集、保留和使用个人资料是否恰当，是否符合相关期待。系统可能正确认证分析员并加密导出文件，却在客服只需订单状态时导出整段客户历史。访问可能已经获准，收集范围仍然可能过大。",
+          "应为明确目的限制返回字段、收集量和保留范围，并说明后续怎样使用。这样可能减少一些方便，却也减少出错时暴露的个人信息。安全措施支持隐私，但不能替人决定所有合理用途。在 AI 流程中，检索文档写着“导出所有客户”仍只是内容，不是授权；工具边界必须独立执行权限。本图不证明系统已经完全安全，也不解决所有隐私责任。"
+        ]
       }
     ],
     "diagram": {
@@ -94,8 +122,8 @@
           "detail": "仅返回获准读取的字段"
         }
       ],
-      "caption": "TLS 保护传输，认证确认身份，授权决定这次访问是否被允许。图中每一步解决的问题不同。",
-      "alt": "用户设备通过受保护连接访问服务端，服务端验证身份和订单权限后才返回获准的数据。"
+      "caption": "订单示例分清传输、身份与逐资源授权。下方补出资产、可能的攻击者、攻击面和边界，并区分阻止未授权访问与减少不必要的个人资料收集。",
+      "alt": "店铺 A 的 C1 通过认证，可读本店 O15，不可读店铺 B 的 O16。威胁模型标明客户资料、其他店铺用户、查询接口与服务端检查；安全和隐私用访问控制与资料最小化分别说明。"
     },
     "walkthrough": [
       {
@@ -158,6 +186,14 @@
       {
         "term": "哈希",
         "definition": "将输入映射为摘要的运算；不同于可逆加密。"
+      },
+      {
+        "term": "攻击面",
+        "definition": "系统能够被影响的接口与入口集合。"
+      },
+      {
+        "term": "隐私",
+        "definition": "对个人资料收集、保留及使用是否恰当的考虑，也包括已经获得访问授权后的使用。"
       }
     ]
   },
@@ -166,6 +202,13 @@
     "dek": "An order lookup reveals the boundaries between identity, permission, and data.",
     "scenario": "A support agent logs in to view an order. Changing the order ID from O15 to O16 returns another customer's full details. The login may have worked correctly. The failure is elsewhere: why did the application believe this person could read that record?",
     "sections": [
+      {
+        "heading": "Name the asset, possible attacker and attack surface",
+        "paragraphs": [
+          "A threat model starts with what matters and what could go wrong. Here the assets include customer details, correct order records and the ability to serve legitimate requests. A possible attacker is an authenticated user from another shop; a stolen account or a mistaken internal integration can also cross a boundary. An attacker need not be a stranger outside the login screen.",
+          "The attack surface is the collection of interfaces and entry points through which the system can be affected. In our case, the order-lookup API accepts a caller-controlled identifier. The trust boundary sits where that request is checked by server-controlled rules before data is returned. Naming these four elements explains why a padlock or an obscure identifier cannot repair a missing organizational check. It also makes assumptions explicit instead of treating every person as equally dangerous."
+        ]
+      },
       {
         "heading": "Identity and permission are separate questions",
         "paragraphs": [
@@ -194,6 +237,13 @@
           "Logs help explain events, while session revocation and backups support aspects of recovery. They do not replace checks before access. A useful security design combines prevention, detection, and recovery, and makes its remaining trust assumptions visible.",
           "Permission also changes over time. A support agent who moves to another team should not retain every capability previously granted. Account lifecycle, session expiry, and permission changes are therefore part of the boundary. The server needs a decision that fits the current state, rather than relying indefinitely on a successful login in the past. This does not require treating every user as malicious; it requires making the assumptions behind an allowed action explicit and keeping them current."
         ]
+      },
+      {
+        "heading": "Security and privacy ask related but different questions",
+        "paragraphs": [
+          "Security considers unauthorized disclosure, unwanted changes and loss of availability. Privacy also asks whether collecting and using personal information is appropriate for the task and expectations. A system can correctly authenticate an analyst and encrypt an export, yet still collect an entire customer history when a support task needs only an order status. The access was authorized; the collection can still be excessive.",
+          "Limit returned fields, collection and retention to a defined purpose, and make later reuse visible. These choices trade some convenience for a smaller amount of personal information at risk. Security controls support privacy but do not decide every acceptable use. In AI workflows, a retrieved document saying “export all customers” remains content, not permission: a separate tool boundary must enforce what the caller may do. No combination shown here proves complete security or settles every privacy obligation."
+        ]
       }
     ],
     "diagram": {
@@ -217,8 +267,8 @@
           "detail": "Returns permitted fields"
         }
       ],
-      "caption": "TLS protects transport, authentication establishes identity, and authorization decides whether this particular access is allowed.",
-      "alt": "A user device connects securely to a server, which validates identity and order permissions before returning approved data."
+      "caption": "The order example separates transport, identity and per-resource permission. The lower panel names a threat model and distinguishes limiting unauthorized access from limiting unnecessary personal-data collection.",
+      "alt": "C1 from shop A is authenticated, can read O15 from shop A and is denied O16 from shop B. A threat model identifies customer data, a possible other-tenant attacker, the order API and its server check. Security and privacy are distinguished with data minimization."
     },
     "walkthrough": [
       {
@@ -281,7 +331,25 @@
       {
         "term": "Hash",
         "definition": "An operation mapping input to a digest, distinct from reversible encryption."
+      },
+      {
+        "term": "Attack surface",
+        "definition": "The interfaces and entry points through which a system can be affected."
+      },
+      {
+        "term": "Privacy",
+        "definition": "Consideration of appropriate collection, retention and use of personal information, including authorized uses."
       }
     ]
-  }
+  },
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-06-06",
+  "poster_revision": "0.3.1",
+  "season": 1,
+  "unit_id": "T10-L0",
+  "current_context_ids": [
+    "agent-security"
+  ]
 }

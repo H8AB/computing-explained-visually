@@ -34,7 +34,7 @@
       "id": "s4",
       "title": "Google Cloud — Announcing the second edition of Site Reliability Engineering",
       "url": "https://cloud.google.com/blog/products/devops-sre/sre-book-second-edition",
-      "supports": "Dated contemporary context:2026-10-12 announcement discusses AI-era reliability, evolving organization and continuing human responsibility; a Google account, not a universal staffing rule.",
+      "supports": "Dated contemporary context: 2026-10-12 announcement discusses AI-era reliability, evolving organization and continuing human responsibility; a Google account, not a universal staffing rule.",
       "checked": "2026-12-06",
       "published_at": "2026-10-12",
       "evidence_type": "vendor_engineering",
@@ -64,7 +64,8 @@
         "heading": "核对行为与交付版本是不同工作",
         "paragraphs": [
           "验证要检查正常状态，也要检查订单不存在、权限不足、服务超时和旧数据等情况。代码看起来合理，不足以证明顾客使用时会看到正确结果。自动检查与人工观察各有作用，检查通过也有自己的覆盖范围。",
-          "发布工作把已选择的代码、配置和依赖组成可识别版本，并决定怎样让用户获得它。出现问题时，要知道正在运行哪个版本，是否能撤回或降级。把代码合并进仓库，不等于功能已经安全地交付。"
+          "发布工作把已选择的代码、配置和依赖组成可识别版本，并决定怎样让用户获得它。出现问题时，要知道正在运行哪个版本，是否能撤回或降级。把代码合并进仓库，不等于功能已经安全地交付。",
+          "对 O15，一个有用的核对情形包括归属、已记录的出库事件和更新时间，而不只是一个绿色标记。非所有者的请求仍须拒绝，刷新超时也不能把已知的旧状态换成臆造的新状态。认定版本可用前，要留下输入和预期可观察结果。仅测试本地状态格式函数，并不能证明部署后的服务已经检查订单归属。"
         ]
       },
       {
@@ -72,6 +73,13 @@
         "paragraphs": [
           "运营与运行维护要观察状态查询是否失败、更新是否滞后、顾客是否误解文案。真实使用带来的反馈可能促使需求与设计重新调整。开发可以迭代，实际工作也会并行，不一定机械地经过一次单向流水线。",
           "为了赶演示而把状态写死，可能短期可用，却留下以后接入真实数据和验证的工作。技术债描述某些当前选择怎样增加未来修改成本；它不意味着所有简化都错误。关键是知道省略了什么、谁来处理，以及何时重新评估。"
+        ]
+      },
+      {
+        "heading": "把捷径与恢复成本说具体",
+        "paragraphs": [
+          "假设演示把已发货写死在两个页面。如果没有清除这个捷径，以后增加已取消时就要找到并修改两份；漏改一份会产生互相矛盾的提示。共享状态约定可以减少重复修改，却需要现在付出协调和迁移工作。这就是技术债的因果成本：当前决定可能让未来修改更慢、更不可靠。明确记录的原型捷径，与无意中永久留下的隐藏依赖并不是一回事。",
+          "版本标识还要关联配置与依赖，因为相同源代码在不同设置下也可能表现不同。回退代码不会自动撤销已经发出的包裹、消息或不兼容的数据库变化，团队需要确定恢复边界并验证它。一个人可以兼任多种责任，团队也可以分工；代码生成速度变快，不会使这些后果消失。"
         ]
       }
     ],
@@ -119,6 +127,10 @@
       {
         "title": "发布后继续观察",
         "text": "团队记录查询失败和数据滞后，并依据真实反馈改进。版本记录使问题可以对应到具体变更。"
+      },
+      {
+        "title": "标识可以恢复的交付",
+        "text": "同时记录代码、配置和依赖。回退只能在兼容性与既有副作用的边界内恢复较早的软件行为。"
       }
     ],
     "misconceptions": [
@@ -190,7 +202,8 @@
         "heading": "Checking behavior differs from delivering a version",
         "paragraphs": [
           "Verification considers normal results and cases such as missing orders, denied access, timeouts and stale information. Plausible code is insufficient evidence about the user's experience. Automated checks and human observation can contribute, each with a limited scope.",
-          "Release work assembles selected code, configuration and dependencies into an identifiable version and controls how it reaches users. If something fails, operators need to identify what is running and how to roll back or degrade gracefully. Merging code is not the same as successful delivery."
+          "Release work assembles selected code, configuration and dependencies into an identifiable version and controls how it reaches users. If something fails, operators need to identify what is running and how to roll back or degrade gracefully. Merging code is not the same as successful delivery.",
+          "For O15, a useful checked scenario includes its owner, recorded outbound event and update time, not just a green badge. A non-owner request must remain denied, and a timed-out refresh must not replace a known old status with an invented current one. Record the input and expected observable result before calling a version ready. A test of a local status-formatting function cannot by itself establish that the deployed service is enforcing order ownership."
         ]
       },
       {
@@ -198,6 +211,13 @@
         "paragraphs": [
           "Operations observes failed queries, delayed updates and confusing behavior. Feedback can change requirements or design. Real development is iterative, and responsibilities can overlap rather than passing through a rigid one-way sequence.",
           "Hard-coding a status for a demonstration may postpone real-data integration and validation. Technical debt describes future change costs created by some present choices. Simplification is not automatically wrong; teams need to know what was deferred, who owns it and when to reconsider it."
+        ]
+      },
+      {
+        "heading": "Make shortcuts and recovery costs explicit",
+        "paragraphs": [
+          "Suppose a demonstration hard-codes shipped in two screens. If that shortcut is not removed, adding canceled later requires finding and changing both copies, and missing one creates contradictory messages. A shared status contract reduces that repeated change, but requires agreement and migration work now. This is the causal cost behind technical debt: a present decision can make future changes slower and less dependable. A deliberate, recorded prototype shortcut differs from an invisible dependency that becomes permanent by accident.",
+          "A release identifier also needs the relevant configuration and dependency versions, since identical source code can behave differently under another setting. Rolling back code does not automatically undo a parcel already shipped, a message sent or an incompatible database change. The team needs a recovery boundary and evidence that it works. These responsibilities can be shared or combined in one person, but generating code faster does not make their consequences disappear."
         ]
       }
     ],
@@ -245,6 +265,10 @@
       {
         "title": "Continue after release",
         "text": "The team observes failures and stale data. Version records help relate problems to concrete changes."
+      },
+      {
+        "title": "Identify a recoverable release",
+        "text": "Record code/configuration/dependencies together. A rollback can restore an earlier software behavior only within its compatibility and side-effect boundaries."
       }
     ],
     "misconceptions": [
@@ -297,5 +321,7 @@
     "api-verification",
     "work-and-skills"
   ],
-  "review_due_at": "2027-03-06"
+  "review_due_at": "2027-06-06",
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06"
 }

@@ -22,7 +22,7 @@
       "id": "s2",
       "title": "IETF RFC 9110: HTTP Semantics",
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-      "supports": "HTTP resource identifiers, HTTPS default port443 and request/response responsibilities.",
+      "supports": "HTTP resource identifiers, HTTPS default port 443 and request/response responsibilities.",
       "checked": "2026-12-06"
     },
     {
@@ -38,6 +38,20 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5737.html",
       "supports": "192.0.2.0/24 is reserved for documentation examples.",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "IETF RFC 9000 — QUIC",
+      "url": "https://www.rfc-editor.org/rfc/rfc9000.html",
+      "supports": "QUIC uses UDP while supplying reliable streams, flow control and security integration; UDP itself does not provide those stream guarantees.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "IETF RFC 8446 — TLS 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "supports": "TLS negotiates protected communication; authentication and confidentiality have a connection boundary and do not confer business authorization.",
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -49,14 +63,16 @@
         "heading": "一个网址，几种不同的职责",
         "paragraphs": [
           "https 是方案，shop.example 是主机名，/orders/101 是路径。它们共同组成这次访问的 URL。路径通常由应用解释，可以表示第 101 号订单；它不必对应服务器磁盘上的同名文件。",
-          "HTTPS 没有显式写端口时默认使用 443。端口是传输端点上的逻辑编号，不是数据中心的一扇实体门。同一主机可以承载多种服务；一个 IP 也不必只对应一个网站。"
+          "HTTPS 没有显式写端口时默认使用 443。端口是传输端点上的逻辑编号，不是数据中心的一扇实体门。同一主机可以承载多种服务；一个 IP 也不必只对应一个网站。",
+          "这里的 101 是应用标识。改成 102 会改变所请求的资源，但不会变成另一个 DNS 主机名；服务端还必须重新检查权限，不能把“知道编号”当作有权读取。网址若包含查询参数，它们也由应用解释，不能并入主机名做地址查询。地址字符串的不同部分会在不同阶段被使用。"
         ]
       },
       {
         "heading": "DNS 查名字，IP 帮助网络投递",
         "paragraphs": [
           "浏览器需要获得可用的网络地址。DNS 解析在本例中把主机名 shop.example 对应到示意 IP 192.0.2.10；发给 DNS 的地址查询不会把 /orders/101 当成主机名的一部分。DNS 还支持其他记录，不只是名字与 IP 的简单对照表。",
-          "一个名字可以有多个地址，结果也可能随位置和时间变化。解析结果可以缓存，因而每次点击不一定重新查询。IP 地址帮助网络把数据送向目标；它本身不说明用户有权访问哪张订单。"
+          "一个名字可以有多个地址，结果也可能随位置和时间变化。解析结果可以缓存，因而每次点击不一定重新查询。IP 地址帮助网络把数据送向目标；它本身不说明用户有权访问哪张订单。",
+          "解析器可以向分层的 DNS 服务查询，并按记录的生存期限缓存结果。地址是网络定位信息，不是永久不变的机器身份证；负载均衡、代理和服务迁移都可能改变实际后端。因此，“解析成功”只完成了名字解析这一环，不能证明已经读取到目标组织的正确业务资料。"
         ]
       },
       {
@@ -64,14 +80,16 @@
         "paragraphs": [
           "Wi-Fi 或蜂窝网络负责接入，IP 处理跨网络投递，传输协议帮助应用之间交换数据，HTTP 定义请求与响应的含义。这样的分工让网页应用不必自己控制每一段无线信号。",
           "分层是一种理解职责的方法，不能把所有实现硬塞进完全相同的流水线。HTTP/1.1 和 HTTP/2 常使用 TCP；HTTP/3 使用 QUIC。把“HTTP 一定等于 TCP”记成规则，就会错过这些实现差异。",
-          "真实部署中，域名对应的地址还可能属于代理或边缘节点，后面再连接其他服务。因此图中的“目标主机”不必等于保存订单的那台机器。地址、连接与应用角色需要分别理解，不能由一个域名推断完整部署结构。"
+          "真实部署中，域名对应的地址还可能属于代理或边缘节点，后面再连接其他服务。因此图中的“目标主机”不必等于保存订单的那台机器。地址、连接与应用角色需要分别理解，不能由一个域名推断完整部署结构。",
+          "TCP 在连接可用期间向应用提供可靠、有序的字节流，但不保留业务消息边界，也不证明订单已提交。UDP 提供数据报，自身不提供同样的流式可靠传输保证。QUIC 基于 UDP，却在其上加入可靠流和基于 TLS 的安全协商，因此 HTTP/3 底层使用 UDP，不等于应用放弃可靠性。"
         ]
       },
       {
         "heading": "TLS 保护连接，应用仍要判断权限",
         "paragraphs": [
           "HTTPS 使用安全连接保护传输中的机密性和完整性，并通过证书等机制验证所连接服务的身份。它不是让业务自动正确的开关：服务端仍需要检查登录状态与订单权限，不能因为路径中有 101 就返回任何人的资料。",
-          "本例的工作分工是：DNS 找到主机地址，连接使用目标地址和通常的 443 端口，HTTP 请求携带资源路径，应用决定如何回应。这些规则让设备能够合作，也帮助我们定位“名字找不到”“连接失败”和“业务拒绝”之间的区别。"
+          "本例的工作分工是：DNS 找到主机地址，连接使用目标地址和通常的 443 端口，HTTP 请求携带资源路径，应用决定如何回应。这些规则让设备能够合作，也帮助我们定位“名字找不到”“连接失败”和“业务拒绝”之间的区别。",
+          "客户端需要按自身信任配置核对证书与所请求服务名称的关联，并协商保护后续通信的密钥。TLS 的保护边界止于连接终止处，那里可能是被授权的代理，而非最终数据库。安全连接中仍可能出现无权请求、误导页面或错误资料；名称核验、加密传输与业务授权必须分别理解。"
         ]
       }
     ],
@@ -98,10 +116,14 @@
         {
           "label": "应用规则",
           "detail": "检查权限并准备响应"
+        },
+        {
+          "label": "两种 HTTPS 路径",
+          "detail": "HTTP1/2 用 TLS+TCP；HTTP3 用基于 UDP 的 QUIC"
         }
       ],
-      "caption": "域名用于解析，路径由应用解释。地址均为文档示例；HTTP/3 使用 QUIC，不能把所有 HTTP 都画成 TCP。",
-      "alt": "URL 中的主机名经 DNS 获得示意 IP，连接通常使用 HTTPS 443 端口，路径作为 HTTP 请求的一部分交给应用。"
+      "caption": "DNS 解析主机名，应用解释路径。HTTPS 可以采用 HTTP/1.1 或 HTTP/2 的 TLS+TCP 路径，或采用 HTTP/3 的基于 UDP 的 QUIC；两者是替代路径，不是必须串联的阶段。域名与地址仅为示例。",
+      "alt": "URL 分开标出 https、shop.example 和 /orders/101；DNS 返回示意地址 192.0.2.10，HTTPS 通常使用逻辑端口 443，应用仍检查订单权限。底部替代路径比较 HTTP1/2 的 TLS+TCP+IP 与 HTTP3 的使用 TLS、基于 UDP 和 IP 的 QUIC。TCP 提供有序字节，QUIC 在数据报之上提供可靠流。"
     },
     "walkthrough": [
       {
@@ -172,14 +194,16 @@
         "heading": "One URL carries several responsibilities",
         "paragraphs": [
           "The scheme is https, the host name is shop.example, and the path is /orders/101. The application interprets that path: it might identify order 101 without corresponding to a physical file with the same name.",
-          "When an HTTPS URL does not specify another port, its default is 443. A port is a logical transport-endpoint number, not a literal door in a data center. One host can support several services, while one IP address can serve several websites."
+          "When an HTTPS URL does not specify another port, its default is 443. A port is a logical transport-endpoint number, not a literal door in a data center. One host can support several services, while one IP address can serve several websites.",
+          "In this URL, 101 is an application identifier. Replacing it with 102 changes the requested resource, not the DNS lookup. The server must check access again rather than trusting that someone knew an identifier. A query component, if present, supplies additional application parameters; neither it nor the path becomes part of the host's address query."
         ]
       },
       {
         "heading": "DNS looks up names; IP supports delivery",
         "paragraphs": [
           "A client needs a usable network destination. Our illustrative DNS lookup maps shop.example to 192.0.2.10. The address query does not treat /orders/101 as part of the host name. DNS also provides other record types, so it is more than a simple name-to-address dictionary.",
-          "One name can have multiple addresses, and answers may change with location or time. Cached results mean that every click need not trigger a new lookup. IP addressing helps route data toward a destination; it does not establish permission to read an order."
+          "One name can have multiple addresses, and answers may change with location or time. Cached results mean that every click need not trigger a new lookup. IP addressing helps route data toward a destination; it does not establish permission to read an order.",
+          "A resolver can consult a hierarchy of DNS servers and cache records for their stated lifetimes. An address is a locator, not a permanent machine identity: load balancing, proxies and migration can change the actual backend. A DNS answer therefore does not prove that a particular database or organization's business record was reached."
         ]
       },
       {
@@ -187,14 +211,16 @@
         "paragraphs": [
           "Wi-Fi or a cellular network provides access. IP supports delivery across networks. Transport protocols support data exchange between applications, and HTTP defines request and response meanings. A shopping application does not have to control each radio signal itself.",
           "These layers describe responsibilities rather than one immutable implementation. HTTP/1.1 and HTTP/2 commonly use TCP, while HTTP/3 uses QUIC. Treating all HTTP as TCP would confuse application semantics with a particular transport.",
-          "A resolved destination may belong to a proxy or edge service that contacts other systems behind it. The host reached by the client need not be the machine storing the order. One domain name does not reveal the entire deployment."
+          "A resolved destination may belong to a proxy or edge service that contacts other systems behind it. The host reached by the client need not be the machine storing the order. One domain name does not reveal the entire deployment.",
+          "TCP presents a reliable ordered byte stream while a connection remains usable; it does not preserve application-message boundaries or prove an order was committed. UDP carries datagrams without itself supplying those stream guarantees. QUIC runs over UDP but adds reliable streams and integrated TLS-based security. Thus using UDP underneath does not mean an HTTP/3 application has abandoned reliability."
         ]
       },
       {
         "heading": "TLS protects a connection, not every business decision",
         "paragraphs": [
           "HTTPS protects data in transit and uses mechanisms such as certificates to authenticate the service endpoint. The application must still validate a session and determine whether that user may read the requested order. A resource identifier does not grant access.",
-          "The worked path separates the jobs: DNS supplies an address; the connection uses that address and normally port 443; HTTP carries the resource path; the application decides how to respond. The separation helps distinguish lookup failures, connection failures, and business-level rejection."
+          "The worked path separates the jobs: DNS supplies an address; the connection uses that address and normally port 443; HTTP carries the resource path; the application decides how to respond. The separation helps distinguish lookup failures, connection failures, and business-level rejection.",
+          "The client checks the certificate's relationship to the requested service name under its trust configuration and negotiates keys used to protect application traffic. Protection ends where TLS terminates, which may be an authorized proxy. A valid secure connection can still carry an unauthorized request, a misleading page or incorrect data. Name validation, encrypted transport and business authorization remain distinct checks."
         ]
       }
     ],
@@ -221,10 +247,14 @@
         {
           "label": "Application rules",
           "detail": "Authorize and respond"
+        },
+        {
+          "label": "Alternative HTTPS paths",
+          "detail": "HTTP/1.1 or HTTP/2 with TLS + TCP; HTTP/3 with QUIC over UDP"
         }
       ],
-      "caption": "DNS resolves the host, while the application interprets the path. Addresses are documentation examples. HTTP/3 uses QUIC.",
-      "alt": "The host name is resolved to an example IP, the HTTPS connection normally uses port 443, and the resource path is sent in an HTTP request."
+      "caption": "DNS resolves the host; the application interprets the path. HTTPS can use HTTP/1.1 or HTTP/2 with TLS+TCP, or HTTP/3 with QUIC over UDP. These are alternative paths, not mandatory serial stages; names and addresses are examples.",
+      "alt": "The URL separates https, shop.example and /orders/101. DNS returns example address 192.0.2.10; HTTPS normally uses logical port 443, while the application checks order access. Alternative transport rows compare HTTP/1.1 or HTTP/2 over TLS + TCP + IP with HTTP/3 over QUIC using TLS, over UDP and IP. TCP supplies ordered bytes; QUIC adds reliable streams over datagrams."
     },
     "walkthrough": [
       {
@@ -288,5 +318,9 @@
   },
   "current_context_ids": [
     "api-verification"
-  ]
+  ],
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "review_due_at": "2027-06-06",
+  "poster_revision": "0.3.1"
 }

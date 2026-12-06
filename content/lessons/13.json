@@ -27,7 +27,7 @@
       "id": "s3",
       "title": "Anthropic Cookbook — Context engineering: memory, compaction, and tool clearing",
       "url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools",
-      "supports": "Published2026-03-20: accumulating tool results and the choice to compact, clear or persist information are a bounded resource-management example, not proof of a universally best algorithm.",
+      "supports": "Published 2026-03-20: accumulating tool results and the choice to compact, clear or persist information are a bounded resource-management example, not proof of a universally best algorithm.",
       "checked": "2026-12-06",
       "published_at": "2026-03-20",
       "evidence_type": "vendor_cookbook",
@@ -50,7 +50,8 @@
         "heading": "把计数规则先说清楚",
         "paragraphs": [
           "本例在候选数量为偶数时选择靠左的中间位置。先看4，7比4大，候选只剩5到8；再看6，候选只剩7到8；最后看7，找到目标。访问序列是4→6→7，共三次卡片比较。",
-          "这里一次比较指把目标与一张卡片比较，不是在数程序内部每条指令或真假判断。换一个目标、另一种中间位置选择规则，或把不存在的数字作为目标，数量都可能变化。七次与三次只是这个输入的过程记录。"
+          "这里一次比较指把目标与一张卡片比较，不是在数程序内部每条指令或真假判断。换一个目标、另一种中间位置选择规则，或把不存在的数字作为目标，数量都可能变化。七次与三次只是这个输入的过程记录。",
+          "与 4 比较后，位置 1–4 的每个值都不大于 4，因此都不可能等于 7；与 6 比较后，同样的有序性理由支持排除 5–6。这解释了为什么可以排除，而不是算法会猜答案。实现还要有候选区间为空时的终止规则，避免查找不存在的目标时反复访问同一中点。"
         ]
       },
       {
@@ -61,10 +62,18 @@
         ]
       },
       {
+        "heading": "分清某次过程与最坏情况",
+        "paragraphs": [
+          "对同样的 1–8 和靠左中点规则，找 8 会依次比较 4、6、7、8，需要四次，而不是找 7 的三次。对包含 8、16、1024 个不同值的已排序数组，这种二分过程最多需要 4、5、11 次卡片比较；顺序查找则可能需要 8、16、1024 次。这是在明确模型下统计操作，不是实测耗时，也不表示每个查询都达到上界。",
+          "只限制比较次数，还隐含了访问中点足够便宜。可按索引访问的数组能直接定位；若每次都沿链表走到中点，还要付出遍历成本。因此，有序是这种排除方法的必要条件，却不足以解释实际运行时间。数据表示和允许的操作同样属于模型。"
+        ]
+      },
+      {
         "heading": "较少步骤，不是完整的时间账单",
         "paragraphs": [
           "把无序资料先排序也需要时间。如果只查一次，排序的准备成本可能不值得；若反复查询，准备工作可能被许多次查询分摊。实际程序还会等待存储、网络或内存数据，不能把卡片比较数量直接换成毫秒。",
-          "时间与空间也可能交换：保存一个额外索引要占空间，却可能缩短后续查找。索引需要建立和更新，存储不是免费的。方法是否合适，要把准备、运行、维护以及输入条件放在一起判断。"
+          "时间与空间也可能交换：保存一个额外索引要占空间，却可能缩短后续查找。索引需要建立和更新，存储不是免费的。方法是否合适，要把准备、运行、维护以及输入条件放在一起判断。",
+          "迭代查找可以只保留几个区间边界，而不必每一步复制一个新半数组；复制会额外搬运数据并占用临时空间。更大的辅助索引可以用内存换访问速度，但更新时也要维护一致。反复查询时，应比较准备、全部查询及更新的总工作量，而不只展示最漂亮的内层循环。"
         ]
       }
     ],
@@ -112,6 +121,10 @@
       {
         "title": "找到目标",
         "text": "7和8的靠左中间是7，与目标相同。三次卡片比较后结束。"
+      },
+      {
+        "title": "改变目标再比较",
+        "text": "同样的卡片找8，会检查4、6、7、8。同一算法换输入就可能有不同次数，两种次数都不是计时成绩。"
       }
     ],
     "misconceptions": [
@@ -175,8 +188,9 @@
       {
         "heading": "Define what counts as work",
         "paragraphs": [
-          "Our example chooses the lower middle when an interval has an even number of positions. It checks 4, keeps 5–8, checks 6, keeps 7–8, and checks 7. The visited values are4→6→7: three card comparisons.",
-          "One comparison here means comparing the target with one card. We are not counting every machine instruction or Boolean condition. Another target, a different middle-selection convention, or an unsuccessful search can produce different counts. Seven versus three describes this particular trace."
+          "Our example chooses the lower middle when an interval has an even number of positions. It checks 4, keeps 5–8, checks 6, keeps 7–8, and checks 7. The visited values are 4 → 6 → 7: three card comparisons.",
+          "One comparison here means comparing the target with one card. We are not counting every machine instruction or Boolean condition. Another target, a different middle-selection convention, or an unsuccessful search can produce different counts. Seven versus three describes this particular trace.",
+          "After comparing with 4, every value in positions 1–4 is at most 4, so none can equal 7. The same ordering argument justifies discarding 5–6 after comparing with 6. This is the reason for each elimination, not a magic ability to guess the answer. An implementation also needs an empty-interval stopping rule so that an absent target terminates rather than repeating the same midpoint."
         ]
       },
       {
@@ -187,10 +201,18 @@
         ]
       },
       {
+        "heading": "Separate a particular trace from a worst case",
+        "paragraphs": [
+          "With the same lower-middle rule on values 1–8, searching for 8 visits 4, 6, 7, 8: four comparisons rather than the three used for 7. For sorted arrays of 8, 16 and 1024 distinct values, this binary-search procedure needs at most 4, 5 and 11 card comparisons. Linear search may need 8, 16 and 1024. These are counted operations under a defined model, not observed timings or a guarantee that every query reaches the bound.",
+          "A bound on comparisons also assumes that accessing a midpoint is cheap. An indexed array supports that access directly; repeatedly walking a linked list to its midpoint adds traversal work. “Sorted” is therefore a necessary condition for this elimination method, but it is not a complete explanation of its practical running time. The representation and permitted operations belong in the model."
+        ]
+      },
+      {
         "heading": "Fewer checks are not the entire time bill",
         "paragraphs": [
           "Sorting an unordered collection takes preparation. That may be unattractive for one lookup and worthwhile across many repeated queries. Real programs also wait for storage, networks and memory. Card counts do not translate directly into milliseconds.",
-          "Extra storage can buy faster access: an index consumes space but may shorten later searches. It also has to be built and updated. A useful choice considers preparation, execution, maintenance and input conditions together. The fastest-looking demonstration may omit an important part of that bill."
+          "Extra storage can buy faster access: an index consumes space but may shorten later searches. It also has to be built and updated. A useful choice considers preparation, execution, maintenance and input conditions together. The fastest-looking demonstration may omit an important part of that bill.",
+          "An iterative search can retain only a few bounds rather than copying a new half-array on every step. Making such copies would add both movement and temporary storage. A larger auxiliary index can trade memory for access speed, but updates must keep it consistent. For repeated lookups, compare total preparation plus all query and update work; do not count only the attractive inner loop."
         ]
       }
     ],
@@ -229,7 +251,7 @@
     "walkthrough": [
       {
         "title": "First narrowing",
-        "text": "The lower middle of 1–8 is 4. Since 7 is larger, discard1–4 and keep5–8."
+        "text": "The lower middle of 1–8 is 4. Since 7 is larger, discard 1–4 and keep 5–8."
       },
       {
         "title": "Second narrowing",
@@ -238,6 +260,10 @@
       {
         "title": "Find the target",
         "text": "The lower middle of 7–8 is 7. It matches. The trace ends after three card comparisons."
+      },
+      {
+        "title": "Change the target",
+        "text": "Finding 8 on the same cards checks 4, 6, 7, 8. The same algorithm can have a different count on another input; neither count is a timing result."
       }
     ],
     "misconceptions": [
@@ -289,5 +315,7 @@
   "current_context_ids": [
     "api-verification"
   ],
-  "review_due_at": "2027-03-06"
+  "review_due_at": "2027-06-06",
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06"
 }

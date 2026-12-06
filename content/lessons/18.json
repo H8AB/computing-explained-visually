@@ -49,28 +49,39 @@
         "heading": "先找到地址，再建立可用连接",
         "paragraphs": [
           "浏览器对主机名 shop.example 取得 DNS 地址结果；示例结果仍是 192.0.2.10。随后本例建立 TCP 连接并完成 TLS 协商，确认安全连接参数与服务身份，才通过这条连接交换 HTTP 应用数据。",
-          "这些步骤不是每次点击都重新发生。操作系统和浏览器可以保留解析结果，连接也可以复用。不同协议和恢复机制会改变建立过程。画图时要说明条件，不能把一条冷启动轨迹变成所有访问的固定时序。"
+          "这些步骤不是每次点击都重新发生。操作系统和浏览器可以保留解析结果，连接也可以复用。不同协议和恢复机制会改变建立过程。画图时要说明条件，不能把一条冷启动轨迹变成所有访问的固定时序。",
+          "在本课选定路径里，新 TCP 连接先握手，TLS 再协商安全参数。名字解析、连接建立与应用处理可能分别失败；复用已有连接能省去部分建立工作，却不改变业务操作含义。因此图解表示步骤依赖，不是固定往返次数，更不能据此断言建立连接一定占耗时的大头。"
         ]
       },
       {
         "heading": "HTTP 表达想要的操作和资源",
         "paragraphs": [
           "请求中的 GET 和 /orders/101 告诉服务端要读取哪个资源，其他请求信息还可能带有会话凭据。服务根据路由进入订单逻辑，再检查当前身份、权限和参数，按需要读取数据。",
-          "服务端准备状态、响应头和正文。200 表示本次请求成功处理的一种状态，但一个状态数字不能证明业务资料一定正确，也不保证用户看到了完整界面。客户端还需要读取和解释响应，更新显示。"
+          "服务端准备状态、响应头和正文。200 表示本次请求成功处理的一种状态，但一个状态数字不能证明业务资料一定正确，也不保证用户看到了完整界面。客户端还需要读取和解释响应，更新显示。",
+          "例如响应正文提供以美分计的金额，收齐字节、解析字段和格式化为美元显示是不同环节。正文不完整、解析错误或返回了错误订单，都可能发生在收到成功状态之后。用同一个请求标识关联服务端和客户端记录，比把所有界面失败都叫作“网络问题”更能定位原因。"
         ]
       },
       {
         "heading": "缓存和 CDN 可以改变实际路径",
         "paragraphs": [
           "浏览器缓存可以重用符合规则的已存响应，CDN 可以在靠近用户的边缘节点提供允许缓存的内容。命中缓存时，某些请求不必到达源站；需要重新验证的内容则可能仍然联系服务端。",
-          "公开商品图片与私人订单数据不能随意套用同一缓存策略。缓存新鲜度、权限和响应指令共同决定能否复用。把 CDN 画成所有请求都必须经过的万能加速器，既忽略部署差异，也容易遮住数据边界。"
+          "公开商品图片与私人订单数据不能随意套用同一缓存策略。缓存新鲜度、权限和响应指令共同决定能否复用。把 CDN 画成所有请求都必须经过的万能加速器，既忽略部署差异，也容易遮住数据边界。",
+          "对一张虚构公开图片，新鲜的缓存副本可以按规则复用；新鲜度过期后，可携带验证标识发条件请求，服务器确认未变时返回 304，再复用原正文。no-cache 通常要求复用前验证，no-store 则要求不保留本次交换。它们不是完整隐私政策；共享缓存尤其不能把一个人的私人订单误当成公共内容。"
         ]
       },
       {
         "heading": "一次等待超时，结果仍可能不确定",
         "paragraphs": [
           "请求超时可能发生在连接、处理或返回阶段。客户端没有收到响应，并不等于服务端没有执行。对读取请求再次尝试，和对创建订单的请求盲目重试，后果可能完全不同。",
-          "例如，服务已创建订单，但确认返回途中丢失；直接再创建一次可能留下重复记录。应用需要按操作语义设计重试、请求标识与重复处理规则。顺序也不是仅由发送时间决定：多个并发请求的响应可能先后不同。本图没有虚构的毫秒数据，重点是边界和证据。"
+          "例如，服务已创建订单，但确认返回途中丢失；直接再创建一次可能留下重复记录。应用需要按操作语义设计重试、请求标识与重复处理规则。顺序也不是仅由发送时间决定：多个并发请求的响应可能先后不同。本图没有虚构的毫秒数据，重点是边界和证据。",
+          "即使各条字节流内部有序，较早发出的搜索也可能比新搜索更晚完成；应用需要标记请求，避免旧结果覆盖新界面。对有副作用的操作，取消本地等待也未必取消远程执行。截止时间、有限重试、状态查询和去重约定应一起设计，而不能把“多试几次”当作可靠性本身。"
+        ]
+      },
+      {
+        "heading": "逐阶段理解这条路径提供的证据",
+        "paragraphs": [
+          "同一页面上的公开图片可以由 CDN 提供，私人订单则从源站取得，两者并不需要经过同一条路径。CDN 可能缩短部分距离或减少源站工作，但未命中、重新验证和动态处理仍可能访问源站；地区、缓存策略、对象大小与当前负载决定实际结果。",
+          "完整的成功判断有明确边界：请求了预期资源，服务端正确授权，返回内容被核对，界面也正确表示结果。某一步成功不能替后续步骤作证。有日期的产业观察把这些长期依赖关系联系到当下服务与 AI 工具工作流，而不把一条示意路径当作性能保证。"
         ]
       }
     ],
@@ -179,28 +190,39 @@
         "heading": "Find a destination, then establish a connection",
         "paragraphs": [
           "The browser obtains an address for shop.example through DNS; our example uses 192.0.2.10. In this trace, it establishes TCP and negotiates TLS before exchanging HTTP application data over that secure connection.",
-          "A click need not repeat all of these steps. The browser or operating system may retain an address, and an existing connection may be reused. Protocol choice and resumption mechanisms change the setup. A diagram needs assumptions rather than pretending that a fresh-connection sequence describes every visit."
+          "A click need not repeat all of these steps. The browser or operating system may retain an address, and an existing connection may be reused. Protocol choice and resumption mechanisms change the setup. A diagram needs assumptions rather than pretending that a fresh-connection sequence describes every visit.",
+          "A new TCP connection involves a handshake; TLS then negotiates protection in this chosen path. DNS lookup, connection establishment and application processing can fail independently. A warm connection can save setup work without changing the operation's meaning. The diagram is therefore a dependency trace, not a fixed number of round trips or a statement that setup always dominates latency."
         ]
       },
       {
         "heading": "HTTP identifies an operation and resource",
         "paragraphs": [
           "GET and /orders/101 tell the service which resource to read. Other request information can carry a session credential. Routing selects the order-handling logic, which checks identity, permission, and input before reading data.",
-          "The service prepares a response status, headers, and body. A 200 status can report successful handling, but the number alone does not prove the business data is correct or the interface is fully displayed. The client must still receive, interpret, and present the response."
+          "The service prepares a response status, headers, and body. A 200 status can report successful handling, but the number alone does not prove the business data is correct or the interface is fully displayed. The client must still receive, interpret, and present the response.",
+          "Suppose the response body declares a total in cents. Receiving all bytes, parsing that field and displaying USD are separate operations. A truncated body, a parsing error or the wrong order identifier can fail after a successful status was received. Correlating one request ID across service and client records is more informative than treating every visible failure as a network failure."
         ]
       },
       {
         "heading": "Caches and CDNs can change the path",
         "paragraphs": [
           "A browser cache may reuse a stored response when its rules allow. A CDN may serve cacheable content from an edge location. Some hits avoid the origin server, while revalidation can still require communication.",
-          "Public product images and private order records require different policies. Freshness, authorization, and response directives determine reuse. A CDN is neither a mandatory stage in every request nor an unlimited license to cache private data."
+          "Public product images and private order records require different policies. Freshness, authorization, and response directives determine reuse. A CDN is neither a mandatory stage in every request nor an unlimited license to cache private data.",
+          "For a fictional public image, a cache can reuse a fresh stored representation. After freshness expires, a conditional request with a matching validator may obtain 304 and reuse the body. No-cache generally requires validation before reuse; no-store directs caches not to retain the exchange. Neither directive alone constitutes a complete privacy policy, and shared caches require particular care with user-specific records."
         ]
       },
       {
         "heading": "A timeout leaves an outcome uncertain",
         "paragraphs": [
           "Waiting can fail during setup, processing, or the return journey. No response does not prove that the server did no work. Retrying a read differs from blindly repeating an order-creation request.",
-          "An order might already exist when its acknowledgment is lost. Repeating creation could then duplicate it. Applications need operation-aware retry and deduplication rules. Concurrent responses can also arrive in a different order from their requests. This diagram contains no invented latency measurements: its purpose is to expose stages, boundaries, and evidence."
+          "An order might already exist when its acknowledgment is lost. Repeating creation could then duplicate it. Applications need operation-aware retry and deduplication rules. Concurrent responses can also arrive in a different order from their requests. This diagram contains no invented latency measurements: its purpose is to expose stages, boundaries, and evidence.",
+          "An older search response can arrive after a newer one even if each underlying byte stream preserves order. The application can tag requests and ignore obsolete results. For side effects, cancellation of local waiting likewise does not necessarily cancel remote execution. Deadlines, bounded retries and a status lookup or deduplication contract must be designed together."
+        ]
+      },
+      {
+        "heading": "Read the path as evidence, stage by stage",
+        "paragraphs": [
+          "A public image served by a CDN and a private order fetched from the origin can appear on one page while following different routes. The CDN reduces some distance or origin work; a miss, revalidation or dynamic processing can still contact the origin. Geography, cache policy, object size and current load determine the actual result.",
+          "The complete success claim is bounded: the client requested the intended resource, the service authorized access, the returned content was checked, and the interface represented the result correctly. The presence of one successful stage does not establish the rest. Dated current-industry notes connect these stable dependencies to today’s service and AI-tool workflows."
         ]
       }
     ],
@@ -302,5 +324,8 @@
   },
   "current_context_ids": [
     "api-verification"
-  ]
+  ],
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "review_due_at": "2027-06-06"
 }

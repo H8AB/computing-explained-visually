@@ -42,14 +42,16 @@
         "heading": "表让同类记录有共同结构",
         "paragraphs": [
           "客户表记录客户编号与姓名，订单表记录订单编号和客户编号，商品表记录当前商品资料，订单明细记录订单、商品、数量与成交单价。表中的一行描述一条记录，一列表达一种字段含义。",
-          "这样的结构需要先设计：金额用什么单位，数量是否允许为零，哪些字段不能为空，订单保存哪一刻的地址。图片、备注等非结构化内容也可以与结构化记录关联；不能因为某段内容是文本，就认为它没有需要定义的意义。"
+          "这样的结构需要先设计：金额用什么单位，数量是否允许为零，哪些字段不能为空，订单保存哪一刻的地址。图片、备注等非结构化内容也可以与结构化记录关联；不能因为某段内容是文本，就认为它没有需要定义的意义。",
+          "本教学设计把 order_id 与 product_id 合起来作为明细身份，因此一张订单可以有不同商品，却不能把同一商品再插成另一条独立明细。如果真实商店需要按折扣分行或重复记录同一商品，就应另设明细标识。主键如何选，决定了哪些现实情况能够被表示，不只是给某一列起个名字。"
         ]
       },
       {
         "heading": "主键指认，外键关联",
         "paragraphs": [
           "主键用于唯一指认表内记录；外键把一条记录与另一条记录连接起来。订单的 customer_id 指向客户，明细的 order_id 与 product_id 指向订单和商品。姓名会重复，稳定编号更适合建立联系。",
-          "声明字段还不够，约束必须在运行环境里确实生效。例如 SQLite 的外键检查需要按连接正确启用。外键检查可以拒绝不存在的引用，但不会自动判断送货地址是否合理，或商品名称是否符合真实世界。"
+          "声明字段还不够，约束必须在运行环境里确实生效。例如 SQLite 的外键检查需要按连接正确启用。外键检查可以拒绝不存在的引用，但不会自动判断送货地址是否合理，或商品名称是否符合真实世界。",
+          "不存在的客户引用，与把订单挂到另一位真实客户名下，是两种错误：外键能拒绝前者，却不能判断买家原本想选谁。SQLite 的历史行为还说明，非整数主键等场景应显式声明 NOT NULL。结构完整性和业务语义正确性互相补充，不能把其中一个当成另一个的保证。"
         ]
       },
       {
@@ -57,14 +59,23 @@
         "paragraphs": [
           "SQL 描述希望得到什么结果。筛选选出需要的行，连接按指定条件组合相关记录，分组把同一客户的多行明细合成一组，汇总再计算每组金额。排序决定显示顺序，不应靠偶然的返回顺序猜测规则。",
           "连接有可能把一条订单展开为多条明细，所以“数行数”与“数订单”并不相同。要统计消费金额，本例累计数量乘成交单价，而不是把当前商品价格拿来重算过去的购买。查询完全执行成功，也可能回答了错误的问题。",
-          "查询条件也应明确保留哪些记录：例如没有订单的客户，是否仍应以零金额出现在报表里。这取决于连接和聚合的约定，不能靠界面自动猜出。"
+          "查询条件也应明确保留哪些记录：例如没有订单的客户，是否仍应以零金额出现在报表里。这取决于连接和聚合的约定，不能靠界面自动猜出。",
+          "具体查询先选择客户身份与 SUM（数量×成交单价），再连接 customers→orders→order_lines，按客户身份分组。若只按姓名分组，两位都叫 Ana 的人可能被合并。内连接会省略未匹配客户；若口径要求显示零消费客户，就需要有意采用左连接并处理缺失汇总值。"
         ]
       },
       {
         "heading": "沿着样例数字检查含义",
         "paragraphs": [
           "Ana 的两笔订单分别得到 4000 分与 1500 分，合为 5500 分；Bo 得到 1200 分。按客户分组后的两行相加是 6700 分。这里没有退款、税费、运费或多币种，范围之外的规则需要另外定义。",
-          "如果商品今天涨价，明细中已保存的成交单价仍保持原值。若错误连接让同一条明细重复出现，汇总就会变大。可靠的查询需要同时对齐记录关系、金额单位和统计口径，而不仅是写出一条没有语法错误的语句。"
+          "如果商品今天涨价，明细中已保存的成交单价仍保持原值。若错误连接让同一条明细重复出现，汇总就会变大。可靠的查询需要同时对齐记录关系、金额单位和统计口径，而不仅是写出一条没有语法错误的语句。",
+          "假设某张订单有两条商品明细，连接后会得到两行，因此 COUNT(*) 统计此结果的行数，而 COUNT(DISTINCT order_id) 才统计不同订单。再连接一张一对多表，还可能把明细进一步重复并放大金额。先查看聚合前的实际连接行，往往比只盯着最后一个总数更容易发现错误。"
+        ]
+      },
+      {
+        "heading": "结构化与自由内容可以共存",
+        "paragraphs": [
+          "照片或自由书写的客服备注，不像订单编号那样天然对应固定业务字段，但仍可通过结构化编号、负责人和版本与记录关联。搜索备注、解释图片和累加整数金额需要不同处理，不能把“非结构化”误解成没有来源、权限或含义。",
+          "AI 生成查询时，列名也不能补出缺失的币种、权限、时间和退款规则。读者应能把每个输出金额追溯到原记录及统计定义；后面的 SQLite 实现让这些联系可以实际运行，但不将教学订单表冒充完整会计系统。"
         ]
       }
     ],
@@ -169,14 +180,16 @@
         "heading": "Tables give similar records a shared structure",
         "paragraphs": [
           "A customer table stores identifiers and names. Orders identify a purchase and its customer. Products describe current merchandise. Order lines record an order, product, quantity, and agreed unit price. A row is a record; columns describe fields.",
-          "The design must specify units, allowed quantities, missing values, and which historical address an order preserves. Images and free-form notes can be associated with structured records too. Unstructured content still needs a defined meaning and a relationship to the business."
+          "The design must specify units, allowed quantities, missing values, and which historical address an order preserves. Images and free-form notes can be associated with structured records too. Unstructured content still needs a defined meaning and a relationship to the business.",
+          "The order line has a composite identity: order_id plus product_id in this teaching design. That permits several different products in one order but rejects repeating the same product as a second line. Real shops that need separate discounts or repeated product lines would choose a different line identifier. A key is a modeling decision, not merely a convenient column name."
         ]
       },
       {
         "heading": "Primary keys identify; foreign keys connect",
         "paragraphs": [
           "A primary key uniquely identifies a record in its table. A foreign key references a related record. An order’s customer_id links to a customer, while order-line fields reference the order and product. Stable identifiers work better than names that can repeat or change.",
-          "Constraints must actually be enforced in the runtime configuration. SQLite foreign-key checks, for example, need to be enabled correctly for the connection. They can reject a missing reference without deciding whether a real-world address or product description is sensible."
+          "Constraints must actually be enforced in the runtime configuration. SQLite foreign-key checks, for example, need to be enabled correctly for the connection. They can reject a missing reference without deciding whether a real-world address or product description is sensible.",
+          "A missing customer reference and a misspelled but existing customer's name are different faults. The foreign key can address the first; it cannot decide which customer the buyer intended. SQLite's historical behavior also makes explicit NOT NULL useful with non-integer primary keys. Structural validity and valid business meaning are complementary rather than interchangeable checks."
         ]
       },
       {
@@ -184,14 +197,23 @@
         "paragraphs": [
           "SQL describes a desired result. Filtering selects rows, joins combine related records using stated conditions, and grouping collects one customer’s lines for aggregation. An explicit sort determines presentation order.",
           "A join may expand one order into several line rows. Counting rows and counting orders then answer different questions. Spending here is quantity multiplied by the historical agreed unit price, not today’s product price. A query can execute successfully while answering the wrong business question.",
-          "A report must also decide whether customers with no orders should appear with a zero amount. Join and aggregation choices implement that definition; the interface cannot infer it automatically."
+          "A report must also decide whether customers with no orders should appear with a zero amount. Join and aggregation choices implement that definition; the interface cannot infer it automatically.",
+          "For the example, SELECT customer identity and SUM(quantity * agreed price), JOIN customers→orders→order_lines, then GROUP BY customer identity. Grouping only by a person's name can merge two different people named Ana. An INNER JOIN omits unmatched customers; a deliberate LEFT JOIN plus empty-value handling is needed when the contract includes zero-spend customers."
         ]
       },
       {
         "heading": "Trace the numbers and their meaning",
         "paragraphs": [
           "Ana’s two orders contribute 4000 and 1500 cents, totaling 5500. Bo contributes 1200. Their grouped results sum to 6700 cents. This model excludes refunds, tax, delivery charges, and currency conversion.",
-          "A product price change leaves the stored historical line price unchanged. An incorrect join can duplicate a line and inflate the total. Reliable queries therefore align relationships, units, and metric definitions, rather than merely satisfying SQL syntax."
+          "A product price change leaves the stored historical line price unchanged. An incorrect join can duplicate a line and inflate the total. Reliable queries therefore align relationships, units, and metric definitions, rather than merely satisfying SQL syntax.",
+          "Imagine one order has two product lines. Joining it to the lines creates two joined rows, so COUNT(*) counts lines in that result, while COUNT(DISTINCT order_id) counts distinct orders. Adding another one-to-many table can multiply rows again and inflate a sum. Inspecting a few joined rows before aggregation helps expose that error."
+        ]
+      },
+      {
+        "heading": "Structure and free text can coexist",
+        "paragraphs": [
+          "A photo or a free-form support note does not fit a fixed set of business columns in the same way as an order ID. It can still be stored or referenced alongside a structured identifier, owner and revision. Searching the note, interpreting an image and summing an integer amount require different operations.",
+          "This distinction matters when AI generates a query: column names do not supply missing currency, permission, time or refund rules. The reader should be able to trace every output amount back to records and the chosen definition. The later SQLite implementation makes those relationships executable without claiming to be a complete accounting system."
         ]
       }
     ],
@@ -225,7 +247,7 @@
         }
       ],
       "caption": "Teaching values in USD cents. Three orders total 6700 cents, or USD 67.00, using historical line prices.",
-      "alt": "Customer, order, order-line, and product records connect by keys; grouping quantity times agreed price gives Ana5500 and Bo1200 USD cents."
+      "alt": "Customer, order, order-line, and product records connect by keys; grouping quantity times agreed price gives Ana 5500 and Bo 1200 USD cents."
     },
     "walkthrough": [
       {
@@ -289,5 +311,8 @@
   },
   "current_context_ids": [
     "conversational-data"
-  ]
+  ],
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "review_due_at": "2027-06-06"
 }

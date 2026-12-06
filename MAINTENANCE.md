@@ -2,6 +2,8 @@
 
 Dates use ISO 8601 calendar dates. Season 01 text sources were checked on
 2026-12-02; seasons 02 and 03 sources and context were checked on 2026-12-06.
+The v0.3.1 depth revision rechecks seasons 01/02; each lesson's `revised_at` and
+source `checked` dates distinguish the content revision from the actual source checks.
 Per-lesson records retain their actual verification dates rather than inheriting
 a newer site-build date. The visual release is dated 2026-12-06.
 

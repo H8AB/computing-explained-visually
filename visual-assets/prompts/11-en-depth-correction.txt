@@ -1,0 +1,12 @@
+Edit ONLY the small code notebooks in the supplied poster. Keep all graphics, arrows, labels, numbers, style and dimensions unchanged. Correct the upper notebook so it matches the illustrated local variable result, using exactly valid Python with these line breaks and indentation:
+def double(x):
+    result = x * 2
+    return result
+price = 7
+answer = double(price)
+Correct the middle recursion notebook to valid Python; do not split a conditional expression across unparenthesized lines. Use exactly:
+def fact(n):
+    if n <= 1:
+        return 1
+    return n * fact(n-1)
+Do not change the correct call-down3→2→1 or return-up1→2→6 paths. Do not add prose or other modifications.

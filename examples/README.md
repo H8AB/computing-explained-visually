@@ -44,6 +44,15 @@ Input cannot be the output; an existing output file is never overwritten.
 第二期示例是完整演示，不是练习。运行不需要AI服务或第三方Python包，不访问外部网络；
 HTTP仅使用本机回环接口。数据库示例用虚构数据，金额为整数分，不包含税费、退款和完整记账。
 
+The v0.3.1 depth revision adds an actual CSV import/cleaning/atomic rollback path
+to [order-store](order-store/README.md), and an actual client-timeout mode with
+separate configured thresholds and measured elapsed times to
+[retry-service](retry-service/README.md). These deepen lessons 21 and 22 without
+changing the original report totals or the default lost-response demonstration.
+
+信息充实度修订为第 21 课补入完整 CSV 导入与校验回滚，为第 22 课补入真实超时和
+耗时观测。具体条件、计时边界与局限见两例目录说明。
+
 ## Season 03 complete examples / 第三期完整示例
 
 - [Triangle-to-pixel stepper](pixel-viewer/README.md), lesson 32: original,

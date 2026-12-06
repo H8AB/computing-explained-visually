@@ -39,6 +39,20 @@
       "url": "https://docs.python.org/3/library/sqlite3.html",
       "supports": "An embedded SQLite database can be accessed through Python, including an in-memory connection and parameterized inserts.",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "Python standard library — csv",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "supports": "DictReader parses CSV structure; fields still require explicit normalization, type and business validation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "SQLite — EXPLAIN QUERY PLAN",
+      "url": "https://www.sqlite.org/eqp.html",
+      "supports": "The timing mode reports the actual query strategy without guaranteeing index use or portable output text.",
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -50,28 +64,39 @@
         "heading": "把对象和事件放进明确的表",
         "paragraphs": [
           "示例使用 Python 的 sqlite3 模块，在内存中建立 SQLite 数据库。customers 保存顾客，products 保存当前商品目录，orders 保存订单，order_lines 保存明细。编号负责连接记录，名称只是方便人阅读。这个数据库随连接关闭而消失，不会替读者创建长期保存的店铺。",
-          "同一本笔记本出现在两笔订单中，成交单价可以不同。商品目录里的 current_price_cents 表示当前价格；明细里的 unit_price_cents 记录当时成交价。报表需要后者，否则一次调价可能让历史收入看起来改变。所有金额使用整数“美分”，显示时再格式化为美元。"
+          "同一本笔记本出现在两笔订单中，成交单价可以不同。商品目录里的 current_price_cents 表示当前价格；明细里的 unit_price_cents 记录当时成交价。报表需要后者，否则一次调价可能让历史收入看起来改变。所有金额使用整数“美分”，显示时再格式化为美元。",
+          "完整示例现在从 orders.csv 导入订单，而不是把订单行直接写在程序中；顾客与商品仍是独立参考资料。CSV 故意在 O101 和 C1 周围留下空白，导入器只去除字段边界空白，不凭相似名称猜出新顾客，也不改写过去的成交数值。"
         ]
       },
       {
         "heading": "连接记录，再按顾客汇总",
         "paragraphs": [
           "查询从顾客找到订单，再从订单找到明细。JOIN 的连接条件把顾客编号和订单编号对齐，避免把不相关的记录任意拼接。每条明细的金额是 quantity × unit_price_cents；GROUP BY 将同一顾客的明细组织起来，SUM 再计算合计。",
-          "Ana 的 O101 是 2 × 2000 = 4000 美分，O103 是 3 × 500 = 1500 美分，因此合计 5500。Bo 的 O102 是 1 × 1200 = 1200 美分。结果为 USD 55.00、USD 12.00，总额 6700 美分，即 USD 67.00。这是三笔虚构订单的实际计算结果。"
+          "Ana 的 O101 是 2 × 2000 = 4000 美分，O103 是 3 × 500 = 1500 美分，因此合计 5500。Bo 的 O102 是 1 × 1200 = 1200 美分。结果为 USD 55.00、USD 12.00，总额 6700 美分，即 USD 67.00。这是三笔虚构订单的实际计算结果。",
+          "GROUP BY 同时包含客户编号与姓名，ORDER BY 则固定按编号展示。明细复合主键拒绝同一订单/商品再次插入；这些都是小模型可观察的规则。若要表达同一商品分多行、退款或零消费客户，就需要有意改变建模和查询，而不是只换一个界面标签。"
         ]
       },
       {
         "heading": "约束保护已经讲清楚的规则",
         "paragraphs": [
           "外键要求订单引用存在的顾客，明细引用存在的订单和商品。示例显式启用 SQLite 外键检查；数量必须大于零，单价不能为负。这些检查帮助拒绝某些结构上不合规的写入，事务则让一组相关写入一起成功或回滚。",
-          "约束只覆盖被明确写下的条件。这里 ordered_on 是教学用 TEXT 字段，不会自动证明字符串是真实、格式正确的日历日期。从外部导入数据时，日期解析、重复记录、币种和业务口径还需要单独验证与清理。存在一个 CHECK，并不表示所有数据质量问题都已解决。"
+          "TEXT 日期列本身不验证日历；导入器另外检查 YYYY-MM-DD 格式和真实日历日期，拒绝空字段或字段数量不符，并只接受 1–1000 的整数数量与 0–999999999 的整数美分单价。这些是教学边界；格式正确的记录仍可能选错顾客或填入业务上错误的价格。",
+          "整份文件在同一导入事务中写入。引用不存在的外键、重复订单/商品组合，或同一订单编号出现冲突的顾客与日期，都会使导入失败，并回滚前面已经写入的行。程序不靠静默丢掉不方便的记录来“修好”错误；后续更正应能与未被覆盖的输入文件核对。 导入前还要求调用方没有活动事务，避免意外提交别的待处理工作。"
         ]
       },
       {
         "heading": "解释结果，也解释测量边界",
         "paragraphs": [
           "这份查询按顾客编号排序，使报表顺序稳定；它使用内连接，所以没有订单的顾客不会出现在结果中。若产品要求同时显示零消费顾客，就要明确改变连接和空值处理方式。SQL 写法既影响执行，也表达报表口径。",
-          "附带脚本可以记录一次查询的本地耗时，但几条记录的结果不能代表生产系统速度。缓存、数据规模、索引、查询形状和运行环境都会影响表现。先核对金额、连接关系与覆盖范围，再讨论速度，才不会把一份很快生成的错误报表当作进步。"
+          "附带脚本可以记录一次查询的本地耗时，但几条记录的结果不能代表生产系统速度。缓存、数据规模、索引、查询形状和运行环境都会影响表现。先核对金额、连接关系与覆盖范围，再讨论速度，才不会把一份很快生成的错误报表当作进步。",
+          "计时选项使用单调性能计数器，输出 SQLite 版本与 EXPLAIN QUERY PLAN。它测的是报表查询，不包括 CSV 读取、校验、建库或完整用户流程。微型明细表采用扫描可能合理；存在 orders_by_customer 索引，不代表这条报表查询一定使用它。"
+        ]
+      },
+      {
+        "heading": "跟踪一次接受与一次拒绝的导入",
+        "paragraphs": [
+          "带空白的输入行规范化为订单 O101、顾客 C1、商品 P1、数量 2、历史单价 2000 美分。参考检查把它连接到 Ana 和背包，报表贡献 4000 美分，再加上 Ana 另一条 1500 美分明细；商品目录以后调价，不会改变已保存金额。",
+          "出现不可能日期或重复明细的文件必须失败，不能直接成为可信报表。导入器保留源文件，内存事务回滚，关闭连接后教学数据库消失。生产导入还需要负责人、审计、隐私、持久恢复及合法更正规则；本例没有假装覆盖完整企业数据管道。"
         ]
       }
     ],
@@ -105,20 +130,20 @@
     },
     "walkthrough": [
       {
-        "title": "O101 与 O103 归到 Ana",
-        "text": "通过订单中的 customer_id=C1 找到 Ana，再合计 2×2000 与 3×500，得到5500美分。"
+        "title": "规范化并校验",
+        "text": "读取 orders.csv、去除边界空白，校验真实日期、整数金额与引用；不覆盖源文件。"
       },
       {
-        "title": "O102 归到 Bo",
-        "text": "customer_id=C2 对应 Bo，1×1200 得到1200美分。笔记本在另一单卖500美分，不会改变本单成交记录。"
+        "title": "整体提交文件",
+        "text": "全部行一起导入；订单事实冲突或复合键重复会回滚，不静默跳过。"
       },
       {
-        "title": "格式化报表",
-        "text": "5500显示为 USD55.00，1200显示为 USD12.00；合计6700显示为 USD67.00。计算与展示分开。"
+        "title": "连接并汇总",
+        "text": "按顾客与订单编号匹配，数量乘历史单价得到 4000、1500、1200 美分；分组为 Ana 5500、Bo 1200。"
       },
       {
-        "title": "解释拒绝写入",
-        "text": "不存在的顾客编号或不允许的数量会被相应约束拒绝。相关写入在事务中失败时回滚，不能把拒绝原因默默换成另一份数据。"
+        "title": "观察实际工作",
+        "text": "总额 6700 美分，即 USD 67.00；可选查询耗时与执行计划只描述本机本次执行，不代表生产性能。"
       }
     ],
     "misconceptions": [
@@ -170,34 +195,45 @@
   "en": {
     "title": "Build a small queryable world",
     "dek": "Connect three orders into a report without losing the historical price of each purchase.",
-    "scenario": "A fictional shop has two customers and three orders. Ana buys two backpacks at USD20.00 each, then three notebooks at USD5.00 each. Bo buys one notebook at USD12.00. The report should show Ana USD55.00, Bo USD12.00, and a grand total of USD67.00. A database connects these numbers while preserving why they have those values.",
+    "scenario": "A fictional shop has two customers and three orders. Ana buys two backpacks at USD 20.00 each, then three notebooks at USD 5.00 each. Bo buys one notebook at USD 12.00. The report should show Ana USD 55.00, Bo USD 12.00, and a grand total of USD 67.00. A database connects these numbers while preserving why they have those values.",
     "sections": [
       {
         "heading": "Give objects and events distinct records",
         "paragraphs": [
           "The example uses Python's sqlite3 module to create an in-memory SQLite database. customers describes customers, products holds the current catalog, orders records purchases, and order_lines stores their details. Stable identifiers connect records. This teaching database disappears when its connection closes.",
-          "The same notebook may have different agreed prices in different orders. The catalog's current_price_cents records today's price; an order line's unit_price_cents preserves its historical price. A report of purchases needs the latter. All stored amounts are integer cents, formatted as dollars for display."
+          "The same notebook may have different agreed prices in different orders. The catalog's current_price_cents records today's price; an order line's unit_price_cents preserves its historical price. A report of purchases needs the latter. All stored amounts are integer cents, formatted as dollars for display.",
+          "The complete example now loads orders.csv instead of embedding order rows directly in the program. Customers and products remain separate reference data. The CSV intentionally includes surrounding spaces in O101 and C1; the importer removes boundary whitespace, rather than inventing a new customer or changing the historic purchase value."
         ]
       },
       {
         "heading": "Join the records, then group the results",
         "paragraphs": [
           "The query connects customers to orders and orders to their lines. JOIN conditions match the relevant identifiers rather than combining unrelated rows. Each line contributes quantity × unit_price_cents. GROUP BY gathers a customer's lines, and SUM calculates their total.",
-          "Ana's O101 contributes 2×2000=4000 cents; O103 contributes 3×500=1500. Her total is5500 cents. Bo's O102 contributes1×1200=1200 cents. Formatting produces USD55.00 and USD12.00, with6700 cents, or USD67.00, overall. These are calculated results from the three fictional orders."
+          "Ana's O101 contributes 2×2000=4000 cents; O103 contributes 3×500=1500. Her total is 5500 cents. Bo's O102 contributes 1×1200=1200 cents. Formatting produces USD 55.00 and USD 12.00, with 6700 cents, or USD 67.00, overall. These are calculated results from the three fictional orders.",
+          "GROUP BY includes both customer ID and name, while ORDER BY fixes presentation by ID. The line table's composite key rejects a second identical order/product pair. Those choices are observable parts of this small model. Repeated products as separate lines, refunds and zero-spend customers would need deliberate modeling and query changes rather than a cosmetic label change."
         ]
       },
       {
         "heading": "Constraints enforce the rules actually declared",
         "paragraphs": [
           "Foreign keys require an order to reference an existing customer and a line to reference existing orders and products. The example enables SQLite foreign-key enforcement. Quantity must be positive and price nonnegative. A transaction groups related writes so they complete together or roll back.",
-          "These rules do not cover every data-quality problem. ordered_on is a teaching TEXT column, not an automatic calendar-date validator. Importing external data still requires appropriate date parsing, duplicate handling, currency rules, and business definitions. A constraint is evidence of a specific check, not comprehensive cleanliness."
+          "The TEXT date column itself does not validate a calendar. The importer explicitly checks YYYY-MM-DD shape and an actual calendar date, rejects empty or malformed fields, and accepts only integer quantities 1–1000 and integer-cent prices 0–999999999. These are teaching bounds. Valid-looking records can still contain an unintended customer or economically wrong price.",
+          "All file rows enter one import transaction. A foreign-key failure, a repeated order/product pair or conflicting customer/date facts for the same order ID aborts the import and rolls back its earlier rows. The error is not repaired by silently discarding an inconvenient line. A deliberate correction can then be reviewed against the unchanged input file. The importer requires no active caller transaction, so it cannot silently commit unrelated pending work."
         ]
       },
       {
         "heading": "Explain the result and the measurement boundary",
         "paragraphs": [
           "Ordering by customer identifier stabilizes the report's presentation. Its inner joins omit customers with no matching orders. Showing zero-spend customers would require a deliberate change to joins and empty-value handling. SQL expresses the report's meaning as well as its execution.",
-          "The script can observe one query's local elapsed time. A few rows cannot establish production performance: data size, indexes, caches, query shape, and environment all matter. Checking totals, relationships, and coverage comes before celebrating a fast result."
+          "The script can observe one query's local elapsed time. A few rows cannot establish production performance: data size, indexes, caches, query shape, and environment all matter. Checking totals, relationships, and coverage comes before celebrating a fast result.",
+          "The timing option uses a monotonic performance counter and prints SQLite's version and EXPLAIN QUERY PLAN. It times the report query, not CSV reading, validation, database creation or the whole user workflow. A scan of the tiny line table can be sensible; the presence of an orders_by_customer index does not guarantee that this particular report uses it."
+        ]
+      },
+      {
+        "heading": "Trace one accepted import and one rejected import",
+        "paragraphs": [
+          "The spaced input row becomes order O101, customer C1, product P1, quantity 2 and historical unit price 2000 cents. Reference checks connect it to Ana and the backpack. The joined report contributes 4000 cents, then adds Ana’s other 1500-cent line. Catalog price changes do not change those stored amounts.",
+          "A file with an impossible date or duplicate line must fail before it can become a trustworthy report. The importer leaves the source file intact and the in-memory transaction is rolled back; closing the connection discards the teaching database. Production ingestion additionally needs ownership, audit, privacy, persistent recovery and a policy for legitimate corrections."
         ]
       }
     ],
@@ -223,28 +259,28 @@
         },
         {
           "label": "Report",
-          "detail": "Ana55.00; Bo12.00; total67.00"
+          "detail": "Ana USD 55.00; Bo USD 12.00; total USD 67.00"
         }
       ],
       "caption": "Amounts are USD; stored values are integer cents. Historical totals use order-line prices, not today's catalog prices.",
-      "alt": "Ana's4000 and1500 cents total5500. Bo's1200 cents brings the grand total to6700 cents."
+      "alt": "Ana's 4000 and 1500 cents total 5500. Bo's 1200 cents brings the grand total to 6700 cents."
     },
     "walkthrough": [
       {
-        "title": "Connect Ana's orders",
-        "text": "Orders with customer_id C1 identify Ana. Adding2×2000 and3×500 yields5500 cents."
+        "title": "Normalize and validate",
+        "text": "Read orders.csv, remove surrounding whitespace, validate real dates, integer amounts and references. No source file is overwritten."
       },
       {
-        "title": "Connect Bo's order",
-        "text": "C2 identifies Bo. His1×1200 line contributes1200 cents; another order's500-cent notebook does not rewrite this price."
+        "title": "Commit the complete file",
+        "text": "Import all rows together; a conflicting order fact or duplicate composite key causes rollback rather than silent skipping."
       },
       {
-        "title": "Format the report",
-        "text": "5500 becomes USD55.00 and1200 becomes USD12.00. The grand total6700 becomes USD67.00. Arithmetic and presentation remain separate."
+        "title": "Join and aggregate",
+        "text": "Match customer/order IDs; quantity times historical unit price gives 4000, 1500 and 1200 cents, grouped as Ana 5500 and Bo 1200."
       },
       {
-        "title": "Explain rejected writes",
-        "text": "An unknown customer or disallowed quantity fails its corresponding constraint. A related transaction rolls back rather than silently inventing replacement data."
+        "title": "Inspect measured work",
+        "text": "The total is 6700 cents, USD 67.00. Optional query-only elapsed time and query-plan output describe this local execution, not a production benchmark."
       }
     ],
     "misconceptions": [
@@ -295,5 +331,8 @@
   },
   "current_context_ids": [
     "conversational-data"
-  ]
+  ],
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "review_due_at": "2027-06-06"
 }

@@ -31,7 +31,7 @@ for season in seasons['seasons']:
             assert l['season']==season['id'] and l['unit_id']==uid
             assert l['zh']['title']==units[uid]['title'],(i,'Original title changed')
             assert l['prerequisites']==expected,(i,'Original prerequisites changed')
-    if season['id']>1:
+    if season.get('current_context_path'):
         context=read(season['current_context_path']);ids=set(season['lesson_ids'])
         evidence={n['id']:n for n in context['notes']}
         assert date.fromisoformat(context['verified_at'])<=date.fromisoformat(seasons['released_at'])

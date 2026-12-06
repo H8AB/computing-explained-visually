@@ -5,5 +5,7 @@
   "prompt_path": "visual-assets/prompts/17-en.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Reviewed URL scheme/host/path split, DNS host-only lookup to documentation IP192.0.2.10, logical defaultHTTPS443, distinct authorization, correct query/response direction and HTTP/3-QUIC caveat."
+  "review_notes": "Reviewed URL scheme/host/path split, DNS host-only lookup to documentation IP192.0.2.10, logical defaultHTTPS443, distinct authorization, correct query/response direction and HTTP/3-QUIC caveat. Depth review: expanded alternative HTTPS paths into explicit HTTP/1.1 or2→TLS+TCP→IP and HTTP/3→QUIC over UDP→IP. Ordered bytes versus datagrams and QUIC reliable streams checked; URL/DNS/path/port and authorization boundaries retained.",
+  "depth_review_prompt_path": "visual-assets/prompts/17-en-depth-review.txt",
+  "revised_at": "2026-12-06"
 }

@@ -1,5 +1,40 @@
 # Release validation / 发布检查
 
+## v0.3.1 · Seasons 01/02 depth revision · 2026-12-06
+
+- Reviewed and substantively expanded all 24 first/second-season lessons in both
+  languages against the original knowledge scope. Records cover each actual gap,
+  changed mechanism/trace, assumptions, counterexample/tradeoff and source checks.
+- Inspected all 48 first/second-season posters; revised 11 selected images:
+  04/05/10/11/17 in both languages and 20 in English. Kept original artwork in Git
+  history, original and correction prompts, and per-image review provenance.
+- Corrected misleading compression of concepts, including rules/learning/generation,
+  representation/logic/compression, threat modeling/privacy, recursive return state,
+  shared mutable objects, HTTPS transport paths and conditional index usefulness.
+- SQLite now imports a real CSV fixture with whitespace normalization, explicit
+  date/integer/reference checks, conflicting-fact/duplicate rejection and whole-file
+  rollback. It rejects an active caller transaction. Report totals remain Ana USD55.00,
+  Bo USD12.00 and total USD67.00. Eight maintainer checks passed.
+- HTTP example now includes actual post-commit response delay/client timeout and
+  monotonic timing. Configured 0.15s server delay and 0.03s client timeout are separated
+  from observed elapsed time. Both disconnect and timeout modes preserve the bounded
+  in-memory idempotency example. Four maintainer checks passed.
+- All 22 Python maintainer tests and six existing geometry/state assertions passed.
+- 85 HTML pages, 72 poster-led lesson routes and 2458 local references/assets/anchors
+  checked. All 36 lessons now connect to dated contemporary evidence; the first
+  season's earlier evidence remains archived separately.
+- Chrome checks passed for ordinary and JavaScript-disabled reading, same-lesson
+  and open-section language switching, zoom, closed supplemental text and 390px
+  layouts. No runtime errors. Generated output matches a fresh build.
+- The original 36/72 publication map and all prerequisite mappings remain intact.
+  Season 03 lesson sources and its 24 poster hashes are unchanged.
+- Review checks verify scope and provenance, not editorial truth by metadata alone.
+  Technical reading and visual cross-checks were AI-assisted; no independent human
+  expert review, learner study or formal accessibility/security audit is claimed.
+
+前两期 24 课均补入实质机制、完整推演、条件、反例与工程取舍。11 张主图修订与
+两套完整示例增强随源码发布；逐课发现与修改见 `reviews/depth-2026-12-06/`。
+
 ## v0.3.0 · Season 03 · 2026-12-06
 
 - 36 cumulative bilingual lesson sources; 36/72 original units published.

@@ -30,6 +30,9 @@ def prose(value):
     return re.sub(r'`([^`]+)`',r'<code>\1</code>',escaped)
 def paragraphs(items): return ''.join(f'<p>{prose(x)}</p>' for x in items)
 def lesson_path(lesson, lang): return f'{lang}/lessons/{lesson["id"]}-{lesson["slug"]}/index.html'
+def poster_source(lesson,lang,pre):
+    suffix=f'?v={lesson["poster_revision"]}' if lesson.get('poster_revision') else ''
+    return f'{pre}posters/{lang}/{lesson["id"]}.png'+suffix
 def root_prefix(path): return '../'*(len(Path(path).parts)-1)
 def write(out, path, content):
     target=out/path; target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content,encoding='utf-8')
@@ -157,7 +160,7 @@ def home(lang,path,selected_season=None):
     for season in reversed(SEASONS['seasons']):
         if selected_season and selected_season!=season['id']:continue
         items=[l for l in LESSONS if l['id'] in season['lesson_ids']]
-        cards=''.join(f'<a class="poster-card" data-course data-search="{e(l[lang]["title"]+" "+l[lang]["dek"])}" href="{pre}{lesson_path(l,lang)}"><img src="{pre}posters/{lang}/{l["id"]}.png" alt="{e(l[lang]["diagram"]["alt"])}" width="1024" height="1536" loading="{"eager" if l in items[:3] else "lazy"}"><div class="poster-card-caption"><span>{l["id"]} · {l["level"]}</span><h3>{e(l[lang]["title"])}</h3></div></a>' for l in items)
+        cards=''.join(f'<a class="poster-card" data-course data-search="{e(l[lang]["title"]+" "+l[lang]["dek"])}" href="{pre}{lesson_path(l,lang)}"><img src="{poster_source(l,lang,pre)}" alt="{e(l[lang]["diagram"]["alt"])}" width="1024" height="1536" loading="{"eager" if l in items[:3] else "lazy"}"><div class="poster-card-caption"><span>{l["id"]} · {l["level"]}</span><h3>{e(l[lang]["title"])}</h3></div></a>' for l in items)
         groups+=f'<section class="season-group" id="season-{season["id"]}"><header><p class="eyebrow">{season_name(season["id"],lang)} · {len(items)} {"课" if lang=="zh" else "lessons"}</p><h2>{e(season["title_zh" if lang=="zh" else "title_en"])}</h2></header><div class="poster-grid">{cards}</div></section>'
     notes_title='与当下连接 · 有日期的产业与 AI 观察' if lang=='zh' else 'The contemporary connection · dated industry and AI notes'
     content=f'<main id="main" class="visual-home"><header class="gallery-intro"><p class="eyebrow">{edition}</p><h1>{e(title)}</h1><p>{e(intro)}</p><nav class="season-tabs">{navigation}</nav></header><div id="lessons" class="course-head"><h2>{e(t["lessons"])}</h2><label><span class="sr-only">{e(t["search"])}</span><input id="course-search" type="search" placeholder="{e(t["placeholder"])}"></label></div>{groups}<p id="search-empty" hidden>{e(t["empty"])}</p><section id="radar" class="home-supplement"><details><summary>{notes_title} · {DATE}</summary><p>{e(t["radar_intro"])}</p>{recent_context(lang,pre,season_id=selected_season)}</details></section><section id="about" class="home-supplement"><details><summary>{e(t["about"])}</summary><p>{e(t["about_body"])}</p><p>{e(t["note_body"])}</p><p><a href="{pre}{lang}/curriculum/index.html">{("查看原规划与发布进度" if lang=="zh" else "Original curriculum and publication progress")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与长期要求" if lang=="zh" else "Original brief and permanent requirements")}</a></p></details></section></main>'
@@ -187,13 +190,16 @@ def lesson_page(l,lang):
     t=T[lang];v=l[lang];path=lesson_path(l,lang);pre=root_prefix(path);other='zh' if lang=='en' else 'en'
     season=season_for(l); unit_id=l['track']+'-'+l['level']
     verified=l.get('verified_at',max(src['checked'] for src in l['sources']))
-    review='2027-06-06' if season['id']>1 else '2027-06-02'
+    review=l.get('review_due_at', '2027-06-06' if season['id']>1 else '2027-06-02')
     original=supplement_page(l,lang)
     body=re.search(r'<article class="lesson">(.*?)</article>',original,re.S).group(1)
     body=re.sub(r'<header class="lesson-header">.*?</header>','',body,count=1,flags=re.S)
     body=re.sub(r'<div class="scenario">.*?</div>','',body,count=1,flags=re.S)
     body=re.sub(r'<figure id="visual".*?</figure>','',body,count=1,flags=re.S)
     body=re.sub(r'<nav class="page-nav".*?</nav>','',body,count=1,flags=re.S)
+    if l.get('depth_review_id'):
+        label='按信息充实度要求逐课审查并修订' if lang=='zh' else 'Reviewed and revised for explanatory depth'
+        body=f'<p class="metadata">{label} · {l["revised_at"]} · <a href="{REPO}/tree/main/reviews/{l["depth_review_id"]}">{"逐课审查记录" if lang=="zh" else "Lesson review records"}</a></p>'+body
     supplement_title='补充说明、完整示例、术语与来源' if lang=='zh' else 'Supporting explanation, complete examples, terms and sources'
     enlarge='放大查看图文' if lang=='zh' else 'Enlarge the illustrated explanation'
     download='下载图文 PNG' if lang=='zh' else 'Download the poster'
@@ -201,9 +207,9 @@ def lesson_page(l,lang):
     caption='核心内容请从图中阅读；详细解释与来源可在下方展开。图中价格与场景为教学示例。' if lang=='zh' else 'Read the core explanation inside the image. Supporting text and sources are below. Prices and scenes are teaching examples.'
     if l['id']=='24':
         caption=('图中展示监督学习的简化示例，不代表机器学习的全部范式。详解、来源与当下连接见下方。' if lang=='zh' else 'The poster illustrates supervised learning, one machine-learning approach. Explanation, sources and contemporary context are below.')
-    if int(l['id'])>=25:
+    if int(l['id'])>=25 or l.get('depth_review_id'):
         caption=v['diagram']['caption']
-    image=f'{pre}posters/{lang}/{l["id"]}.png'
+    image=poster_source(l,lang,pre)
     previous=next((x for x in LESSONS if int(x['id'])==int(l['id'])-1),None);following=next((x for x in LESSONS if int(x['id'])==int(l['id'])+1),None)
     nav=''.join(f'<a href="{pre}{lesson_path(x,lang)}"><span>{e(t[key])}</span><strong>{e(x[lang]["title"])}</strong></a>' for x,key in [(previous,'previous'),(following,'next')] if x)
     if l['id'] in ['21','22']:
@@ -212,6 +218,12 @@ def lesson_page(l,lang):
         output='Ana: USD 55.00\nBo: USD 12.00\nTOTAL: USD 67.00' if l['id']=='21' else 'First attempt: no response; outcome unknown to client\nRetry: HTTP 200, order-1\nOrders created: 1'
         demo_title='完整示例与已核对输出' if lang=='zh' else 'Complete example and checked output'
         body+=f'<section id="code" class="reading-section"><h2>{demo_title}</h2><pre><code>{e(output)}</code></pre><details><summary>{T[lang]["implementation"]}</summary><pre><code>{e(script.read_text())}</code></pre></details><p><a href="{REPO}/tree/main/examples/{folder.name}">{T[lang]["source"]}</a></p></section>'
+        if l['id']=='21':
+            extra=('该实现从 orders.csv 导入数据：去除首尾空白，检查日期、整数及引用，再以整文件事务写入。后续行出错会回滚本次导入，不猜测冲突事实。--timing 输出本机实际查询耗时、SQLite 版本与查询计划。' if lang=='zh' else 'The implementation imports orders.csv: trim boundary whitespace, validate dates, integers and references, then write the file as one transaction. A later error rolls back the import; conflicting facts are not guessed. --timing prints actual local query duration, SQLite version and query plan.')
+            body+=f'<details><summary>{"完整 CSV 输入" if lang=="zh" else "Complete CSV input"}</summary><pre><code>{e((folder/"orders.csv").read_text())}</code></pre></details>'
+        else:
+            extra=('另一个完整模式用 --failure timeout --timing 延迟服务端响应，并实际触发客户端超时。分别输出配置阈值与实际耗时；客户端超时并不能判断订单是否已提交。同键重试复用结果，进程重启则丢失去重历史。' if lang=='zh' else 'A second complete mode, --failure timeout --timing, delays the server response and actually triggers a client timeout. It prints configured thresholds separately from measured duration; a timeout does not establish whether the order committed. Same-key retries reuse the receipt, while a restart loses deduplication history.')
+        body+=f'<p>{e(extra)}</p>'
     if l['id']=='32':
         label='打开完整交互示例' if lang=='zh' else 'Open the complete interactive example'
         title='三角形怎样变成像素' if lang=='zh' else 'A triangle becomes pixels'
@@ -223,13 +235,13 @@ def lesson_page(l,lang):
         output=('我可以分享团队照片吗？\nphoto（主题路由，不授予权限）\n取得同意后才能分享。[KB-PHOTO-v2]\n客户解禁日期：没有有据可答的内容。\n未知主题：没有有据可答的内容。' if lang=='zh' else 'May I share a team photo?\nphoto (routing, not authorization)\nShare only after consent. [KB-PHOTO-v2]\nClient embargo date: No supported answer.\nUnknown topic: No supported answer.')
         script=ROOT/'examples/source-assistant/assistant.py'
         body+=f'<section id="code" class="reading-section"><h2>{label}</h2><p>{note}</p><pre><code>{e(output)}</code></pre><details><summary>{T[lang]["implementation"]}</summary><pre><code>{e(script.read_text())}</code></pre></details><p><a href="{REPO}/tree/main/examples/source-assistant">{T[lang]["source"]}</a></p></section>'
-    if season['id']>1:
+    if l.get('current_context_ids'):
         context_title='基础知识与当下产业的连接' if lang=='zh' else 'Connecting the foundation to current industry'
         body+=f'<section class="reading-section" id="current-context"><h2>{context_title}</h2>{recent_context(lang,pre,l["id"])}</section>'
     prerequisite_links=' · '.join(f'<a href="{pre}{lesson_path(next(x for x in LESSONS if x["id"]==i),lang)}">{i} · {e(next(x for x in LESSONS if x["id"]==i)[lang]["title"])}</a>' for i in l['prerequisites'])
     prerequisite_text=(f'<p class="metadata prerequisite-links">{T[lang]["prior"]}: {prerequisite_links}</p>' if prerequisite_links else '')
     lens=''
-    if season['id']>1:
+    if l.get('current_context_ids'):
         candidates=[n for n in context_for(l['id'])['notes'] if l['id'] in n['lesson_ids']]
         preferred={'15':'work-and-skills','16':'source-control','24':'reliability-benchmark'}.get(l['id'])
         n=next((n for n in candidates if n['id']==preferred),candidates[0])

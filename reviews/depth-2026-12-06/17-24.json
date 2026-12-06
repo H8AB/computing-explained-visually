@@ -1,0 +1,274 @@
+{
+  "review_id": "depth-2026-12-06",
+  "lessons": [
+    {
+      "lesson_id": "17",
+      "findings": [
+        "The original address and protocol overview correctly separated URL, DNS, IP and HTTP, but did not explain the different delivery guarantees of TCP and UDP or why HTTP/3 over UDP still provides reliable streams.",
+        "The simplified destination arrow risked treating an IP address as a permanent machine identity, and protected transport as proof of business permission."
+      ],
+      "changes": [
+        "Expanded both languages with hostname versus path/query handling, DNS hierarchy and cache lifetime, address changes behind proxies and load balancers, logical ports and the HTTPS default.",
+        "Explained TCP ordered bytes, UDP datagrams, QUIC reliable streams over UDP and TLS protection/trust termination separately from resource authorization.",
+        "Revised both GPT posters to display the TCP and QUIC/UDP alternatives; updated parallel diagram metadata and checked protocol terminology."
+      ],
+      "poster_decision": "revised",
+      "poster_languages_revised": [
+        "en",
+        "zh"
+      ],
+      "poster_reason": "Both original posters were inspected. The transport comparison was a core missing mechanism, so it belongs in the primary image rather than solely in supplemental prose. Final generated images were inspected for the two valid protocol paths.",
+      "worked_trace": "Follow https://shop.example/orders/101: interpret scheme and hostname, resolve only the hostname to documentation address 192.0.2.10, choose the protected connection/transport and port, send the HTTP resource request, then separately authorize order 101. Compare TCP + TLS and QUIC over UDP without equating UDP with unreliable HTTP delivery.",
+      "assumptions_and_tradeoffs": [
+        "The domain, address and order are teaching examples, not an operating shop. A proxy or edge can terminate one connection and establish another.",
+        "Protocol layering describes responsibilities; it is not a mandatory one-size-fits-all packet pipeline. Connection protection does not validate application meaning or authorization."
+      ],
+      "limits": "The lesson does not trace routing convergence, DNSSEC, congestion-control algorithms, certificate issuance or every handshake packet. Review is AI-assisted source and artifact inspection, not an independent expert certification or learner study.",
+      "sources_verified": [
+        "https://www.rfc-editor.org/rfc/rfc1034.html",
+        "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "https://www.rfc-editor.org/rfc/rfc9114.html",
+        "https://www.rfc-editor.org/rfc/rfc5737.html",
+        "https://www.rfc-editor.org/rfc/rfc9000.html",
+        "https://www.rfc-editor.org/rfc/rfc8446.html"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "api-verification"
+      ]
+    },
+    {
+      "lesson_id": "18",
+      "findings": [
+        "The original request journey was too linear to distinguish connection setup, an HTTP response, resource loading, rendering and completion of a business operation.",
+        "Caching and timeout statements needed freshness, validation, shared-cache scope and ambiguous remote outcomes; modern transport does not make application results arrive in semantic order."
+      ],
+      "changes": [
+        "Added dependent setup stages while avoiding a fixed network round-trip count, and separated status, body processing and final user-visible success.",
+        "Explained cache freshness and validators/304, no-cache versus no-store, private or personalized responses, and CDN placement with their actual boundaries.",
+        "Added a fifth mechanism section reconstructing an evidence path and explained request races, cancellation and timeout without inferring remote rollback."
+      ],
+      "poster_decision": "retained",
+      "poster_languages_revised": [],
+      "poster_reason": "Both existing language posters were inspected. The main request/response/cache route remains correct and is supported by the new detailed trace; additional cache directives and race conditions would overload the principal illustration.",
+      "worked_trace": "For an order-page visit, first ask whether a usable cached response exists; otherwise resolve/connect as needed, issue the resource request and receive an HTTP response. A stale entry can be revalidated and its stored body reused on 304. Parsing, dependent resources, display and authorization still determine whether the intended user task succeeds; a later timeout leaves the server effect to be checked.",
+      "assumptions_and_tradeoffs": [
+        "A teaching path does not prescribe how many round trips occur: connection reuse, TLS resumption, HTTP version and caches change the work.",
+        "Caching reduces repeated work only within freshness, validation and privacy rules. Cancellation can avoid local work without undoing a remote effect."
+      ],
+      "limits": "No browser implementation, traffic benchmark or CDN configuration is certified. The review checks explanatory mechanisms against the cited standards and provider documentation, not real deployment behavior.",
+      "sources_verified": [
+        "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "https://www.rfc-editor.org/rfc/rfc9111.html",
+        "https://www.rfc-editor.org/rfc/rfc9114.html",
+        "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "api-verification"
+      ]
+    },
+    {
+      "lesson_id": "19",
+      "findings": [
+        "Keys and joins were named but needed a fuller causal account of row identity, relationship constraints and how joins can change the number of rows being aggregated.",
+        "A successful SQL execution or a foreign-key match could be mistaken for business truth. Structured and unstructured information also needed a less binary explanation."
+      ],
+      "changes": [
+        "Added composite-key modeling and its repeat-line tradeoff, explicit required fields/SQLite null boundaries, and the distinction between a valid reference and the correct real customer.",
+        "Explained joining then aggregating the three known orders, grouping stable IDs rather than names, inner versus left join, and COUNT(*) versus COUNT(DISTINCT order_id).",
+        "Added a fifth section showing tables, documents, search/vector structures and AI-generated SQL can coexist while retaining semantic checks."
+      ],
+      "poster_decision": "retained",
+      "poster_languages_revised": [],
+      "poster_reason": "Both primary posters were inspected. Their table relationships and Ana/Bo totals are correct. The additional join-multiplicity and model-boundary explanations extend the same visible records without changing the central image.",
+      "worked_trace": "Multiply Ana order quantities by historical unit prices to obtain 4000 and 1500 cents; join each order through its customer ID, group C1 to obtain 5500 cents and C2 to obtain 1200 cents. Then contrast a missing or multiplicative join and counting lines rather than distinct orders to explain why different SQL can run successfully yet answer a different question.",
+      "assumptions_and_tradeoffs": [
+        "An (order_id, product_id) line key is sufficient only if one product occurs once per order; repeated product lines require a line identifier or another stated rule.",
+        "Foreign keys preserve declared references, not truth about the world. Required fields, deduplication and report definitions remain separate responsibilities."
+      ],
+      "limits": "This is a relational modeling introduction, not a proof of normalization or a survey of every database family. No production dataset or optimizer was benchmarked; review includes AI-assisted inspection rather than user testing.",
+      "sources_verified": [
+        "https://www.sqlite.org/lang_select.html",
+        "https://www.sqlite.org/foreignkeys.html",
+        "https://www.sqlite.org/lang_createtable.html"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "conversational-data"
+      ]
+    },
+    {
+      "lesson_id": "20",
+      "findings": [
+        "The original index comparison could imply that any index makes any query faster, and the directory analogy alone did not explain the access mechanism.",
+        "The transfer picture needed explicit atomicity, isolation, recovery and business-invariant boundaries. Preserving a total does not prove that the chosen recipients or transfer amount are authorized."
+      ],
+      "changes": [
+        "Added B-tree-family sorted keys and locator information in pages, branch comparisons, row lookup or covering-index reads, and why leading columns matter in a composite index; date-only search is not declared impossible because engines can choose alternatives including skip-scan.",
+        "Separated EXPLAIN QUERY PLAN from measured elapsed time, selectivity/read patterns from index write/storage maintenance, and small-table scans from universal performance claims.",
+        "Explained SQLite normal isolation, WAL reader snapshots/one writer/stale snapshot upgrade, rollback journal versus WAL/checkpoint recovery assumptions, and the separate roles of atomicity, isolation, durability and business validation.",
+        "Revised the English GPT poster slogan from an unconditional speed claim to selected searches. The Chinese poster already used bounded wording."
+      ],
+      "poster_decision": "revised",
+      "poster_languages_revised": [
+        "en"
+      ],
+      "poster_reason": "Both existing posters were inspected. The numerical transfer and two outcomes were sound. Only the English universal speed slogan required a primary-art correction; the revised image was inspected, while the correct Chinese poster was retained.",
+      "worked_trace": "Locate A=100 and B=50 through the chosen access plan, subtract 30 from A and add 30 to B within one transaction, then commit A=70/B=80 or roll back to A=100/B=50. Both outcomes preserve 150; an unauthorized transfer or wrong destination can also preserve 150, demonstrating the limit of that invariant.",
+      "assumptions_and_tradeoffs": [
+        "The balance arithmetic uses abstract units and a single-database transaction. It does not establish atomic commit across an unrelated payment service.",
+        "Index usefulness depends on ordered key layout, predicates, data distribution and optimizer choices. Added indexes cost space and maintenance on writes.",
+        "Crash recovery depends on journaling mode and operating-system/storage synchronization assumptions; backups still address a different class of loss."
+      ],
+      "limits": "No fixed speedup, cross-engine isolation equivalence, storage durability guarantee or financial correctness claim is made. SQLite documentation was rechecked; review is AI-assisted, not fault-injection testing.",
+      "sources_verified": [
+        "https://www.sqlite.org/queryplanner.html",
+        "https://www.sqlite.org/lang_transaction.html",
+        "https://www.sqlite.org/isolation.html",
+        "https://www.sqlite.org/fileformat.html#b_tree_pages",
+        "https://www.sqlite.org/wal.html",
+        "https://www.sqlite.org/eqp.html",
+        "https://www.sqlite.org/atomiccommit.html"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "conversational-data"
+      ]
+    },
+    {
+      "lesson_id": "21",
+      "findings": [
+        "The original project explanation presented a database report without enough traceable work at the ingestion boundary or an honest definition of query timing.",
+        "Historical prices, whole-file failure, caller transaction ownership and constraints needed explicit treatment so a tiny working example would not become a misleading production recipe."
+      ],
+      "changes": [
+        "Aligned both languages and the four-step walkthrough with the actual CSV importer: UTF-8 BOM handling, boundary whitespace cleanup, real ISO calendar dates, bounded integer quantities and cents, reference checks, conflicting order facts and duplicate composite-key rejection.",
+        "Explained complete-file commit/rollback and the guard against joining or committing an existing caller transaction, while preserving source data and separate customer/product seeds.",
+        "Added accepted/rejected import traces, exact historical revenue arithmetic, query-only monotonic timing/SQLite version/EXPLAIN output, and why the local tiny-table scan is not evidence of a defective index."
+      ],
+      "poster_decision": "retained",
+      "poster_languages_revised": [],
+      "poster_reason": "Both posters were inspected. They correctly prioritize historical order-line prices, joins, aggregation and the 55/12/67 USD report. Actual CSV ingestion and timing are important supplemental execution details; the central accounting mechanism and amounts do not change.",
+      "worked_trace": "Strip the intentional whitespace around O101/C1; validate its date and bounded integers; match C1/P1; import the complete file in its own transaction. Historical lines contribute 2×2000=4000, 3×500=1500 and 1×1200=1200 cents, yielding Ana 5500, Bo 1200 and total 6700. An invalid later row or duplicate composite key rolls back the complete file rather than leaving earlier rows behind.",
+      "assumptions_and_tradeoffs": [
+        "The importer refuses an already active caller transaction to avoid committing or rolling back someone else's pending work.",
+        "Integer cents avoid binary floating-point currency artifacts in this bounded example; refunds, tax, shipping, exchange rates and payment status are outside its report definition.",
+        "Timing covers the local query, not CSV parsing, network, rendering or production concurrency; execution plans and durations can vary by SQLite version and machine."
+      ],
+      "limits": "Local code was read and coordinated with the owner who reports eight meaningful importer tests passing; this content review does not claim an independent production load test or a data-accounting audit. Dates and limits are implementation-specific teaching choices.",
+      "sources_verified": [
+        "https://www.sqlite.org/lang_select.html",
+        "https://www.sqlite.org/lang_createtable.html",
+        "https://www.sqlite.org/foreignkeys.html",
+        "https://docs.python.org/3/library/sqlite3.html",
+        "https://docs.python.org/3/library/csv.html",
+        "https://www.sqlite.org/eqp.html",
+        "https://docs.python.org/3/library/datetime.html"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "conversational-data"
+      ]
+    },
+    {
+      "lesson_id": "22",
+      "findings": [
+        "The original dropped-response case already demonstrated ambiguous outcome, but needed a real timeout comparison, actual latency boundaries and a more complete explanation of deduplication state.",
+        "An intent key alone cannot supply safe retries across concurrency, changed payloads, restarts or unlimited retention, and exactly-once wording would obscure these conditions."
+      ],
+      "changes": [
+        "Explained default commit-then-disconnect and optional actual timeout modes, configured 0.15-second server delay/0.03-second socket timeout, and actual monotonic elapsed measurements without treating thresholds as measured duration or SLOs.",
+        "Added key/payload agreement, same-key lock, retained receipt, caller/authorization scope, memory-only lifetime, atomic effect/deduplication state requirements and bounded recovery options.",
+        "Added a fifth section comparing two different communication failures with one committed result and clarified that assistant tool failures need inspectable receipts rather than blind command repetition."
+      ],
+      "poster_decision": "retained",
+      "poster_languages_revised": [],
+      "poster_reason": "Both posters were inspected. Their default commit/lost-response/same-key/one-order trace remains the actual default runnable behavior. Optional timeout measurements are variable local observations and should not be printed as fixed values in the primary image.",
+      "worked_trace": "POST /orders with demo-001/notebook/quantity 1 creates order-1 before the server disconnects or deliberately delays beyond the client socket timeout. The client observes a failed conversation, not an uncommitted order. A retry with the same key and payload returns HTTP 200/order-1 with count 1; reusing the key for a different payload returns 409.",
+      "assumptions_and_tradeoffs": [
+        "The local service uses an in-process lock and in-memory receipts. Restart, distributed workers and persistent crash consistency need additional design.",
+        "Socket timeout, per-attempt elapsed duration and an overall retry deadline are distinct; operating-system scheduling can affect observed duration.",
+        "Receipt retention, key expiry and authenticated caller scope are contract choices. The teaching server does not implement real customer authentication."
+      ],
+      "limits": "Local example code was read and coordinated with the owner who reports four tests passing, including commit-before-timeout. There is no claim of exactly-once network delivery, cross-restart durability, production benchmark or retry safety for arbitrary APIs.",
+      "sources_verified": [
+        "https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods",
+        "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+        "https://docs.python.org/3/library/http.server.html",
+        "https://docs.python.org/3/library/http.client.html",
+        "https://docs.python.org/3/library/time.html"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "api-verification",
+        "agent-security"
+      ]
+    },
+    {
+      "lesson_id": "23",
+      "findings": [
+        "The original control map was useful but could leave hashing, password storage, encryption, signing, authorization and recovery as interchangeable security labels.",
+        "The mechanisms needed threat-specific boundaries: an attacker can replace both a file and its untrusted digest; signing binds bytes to a trusted key rather than proving a claim true; encryption does not prevent an authorized but wrong export."
+      ],
+      "changes": [
+        "Explained per-object/per-action authorization and revocation, identity versus permission, exact-byte signature verification and the separate source of public-key trust.",
+        "Added nonsecret per-password salts and costly password hashing, authenticated encryption/nonces/key handling, encryption of backups and tested key/data restoration.",
+        "Added a fifth section with substituted-digest, wrong-order export and recovery counterexamples, plus a nonce glossary entry in both languages."
+      ],
+      "poster_decision": "retained",
+      "poster_languages_revised": [],
+      "poster_reason": "Both original posters were inspected. They correctly allocate identity, permission, digest, encryption, signature and backup responsibilities; the prose now supplies missing causal details and threat boundaries without replacing the core control map.",
+      "worked_trace": "Authenticate support agent C1, authorize reading the particular order, export only allowed fields, protect stored or transmitted bytes with appropriate keys, and verify integrity or a signature against a separately trusted reference/key. If an attacker replaces both export and untrusted digest, a matching new digest is insufficient. If an authorized agent exports the wrong order, valid encryption and signatures still do not repair that business error; recoverable backups address another failure class.",
+      "assumptions_and_tradeoffs": [
+        "Salt uniqueness and expensive password verification reduce reuse/precomputation and guess rate but do not make weak passwords unguessable.",
+        "Authenticated encryption depends on algorithm-specific nonce and key requirements. Digital signatures bind exact bytes under a trusted key, not the truth of their assertions.",
+        "Retaining encrypted backups without a recoverable decryption key does not produce usable recovery. Access restriction and restoration are complementary."
+      ],
+      "limits": "This is conceptual control selection, not an algorithm-parameter recommendation, implementation security audit, threat-model completeness claim or backup restoration test. Current OWASP/NIST pages were rechecked through AI-assisted review.",
+      "sources_verified": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+        "https://csrc.nist.gov/pubs/fips/186-5/final"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "agent-security"
+      ]
+    },
+    {
+      "lesson_id": "24",
+      "findings": [
+        "The original training loop named examples, loss and evaluation but needed a full numeric update objective and an operational separation of training, validation and final testing.",
+        "A random-looking split can leak near duplicates or future information; a good average score can hide coverage gaps, subgroup errors and changing deployment conditions."
+      ],
+      "changes": [
+        "Separated input features, labels and shared learned parameters; added a transparent squared-loss example: target 1, prediction 0.8 gives 0.04, while 0.2 gives 0.64.",
+        "Explained training-only fitting of preprocessing, validation for repeated choices, final held-out test discipline, keeping fruit A1 and crops together, and earlier-to-later time splits.",
+        "Added a fifth bounded-feedback section covering test reuse, distribution change, coverage/selection bias, model flexibility, error costs and subgroup counts; clarified that the toy score is not a calibrated classifier probability."
+      ],
+      "poster_decision": "retained",
+      "poster_languages_revised": [],
+      "poster_reason": "Both original posters were inspected. The features/labels/training/prediction/evaluation loop and held-out-data distinction are sound; numeric loss and leakage traces deepen that central loop in the supplement without altering its primary mechanism.",
+      "worked_trace": "Describe each fruit using observable features and a consistently defined target. For target 1, compute (1−0.8)^2=0.04 and (1−0.2)^2=0.64 to explain the chosen optimization signal. Keep all photos/crops of fruit A1 in one split, fit preprocessing and parameters on training data, use validation to choose changes, and finally inspect held-out test errors, including subgroup counts and consequential mistakes.",
+      "assumptions_and_tradeoffs": [
+        "Squared loss is an arithmetic teaching choice, not a recommended universal classifier objective or evidence of a calibrated probability.",
+        "Split strategy must reflect the intended generalization: grouped identities and chronological prediction can require different partitions from independent random examples.",
+        "More representative data, model flexibility and threshold/error-cost decisions address different problems; a single average score cannot certify deployment fitness."
+      ],
+      "limits": "No model is actually trained in this lesson, no measured accuracy is claimed, and no test protocol guarantees future performance. The review checks conceptual mechanisms and source alignment, not statistical certification or learner comprehension.",
+      "sources_verified": [
+        "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+        "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+        "https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+        "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias"
+      ],
+      "sources_verified_at": "2026-12-06",
+      "current_context_ids_retained": [
+        "reliability-benchmark",
+        "work-and-skills"
+      ]
+    }
+  ]
+}

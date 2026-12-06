@@ -11,6 +11,12 @@ work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
 **Three seasons: 36 image-led lessons, 72 GPT teaching posters, in selectable English and Chinese.**
+
+**v0.3.1 revisits all 24 lessons in seasons 01/02 for explanatory depth.**
+The revision fills missing mechanisms and complete traces, states assumptions
+and tradeoffs, revises affected GPT posters, and extends the CSV/database and
+timeout demonstrations. The [lesson review records](reviews/depth-2026-12-06/README.md)
+explain what was changed and why. More words alone are not the quality criterion.
 Each language has its own GPT-generated teaching poster with integrated explanations, examples and illustrations. The poster is the main reading surface; long-form text, terms, code and sources stay in a closed supporting section. Posters can be enlarged and downloaded. Editable SVG mechanism maps are retained as supplementary source assets. Switching languages keeps the
 current lesson and, with JavaScript enabled, its current section. There are no
 student exercises, quizzes, assignments, sign-ins or AI API requirements.
@@ -100,7 +106,7 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.3.0 (three seasons, 2026-12-06) was produced with AI assistance and checked for bilingual structure,
+Version 0.3.1 (three seasons, 2026-12-06) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
 are welcome. Season01 sources were checked on2026-12-02; season 02/03 sources and dated context on 2026-12-06. A verification date is not a claim

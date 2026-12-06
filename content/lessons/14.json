@@ -36,7 +36,7 @@
       "id": "s4",
       "title": "Anthropic Cookbook — Context engineering: memory, compaction, and tool clearing",
       "url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools",
-      "supports": "Published2026-03-20: accumulating tool results and the choice to compact, clear or persist information are a bounded resource-management example, not proof of a universally best algorithm.",
+      "supports": "Published 2026-03-20: accumulating tool results and the choice to compact, clear or persist information are a bounded resource-management example, not proof of a universally best algorithm.",
       "checked": "2026-12-06",
       "published_at": "2026-03-20",
       "evidence_type": "vendor_cookbook",
@@ -52,7 +52,8 @@
         "heading": "数组与链表：位置和连接的两种组织",
         "paragraphs": [
           "数组把元素放在可按索引定位的一串位置里。需要频繁读取第几个元素时，这种方式很直接。在中间插入可能需要移动后面的元素；可增长数组还要考虑容量扩张。这里的结构图是概念示意，并不是某种语言对象的完整内存布局。",
-          "链表把数据放在节点里，用链接连接下一个节点。沿链接可以依次访问，但知道目标在第七个位置，并不意味着能直接跳到它。若已找到合适节点，一些插入与删除操作可修改少量链接；找到节点本身也可能需要工作。"
+          "链表把数据放在节点里，用链接连接下一个节点。沿链接可以依次访问，但知道目标在第七个位置，并不意味着能直接跳到它。若已找到合适节点，一些插入与删除操作可修改少量链接；找到节点本身也可能需要工作。",
+          "具体插入例子是在 [A,B,C] 的 B 与 C 之间放入 X。数组表示需要腾出位置，将 C 后移一格；若链表已经持有指向 B 的引用，可以让 X.next 接上 B 原来的后继，再让 B.next 指向 X。寻找 B、分配节点和维护其他引用是另外的成本，局部改链接并不证明任意插入都更快。"
         ]
       },
       {
@@ -66,7 +67,8 @@
         "heading": "映射：用键找到对应值",
         "paragraphs": [
           "映射保存键与值的对应关系，例如订单O15对应已发货。哈希表是实现映射的一种方法：先由键计算位置，再处理可能的碰撞。不同的键可能映到相同位置，系统不能把它们当作同一条记录。",
-          "合适条件下，哈希表查找的平均代价很低，但不能保证每次都只做一步。键的处理、碰撞、负载与扩容都影响成本。映射的含义是按键访问，不是永远常数时间，也不是自动按键排好序。"
+          "合适条件下，哈希表查找的平均代价很低，但不能保证每次都只做一步。键的处理、碰撞、负载与扩容都影响成本。映射的含义是按键访问，不是永远常数时间，也不是自动按键排好序。",
+          "若 K1 与 K9 都到达桶 1，查找仍须比较桶内的实际键，或使用另一种明确的碰撞处理规则。只因桶号相同就返回第一项，会取错资料。预留更多容量可能减少拥挤，却占用更多内存；扩容还可能一次移动很多条目。映射约定键值行为，哈希表实现才决定这些成本。"
         ]
       },
       {
@@ -74,6 +76,13 @@
         "paragraphs": [
           "树适合表达层级，例如店铺下面有商品和订单分类，分类下面再有条目。在一个有根树中，除根以外的节点各有一个父节点；树不会形成环。二叉搜索树则增加了比较键的规则，不能把任意文件夹层级都当作有序搜索树。",
           "图表达更一般的连接关系：配送地点是节点，道路是边，可以有回路或多个连接方向。选择结构时，要同时考虑读取、插入、删除、顺序与关系需求。同一系统通常组合多种结构，每种只承担自己适合的角色。"
+        ]
+      },
+      {
+        "heading": "根据工作负载选择，而不是追逐名称",
+        "paragraphs": [
+          "对同一家店，数组可以保存展示顺序，映射按订单号找到状态，栈保存最近的撤销动作，队列保存等待处理的任务。分类树表达单父节点层次，配送图保留层次结构无法表达的连接和环。它们回答不同的访问问题，也可以引用同一批底层记录。",
+          "还要分清规则和表示：先进先出队列可以用环形数组实现，移除队首不必搬动所有剩余元素。树也不自动有序或平衡；退化成长链后仍可能要逐个访问。选择时说明最常做哪些操作、必须保留什么次序、可用内存多少、修改怎样协调，比宣布某种容器永远最好更有用。"
         ]
       }
     ],
@@ -121,6 +130,10 @@
       {
         "title": "按订单编号读取",
         "text": "查询O15对应的状态可以使用映射；选择哈希表实现时，还要考虑碰撞与容量。"
+      },
+      {
+        "title": "带着条件解释插入",
+        "text": "已经找到 B 后，将 A→B→C 的链接改为 A→B→X→C，可以插入 X；寻找 B 与分配 X 仍需工作。"
       }
     ],
     "misconceptions": [
@@ -182,13 +195,14 @@
         "heading": "Arrays and linked lists organize positions differently",
         "paragraphs": [
           "An array provides an indexed sequence of positions. Accessing a particular position is direct, while insertion in the middle may shift later elements. A growing array also manages capacity. The picture is a structural model, not a complete memory layout for every language.",
-          "A linked list stores nodes connected by links. Following links visits items in order; knowing that an item is seventh does not provide an immediate jump to it. Some updates need only a few link changes once the relevant node is known, but locating that node can itself require work."
+          "A linked list stores nodes connected by links. Following links visits items in order; knowing that an item is seventh does not provide an immediate jump to it. Some updates need only a few link changes once the relevant node is known, but locating that node can itself require work.",
+          "For a small insertion trace, place X between B and C in [A, B, C]. An array representation must make room for X, moving C one position. If a linked-list reference to B is already available, X.next can take B’s former next link and B.next can point to X. Locating B, allocating a node and maintaining other references are separate costs. The local link change is not proof that arbitrary insertion is always faster."
         ]
       },
       {
         "heading": "Stacks and queues define who leaves next",
         "paragraphs": [
-          "A stack is last in, first out: insert A, then B, then C; the next pop returns C. A queue is first in, first out: enqueue A,B,C; the next removal returns A. Undo history and a simple waiting line illustrate the different policies.",
+          "A stack is last in, first out: insert A, then B, then C; the next pop returns C. A queue is first in, first out: enqueue A, B, C; the next removal returns A. Undo history and a simple waiting line illustrate the different policies.",
           "These are operation contracts rather than unique storage materials. Arrays or linked lists can implement them. Real order systems may add priorities, retries and concurrency, so a simple queue picture does not establish that every real-world order finishes in arrival order."
         ]
       },
@@ -196,7 +210,8 @@
         "heading": "Maps connect keys to values",
         "paragraphs": [
           "A map associates a key with a value, such as order O15 with shipped. A hash table can implement that abstraction by computing a location from the key and resolving collisions. Different keys may reach the same location without becoming the same record.",
-          "Under suitable conditions, hash lookup has low average cost. That is not an unconditional one-step guarantee. Hashing keys, collisions, load and resizing all matter. Key-based access also does not imply that the keys are kept sorted."
+          "Under suitable conditions, hash lookup has low average cost. That is not an unconditional one-step guarantee. Hashing keys, collisions, load and resizing all matter. Key-based access also does not imply that the keys are kept sorted.",
+          "If K1 and K9 both reach bucket1, lookup must compare the actual keys within that bucket or follow another collision-resolution rule. Returning the first item merely because its bucket matches would be wrong. Keeping more spare capacity can reduce crowding but uses more memory, while resizing can move many entries at once. The map contract describes key/value behavior; the hash-table implementation determines these costs."
         ]
       },
       {
@@ -204,6 +219,13 @@
         "paragraphs": [
           "A rooted tree represents hierarchy: a shop contains categories, which contain entries. Each non-root node has one parent, and there are no cycles. A binary search tree adds ordering rules; an arbitrary folder hierarchy is not automatically an ordered search tree.",
           "A graph represents more general connections. Delivery places can be vertices and roads edges, including cycles. The choice depends on reading, insertion, deletion, order and relationship needs. Most substantial systems combine structures rather than relying on one universal container."
+        ]
+      },
+      {
+        "heading": "Choose for a workload, not for a fashionable name",
+        "paragraphs": [
+          "For the same shop, an array can hold a display sequence, a map can find status by order ID, a stack can retain recent undo actions, and a queue can hold pending work. A category tree represents one-parent hierarchy; a delivery graph preserves connections and cycles that a hierarchy would lose. These structures answer different access questions and can refer to the same underlying records.",
+          "Also distinguish policy from representation: a FIFO queue can be implemented with a circular array so removal need not shift every remaining element. A tree is not automatically balanced or ordered; a long chain may require following many nodes. State which operations dominate, what order must be preserved, how much memory is available and how changes are coordinated. That decision is more useful than declaring one container universally best."
         ]
       }
     ],
@@ -217,11 +239,11 @@
         },
         {
           "label": "Stack",
-          "detail": "Insert A,B,C; pop C"
+          "detail": "Insert A, B, C; pop C"
         },
         {
           "label": "Queue",
-          "detail": "Insert A,B,C; remove A"
+          "detail": "Insert A, B, C; remove A"
         },
         {
           "label": "Map and hash table",
@@ -246,11 +268,15 @@
       },
       {
         "title": "Same arrivals, different departures",
-        "text": "A,B,C arrive in order. A stack pops C; a FIFO queue removes A. The policy creates the difference."
+        "text": "A, B, C arrive in order. A stack pops C; a FIFO queue removes A. The policy creates the difference."
       },
       {
         "title": "Look up an order",
         "text": "A map associates O15 with its status. A hash implementation must also handle collisions and capacity."
+      },
+      {
+        "title": "Insert with the precondition stated",
+        "text": "Insert X after an already located B in A→B→C by changing links to A→B→X→C. Finding B and allocating X still cost work."
       }
     ],
     "misconceptions": [
@@ -306,5 +332,7 @@
   "current_context_ids": [
     "source-control"
   ],
-  "review_due_at": "2027-03-06"
+  "review_due_at": "2027-06-06",
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06"
 }

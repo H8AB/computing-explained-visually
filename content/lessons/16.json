@@ -36,12 +36,19 @@
       "id": "s4",
       "title": "Anthropic — Redesigning source control at Anthropic",
       "url": "https://www.anthropic.com/research/redesigning-source-control",
-      "supports": "2026-10-13 company engineering account, updated October15: agent-heavy development changes source-control/build/CI demands; its unusual scale is explicitly not universal.",
+      "supports": "2026-10-13 company engineering account, updated October 15: agent-heavy development changes source-control/build/CI demands; its unusual scale is explicitly not universal.",
       "checked": "2026-12-06",
       "published_at": "2026-10-13",
       "updated_at": "2026-10-15",
       "evidence_type": "vendor_engineering",
       "review_due_at": "2027-03-06"
+    },
+    {
+      "id": "s5",
+      "title": "Google Engineering Practices — What to look for in a code review",
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+      "supports": "Design, functionality, tests and documentation are distinct review concerns; tests need meaningful behavior coverage.",
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -53,7 +60,8 @@
         "heading": "工作区、暂存区与提交不是同一状态",
         "paragraphs": [
           "工作区是正在编辑的文件。暂存区记录准备放进下一次提交的内容。提交保存一个版本快照，并带有说明、作者等元数据及父提交关系。暂存之后继续编辑，新增修改不会自动进入刚才暂存的内容。",
-          "这不是把文件从一个文件夹搬进另一个文件夹的流程。图中的箭头表示选择和记录内容。Git以快照理解版本；实现可以复用未变内容，并不意味着每次提交都把所有文件完整复制一遍。"
+          "这不是把文件从一个文件夹搬进另一个文件夹的流程。图中的箭头表示选择和记录内容。Git以快照理解版本；实现可以复用未变内容，并不意味着每次提交都把所有文件完整复制一遍。",
+          "例如，文件中的接口字段还是 status 时先暂存，然后把工作区文件改成 state。若没有再次暂存，提交仍会记录暂存的 status 内容。此时针对工作区运行的测试，可能检查的是与待评审提交不同的内容。分别比较未暂存和已暂存差异，才能看到这种区别。暂存是所选内容的状态，不承诺包含所有本地修改。"
         ]
       },
       {
@@ -75,6 +83,13 @@
         "paragraphs": [
           "好的变更说明交代修改原因和用户可见行为，便于同事比较前后差异。小而连贯的提交、可追踪问题和检查结果，有助于把讨论指向具体证据，而不是只依赖“我这里能运行”。",
           "版本历史同样不能自动保证资料完整、密钥未泄露或程序可靠。需要评审、权限与相应检查。即使AI参与写代码，仍应记录它改变了哪些接口、依赖与行为，并让团队知道哪些结论经过验证。"
+        ]
+      },
+      {
+        "heading": "把一次变更连到可复现的行为证据",
+        "paragraphs": [
+          "沿着 status/state 不一致继续追踪，而不止看合并图。接口约定字段及允许值；聚焦测试可以检查格式，集成检查让调用方与服务共同运行，构建检查选定组件能否组装。它们支持不同结论，编译成功不证明顾客看到的是正确订单。缺陷记录应标明被测试的版本、输入、预期 status 字段与实际 state 字段，让别人可以复现。",
+          "依赖又增加了一层版本边界。即使应用源代码未变，库或配置变化也可能改变行为，因此要记录实际构建与测试了什么。文档保留接口及失败情形，连贯提交说明为何改变。小提交有利于评审与定位问题，但把必须一起变化的部分分散到不兼容版本也可能制造故障。目标是可理解、兼容的变更，而不是很多次提交。"
         ]
       }
     ],
@@ -122,6 +137,10 @@
       {
         "title": "检查真实约定",
         "text": "即使合并没有文本冲突，也要检查界面与服务是否采用同一个字段及状态含义。"
+      },
+      {
+        "title": "复现行为证据",
+        "text": "标明版本、请求与预期字段，联合检查调用方和服务，并记录依赖及配置；合并或构建本身并不充分。"
       }
     ],
     "misconceptions": [
@@ -183,7 +202,8 @@
         "heading": "Working files, staging and commits differ",
         "paragraphs": [
           "The working tree contains editable files. The staging area represents content selected for the next commit. A commit records a version snapshot, metadata and parent relationships. Editing again after staging does not automatically add the new content to that selected state.",
-          "This is not a process that moves files between three physical folders. The arrows represent selecting and recording content. Git treats versions as snapshots, while its implementation can reuse unchanged data rather than copying every file in full each time."
+          "This is not a process that moves files between three physical folders. The arrows represent selecting and recording content. Git treats versions as snapshots, while its implementation can reuse unchanged data rather than copying every file in full each time.",
+          "For example, stage a file while its interface field is status, then edit the working file to state. A commit records the staged status content unless the file is staged again. A test run against the changed working tree may therefore examine different content from the commit being reviewed. Comparing both the unstaged and staged differences makes that distinction visible. Staging is a selected snapshot of content, not a promise that every local change is included."
         ]
       },
       {
@@ -205,6 +225,13 @@
         "paragraphs": [
           "A useful change description explains why behavior changed and what users will observe. Coherent commits, traceable issues and check results let colleagues discuss evidence instead of relying on “it works here.” A version identifier helps connect a finding to a particular state.",
           "History alone cannot guarantee complete documentation, protected secrets or reliable software. Appropriate review, permissions and checks are still required. AI-authored changes need the same account of altered interfaces, dependencies, behavior and verified conclusions."
+        ]
+      },
+      {
+        "heading": "Connect one change to a reproducible behavior claim",
+        "paragraphs": [
+          "Follow the status/state mismatch beyond the merge graph. The interface contract specifies the field and allowed values. A focused test can check formatting, an integration check can exercise the caller and service together, and a build checks that chosen components can be assembled. These checks support different claims; successful compilation does not show that the customer sees the right order. A useful bug report names the tested version, input, expected status field and actual state field so another person can reproduce the failure.",
+          "Dependencies add another version boundary. A changed library or configuration can alter behavior even when application source is unchanged, so record what was actually built and tested. Documentation should describe the contract and its failure cases, while a coherent commit explains why it changed. Small commits make review and diagnosis easier, but splitting tightly coupled updates across incompatible releases can create its own failure. The goal is an understandable, compatible change rather than a large count of commits."
         ]
       }
     ],
@@ -247,11 +274,15 @@
       },
       {
         "title": "Record integration",
-        "text": "An ordinary two-parent merge creates C3. Parent links are C3→C1 andC3→C2; main points to C3. Fast-forward and rebase are outside this illustration."
+        "text": "An ordinary two-parent merge creates C3. Parent links are C3→C1 and C3→C2; main points to C3. Fast-forward and rebase are outside this illustration."
       },
       {
         "title": "Check the contract",
         "text": "Even without text conflicts, the interface and service must agree on the field name and meaning."
+      },
+      {
+        "title": "Reproduce the behavior claim",
+        "text": "Name the version, request and expected field. Check caller/service behavior together and record the dependency/configuration context; a merge or build alone is insufficient."
       }
     ],
     "misconceptions": [
@@ -308,5 +339,7 @@
     "source-control",
     "work-and-skills"
   ],
-  "review_due_at": "2027-03-06"
+  "review_due_at": "2027-06-06",
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06"
 }

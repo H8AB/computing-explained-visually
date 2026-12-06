@@ -7,28 +7,35 @@
     "03",
     "05"
   ],
-  "minutes": 11,
+  "minutes": 15,
   "sources": [
     {
       "id": "s1",
       "title": "Python Tutorial: An Informal Introduction to Python",
       "url": "https://docs.python.org/3/tutorial/introduction.html",
       "supports": "Numbers, strings, lists, assignment, and basic calculation examples.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s2",
       "title": "Python Tutorial: More Control Flow Tools",
       "url": "https://docs.python.org/3/tutorial/controlflow.html",
       "supports": "Conditions, iteration, function definitions, parameters, and return values.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s3",
       "title": "Python: Built-in Types",
       "url": "https://docs.python.org/3/library/stdtypes.html",
       "supports": "Data types, truth values, and the different meanings of operations on numbers and sequences.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Python Tutorial — Errors and Exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html",
+      "supports": "Runtime exceptions, error types and explicit handling differ from valid syntax or a successfully printed result.",
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -54,7 +61,8 @@
         "heading": "条件：让规则产生不同路径",
         "paragraphs": [
           "条件根据真或假选择后续动作。小计若至少 3000 分，配送费为 0；否则为 500。恰好 3000 分属于免配送费路径，因此“大于”和“大于等于”会产生不同结果。",
-          "规则中的边界要写进条件。“附近”“差不多够了”这样的表达需要进一步定义。计算机能精确执行明确条件，却不会自动知道商店真正想采用哪条边界。"
+          "规则中的边界要写进条件。“附近”“差不多够了”这样的表达需要进一步定义。计算机能精确执行明确条件，却不会自动知道商店真正想采用哪条边界。",
+          "边界对照是：小计 2999，配送 500，总额 3499；小计 3000，配送 0，总额 3000。跨过门槛时，总额反而可能下降，这是当前优惠政策造成的，不是加法出了故障。空购物车是否收费、负金额怎样处理，仍需另行定义；不能让配送函数中的一个比较式，悄悄替业务决定这些问题。"
         ]
       },
       {
@@ -70,6 +78,13 @@
           "shipping_for 接收小计这个参数，根据门槛返回配送费。主流程负责汇总商品，再调用函数，最后把小计与配送费相加。把规则放进函数，能让同一个含义在不同地方复用。",
           "返回值是交给调用方继续使用的数据，打印只是把内容显示出来，两者不是同一件事。函数也不会天然保证正确；输入约定、边界条件和实际需求仍然需要对齐。五块积木组合起来，才形成可读、可追踪的程序。",
           "本例在商品全部累加后才调用配送费函数，所以它收到完整小计，而不是中间结果。执行顺序也是规则的一部分。"
+        ]
+      },
+      {
+        "heading": "输入、输出与异常，跨越程序边界",
+        "paragraphs": [
+          "程序需要接收它能处理的表示形式；文件或输入框提供的文本，通常要先解析再参与运算。写着“800”的字符串不会自动成为整数 800。在 Python 中，把字符串和整数相加会引发 TypeError，把不合适的文本转换成整数可能引发 ValueError。因此语法合法、输入有效与执行成功，是三个不同的问题。",
+          "异常会中断正常路径，直到合适的处理器接手，或者程序报告未处理的失败。有效的错误处理应说明哪项输入或哪次操作有问题；悄悄把坏金额替换为零，会改变购物规则。print 把文字交给输出目的地，return 则把费用值交回调用者；两者本身都不等于保存订单或向顾客扣款。"
         ]
       }
     ],
@@ -188,7 +203,8 @@
         "heading": "Conditions: choose a path",
         "paragraphs": [
           "A condition selects an action according to a true-or-false result. A subtotal of at least 3000 gets delivery for 0; otherwise the fee is 500. Exactly 3000 qualifies, so “greater than” and “greater than or equal to” implement different rules.",
-          "Boundaries must become explicit. Expressions such as “roughly enough” need a definition before execution. The machine can follow a precise condition without knowing whether that condition matches the shop’s intention."
+          "Boundaries must become explicit. Expressions such as “roughly enough” need a definition before execution. The machine can follow a precise condition without knowing whether that condition matches the shop’s intention.",
+          "A compact boundary comparison is 2999 → delivery 500 → total 3499, versus 3000 → delivery 0 → total 3000. The final amount can therefore drop when the subtotal crosses the threshold; that comes from this policy rather than an arithmetic malfunction. The empty-cart rule and negative-amount handling remain explicitly outside the teaching implementation rather than being silently decided by the threshold function."
         ]
       },
       {
@@ -204,6 +220,13 @@
           "A function called shipping_for receives a subtotal and returns the delivery fee. The main flow adds the items, calls the function, and combines the two amounts. Packaging a rule helps the same meaning be reused in several places.",
           "A returned value becomes data for the caller; printing merely displays something. Functions do not automatically make a rule correct. Inputs, boundary cases, and the intended behavior still have to agree. Together, the five building blocks create a process that can be read and traced.",
           "The fee function is called after every item has been added, so it receives the completed subtotal rather than an intermediate value. Execution order is part of the behavior."
+        ]
+      },
+      {
+        "heading": "Input, output and exceptions cross boundaries",
+        "paragraphs": [
+          "The program receives data in a representation it can use; text from a file or input field may need parsing before arithmetic. An amount spelled \"800\" is not automatically the integer 800. In Python, adding that string to an integer raises TypeError, while converting unsuitable text to an integer can raise ValueError. Valid syntax is therefore different from valid data and successful execution.",
+          "An exception interrupts the normal path until an applicable handler deals with it, or execution reports an unhandled failure. A useful handler names the bad input or failed operation; substituting zero silently would change the shopping rule. Printing a total sends text to an output destination, while returning a fee hands a value to the caller. Neither operation by itself saves an order or charges a customer."
         ]
       }
     ],
@@ -298,5 +321,14 @@
         "definition": "A callable unit of behavior that can receive arguments and return a result."
       }
     ]
-  }
+  },
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-06-06",
+  "season": 1,
+  "unit_id": "T02-L1",
+  "current_context_ids": [
+    "api-verification"
+  ]
 }

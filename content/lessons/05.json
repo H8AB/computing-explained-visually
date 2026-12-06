@@ -6,35 +6,42 @@
   "prerequisites": [
     "02"
   ],
-  "minutes": 10,
+  "minutes": 16,
   "sources": [
     {
       "id": "s1",
       "title": "Unicode: UTF-8, UTF-16, UTF-32 & BOM FAQ",
       "url": "https://www.unicode.org/faq/utf_bom.html",
       "supports": "Unicode code points, UTF-8 encoding, and the difference between characters and encoding units.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s2",
       "title": "IETF RFC 3629: UTF-8",
       "url": "https://www.rfc-editor.org/rfc/rfc3629.html",
       "supports": "UTF-8 uses one to four octets for a Unicode scalar value; ASCII compatibility.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s3",
       "title": "W3C: PNG Specification, Third Edition",
       "url": "https://www.w3.org/TR/png-3/",
       "supports": "Pixels, image representation, and PNG lossless compression.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s4",
       "title": "Hugging Face Transformers: Tokenizer summary",
       "url": "https://huggingface.co/docs/transformers/main/tokenizer_summary",
       "supports": "Language models tokenize text into model-specific units; tokens are not identical to characters or bytes.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "MIT — Mathematics for Computer Science, chapters 3–4",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+      "supports": "Logical connectives, sets, sequences and functions provide a language for specifying representations and conditions.",
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -46,7 +53,8 @@
         "heading": "比特表示两种可区分的状态",
         "paragraphs": [
           "比特（bit）是二进制信息的基本单位，取值记作 0 或 1。设备用可区分的物理状态来承载它，例如电路中的电压范围；0 和 1 是约定的符号，不是机器里飘着的小数字。",
-          "一个比特有两种取值，两个有四种，八个有 256 种。位数增加，能区分的组合数就增加。它们可以代表数字、颜色、指令或别的东西，意义取决于约定。"
+          "一个比特有两种取值，两个有四种，八个有 256 种。位数增加，能区分的组合数就增加。它们可以代表数字、颜色、指令或别的东西，意义取决于约定。",
+          "把二进制读成无符号整数时，位置决定权重：101₂ 表示 1×4＋0×2＋1×1＝5。八位无符号数最大为 255；若换成有符号数约定，范围又不同。十六进制 41 是十进制 65，八位二进制写作 01000001。必须同时说明进制和解释规则，不能把图中的十六进制 41 当成十进制 41。"
         ]
       },
       {
@@ -65,10 +73,18 @@
         ]
       },
       {
+        "heading": "集合、函数与逻辑，让规则明确",
+        "paragraphs": [
+          "集合描述允许出现的取值，例如 {A, 中}；序列还记录次序与重复。函数在规定规则下，为每个允许的输入指定一个结果。UTF-8 把码点映射为字节序列，再按文字顺序连接这些序列。函数不一定都可逆：不同输入也可能得到相同输出，这正是理解信息丢失的重要线索。",
+          "布尔逻辑组合真与假。简化规则“允许＝会员 AND 账户有效”中，会员为 1、账户有效为 0，结果就是 0。AND 要两项同时成立，OR 至少一项成立，NOT 取反，因此 1 OR 0＝1、NOT 0＝1。这些运算说明怎样组合判断，不构成完整权限设计；会员信息是否可信，还需另一套机制保证。"
+        ]
+      },
+      {
         "heading": "图片也需要一套表示方法",
         "paragraphs": [
           "一幅最简单的彩色位图可以把画面分成像素，并为每个像素保存红、绿、蓝三个通道。假设每通道一个字节，一张 2×2 图的原始颜色数据需要 2×2×3＝12 字节；这不包括尺寸、颜色说明或透明度等信息。",
-          "真实文件通常还会压缩。无损压缩改变表示方式，解码后恢复相同数据；有损压缩允许丢失一些信息来换取更小体积。PNG 的压缩是无损的，但把原图先缩小再存成 PNG，已经丢失的细节不会回来。"
+          "真实文件通常还会压缩。无损压缩改变表示方式，解码后恢复相同数据；有损压缩允许丢失一些信息来换取更小体积。PNG 的压缩是无损的，但把原图先缩小再存成 PNG，已经丢失的细节不会回来。",
+          "一个无损小例子把八个 0 后接八个 1，记成连续次数 (0,8)、(1,8)，解码时恢复原来的十六个比特。实际文件是否变小，还取决于取值、次数与元数据怎样编码。相反，把灰度样本 [40,41] 向下取整到 10 的倍数，会得到 [40,40]；多个原值汇到同一结果，无法唯一恢复。再把它存成无损格式，也不能逆转已经发生的损失。"
         ]
       },
       {
@@ -80,32 +96,36 @@
       }
     ],
     "diagram": {
-      "kind": "pipeline",
+      "kind": "grid",
       "title": "“A中”从字符到字节",
       "nodes": [
         {
-          "label": "可见文本",
-          "detail": "A中"
+          "label": "字符与码点",
+          "detail": "A 与中具有不同的Unicode编号"
         },
         {
-          "label": "Unicode 码点",
-          "detail": "U+0041 · U+4E2D"
+          "label": "UTF-8 映射",
+          "detail": "41 E4 B8 AD 是四个十六进制字节"
         },
         {
-          "label": "UTF-8 编码",
-          "detail": "按规则生成字节"
+          "label": "解释规则",
+          "detail": "0x41 的二进制是01000001"
         },
         {
-          "label": "保存的字节",
-          "detail": "41 E4 B8 AD"
+          "label": "布尔判断",
+          "detail": "1 AND 0＝0，组合明确条件"
         },
         {
-          "label": "按 UTF-8 解码",
-          "detail": "恢复 A中"
+          "label": "无损连续次数",
+          "detail": "(0,8)、(1,8)恢复十六个原始比特"
+        },
+        {
+          "label": "有损取整",
+          "detail": "[40,41]变成[40,40]，失去区别"
         }
       ],
-      "caption": "例子不计文件头；十六进制的每两位表示一个字节。换一种解码规则，结果可能不同。",
-      "alt": "文本 A中先对应两个 Unicode 码点，再编码为四个 UTF-8 字节 41 E4 B8 AD，按相同规则解码后恢复原文本。"
+      "caption": "UTF-8 字节采用十六进制表示。布尔输入是简化规则中的真假值。连续次数可恢复相同比特，取整会合并不同输入；不宣称实测压缩率或完整权限设计。",
+      "alt": "图文同时展示A中从Unicode到UTF-8的映射、会员为真且账户有效为假的AND判断，以及可恢复的连续次数记录和不可唯一恢复的灰度取整对照。"
     },
     "walkthrough": [
       {
@@ -119,6 +139,10 @@
       {
         "title": "接收方按相同规则读取",
         "text": "解码器识别字节序列并恢复码点，字体再负责把它们画成字形。编码正确与字体是否有对应字形是两个问题。"
+      },
+      {
+        "title": "分清可逆与不可逆的映射",
+        "text": "(0,8)、(1,8)恢复八个0和八个1；把[40,41]取整为[40,40]后，不能唯一识别第二个原始输入。"
       }
     ],
     "misconceptions": [
@@ -164,6 +188,18 @@
       {
         "term": "像素 · pixel",
         "definition": "栅格图像中的一个采样位置及其颜色等数值。"
+      },
+      {
+        "term": "布尔逻辑",
+        "definition": "对真、假进行组合的运算，例如AND、OR和NOT。"
+      },
+      {
+        "term": "集合与序列",
+        "definition": "集合记录成员，序列还记录次序与重复位置。"
+      },
+      {
+        "term": "函数",
+        "definition": "按规则为每个允许的输入指定一个输出的映射，不一定可逆。"
       }
     ]
   },
@@ -176,7 +212,8 @@
         "heading": "A bit distinguishes two states",
         "paragraphs": [
           "A bit is a unit of binary information, written as 0 or 1. Hardware carries it using distinguishable physical states, such as ranges of electrical voltage. The digits are our notation; they are not tiny written numbers inside a chip.",
-          "One bit has two possible values. Two bits have four combinations, and eight have 256. More positions allow more distinctions. Those combinations might represent a number, a color, or an instruction. Their meaning comes from a convention."
+          "One bit has two possible values. Two bits have four combinations, and eight have 256. More positions allow more distinctions. Those combinations might represent a number, a color, or an instruction. Their meaning comes from a convention.",
+          "Position matters when interpreting binary as an unsigned number: 101₂ means 1×4 + 0×2 + 1×1 = 5. With eight positions the largest unsigned value is 255, but another convention can use those bits for signed numbers. Hexadecimal 41 means decimal 65, whose eight-bit binary representation is 01000001. The same written digits need an explicit base and interpretation."
         ]
       },
       {
@@ -195,10 +232,18 @@
         ]
       },
       {
+        "heading": "Sets, functions and logic make rules precise",
+        "paragraphs": [
+          "A set describes allowed values, such as {A, 中}; a sequence additionally records order and repetition. A function assigns one result to each allowed input under a stated rule. UTF-8 encoding maps a code point to a byte sequence, and concatenating those sequences represents the ordered text. Different functions need not be reversible: multiple inputs can share an output.",
+          "Boolean logic combines truth values. For the toy rule allow = member AND active, member=1 and active=0 give 0. AND requires both conditions, OR requires at least one, and NOT reverses a truth value: 1 OR 0 = 1 and NOT 0 = 1. These operations describe decisions, not a complete authorization design; whether the supplied membership facts are trustworthy is another question."
+        ]
+      },
+      {
         "heading": "Pictures need representation rules too",
         "paragraphs": [
           "A simple color bitmap divides an image into pixels and stores red, green, and blue values for each. With one byte per channel, the raw color data for a 2-by-2 image takes 2 × 2 × 3 = 12 bytes. Dimensions, color information, transparency, and other overhead are outside this estimate.",
-          "Compression can reduce storage. Lossless compression allows the same data to be recovered. Lossy compression permits some information to disappear. PNG compression is lossless, but saving an already reduced image as PNG cannot restore details removed earlier."
+          "Compression can reduce storage. Lossless compression allows the same data to be recovered. Lossy compression permits some information to disappear. PNG compression is lossless, but saving an already reduced image as PNG cannot restore details removed earlier.",
+          "A lossless toy records eight zeroes followed by eight ones as runs (0,8),(1,8), then reconstructs the exact sixteen bits. Whether its encoded file is smaller depends on how values, counts and metadata are stored. By contrast, rounding grayscale samples [40,41] down to multiples of ten gives [40,40]. The original cannot be uniquely recovered because several input values map to the same output. Merely converting the result to a lossless format cannot reverse that loss."
         ]
       },
       {
@@ -210,32 +255,36 @@
       }
     ],
     "diagram": {
-      "kind": "pipeline",
+      "kind": "grid",
       "title": "From “A中” to stored bytes",
       "nodes": [
         {
-          "label": "Visible text",
-          "detail": "A中"
+          "label": "Symbols and code points",
+          "detail": "A and 中 have distinct Unicode identities"
         },
         {
-          "label": "Unicode code points",
-          "detail": "U+0041 · U+4E2D"
+          "label": "UTF-8 mapping",
+          "detail": "41 E4 B8 AD are four hexadecimal bytes"
         },
         {
-          "label": "UTF-8 encoding",
-          "detail": "Apply byte rules"
+          "label": "Interpretation",
+          "detail": "0x41 is 01000001 in binary"
         },
         {
-          "label": "Stored bytes",
-          "detail": "41 E4 B8 AD"
+          "label": "Boolean decisions",
+          "detail": "1 AND 0 = 0; combine explicit conditions"
         },
         {
-          "label": "UTF-8 decoding",
-          "detail": "Recover A中"
+          "label": "Lossless runs",
+          "detail": "(0,8),(1,8) reconstruct sixteen original bits"
+        },
+        {
+          "label": "Lossy rounding",
+          "detail": "[40,41] becomes [40,40], losing distinctions"
         }
       ],
-      "caption": "Headers are excluded. Every pair of hexadecimal digits represents one byte. A different decoding rule can produce a different result.",
-      "alt": "The text A中 maps to two Unicode code points, then to four UTF-8 bytes: 41 E4 B8 AD. Decoding with UTF-8 recovers the original text."
+      "caption": "UTF-8 bytes are shown in hexadecimal. Boolean inputs are truth values in a toy policy. Run lengths recover the same bits; rounding merges possible inputs. No measured compression ratio or complete authorization system is claimed.",
+      "alt": "The illustrated explanation combines a Unicode-to-UTF-8 mapping for A中, a Boolean AND rule with true membership and false active status, and reversible run-length recording contrasted with irreversible grayscale rounding."
     },
     "walkthrough": [
       {
@@ -249,6 +298,10 @@
       {
         "title": "Interpret the bytes consistently",
         "text": "The decoder recovers code points, and a font draws the glyphs. Correct encoding and having a font that can display a character are separate concerns."
+      },
+      {
+        "title": "Distinguish reversible and irreversible maps",
+        "text": "Run records (0,8),(1,8) restore eight zeroes and eight ones. Rounding [40,41] to [40,40] cannot uniquely identify which second input was present."
       }
     ],
     "misconceptions": [
@@ -294,7 +347,29 @@
       {
         "term": "Pixel",
         "definition": "A sampled position in a raster image, with color and possibly other values."
+      },
+      {
+        "term": "Boolean logic",
+        "definition": "Operations on true and false values, such as AND, OR and NOT."
+      },
+      {
+        "term": "Set and sequence",
+        "definition": "A set records membership; a sequence also records order and repeated positions."
+      },
+      {
+        "term": "Function",
+        "definition": "A stated mapping assigning one output to each allowed input; it need not be invertible."
       }
     ]
-  }
+  },
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-06-06",
+  "poster_revision": "0.3.1",
+  "season": 1,
+  "unit_id": "T01-L1",
+  "current_context_ids": [
+    "memory-hierarchy"
+  ]
 }

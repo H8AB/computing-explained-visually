@@ -1,75 +1,329 @@
 {
-  "id":"04",
-  "slug":"how-ai-answers",
-  "track":"T09",
-  "level":"L0",
-  "prerequisites":["02","03"],
-  "minutes":12,
-  "sources":[
-    {"id":"s1","title":"Google Machine Learning Crash Course — Introduction to Large Language Models","url":"https://developers.google.com/machine-learning/crash-course/llm","supports":"Tokens, context, model parameters and language generation; common limitations of language models.","checked":"2026-12-02"},
-    {"id":"s2","title":"Stanford CS336 — Language Modeling from Scratch, Spring 2026","url":"https://cs336.stanford.edu/","supports":"The separate processes of data preparation, model construction, training, post-training and evaluation.","checked":"2026-12-02"},
-    {"id":"s3","title":"Anthropic — Demystifying evals for AI agents","url":"https://www.anthropic.com/research/demystifying-evals-for-ai-agents","supports":"The need to evaluate task outcomes, execution traces and grading validity; published 2026-01-09, a vendor engineering source rather than an independent benchmark.","checked":"2026-12-02"}
+  "id": "04",
+  "slug": "how-ai-answers",
+  "track": "T09",
+  "level": "L0",
+  "prerequisites": [
+    "02",
+    "03"
   ],
-  "zh":{
-    "title":"AI 是怎样参与一次回答的",
-    "dek":"分清训练、当前上下文、生成与工具，才能判断一句流畅回答背后究竟有什么依据。",
-    "scenario":"你问一个助手：“这家图书馆周日几点关门？”它很快给出一段自然的回答。回答可能来自提供的公告、刚检索到的网页，也可能是模型生成了一个看起来合理的时间。相同的语气，背后的证据可以完全不同。",
-    "sections":[
-      {"heading":"训练先改变模型，使用时再产生回答","paragraphs":["机器学习用数据调整模型中的参数，使它在某类任务上表现得更好。语言模型的训练涉及文本表示、预测目标和参数优化；后训练还可进一步塑造它遵循指令等行为。参数是大量数值，不是一份按问题排列的标准答案目录。","使用训练后的模型产生结果，称为推理。一次普通回答通常不会即时修改模型参数；产品保存聊天记录、使用记忆或后来用数据改进模型，是另外的机制。先分清训练与推理，才能理解模型为什么可能不知道刚发生的变化。"]},
-      {"heading":"上下文是这一次可用的工作材料","paragraphs":["应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会变成 token：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续 token，多个步骤组合成我们看到的回答。","训练形成的参数与当前上下文共同影响输出。生成能力可以支持解释、推理和写作，但“生成得顺畅”与“事实已经查证”是不同的性质。较长的上下文也不能保证资料被完整保留、正确理解或准确引用。"]},
-      {"heading":"工具为模型连接外部信息与动作","paragraphs":["一个应用可以先检索图书馆公告，再把公告放进上下文。也可以让模型提出工具调用，由应用执行搜索或查询，再把结果交回模型。这时答案来自模型与外部系统的组合，信息是否新鲜取决于实际检索的资料。","模型提出发送邮件或修改文件，并不表示这些动作已经发生。真正的执行需要应用连接相应工具，并赋予权限。一个可靠助手需要区分建议、已请求的动作和已确认的结果，并在失败时留下可以检查的记录。"]},
-      {"heading":"用证据判断回答，不靠语气判断","paragraphs":["回到图书馆问题：如果上下文中只有“周日闭馆”这条有效公告，回答应据此说明周日不开放。如果公告缺失、日期过旧或相互矛盾，就需要进一步核对；补出一个貌似精确的关门时间并没有增加证据。","引用也要核查：链接是否存在，页面是否真的支持这句话，适用的分馆和日期是否一致。模型可以产生不存在或不相关的引用。因此，把输出送给用户前的来源核对、明确限制和必要的人类判断，都是完整 AI 系统的一部分。"]}
-    ],
-    "diagram":{
-      "kind":"comparison",
-      "title":"训练路径与回答路径",
-      "nodes":[{"label":"训练资料","detail":"用于学习的样本"},{"label":"参数学习","detail":"按目标调整数值"},{"label":"训练后模型","detail":"得到可用参数"},{"label":"当前上下文","detail":"问题、指令与检索资料"},{"label":"推理与生成","detail":"模型逐步产生输出"},{"label":"回答与核对","detail":"检查依据和实际结果"}],
-      "caption":"前 3 个节点描述训练：资料、学习、得到模型。后 3 个节点描述一次使用：组织上下文、调用训练后的模型、检查回答。使用时通常不即时重训；检索和工具是应用提供的额外环节。",
-      "alt":"两条路径各三步。训练路径从训练资料到参数学习再到训练后模型；回答路径从当前上下文到推理生成再到回答核对。"
+  "minutes": 15,
+  "sources": [
+    {
+      "id": "s0",
+      "title": "Google — What is Machine Learning?",
+      "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "supports": "Rule-based computation and data-trained models differ; generative models are learned models that produce content rather than a mutually exclusive category outside machine learning.",
+      "checked": "2026-12-06"
     },
-    "walkthrough":[
-      {"title":"准备依据","text":"应用获得一条与目标分馆相符、日期有效的公告：“本馆周日闭馆。”并把它作为资料交给模型。"},
-      {"title":"形成回答","text":"模型结合问题与公告，生成“这家分馆周日不开放”的表述，并指出依据。这里不需要编造一个关门时间。"},
-      {"title":"核对适用范围","text":"应用核对公告链接、分馆和日期。若缺少依据，就应保留不确定性，而不把流畅生成当成事实确认。"}
+    {
+      "id": "s1",
+      "title": "Google Machine Learning Crash Course — Introduction to Large Language Models",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm",
+      "supports": "Tokens, context, model parameters and language generation; common limitations of language models.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Stanford CS336 — Language Modeling from Scratch, Spring 2026",
+      "url": "https://cs336.stanford.edu/",
+      "supports": "The separate processes of data preparation, model construction, training, post-training and evaluation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Anthropic — Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "supports": "The need to evaluate task outcomes, execution traces and grading validity; published 2026-01-09, a vendor engineering source rather than an independent benchmark.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "zh": {
+    "title": "AI 是怎样参与一次回答的",
+    "dek": "分清训练、当前上下文、生成与工具，才能判断一句流畅回答背后究竟有什么依据。",
+    "scenario": "你问一个助手：“这家图书馆周日几点关门？”它很快给出一段自然的回答。回答可能来自提供的公告、刚检索到的网页，也可能是模型生成了一个看起来合理的时间。相同的语气，背后的证据可以完全不同。",
+    "sections": [
+      {
+        "heading": "规则、预测与生成，可以协同工作",
+        "paragraphs": [
+          "明确规则可以按“周日”查找一份维护好的开放日程；学习式分类器可以从带标签样本中学会把问题归为“开放时间”；生成模型可以结合问题与资料组织一段答复。这些是不同职责，不是必须依次发生的三步，也不是互斥的三类 AI：生成模型本身就是机器学习的一种做法。",
+          "当政策明确时，查表规则容易核对，但仍需有人维护日程并处理不支持的输入。分类器对不同问法的适应程度取决于学习到的模式能否泛化；生成模型表达灵活，却可能加入没有依据的内容。实际系统应围绕任务组合方法，不必让每个简单操作都调用大模型。"
+        ]
+      },
+      {
+        "heading": "训练先改变模型，使用时再产生回答",
+        "paragraphs": [
+          "机器学习用数据调整模型中的参数，使它在某类任务上表现得更好。语言模型的训练涉及文本表示、预测目标和参数优化；后训练还可进一步塑造它遵循指令等行为。参数是大量数值，不是一份按问题排列的标准答案目录。",
+          "使用训练后的模型产生结果，称为推理。一次普通回答通常不会即时修改模型参数；产品保存聊天记录、使用记忆或后来用数据改进模型，是另外的机制。先分清训练与推理，才能理解模型为什么可能不知道刚发生的变化。"
+        ]
+      },
+      {
+        "heading": "上下文是这一次可用的工作材料",
+        "paragraphs": [
+          "应用把当前问题、部分对话、指令以及可用资料组织成上下文。文本会变成 token：可能是一个词、词的一部分或一个字符等片段。常见的自回归语言模型根据已有上下文逐步生成后续 token，多个步骤组合成我们看到的回答。",
+          "训练形成的参数与当前上下文共同影响输出。生成能力可以支持解释、推理和写作，但“生成得顺畅”与“事实已经查证”是不同的性质。较长的上下文也不能保证资料被完整保留、正确理解或准确引用。",
+          "没有公告时，模型也可能生成一个看似合理的开放时间。提供公告只是改变可用输入，不能证明模型已经正确使用它。对常见的下一词元生成模型来说，选择较可能的续文，是关于学习到的文本分布的计算，并不等于“关于这家图书馆的这句话为真的概率”。词元与注意力的具体机制会在后续单元展开。"
+        ]
+      },
+      {
+        "heading": "工具为模型连接外部信息与动作",
+        "paragraphs": [
+          "一个应用可以先检索图书馆公告，再把公告放进上下文。也可以让模型提出工具调用，由应用执行搜索或查询，再把结果交回模型。这时答案来自模型与外部系统的组合，信息是否新鲜取决于实际检索的资料。",
+          "模型提出发送邮件或修改文件，并不表示这些动作已经发生。真正的执行需要应用连接相应工具，并赋予权限。一个可靠助手需要区分建议、已请求的动作和已确认的结果，并在失败时留下可以检查的记录。",
+          "检索还要选对分馆、有效日期和调用者允许读取的资料。工具返回的是需要检查的数据，不会自动授予执行下一动作的权限。例如读取日程与预订房间，可能需要不同许可；预订请求后超时，还可能留下结果未知的状态。让模型“再试一次”，本身不是防止重复预订的系统设计。"
+        ]
+      },
+      {
+        "heading": "用证据判断回答，不靠语气判断",
+        "paragraphs": [
+          "回到图书馆问题：如果上下文中只有“周日闭馆”这条有效公告，回答应据此说明周日不开放。如果公告缺失、日期过旧或相互矛盾，就需要进一步核对；补出一个貌似精确的关门时间并没有增加证据。",
+          "引用也要核查：链接是否存在，页面是否真的支持这句话，适用的分馆和日期是否一致。模型可以产生不存在或不相关的引用。因此，把输出送给用户前的来源核对、明确限制和必要的人类判断，都是完整 AI 系统的一部分。"
+        ]
+      }
     ],
-    "misconceptions":[
-      {"claim":"聊天时说过的每一句话都会立即训练模型。","correction":"普通推理、对话上下文、产品记忆与后续训练是不同机制；具体保存和使用方式由产品决定。"},
-      {"claim":"回答有引用，又很肯定，就一定查过了。","correction":"生成的引用可能不存在或不支持结论；是否检索、检索到了什么以及出处是否有效，需要分别确认。"}
+    "diagram": {
+      "kind": "grid",
+      "title": "训练路径与回答路径",
+      "nodes": [
+        {
+          "label": "训练资料",
+          "detail": "用于学习的样本"
+        },
+        {
+          "label": "参数学习",
+          "detail": "按目标调整数值"
+        },
+        {
+          "label": "训练后模型",
+          "detail": "得到可用参数"
+        },
+        {
+          "label": "当前上下文",
+          "detail": "问题、指令与检索资料"
+        },
+        {
+          "label": "推理与生成",
+          "detail": "模型逐步产生输出"
+        },
+        {
+          "label": "回答与核对",
+          "detail": "检查依据和实际结果"
+        }
+      ],
+      "caption": "查表规则、学习式分类与生成可以组合。训练产生参数，普通推理使用参数与上下文。图中的有据结论依赖正确分馆的当前公告，语言流畅并不足够。",
+      "alt": "主图并列查表规则、学习式意图分类和生成模型，再分开训练与推理。A分馆当前公告经过检索和上下文供给，生成候选并核对支持关系后，才给出周日不开放的结论；缺少依据不能编造时间。"
+    },
+    "walkthrough": [
+      {
+        "title": "准备依据",
+        "text": "应用获得一条与目标分馆相符、日期有效的公告：“本馆周日闭馆。”并把它作为资料交给模型。"
+      },
+      {
+        "title": "形成回答",
+        "text": "模型结合问题与公告，生成“这家分馆周日不开放”的表述，并指出依据。这里不需要编造一个关门时间。"
+      },
+      {
+        "title": "核对适用范围",
+        "text": "应用核对公告链接、分馆和日期。若缺少依据，就应保留不确定性，而不把流畅生成当成事实确认。"
+      }
     ],
-    "industry":{"title":"从能生成，走向值得使用","body":"AI 应用的实际价值还取决于资料来源、任务完成质量、延迟、成本和权限管理。一个能写出漂亮答复的客服系统，如果引用了错误政策，仍然可能无法完成工作。产品团队需要定义成功条件，并持续观察失败类型。"},
-    "ai":{"title":"前沿观察：评测要看完整任务","body":"Anthropic 于 2026 年 1 月 9 日发布的智能体评测文章，强调任务、执行轨迹和评分方式都可能影响结论。这是厂商工程经验。课程据此采用一个长期有效的观察角度：把“回答好不好”展开为“目标是否完成、依据是否支持、动作是否合规、结果是否被确认”，而不依据单一演示判断能力。"},
-    "takeaways":["训练调整参数，推理使用模型；上下文提供这次任务的工作材料。","模型生成、外部检索和工具执行是不同环节。","语言流畅度不能替代事实来源、任务结果和权限检查。"],
-    "glossary":[{"term":"参数 · parameter","definition":"模型在训练中学习或调整的数值。"},{"term":"推理 · inference","definition":"使用训练后的模型处理输入并产生结果的过程。"},{"term":"上下文 · context","definition":"一次调用中提供给模型的指令、问题、对话与资料。"},{"term":"词元 · token","definition":"模型处理文本等信息时使用的片段单位，未必等于一个词。"},{"term":"检索 · retrieval","definition":"从外部资料中查找与任务相关的信息。"},{"term":"智能体 · agent","definition":"在应用提供的环境中，能够根据中间结果选择后续步骤或工具的系统；具体用法有差异。"}]
+    "misconceptions": [
+      {
+        "claim": "聊天时说过的每一句话都会立即训练模型。",
+        "correction": "普通推理、对话上下文、产品记忆与后续训练是不同机制；具体保存和使用方式由产品决定。"
+      },
+      {
+        "claim": "回答有引用，又很肯定，就一定查过了。",
+        "correction": "生成的引用可能不存在或不支持结论；是否检索、检索到了什么以及出处是否有效，需要分别确认。"
+      }
+    ],
+    "industry": {
+      "title": "从能生成，走向值得使用",
+      "body": "AI 应用的实际价值还取决于资料来源、任务完成质量、延迟、成本和权限管理。一个能写出漂亮答复的客服系统，如果引用了错误政策，仍然可能无法完成工作。产品团队需要定义成功条件，并持续观察失败类型。"
+    },
+    "ai": {
+      "title": "前沿观察：评测要看完整任务",
+      "body": "Anthropic 于 2026 年 1 月 9 日发布的智能体评测文章，强调任务、执行轨迹和评分方式都可能影响结论。这是厂商工程经验。课程据此采用一个长期有效的观察角度：把“回答好不好”展开为“目标是否完成、依据是否支持、动作是否合规、结果是否被确认”，而不依据单一演示判断能力。"
+    },
+    "takeaways": [
+      "训练调整参数，推理使用模型；上下文提供这次任务的工作材料。",
+      "模型生成、外部检索和工具执行是不同环节。",
+      "语言流畅度不能替代事实来源、任务结果和权限检查。"
+    ],
+    "glossary": [
+      {
+        "term": "参数 · parameter",
+        "definition": "模型在训练中学习或调整的数值。"
+      },
+      {
+        "term": "推理 · inference",
+        "definition": "使用训练后的模型处理输入并产生结果的过程。"
+      },
+      {
+        "term": "上下文 · context",
+        "definition": "一次调用中提供给模型的指令、问题、对话与资料。"
+      },
+      {
+        "term": "词元 · token",
+        "definition": "模型处理文本等信息时使用的片段单位，未必等于一个词。"
+      },
+      {
+        "term": "检索 · retrieval",
+        "definition": "从外部资料中查找与任务相关的信息。"
+      },
+      {
+        "term": "智能体 · agent",
+        "definition": "在应用提供的环境中，能够根据中间结果选择后续步骤或工具的系统；具体用法有差异。"
+      }
+    ]
   },
-  "en":{
-    "title":"How AI produces an answer",
-    "dek":"Separate training, context, generation and tools to understand what supports a fluent answer.",
-    "scenario":"You ask an assistant when a library closes on Sunday. It quickly replies. The answer might rely on a supplied notice, a freshly retrieved page, or a plausible time generated without supporting evidence. The tone can sound equally confident in all three cases.",
-    "sections":[
-      {"heading":"Training changes a model; inference uses it","paragraphs":["Machine learning adjusts model parameters using data and an objective. Language-model development involves representations, prediction targets and optimization; post-training can further shape behavior such as following instructions. Parameters are numerical values, not a neatly indexed directory of approved answers.","Using the trained model to produce a result is inference. An ordinary response usually does not immediately update model parameters. Saving a conversation, maintaining product memory or later using data for training are separate mechanisms. This distinction helps explain why a model may miss a recent change."]},
-      {"heading":"Context supplies material for this request","paragraphs":["An application assembles instructions, the question, selected conversation and available documents into context. Text is represented as tokens, which may be words, word pieces or characters. A common autoregressive language model generates subsequent tokens step by step, producing the response we read.","Learned parameters and current context both affect output. Generation can support explanation, reasoning and writing. Fluency, however, does not establish factual verification. A large context capacity also does not guarantee that every relevant detail was supplied, understood or cited accurately."]},
-      {"heading":"Tools connect a model to information and actions","paragraphs":["An application may retrieve a library notice and include it in context. It may also let the model request a search or database query, execute that request and return the result. The answer then emerges from a model-plus-tools system. Freshness depends on the information actually obtained.","Proposing an email or file change does not mean it happened. Execution requires an application connected to suitable tools and permissions. A reliable assistant distinguishes suggestions, requested actions and confirmed outcomes, and keeps useful records when a step fails."]},
-      {"heading":"Judge the evidence, not the tone","paragraphs":["Suppose a valid notice says the relevant branch is closed on Sunday. A supported response explains that it is not open; inventing an exact closing time adds no evidence. Missing, outdated or conflicting notices call for further verification or an explicit statement of uncertainty.","A citation must be checked too: does the page exist, support the sentence, and concern the right branch and date? Models can generate nonexistent or irrelevant citations. Source checks, clear limitations and appropriate human judgment belong to the complete AI system."]}
+  "en": {
+    "title": "How AI produces an answer",
+    "dek": "Separate training, context, generation and tools to understand what supports a fluent answer.",
+    "scenario": "You ask an assistant when a library closes on Sunday. It quickly replies. The answer might rely on a supplied notice, a freshly retrieved page, or a plausible time generated without supporting evidence. The tone can sound equally confident in all three cases.",
+    "sections": [
+      {
+        "heading": "Rules, predictions and generation can cooperate",
+        "paragraphs": [
+          "An explicit rule can look up Sunday in a maintained opening schedule. A learned classifier can infer that a question is about opening hours from labeled examples. A generative model can compose an answer from the question and supplied material. These are different responsibilities, not a required three-step pipeline or three mutually exclusive kinds of AI: generative models are a machine-learning approach.",
+          "A rule is easy to inspect when the policy is clear, but someone must maintain the schedule and handle unsupported input. A classifier handles varying phrasing only to the extent its learned patterns generalize. Generation offers flexible wording while allowing unsupported statements. A useful system chooses and combines methods around the task rather than adding a large model to every operation."
+        ]
+      },
+      {
+        "heading": "Training changes a model; inference uses it",
+        "paragraphs": [
+          "Machine learning adjusts model parameters using data and an objective. Language-model development involves representations, prediction targets and optimization; post-training can further shape behavior such as following instructions. Parameters are numerical values, not a neatly indexed directory of approved answers.",
+          "Using the trained model to produce a result is inference. An ordinary response usually does not immediately update model parameters. Saving a conversation, maintaining product memory or later using data for training are separate mechanisms. This distinction helps explain why a model may miss a recent change."
+        ]
+      },
+      {
+        "heading": "Context supplies material for this request",
+        "paragraphs": [
+          "An application assembles instructions, the question, selected conversation and available documents into context. Text is represented as tokens, which may be words, word pieces or characters. A common autoregressive language model generates subsequent tokens step by step, producing the response we read.",
+          "Learned parameters and current context both affect output. Generation can support explanation, reasoning and writing. Fluency, however, does not establish factual verification. A large context capacity also does not guarantee that every relevant detail was supplied, understood or cited accurately.",
+          "A model can generate a plausible opening time even when no notice was supplied. Giving it a notice changes its available input; it does not prove it used the passage correctly. For a common next-token model, choosing a probable continuation concerns the learned text distribution, not a calibrated probability that a statement about this library is true. Detailed token and attention mechanisms belong to later units."
+        ]
+      },
+      {
+        "heading": "Tools connect a model to information and actions",
+        "paragraphs": [
+          "An application may retrieve a library notice and include it in context. It may also let the model request a search or database query, execute that request and return the result. The answer then emerges from a model-plus-tools system. Freshness depends on the information actually obtained.",
+          "Proposing an email or file change does not mean it happened. Execution requires an application connected to suitable tools and permissions. A reliable assistant distinguishes suggestions, requested actions and confirmed outcomes, and keeps useful records when a step fails.",
+          "Retrieval also needs a boundary: the right branch, effective date and caller's permitted material. A tool result is data to inspect, not authority to perform a new action. For example, reading a timetable and booking a room require different permissions. A timeout after a booking request can leave its outcome unknown; asking the model to try again is not, by itself, a duplicate-prevention design."
+        ]
+      },
+      {
+        "heading": "Judge the evidence, not the tone",
+        "paragraphs": [
+          "Suppose a valid notice says the relevant branch is closed on Sunday. A supported response explains that it is not open; inventing an exact closing time adds no evidence. Missing, outdated or conflicting notices call for further verification or an explicit statement of uncertainty.",
+          "A citation must be checked too: does the page exist, support the sentence, and concern the right branch and date? Models can generate nonexistent or irrelevant citations. Source checks, clear limitations and appropriate human judgment belong to the complete AI system."
+        ]
+      }
     ],
-    "diagram":{
-      "kind":"comparison",
-      "title":"The training path and the answering path",
-      "nodes":[{"label":"Training data","detail":"Examples for learning"},{"label":"Parameter learning","detail":"Optimize numerical values"},{"label":"Trained model","detail":"Parameters ready for use"},{"label":"Current context","detail":"Question, instructions, evidence"},{"label":"Inference","detail":"Model generates an output"},{"label":"Answer and checks","detail":"Verify support and outcomes"}],
-      "caption":"The first three nodes describe training. The last three describe one use: assemble context, call the trained model and inspect the answer. Ordinary inference usually does not retrain the model; retrieval and tools are additional application mechanisms.",
-      "alt":"Two three-step paths. Training moves from data through parameter learning to a trained model. Answering moves from context through inference to an answer with checks."
+    "diagram": {
+      "kind": "grid",
+      "title": "The training path and the answering path",
+      "nodes": [
+        {
+          "label": "Training data",
+          "detail": "Examples for learning"
+        },
+        {
+          "label": "Parameter learning",
+          "detail": "Optimize numerical values"
+        },
+        {
+          "label": "Trained model",
+          "detail": "Parameters ready for use"
+        },
+        {
+          "label": "Current context",
+          "detail": "Question, instructions, evidence"
+        },
+        {
+          "label": "Inference",
+          "detail": "Model generates an output"
+        },
+        {
+          "label": "Answer and checks",
+          "detail": "Verify support and outcomes"
+        }
+      ],
+      "caption": "Rule lookup, learned classification and generation are compatible roles. Training creates parameters; ordinary inference consumes parameters and context. The illustrated checked answer needs the correct current notice, not fluency alone.",
+      "alt": "Three assistant roles—explicit rule lookup, learned intent classification and generation—sit beside separate training/inference paths. A current Branch A notice enters retrieval and context, then candidate generation and support checking precede the stated answer. Missing evidence does not justify inventing a time."
     },
-    "walkthrough":[
-      {"title":"Supply evidence","text":"The application obtains a current notice for the correct branch: “Closed on Sunday.” It includes that notice as source material."},
-      {"title":"Generate the response","text":"The model uses the question and notice to say the branch does not open on Sunday and identifies its source. No closing time needs to be invented."},
-      {"title":"Check the scope","text":"The application verifies the link, branch and effective date. Without sufficient evidence, uncertainty remains rather than being replaced by fluent wording."}
+    "walkthrough": [
+      {
+        "title": "Supply evidence",
+        "text": "The application obtains a current notice for the correct branch: “Closed on Sunday.” It includes that notice as source material."
+      },
+      {
+        "title": "Generate the response",
+        "text": "The model uses the question and notice to say the branch does not open on Sunday and identifies its source. No closing time needs to be invented."
+      },
+      {
+        "title": "Check the scope",
+        "text": "The application verifies the link, branch and effective date. Without sufficient evidence, uncertainty remains rather than being replaced by fluent wording."
+      }
     ],
-    "misconceptions":[
-      {"claim":"Every chat message instantly trains the model.","correction":"Inference, conversation context, product memory and subsequent training are different mechanisms. Storage and use depend on the product."},
-      {"claim":"A confident answer with a citation must have been verified.","correction":"A generated citation may not exist or support the claim. Retrieval, retrieved evidence and source validity must be established separately."}
+    "misconceptions": [
+      {
+        "claim": "Every chat message instantly trains the model.",
+        "correction": "Inference, conversation context, product memory and subsequent training are different mechanisms. Storage and use depend on the product."
+      },
+      {
+        "claim": "A confident answer with a citation must have been verified.",
+        "correction": "A generated citation may not exist or support the claim. Retrieval, retrieved evidence and source validity must be established separately."
+      }
     ],
-    "industry":{"title":"From generating text to doing useful work","body":"Practical value depends on information sources, task quality, latency, costs and permissions. A polished support response based on the wrong policy may fail its purpose. Teams need explicit success criteria and a continuing account of failure types."},
-    "ai":{"title":"Frontier perspective: evaluate the complete task","body":"Anthropic's January 9, 2026 article on agent evaluations discusses how tasks, execution traces and graders affect conclusions. It is vendor engineering experience. A durable lesson is to examine goal completion, supporting evidence, authorized actions and confirmed outcomes, rather than treating one impressive demonstration as a capability assessment."},
-    "takeaways":["Training adjusts parameters; inference uses the model; context supplies current task material.","Model generation, external retrieval and tool execution are distinct steps.","Fluency cannot replace evidence, confirmed outcomes or permission checks."],
-    "glossary":[{"term":"Parameter","definition":"A numerical model value learned or adjusted during training."},{"term":"Inference","definition":"Using a trained model to process input and produce a result."},{"term":"Context","definition":"Instructions, questions, conversation and material supplied for a model call."},{"term":"Token","definition":"A unit into which a model represents text or other information; not necessarily a whole word."},{"term":"Retrieval","definition":"Finding relevant information in external material."},{"term":"Agent","definition":"A system that can select subsequent steps or tools using intermediate results in an application-provided environment; usage varies."}]
-  }
+    "industry": {
+      "title": "From generating text to doing useful work",
+      "body": "Practical value depends on information sources, task quality, latency, costs and permissions. A polished support response based on the wrong policy may fail its purpose. Teams need explicit success criteria and a continuing account of failure types."
+    },
+    "ai": {
+      "title": "Frontier perspective: evaluate the complete task",
+      "body": "Anthropic's January 9, 2026 article on agent evaluations discusses how tasks, execution traces and graders affect conclusions. It is vendor engineering experience. A durable lesson is to examine goal completion, supporting evidence, authorized actions and confirmed outcomes, rather than treating one impressive demonstration as a capability assessment."
+    },
+    "takeaways": [
+      "Training adjusts parameters; inference uses the model; context supplies current task material.",
+      "Model generation, external retrieval and tool execution are distinct steps.",
+      "Fluency cannot replace evidence, confirmed outcomes or permission checks."
+    ],
+    "glossary": [
+      {
+        "term": "Parameter",
+        "definition": "A numerical model value learned or adjusted during training."
+      },
+      {
+        "term": "Inference",
+        "definition": "Using a trained model to process input and produce a result."
+      },
+      {
+        "term": "Context",
+        "definition": "Instructions, questions, conversation and material supplied for a model call."
+      },
+      {
+        "term": "Token",
+        "definition": "A unit into which a model represents text or other information; not necessarily a whole word."
+      },
+      {
+        "term": "Retrieval",
+        "definition": "Finding relevant information in external material."
+      },
+      {
+        "term": "Agent",
+        "definition": "A system that can select subsequent steps or tools using intermediate results in an application-provided environment; usage varies."
+      }
+    ]
+  },
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-06-06",
+  "poster_revision": "0.3.1",
+  "season": 1,
+  "unit_id": "T09-L0",
+  "current_context_ids": [
+    "reliability-benchmark"
+  ]
 }

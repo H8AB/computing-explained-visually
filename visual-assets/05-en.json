@@ -2,8 +2,13 @@
   "lesson_id": "05",
   "language": "en",
   "path": "visual-assets/en/05.png",
-  "prompt_path": "visual-assets/prompts/05-en.txt",
+  "prompt_path": "visual-assets/prompts/05-en-depth-2026-12-06.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Visually reviewed: A→U+0041→41; 中→U+4E2D→E4 B8 AD; four byte tiles; 32 bits; eight cells show 01000001; token/code-point/byte distinction stated."
+  "review_notes": "Revised to cover code-point/UTF-8 mapping, explicit hexadecimal 0x41, Boolean conditions, reversible run lengths and irreversible rounding. Verified A中=41 E4 B8 AD,4bytes/32bits,1AND0=0,1OR0=1,NOT0=1,(0,8)(1,8),[40,41]→[40,40]. Inspected corrected final.",
+  "depth_reviewed_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "previous_prompt_path": "visual-assets/prompts/05-en.txt",
+  "depth_correction_prompt_path": "visual-assets/prompts/05-en-depth-correction-2026-12-06.txt",
+  "revised_at": "2026-12-06"
 }

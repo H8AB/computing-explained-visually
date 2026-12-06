@@ -13,21 +13,21 @@
       "title": "SQLite: Transactional behavior",
       "url": "https://www.sqlite.org/transactional.html",
       "supports": "Transactions group related changes so that they complete together or do not take effect.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s2",
       "title": "SQLite: Foreign key support",
       "url": "https://www.sqlite.org/foreignkeys.html",
       "supports": "Foreign keys enforce relationships between records; enforcement must be enabled when required by the SQLite configuration.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s3",
       "title": "SQLite: Isolation",
       "url": "https://www.sqlite.org/isolation.html",
       "supports": "Visibility of concurrent changes depends on database isolation behavior and configuration.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -53,7 +53,8 @@
         "heading": "下单是一组相关变化",
         "paragraphs": [
           "假设只剩一件商品，两位顾客几乎同时购买。若两个操作都先读到“库存为一”，然后各自写入一个订单，系统可能卖出两件。单独看每一行都像正确，放在一起却违反了库存规则。",
-          "事务把需要一起成功的数据库变化组织起来，例如创建订单、写明细、扣库存。系统还必须选择合适的隔离方式，并通过条件更新或锁等机制保护业务规则。数据库提供能力，正确使用这些能力才形成可靠的下单过程。"
+          "事务把需要一起成功的数据库变化组织起来，例如创建订单、写明细、扣库存。系统还必须选择合适的隔离方式，并通过条件更新或锁等机制保护业务规则。数据库提供能力，正确使用这些能力才形成可靠的下单过程。",
+          "一个具体保护办法是：在创建订单的同一事务里，仅当当前库存不少于所购数量时才扣减。初始库存为一，第一笔成功扣减后变成零，第二笔就不再满足条件，不能继续创建成功订单。程序还要检查这次受条件保护的修改是否真的发生；先读出一、过一会儿再写零，并不能守住并发规则。这里给出的是事务机制轨迹，不是完整可运行的结账实现。"
         ]
       },
       {
@@ -62,6 +63,13 @@
           "如果订单保存到一半时断电，结果不应随意停在一个无法解释的中间状态。事务处理和持久化机制帮助数据库应对这类故障；备份则用于设备丢失、误删等更大的恢复需求，两者不能互相替代。",
           "随着业务增长，查询、权限、变更记录和数据质量会成为日常工作。数据库并不会自动理解退货、折扣或税费的含义；这些含义仍需要人把规则讲清楚，再让程序和数据库共同执行。",
           "报表也需要明确口径。一个订单有三条明细，按行计数得到三，按订单编号计数得到一；退货是否扣减收入、成交金额是否包含运费，都不是数据库可以替业务决定的。关系设计帮助连接记录，清楚的指标定义才让统计有共同含义。"
+        ]
+      },
+      {
+        "heading": "先确定事务究竟覆盖哪些变化",
+        "paragraphs": [
+          "数据库事务只能覆盖由相应数据库管理的变化。已经发出的邮件、另一个支付服务已经完成的扣款，不会因为本地回滚就自动撤销；它们需要额外的协调与恢复设计。同样，持久提交不是应对误删和设备丢失的万能备份。恢复检查应证明选定的备份确实可以还原所需记录，而不只是看到一个备份文件。",
+          "小店可以用嵌入式数据库降低部署负担，多应用共享访问时则可能需要专门的服务端。两种选择都要管理结构变更、权限和运行维护。采用数据库的理由是要共同守住哪些规则、承受哪些故障，而不是以为数据进入特殊文件就自动成为事实。"
         ]
       }
     ],
@@ -176,7 +184,8 @@
         "heading": "A purchase changes several things together",
         "paragraphs": [
           "Imagine one item remains and two shoppers buy it almost simultaneously. Both operations might read a stock count of one and create separate orders. Each row can look reasonable while the combined result violates the stock rule.",
-          "A transaction groups related database changes, such as creating an order, adding its lines, and reducing stock. Appropriate isolation and mechanisms such as a conditional update or locking protect the rule during concurrent access. A database supplies capabilities; the application must use them correctly."
+          "A transaction groups related database changes, such as creating an order, adding its lines, and reducing stock. Appropriate isolation and mechanisms such as a conditional update or locking protect the rule during concurrent access. A database supplies capabilities; the application must use them correctly.",
+          "A concrete protection is to decrease stock only when the current stock is at least the requested quantity, inside the same transaction that creates the order. Starting from one item, the first successful decrease changes one to zero. A second purchase then fails that condition and must not create a successful order. The program checks whether the guarded change actually happened; merely reading one earlier and later writing zero would not protect the rule. This is a conceptual transaction trace, not a runnable checkout implementation."
         ]
       },
       {
@@ -185,6 +194,13 @@
           "If power fails halfway through a purchase, the database should not leave an arbitrary partial transaction. Transaction and persistence mechanisms address this problem. Backups address other recovery needs, such as a lost device or accidental deletion; they serve a different purpose.",
           "As a shop grows, queries, permissions, change history, and data quality become everyday concerns. A database does not invent the meaning of a refund or discount. People define those rules, then software and database mechanisms put them into effect.",
           "A report also needs a clear definition. An order with three lines produces three rows but represents one purchase. Counting lines and counting distinct orders answer different questions. Whether refunds reduce reported revenue, or whether a total includes shipping, must be specified as well. A relational model helps connect the right records; it does not decide which business question a chart should answer. This is why a perfectly executed query can still produce a misleading report."
+        ]
+      },
+      {
+        "heading": "Choose the boundary of a transaction",
+        "paragraphs": [
+          "A database transaction covers the changes managed by that database. It cannot automatically undo an email already sent or a card payment completed by another service. Those effects need their own coordination and recovery design. Likewise, a durable commit is not a backup against every mistaken deletion or a lost device. A restoration check needs to show that the chosen backup can actually reconstruct the intended records.",
+          "For a small shop, an embedded database may keep deployment simple; a shared server may instead be needed when many applications require managed access. Either choice introduces schema changes, permissions and operational work. The reason to adopt a database is the set of shared rules and recovery needs, rather than a belief that rows stored in a special file become intrinsically true."
         ]
       }
     ],
@@ -275,5 +291,14 @@
         "definition": "Rules and mechanisms controlling when concurrent operations see each other's changes."
       }
     ]
-  }
+  },
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-06-06",
+  "season": 1,
+  "unit_id": "T07-L0",
+  "current_context_ids": [
+    "conversational-data"
+  ]
 }

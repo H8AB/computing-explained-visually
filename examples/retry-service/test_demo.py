@@ -1,9 +1,19 @@
 from http.client import RemoteDisconnected
 import unittest
+import socket
 from demo import running_service, submit
 
 
 class RetryServiceChecks(unittest.TestCase):
+    def test_real_timeout_does_not_imply_uncommitted_order(self):
+        with running_service('timeout') as server:
+            with self.assertRaises((TimeoutError, socket.timeout)):
+                submit(server, timeout=0.03)
+            self.assertTrue(server.first_commit.wait(timeout=1))
+            self.assertEqual(submit(server), (200, {'order_id': 'order-1'}))
+            self.assertEqual(len(server.orders), 1)
+            self.assertIn('response delayed after commit', server.events)
+
     def test_committed_order_survives_lost_response_without_duplicate(self):
         with running_service() as server:
             with self.assertRaises((RemoteDisconnected, ConnectionResetError)): submit(server)

@@ -1,0 +1,165 @@
+{
+  "season": 1,
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-01-06",
+  "notes": [
+    {
+      "id": "api-verification",
+      "published": "2026-11-25",
+      "source": "Anthropic · vendor engineering report",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "lesson_ids": [
+        "02",
+        "03",
+        "06",
+        "08",
+        "11",
+        "12"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Software systems",
+        "title": "AI-written code still needs a trustworthy verification signal",
+        "body": "Anthropic describes migrating its Messages API to Rust and checking behavior against its existing production system. This is a report of one engineering organization, not a general guarantee about either language or AI-written code.",
+        "implication": "An algorithm, program and execution environment must agree on observable behavior. Follow state, errors and acknowledgements across the whole path; a generated implementation still needs independent checks.",
+        "limit": "Vendor-reported experience; no performance numbers or universal language comparison are inferred."
+      },
+      "zh": {
+        "category": "软件系统",
+        "title": "AI 写出代码之后，仍要知道怎样验证",
+        "body": "Anthropic 介绍了把 Messages API 迁移到 Rust，并与原有生产系统对照验证行为的过程。这是一家组织的工程经验，不代表某种语言或 AI 生成代码的普遍保证。",
+        "implication": "算法、程序与运行环境需要就可观察行为达成一致；沿完整链路跟踪状态、错误和确认，生成代码仍须独立验证。",
+        "limit": "厂商工程报告；不据此推断通用性能或语言优劣。"
+      }
+    },
+    {
+      "id": "work-and-skills",
+      "published": "2026-12-01",
+      "source": "OECD · employer and worker survey evidence",
+      "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+      "lesson_ids": [
+        "01",
+        "03",
+        "12"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Society and work",
+        "title": "Understand changing tasks before making job predictions",
+        "body": "OECD’s December brief reports employer and worker survey evidence on AI and employment. It does not find broad AI-driven displacement in that survey while identifying emerging risks and differences between groups.",
+        "implication": "Trace who performs a task, who pays, and who bears an error before predicting which jobs change. The course separates faster code production from a complete, maintainable work process.",
+        "limit": "Survey evidence has population, period and self-report limits; it is not a global employment forecast."
+      },
+      "zh": {
+        "category": "社会与工作",
+        "title": "先理解任务怎样变化，再讨论岗位判断",
+        "body": "OECD 的 12 月简报报告了雇主和劳动者调查中的 AI 与就业情况：调查未显示普遍的 AI 驱动岗位替代，同时提示了一些新风险和群体差异。",
+        "implication": "先区分谁执行任务、谁付费、谁承担错误，再判断工作如何变化；代码生成更快不等于完整流程已经可靠可维护。",
+        "limit": "调查具有样本、时间范围和自报信息的限制，不是全球就业预测。"
+      }
+    },
+    {
+      "id": "reliability-benchmark",
+      "published": "2026-11-24",
+      "source": "Google DeepMind · first-party research announcement",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+      "lesson_ids": [
+        "04"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Evaluation",
+        "title": "Solving once and being reliable are different questions",
+        "body": "Google DeepMind introduced Humanity’s First Exam to study consistent performance on elementary tasks and variations. A benchmark samples particular tasks; it does not establish reliability in every environment.",
+        "implication": "Rules, learned prediction and generation have different failure modes. Evaluate repeated tasks and variations with stated evidence, rather than treating a confident answer as verified fact.",
+        "limit": "First-party benchmark announcement; no model ranking or universal success rate is asserted."
+      },
+      "zh": {
+        "category": "评测",
+        "title": "做对一次与稳定做对，是不同的问题",
+        "body": "Google DeepMind 推出 Humanity’s First Exam，考察基础任务及其变体上的一致表现。基准只抽样一部分任务，不能证明模型在所有环境中都可靠。",
+        "implication": "规则、学习预测与生成具有不同失败方式；应在明确证据和条件下考察重复任务及其变体，不能把自信回答当作已核实事实。",
+        "limit": "研究方的基准发布，不据此给出模型排名或普遍成功率。"
+      }
+    },
+    {
+      "id": "memory-hierarchy",
+      "published": "2026-11-05",
+      "source": "NVIDIA · vendor technical report",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "lesson_ids": [
+        "05",
+        "07"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Hardware and AI infrastructure",
+        "title": "AI makes the memory hierarchy a visible design problem",
+        "body": "NVIDIA describes coordinating GPU memory, CPU memory, storage and serving software to reuse model context. This is a vendor account of its own architecture and workloads.",
+        "implication": "Encoding determines what bytes mean and can affect their size and approximation error. Working capacity, reuse, data transfer, latency and throughput are different design questions; peak compute alone cannot settle them.",
+        "limit": "No advertised speedup, benchmark ranking or claim that storage replaces GPU memory is adopted. A server example does not establish phone performance."
+      },
+      "zh": {
+        "category": "硬件与 AI 基础设施",
+        "title": "AI 让存储层次成为看得见的设计问题",
+        "body": "NVIDIA 介绍了协调 GPU 内存、CPU 内存、存储及服务软件来复用模型上下文的设计。这是厂商对自身架构和工作负载的说明。",
+        "implication": "编码决定字节的含义，也可能影响大小和近似误差；工作容量、复用、数据搬运、延迟与吞吐是不同设计问题，峰值算力不能单独决定结果。",
+        "limit": "不采用宣传中的加速比或排名，也不把存储层描述为 GPU 内存的等价替代；服务器案例不能证明手机表现。"
+      }
+    },
+    {
+      "id": "conversational-data",
+      "published": "2026-12-02",
+      "source": "Google Cloud · product announcement",
+      "url": "https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud",
+      "lesson_ids": [
+        "09"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Data and AI",
+        "title": "Natural-language access does not remove data semantics",
+        "body": "Google Cloud announced expanded conversational analytics for Bigtable and Firestore. The announcement describes a product direction; these non-relational services are not the SQLite relational model shown in the course.",
+        "implication": "Natural-language querying still depends on identifiers, constraints, historical prices and transaction boundaries. A fluent answer does not validate the records or the meaning of an aggregate.",
+        "limit": "Vendor announcement, not independent accuracy evidence; database models and product availability differ."
+      },
+      "zh": {
+        "category": "数据与 AI",
+        "title": "可以用自然语言提问，仍要理解数据含义",
+        "body": "Google Cloud 宣布把对话式分析扩展到 Bigtable 与 Firestore。这说明一种产品发展方向；这两类非关系服务不等同于课程中的 SQLite 关系模型。",
+        "implication": "自然语言查询仍依赖标识符、约束、历史价格与事务边界；回答流畅并不证明记录正确或汇总含义正确。",
+        "limit": "厂商产品发布，不是独立准确率证据；数据库模型与产品可用范围不同。"
+      }
+    },
+    {
+      "id": "agent-security",
+      "published": "2026-05-18",
+      "source": "NIST · consultation-response synthesis",
+      "url": "https://www.nist.gov/publications/summary-analysis-responses-request-information-regarding-security-considerations-ai",
+      "lesson_ids": [
+        "10"
+      ],
+      "verified_at": "2026-12-06",
+      "review_due_at": "2027-01-06",
+      "en": {
+        "category": "Trust and deployment",
+        "title": "Agent security extends familiar system boundaries",
+        "body": "NIST’s synthesis of responses on AI-agent security says established cybersecurity principles remain relevant but need adaptation when model outputs can drive software actions. It summarizes stakeholder responses rather than certifying any product.",
+        "implication": "Identify assets, adversaries, entry points and authority boundaries before adding controls. Security and privacy have distinct goals; a model instruction cannot itself grant or enforce permission.",
+        "limit": "Consultation synthesis; not a guarantee that a control eliminates every attack."
+      },
+      "zh": {
+        "category": "信任与部署",
+        "title": "智能体安全延伸了熟悉的系统边界",
+        "body": "NIST 对 AI 智能体安全征询意见的汇总指出，传统网络安全原则仍然适用，但模型输出能够驱动软件行动时需要适配。它汇总的是相关方意见，不是在认证某个产品。",
+        "implication": "先识别资产、攻击者、入口与权限边界，再选择控制；安全和隐私目标不同，模型指令本身不能授予或强制执行权限。",
+        "limit": "征询意见汇总，不能证明某项控制能消除所有攻击。"
+      }
+    }
+  ]
+}

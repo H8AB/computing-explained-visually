@@ -1,0 +1,233 @@
+{
+  "review_id": "depth-2026-12-06",
+  "lessons": [
+    {
+      "lesson_id": "01",
+      "unit_id": "T12-L0",
+      "findings": [
+        "The original panorama named infrastructure roles but did not develop value/payment/responsibility flows or distinguish product lookup from inventory reservation.",
+        "The short walkthrough did not explain how valid returned data can still fail at rendering."
+      ],
+      "changes": [
+        "Added B001 request/record/response/render trace with a fictional49.99USD value.",
+        "Added cache freshness versus authoritative inventory, lookup versus checkout commitments, outsourcing costs/responsibilities, failure observations and graceful degradation when recommendations fail."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both original posters already show request/response, application/data roles and physical infrastructure at the appropriate L0 scale. Causal business boundaries now accompany that overview rather than overloading it.",
+      "worked_trace": "B001→service lookup→price/availability response→client rendering; visible photo does not establish fresh inventory.",
+      "assumptions_and_tradeoffs": [
+        "Architecture is a responsibility map, not a required microservice deployment.",
+        "Reading stock does not reserve an item; caches may be stale.",
+        "Outsourcing reduces operated scope while adding cost and dependencies."
+      ],
+      "sources_verified": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+        "https://csrc.nist.gov/pubs/sp/800/145/final",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    },
+    {
+      "lesson_id": "02",
+      "unit_id": "T01-L0",
+      "findings": [
+        "The basic subtotal trace lacked a fully specified incorrect-rule comparison and explicit unit contract.",
+        "A state relationship was named without developing stage-specific scope or why one successful trace is insufficient."
+      ],
+      "changes": [
+        "Added incompatible-unit rejection and selected-model limitations.",
+        "Compared one final discount (23→21) with an incorrect repeated discount (19).",
+        "Developed item-position/prefix-sum state and exact20/19 threshold examples; distinguished correct model output from real checkout sufficiency."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters already show0→12→20→23, one discount,21 output and excluded fees. Expanded counterexamples deepen the original single mechanism without changing its numeric contract.",
+      "worked_trace": "[12,8,3] accumulates23; one qualifying discount gives21. Repeated intermediate discount can give19.",
+      "assumptions_and_tradeoffs": [
+        "Whole-number amounts share units; tax/delivery/refunds/currency conversion are excluded.",
+        "Prefix-sum relationship applies before discounting.",
+        "One trace does not prove behavior on every input."
+      ],
+      "sources_verified": [
+        "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/e921a690079369751bcce3e34da6c6ee_MIT6_0001F16_Lec1.pdf",
+        "https://docs.python.org/3/tutorial/introduction.html"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    },
+    {
+      "lesson_id": "03",
+      "unit_id": "T02-L0",
+      "findings": [
+        "Algorithm, language-specific program and runtime services were not explicitly separated.",
+        "Happy-path copies and logging did not adequately explain partial failure, retry or the race between checking and creating a target.",
+        "The prose mentioned extra image extensions beyond the deliberately limited main poster rule."
+      ],
+      "changes": [
+        "Added algorithm/program/runtime distinctions and ordering dependencies.",
+        "Added bounded scope, stale filename checks, partial-run reporting and retry/undo limitations.",
+        "Aligned both languages to jpg/pdf/other and explained preservation-versus-storage tradeoff."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both main posters already express explicit specification, copy-not-move, three traced files, unknown-type review and no-overwrite intent. They are retained as behavioral designs, with implementation boundaries made explicit.",
+      "worked_trace": "beach.JPG→Pictures,notes.pdf→Documents,data.csv→Review; unreadable notes.pdf means two successes plus one failure,not all done.",
+      "assumptions_and_tradeoffs": [
+        "Ordinary listed files only; nested directories/symlinks/live cloud changes not claimed implemented.",
+        "A log is not an automatic undo mechanism.",
+        "Original preservation consumes extra storage."
+      ],
+      "sources_verified": [
+        "https://web.stanford.edu/class/cs106a/syllabus",
+        "https://docs.python.org/3/tutorial/controlflow.html",
+        "https://docs.python.org/3/tutorial/interpreter.html"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    },
+    {
+      "lesson_id": "04",
+      "unit_id": "T09-L0",
+      "findings": [
+        "The original unit underdeveloped explicit rules versus learned prediction versus generation.",
+        "The old English answering banner could imply that using context automatically produces a supported answer.",
+        "Tool requests, permission and uncertain action outcomes needed a causal comparison."
+      ],
+      "changes": [
+        "Added compatible-role comparison and method-selection tradeoffs.",
+        "Added next-token plausibility versus factual probability, retrieval scope, tool authorization and timeout/duplicate caveats.",
+        "Replaced both GPT posters with three-role comparison, separate training/inference and checked evidence workflow. Corrected a draft arrow so final support follows verification and removed an overbroad prohibition on later training."
+      ],
+      "poster_decision": "revised",
+      "poster_reason": "Four new/revised image-generation passes cover the two final language posters plus targeted corrections. The finals show the omitted original knowledge and avoid conflating context with proof.",
+      "worked_trace": "Rule lookup says Sundayclosed; a learned intent classifier predicts opening-hours topic; a generative model drafts from current BranchA notice; a separate support check precedes the supported answer.",
+      "assumptions_and_tradeoffs": [
+        "Generation is a machine-learning approach,not a mutually exclusive category.",
+        "Reading a notice is not itself weight training; memory/storage/later training are separate.",
+        "Citations and retrieval do not guarantee truth or grant tool authority."
+      ],
+      "sources_verified": [
+        "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+        "https://developers.google.com/machine-learning/crash-course/llm",
+        "https://cs336.stanford.edu/",
+        "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    },
+    {
+      "lesson_id": "05",
+      "unit_id": "T01-L1",
+      "findings": [
+        "The original main image concentrated onUTF-8 and omitted original-plan Boolean logic,sets/functions and concrete compression mechanisms.",
+        "The prose defined compression but did not show reversible and irreversible mappings or an explicit binary place-value calculation."
+      ],
+      "changes": [
+        "Added101₂=5,0x41=65=01000001 and unsigned-width interpretation.",
+        "Added set-versus-sequence,function mapping and Boolean AND/OR/NOT examples.",
+        "Added reversible (0,8),(1,8) run records and irreversible[40,41]→[40,40] rounding with format-overhead limits.",
+        "Replaced both GPT posters with representation/logic/compression panels; corrected explicit hexadecimal notation and visually grouped8+8bit runs."
+      ],
+      "poster_decision": "revised",
+      "poster_reason": "The final bilingual posters now teach the whole original L1 scope through three concrete linked examples. No measured compression ratio or full authorization system is implied.",
+      "worked_trace": "A中→41E4B8AD→4bytes/32bits;1AND0=0;run records restore8zeroes+8ones;rounding merges two inputs.",
+      "assumptions_and_tradeoffs": [
+        "A function is not necessarily reversible.",
+        "Lossless formats cannot restore details lost before encoding and do not always reduce file size.",
+        "Encoding differs from encryption; tokens,characters,code points and bytes are distinct."
+      ],
+      "sources_verified": [
+        "https://www.unicode.org/faq/utf_bom.html",
+        "https://www.rfc-editor.org/rfc/rfc3629.html",
+        "https://www.w3.org/TR/png-3/",
+        "https://huggingface.co/docs/transformers/main/tokenizer_summary",
+        "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    },
+    {
+      "lesson_id": "06",
+      "unit_id": "T02-L1",
+      "findings": [
+        "Input/output and exception concepts in the original unit were barely developed.",
+        "The exact delivery boundary was mentioned without showing the policy-induced discontinuity."
+      ],
+      "changes": [
+        "Added parsing versus valid syntax,TypeError/ValueError and exception interruption/handling.",
+        "Separated printing,returning,saving an order and charging a customer.",
+        "Compared2999+500=3499 against3000+0=3000 and identified excluded empty/negative-input policies."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters correctly trace the five building blocks and the actual[1200,800] worked path. The other threshold branch is visually secondary because this is one input trace; the supplement now explains its boundary behavior and errors.",
+      "worked_trace": "subtotal0→1200→2000;shipping_for(2000) returns500;total2500. Threshold comparison2999→3499 versus3000→3000.",
+      "assumptions_and_tradeoffs": [
+        "Teaching integer minor units are nonnegative and do not specify a real currency.",
+        "A return value is not external persistence or a payment.",
+        "Invalid input must not silently become zero."
+      ],
+      "sources_verified": [
+        "https://docs.python.org/3/tutorial/introduction.html",
+        "https://docs.python.org/3/tutorial/controlflow.html",
+        "https://docs.python.org/3/library/stdtypes.html",
+        "https://docs.python.org/3/tutorial/errors.html"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    },
+    {
+      "lesson_id": "07",
+      "unit_id": "T04-L0",
+      "findings": [
+        "Latency and throughput were defined without a numerical process and measurement boundary.",
+        "Capacity/bandwidth and power/energy distinctions needed explicit causal treatment."
+      ],
+      "changes": [
+        "Added milestones fromtap to useful full image and cold/warm/sustained measurement controls.",
+        "Added memory capacity versus transfer bandwidth and platform-dependent pressure behavior.",
+        "Added serial300ms→275ms speedup counterexample and100photos/10s throughput computation.",
+        "Added power-versus-total-energy and evidence-based bottleneck diagnosis."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters already connect storage/cloud,RAM/cache,CPU/GPU,display,power and cooling,with counterexamples toGHz and storage-only explanations. Numerical bottleneck analysis belongs alongside the visual L0 map.",
+      "worked_trace": "Serial200ms data wait+50ms processing+50ms display=300ms;halving processing gives275ms.100photos/10s=10photos/s does not determine individual latency.",
+      "assumptions_and_tradeoffs": [
+        "Serial stages are assumed for the sum;overlap changes analysis.",
+        "Same input/software/output quality and cache state matter.",
+        "Temperature is a symptom,not a complete diagnosis or a device ranking."
+      ],
+      "sources_verified": [
+        "https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html",
+        "https://developer.android.com/topic/performance/memory-overview",
+        "https://support.apple.com/en-us/118431",
+        "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    },
+    {
+      "lesson_id": "08",
+      "unit_id": "T06-L0",
+      "findings": [
+        "The network icons hid provider interconnection/routing responsibilities.",
+        "Platform push,message-versus-packet units and application retry semantics were not sufficiently developed.",
+        "The toy walkthrough assigned m42 at the service,leaving a lost-initial-receipt retry gap."
+      ],
+      "changes": [
+        "Added access networks/providers/routers and logical-versus-physical path distinctions.",
+        "Added byte-stream versus application-message boundaries and platform push as a separate optional mechanism.",
+        "Closed the retry chain by attaching stable m42 at the sender before first submission and retaining the accepted result at the service.",
+        "Added retention/restart/key trust limits and a specific caption explaining omitted acknowledgments and read-receipt scope."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both original posters clearly distinguish ciphertext relay,sent/device-delivered/read stages and the read-receipt return path. Updated captions restrict conditional enablement to the depicted read receipt and explain the intentionally omitted routing/push details.",
+      "worked_trace": "Sender attaches m42→service accepts while recipientoffline→recipient obtains pendingciphertext→appropriate receipt returns;lost first acceptance does not change retry ID.",
+      "assumptions_and_tradeoffs": [
+        "Signal status meanings are a dated specific product example.",
+        "FCM illustrates platform push,not Signal internals or a universal vendor path.",
+        "Stable IDs need retained state,durability and a retention policy;read does not prove understanding."
+      ],
+      "sources_verified": [
+        "https://www.rfc-editor.org/rfc/rfc9293.html",
+        "https://signal.org/legal/",
+        "https://support.signal.org/hc/en-us/articles/360007320751-How-do-I-know-if-my-message-was-delivered-or-read",
+        "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+        "https://firebase.google.com/docs/cloud-messaging/fcm-architecture"
+      ],
+      "limits": "AI-assisted technical and bilingual review. Both language posters inspected. No independent human expert review,learner study,production performance measurement or full security certification is claimed."
+    }
+  ]
+}

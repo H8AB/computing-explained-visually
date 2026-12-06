@@ -78,6 +78,11 @@ word count or a long glossary with sufficient explanation.
 后续各期以分层解释降低门槛，不删掉决定结论的条件、机制、例外与取舍。
 需要读者补齐的前置知识应明确链接；不把一个生活比喻当作完整技术解释。
 
+The user subsequently requested that this depth standard also be applied
+retroactively to seasons 01 and 02. The v0.3.1 revision reviews all 24 lessons,
+records gaps and changes, and improves explanations, affected GPT posters and
+complete examples while retaining the original units, URLs and bilingual format.
+
 ## Publication and review / 发布与审校
 
 Keep original prompts, selected images, review notes and exact example outputs.

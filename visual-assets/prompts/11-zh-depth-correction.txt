@@ -1,0 +1,10 @@
+Edit the supplied Chinese educational poster with these precise mechanism corrections, preserving all other accurate content, colors and 1024x1536 layout.
+1. Upper notebook Python must match the local result name in the drawing. Exact valid code:
+def double(x):
+    result = x * 2
+    return result
+price = 7
+answer = double(price)
+Replace the redundant one-line code badge below with Chinese label “局部名称：x、result”.
+2. The recursion return column currently says 向上返回 but has downward arrows. Correct its spatial order and arrows: bottom value1 at the fact(1) frame level; arrow UP to middle2 at fact(2); arrow UP to top6 at fact(3). Label “返回过程（向上返回）”. Preserve call-down fact3→fact2→fact1 and final fact(3)=6.
+3. Bottom mutable-list panel must show ONE shared list object, not two distinct [7] boxes. Place caller name items and local name xs on either side, both arrows pointing to ONE central illustrated [7] list. Label “同一个列表对象”. Operation “xs.append(14)” changes that same object's later state to [7,14], with a time/update arrow; do not show a copied list. Retain “隐式返回 None；共享列表已改变” and “局部名称不同，不等于对象相互隔离。” All labels legible.

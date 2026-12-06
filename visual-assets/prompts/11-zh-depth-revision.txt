@@ -1,0 +1,9 @@
+Use case: scientific-educational infographic edit. Upgrade the supplied teaching poster at 1024x1536. Preserve the clear navy/blue/teal/gold illustrated course style, readable text, and a small learner/desk illustration, but redistribute space into THREE substantive visual mechanism panels. Do not create a text-only article or decorative boxes of terms. Draw named objects, call frames, stack-like pending work, and directional process arrows. Do not render a physical RAM layout. Keep the existing correct double example but make it occupy only the top 40%; use the rest for recursion and a mutable-state counterexample. Use the exact arithmetic and labels below. No fabricated performance figures. Opaque background. No clipped text.
+Correct Simplified Chinese text with code identifiers unchanged:
+Title: "看清调用、状态与返回"
+Subtitle: "局部名称分开；引用的对象可能共享。"
+Panel1 "一次普通调用": code "def double(x): return x * 2", "price = 7", "answer = double(price)". Caller "调用方" price→7 and "局部环境" x→7,result14. Call箭头指向local，return14返回调用方answer→14. Result "print(price, answer) → 7 14". Caption "返回 14，不会重新绑定 price。"
+Panel2 "递归：未完成的调用保留现场": tinydefinition "fact(n): n <= 1 时为 1，否则 n * fact(n-1)" and label "教学范围：非负整数". Nested pendingframes "fact(3)：等待 3 × fact(2)"；"fact(2)：等待 2 × fact(1)"；"fact(1)：返回 1"。向下调用3→2→1，与之区分的向上返回 "1 → 2 → 6"。Final "fact(3) = 6". Caption "每次调用保留自己的 n 与返回位置；基本情形停止递归。" Do not imply fact3 directlyreturns1. Illustrated stack of work cards.
+Panel3 "共享可变对象，会改变结论": 调用方"items"和局部名称"xs"都指向同一个列表对象"[7]"。Call "add_item(items)"，operation "xs.append(14)"；同一列表变为"[7, 14]"。Result "隐式返回 None；共享列表已改变"。Caption "局部名称不同，不等于对象相互隔离。"
+Footer: "CPython 通常先编译为字节码，再执行；具体实现可能不同。"
+Tiny scope note: "概念执行轨迹 · 递归深度与错误仍需设定边界。"

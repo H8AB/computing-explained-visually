@@ -2,8 +2,13 @@
   "lesson_id": "05",
   "language": "zh",
   "path": "visual-assets/zh/05.png",
-  "prompt_path": "visual-assets/prompts/05-zh.txt",
+  "prompt_path": "visual-assets/prompts/05-zh-depth-2026-12-06.txt",
   "mode": "built-in image_gen",
   "generated_at": "2026-12-06",
-  "review_notes": "Visually reviewed Chinese localization: U+0041→41, U+4E2D→E4 B8 AD, exactly four byte tiles,32bits, eight binary cells01000001; Unicode/UTF-8 remain standard terms; character/code-point/byte/token caveat and header scope preserved."
+  "review_notes": "Revised to cover code-point/UTF-8 mapping, explicit hexadecimal 0x41, Boolean conditions, reversible run lengths and irreversible rounding. Verified A中=41 E4 B8 AD,4bytes/32bits,1AND0=0,1OR0=1,NOT0=1,(0,8)(1,8),[40,41]→[40,40]. Inspected corrected final.",
+  "depth_reviewed_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "previous_prompt_path": "visual-assets/prompts/05-zh.txt",
+  "depth_correction_prompt_path": "visual-assets/prompts/05-zh-depth-correction-2026-12-06.txt",
+  "revised_at": "2026-12-06"
 }

@@ -1,0 +1,304 @@
+{
+  "review_id": "depth-2026-12-06",
+  "lessons": [
+    {
+      "findings": [
+        "The former text named transactions but did not trace the guarded stock change that prevents a last-item race.",
+        "The transaction and recovery boundary could be mistaken for automatic rollback of payment/email or a complete backup strategy."
+      ],
+      "changes": [
+        "Added a stock>=quantity, affected-change and one-to-zero/two-buyers trace.",
+        "Added external-side-effect, commit-versus-backup, restore-test and deployment tradeoffs."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters already show four linked facts, historical49.99 versus current59.99, one remaining item, protected commit/rollback and losing buyer. These are substantive L0 mechanisms; text now develops their preconditions.",
+      "worked_trace": "Stock1 → first guarded decrease0 and order succeeds; competing purchase fails current stock condition and cannot create success. O15 retains agreed49.99 while currentP01 is59.99.",
+      "assumptions_and_tradeoffs": [
+        "The guarded change and order write share an appropriately protected database transaction.",
+        "External payment/email requires separate coordination.",
+        "An embedded database reduces deployment work; shared access and operations requirements may justify a server."
+      ],
+      "lesson_id": "09",
+      "unit_id": "T07-L0",
+      "sources_verified": [
+        "https://www.sqlite.org/transactional.html",
+        "https://www.sqlite.org/foreignkeys.html",
+        "https://www.sqlite.org/isolation.html"
+      ],
+      "before": {
+        "en_words": 398,
+        "zh_han_characters": 724
+      },
+      "after": {
+        "en_words": 612,
+        "zh_han_characters": 1087
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements.",
+      "reviewed_at": "2026-12-06"
+    },
+    {
+      "findings": [
+        "The original lesson emphasized authentication/authorization but did not develop original-plan assets, possible attackers, attack surface or security/privacy distinction."
+      ],
+      "changes": [
+        "Added an explicit four-element threat model and non-stranger attacker example.",
+        "Added authorized-but-excessive collection as a privacy counterexample, with data-minimization and purpose boundaries.",
+        "Revised both core posters with threat-model entities and privacy comparison; retained precise TLS/identity/order authorization."
+      ],
+      "poster_decision": "revised",
+      "poster_reason": "The missing threat model and privacy distinction belong in the main learning graphic, not only a glossary. The new panel names all four elements and compares permitted task fields with unnecessary full export.",
+      "worked_trace": "AuthenticatedC1/ShopA can readO15/ShopA but changing the resource toO16/ShopB is denied. Authorized export may still include unnecessary personal data.",
+      "assumptions_and_tradeoffs": [
+        "Identity is obtained from a trusted session; resource ownership is checked server-side.",
+        "Security and privacy overlap; neither a lock icon nor authorization decides all appropriate uses.",
+        "NIST identity-system privacy guidance is an illustrative design source, not a universal legal rule."
+      ],
+      "lesson_id": "10",
+      "unit_id": "T10-L0",
+      "sources_verified": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+        "https://pages.nist.gov/800-63-4/sp800-63a/privacy/"
+      ],
+      "before": {
+        "en_words": 390,
+        "zh_han_characters": 701
+      },
+      "after": {
+        "en_words": 667,
+        "zh_han_characters": 1173
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements.",
+      "reviewed_at": "2026-12-06"
+    },
+    {
+      "findings": [
+        "The old main poster followed only one double call. Recursion and side effects were mentioned without a full state trace.",
+        "Scope needed a more precise account than inside/outside a function."
+      ],
+      "changes": [
+        "Added factorial3→2→1 pending calls and return1→2→6, with input/depth bounds.",
+        "Added items/xs sharing one mutable list, append[7]→[7,14], implicitNone and rebinding distinction.",
+        "Added Python name-resolution and read-before-local-binding explanation.",
+        "Revised both main posters and corrected draft code indentation, Chinese return direction and duplicate-object ambiguity.",
+        "Made the English factorial notebook a flat monospaced four-line code card after owner review, with unmistakable function/conditional indentation."
+      ],
+      "poster_decision": "revised",
+      "poster_reason": "Recursion and mutable state are original L2 knowledge, and should be visible as concrete processes rather than merely terms below an ordinary-call diagram.",
+      "worked_trace": "double(7) returns14 while callerprice remains7; fact(3) waits forfact(2), thenfact(1), unwinds1,2,6; add_item(items) mutates a single shared list and returnsNone.",
+      "assumptions_and_tradeoffs": [
+        "Factorial teaching input is a nonnegative integer, not arbitrary Python objects.",
+        "Local naming does not imply object isolation.",
+        "A base case/progress and finite runtime resources both matter; iterative versions can avoid the same pending call chain.",
+        "The call-stack diagram is semantic, not a physical memory layout."
+      ],
+      "lesson_id": "11",
+      "unit_id": "T02-L2",
+      "sources_verified": [
+        "https://docs.python.org/3/reference/executionmodel.html",
+        "https://docs.python.org/3/library/dis.html",
+        "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+        "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+      ],
+      "before": {
+        "en_words": 403,
+        "zh_han_characters": 639
+      },
+      "after": {
+        "en_words": 632,
+        "zh_han_characters": 1006
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements.",
+      "reviewed_at": "2026-12-06"
+    },
+    {
+      "findings": [
+        "The worked arithmetic and validation were clear, but original-plan modules, exception boundaries and assertions were insufficiently explained.",
+        "No-overwrite/input-validation could be mistaken for crash-atomic output."
+      ],
+      "changes": [
+        "Connected summarize,write_summary,main and standard-library imports to modular responsibilities and the __main__ guard.",
+        "Explained expectedValueError/OSError handling, row context and unsuccessful exit.",
+        "Separated required validation from developmentassert statements that optimization can omit.",
+        "Stated partial newly-created output remains possible after an I/O failure."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters already contain the actual six-row data, validation/failure path, four category sums, total54.89, no-overwrite boundary and fixed-data/no-AI scope. New code-organization detail belongs in the supporting explanation.",
+      "worked_trace": "groceries12.40+7.60=20.00; transport3.50+2.50=6.00; books18.90+software9.99 → total54.89. Invalidinput stops before output creation; existingoutput is refused.",
+      "assumptions_and_tradeoffs": [
+        "Single currencyUSD, nonnegative values, at most2decimals and explicitamount/totalcap.",
+        "Assertions are not untrusted-input or file-safety enforcement.",
+        "No-overwrite does not mean crash-atomic publication.",
+        "Category labels and deduplication policy are supplied/defined separately."
+      ],
+      "lesson_id": "12",
+      "unit_id": "T02-L3",
+      "sources_verified": [
+        "https://docs.python.org/3/library/csv.html",
+        "https://docs.python.org/3/library/decimal.html",
+        "https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat",
+        "https://docs.python.org/3/library/pathlib.html#pathlib.Path.open",
+        "https://docs.python.org/3/tutorial/modules.html",
+        "https://docs.python.org/3/reference/simple_stmts.html"
+      ],
+      "before": {
+        "en_words": 436,
+        "zh_han_characters": 727
+      },
+      "after": {
+        "en_words": 649,
+        "zh_han_characters": 1072
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements.",
+      "reviewed_at": "2026-12-06"
+    },
+    {
+      "findings": [
+        "A correct seven-versus-three trace was present, but growth, midpoint-access precondition and auxiliary-space cost remained mostly qualitative."
+      ],
+      "changes": [
+        "Explained why each sorted region can be eliminated and why an empty interval must terminate.",
+        "Added distinct target8 and 8/16/1024 comparison bounds4/5/11 versus linear8/16/1024.",
+        "Explained random access, linked traversal, iterative bounds versus copied halves and whole-lifecycle indexing cost."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters accurately show sorted input, lower-midpoint4→6→7, counted card comparisons and sorting/index space costs. The new supporting cases distinguish a single trace from guarantees without overloading the L0 entry graphic.",
+      "worked_trace": "Target7:4→6→7,3comparisons. Target8 on same data:4→6→7→8,4comparisons. Defined lower-midpoint binary search maximum on sizes8/16/1024:4/5/11.",
+      "assumptions_and_tradeoffs": [
+        "Sorted order justifies elimination; cheap midpoint access is a separate representation condition.",
+        "A card comparison is not every Boolean/machine instruction.",
+        "Sorting/index construction, updates, memory, copying and waiting belong in total cost."
+      ],
+      "lesson_id": "13",
+      "unit_id": "T03-L0",
+      "sources_verified": [
+        "https://algs4.cs.princeton.edu/11model/",
+        "https://algs4.cs.princeton.edu/14analysis/",
+        "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools"
+      ],
+      "before": {
+        "en_words": 318,
+        "zh_han_characters": 621
+      },
+      "after": {
+        "en_words": 587,
+        "zh_han_characters": 1015
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements. Princeton direct-open retrieval was unavailable; its authoritative page text was checked through search-index results. This does not claim live endpoint availability.",
+      "reviewed_at": "2026-12-06"
+    },
+    {
+      "findings": [
+        "All seven structure families were named, but insertion and collision resolution lacked an exact operation trace.",
+        "Workload selection and queue representation tradeoffs needed more than generic no-universal-best advice."
+      ],
+      "changes": [
+        "Added insertingX betweenB/C, separating located-node link edits from search/allocation cost.",
+        "Added K1/K9 same-bucket key comparison and memory/capacity/resizing tradeoffs.",
+        "Connected one shop workload to arrays/maps/stacks/queues/trees/graphs and explained circular-array queue and unbalanced-tree limits."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters already correctly depict indexed arrays, link traversal, LIFO/FIFO departures, collision buckets, rooted hierarchy and a directed cycle. They contain a genuine A/B/C worked example. Supplement now explains operation conditions.",
+      "worked_trace": "A,B,C → stack removesC, FIFO removesA. A→B→C plus knownB becomes A→B→X→C. K1/K9 collide inbucket1 and require actual-key comparison.",
+      "assumptions_and_tradeoffs": [
+        "Known-node insertion excludes the work of locating/allocating.",
+        "Maps are behavior contracts; hashing is one implementation with load/collision conditions.",
+        "A rooted tree is not automatically ordered/balanced; FIFO does not guarantee real-world finish order."
+      ],
+      "lesson_id": "14",
+      "unit_id": "T03-L1",
+      "sources_verified": [
+        "https://algs4.cs.princeton.edu/13stacks/",
+        "https://algs4.cs.princeton.edu/34hash/",
+        "https://algs4.cs.princeton.edu/41graph/index.php",
+        "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools"
+      ],
+      "before": {
+        "en_words": 336,
+        "zh_han_characters": 639
+      },
+      "after": {
+        "en_words": 610,
+        "zh_han_characters": 1037
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements. Princeton direct-open retrieval was unavailable; its authoritative page text was checked through search-index results. This does not claim live endpoint availability.",
+      "reviewed_at": "2026-12-06"
+    },
+    {
+      "findings": [
+        "Lifecycle roles were mapped but verification scope, a concrete debt mechanism and rollback boundaries needed development."
+      ],
+      "changes": [
+        "Added ownership/outbound-event/update-time evidence and local-function-versus-deployed-service check distinction.",
+        "Added duplicated hard-coded status causing later canceled-state inconsistencies.",
+        "Added code/configuration/dependency context, incompatible database-change and external-side-effect rollback limits."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters already map six responsibilities, normal/loading/error states, denied/timeout verification, release/rollback and operations feedback; they distinguish shipped from delivered and roles from staffing. No factual poster defect was found.",
+      "worked_trace": "O15 outbound confirmation supports shipped but not delivered; unauthorizedaccess remains denied; timeout preserves an honest stale-state warning. Record the delivered version and recovery boundary.",
+      "assumptions_and_tradeoffs": [
+        "A prototype shortcut can be deliberate; unrecorded future change costs are different.",
+        "One person can fill multiple roles; no universal team-size claim.",
+        "Rolling back code does not undo parcels/messages or incompatible schema changes."
+      ],
+      "lesson_id": "15",
+      "unit_id": "T08-L0",
+      "sources_verified": [
+        "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+        "https://sre.google/sre-book/release-engineering/",
+        "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "https://cloud.google.com/blog/products/devops-sre/sre-book-second-edition"
+      ],
+      "before": {
+        "en_words": 305,
+        "zh_han_characters": 651
+      },
+      "after": {
+        "en_words": 527,
+        "zh_han_characters": 1022
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements.",
+      "reviewed_at": "2026-12-06"
+    },
+    {
+      "findings": [
+        "The Git graph was precise, but staging-versus-working-tree divergence and different verification claims were not developed."
+      ],
+      "changes": [
+        "Added stage status, edit workingtree tostate, commitstillstatus unlessrestaged, and test-content mismatch.",
+        "Added field/value contract, focused versus integration/build checks, reproducible bug evidence and dependency/configuration context.",
+        "Explained coherent small commits versus incompatible split releases."
+      ],
+      "poster_decision": "retained",
+      "poster_reason": "Both posters already distinguish working/staged/recorded content, child→parent links,C3’s two parents, branch pointers, and conflict-free merge versusbehavior. The new text connects that graphic to actual review evidence.",
+      "worked_trace": "C1/C2 haveparentC0, mergeC3 hasparentsC1/C2 and main→C3. Stagefieldstatus theneditworktreefieldstate; selectedcommit differs from uncommitted tests until restaging.",
+      "assumptions_and_tradeoffs": [
+        "Parent-link arrows are not forward-time arrows.",
+        "Build/unit/integration checks support different bounded claims.",
+        "Small commits help diagnosis, while coupled interface changes still need compatible delivery."
+      ],
+      "lesson_id": "16",
+      "unit_id": "T08-L1",
+      "sources_verified": [
+        "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+        "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+        "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "https://www.anthropic.com/research/redesigning-source-control",
+        "https://google.github.io/eng-practices/review/reviewer/looking-for.html"
+      ],
+      "before": {
+        "en_words": 319,
+        "zh_han_characters": 615
+      },
+      "after": {
+        "en_words": 556,
+        "zh_han_characters": 977
+      },
+      "limits": "AI-assisted bilingual source reading and inspection of both core posters; no independent human expert review or learner study. Numerical/state examples are synthetic, not performance measurements.",
+      "reviewed_at": "2026-12-06"
+    }
+  ]
+}

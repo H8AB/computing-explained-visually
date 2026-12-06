@@ -13,28 +13,42 @@
       "title": "Python standard library: csv",
       "url": "https://docs.python.org/3/library/csv.html",
       "supports": "DictReader reads CSV records by column name; CSV handling needs format-aware parsing rather than splitting on commas.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s2",
       "title": "Python standard library: decimal",
       "url": "https://docs.python.org/3/library/decimal.html",
       "supports": "Decimal represents decimal input directly and supports precision and rounding rules; binary floating point cannot exactly represent many decimal fractions.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s3",
       "title": "Python standard library: datetime",
       "url": "https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat",
       "supports": "Date parsing can validate calendar dates instead of accepting any date-shaped string.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "s4",
       "title": "Python standard library: pathlib",
       "url": "https://docs.python.org/3/library/pathlib.html#pathlib.Path.open",
       "supports": "Path objects and file-opening modes support separate input/output paths and exclusive creation rather than overwriting an existing file.",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "Python tutorial — Modules",
+      "url": "https://docs.python.org/3/tutorial/modules.html",
+      "supports": "Modules organize reusable definitions in namespaces; the __main__ guard separates script execution from importing.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "Python language reference — Simple statements",
+      "url": "https://docs.python.org/3/reference/simple_stmts.html",
+      "supports": "raise propagates exceptions; assert expresses a debugging check and can be omitted under optimization, so it must not replace required validation.",
+      "checked": "2026-12-06"
     }
   ],
   "zh": {
@@ -53,7 +67,8 @@
         "heading": "先读懂格式，再检查内容",
         "paragraphs": [
           "CSV 表面上是逗号分隔文本，但字段本身可能包含逗号、引号或换行。程序使用标准库 csv.DictReader，按列名读取记录，避免用简单的逗号切分破坏结构。",
-          "程序随后检查必需表头、真实有效的日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。"
+          "程序随后检查必需表头、真实有效的日期、非空类别和金额。缺失或不合法的内容会产生清楚的错误，并在生成汇总之前停止。它不会把无法识别的金额悄悄当成零，也不会只处理部分记录却声称已经完成。",
+          "非法输入会引发带行号的 ValueError。命令行边界处理预期的 ValueError 和 OSError，显示错误并以失败状态退出，而不是吞掉所有异常。开发者可以在测试中用断言检查内部期待，但 Python 优化执行可能移除 assert 语句，所以不能只靠 assert 检查不可信输入或保护文件。配套测试用明确的断言比较结果，并检查应当拒绝的情形。"
         ]
       },
       {
@@ -70,6 +85,13 @@
           "结果的可信度来自可追踪的过程：两笔食品合为 20.00，两笔交通合为 6.00，再加书籍和软件得到 54.89。结构校验不能发现所有业务错误；若一笔有效记录被重复导入，本工具仍会重复累计，除非以后增加明确的记录标识与去重规则。",
           "这里的类别已经由样例输入提供。程序没有从商户名称猜测消费用途，因此汇总数值正确，不等于类别本身就符合某个人的记账习惯。若要增加自动分类，需要另行定义类别规则和判断标准；原来的读取与求和流程可以保留。",
           "这个教学程序还把单笔金额和总额限制在 999999999.99 美元以内，超出就停止；这个明确边界避免把有限精度的 Decimal 误当作任意大小的精确算术。"
+        ]
+      },
+      {
+        "heading": "先分清模块与职责，再增加功能",
+        "paragraphs": [
+          "程序导入标准库模块，不重新实现 CSV 引号、日期或十进制算术。模块在自己的名称空间中提供有名字的定义。在这个文件里，summarize 负责读取、验证并计算分类合计，write_summary 管理输出边界，main 处理命令行参数与面向用户的错误。这些是相关职责，并不意味着每个小步骤都必须另建一个文件。",
+          "if __name__ == \"__main__\" 保护语句使文件作为脚本执行时才进入命令行入口；测试导入函数时不会因此启动参数解析。这样的分离便于观察失败情况，但不会让输出自动具有崩溃原子性：写入过程中发生磁盘故障，仍可能留下新建的部分文件。输入验证与拒绝覆盖是有明确范围的保护，更强的输出持久性需要额外设计。"
         ]
       }
     ],
@@ -177,7 +199,8 @@
         "heading": "Parse the format, then validate the content",
         "paragraphs": [
           "CSV fields can contain commas, quotes, or line breaks. The program uses the standard library's csv.DictReader to read fields by name, rather than treating every comma as a safe place to split text.",
-          "It checks required headers, valid calendar dates, nonempty categories, and permitted amounts. An invalid record stops processing before a summary is produced. The tool does not silently replace an unrecognized amount with zero or present a partial result as a completed report."
+          "It checks required headers, valid calendar dates, nonempty categories, and permitted amounts. An invalid record stops processing before a summary is produced. The tool does not silently replace an unrecognized amount with zero or present a partial result as a completed report.",
+          "Invalid input raises a ValueError carrying the row number. The command-line boundary handles expected ValueError and OSError failures, displays an error and exits unsuccessfully; it does not silently swallow every exception. A developer assertion could check an internal expectation during testing, but assert statements can be removed by optimized Python execution. They must not be the only check on untrusted input or file safety. The provided tests use explicit assertions to compare results and check rejected cases."
         ]
       },
       {
@@ -194,6 +217,13 @@
           "The totals remain traceable: two grocery entries make 20.00, two transport entries make 6.00, and the remaining entries bring the total to 54.89. Structural validation cannot catch every business error. A duplicated but valid purchase would still be counted twice without an explicit record-ID and deduplication rule.",
           "The categories already exist in the input. The tool does not infer spending purpose from a merchant name, so a correct sum does not establish that every label matches someone’s bookkeeping preference. Adding automatic classification would require another specification: a category system, rules or a model for assigning labels, and a way to judge mistakes. The existing parsing and summation stages could remain unchanged. Keeping these responsibilities separate makes the tool easier to explain and extend.",
           "The teaching program also caps each amount and the grand total at USD 999999999.99, rejecting larger values. This explicit boundary avoids treating finite-precision Decimal arithmetic as unlimited exact arithmetic."
+        ]
+      },
+      {
+        "heading": "Separate modules and responsibilities before adding features",
+        "paragraphs": [
+          "The program imports standard-library modules rather than reimplementing CSV quoting, dates or decimal arithmetic. A module provides named definitions in its own namespace. Within this file, summarize reads and validates data while computing category totals, write_summary manages the output boundary, and main handles command-line arguments and user-facing errors. These functions are related responsibilities, not a requirement to create one file for every small step.",
+          "The if __name__ == \"__main__\" guard runs the command-line entry point when this file is executed as a script, while allowing tests to import its functions without starting argument parsing. This separation makes failure cases inspectable. It does not make a successful output crash-atomic: a disk failure during writing can leave a newly created partial output. Input validation and refusal to overwrite are precise protections; stronger output durability needs a further design."
         ]
       }
     ],
@@ -284,5 +314,15 @@
         "definition": "Obtaining consistent, comparable results from the same inputs under defined conditions."
       }
     ]
-  }
+  },
+  "revised_at": "2026-12-06",
+  "depth_review_id": "depth-2026-12-06",
+  "verified_at": "2026-12-06",
+  "review_due_at": "2027-06-06",
+  "season": 1,
+  "unit_id": "T02-L3",
+  "current_context_ids": [
+    "api-verification",
+    "work-and-skills"
+  ]
 }
