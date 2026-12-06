@@ -1,5 +1,40 @@
 # Release validation / 发布检查
 
+## v0.4.0 · Season 04 and reading experience · 2026-12-06
+
+- 48 cumulative bilingual lesson sources, 48/72 original units, exact prerequisite
+  mapping and all 12 new units' knowledge scope checked. Each new lesson develops
+  a mechanism, concrete trace, assumptions and meaningful counterexample/tradeoff.
+- Added 24 GPT-generated bilingual posters at 1024×1536, with exact prompts,
+  correction history and individual visual checks. Revised both lesson06 posters
+  to integrate AI candidate code and independently specified boundary checks.
+- Contemporary AI/industry situations appear inside the new teaching artwork;
+  primary evidence, publication/verification/review dates and limits remain in
+  closed supporting notes. Removed detached contemporary-connection text cards.
+- Original selected images and earlier lesson sources were retained except the
+  authorized lesson06 revision; historical depth-review records remain preserved.
+- Six new complete examples reproduce actual recorded output: finite automaton,
+  directed routes, CPU/cache, scheduling/queue, service release and security controls.
+  Their 36 maintainer tests passed. The 22 existing Python tests and six browser-model
+  geometry/state assertions also passed. Python checks ran locally on 3.9.6; CI uses 3.12.
+- Graph validation includes 6,561 independent small-graph distance checks and 576
+  unit-weight comparisons; finite enumeration is not presented as a universal proof.
+  Service checks include real loopback HTTP and execution of a copied bundle in a
+  fresh location. Security checks include object/action denial and actual byte restore.
+- 111 generated HTML pages, 96 poster-led lesson routes and 3,238 local links,
+  asset references and anchors checked. Chrome: English/Chinese, closed supplements,
+  section-preserving language switching, zoom, 390px layouts and no-JS reading passed.
+- Familiar-story and beginner entry points, browser-local reading continuation,
+  search result announcements and blocked-storage fallback checked. Mobile header
+  and entry copy are compact; prerequisites are available on demand. Only three
+  gallery images request eager loading, rather than three in every season.
+- Editorial review is AI-assisted. No independent expert peer review, learner
+  study, formal accessibility audit or production security certification is claimed.
+
+第四期新增 12 个原规划单元、24 张双语 GPT 主图及六套完整示例，累计 48 课。
+图中直接联系当代 AI 与产业情境，详细证据仍可展开阅读；全站同步改进入口、
+阅读续接和移动端体验。原始需求、完整规划和长期编辑规则持续保留。
+
 ## v0.3.1 · Seasons 01/02 depth revision · 2026-12-06
 
 - Reviewed and substantively expanded all 24 first/second-season lessons in both

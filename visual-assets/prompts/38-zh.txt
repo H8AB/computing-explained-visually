@@ -1,0 +1,16 @@
+Create one finished educational infographic poster, exactly 1024×1536 pixels, portrait, opaque warm ivory background. Original editorial illustration for Computing, Explained Visually. Elegant ink/navy typography, teal correct paths, amber conditions, coral errors; restrained thin lines and original vending/order/map illustrations integrated with concise readable text. It must TEACH with accurate diagram arrows and worked states, not look like a text article or a decorative collage. Large clear title, 3–4 well-spaced visual teaching bands, readable labels, no microscopic prose. Text must be accurate and verbatim where quoted. No logo, university branding, exercise, quiz, stock-photo look, QR code, watermark, citations, product promises or made-up measured performance. Distinguish model assumptions from real guarantees. All arrows are semantic, directed and unambiguous. No arrow simply to fill space.
+Edition: Simplified Chinese, but keep exact uppercase state names and lowercase event tokens unchanged so readers can match the code. Exact title “亲手造一个规则世界”. Subtitle “识别订单事件语言，不是支付服务”.
+TOP: order card feeding four separate tokens “pay”, “ship”, “deliver”, “cancel” into deterministic state reader. Label “字母表 Σ = {pay, ship, deliver, cancel}” and “一个事件词就是一个符号”.
+CORE: complete readable transition table, columns “状态 | pay | ship | deliver | cancel”. Exact rows:
+“→ NEW | PAID | ERROR | ERROR | CANCELED”
+“PAID | ERROR | SHIPPED | ERROR | CANCELED”
+“SHIPPED | ERROR | ERROR | DELIVERED | ERROR”
+“★ DELIVERED | ERROR | ERROR | ERROR | ERROR”
+“★ CANCELED | ERROR | ERROR | ERROR | ERROR”
+“ERROR | ERROR | ERROR | ERROR | ERROR”.
+Legend “→ 初态   ★ 接受态”. Below “δ: Q × Σ → Q；6 状态 × 4 符号 = 24 个转移”. ERROR cells coral tinted; five allowed cells teal; no empty cells, no added state or transition. ERROR is absorbing.
+TRACE BAND: “NEW” --pay--> “PAID” --ship--> “SHIPPED” --deliver--> “DELIVERED ★”. Separate coral trace “NEW --ship--> ERROR --pay--> ERROR”. All arrows correctly directed.
+ACCEPTANCE BAND: “读完全部符号，再检查最终状态”. Three accepted tickets “cancel”, “pay cancel”, “pay ship deliver”. Rejected examples “空串：未完成”, “pay：未完成”, “pay pay：顺序非法”. Boundary note “refund 不属于 Σ → 输入错误，不执行转移”.
+FOOTER “枚举长度 0–5 的 1,365 个串：接受 3 个。有界测试不等于任意长度证明。PAID 只是模型标签；重复 pay 被拒绝是本模型规则，不是支付重试通则。”
+
+把 AI 关系融入顶部输入机制，不设独立栏目：把事件候选输入标为“AI 提议事件”，箭头经“校验符号 + 当前状态转移”再进入同一状态读取器；在输入路径上标注“顺序合法不等于获得授权”。不画 AI 实际转账或送货。

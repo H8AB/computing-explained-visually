@@ -38,3 +38,13 @@ planning, creating, editing, or publishing another season.
   deployed commit and working pages; do not ask the same publishing permission again.
 - Preserve existing published seasons and URLs. Never claim independent human
   expert review or learner validation unless it actually occurred.
+
+## Reading experience / 阅读体验
+
+The user requires the whole project to be welcoming and worth spending time with.
+Use familiar questions and a meaningful visual process, clear entry points, easy
+zoom and language switching, and optional depth. Integrate contemporary AI and
+industry situations into the core illustrations; do not use a detached
+“当下连接” / “contemporary connection” text card as a substitute. Keep dates,
+primary sources and evidence limits in the supporting notes. Preserve technical
+substance while reducing navigation and reading friction.

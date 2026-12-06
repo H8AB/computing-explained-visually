@@ -1,0 +1,274 @@
+{
+  "review_id": "season-04-2026-12-06",
+  "scope": "Lessons 37–40 educational assets only: four bilingual JSON files, eight built-in GPT posters, exact prompt history, two offline Python demonstrations and tests. No shared manifests/build/docs/CI/commits/publication changed by this delegated task.",
+  "review_method": "AI-assisted source, editorial, arithmetic, diagram and code checks. No independent human expert review or learner study. All eight selected PNGs inspected using view_image, in small batches to avoid discarded-image output.",
+  "lessons": [
+    {
+      "lesson_id": "37",
+      "unit_id": "T01-L2",
+      "findings": [
+        "New original unit T01-L2 requires state machines, propositions, invariants and induction; a successful trace alone is insufficient.",
+        "Value conservation alone permits negative credit if the guard is omitted; safety must include nonnegativity."
+      ],
+      "changes": [
+        "Defined all four counters and their units, initial state, atomic transitions and old-credit refund semantics.",
+        "Worked six-state trace (including the start), all three preservation cases and induction over finite transition counts.",
+        "Integrated AI-proposed rule directly into the verification step of both posters, preserving the core mechanism."
+      ],
+      "worked_trace": "(0,0,0,0) -> (1,0,0,1) -> (2,0,0,2) -> (2,1,0,0) -> (3,1,0,1) -> (3,1,1,0); final 3=2*1+1+0.",
+      "assumptions_and_tradeoffs": [
+        "Price fixed at 2 identical coins; counters are nonnegative unbounded mathematical integers.",
+        "Guard C>=2 plus atomic complete updates, truthful input events and physical correspondence are assumed.",
+        "Safety 2D<=P does not prove eventual progress; ignoring sensors/crashes/concurrency simplifies reasoning but limits assurance."
+      ],
+      "limits": "Original mathematical teaching model, no production vending machine, human expert certification or learner study. No universal implementation claim.",
+      "poster_decision": "new",
+      "poster_reason": "New planned unit with image-led integrated teaching; separate localized GPT posters inspected individually.",
+      "sources_verified": [
+        "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+        "https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/address-failed-automated-reasoning-tests.html"
+      ],
+      "verified_at": "2026-12-06",
+      "reviewed_at": "2026-12-06",
+      "sections_per_language": 5,
+      "visual_review": {
+        "en": {
+          "lesson_id": "37",
+          "language": "en",
+          "path": "visual-assets/en/37.png",
+          "prompt_path": "visual-assets/prompts/37-en.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected counters P/D/R/C and units, all six valid trace states, price 2, simultaneous updates using old credit, dispense guard C>=2, equation plus nonnegative counters, induction and explicit negative-credit counterexample. AI-proposed rule enters verification, not a guarantee. Safety/physical delivery/atomicity limits retained.",
+          "correction_prompt_path": "visual-assets/prompts/37-en-ai-integration.txt",
+          "sha256": "a08f8f72bb5b876b31e813e5ceae092bb3c1be1616f46c2ba0e14469131a3fe4",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        },
+        "zh": {
+          "lesson_id": "37",
+          "language": "zh",
+          "path": "visual-assets/zh/37.png",
+          "prompt_path": "visual-assets/prompts/37-zh.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected counters P/D/R/C and units, all six valid trace states, price 2, simultaneous updates using old credit, dispense guard C>=2, equation plus nonnegative counters, induction and explicit negative-credit counterexample. AI-proposed rule enters verification, not a guarantee. Safety/physical delivery/atomicity limits retained.",
+          "correction_prompt_path": "visual-assets/prompts/37-zh-ai-integration.txt",
+          "sha256": "c2325b31d6a1dd81b498d44b9212f08f234ef7903cc59253e17eda581bab5eef",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        }
+      }
+    },
+    {
+      "lesson_id": "38",
+      "unit_id": "T01-L3",
+      "findings": [
+        "T01-L3 needs a complete DFA, language definition, simulation and evidence; category names alone would not explain acceptance.",
+        "Misplaced known tokens, unknown symbols and incomplete prefixes need distinct semantics."
+      ],
+      "changes": [
+        "Specified Q/Sigma/delta/q0/F and all 24 transition pairs, with exactly five non-error transitions and an absorbing ERROR.",
+        "Implemented complete pure-Python simulation, immutable transition trace and end-of-input acceptance.",
+        "Explained exact three-word language structurally; compared 1365 bounded inputs with a separately stated accepted-word set.",
+        "Connected AI event proposal to token/state validation; explicit sequence legality is not authorization."
+      ],
+      "worked_trace": "pay ship deliver: NEW->PAID->SHIPPED->DELIVERED, accepted. ship pay: NEW->ERROR->ERROR, rejected. Unknown refund: ValueError before that transition.",
+      "assumptions_and_tradeoffs": [
+        "One modeled order, four atomic event symbols; no amounts/identity/time/auth/payment/physical evidence.",
+        "Repeated pay rejection is this language policy; real retries need lesson-22 idempotency, not blind rejection.",
+        "Accepting terminal states reject all later events. Known wrong-state inputs enter ERROR; unknown tokens are outside the alphabet."
+      ],
+      "example": {
+        "path": "examples/rule-world",
+        "entry": "world.py",
+        "tests": "test_world.py",
+        "expected_output": "expected-output.txt",
+        "unittest_cases": 6,
+        "bounded_words": 1365,
+        "accepted_words": 3
+      },
+      "limits": "Bounded enumeration directly covers lengths 0–5 only. A separate graph-structure argument explains arbitrary-length language membership in this exact DFA; neither validates a real shop.",
+      "poster_decision": "new",
+      "poster_reason": "New planned unit with image-led integrated teaching; separate localized GPT posters inspected individually.",
+      "sources_verified": [
+        "https://web.stanford.edu/class/cs103/lectures/15/Condensed%20Lecture%20Slides.pdf",
+        "https://docs.python.org/3.9/library/unittest.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/address-failed-automated-reasoning-tests.html"
+      ],
+      "verified_at": "2026-12-06",
+      "reviewed_at": "2026-12-06",
+      "sections_per_language": 5,
+      "visual_review": {
+        "en": {
+          "lesson_id": "38",
+          "language": "en",
+          "path": "visual-assets/en/38.png",
+          "prompt_path": "visual-assets/prompts/38-en.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected all 24 table cells: exactly five non-error transitions, six states/four token alphabet, two accepting states, absorbing ERROR. Complete valid/invalid traces, end-of-input acceptance, unknown refund boundary error, three accepted words and 1365 bounded count correct. AI candidate event enters checks; valid sequence is not authorization. No actual payment claim.",
+          "sha256": "2590de7232680f45399c1ef4d76e3340efdbafb12572e072f8b5e0bb4e5c3cc2",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        },
+        "zh": {
+          "lesson_id": "38",
+          "language": "zh",
+          "path": "visual-assets/zh/38.png",
+          "prompt_path": "visual-assets/prompts/38-zh.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected all 24 table cells: exactly five non-error transitions, six states/four token alphabet, two accepting states, absorbing ERROR. Complete valid/invalid traces, end-of-input acceptance, unknown refund boundary error, three accepted words and 1365 bounded count correct. AI candidate event enters checks; valid sequence is not authorization. No actual payment claim.",
+          "sha256": "667c840e3ba19b1b0817f4358f518088f00d5ea93db7d8abd2f78bd7b6754758",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        }
+      }
+    },
+    {
+      "lesson_id": "39",
+      "unit_id": "T03-L2",
+      "findings": [
+        "Original T03-L2 includes sorting and binary search as well as BFS and shortest paths; graph-only treatment would omit scope.",
+        "A shortest route depends on objective, direction and nonnegative-weight assumptions.",
+        "Poster draft BFS only-equal-cost wording was too strong; unequal weights remove a general guarantee, not every possibility of coincidental success."
+      ],
+      "changes": [
+        "Worked merge-sort halves and merge, binary-search inclusive interval states and an unsorted-input counterexample.",
+        "Shared exactly four vertices and six directed weighted edges with the runnable lesson-40 fixture.",
+        "Traced FIFO discovery versus Dijkstra relaxation/extraction, including goal-first-discovery failure and a separate negative-edge counterexample.",
+        "Localized queue notation as snapshots (EN) and discovery/enqueue sequence (ZH), separate from early-stop dequeue order.",
+        "Corrected both final poster footers to equal-nonnegative-weight guarantee and general unequal-weight non-guarantee. AI route suggestions enter objective/edge/cost checks."
+      ],
+      "worked_trace": "Sort [8,3,5,1] -> sorted halves [3,8]/[1,5] -> [1,3,5,8]; search 5 at mid 1 then 2. BFS A-D:1 hop/cost8. Dijkstra A0,B1,C2,D3; C4->2; D8->6->3; result A-B-C-D:3 hops/cost3.",
+      "assumptions_and_tradeoffs": [
+        "Sorted random-access array for logarithmic binary-search probes; sorting preprocessing and O(n) merge storage are real costs.",
+        "Fixed directed additive nonnegative cost graph; there are no implied reverse edges or measured travel times.",
+        "Complexity is tied to adjacency lists and the supplied lazy heap, not an invented elapsed ranking."
+      ],
+      "limits": "Only original teaching examples; no map completeness, actual road/navigation, frontier benchmark reproduction or human certification. Princeton primary pages were rechecked through indexed source text after direct opens failed.",
+      "poster_decision": "new",
+      "poster_reason": "New planned unit with image-led integrated teaching; separate localized GPT posters inspected individually.",
+      "sources_verified": [
+        "https://algs4.cs.princeton.edu/22mergesort/",
+        "https://algs4.cs.princeton.edu/11model/",
+        "https://algs4.cs.princeton.edu/42digraph/",
+        "https://algs4.cs.princeton.edu/44sp/"
+      ],
+      "verified_at": "2026-12-06",
+      "reviewed_at": "2026-12-06",
+      "sections_per_language": 5,
+      "visual_review": {
+        "en": {
+          "lesson_id": "39",
+          "language": "en",
+          "path": "visual-assets/en/39.png",
+          "prompt_path": "visual-assets/prompts/39-en.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected merge-sort splits/sorted halves/merge, inclusive binary-search midpoints 1 then 2, exact directed graph A-B1/B-C1/C-D1/A-D8/A-C4/B-D5, BFS 1 hop/cost8, Dijkstra 3 hops/cost3, settled A0/B1/C2/D3, C4->2 and D8->6->3. Queue snapshots (EN) or discovery/enqueue order (ZH) are labeled distinctly from dequeue sequence. Footer now states equal nonnegative weights give BFS a minimum-cost guarantee, while general unequal weights do not. AI route proposal enters objective/edge/cost checks; no actual travel claim. Final targeted edit enlarged the Dijkstra result card to two unpunctuated lines, “3 hops” / “cost 3”; Arabic numeral 3 checked for immediate legibility at full-poster scale. All graph values, queue snapshots, other results and corrected guarantee footer retained.",
+          "correction_prompt_path": "visual-assets/prompts/39-en-correction.txt",
+          "additional_correction_prompt_paths": [
+            "visual-assets/prompts/39-en-guarantee-correction.txt",
+            "visual-assets/prompts/39-en-result-card-correction.txt"
+          ],
+          "sha256": "dd29feafc9443a7c52d5f8f7f2f508fe4870f32ef62c737bc545602cbe09b714",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        },
+        "zh": {
+          "lesson_id": "39",
+          "language": "zh",
+          "path": "visual-assets/zh/39.png",
+          "prompt_path": "visual-assets/prompts/39-zh.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected merge-sort splits/sorted halves/merge, inclusive binary-search midpoints 1 then 2, exact directed graph A-B1/B-C1/C-D1/A-D8/A-C4/B-D5, BFS 1 hop/cost8, Dijkstra 3 hops/cost3, settled A0/B1/C2/D3, C4->2 and D8->6->3. Queue snapshots (EN) or discovery/enqueue order (ZH) are labeled distinctly from dequeue sequence. Footer now states equal nonnegative weights give BFS a minimum-cost guarantee, while general unequal weights do not. AI route proposal enters objective/edge/cost checks; no actual travel claim.",
+          "correction_prompt_path": "visual-assets/prompts/39-zh-correction.txt",
+          "additional_correction_prompt_paths": [
+            "visual-assets/prompts/39-zh-guarantee-correction.txt"
+          ],
+          "sha256": "01886fe524ee57474e70749b9e018f87652114d48da409956b4080e020505016",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        }
+      }
+    },
+    {
+      "lesson_id": "40",
+      "unit_id": "T03-L3",
+      "findings": [
+        "T03-L3 needs an implementation, input contract, size/work/timing distinctions and meaningful independent correctness checks.",
+        "A single fixed graph or same-algorithm comparison is weak evidence and path ties should not be mistaken for failure."
+      ],
+      "changes": [
+        "Implemented testable BFS and lazy-heap Dijkstra with predecessor reconstruction, strict relaxations and stale-entry skipping.",
+        "Validated the whole graph before search; explicit errors for negative/non-integer/bool/nonfinite costs and unknown nodes; separate unreachable and identity results.",
+        "Recorded actual deterministic output and optional measured perf_counter_ns intervals, not fixed elapsed constants.",
+        "Added independent simple-path oracle on 729 tiny graphs/6561 endpoint queries, plus 64 unit-weight graphs/576 comparisons.",
+        "Integrated generated code into the same contract/oracle pipeline in both posters; clarified actual ZH dequeue order A/B/D."
+      ],
+      "worked_trace": "V4/E6. BFS A-D: hops1/cost8, valid popped3/edges examined5. Dijkstra A-B-C-D: hops3/cost3, popped4/examined6. D-A unreachable; A-A one-node path, hops0/cost0.",
+      "assumptions_and_tradeoffs": [
+        "Weights are exact nonnegative Python ints by this input policy; floats including 1.0/NaN/infinity are rejected, although real nonnegative weights are mathematically admissible to Dijkstra.",
+        "One edge per ordered pair, fixed graph, no network; nonnegative zero cycles allowed and strict relaxation avoids endless equal-distance reinsertion.",
+        "Lazy heap can retain O(E) candidates: O(V+E log(E+1)) time and O(V+E) extra storage under constant-cost operations. Arbitrary-large integer arithmetic can add cost.",
+        "Timed interval includes validation/search/reconstruction and excludes loading/printing/tests. ns unit is not ns resolution; no tiny single-run speed winner."
+      ],
+      "example": {
+        "path": "examples/route-planner",
+        "entry": "planner.py",
+        "fixture": "graph.json",
+        "tests": "test_planner.py",
+        "expected_output": "expected-output.txt",
+        "unittest_cases": 6,
+        "dijkstra_oracle_graphs": 729,
+        "dijkstra_oracle_queries": 6561,
+        "unit_weight_graphs": 64,
+        "unit_weight_queries": 576
+      },
+      "limits": "Finite tests and local timing, not arbitrary-input proof, representative performance benchmark or navigation validation. Python 3.9 syntax parsed; tests ran under the installed Python, not every supported runtime.",
+      "poster_decision": "new",
+      "poster_reason": "New planned unit with image-led integrated teaching; separate localized GPT posters inspected individually.",
+      "sources_verified": [
+        "https://docs.python.org/3.9/library/heapq.html",
+        "https://docs.python.org/3.9/library/time.html",
+        "https://docs.python.org/3.9/library/collections.html",
+        "https://docs.python.org/3.9/library/unittest.html",
+        "https://algs4.cs.princeton.edu/44sp/"
+      ],
+      "verified_at": "2026-12-06",
+      "reviewed_at": "2026-12-06",
+      "sections_per_language": 5,
+      "visual_review": {
+        "en": {
+          "lesson_id": "40",
+          "language": "en",
+          "path": "visual-assets/en/40.png",
+          "prompt_path": "visual-assets/prompts/40-en.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected exactly six directed weighted edges, 4/6 size, whole-graph input validation and error branch stopping before search, distinct unreachable/identity outputs, BFS 1/8 and Dijkstra 3/3, 729*9=6561 checks and 64 unit-weight family, tied objective-value comparison. Work counters 3/5 and 4/6 match real code. ZH A/B/D labeled valid dequeue order. Actual perf_counter_ns scope includes validation/search/reconstruction and excludes loading/printing. AI-proposed code enters contract and independent-oracle checks. No invented elapsed value or speed ranking.",
+          "sha256": "a2146175370bdb93490a8cdda2d16a2c4f6f7be9dc1c75a3d580f0e454fddb7a",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        },
+        "zh": {
+          "lesson_id": "40",
+          "language": "zh",
+          "path": "visual-assets/zh/40.png",
+          "prompt_path": "visual-assets/prompts/40-zh.txt",
+          "mode": "built-in image_gen",
+          "generated_at": "2026-12-06",
+          "review_notes": "Inspected exactly six directed weighted edges, 4/6 size, whole-graph input validation and error branch stopping before search, distinct unreachable/identity outputs, BFS 1/8 and Dijkstra 3/3, 729*9=6561 checks and 64 unit-weight family, tied objective-value comparison. Work counters 3/5 and 4/6 match real code. ZH A/B/D labeled valid dequeue order. Actual perf_counter_ns scope includes validation/search/reconstruction and excludes loading/printing. AI-proposed code enters contract and independent-oracle checks. No invented elapsed value or speed ranking.",
+          "correction_prompt_path": "visual-assets/prompts/40-zh-correction.txt",
+          "sha256": "e22289d1b281759ce7cc3a959e059b1706515910269caf177600c8f68d062aca",
+          "reviewed_at": "2026-12-06",
+          "review_id": "season-04-2026-12-06"
+        }
+      }
+    }
+  ]
+}

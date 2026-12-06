@@ -1,0 +1,11 @@
+Directed fixture: V=4; E=6; integer teaching-cost units
+BFS / fewest hops: A -> D; hops=1; cost=8
+  nodes popped=3; outgoing edges examined=5
+Dijkstra / least cost: A -> B -> C -> D; hops=3; cost=3
+  nodes popped=4; outgoing edges examined=6
+Dijkstra D -> A: unreachable; path=none; cost=none; hops=none
+  nodes popped=1; outgoing edges examined=0
+Dijkstra A -> A: A; hops=0; cost=0
+  nodes popped=1; outgoing edges examined=0
+Rejected negative weight: Weights must be nonnegative integers (not bool)
+Rejected unknown goal: Unknown goal node

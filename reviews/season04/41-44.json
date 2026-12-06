@@ -1,0 +1,156 @@
+{
+  "review_id": "season04-2026-12-06",
+  "lessons": [
+    {
+      "lesson_id": "41",
+      "original_unit": "T04-L3",
+      "main_graphics": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/41.png",
+          "inspected": true,
+          "notes": "Inspected each instruction/data arrow, separate instruction list versus RAM, unsigned8-bit width, overflow error/no wrap, initial state, LOAD40/ADD42/STORE RAM1=42, PC0→1→2→3 and HALT keeping3. Cache2lines×2bytes, formulas, both competing blocks atline0, sequenceMISS/HIT/HIT/MISS/MISS and totals2/3 checked against actual code. AI weights/activations movement is integrated; no timing or accelerator prediction claimed."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/41.png",
+          "inspected": true,
+          "notes": "Inspected each instruction/data arrow, separate instruction list versus RAM, unsigned8-bit width, overflow error/no wrap, initial state, LOAD40/ADD42/STORE RAM1=42, PC0→1→2→3 and HALT keeping3. Cache2lines×2bytes, formulas, both competing blocks atline0, sequenceMISS/HIT/HIT/MISS/MISS and totals2/3 checked against actual code. AI weights/activations movement is integrated; no timing or accelerator prediction claimed."
+        }
+      ],
+      "worked_trace": "PC0/R1=0/RAM[40,0,0,0] → LOAD PC1/R1=40 → ADD PC2/R1=42 → STORE PC3/RAM[40,42,0,0] → HALT PC3/halted=true. Independent cache accesses0,1,0,4,0: M,H,H,M,M, hits2/misses3.",
+      "assumptions_and_tradeoffs": [
+        "Separate instruction list/dataRAM; one unsigned8-bit register; strict teaching syntax, no branches/pipeline/cycles.",
+        "Overflow errors before mutation, rather than wrapping/saturating.",
+        "Independent read-cache tags/outcomes model, no data/writepolicy/coherence/timing.",
+        "Cache counts cannot predict physical hardware or AIaccelerator performance."
+      ],
+      "sources_verified": [
+        "https://computationstructures.org/lectures/beta/beta.html",
+        "https://computationstructures.org/lectures/caches/caches.html"
+      ],
+      "source_check_date": "2026-12-06",
+      "review_limits": "AI-assisted technical/editorial and visual inspection; no independent humanexpert or learnerstudy validation. Site integration/publication is handled separately by the release owner."
+    },
+    {
+      "lesson_id": "42",
+      "original_unit": "T05-L2",
+      "main_graphics": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/42.png",
+          "inspected": true,
+          "notes": "Inspected ready/running/blocked arrows and I/O completion→ready rather than immediatelyrunning; AIassistant waiting for data while photoexport usesCPU. VA0x1234→VPN1+offset0x234→frame5→PA0x5234, permission/present fields and preserved offset checked. Corrected COW branch to allow resident sharedpage WRITEfault with RAMcopy; reject forbidden access separately. Checked TLBmiss≠pagefault, lostupdate1 versus serialized2, T1holdsL1/wantsL2 and T2holdsL2/wantsL1 arrows, and consistentL1thenL2 remedy."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/42.png",
+          "inspected": true,
+          "notes": "Inspected ready/running/blocked arrows and I/O completion→ready rather than immediatelyrunning; AIassistant waiting for data while photoexport usesCPU. VA0x1234→VPN1+offset0x234→frame5→PA0x5234, permission/present fields and preserved offset checked. Corrected COW branch to allow resident sharedpage WRITEfault with RAMcopy; reject forbidden access separately. Checked TLBmiss≠pagefault, lostupdate1 versus serialized2, T1holdsL1/wantsL2 and T2holdsL2/wantsL1 arrows, and consistentL1thenL2 remedy."
+        }
+      ],
+      "worked_trace": "A running→I/O blocked→completion ready→dispatch running. 4KiB pages: VA0x1234 = VPN1+offset0x234; page1→frame5; PA0x5234. Two unprotected increments end1, mutexwholeoperations end2. T1holdsL1/waitsL2, T2holdsL2/waitsL1; common lock order breaks cycle.",
+      "assumptions_and_tradeoffs": [
+        "4KiB is an illustrative page size, not a universal configuration.",
+        "TLBmiss distinct from pagefault; COWfault can involve resident pages; faults do not always requireI/O.",
+        "Page protection depends on enforcement, not secret addressvalues or unlimited capacity.",
+        "Whole read-modify-write lock discipline prevents illustratedlostupdate but not all deadlocks/starvation; CVwaiting releases/reacquireslock and rechecks predicate."
+      ],
+      "sources_verified": [
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf",
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf",
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf"
+      ],
+      "source_check_date": "2026-12-06",
+      "review_limits": "AI-assisted technical/editorial and visual inspection; no independent humanexpert or learnerstudy validation. Site integration/publication is handled separately by the release owner."
+    },
+    {
+      "lesson_id": "43",
+      "original_unit": "T05-L3",
+      "main_graphics": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/43.png",
+          "inspected": true,
+          "notes": "Inspected all nine individual unit tiles: FCFS A,A,A,A,A,B,B,B,C; RR A,A,B,B,C,A,A,B,A; interval labels0–1 through8–9. Replaced approximate continuous bars to remove misleading scale. Verified A5/B3/C1, arrivals0, quantum2, wait/response table0,0/4,0;5,5/5,2;8,8/4,4, meanwaitboth13/3 and meanresponse13/3versus2 against actual deterministic code. Checked AIpreprocessing/photobatch/message context is fictional modelinput; bounded2slotqueue, values0..4+sentinel, squareoutput0,1,4,9,16, full/empty waiting, task_doneincludingSTOP→queue.join→worker.join→read, distinct taskcompletion/threadexit, wall versus processCPU observations and model/benchmark/durability limits."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/43.png",
+          "inspected": true,
+          "notes": "Inspected all nine individual unit tiles: FCFS A,A,A,A,A,B,B,B,C; RR A,A,B,B,C,A,A,B,A; interval labels0–1 through8–9. Replaced approximate continuous bars to remove misleading scale. Verified A5/B3/C1, arrivals0, quantum2, wait/response table0,0/4,0;5,5/5,2;8,8/4,4, meanwaitboth13/3 and meanresponse13/3versus2 against actual deterministic code. Checked AIpreprocessing/photobatch/message context is fictional modelinput; bounded2slotqueue, values0..4+sentinel, squareoutput0,1,4,9,16, full/empty waiting, task_doneincludingSTOP→queue.join→worker.join→read, distinct taskcompletion/threadexit, wall versus processCPU observations and model/benchmark/durability limits."
+        }
+      ],
+      "worked_trace": "FCFS A0–5 B5–8 C8–9; RRq2 A0–2 B2–4 C4–5 A5–7 B7–8 A8–9. FCFSwait/response0,5,8; RRwait4,5,4/response0,2,4. Meanwaitboth13/3; meanresponse13/3vs2. RealQueue capacity2, values0..4+sentinel→squares0,1,4,9,16→task_done/join/threadjoin.",
+      "assumptions_and_tradeoffs": [
+        "Allarrivals0, singleCPU, knownCPUbursts, noI/O or contextswitchcost.",
+        "Firstresponse means firstCPUdispatch, not first modeloutput.",
+        "Queue has oneproducer/oneconsumer, controllednonfailingwork and no sleeps or race-dependent assertions.",
+        "Capacity limits queueditems not allmemory/inflightwork; no persistence/crashrecovery/exactlyonce guarantee.",
+        "Optional CPU/wall/thread observations have defined units, no machineperformancerating."
+      ],
+      "sources_verified": [
+        "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+        "https://docs.python.org/3.9/library/queue.html",
+        "https://docs.python.org/3.9/library/time.html"
+      ],
+      "source_check_date": "2026-12-06",
+      "review_limits": "AI-assisted technical/editorial and visual inspection; no independent humanexpert or learnerstudy validation. Site integration/publication is handled separately by the release owner."
+    },
+    {
+      "lesson_id": "44",
+      "original_unit": "T08-L2",
+      "main_graphics": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/44.png",
+          "inspected": true,
+          "notes": "Inspected real upcoming example contracts: orderO15 status=shipped and updated_at unchanged; v1Shipped versus v2Withcarrier; /health and /orders/O15 integration versus unit rule/unknownrelease. Added explicit CI label for repeating checks on a knownrevision. Source→knownruntime/deps→tests→package→testpackage→sameartifact arrows, direct/transitivelock, digest-not-signature, validatedconfig, secretsreference and AIgeneratedpatch/tests entering the same chain checked. Poster presents a generic full delivery chain; prose states teachingpackage manifest currently records digests/minimumPython but does not bind a source revision. Standardlibrary-only next example is explicitly exempt from thirdpartypackage locking."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/44.png",
+          "inspected": true,
+          "notes": "Inspected real upcoming example contracts: orderO15 status=shipped and updated_at unchanged; v1Shipped versus v2Withcarrier; /health and /orders/O15 integration versus unit rule/unknownrelease. Added explicit CI label for repeating checks on a knownrevision. Source→knownruntime/deps→tests→package→testpackage→sameartifact arrows, direct/transitivelock, digest-not-signature, validatedconfig, secretsreference and AIgeneratedpatch/tests entering the same chain checked. Poster presents a generic full delivery chain; prose states teachingpackage manifest currently records digests/minimumPython but does not bind a source revision. Standardlibrary-only next example is explicitly exempt from thirdpartypackage locking."
+        }
+      ],
+      "worked_trace": "OrderO15 status=shipped and updated_at unchanged across v1Shipped/v2Withcarrier; unitrule versus realHTTP /health+/orders/O15 integration; cleanrevision→knowninputs→checks→identifiedpackage→testpackage→sameartifact. Generic fullreleasechain distinguished from lesson45 package function recording hashes/minimumPython only.",
+      "assumptions_and_tradeoffs": [
+        "Moduleboundaries are logical responsibilities, not a claim that all components require separatefiles/services.",
+        "Tests are bounded evidence; mocks/generatedtests can duplicate a mistakenpremise.",
+        "Thirdpartylocks constrain direct/transitiveversions but do not guarantee security or bitidenticalcrossplatformbuilds.",
+        "Digest detects relativebytechanges, not publisheridentity.",
+        "Teachingpackage does not capture runtime/OS/config or sourcecommit binding; genericCIchain states furtherintegrationwork.",
+        "Labelrollback does not undo shipment or externalbusiness effects."
+      ],
+      "sources_verified": [
+        "https://sre.google/sre-book/testing-reliability/",
+        "https://sre.google/sre-book/release-engineering/",
+        "https://pip.pypa.io/en/stable/topics/repeatable-installs/",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      ],
+      "source_check_date": "2026-12-06",
+      "review_limits": "AI-assisted technical/editorial and visual inspection; no independent humanexpert or learnerstudy validation. Site integration/publication is handled separately by the release owner."
+    }
+  ],
+  "example_validation": {
+    "runtime": "Python3.9.6",
+    "tiny_cpu": {
+      "entry": "examples/tiny-cpu/cpu.py",
+      "expected_stdout": "examples/tiny-cpu/expected-output.txt",
+      "tests": "python3 -m unittest discover -s examples/tiny-cpu -v",
+      "passed": 5
+    },
+    "scheduling": {
+      "entry": "examples/scheduling/scheduling.py",
+      "expected_stdout": "examples/scheduling/expected-output.txt",
+      "tests": "python3 -m unittest discover -s examples/scheduling -v",
+      "passed": 6,
+      "optional_observation_run": "python3 examples/scheduling/scheduling.py --observe"
+    },
+    "actual_stdout_matches_expected": true
+  }
+}

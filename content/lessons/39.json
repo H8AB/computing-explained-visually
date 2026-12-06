@@ -1,0 +1,314 @@
+{
+  "id": "39",
+  "unit_id": "T03-L2",
+  "slug": "following-graph-algorithms",
+  "track": "T03",
+  "level": "L2",
+  "prerequisites": [
+    "14",
+    "05"
+  ],
+  "season": 4,
+  "verified_at": "2026-12-06",
+  "minutes": 17,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Princeton Algorithms — Mergesort",
+      "url": "https://algs4.cs.princeton.edu/22mergesort/",
+      "supports": "Recursive divide/sort/merge, sorted-subarray preconditions and O(n log n) time with O(n) auxiliary storage for the standard array implementation. Reverified indexed primary page.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Princeton Algorithms — Programming Model: Binary search",
+      "url": "https://algs4.cs.princeton.edu/11model/",
+      "supports": "Binary search takes a sorted array and narrows an index interval; source is a Java implementation, while the lesson traces the language-independent mechanism.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "Princeton Algorithms — Directed Graphs",
+      "url": "https://algs4.cs.princeton.edu/42digraph/",
+      "supports": "Adjacency-list representation and breadth-first search for shortest directed paths measured by edge count. Reverified through the indexed primary-source page after direct open was unavailable.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "Princeton Algorithms — Shortest Paths",
+      "url": "https://algs4.cs.princeton.edu/44sp/",
+      "supports": "Weighted directed paths, relaxation, nonnegative-weight Dijkstra and explicit unreachable cases. Source implementation details differ from this course's lazy Python heap.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Following an algorithm through a graph",
+    "dek": "Sorting, binary search and two graph algorithms reveal why objectives and preconditions matter.",
+    "scenario": "A fictional route from A to D has several alternatives. “Shortest” might mean fewest connections or lowest summed cost. Before following the graph, a small sorting/search example shows the same discipline: data organization, maintained facts and the question being answered determine which steps are valid.",
+    "sections": [
+      {
+        "heading": "Sorting creates an order that later operations can use",
+        "paragraphs": [
+          "Merge sort divides [8,3,5,1] into [8,3] and [5,1], sorts those halves into [3,8] and [1,5], then merges them. Compare the two current heads, emit the smaller and advance that input: 1, then 3, then 5, then the remaining 8. Each input half must already be sorted; the emitted prefix stays ordered and contains the smallest elements consumed so far.",
+          "Recursion stops at lists of size zero or one. For n elements, merging costs O(n) across one level and there are O(log n) levels, yielding O(n log n) time for the standard array version, with O(n) auxiliary storage. Sorting is work, not a free precondition. For one lookup, a linear scan can avoid preprocessing; repeated lookups may justify maintaining order."
+        ]
+      },
+      {
+        "heading": "Binary search preserves a candidate interval",
+        "paragraphs": [
+          "Use sorted [1,3,5,8] and inclusive bounds lo=0, hi=3. For target 5, mid=floor((lo+hi)/2)=1 gives 3<5, so every index at or below mid can be excluded and lo becomes 2. Then mid=2 yields 5 and returns that index. If lo exceeds hi, no candidate remains; an empty array starts that way.",
+          "The maintained fact is: if a match exists, some match remains inside the candidate interval. Ordering justifies removing a half; the interval shrinks, establishing termination. Random-access arrays give O(log n) probes. On unsorted [3,1,5,8], seeking 3 would incorrectly discard its index after seeing 1 at the first midpoint. With duplicate keys this version finds an occurrence, not necessarily the first; a linked list also lacks constant-time midpoint access."
+        ]
+      },
+      {
+        "heading": "BFS minimizes directed edge count",
+        "paragraphs": [
+          "Our fixed directed graph has A→B=1, B→C=1, C→D=1, A→D=8, A→C=4 and B→D=5. A reverse journey is not implied. BFS ignores those weights, uses a first-in-first-out queue and records a node when enqueuing it. After expanding A, the queue is [B,D,C] in the fixture’s neighbor order, with all three at one hop.",
+          "Expanding B adds no undiscovered node. Popping D yields predecessor A, so the result is A→D: one hop, cost 8. FIFO layers ensure no later discovery can use fewer edges; marking at enqueue avoids duplicate work and cycles. With adjacency lists, each vertex is enqueued at most once and each outgoing edge examined at most once, giving O(V+E) worst-case search time and O(V) extra search storage."
+        ]
+      },
+      {
+        "heading": "Dijkstra minimizes summed nonnegative cost",
+        "paragraphs": [
+          "Start with distance A=0 and other nodes unknown. Extract the current smallest candidate, then relax each outgoing edge: replace a neighbor’s candidate only if the route through this node is cheaper. A first proposes B=1, C=4, D=8. Extracting B=1 improves C to 2 and D to 6; extracting C=2 improves D to 3. Extract D=3 and reconstruct A→B→C→D: three hops and cost 1+1+1=3.",
+          "A candidate is tentative when discovered; the minimum current extraction justifies finalizing it under nonnegative weights. Any unseen continuation cannot reduce a path prefix’s cost. Stop on goal extraction, not first discovery. Negative edges invalidate that reasoning: in a separate example A→B=2, A→C=5, C→B=−4, finalizing B early would miss cost 1. The provided implementation rejects negative weights and allows zero-cost edges."
+        ]
+      },
+      {
+        "heading": "Analyze the implementation and the objective together",
+        "paragraphs": [
+          "The next lesson’s lazy heap stores replacement candidates rather than decreasing keys in place; stale entries are skipped. Its conservative bounds are O(V+E log(E+1)) time and O(V+E) extra space, including graph validation and assuming constant-cost dictionary and weight operations. Storage choice and arithmetic cost matter; a complexity expression is not a measured runtime.",
+          "BFS and Dijkstra need not agree on this weighted graph. If every edge costs one, a minimum-hop path also has minimum cost, which gives a useful comparison property. On real delivery, transit or AI-generated route suggestions, define units, permitted edges and constraints first. An attractive route can be nonexistent, inaccessible or optimize the wrong quantity. Verify the graph and objective as well as the returned sum."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "One graph, two legitimate questions",
+      "nodes": [
+        {
+          "label": "Prepare",
+          "detail": "Sorting and interval reasoning require explicit preconditions"
+        },
+        {
+          "label": "Represent",
+          "detail": "Four nodes, six directed weighted edges"
+        },
+        {
+          "label": "BFS",
+          "detail": "FIFO layers → one hop, cost 8"
+        },
+        {
+          "label": "Dijkstra",
+          "detail": "Minimum candidates → three hops, cost 3"
+        }
+      ],
+      "caption": "The shared graph is fixed and directed. BFS minimizes edges; Dijkstra minimizes additive nonnegative cost. Sorting/binary-search traces show maintained facts; an AI-proposed route enters the same objective and edge checks.",
+      "alt": "An integrated poster shows merge sort and binary search, a six-edge directed graph, BFS and Dijkstra candidate changes, and an AI-proposed route checked against the chosen objective."
+    },
+    "walkthrough": [
+      {
+        "title": "Establish a search precondition",
+        "text": "Merge [3,8] and [1,5] into [1,3,5,8]; binary-search 5 at midpoint indices 1 then 2."
+      },
+      {
+        "title": "Discover by layers",
+        "text": "A enqueues B,D,C at hop distance 1; D’s predecessor is A, giving one edge and cost 8."
+      },
+      {
+        "title": "Improve by weighted cost",
+        "text": "A proposes C=4/D=8; B improves them to 2/6; C improves D to 3."
+      },
+      {
+        "title": "Check what was optimized",
+        "text": "A→D wins on hops; A→B→C→D wins on summed nonnegative cost. Neither is a claim about actual travel."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "BFS finds the cheapest route on any graph.",
+        "correction": "It minimizes edge count; unequal edge costs can favor more hops."
+      },
+      {
+        "claim": "Dijkstra may stop when the goal is first seen.",
+        "correction": "The first route can be expensive. Finalization requires minimum current extraction and nonnegative weights."
+      }
+    ],
+    "industry": {
+      "title": "Business objectives become algorithm requirements",
+      "body": "Fewest transfers, lowest fare and fastest journey are different goals; mixing their units cannot produce a meaningful sum. Algorithms operate on a supplied graph, so stale restrictions or missing accessibility edges can dominate an otherwise correct computation."
+    },
+    "ai": {
+      "title": "A generated candidate still has an objective",
+      "body": "The poster routes an AI-proposed path through objective choice and edge/cost checks. Automated algorithm search also needs a valid evaluator: optimizing a flawed score can improve the measured number while harming the intended task. The course’s dated sources discuss such practices separately; this fixed graph is not a reproduced frontier benchmark."
+    },
+    "takeaways": [
+      "Ordering and maintained facts justify sorting and binary-search steps.",
+      "BFS minimizes hops; Dijkstra minimizes nonnegative additive costs.",
+      "Correctness, complexity and measured speed answer different questions."
+    ],
+    "glossary": [
+      {
+        "term": "Merge",
+        "definition": "Combine sorted inputs while preserving sorted output."
+      },
+      {
+        "term": "Candidate interval",
+        "definition": "Indices that may still contain a searched-for match."
+      },
+      {
+        "term": "BFS",
+        "definition": "Breadth-first search using FIFO distance layers."
+      },
+      {
+        "term": "Relaxation",
+        "definition": "Improving a tentative distance through an examined edge."
+      },
+      {
+        "term": "Priority queue",
+        "definition": "A structure that extracts the smallest-priority candidate."
+      },
+      {
+        "term": "V / E",
+        "definition": "Vertex count / directed-edge count in the supplied graph."
+      }
+    ]
+  },
+  "zh": {
+    "title": "沿着图走一遍算法",
+    "dek": "排序、二分查找与两种图算法，说明目标和前提为什么决定过程。",
+    "scenario": "虚构路线从 A 到 D 有几种走法。“最短”可能指连接数最少，也可能指总成本最低。先看一个排序与查找的小例子，再跟随图算法：数据组织、始终保持的事实以及要回答的问题，共同决定哪些步骤是可靠的。",
+    "sections": [
+      {
+        "heading": "排序先建立后续操作可以利用的秩序",
+        "paragraphs": [
+          "归并排序把 [8,3,5,1] 分为 [8,3] 与 [5,1]，分别排成 [3,8] 与 [1,5]，再归并。每次比较两边当前头部，输出较小者并推进那边：先 1，再 3，再 5，最后余下的 8。两半必须已经有序；输出前缀始终有序，并包含截至此刻已取出的最小元素。",
+          "递归在长度为零或一时停止。标准数组版本每层合并的总工作量为 O(n)，层数 O(log n)，因此时间 O(n log n)，额外存储 O(n)。排序不是免费的前提；只查一次时线性扫描可省去预处理，多次查询时维护有序才可能划算。"
+        ]
+      },
+      {
+        "heading": "二分查找保持“答案仍在候选区间”",
+        "paragraphs": [
+          "对有序数组 [1,3,5,8] 查找 5，使用两端都包含的 lo=0、hi=3。mid=floor((lo+hi)/2)=1，值 3<5，因此可以排除 mid 及其左边，令 lo=2；下一次 mid=2，找到值 5。若 lo>hi，候选区间已空；空数组从一开始就是这种情况。",
+          "保持的事实是：若有匹配，至少一个匹配仍在候选区间中。有序性支持每次排除一半，区间持续缩小支持终止。随机访问数组中只需 O(log n) 次探查；若在无序 [3,1,5,8] 查找 3，首次见到中点的 1 后就会错误排除真正答案。存在重复值时本版本只找某个匹配，不保证首个；链表也没有常数时间访问中点的条件。"
+        ]
+      },
+      {
+        "heading": "BFS 优化有向边数",
+        "paragraphs": [
+          "共用固定图有六条边：A→B=1、B→C=1、C→D=1、A→D=8、A→C=4、B→D=5，不能自动反向通行。BFS 忽略边权，用先进先出队列，并在入队时记录节点。展开 A 后，按示例邻接次序队列为 [B,D,C]，三者均为一跳。",
+          "展开 B 不增加未发现节点；D 出队时前驱为 A，重建得 A→D：一跳、成本 8。先进先出的分层保证后发现路线不可能有更少边；入队即标记避免重复与环。邻接表中每节点最多入队一次，每出边最多检查一次，搜索最坏时间 O(V+E)，额外搜索存储 O(V)。"
+        ]
+      },
+      {
+        "heading": "Dijkstra 优化非负边权之和",
+        "paragraphs": [
+          "初始 A 距离为零，其他节点未知。取出当前最小候选，再松弛它的出边：经此节点的新路线更便宜才替换。A 先提出 B=1、C=4、D=8；取出 B=1 后，C 改为 2、D 改为 6；取出 C=2 后，D 改为 3。最后 D=3 出堆，重建 A→B→C→D，三跳、总成本 1+1+1=3。",
+          "发现时只是暂定候选；非负边权下，当前最小距离出堆才支持确定距离，因为尚未见到的延伸不能降低前缀成本。不能首次发现目标就停止。另一个图 A→B=2、A→C=5、C→B=−4 中，过早确定 B 会错过成本 1。配套实现因此拒绝负权，但允许零权边。"
+        ]
+      },
+      {
+        "heading": "实现、目标与分析必须对齐",
+        "paragraphs": [
+          "下一课实现用懒更新最小堆：改进后插入新候选，旧候选出堆时跳过，不原地 decrease-key。含图校验的保守界为 O(V+E log(E+1)) 时间、O(V+E) 额外空间，假设字典操作及边权运算按常数成本计。存储选择和算术成本都重要；复杂度表达式不是实测耗时。",
+          "在本带权图中，BFS 与 Dijkstra 本来就不该给出同样目标值。若所有边权为一，最少跳数也就是最低成本，可用作核对性质。真实配送、交通与 AI 路线建议还需先定单位、允许边和约束；漂亮路线可能根本不存在、不具备无障碍通行条件，或优化错了目标。要核对图与目标，也核对返回成本。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "同一张图，两个不同问题",
+      "nodes": [
+        {
+          "label": "准备",
+          "detail": "排序与区间推理需要明确前提"
+        },
+        {
+          "label": "表示",
+          "detail": "四节点、六条有向带权边"
+        },
+        {
+          "label": "BFS",
+          "detail": "先进先出分层：一跳、成本 8"
+        },
+        {
+          "label": "Dijkstra",
+          "detail": "最小候选：三跳、成本 3"
+        }
+      ],
+      "caption": "共用图固定且有向；BFS 最少边数，Dijkstra 最低非负可加成本。排序及二分体现保持的事实，AI 候选路线也经过相同目标和边检查。",
+      "alt": "组合图展示归并排序、二分查找、六边有向图、BFS 与 Dijkstra 候选变化，并将 AI 路线提议接入目标及成本核验。"
+    },
+    "walkthrough": [
+      {
+        "title": "建立查找前提",
+        "text": "将 [3,8] 与 [1,5] 归并为 [1,3,5,8]，二分在索引 1、2 依次比较。"
+      },
+      {
+        "title": "按层发现",
+        "text": "A 将 B、D、C 以一跳入队；D 的前驱为 A，所得一条边成本 8。"
+      },
+      {
+        "title": "按成本改进",
+        "text": "A 提出 C=4/D=8，B 改为 2/6，C 再将 D 改为 3。"
+      },
+      {
+        "title": "核对优化目标",
+        "text": "A→D 赢在跳数，A→B→C→D 赢在成本；两者都不是现实行程测量。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "BFS 能在任何图上找出最便宜的路。",
+        "correction": "它优化边数，边权不同时更多跳可能更便宜。"
+      },
+      {
+        "claim": "Dijkstra 首次看到目标就能停。",
+        "correction": "首条路线可能很贵；非负边权下应等当前最小距离出堆再确定。"
+      }
+    ],
+    "industry": {
+      "title": "业务目标会成为算法要求",
+      "body": "最少换乘、最低票价、最短时间是不同目标；混用单位无法得到有意义的总和。算法只处理给定图，过期限制或缺失的无障碍通道，可能比计算本身的正确与否更影响结果。"
+    },
+    "ai": {
+      "title": "生成的候选也必须说明目标",
+      "body": "主图让 AI 提议路线先经过目标选择及边和成本检查。自动算法搜索也需要可靠评价器；优化错误评分可能让数字变好、真实任务变差。有日期的材料另记录当前实践；本固定图不是复现前沿性能基准。"
+    },
+    "takeaways": [
+      "排序和二分需要由有序性与保持的事实支撑。",
+      "BFS 最少跳，Dijkstra 最低非负可加成本。",
+      "正确性、复杂度与实测快慢回答不同问题。"
+    ],
+    "glossary": [
+      {
+        "term": "归并",
+        "definition": "把有序输入合成有序输出。"
+      },
+      {
+        "term": "候选区间",
+        "definition": "仍可能包含匹配值的索引范围。"
+      },
+      {
+        "term": "BFS",
+        "definition": "利用先进先出距离分层的广度优先搜索。"
+      },
+      {
+        "term": "松弛",
+        "definition": "经一条已检查边改进暂定距离。"
+      },
+      {
+        "term": "优先队列",
+        "definition": "按优先级取出最小候选的结构。"
+      },
+      {
+        "term": "V / E",
+        "definition": "图的节点数 / 有向边数。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-06",
+  "current_context_ids": [
+    "algorithm-search-and-objectives"
+  ]
+}

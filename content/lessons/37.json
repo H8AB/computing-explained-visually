@@ -1,0 +1,306 @@
+{
+  "id": "37",
+  "unit_id": "T01-L2",
+  "slug": "trusting-a-procedure",
+  "track": "T01",
+  "level": "L2",
+  "prerequisites": [
+    "05"
+  ],
+  "season": 4,
+  "verified_at": "2026-12-06",
+  "minutes": 15,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MIT — Mathematics for Computer Science, chapters 1, 3 and 5",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+      "supports": "Propositions, induction on steps, state machines and preserved invariants; correctness and termination have different obligations. Original vending example developed for this course.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "AWS — What Automated Reasoning checks do and do not do",
+      "url": "https://docs.aws.amazon.com/en_en/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html",
+      "supports": "Validating translated content against an explicitly defined policy has scope limits; it does not by itself protect against prompt injection or establish arbitrary real-world truth.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "AWS — Troubleshoot and refine an Automated Reasoning policy",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/address-failed-automated-reasoning-tests.html",
+      "supports": "Wrong natural-language translation and wrong formal rules are distinct failure sources; inspect the translation as well as the mathematical result.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Why a procedure can be trusted",
+    "dek": "State, guards and induction turn a plausible story into a claim with explicit boundaries.",
+    "scenario": "A fictional vending machine sells one item for two identical coins. We want to explain why its recorded goods cannot exceed the value inserted. A few successful purchases are useful observations, but they do not cover every length or ordering of insert, dispense and refund events.",
+    "sections": [
+      {
+        "heading": "Choose state that can express the claim",
+        "paragraphs": [
+          "Write a state as (P,D,R,C). P is the total number of coins inserted so far; D counts items dispensed; R counts coins refunded so far; C is the remaining credit in coins. All four are nonnegative integers and initially zero. P, R and C are coin amounts, whereas 2D converts item count into the same coin unit.",
+          "A state machine describes possible next states, not necessarily a finite collection of states. These cumulative counters are unbounded in the mathematical model. We omit stock shortages, multiple customers, counterfeit coins and broken sensors; calling a counter “dispensed” does not establish physical delivery. What is remembered must match what the intended claim needs."
+        ]
+      },
+      {
+        "heading": "Transitions combine a condition and an update",
+        "paragraphs": [
+          "Insert adds one to P and C. Dispense is enabled only when C ≥ 2, then adds one to D and subtracts two from C. Refund adds the old C to R and sets C to zero. Other counters remain unchanged. Each transition is one atomic mathematical step: another event cannot observe only half of its update.",
+          "The condition C ≥ 2 is a guard. With C=1, a dispense request leaves the model state unchanged rather than borrowing a coin or promising later payment. Input eligibility, authorization and sensor accuracy would need separate rules in a real service. An AI-proposed transition must pass the same guard and specification checks; prose suggesting a reasonable action does not enable it."
+        ]
+      },
+      {
+        "heading": "An invariant is a proposition about every reachable state",
+        "paragraphs": [
+          "Consider I: P = 2D + R + C, together with nonnegative integer counters. This expresses conservation: inserted value has become goods, refunds or available credit. A proposition has a truth value under the chosen interpretation; I is a predicate because its truth depends on the state. “If I holds, then the next allowed step preserves I” is an implication, not an observed statistical tendency.",
+          "Follow insert, insert, dispense, insert, refund: (0,0,0,0) → (1,0,0,1) → (2,0,0,2) → (2,1,0,0) → (3,1,0,1) → (3,1,1,0). At the end, 3 = 2×1 + 1 + 0. That trace makes the interpretation inspectable; another trace might reveal a wrong rule, but one successful trace alone does not establish the invariant."
+        ]
+      },
+      {
+        "heading": "Induction covers any finite number of allowed steps",
+        "paragraphs": [
+          "Base case: the zero state satisfies I. For the step, assume I before an arbitrary allowed transition. Insert increases both sides by one. Dispense changes the right side by +2−2=0. Refund replaces R+C by (R+C)+0. Thus the equation is preserved in every case. The guard preserves nonnegative C; the other updates preserve nonnegativity and integer values.",
+          "Induction on the number of transitions now establishes I for every state reachable from the start in any finite valid execution. Since R and C are nonnegative, 2D ≤ P follows. This is a safety statement: the specified bad condition never occurs. The proof checks all transition cases, not merely a large sample of purchases."
+        ]
+      },
+      {
+        "heading": "A true equation can still prove too little",
+        "paragraphs": [
+          "Remove the dispense guard and start by dispensing. The new tuple (0,1,0,−2) still satisfies 0=2×1+0−2, yet a free recorded item has appeared. The equation alone was insufficient; the nonnegativity clause matters. Likewise, inventing a dishonest “insert” event can preserve the equations while misrepresenting actual payment.",
+          "Safety does not imply liveness, such as eventual delivery or refund: doing nothing forever preserves this invariant. Crashes between physical and recorded effects, concurrent updates, finite integer limits and implementation mistakes require further modeling and checks. Contemporary policy-checking AI systems also rely on correctly translated specifications. A proof relative to a wrong policy remains the wrong assurance; tests and operational evidence complement the mathematical argument."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Follow value through guarded transitions",
+      "nodes": [
+        {
+          "label": "State",
+          "detail": "(P,D,R,C), initially all zero"
+        },
+        {
+          "label": "Rules",
+          "detail": "Insert; guarded dispense; refund"
+        },
+        {
+          "label": "Invariant",
+          "detail": "P = 2D + R + C and nonnegativity"
+        },
+        {
+          "label": "Argument",
+          "detail": "Base + every transition case → induction"
+        }
+      ],
+      "caption": "The equation and nonnegative counters jointly imply 2D ≤ P. The toy assumes atomic, accurate transitions; it proves neither physical delivery nor eventual progress.",
+      "alt": "A two-coin vending model tracks inserted coins, dispensed items, refunds and credit; guarded transitions preserve their value equation, with an unguarded negative-credit counterexample and an AI-proposed rule entering the same verification step."
+    },
+    "walkthrough": [
+      {
+        "title": "Start with units",
+        "text": "P, R and C are coins; D is item count. Start (0,0,0,0)."
+      },
+      {
+        "title": "Follow the whole state",
+        "text": "Two inserts produce (2,0,0,2); one guarded dispense produces (2,1,0,0)."
+      },
+      {
+        "title": "Check all rule cases",
+        "text": "Insert balances +1, dispense balances +2−2, refund moves old credit into refunds."
+      },
+      {
+        "title": "State the justified conclusion",
+        "text": "Induction plus nonnegativity gives 2D ≤ P for finite valid traces, conditional on the model."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The equation alone prevents free goods.",
+        "correction": "Without nonnegative credit and its guard, (0,1,0,−2) satisfies the equation."
+      },
+      {
+        "claim": "A proof means the real machine must eventually deliver.",
+        "correction": "This invariant addresses model safety. Liveness, implementation and physical correspondence need additional arguments."
+      }
+    ],
+    "industry": {
+      "title": "Specifications allocate responsibility",
+      "body": "Finance can define accounting units while product and operations define what counts as payment, delivery and recovery. Making those meanings explicit reveals omissions before a service or policy checker is trusted."
+    },
+    "ai": {
+      "title": "Generated rules still need a checked specification",
+      "body": "AWS documentation verified on 2026-12-06 separates policy reasoning from natural-language translation and warns about limits. The same distinction applies to an AI-generated rule: verify what the rule means, which guard it uses and what property is actually preserved; no vendor accuracy number is adopted here."
+    },
+    "takeaways": [
+      "Choose state and units that express the intended claim.",
+      "Prove an invariant by the start state and all allowed transition cases.",
+      "Guards, model assumptions, safety and progress are separate obligations."
+    ],
+    "glossary": [
+      {
+        "term": "State",
+        "definition": "Information needed to determine the modeled next step."
+      },
+      {
+        "term": "Guard",
+        "definition": "A condition that enables a transition."
+      },
+      {
+        "term": "Predicate",
+        "definition": "A proposition whose truth depends on supplied values such as a state."
+      },
+      {
+        "term": "Invariant",
+        "definition": "A property established for all reachable states under the transition rules."
+      },
+      {
+        "term": "Induction",
+        "definition": "A base case and a preservation step covering every finite step count."
+      },
+      {
+        "term": "Safety / liveness",
+        "definition": "A bad event never occurs / desired progress eventually occurs, under stated conditions."
+      }
+    ]
+  },
+  "zh": {
+    "title": "怎样相信一个过程是对的",
+    "dek": "把直觉分成状态、守卫与归纳，明确一个结论究竟保证什么。",
+    "scenario": "虚构售货机每件商品收两枚相同的币。我们要解释：记录中的出货价值为什么不会超过累计投入币额？几次购物顺利只是有用观察，无法覆盖任意长、任意顺序的投币、出货和退款过程。",
+    "sections": [
+      {
+        "heading": "状态必须足以表达要检查的事情",
+        "paragraphs": [
+          "把状态写成 (P,D,R,C)：P 是累计投入币额，D 是累计出货件数，R 是累计退款币额，C 是剩余余额。四项都是非负整数，初态全为零。P、R、C 的单位是币，2D 则把件数换算成同一单位，不能直接把币数与商品件数相加。",
+          "状态机描述允许怎样改变状态，不一定只有有限多个状态。本例累计计数可以无限增长；下一课再讨论有限状态自动机。模型暂不处理缺货、多顾客、假币或传感器故障；把计数命名为“已出货”也不证明实物已落到顾客手中。抽象记住什么，必须与要论证的目标相匹配。"
+        ]
+      },
+      {
+        "heading": "每个转移同时包含条件和更新",
+        "paragraphs": [
+          "投币使 P、C 各加一。出货只在 C ≥ 2 时允许，随后 D 加一、C 减二。退款把旧的 C 加到 R，再将 C 置零；其他计数不变。每次转移在数学模型里是一个原子步骤，不允许另一个事件只看到更新了一半的状态。",
+          "C ≥ 2 是守卫条件。余额为一时，请求出货不改变状态，而不是先欠下一币或默许以后补款。真实服务还要另外定义输入资格、授权和传感器是否可信。AI 提议一条转移规则，也必须经过同样的规格与守卫检查；听起来合理的文字不会自行使动作具备执行条件。"
+        ]
+      },
+      {
+        "heading": "不变量是对所有可达状态的命题",
+        "paragraphs": [
+          "令性质 I 为 P = 2D + R + C，并且四计数均为非负整数：投入币额分布在商品价值、退款与可用余额中。给定解释后有真假的陈述称为命题；I 的真假取决于状态，因此也称谓词。“若 I 在此前成立，则每种允许步骤之后仍成立”是一个蕴含关系，不是对历史频率的估计。",
+          "具体跟踪“投币、投币、出货、投币、退款”：(0,0,0,0) → (1,0,0,1) → (2,0,0,2) → (2,1,0,0) → (3,1,0,1) → (3,1,1,0)。末态满足 3 = 2×1 + 1 + 0。完整轨迹帮助核对变量含义；另一个轨迹可能发现规则错误，但单条成功轨迹还不是普遍证明。"
+        ]
+      },
+      {
+        "heading": "用归纳覆盖任意有限步数",
+        "paragraphs": [
+          "基础：全零初态满足 I。保持：假设任意一次允许转移前 I 成立。投币让等式两侧都加一；出货使右侧变化 +2−2=0；退款只是把 R+C 换成 (R+C)+0。逐类检查覆盖了全部规则。出货守卫保证 C 不会变负，其他更新也保持非负与整数性质。",
+          "对转移次数做数学归纳，就得到：从初态出发，经过任意有限个合法步骤，可达状态仍满足 I。因为 R、C 均非负，进一步推出 2D ≤ P。这是安全性质，说明指定坏情况不会发生。关键是检查所有转移类别，而不是累积很多成功购物样本。"
+        ]
+      },
+      {
+        "heading": "等式为真，不代表保证已经足够",
+        "paragraphs": [
+          "若去掉出货守卫，从全零状态直接出货，会得到 (0,1,0,−2)。0=2×1+0−2 仍成立，却记录了一件未付款商品。等式本身太弱，非负条件及保持它的守卫不可省略。同样，伪造“投币已完成”事件也能让账面平衡，却与真实付款脱节。",
+          "安全不代表活性，例如最终出货或退款：永远不操作也保留该不变量。实物动作与记录之间崩溃、并发更新、有限整数范围和实现错误，都需要追加模型及检查。当代 AI 政策核验还依赖自然语言被正确转成规格；相对于错误规则的证明，仍不是业务想要的保证。数学论证、测试和运行证据各有作用。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "沿着受守卫约束的步骤追踪币额",
+      "nodes": [
+        {
+          "label": "状态",
+          "detail": "(P,D,R,C)，初态全零"
+        },
+        {
+          "label": "规则",
+          "detail": "投币；有余额条件的出货；退款"
+        },
+        {
+          "label": "不变量",
+          "detail": "币额守恒与非负整数"
+        },
+        {
+          "label": "论证",
+          "detail": "初态 + 每类转移保持 → 归纳"
+        }
+      ],
+      "caption": "等式与非负条件共同推出 2D ≤ P。模型假定转移原子、记录准确；没有证明真实送达或最终进展。",
+      "alt": "两币售货模型记录累计投入、出货、退款和余额，受守卫约束的转移保持守恒式；图中展示负余额反例，并把 AI 提议规则接入同样的核对过程。"
+    },
+    "walkthrough": [
+      {
+        "title": "先定含义与单位",
+        "text": "P、R、C 是币额，D 是件数，初态 (0,0,0,0)。"
+      },
+      {
+        "title": "追踪完整状态",
+        "text": "两次投币得到 (2,0,0,2)，一次受守卫约束的出货得到 (2,1,0,0)。"
+      },
+      {
+        "title": "覆盖全部规则",
+        "text": "投币两边各加一，出货右边 +2−2，退款搬移旧余额。"
+      },
+      {
+        "title": "说清结论范围",
+        "text": "归纳与非负条件支持有限合法过程中的 2D ≤ P，前提是模型对应现实。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "只要等式平衡，就不会白拿商品。",
+        "correction": "没有余额非负及守卫时，(0,1,0,−2) 仍满足等式。"
+      },
+      {
+        "claim": "证明过就意味着机器最终一定送达。",
+        "correction": "该不变量只讨论模型安全，进展、实现和实物对应还需额外论证。"
+      }
+    ],
+    "industry": {
+      "title": "规格使职责可核对",
+      "body": "财务定义币额口径，产品和运维定义什么算付款、交付与恢复。先把含义写清，才能发现服务或政策核验遗漏了哪些条件。"
+    },
+    "ai": {
+      "title": "生成的规则仍要经过同样核验",
+      "body": "2026-12-06 核验的 AWS 文档区分政策推理与自然语言翻译，并说明适用限制。AI 生成规则同样要核对含义、守卫和真正保持的性质；本课不采用厂商准确率作为保证。"
+    },
+    "takeaways": [
+      "先选择能表达目标的状态与单位。",
+      "从初态成立、全部转移保持来论证不变量。",
+      "守卫、模型前提、安全与最终进展是不同责任。"
+    ],
+    "glossary": [
+      {
+        "term": "状态",
+        "definition": "决定模型下一步所需的信息。"
+      },
+      {
+        "term": "守卫",
+        "definition": "允许一个转移发生的条件。"
+      },
+      {
+        "term": "谓词",
+        "definition": "真假取决于所给数值或状态的命题。"
+      },
+      {
+        "term": "不变量",
+        "definition": "在给定规则下对所有可达状态成立的性质。"
+      },
+      {
+        "term": "归纳",
+        "definition": "用基础与保持步骤覆盖任意有限步数的论证方法。"
+      },
+      {
+        "term": "安全 / 活性",
+        "definition": "指定坏事不发生 / 期望的进展最终发生，均需声明条件。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-06",
+  "current_context_ids": [
+    "proofs-and-specifications"
+  ]
+}

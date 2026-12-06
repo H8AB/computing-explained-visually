@@ -4,13 +4,13 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 03: From a photo to a knowledge assistant with sources](https://h8ab.github.io/computing-explained-visually/en/seasons/03/) · [Original72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 04: From verified rules to delivered services](https://h8ab.github.io/computing-explained-visually/en/seasons/04/) · [Original72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**Three seasons: 36 image-led lessons, 72 GPT teaching posters, in selectable English and Chinese.**
+**Four seasons: 48 image-led lessons, 96 GPT teaching posters, in selectable English and Chinese.**
 
 **v0.3.1 revisits all 24 lessons in seasons 01/02 for explanatory depth.**
 The revision fills missing mechanisms and complete traces, states assumptions
@@ -74,6 +74,23 @@ The SQLite order example and lost-response retry example are complete, checked d
 
 The accessible triangle-to-pixel stepper and offline source-backed assistant are complete demonstrations. The assistant combines a tiny trained topic router with permission/version/deletion filtering and exact source quotations; it does not call an LLM. Every new lesson includes dated contemporary evidence.
 
+## The fourth season · original-plan units
+
+37. **T01-L2** — Why a procedure can be trusted
+38. **T01-L3** — Build a small rule-based world
+39. **T03-L2** — Following an algorithm through a graph
+40. **T03-L3** — A measurable route planner
+41. **T04-L3** — Inspecting a miniature CPU
+42. **T05-L2** — Scheduling and protecting resources
+43. **T05-L3** — Following a scheduling and concurrency example
+44. **T08-L2** — Changing software reliably
+45. **T08-L3** — Delivering a small service
+46. **T10-L2** — Why one lock is not enough
+47. **T10-L3** — Checking a design in a closed teaching environment
+48. **T12-L1** — How computing creates and captures value
+
+Six complete demonstrations cover a finite-state recognizer, directed routes, a tiny CPU/cache, scheduling/queues, loopback service delivery and closed security checks. Current AI/industry situations belong inside the illustrations; dated evidence remains in supporting notes. Familiar-story entry points and a local reading bookmark make the growing course easier to enter.
+
 ## Run and maintain
 
 Python 3.9+ and the standard library build the course and run the Python demonstrations. No install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
@@ -82,6 +99,7 @@ Python 3.9+ and the standard library build the course and run the Python demonst
 python3 scripts/check_content.py
 python3 scripts/check_curriculum.py
 python3 scripts/check_visuals.py
+python3 scripts/check_examples.py
 python3 -m unittest discover -s examples/bill-analyzer -v
 python3 scripts/build.py
 python3 -m http.server 8000 --directory docs
@@ -98,7 +116,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 72 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 96 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.

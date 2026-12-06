@@ -1,0 +1,38 @@
+{
+  "38": {
+    "folder": "rule-world",
+    "entrypoint": "world.py",
+    "en": "A complete finite-state recognizer with legal, illegal and unknown-token cases. The 1,365 enumerated strings are a bounded check, not a proof for all lengths.",
+    "zh": "完整有限状态识别器展示合法、非法与未知输入。枚举 1,365 个字符串是有界核对，不是对所有长度的证明。"
+  },
+  "40": {
+    "folder": "route-planner",
+    "entrypoint": "planner.py",
+    "en": "A fixed directed graph separates fewest hops from least nonnegative cost. Optional timing measures this machine; an independent small-graph oracle checks distances.",
+    "zh": "固定有向图区分边数最少与非负总成本最低。可选计时测量本机；独立小图枚举核对最短距离。"
+  },
+  "41": {
+    "folder": "tiny-cpu",
+    "entrypoint": "cpu.py",
+    "en": "A deliberately tiny instruction machine and a separate direct-mapped cache simulator. Instruction and hit counts are model results, not real CPU timings.",
+    "zh": "刻意缩小的指令机与独立直接映射缓存模拟器。指令和命中计数是模型结果，不是真实 CPU 耗时。"
+  },
+  "43": {
+    "folder": "scheduling",
+    "entrypoint": "scheduling.py",
+    "en": "Two scheduling policies use the same three jobs. A bounded producer–consumer queue follows separately; simulated waiting time differs from measured local process time.",
+    "zh": "两种调度策略使用相同三个任务，另展示有界生产者消费者队列。模拟等待时间与本地测量的进程时间分开。"
+  },
+  "45": {
+    "folder": "service-delivery",
+    "entrypoint": "service.py",
+    "en": "A real loopback HTTP service changes v1 to v2 and back while keeping the business status shipped. No public service or container deployment is claimed.",
+    "zh": "真实回环 HTTP 服务从 v1 切到 v2 再切回，业务状态始终为 shipped。不声称公开服务或容器部署已经完成。"
+  },
+  "47": {
+    "folder": "security-check",
+    "entrypoint": "check.py",
+    "en": "Synthetic identities check object-level access, redacted logs and an actual restore in temporary files. Trusted principals are fixtures; the separately held digest checks integrity.",
+    "zh": "虚构身份核对对象权限、脱敏日志，并在临时文件中实际恢复。可信身份为测试夹具；单独保管的摘要核对完整性。"
+  }
+}

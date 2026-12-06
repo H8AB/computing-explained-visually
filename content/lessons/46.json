@@ -1,0 +1,327 @@
+{
+  "id": "46",
+  "slug": "why-one-lock-is-not-enough",
+  "track": "T10",
+  "level": "L2",
+  "prerequisites": [
+    "23",
+    "17"
+  ],
+  "unit_id": "T10-L2",
+  "season": 4,
+  "verified_at": "2026-12-06",
+  "minutes": 15,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "IETF RFC 8446 — TLS 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "supports": "Handshake authentication, traffic protection, traffic-key lifecycle and endpoint/traffic-analysis limits.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "IETF RFC 9525 — Service identity in TLS",
+      "url": "https://www.rfc-editor.org/rfc/rfc9525.html",
+      "supports": "Expected reference identity, certificate identifier matching and mismatch outcomes.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "OWASP — Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "supports": "Session identifiers, renewal, expiry, revocation and browser-handling boundaries.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "OWASP — Secrets Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "supports": "Secret inventory, protection, rotation, revocation and incident response.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "OWASP — Input Validation Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      "supports": "Field contracts, normalization/decoding, semantic constraints and validation versus context-specific interpretation controls.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "OWASP — Docker Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+      "supports": "Least privilege, shared-kernel scope, allowed mounts/network and stronger-isolation tradeoffs.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "dek": "A protected connection can carry a valid session making a forbidden request. Each boundary needs its own rule.",
+    "scenario": "An AI shopping assistant acting for customer C2 asks to read O15, owned by C1. The network connection is encrypted and C2 is logged in. The correct outcome is still denial. Following that request explains why one padlock cannot represent the security of a whole system.",
+    "sections": [
+      {
+        "heading": "TLS trust begins with the name the client intended",
+        "paragraphs": [
+          "For a certificate-authenticated TLS connection to shop.example, a client starts with an expected service name and its own trusted root store. It checks that the presented certificate identity matches that name, that a valid chain leads to an accepted trust anchor, and that relevant validity and protocol checks succeed. The handshake also proves possession of the corresponding private key. An arbitrary certificate sent by a stranger is not trusted merely because it contains a familiar-looking name.",
+          "TLS then protects connection traffic against specified disclosure and modification threats. If TLS terminates at a proxy, that endpoint can process the plaintext and another connection may begin behind it. A compromised endpoint can expose data before encryption or after decryption. Server identity verification therefore does not establish that C2 may read C1’s order, that the application’s answer is true, or that every observer learns nothing from timing and traffic size."
+        ]
+      },
+      {
+        "heading": "Keys have creation, use and retirement responsibilities",
+        "paragraphs": [
+          "A certificate private key, a connection’s traffic secrets and an application session token are different objects with different lifetimes. A system needs to generate suitable unpredictable secrets, restrict who or what can use them, distribute them through controlled paths and keep them out of code and logs. Identifying their owners and dependent services makes replacement possible without guessing which workload will break.",
+          "Rotation introduces a new key or token; revocation ends acceptance of an old credential under the relevant mechanism. Updating one component while another still accepts an exposed value may leave the incident unresolved. Likewise, replacement cannot erase copied plaintext or retroactively make a stolen secret unknown. Recovery must also preserve access to legitimate encrypted archives where required. The right response depends on which secret was exposed and when, not a universal “change every key” recipe."
+        ]
+      },
+      {
+        "heading": "A session connects requests to a currently acceptable identity",
+        "paragraphs": [
+          "After authentication, an application can issue a difficult-to-guess session identifier tied to server-held identity and state. A request presenting it needs checks for validity, expiry and revocation. Browser deployments also need appropriate cookie transport and script-access restrictions; possession of a token is not proof that it was never stolen. Session identifiers should not be exposed in URLs or copied into ordinary logs.",
+          "Renewing an identifier after login or a privilege change limits session-fixation problems; idle and absolute expiry bound different forms of persistence. Expiry is a policy choice with usability and risk costs, and client-side display alone cannot enforce it. In the worked case, C2’s session is valid. A separate server-controlled rule then checks action read and O15’s owner C1, so the request is denied. A successful login from yesterday does not authorize every later resource."
+        ]
+      },
+      {
+        "heading": "Validate meaning before using input in another context",
+        "paragraphs": [
+          "The server must treat object identifiers, tool arguments, file names and model output as inputs requiring interpretation. Validate the expected type, size, range and business relationships at the boundary. For example, quantity −1 can be a well-formed integer and still violate the purchase rule. An allowed order-ID format does not prove ownership. A forwarded role or hostname supplied by the caller cannot simply become trusted policy.",
+          "Validation also differs from making output safe in a destination language: structured database parameters, appropriate HTML encoding and constrained file paths address different interpretation risks. Repeatedly decoding or inconsistently normalizing input can make the checked value differ from the used value. Rejecting all punctuation is no substitute for a defined field contract and can exclude legitimate names. Useful checks preserve intended content while preventing it from being interpreted as unintended control."
+        ]
+      },
+      {
+        "heading": "Isolation and independent controls limit different consequences",
+        "paragraphs": [
+          "A restricted process can have narrow file access, network destinations and resource limits. That reduces what a faulty application or agent can reach, but shared kernels, allowed mounts and exposed credentials remain part of the boundary. A container is not automatically an absolute wall; a virtual-machine boundary changes assumptions rather than supplying universal security. Permissions should match the task, including what must happen after a process fails.",
+          "Defense in depth combines controls with distinct jobs: TLS protects a connection, sessions track identity state, authorization governs the object/action, validation constrains input, isolation limits reach, and logs plus recovery support response. Two checks sharing the same incorrect identity source can fail together. An agent’s fluent plan is therefore an intent, not permission: policy outside the agent must enforce the action. These conceptual steps specify useful properties; they are not a full threat model or certification that every implementation satisfies them."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Valid connection and session, denied order read",
+      "nodes": [
+        {
+          "label": "Intent",
+          "detail": "AI assistant for C2 requests O15"
+        },
+        {
+          "label": "TLS",
+          "detail": "Expected name, chain, validity and key proof"
+        },
+        {
+          "label": "Session",
+          "detail": "C2 is valid and unexpired"
+        },
+        {
+          "label": "Policy",
+          "detail": "Read O15 requires ownership; owner is C1"
+        },
+        {
+          "label": "Deny",
+          "detail": "No order read; record the permitted decision evidence"
+        }
+      ],
+      "caption": "TLS, session state and object authorization answer different questions. Lifecycle, input validation and isolation reduce other risks; the generated plan cannot grant itself a capability.",
+      "alt": "An AI assistant for C2 uses protected TLS to shop.example and a valid session, but an external ownership check denies reading C1’s O15. Input validation rejects negative quantity; key lifecycle and restricted execution show separate defenses."
+    },
+    "walkthrough": [
+      {
+        "title": "Choose the expected service",
+        "text": "The client checks shop.example against a valid certificate chain and its own trust anchors."
+      },
+      {
+        "title": "Check the session",
+        "text": "The application accepts the current C2 session, not an unverified role assertion."
+      },
+      {
+        "title": "Check object and action",
+        "text": "O15 belongs to C1; the independent rule denies C2 reading it."
+      },
+      {
+        "title": "Limit the remainder",
+        "text": "Constrain inputs and execution reach, protect secrets and retain appropriate recovery evidence."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "HTTPS means the whole request is authorized and safe.",
+        "correction": "It protects a connection under defined assumptions; identity, permissions, endpoints and application meaning remain separate."
+      },
+      {
+        "claim": "Rotating a key reverses everything exposed by the old key.",
+        "correction": "Replacement changes future key use; copied secrets or plaintext and dependent systems require a broader response."
+      }
+    ],
+    "industry": {
+      "title": "Boundaries belong to operating responsibilities",
+      "body": "Identity teams, application owners, platform operators and recovery owners manage different assumptions. Naming who can change a rule or revoke a credential makes those responsibilities inspectable."
+    },
+    "ai": {
+      "title": "An action policy must outlive a generated plan",
+      "body": "Agent-generated arguments cross the same input and authorization boundaries. A model can propose a read or export; an independent executor decides whether the caller may perform that exact action."
+    },
+    "takeaways": [
+      "Verify intended service identity, not just the presence of a certificate.",
+      "Session, key and authorization lifetimes need explicit enforcement.",
+      "Combine distinct controls and state their shared assumptions and recovery limits."
+    ],
+    "glossary": [
+      {
+        "term": "Trust anchor",
+        "definition": "A root of trust selected by the client for validating an identity chain."
+      },
+      {
+        "term": "Traffic secret",
+        "definition": "Key material used to protect communication on a connection."
+      },
+      {
+        "term": "Session",
+        "definition": "Application state connecting a sequence of requests to an identity and conditions."
+      },
+      {
+        "term": "Revocation",
+        "definition": "Ending acceptance of a credential or capability through its defined mechanism."
+      },
+      {
+        "term": "Defense in depth",
+        "definition": "Cooperating controls addressing different risks and consequences."
+      }
+    ],
+    "title": "Why one lock is not enough"
+  },
+  "zh": {
+    "dek": "受保护的连接也能传来持有有效会话的越权请求，每个边界都需要自己的规则。",
+    "scenario": "AI 购物助手代表顾客 C2 读取属于 C1 的 O15。连接已加密，C2 也已登录，正确结果仍是拒绝。沿着请求走一遍，就能看清为什么一把挂锁代表不了整个系统的安全。",
+    "sections": [
+      {
+        "heading": "TLS 信任从客户端原本要找的名字开始",
+        "paragraphs": [
+          "使用证书认证连接 shop.example 时，客户端持有预期服务名和自己的信任根。它检查证书身份是否匹配、有效证书链能否通向接受的信任锚，以及有效期和协议检查；握手还证明对方持有对应私钥。陌生人发来的证书不会因为写着熟悉名字就自动可信。",
+          "TLS 在相应假设下保护连接流量免遭泄露或修改。若连接终止于代理，该端点能处理明文，后面可能另建连接；已失陷端点可在加密前或解密后泄露资料。验证服务器身份不证明 C2 有权读 C1 订单、不证明回答真实，也不保证流量大小与时序毫无可观察信息。"
+        ]
+      },
+      {
+        "heading": "密钥需要生成、使用与退役责任",
+        "paragraphs": [
+          "证书私钥、连接流量秘密和应用会话令牌是不同对象，寿命不同。系统要生成适当的不可预测秘密、限制使用者、控制分发路径，避免进入代码和日志。记录负责人及依赖服务，才能在更换时知道哪些工作负载会受影响。",
+          "轮换引入新值，撤销则通过相应机制停止接受旧凭证；一个组件更新而另一个仍接受泄露值，事故可能尚未解决。更换不能抹去已复制的明文或让被盗秘密重新未知。必要时还要维持合法加密档案的恢复能力；应对取决于泄露对象与时间，不是统一“换掉所有密钥”。"
+        ]
+      },
+      {
+        "heading": "会话把多次请求连接到当前可接受的身份",
+        "paragraphs": [
+          "认证后，应用可发出难猜的会话标识，绑定服务端身份与状态。每次使用仍需检查有效性、过期与撤销。浏览器还需适当的 Cookie 传输和脚本访问限制；持有令牌不证明它从未被盗，会话值也不应进入 URL 或普通日志。",
+          "登录或权限改变后更新标识可限制会话固定问题，空闲与绝对过期约束不同持续状态，需权衡风险和使用体验，不能只靠客户端画面执行。本例 C2 会话有效，独立服务端规则再检查 read 动作与 O15 所有者 C1，因此拒绝；昨天登录成功不授权未来所有资源。"
+        ]
+      },
+      {
+        "heading": "在另一上下文使用输入前，先验证意义",
+        "paragraphs": [
+          "对象编号、工具参数、文件名和模型输出都需解释。边界上检查类型、长度、范围与业务关系：quantity 为 −1 是合法整数，仍违反购物规则；订单号格式正确也不证明所有权。调用者附带的角色或主机名，不能直接变成可信策略。",
+          "输入校验还不同于目标语言安全：数据库参数、HTML 输出编码和受限路径应对不同解释风险。重复解码或不一致规范化会让“检查的值”不同于“使用的值”。禁止全部标点不能替代字段契约，还可能排除合法姓名；检查应保留正确内容，避免它被当成非预期控制。"
+        ]
+      },
+      {
+        "heading": "隔离和独立控制限制不同后果",
+        "paragraphs": [
+          "受限进程可以只有少量文件、网络目的地和资源额度，减少应用或代理出错时的触达范围；共享内核、允许挂载和暴露凭证仍属边界。容器不是绝对围墙，虚拟机也只是改变假设。权限应对应任务，并说明进程失败后怎么办。",
+          "纵深防护分工协作：TLS 保护连接，会话追踪身份状态，授权约束对象与动作，校验限制输入，隔离限制触达，日志与恢复帮助响应。两道检查若依赖同一个错误身份源，也可能一起失效。代理流畅的计划只是意图，外部策略仍须执行权限；这组概念不是完整威胁模型，也不认证所有实现都满足性质。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "连接与会话有效，订单读取仍被拒绝",
+      "nodes": [
+        {
+          "label": "意图",
+          "detail": "AI 助手代表 C2 请求 O15"
+        },
+        {
+          "label": "TLS",
+          "detail": "预期名称、链、有效期与私钥证明"
+        },
+        {
+          "label": "会话",
+          "detail": "C2 有效且未过期"
+        },
+        {
+          "label": "策略",
+          "detail": "读取须符合所有权；O15 属于 C1"
+        },
+        {
+          "label": "拒绝",
+          "detail": "不读取订单，只记录允许保留的决策证据"
+        }
+      ],
+      "caption": "TLS、会话与对象授权回答不同问题。生命周期、输入校验、隔离应对其他风险，生成计划不能给自己赋权。",
+      "alt": "AI 助手代表 C2 通过受保护连接访问 shop.example，虽有有效会话，独立所有权检查仍拒绝读取 C1 的 O15。输入校验拒绝负数量，密钥生命周期与受限运行展示其他防线。"
+    },
+    "walkthrough": [
+      {
+        "title": "选择预期服务",
+        "text": "客户端用自身信任根核对 shop.example、有效证书链和私钥证明。"
+      },
+      {
+        "title": "检查会话",
+        "text": "应用接受当前 C2 会话，不接受未经核验的角色自述。"
+      },
+      {
+        "title": "检查对象与动作",
+        "text": "O15 属于 C1，独立规则拒绝 C2 读取。"
+      },
+      {
+        "title": "限制余下风险",
+        "text": "校验输入和触达范围、保护秘密并保留适当恢复证据。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "HTTPS 表示整个请求已经授权且安全。",
+        "correction": "它在相应假设下保护连接；身份、权限、端点和业务意义仍需处理。"
+      },
+      {
+        "claim": "轮换会撤销旧密钥造成的一切暴露。",
+        "correction": "更换影响后续使用；已复制秘密、明文和依赖系统需要更完整响应。"
+      }
+    ],
+    "industry": {
+      "title": "边界对应运行责任",
+      "body": "身份、应用、平台与恢复负责人管理不同假设；明确谁能改规则或撤销凭证，职责才可检查。"
+    },
+    "ai": {
+      "title": "动作策略独立于生成计划",
+      "body": "代理生成的参数仍跨越输入与授权边界。模型可以提出读取或导出，独立执行器决定调用者能否做这件具体的事。"
+    },
+    "takeaways": [
+      "核对预期服务身份，不只看有没有证书。",
+      "会话、密钥与权限的寿命需要明确执行。",
+      "组合不同控制，同时说明共同假设与恢复边界。"
+    ],
+    "glossary": [
+      {
+        "term": "信任锚",
+        "definition": "客户端选择、用于验证身份链的信任起点。"
+      },
+      {
+        "term": "流量秘密",
+        "definition": "用于保护某连接通信的密钥材料。"
+      },
+      {
+        "term": "会话",
+        "definition": "把一系列请求连接到身份与条件的应用状态。"
+      },
+      {
+        "term": "撤销",
+        "definition": "通过既定机制停止接受某凭证或能力。"
+      },
+      {
+        "term": "纵深防护",
+        "definition": "应对不同风险与后果的多种协作控制。"
+      }
+    ],
+    "title": "一把锁为什么还不够"
+  },
+  "current_context_ids": [
+    "external-action-policy"
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "id": "42",
+  "unit_id": "T05-L2",
+  "slug": "scheduling-and-protecting-resources",
+  "track": "T05",
+  "level": "L2",
+  "prerequisites": [
+    "28",
+    "25"
+  ],
+  "season": 4,
+  "verified_at": "2026-12-06",
+  "minutes": 20,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OSTEP — Scheduling: Introduction",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "supports": "Runnable scheduling, policies, response objectives and switching tradeoffs.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "OSTEP — Paging: Introduction",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf",
+      "supports": "Per-process page tables, page/frame translation and preserved offsets.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "OSTEP — Beyond Physical Memory: Mechanisms",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf",
+      "supports": "Resident mappings, fault handling and backing-store I/O.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s4",
+      "title": "OSTEP — I/O Devices",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf",
+      "supports": "Device requests, interrupts, polling and DMA.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s5",
+      "title": "OSTEP — Common Concurrency Problems",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf",
+      "supports": "Atomicity errors, deadlock conditions and lock ordering.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s6",
+      "title": "OSTEP — Condition Variables",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+      "supports": "Wait releases and reacquires the associated lock; predicates require loop checks; bounded-buffer coordination.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Scheduling and protecting resources",
+    "dek": "The operating system coordinates time, addresses, devices and shared updates.",
+    "scenario": "A photo export, a video call and an AI assistant share a computer. Their slowness can have different causes: waiting for a CPU, waiting for I/O, missing a resident page, or waiting for a lock.",
+    "sections": [
+      {
+        "heading": "A runnable task is not a running task",
+        "paragraphs": [
+          "A scheduler chooses a runnable thread for a CPU. A context switch saves the old execution context, such as registers and the instruction position, and restores another. A timer can return a running task to the ready queue. A task waiting for an unavailable I/O result is blocked instead: giving it more CPU time does not produce the missing data.",
+          "Follow a photo reader: running A requests a file read through a system call; if it must wait, A becomes blocked and ready B can run. The device completes, an interrupt handler processes completion, and A becomes ready. A runs again only when selected. Scheduling policy balances goals such as responsiveness, throughput and fairness; switching itself costs work and can disturb caches. No policy optimizes every workload or objective. Ready tasks can proceed when granted CPU time; blocked tasks first need another event or resource."
+        ]
+      },
+      {
+        "heading": "Virtual addresses are translated, not simply renamed",
+        "paragraphs": [
+          "Processes use virtual addresses. Paging divides that space into pages and physical RAM into equal-sized frames. With illustrative 4096-byte pages, virtual address 0x1234 has virtual page number 1 and offset 0x234. This process’s page-table entry maps page 1 to frame 5 with read permission and present=true. Translation preserves the offset: physical address is 5×4096+0x234=0x5234.",
+          "The memory-management hardware checks mappings and access permissions. Another process can map its own page 1 elsewhere, so equal virtual numbers do not imply shared data. A TLB caches recent translations; missing the TLB can require a page-table lookup without a page fault. Page tables occupy memory, translation has overhead, and page sizes differ across machines. Virtual-memory isolation depends on correctly configured hardware and operating-system enforcement, not on secrecy of address numbers. Changing the offset would select a different byte. Hexadecimal notation changes only how the address is written."
+        ]
+      },
+      {
+        "heading": "A page fault is a request for operating-system handling",
+        "paragraphs": [
+          "An absent resident mapping can trap to a page-fault handler. For a valid new anonymous page, the system may allocate and zero RAM; a copy-on-write fault may copy an existing shared page. A file-backed or swapped-out page may require storage I/O. Thus a page fault does not always read a disk, and a protection fault does not mean the system should grant access.",
+          "For a legitimate missing page, the handler establishes a permitted mapping, updates relevant translation state and retries the instruction. If storage is needed, the task can block meanwhile. An invalid or forbidden access can instead be rejected. RAM pressure may require reclaiming frames and writing modified data back; repeated eviction and refetching can cause thrashing. A large virtual address range does not manufacture physical RAM, storage bandwidth or unlimited successful allocations. A normal demand-allocation fault may permit retry; a forbidden access may terminate the task. The same exception category does not imply the same recovery."
+        ]
+      },
+      {
+        "heading": "I/O and shared memory need different coordination",
+        "paragraphs": [
+          "A driver translates operating-system requests into device operations. Interrupts can notify completion; DMA can move data between a device and memory without the CPU copying every byte. Neither removes authorization, buffer ownership or completion handling. Polling can be appropriate under some workloads, while interrupt handling also costs work. File reads satisfied by a memory cache need not issue physical device requests.",
+          "Shared memory introduces another problem. Two threads each reading counter 0, adding one and writing 1 lose an update. A mutex covering the whole read–modify–write operation serializes them: 0→1→2. Locking only the final assignment is insufficient because both earlier reads can still see 0. A condition variable or synchronized queue coordinates waiting for a predicate or item; it does not make arbitrary surrounding business operations atomic. All threads accessing that shared update must obey the same locking discipline; one cooperating thread cannot constrain another that bypasses it. Condition-variable waiting releases the associated lock while sleeping and reacquires it before returning. Recheck the predicate in a loop: waking does not guarantee the condition still holds."
+        ]
+      },
+      {
+        "heading": "Protection and progress are separate responsibilities",
+        "paragraphs": [
+          "Locks can create deadlock: T1 holds L1 and waits for L2 while T2 holds L2 and waits for L1. Mutual exclusion, holding while waiting, no forced resource removal and a circular wait sustain this case. Requiring both threads to acquire L1 before L2 breaks the cycle. Timeouts may help recovery but need cleanup; they do not automatically restore partially changed state.",
+          "A busy AI assistant can therefore contend for CPU, RAM, device bandwidth and locks independently. More threads or a faster accelerator cannot fix every bottleneck. Observe which resource is constrained, preserve isolation, bound queued work and choose an appropriate policy. This lesson explains mechanisms, not the exact scheduler or memory policy of every current operating system; the dated resource context supplies current applications with their evidence limits. Locks restrict interleavings but do not alone guarantee freedom from deadlock or starvation. Draw both ownership and waiting edges."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "Scheduling and protecting resources",
+      "nodes": [
+        {
+          "label": "Ready",
+          "detail": "Eligible to compete for CPU time"
+        },
+        {
+          "label": "Running",
+          "detail": "Owns a CPU execution context"
+        },
+        {
+          "label": "Blocked",
+          "detail": "Waiting for an event or resource"
+        },
+        {
+          "label": "Translate",
+          "detail": "Page number becomes frame number; offset stays"
+        },
+        {
+          "label": "Synchronize",
+          "detail": "Protect state transitions and coordinate waiting"
+        }
+      ],
+      "caption": "CPU readiness, address translation, I/O completion and lock ownership solve different problems. The worked 4KiB translation maps VA0x1234 to PA0x5234.",
+      "alt": "CPU readiness, address translation, I/O completion and lock ownership solve different problems. The worked 4KiB translation maps VA0x1234 to PA0x5234."
+    },
+    "walkthrough": [
+      {
+        "title": "Block on I/O",
+        "text": "A requests missing file data; B can use the CPU while the device works."
+      },
+      {
+        "title": "Translate an address",
+        "text": "VPN1 maps to frame5; offset0x234 is preserved, producing0x5234."
+      },
+      {
+        "title": "Handle the fault",
+        "text": "A legitimate absent page may be zero-filled, copied or read; a forbidden access is rejected."
+      },
+      {
+        "title": "Protect and progress",
+        "text": "A whole critical section prevents lost updates; consistent lock order avoids the illustrated cycle."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Every page fault means a disk read.",
+        "correction": "Demand-zero and copy-on-write faults can be resolved using RAM; protection faults can be rejected."
+      },
+      {
+        "claim": "A task with a completion event immediately runs.",
+        "correction": "Completion normally makes it ready. CPU scheduling still decides when it actually runs."
+      }
+    ],
+    "industry": {
+      "title": "Diagnose the waiting resource",
+      "body": "Photo exports and business tools can be CPU-bound, memory-constrained or I/O-bound. Buying computation does not remove permission mistakes, lock cycles or storage waits."
+    },
+    "ai": {
+      "title": "AI competes for several resources",
+      "body": "Inference workloads combine model data movement, CPU orchestration and sometimes accelerators. The same scheduling and protection principles remain necessary; virtual address space is not extra RAM or accelerator memory."
+    },
+    "takeaways": [
+      "Ready, running and blocked describe different states.",
+      "Page translation preserves offsets and enforces permissions.",
+      "Synchronization must protect both correctness and progress."
+    ],
+    "glossary": [
+      {
+        "term": "Context switch",
+        "definition": "Saving one execution context and restoring another."
+      },
+      {
+        "term": "Page table",
+        "definition": "A structure recording virtual-page mappings and access attributes."
+      },
+      {
+        "term": "TLB",
+        "definition": "A cache of address translations, distinct from a data cache."
+      },
+      {
+        "term": "Page fault",
+        "definition": "An exception requiring OS handling for a page-related mapping or permission condition."
+      },
+      {
+        "term": "Critical section",
+        "definition": "An operation on shared state that must obey a synchronization discipline."
+      },
+      {
+        "term": "Deadlock",
+        "definition": "A set of tasks cannot progress because each waits for resources held by others in the set."
+      }
+    ]
+  },
+  "zh": {
+    "title": "操作系统怎样安排和保护资源",
+    "dek": "处理器时间、地址、设备与共享更新，需要不同的协调机制。",
+    "scenario": "照片导出、视频通话与AI助手共用电脑。“卡住”可能分别来自等待CPU、等待I/O、页面未驻留或等待锁，不能只用一个速度指标解释。",
+    "sections": [
+      {
+        "heading": "可以运行，不等于正在运行",
+        "paragraphs": [
+          "调度器为CPU选择可运行线程。上下文切换保存原任务的寄存器、指令位置等，再恢复另一任务。定时器可把运行任务送回就绪队列；等待尚未到达的I/O结果则属于阻塞，继续分配CPU也不会凭空产生所需数据。",
+          "跟踪照片读取：A运行时通过系统调用请求文件，若必须等待便阻塞，B可使用CPU；设备完成后由中断处理程序处理，A回到就绪，等再次被选中才运行。策略要平衡响应、吞吐与公平；切换本身消耗工作，还可能扰动缓存，没有策略能对所有负载和目标同时最优。就绪队列中的任务已经具备继续执行条件，只是在等分配；阻塞任务缺少外部事件或资源。把两者混淆，会误以为提高CPU频率就能立刻缩短网络返回或设备完成时间。"
+        ]
+      },
+      {
+        "heading": "虚拟地址需要翻译与检查",
+        "paragraphs": [
+          "分页把进程虚拟空间分为页，把物理RAM分为同样大小的页框。以4096字节页为例，虚拟地址0x1234拆成页号1与偏移0x234；本进程页表规定页1映射页框5、已驻留且可读。保留偏移后，物理地址=5×4096+0x234=0x5234。",
+          "内存管理硬件检查映射与权限。另一进程的页1可映射其他位置，相同虚拟编号并不等于共享数据。TLB缓存近期翻译；TLB未命中可能只需查页表，不代表缺页。页表占内存，翻译有成本，页大小也不统一；隔离依靠硬件与操作系统正确执行权限，而非地址数字保密。页号与页框号可以不同，页内偏移不能随意改变，否则会读到同一页中另一个字节。这里的十六进制写法只是紧凑地显示地址，并不改变分页的乘加关系。"
+        ]
+      },
+      {
+        "heading": "缺页异常交给操作系统处理",
+        "paragraphs": [
+          "页面未驻留可触发缺页处理程序。合法的新匿名页可能只需分配并清零RAM；写时复制可能复制已有共享页；文件映射或换出的页才可能需要存储I/O。因此缺页不一定读磁盘，权限异常也不意味着应当替程序补齐权限。",
+          "合法缺页处理成功后建立映射、更新相关翻译状态并重试指令，需要读存储时任务可暂时阻塞；非法或越权访问则可拒绝。RAM紧张时需回收页框，修改过的数据可能先写回；反复换出又取回会产生抖动。宽广虚拟地址不能创造物理内存、存储带宽或无限成功的分配。同样叫异常，后续也可能完全不同：正常按需分配允许重试，越权读写可能终止任务。不能看到“缺页”二字就假定程序出错，更不能把所有异常都当成可以安全重试。"
+        ]
+      },
+      {
+        "heading": "设备等待与共享内存分别协调",
+        "paragraphs": [
+          "驱动把操作系统请求转换为设备操作。中断可通知完成，DMA可在设备与内存间搬运数据而不让CPU逐字节复制；权限、缓冲区归属和完成处理仍不可少。轮询在某些负载下也适用，中断同样有开销。若文件读由内存缓存满足，甚至无需发出物理设备请求。",
+          "共享内存则可能丢失更新：两个线程都读计数0，各自加1再写1，最终只增加一次。互斥锁必须覆盖完整“读—改—写”，串行得到0→1→2；只锁最后赋值仍可能读到同一个旧值。条件变量或同步队列协调条件与数据的等待，不自动让周围任意业务操作都具备原子性。锁必须由所有参与同一共享状态更新的线程共同遵守，只有一个线程加锁并不能排除另一个线程直接修改。等待条件与持有锁的范围也要设计，否则会阻止本应制造条件的线程。条件变量等待会在睡眠时释放关联锁，返回前重新取得；醒来仍要在循环中检查条件，通知不保证条件此刻仍成立。"
+        ]
+      },
+      {
+        "heading": "正确保护之后，还要保证能前进",
+        "paragraphs": [
+          "T1持有L1等L2，T2持有L2等L1，就形成死锁。互斥、持有并等待、资源不可强夺和循环等待共同维持这个局面。规定两者都先取L1再取L2，可破坏循环；超时有助恢复，但必须清理，不能自动撤销已经改变的状态。",
+          "忙碌AI助手会分别争用CPU、RAM、设备带宽和锁，增加线程或购买更快加速器无法解决所有瓶颈。先观察卡在哪种资源，再保留隔离、限制排队、选择策略。本课解释机制，并非描述每种现行系统的精确实现；带日期的产业背景补充当前应用及证据边界。有锁意味着限制某些交错，并不意味着不会死锁或饥饿。分析时应同时画出谁持有资源、谁正在等待什么，才能区别普通繁忙与一组任务彼此堵住的局面。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "network",
+      "title": "操作系统怎样安排和保护资源",
+      "nodes": [
+        {
+          "label": "就绪",
+          "detail": "有资格竞争CPU"
+        },
+        {
+          "label": "运行",
+          "detail": "正在使用CPU执行上下文"
+        },
+        {
+          "label": "阻塞",
+          "detail": "等待事件或资源"
+        },
+        {
+          "label": "翻译",
+          "detail": "页号替换为页框号，偏移保持"
+        },
+        {
+          "label": "同步",
+          "detail": "保护状态变化并协调等待"
+        }
+      ],
+      "caption": "就绪、地址翻译、I/O完成和锁归属解决不同问题；4KiB示例把虚拟地址0x1234映射到物理地址0x5234。",
+      "alt": "就绪、地址翻译、I/O完成和锁归属解决不同问题；4KiB示例把虚拟地址0x1234映射到物理地址0x5234。"
+    },
+    "walkthrough": [
+      {
+        "title": "等待I/O",
+        "text": "A请求缺少的文件数据，设备工作时B可占用CPU。"
+      },
+      {
+        "title": "翻译地址",
+        "text": "页1映射页框5，偏移0x234不变，得到0x5234。"
+      },
+      {
+        "title": "处理异常",
+        "text": "合法缺页可能清零、复制或读取；无权访问可被拒绝。"
+      },
+      {
+        "title": "保护并前进",
+        "text": "完整临界区防止丢失更新，一致取锁顺序破坏图中的死锁。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "每次缺页都要读磁盘。",
+        "correction": "按需清零与写时复制可在RAM中完成；权限异常也可能直接拒绝。"
+      },
+      {
+        "claim": "I/O完成任务就立即运行。",
+        "correction": "完成通常只让任务回到就绪，仍需调度器分配CPU。"
+      }
+    ],
+    "industry": {
+      "title": "先找等待的资源",
+      "body": "照片与业务软件可能受CPU、内存或I/O限制。增加算力不会修复权限错误、锁循环或存储等待。"
+    },
+    "ai": {
+      "title": "AI争用不止一种资源",
+      "body": "推理需要搬运模型数据、CPU协调，有时使用加速器。调度与保护仍不可少；虚拟地址不是额外RAM或显存。"
+    },
+    "takeaways": [
+      "就绪、运行与阻塞是不同状态。",
+      "地址翻译保留页内偏移并检查权限。",
+      "同步既要防止错误，也要避免无法前进。"
+    ],
+    "glossary": [
+      {
+        "term": "上下文切换",
+        "definition": "保存一个执行上下文并恢复另一个。"
+      },
+      {
+        "term": "页表",
+        "definition": "记录虚拟页映射及访问属性的结构。"
+      },
+      {
+        "term": "TLB",
+        "definition": "地址翻译缓存，与数据缓存不同。"
+      },
+      {
+        "term": "缺页异常",
+        "definition": "与页面映射或权限条件有关、需操作系统处理的异常。"
+      },
+      {
+        "term": "临界区",
+        "definition": "访问共享状态且必须遵守同步规则的操作范围。"
+      },
+      {
+        "term": "死锁",
+        "definition": "一组任务各自等待该组其他任务持有的资源而无法前进。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "resources-and-data-movement"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "release_version": "0.3.1",
+  "release_version": "0.4.0",
   "released_at": "2026-12-06",
   "seasons": [
     {
@@ -66,6 +66,28 @@
       "rationale_zh": "沿原规划展开相册与知识助手两条案例：硬件与操作系统、图形与交互、生成模型及可追溯的数据和检索。",
       "released_at": "2026-12-06",
       "current_context_path": "radar/2026-12-06-season3.json"
+    },
+    {
+      "id": 4,
+      "title_en": "From verified rules to delivered services",
+      "title_zh": "从规则验证到服务交付",
+      "lesson_ids": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48"
+      ],
+      "rationale_zh": "按原规划补齐理论推理、算法、CPU和操作系统的机制与完整实现，再连接稳定修改、服务交付、安全检查和产业价值。",
+      "released_at": "2026-12-06",
+      "current_context_path": "radar/2026-12-06-season4.json"
     }
   ],
   "season2_units": [
@@ -477,5 +499,425 @@
     "reviewed_at": "2026-12-06",
     "records_path": "reviews/depth-2026-12-06",
     "release_version": "0.3.1"
-  }
+  },
+  "season4_units": [
+    {
+      "id": "37",
+      "unit_id": "T01-L2",
+      "track": "T01",
+      "level": "L2",
+      "slug": "trusting-a-procedure",
+      "title_zh": "怎样相信一个过程是对的",
+      "title_en": "Why a procedure can be trusted",
+      "prerequisites": [
+        "05"
+      ],
+      "plan_prerequisites": [
+        "T01-L1"
+      ],
+      "knowledge": "状态机、逻辑命题、不变量、归纳证明；用具体状态验证推理。"
+    },
+    {
+      "id": "38",
+      "unit_id": "T01-L3",
+      "track": "T01",
+      "level": "L3",
+      "slug": "a-small-rule-world",
+      "title_zh": "亲手造一个规则世界",
+      "title_en": "Build a small rule-based world",
+      "prerequisites": [
+        "37",
+        "06"
+      ],
+      "plan_prerequisites": [
+        "T01-L2",
+        "T02-L1"
+      ],
+      "knowledge": "有限状态自动机、形式语言入门；抽象、模拟与测试。"
+    },
+    {
+      "id": "39",
+      "unit_id": "T03-L2",
+      "track": "T03",
+      "level": "L2",
+      "slug": "following-graph-algorithms",
+      "title_zh": "沿着图走一遍算法",
+      "title_en": "Following an algorithm through a graph",
+      "prerequisites": [
+        "14",
+        "05"
+      ],
+      "plan_prerequisites": [
+        "T03-L1",
+        "T01-L1"
+      ],
+      "knowledge": "排序、二分查找、BFS、最短路；复杂度与正确性的初步分析。"
+    },
+    {
+      "id": "40",
+      "unit_id": "T03-L3",
+      "track": "T03",
+      "level": "L3",
+      "slug": "a-measurable-route-planner",
+      "title_zh": "做一个可测量的路线规划器",
+      "title_en": "A measurable route planner",
+      "prerequisites": [
+        "39",
+        "11"
+      ],
+      "plan_prerequisites": [
+        "T03-L2",
+        "T02-L2"
+      ],
+      "knowledge": "图表示、算法实现、计时、输入规模、正确性测试。"
+    },
+    {
+      "id": "41",
+      "unit_id": "T04-L3",
+      "track": "T04",
+      "level": "L3",
+      "slug": "checking-a-tiny-cpu",
+      "title_zh": "给一台微型 CPU 做体检",
+      "title_en": "Inspecting a miniature CPU",
+      "prerequisites": [
+        "26",
+        "06"
+      ],
+      "plan_prerequisites": [
+        "T04-L2",
+        "T02-L1"
+      ],
+      "knowledge": "简化指令机、指令追踪、访问顺序与测量方法。"
+    },
+    {
+      "id": "42",
+      "unit_id": "T05-L2",
+      "track": "T05",
+      "level": "L2",
+      "slug": "scheduling-and-protecting-resources",
+      "title_zh": "操作系统怎样安排和保护资源",
+      "title_en": "Scheduling and protecting resources",
+      "prerequisites": [
+        "28",
+        "25"
+      ],
+      "plan_prerequisites": [
+        "T05-L1",
+        "T04-L1"
+      ],
+      "knowledge": "调度、虚拟内存、分页、I/O、同步与死锁。"
+    },
+    {
+      "id": "43",
+      "unit_id": "T05-L3",
+      "track": "T05",
+      "level": "L3",
+      "slug": "observing-scheduling-and-concurrency",
+      "title_zh": "做一个调度与并发实验",
+      "title_en": "Following a scheduling and concurrency example",
+      "prerequisites": [
+        "42",
+        "11"
+      ],
+      "plan_prerequisites": [
+        "T05-L2",
+        "T02-L2"
+      ],
+      "knowledge": "调度模拟、等待时间、互斥、生产者消费者、资源监测。"
+    },
+    {
+      "id": "44",
+      "unit_id": "T08-L2",
+      "track": "T08",
+      "level": "L2",
+      "slug": "changing-software-reliably",
+      "title_zh": "软件怎样稳定地被修改",
+      "title_en": "Changing software reliably",
+      "prerequisites": [
+        "16"
+      ],
+      "plan_prerequisites": [
+        "T08-L1"
+      ],
+      "knowledge": "模块边界、单元/集成测试、CI、配置、构建与依赖锁定。"
+    },
+    {
+      "id": "45",
+      "unit_id": "T08-L3",
+      "track": "T08",
+      "level": "L3",
+      "slug": "delivering-a-small-service",
+      "title_zh": "把一个小服务交付出去",
+      "title_en": "Delivering a small service",
+      "prerequisites": [
+        "44",
+        "12",
+        "18"
+      ],
+      "plan_prerequisites": [
+        "T08-L2",
+        "T02-L3",
+        "T06-L2"
+      ],
+      "knowledge": "最小 Web 服务、测试、CI、容器概念、部署、日志与回滚。"
+    },
+    {
+      "id": "46",
+      "unit_id": "T10-L2",
+      "track": "T10",
+      "level": "L2",
+      "slug": "why-one-lock-is-not-enough",
+      "title_zh": "一把锁为什么还不够",
+      "title_en": "Why one lock is not enough",
+      "prerequisites": [
+        "23",
+        "17"
+      ],
+      "plan_prerequisites": [
+        "T10-L1",
+        "T06-L1"
+      ],
+      "knowledge": "TLS 信任、密钥生命周期、会话、输入校验、隔离与纵深防护。"
+    },
+    {
+      "id": "47",
+      "unit_id": "T10-L3",
+      "track": "T10",
+      "level": "L3",
+      "slug": "checking-security-in-a-closed-example",
+      "title_zh": "在封闭样例中检查安全设计",
+      "title_en": "Checking a design in a closed teaching environment",
+      "prerequisites": [
+        "46",
+        "44"
+      ],
+      "plan_prerequisites": [
+        "T10-L2",
+        "T08-L2"
+      ],
+      "knowledge": "依赖审查、权限配置、日志脱敏、备份恢复；本地教学样例。"
+    },
+    {
+      "id": "48",
+      "unit_id": "T12-L1",
+      "track": "T12",
+      "level": "L1",
+      "slug": "how-technology-creates-and-captures-value",
+      "title_zh": "技术产业怎样创造和获取价值",
+      "title_en": "How computing creates and captures value",
+      "prerequisites": [
+        "01"
+      ],
+      "plan_prerequisites": [
+        "T12-L0"
+      ],
+      "knowledge": "研发与运维成本、边际成本、订阅/按量计费、平台与网络效应、开放许可。"
+    }
+  ],
+  "season5_units": [
+    {
+      "id": "49",
+      "unit_id": "T01-L4",
+      "track": "T01",
+      "level": "L4",
+      "slug": "fast-hard-and-impossible",
+      "title_zh": "快、难、做不到是三回事",
+      "title_en": "Fast, difficult and impossible are different",
+      "prerequisites": [
+        "38"
+      ],
+      "plan_prerequisites": [
+        "T01-L3"
+      ],
+      "knowledge": "渐近复杂度；可计算性；P、NP 与归约的初步直觉；停机问题。"
+    },
+    {
+      "id": "50",
+      "unit_id": "T02-L4",
+      "track": "T02",
+      "level": "L4",
+      "slug": "reasoning-about-complex-programs",
+      "title_zh": "怎样让复杂程序更容易推理",
+      "title_en": "Making complex programs easier to reason about",
+      "prerequisites": [
+        "12"
+      ],
+      "plan_prerequisites": [
+        "T02-L3"
+      ],
+      "knowledge": "接口与抽象、类型约束、函数式思想、内存安全与所有权概念。"
+    },
+    {
+      "id": "51",
+      "unit_id": "T02-L5",
+      "track": "T02",
+      "level": "L5",
+      "slug": "responsibility-after-ai-writes-code",
+      "title_zh": "AI 写代码后，人还负责什么",
+      "title_en": "Human responsibilities when AI writes code",
+      "prerequisites": [
+        "50"
+      ],
+      "plan_prerequisites": [
+        "T02-L4"
+      ],
+      "knowledge": "需求规格、上下文、代码阅读、测试证据、依赖与许可；新语言特性跟踪。"
+    },
+    {
+      "id": "52",
+      "unit_id": "T03-L4",
+      "track": "T03",
+      "level": "L4",
+      "slug": "optimal-good-enough-and-feasible",
+      "title_zh": "最优解、够好解与算得动",
+      "title_en": "Optimal, good enough and feasible",
+      "prerequisites": [
+        "40"
+      ],
+      "plan_prerequisites": [
+        "T03-L3"
+      ],
+      "knowledge": "分治、贪心、动态规划、随机与近似；最坏情况和平均表现。"
+    },
+    {
+      "id": "53",
+      "unit_id": "T04-L4",
+      "track": "T04",
+      "level": "L4",
+      "slug": "compute-is-not-application-speed",
+      "title_zh": "算力为什么不等于实际速度",
+      "title_en": "Why peak compute is not actual speed",
+      "prerequisites": [
+        "41"
+      ],
+      "plan_prerequisites": [
+        "T04-L3"
+      ],
+      "knowledge": "带宽与计算瓶颈、Amdahl 定律、并行效率、低精度与量化误差。"
+    },
+    {
+      "id": "54",
+      "unit_id": "T05-L4",
+      "track": "T05",
+      "level": "L4",
+      "slug": "virtual-machines-containers-and-recovery",
+      "title_zh": "虚拟机、容器与系统可靠性",
+      "title_en": "Virtual machines, containers and reliability",
+      "prerequisites": [
+        "43"
+      ],
+      "plan_prerequisites": [
+        "T05-L3"
+      ],
+      "knowledge": "隔离边界、资源限制、文件系统持久化、崩溃恢复。"
+    },
+    {
+      "id": "55",
+      "unit_id": "T06-L4",
+      "track": "T06",
+      "level": "L4",
+      "slug": "how-machines-work-together",
+      "title_zh": "多台机器怎样协作",
+      "title_en": "How multiple machines coordinate",
+      "prerequisites": [
+        "22",
+        "42",
+        "20"
+      ],
+      "plan_prerequisites": [
+        "T06-L3",
+        "T05-L2",
+        "T07-L2"
+      ],
+      "knowledge": "复制、分区、共识、一致性模型、故障；CAP 的成立条件。"
+    },
+    {
+      "id": "56",
+      "unit_id": "T08-L4",
+      "track": "T08",
+      "level": "L4",
+      "slug": "designing-reliability-and-cost",
+      "title_zh": "可靠性与成本如何一起设计",
+      "title_en": "Designing reliability and cost together",
+      "prerequisites": [
+        "45",
+        "42"
+      ],
+      "plan_prerequisites": [
+        "T08-L3",
+        "T05-L2"
+      ],
+      "knowledge": "SLO/SLI、可观测性、容量、弹性、故障演练、云账单和技术债。"
+    },
+    {
+      "id": "57",
+      "unit_id": "T09-L4",
+      "track": "T09",
+      "level": "L4",
+      "slug": "from-answers-to-reliable-actions",
+      "title_zh": "从会回答到可靠地做事",
+      "title_en": "From answering to acting reliably",
+      "prerequisites": [
+        "36",
+        "20",
+        "23"
+      ],
+      "plan_prerequisites": [
+        "T09-L3",
+        "T07-L2",
+        "T10-L1"
+      ],
+      "knowledge": "预训练/后训练、微调/RAG、上下文工程、工具调用/智能体、评测、权限和成本。"
+    },
+    {
+      "id": "58",
+      "unit_id": "T10-L4",
+      "track": "T10",
+      "level": "L4",
+      "slug": "trust-boundaries-in-ai-systems",
+      "title_zh": "AI 系统增加了哪些信任问题",
+      "title_en": "New trust boundaries in AI systems",
+      "prerequisites": [
+        "47",
+        "36"
+      ],
+      "plan_prerequisites": [
+        "T10-L3",
+        "T09-L3"
+      ],
+      "knowledge": "提示注入、工具越权、敏感数据外传、模型输出不可信、供应链与审计。"
+    },
+    {
+      "id": "59",
+      "unit_id": "T11-L4",
+      "track": "T11",
+      "level": "L4",
+      "slug": "evaluating-human-ai-collaboration",
+      "title_zh": "怎样评价人与 AI 协作",
+      "title_en": "Evaluating human-AI collaboration",
+      "prerequisites": [
+        "32"
+      ],
+      "plan_prerequisites": [
+        "T11-L3"
+      ],
+      "knowledge": "可用性实验、可解释性、误信/依赖、确认与撤销、隐私和无障碍。"
+    },
+    {
+      "id": "60",
+      "unit_id": "T12-L2",
+      "track": "T12",
+      "level": "L2",
+      "slug": "how-technology-shapes-social-outcomes",
+      "title_zh": "技术系统怎样塑造社会结果",
+      "title_en": "How systems shape social outcomes",
+      "prerequisites": [
+        "48"
+      ],
+      "plan_prerequisites": [
+        "T12-L1"
+      ],
+      "knowledge": "标准与互操作、锁定与迁移、隐私、公平、可访问性与外部成本。"
+    }
+  ]
 }

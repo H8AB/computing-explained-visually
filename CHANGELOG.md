@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.4.0 — 2026-12-06 · Season 04 and reading experience
+
+- Added 12 original-plan units (37–48), 24 bilingual GPT posters and six complete,
+  checked teaching implementations. Cumulative course: 48/72 units and 96 posters.
+- Traced invariants and automata, algorithm objectives, CPU/cache state, scheduling,
+  safe software changes, service delivery, layered security and synthetic AI economics.
+- Integrated contemporary AI/industry contexts into the new illustrations. Kept
+  publication/verification/review dates, primary sources and evidence limits in notes.
+- Removed detached contemporary-connection cards across the course; revised both
+  lesson06 posters to connect AI candidate code to the existing rule and boundary checks.
+- Added familiar-story and beginner entry points, a browser-local reading bookmark,
+  accessible search result feedback and a compact mobile header.
+- Preserved earlier unit IDs, URLs and substantial optional explanations. No exercises.
+
 ## v0.3.1 — 2026-12-06 · Seasons 01/02 depth revision
 
 - Reviewed all 24 first/second-season lessons in English and Chinese against the

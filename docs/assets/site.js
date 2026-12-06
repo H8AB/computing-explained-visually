@@ -23,6 +23,7 @@ if (input) input.addEventListener('input', () => {
     group.hidden = ![...group.querySelectorAll('[data-course]')].some(row => !row.hidden);
   });
   document.getElementById('search-empty').hidden = count !== 0;
+  document.getElementById('search-count').textContent = document.body.dataset.lang === 'zh' ? `找到 ${count} 课` : `${count} lessons found`;
 });
 
 const posterDialog=document.getElementById('poster-zoom');
@@ -34,3 +35,20 @@ if(location.hash && location.hash!=='#visual'){
 }
 
 document.querySelectorAll("[data-open-notes]").forEach(link=>link.addEventListener("click",()=>{document.getElementById("notes").open=true;}));
+
+// A local bookmark only: no account, analytics or network storage.
+try {
+  const key = 'computing-visually-last-lesson';
+  if (document.body.dataset.lesson) {
+    localStorage.setItem(key, document.body.dataset.lesson);
+  } else {
+    const last = localStorage.getItem(key);
+    const card = [...document.querySelectorAll('[data-course-id]')].find(el => el.dataset.courseId === last);
+    const resume = document.querySelector('.resume-reading');
+    if (resume && card) {
+      resume.href = card.href;
+      resume.textContent = resume.dataset.resumeLabel + ' · ' + card.querySelector('h3').textContent;
+      resume.hidden = false;
+    }
+  }
+} catch (_) { /* Reading and ordinary links work when storage is unavailable. */ }

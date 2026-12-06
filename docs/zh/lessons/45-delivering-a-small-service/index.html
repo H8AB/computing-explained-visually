@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="一份能响应的代码，还要能说清版本、环境、检查证据与恢复路径，才构成交付。"><meta name="color-scheme" content="light"><title>把一个小服务交付出去 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css"><link rel="alternate" hreflang="en" href="../../../en/lessons/45-delivering-a-small-service/index.html"><meta property="og:title" content="把一个小服务交付出去"><meta property="og:description" content="一份能响应的代码，还要能说清版本、环境、检查证据与恢复路径，才构成交付。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/45.png"><script defer src="../../../assets/site.js"></script></head><body data-lang="zh" data-lesson="45"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/45-delivering-a-small-service/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/45-delivering-a-small-service/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 4 期 / 45 · T08-L3 · <a href="../../../posters/zh/45.png" data-open-poster>点图放大</a></p><h1>把一个小服务交付出去</h1><details class="prerequisite-links"><summary>相关前置阅读 · 3</summary><p><a href="../../../zh/lessons/44-changing-software-reliably/index.html">44 · 软件怎样稳定地被修改</a> · <a href="../../../zh/lessons/12-a-bill-analyzer/index.html">12 · 做一个生活自动化工具</a> · <a href="../../../zh/lessons/18-the-life-of-a-request/index.html">18 · 一个请求经历了什么</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/45.png" data-open-poster><img src="../../../posters/zh/45.png" alt="源码改动经过检查与打包，在本机回环服务依次返回 v1、v2、v1 的 O15 shipped。日志标识版本。容器仅为概念，软件回退不撤回包裹。" width="1024" height="1536" fetchpriority="high"></a><figcaption>Shipped 与 With carrier 描述同一条 O15 寄出事实。AI 参与修改仍经过相同检查，回退改变运行的呈现版本。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大查看图文</button><a href="../../../posters/zh/45.png" download="45-zh.png">下载图文 PNG</a></div><details id="notes" class="supporting-notes"><summary>补充说明、完整示例、术语与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-06 · 下次复核 2027-06-06</p><p>商店把 O15 的显示文案从 Shipped 改为 With carrier，包裹并没有重新移动。团队能否确认运行版本、核对真实响应，并回到旧文案？完整本地样例把这些不同主张逐一展示。</p><section class="reading-section" id="section-0"><h2>先约定响应，再选择版本</h2><p>examples/service-delivery 用标准库提供两个只读 HTTP 资源。GET /health 返回 ok 与所选版本；GET /orders/O15 返回虚构订单、shipped 状态、固定更新时间及版本相关文案。v1 显示 Shipped，v2 显示 With carrier，寄出事实始终相同。测试由此检查具体契约，而不是模糊地判断“服务能用”。</p><p>进程健康仍可能返回错误字段；格式化函数正确也不证明客户端能通过 HTTP 到达它。因此同时检查健康与订单行为。本例没有真实顾客认证、数据库或写入端点，订单是公开教学资料；这些省略界定范围，不能由绿色探针补成保证。</p></section><section class="reading-section" id="section-1"><h2>检查真实连接和复制后的产物</h2><p>测试在 127.0.0.1 回环地址启动真实服务，端口 0 让系统分配临时端口。客户端带超时发请求、读 JSON 并关闭连接，夹具最终关闭服务。依次选择 v1、v2、v1，核对文案与版本一致，而状态和更新时间不变。</p><p>六项测试还覆盖未知版本拒绝、404、日志字段、包改变检测及不覆盖。其中特意在临时目录打包，从新位置运行复制的 service.py，并逐字核对 expected-output.txt，可发现只测源码目录时遗漏的文件。通过这些选定案例只构成有限证据，不等于容量或所有请求都已验证。</p></section><section class="reading-section" id="section-2"><h2>把修订、检查、产物与 CI 连起来</h2><p>持续集成可针对指定修订和环境重复命令、报告失败并阻止候选继续前进。价值来自相关行为的可重复检查，不是徽章本身。AI 参与的改动也要经过同样的契约与测试；对另一份未提交工作文件的测试，不能证明所选版本。</p><p>可选打包器将 service.py 与 releases.json 复制到新目录，附 SHA-256 清单。验证只接受预期文件名，并将字节与参照比较；若文件和参照一起被替换，仍可匹配，摘要不能认证发布者。包注明最低 Python 版本，却没封装解释器；写失败可能留下不完整的新目录，已有产物不会覆盖。</p></section><section class="reading-section" id="section-3"><h2>部署决定运行什么，日志解释谁作了回答</h2><p>部署是在目标环境运行选定产物与配置。本例实际执行受控本地版本选择，不是外部上线。App 在获取版本相关响应时加锁，避免一次响应混用 v1 版本名与 v2 文案。更大的服务还要协调多进程、配置传播、数据迁移和流量路由。</p><p>日志只保留方法、路由模板、HTTP 状态与版本，省略查询值、认证头、客户端地址和未知原始路径。测试发送虚构邮箱与令牌，核对它们没有进入日志。这样保留版本证据而不复制整份请求；生产还需请求关联、延迟与错误度量、日志权限和留存，小样例不是通用敏感信息检测器。</p></section><section class="reading-section" id="section-4"><h2>说明运行环境与回退的边界</h2><p>容器镜像可封装应用、运行时和库；运行容器是使用主机内核的隔离进程，权限和资源限制取决于配置。它不同于本例源码包，也不同于有客体内核的虚拟机。容器能减少环境差异，却不消除补丁、秘密、存储与主机问题；主图只讲概念，未声称运行 Docker。</p><p>回退在 v2 后选择 v1，恢复旧显示文案，不能撤回包裹、支付或自动撤销不兼容的数据改变，后者需要兼容迁移或单独补偿。生产可先让少量候选流量与对照比较，但仍需有代表性的信号。GitHub Pages 托管静态课程，不托管此 Python 进程；已测真实本地 HTTP，不声称公开托管、TLS 或生产就绪。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>选择 v1</h3><p>健康响应为 v1；O15 为 shipped，显示 Shipped。</p></div><div class="worked-step"><h3>选择 v2</h3><p>健康响应为 v2；同一事实显示 With carrier。</p></div><div class="worked-step"><h3>核对证据</h3><p>测试真实 HTTP 与复制产物，日志只保留允许字段。</p></div><div class="worked-step"><h3>返回 v1</h3><p>旧文案恢复，寄件、支付等外部行为并未被撤销。</p></div></section><section class="reading-section"><h2>两个需要分清的概念</h2><div class="distinction"><h3>健康检查通过，就说明发布正确。</h3><p>健康与业务行为支撑不同结论，目标环境应分别核对。</p></div><div class="distinction"><h3>回退会让整个世界恢复原状。</h3><p>选择旧软件不自动撤销外部副作用和不兼容的存储改变。</p></div></section><section class="reality"><div><p class="eyebrow">回到现实世界</p><h2>交付是一条证据链</h2><p>开发、交付与运维把选定修订、产物、环境和实际行为连接起来。小项目可以由同一人承担这些职责。</p></div><div><p class="eyebrow">与 AI 的连接</p><h2>生成的改动仍经过相同交付边界</h2><p>AI 能起草代码与配置，团队仍要核对最终产物和实际服务行为，并保留兼容恢复选项；作者身份不替代证据。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>明确正在核对的修订、配置与产物。</li><li>检查健康、真实响应与复制产物，只记录必要请求证据。</li><li>本地版本选择是实际行为；公开部署、容器执行与业务撤销是其他主张。</li></ul></section><section class="reading-section"><h2>放回语境的术语</h2><dl class="glossary"><div><dt>产物</dt><dd>用于交付的某个具体输出，如源码包或镜像。</dd></div><div><dt>持续集成</dt><dd>针对选定改动自动重复执行检查。</dd></div><div><dt>部署</dt><dd>在目标环境运行选定软件与配置。</dd></div><div><dt>容器镜像</dt><dd>用于启动隔离进程的文件系统包及执行元数据。</dd></div><div><dt>回退</dt><dd>返回兼容的较早运行版本或配置。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://docs.python.org/3/library/http.server.html">Python standard library — http.server</a><p>HTTP server/handler responsibilities and explicit production-security limitations.</p><span>来源核对 2026-12-06</span></li><li><a href="https://docs.github.com/en/actions/get-started/continuous-integration">GitHub Docs — Continuous integration</a><p>CI repeats build and test work for repository changes; checks do not by themselves establish production correctness.</p><span>来源核对 2026-12-06</span></li><li><a href="https://docs.docker.com/learn/content/what-is-a-container/">Docker Learn — What is a container?</a><p>Images package runtime files; containers are isolated processes sharing a kernel, distinct from virtual machines.</p><span>来源核对 2026-12-06</span></li><li><a href="https://sre.google/workbook/canarying-releases/">Google SRE Workbook — Canarying releases</a><p>Candidate/control observations and bounded rollout can limit impact; evaluation and release coordination are needed.</p><span>来源核对 2026-12-06</span></li><li><a href="https://docs.python.org/3/library/hashlib.html">Python standard library — hashlib</a><p>SHA-256 digests compare bytes relative to a reference; the local manifest is not publisher authentication.</p><span>来源核对 2026-12-06</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>真实回环 HTTP 服务从 v1 切到 v2 再切回，业务状态始终为 shipped。不声称公开服务或容器部署已经完成。</p><pre><code>health 200 v1 ok=true
+order 200 v1 O15 shipped label=Shipped
+health 200 v2 ok=true
+order 200 v2 O15 shipped label=With carrier
+health 200 v1 ok=true
+order 200 v1 O15 shipped label=Shipped
+logs 6 allowlisted fields; no query or authorization header
+rollback selects v1; no business event was undone
+loopback HTTP only; no Docker or public deployment tested
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;A closed release demonstration: standard library, synthetic facts, loopback only.&quot;&quot;&quot;
+import argparse
+from contextlib import contextmanager
+import hashlib
+from http.client import HTTPConnection
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import threading
+from urllib.parse import urlsplit
+
+
+HERE = Path(__file__).resolve().parent
+PACKAGE_FILES = (&quot;service.py&quot;, &quot;releases.json&quot;)
+ORDER = {&quot;order_id&quot;: &quot;O15&quot;, &quot;status&quot;: &quot;shipped&quot;, &quot;updated_at&quot;: &quot;2026-12-01T10:00:00Z&quot;}
+
+
+class App:
+    def __init__(self, release=&quot;v1&quot;):
+        self.releases = json.loads((HERE / &quot;releases.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+        self.lock = threading.Lock()
+        self.logs = []
+        self.release = &quot;v1&quot;
+        self.select_release(release)
+
+    def select_release(self, release):
+        if release not in self.releases:
+            raise ValueError(&quot;unknown release; select v1 or v2&quot;)
+        with self.lock:
+            self.release = release
+
+    def response(self, path):
+        # The release and its corresponding label are one coherent snapshot.
+        with self.lock:
+            release = self.release
+            if path == &quot;/health&quot;:
+                status, route, body = 200, &quot;/health&quot;, {&quot;ok&quot;: True, &quot;release&quot;: release}
+            elif path == &quot;/orders/O15&quot;:
+                status, route = 200, &quot;/orders/{id}&quot;
+                body = dict(ORDER, release=release, label=self.releases[release][&quot;label&quot;])
+            else:
+                status, route, body = 404, &quot;&lt;unmatched&gt;&quot;, {&quot;error&quot;: &quot;not_found&quot;, &quot;release&quot;: release}
+            # Allowlist fields: no raw URL, query, headers, email, token or client address.
+            self.logs.append({&quot;method&quot;: &quot;GET&quot;, &quot;route&quot;: route, &quot;status&quot;: status, &quot;release&quot;: release})
+            return status, body
+
+
+def handler_for(app):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, format, *args):
+            # BaseHTTPRequestHandler otherwise logs a raw request line.
+            pass
+
+        def do_GET(self):
+            status, body = app.response(urlsplit(self.path).path)
+            encoded = json.dumps(body, sort_keys=True).encode(&quot;utf-8&quot;)
+            self.send_response(status)
+            self.send_header(&quot;Content-Type&quot;, &quot;application/json; charset=utf-8&quot;)
+            self.send_header(&quot;Content-Length&quot;, str(len(encoded)))
+            self.end_headers()
+            self.wfile.write(encoded)
+    return Handler
+
+
+@contextmanager
+def running(app):
+    &quot;&quot;&quot;Bind an OS-selected ephemeral port on IPv4 loopback; always close it.&quot;&quot;&quot;
+    server = ThreadingHTTPServer((&quot;127.0.0.1&quot;, 0), handler_for(app))
+    server.daemon_threads = True
+    thread = threading.Thread(target=server.serve_forever, kwargs={&quot;poll_interval&quot;: 0.01}, daemon=True)
+    thread.start()
+    try:
+        yield server.server_address
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
+
+
+def request(address, path, headers=None):
+    connection = HTTPConnection(address[0], address[1], timeout=2)
+    try:
+        connection.request(&quot;GET&quot;, path, headers=headers or {})
+        response = connection.getresponse()
+        return response.status, json.loads(response.read().decode(&quot;utf-8&quot;))
+    finally:
+        connection.close()
+
+
+def build_package(output):
+    &quot;&quot;&quot;Create a fresh teaching bundle. A digest detects changes, not publisher identity.&quot;&quot;&quot;
+    output = Path(output)
+    output.mkdir(parents=False, exist_ok=False)
+    hashes = {}
+    for name in PACKAGE_FILES:
+        data = (HERE / name).read_bytes()
+        (output / name).write_bytes(data)
+        hashes[name] = hashlib.sha256(data).hexdigest()
+    manifest = {&quot;format&quot;: 1, &quot;python_minimum&quot;: &quot;3.9&quot;, &quot;sha256&quot;: hashes}
+    (output / &quot;manifest.json&quot;).write_text(json.dumps(manifest, sort_keys=True, indent=2) + &quot;\n&quot;, encoding=&quot;utf-8&quot;)
+    return output
+
+
+def verify_package(output):
+    output = Path(output)
+    manifest = json.loads((output / &quot;manifest.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+    hashes = manifest.get(&quot;sha256&quot;, {})
+    if manifest.get(&quot;format&quot;) != 1 or set(hashes) != set(PACKAGE_FILES):
+        raise ValueError(&quot;unexpected package manifest&quot;)
+    for name in PACKAGE_FILES:
+        if hashlib.sha256((output / name).read_bytes()).hexdigest() != hashes[name]:
+            raise ValueError(&quot;package digest mismatch: &quot; + name)
+    return True
+
+
+def demo():
+    app = App()
+    with running(app) as address:
+        for version in (&quot;v1&quot;, &quot;v2&quot;, &quot;v1&quot;):
+            app.select_release(version)
+            code, health = request(address, &quot;/health&quot;)
+            print(&quot;health&quot;, code, health[&quot;release&quot;], &quot;ok=&quot; + str(health[&quot;ok&quot;]).lower())
+            code, order = request(address, &quot;/orders/O15?email=ana@example.invalid&quot;, {&quot;Authorization&quot;: &quot;Bearer MOCK-TOKEN&quot;})
+            print(&quot;order&quot;, code, order[&quot;release&quot;], order[&quot;order_id&quot;], order[&quot;status&quot;], &quot;label=&quot; + order[&quot;label&quot;])
+    print(&quot;logs&quot;, len(app.logs), &quot;allowlisted fields; no query or authorization header&quot;)
+    print(&quot;rollback selects v1; no business event was undone&quot;)
+    print(&quot;loopback HTTP only; no Docker or public deployment tested&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&quot;--package&quot;, type=Path, help=&quot;create a bundle in a NEW directory&quot;)
+    args = parser.parse_args()
+    if args.package is not None:
+        build_package(args.package)
+        verify_package(args.package)
+        print(&quot;package created and digests verified&quot;)
+    else:
+        demo()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/service-delivery">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">2026-11-25 · 软件工程与 AI</p><h3>生成代码更快，更需要独立核对</h3><p>Anthropic 介绍了以现有服务行为核对 AI 辅助 API 迁移的经验，包括随实现一起改动的测试和持续变化的生产基线。</p><p><b>项目推论与课程联系：</b>先明确公开契约，核对否定案例与集成行为，识别被测试的构件，再观察受控发布。切回本地旧版本可恢复呈现，但不会撤销业务事件。</p><p class="metadata">这是单一机构的经验，不采用其性能数字比较语言；回环网络小服务展示的是有限交付边界，没有公开部署到生产环境。</p><a href="https://www.anthropic.com/research/migrating-api-to-rust">Anthropic · first-party engineering report</a><p class="metadata"><a href="../../../zh/lessons/44-changing-software-reliably/index.html">44</a> · <a href="../../../zh/lessons/45-delivering-a-small-service/index.html">45</a> · 来源核对 2026-12-06 · 下次复核 2027-01-06</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/44-changing-software-reliably/index.html"><span>上一课</span><strong>软件怎样稳定地被修改</strong></a><a href="../../../zh/lessons/46-why-one-lock-is-not-enough/index.html"><span>下一课</span><strong>一把锁为什么还不够</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/45.png" alt="源码改动经过检查与打包，在本机回环服务依次返回 v1、v2、v1 的 O15 shipped。日志标识版本。容器仅为概念，软件回退不撤回包裹。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.4.0 · 2026-12-06</span></footer></body></html>

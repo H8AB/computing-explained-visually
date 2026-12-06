@@ -49,3 +49,13 @@ decorative metaphor, or extra prose without added explanation is insufficient.
 These requirements are checked by project instructions, structured metadata and
 release validation. Editorial correctness still requires reading the actual content;
 presence of fields alone does not prove accuracy.
+
+## Reading experience / 阅读体验
+
+The user requires the whole project to be welcoming and worth spending time with.
+Use familiar questions and a meaningful visual process, clear entry points, easy
+zoom and language switching, and optional depth. Integrate contemporary AI and
+industry situations into the core illustrations; do not use a detached
+“当下连接” / “contemporary connection” text card as a substitute. Keep dates,
+primary sources and evidence limits in the supporting notes. Preserve technical
+substance while reducing navigation and reading friction.

@@ -1,0 +1,16 @@
+CPU: unsigned 8-bit R1; overflow=error; separate code/data; HALT keeps PC
+initial: PC=0 R1=0 RAM=[40, 0, 0, 0] halted=False
+LOAD R1,[0]: PC=0->1 R1=40 RAM=[40, 0, 0, 0] halted=False
+ADD R1,2: PC=1->2 R1=42 RAM=[40, 0, 0, 0] halted=False
+STORE R1,[1]: PC=2->3 R1=42 RAM=[40, 42, 0, 0] halted=False
+HALT: PC=3->3 R1=42 RAM=[40, 42, 0, 0] halted=True
+CACHE: 2 lines, 2 bytes/block, initially empty; read accesses only
+address=0 block=0 line=0 tag=0: MISS
+address=1 block=0 line=0 tag=0: HIT
+address=0 block=0 line=0 tag=0: HIT
+address=4 block=2 line=0 tag=1: MISS
+address=0 block=0 line=0 tag=0: MISS
+hits=2 misses=3; modeled counts, not hardware timing
+guard (invalid instruction): invalid instruction
+guard (RAM bounds): data address outside RAM
+guard (overflow): 8-bit overflow; state unchanged

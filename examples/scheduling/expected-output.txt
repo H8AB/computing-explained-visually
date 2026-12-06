@@ -1,0 +1,13 @@
+MODEL: all arrive at 0; one CPU; A=5 B=3 C=1; no I/O or context-switch cost
+FCFS: A[0,5) B[5,8) C[8,9)
+  A: finish=5 wait=0 response=0
+  B: finish=8 wait=5 response=5
+  C: finish=9 wait=8 response=8
+  mean wait=13/3; mean response=13/3
+RR quantum=2: A[0,2) B[2,4) C[4,5) A[5,7) B[7,8) A[8,9)
+  A: finish=9 wait=4 response=0
+  B: finish=8 wait=5 response=2
+  C: finish=5 wait=4 response=4
+  mean wait=13/3; mean response=2
+QUEUE: maxsize=2; input=0,1,2,3,4 + sentinel; squares=[0, 1, 4, 9, 16]; worker_alive=False
+Queue handoff order is FIFO; thread interleaving is not fixed; this is not a durability guarantee

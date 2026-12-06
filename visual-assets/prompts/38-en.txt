@@ -1,0 +1,16 @@
+Create one finished educational infographic poster, exactly 1024×1536 pixels, portrait, opaque warm ivory background. Original editorial illustration for Computing, Explained Visually. Elegant ink/navy typography, teal correct paths, amber conditions, coral errors; restrained thin lines and original vending/order/map illustrations integrated with concise readable text. It must TEACH with accurate diagram arrows and worked states, not look like a text article or a decorative collage. Large clear title, 3–4 well-spaced visual teaching bands, readable labels, no microscopic prose. Text must be accurate and verbatim where quoted. No logo, university branding, exercise, quiz, stock-photo look, QR code, watermark, citations, product promises or made-up measured performance. Distinguish model assumptions from real guarantees. All arrows are semantic, directed and unambiguous. No arrow simply to fill space.
+Edition: English. Exact title “Build a small rule-based world”. Subtitle “An order-event language, not a payment service”.
+TOP illustration: an order card feeds four distinct token tiles “pay”, “ship”, “deliver”, “cancel” into a deterministic state reader. Label “Alphabet Σ = {pay, ship, deliver, cancel}” and “One word = one event symbol”.
+CORE: very readable COMPLETE transition table. Columns “State | pay | ship | deliver | cancel”. Rows EXACTLY:
+“→ NEW | PAID | ERROR | ERROR | CANCELED”
+“PAID | ERROR | SHIPPED | ERROR | CANCELED”
+“SHIPPED | ERROR | ERROR | DELIVERED | ERROR”
+“★ DELIVERED | ERROR | ERROR | ERROR | ERROR”
+“★ CANCELED | ERROR | ERROR | ERROR | ERROR”
+“ERROR | ERROR | ERROR | ERROR | ERROR”.
+Legend “→ start   ★ accepting” and “δ: Q × Σ → Q; 6 states × 4 symbols = 24 transitions”. All ERROR cells coral tinted; five permitted cells teal. The ERROR row is absorbing. Do not leave table cells blank, do not add a state or transition.
+TRACE BAND: illustrate three state cards with semantic event arrows: “NEW” --pay--> “PAID” --ship--> “SHIPPED” --deliver--> “DELIVERED ★”. Second coral trace “NEW --ship--> ERROR --pay--> ERROR”.
+ACCEPTANCE BAND: “Read ALL tokens, then check the final state.” Show three accepted sequences as three paths/tickets “cancel”, “pay cancel”, “pay ship deliver”. Rejected: “empty: incomplete”, “pay: incomplete”, “pay pay: invalid order”. Boundary aside “refund is outside Σ → input error, not a transition”.
+FOOTER “Tests enumerate 1,365 strings of length 0–5: 3 accepted. Bounded checks are not an arbitrary-length proof. PAID is a model label; repeated-pay rejection is this toy policy, not payment-retry guidance.”
+
+Integrate the AI relationship inside the TOP mechanism, not a separate current-news card: label the order-event proposal input “AI proposes a token” and connect it to “Validate token + current-state transition”, then into the same DFA reader. A small stop-lock label “Sequence validity does not grant authorization” lies on this proposed-event arrow. The AI is not depicted moving money or actually delivering orders.

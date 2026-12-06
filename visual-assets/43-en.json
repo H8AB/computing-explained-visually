@@ -1,0 +1,11 @@
+{
+  "lesson_id": "43",
+  "language": "en",
+  "path": "visual-assets/en/43.png",
+  "prompt_path": "visual-assets/prompts/43-en.txt",
+  "correction_prompt_path": "visual-assets/prompts/43-en-correction.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/43-en-unit-tiles.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-06",
+  "review_notes": "Inspected all nine individual unit tiles: FCFS A,A,A,A,A,B,B,B,C; RR A,A,B,B,C,A,A,B,A; interval labels0–1 through8–9. Replaced approximate continuous bars to remove misleading scale. Verified A5/B3/C1, arrivals0, quantum2, wait/response table0,0/4,0;5,5/5,2;8,8/4,4, meanwaitboth13/3 and meanresponse13/3versus2 against actual deterministic code. Checked AIpreprocessing/photobatch/message context is fictional modelinput; bounded2slotqueue, values0..4+sentinel, squareoutput0,1,4,9,16, full/empty waiting, task_doneincludingSTOP→queue.join→worker.join→read, distinct taskcompletion/threadexit, wall versus processCPU observations and model/benchmark/durability limits."
+}

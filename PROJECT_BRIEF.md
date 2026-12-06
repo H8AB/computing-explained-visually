@@ -89,3 +89,13 @@ Keep original prompts, selected images, review notes and exact example outputs.
 Run relevant checks, preserve prior season URLs, and verify publication.
 The course has AI-assisted editorial checks; independent human expert review
 and learner-study validation must not be implied without actual evidence.
+
+## Reading experience / 阅读体验
+
+The user requires the whole project to be welcoming and worth spending time with.
+Use familiar questions and a meaningful visual process, clear entry points, easy
+zoom and language switching, and optional depth. Integrate contemporary AI and
+industry situations into the core illustrations; do not use a detached
+“当下连接” / “contemporary connection” text card as a substitute. Keep dates,
+primary sources and evidence limits in the supporting notes. Preserve technical
+substance while reducing navigation and reading friction.

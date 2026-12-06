@@ -1,0 +1,9 @@
+health 200 v1 ok=true
+order 200 v1 O15 shipped label=Shipped
+health 200 v2 ok=true
+order 200 v2 O15 shipped label=With carrier
+health 200 v1 ok=true
+order 200 v1 O15 shipped label=Shipped
+logs 6 allowlisted fields; no query or authorization header
+rollback selects v1; no business event was undone
+loopback HTTP only; no Docker or public deployment tested

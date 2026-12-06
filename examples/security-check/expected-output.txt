@@ -1,0 +1,10 @@
+dependencies: hashlib, json, pathlib, tempfile ; third-party=0; no installation
+C1 read O15 ALLOW shipped
+C2 read O15 DENY forbidden
+A1 read O15 DENY forbidden
+C1 export O15 DENY forbidden
+log: {"action": "read", "actor": "C1", "email": "[REDACTED]", "outcome": "allow", "resource": "O15", "token": "[REDACTED]"}
+restore: trusted digest matched; O15=shipped; damaged copy retained
+tampered backup: REJECT backup integrity mismatch
+temporary synthetic files removed on exit
+trusted principals are fixtures; no login, network or universal security guarantee

@@ -1,0 +1,40 @@
+Q = NEW, PAID, SHIPPED, DELIVERED, CANCELED, ERROR
+Alphabet = pay, ship, deliver, cancel
+Start = NEW; accepting = DELIVERED, CANCELED
+
+Input: <empty>
+Final: NEW; accepted: false
+
+Input: pay
+  NEW --pay--> PAID
+Final: PAID; accepted: false
+
+Input: pay ship deliver
+  NEW --pay--> PAID
+  PAID --ship--> SHIPPED
+  SHIPPED --deliver--> DELIVERED
+Final: DELIVERED; accepted: true
+
+Input: pay cancel
+  NEW --pay--> PAID
+  PAID --cancel--> CANCELED
+Final: CANCELED; accepted: true
+
+Input: cancel
+  NEW --cancel--> CANCELED
+Final: CANCELED; accepted: true
+
+Input: ship pay
+  NEW --ship--> ERROR
+  ERROR --pay--> ERROR
+Final: ERROR; accepted: false
+
+Input: pay pay
+  NEW --pay--> PAID
+  PAID --pay--> ERROR
+Final: ERROR; accepted: false
+
+Input error: Unknown event: expected pay, ship, deliver or cancel
+
+Bounded check: 1365 words of lengths 0..5; 3 accepted
+This enumeration is bounded evidence, not a proof for arbitrary lengths.

@@ -1,0 +1,12 @@
+Use case: scientific-educational infographic-diagram.
+Create a finished 1024×1536 portrait teaching poster for Computing, Explained Visually. Match a premium illustrated textbook: white background, strong navy headings, teal data paths, amber version selectors, small believable laptop/server/parcel illustrations integrated into explanatory mechanisms. Clear spacious type, diagram first, no tiny paragraphs, no watermark. Use English labels verbatim below. A rich coherent illustrated system, not a text article.
+Title: "Delivering a small service"
+Subtitle: "Test a revision. Select a release. Check what runs."
+Top horizontal pipeline with clearly directed arrows: "Source + configuration" → "CI: repeat checks" → "Identified bundle" → "Select release" → "Local HTTP service". Draw a test gate before the bundle, and a SHA-256 manifest attached to files. Small label: "Digest detects changes; it does not authenticate the publisher."
+Central large cutaway: client laptop connected to a server explicitly inside a boundary labeled "127.0.0.1 • loopback only". Request arrow toward server "GET /orders/O15"; response arrow back to laptop "200 • status: shipped". A separate health probe reads "GET /health → ok + release". Label: "Health alone does not prove order behavior."
+Under the server, three large successive release cards joined LEFT TO RIGHT: "v1 • Shipped" → "v2 • With carrier" → "v1 • Shipped". All three cards have the small same fact "O15: shipped". The last arrow is labeled "Rollback: select v1". Both release labels describe the same already recorded shipment; do not draw a parcel returning or reverse a business event.
+Lower left log panel: "Observe the running version" with exactly "GET /orders/{id} • 200 • v2" and "No raw query or authorization header". Show a mock email and mock token kept OUT of the log, with explicit redaction/omission symbols.
+Lower right container CONCEPT inset: three layers "Application", "Runtime + libraries", "Shared host kernel". Text: "Container image ≠ this source bundle" and "Concept only; no Docker run". Do not imply a container has its own kernel.
+Bottom prominent boundary: "Rollback changes software. It cannot unship a parcel."
+Footer: "Real local HTTP + tests • Synthetic order • No public deployment"
+Ensure all arrows and labels exactly preserve these meanings. Every depiction of the release sequence is v1→v2→v1. No live vendor, Docker-tested claim, fixed port number, performance graph, fake CI success badge or deployment to GitHub Pages.

@@ -1,0 +1,307 @@
+{
+  "id": "38",
+  "unit_id": "T01-L3",
+  "slug": "a-small-rule-world",
+  "track": "T01",
+  "level": "L3",
+  "prerequisites": [
+    "37",
+    "06"
+  ],
+  "season": 4,
+  "verified_at": "2026-12-06",
+  "minutes": 16,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Stanford CS103 — Finite Automata, Lecture 15",
+      "url": "https://web.stanford.edu/class/cs103/lectures/15/Condensed%20Lecture%20Slides.pdf",
+      "supports": "Alphabet, finite strings including epsilon, languages, total deterministic transition functions, tabular simulation and end-of-input acceptance. Accessed Autumn 2026 edition.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "Python 3.9 — unittest",
+      "url": "https://docs.python.org/3.9/library/unittest.html",
+      "supports": "Standard-library test cases, assertions, exception checks and reproducible test execution.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s3",
+      "title": "AWS — Troubleshoot and refine an Automated Reasoning policy",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/address-failed-automated-reasoning-tests.html",
+      "supports": "Wrong natural-language translation and wrong formal rules are distinct failure sources; inspect the translation as well as the mathematical result.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Build a small rule-based world",
+    "dek": "A finite transition table recognizes a precisely defined language of order events.",
+    "scenario": "A complete offline Python demonstration reads a single fictional order’s event sequence. Its job is to decide whether the whole sequence is permitted and complete. It never contacts a store, charges money or confirms actual delivery; the small scope makes every rule and failure visible.",
+    "sections": [
+      {
+        "heading": "Define the alphabet and the finite memory",
+        "paragraphs": [
+          "An alphabet Σ is the set of allowed symbols. Here Σ={pay,ship,deliver,cancel}; each event word is one symbol, not a sequence of individual letters. A string is a finite sequence of such symbols, including the empty string ε. A language is a set of strings. We are recognizing an event format, rather than interpreting every possible business message.",
+          "The finite state set Q is {NEW,PAID,SHIPPED,DELIVERED,CANCELED,ERROR}. NEW is the start q₀. The accepting set F is {DELIVERED,CANCELED}. A deterministic finite automaton is specified by (Q,Σ,δ,q₀,F), where δ assigns exactly one next state to every state-and-symbol pair. Finite refers to the number of states, not a maximum input length."
+        ]
+      },
+      {
+        "heading": "Make all 24 transitions explicit",
+        "paragraphs": [
+          "From NEW, pay leads to PAID and cancel to CANCELED. From PAID, ship leads to SHIPPED and cancel to CANCELED. From SHIPPED, deliver leads to DELIVERED. Every remaining state/symbol pair leads to ERROR, including every event after either accepting state. ERROR loops to itself for every symbol. Six states times four symbols give 24 defined transitions.",
+          "The table is the specification; world.py initializes all cells to ERROR and overrides the five permitted cells. The transition function validates its arguments and looks up one cell. The simulator starts in NEW, records each before/event/after triple, consumes the whole input and only then checks membership in F. Acceptance is a property of the final state after all symbols, not a signal to ignore later input."
+        ]
+      },
+      {
+        "heading": "Trace successful, incomplete and invalid inputs",
+        "paragraphs": [
+          "For pay ship deliver, the complete trace is NEW → PAID → SHIPPED → DELIVERED, so the result is accepted. pay cancel ends in CANCELED and is also accepted. By contrast, ε ends in NEW, pay ends in PAID and pay ship ends in SHIPPED: each is a permitted prefix but an incomplete whole input under this language.",
+          "ship pay goes NEW → ERROR → ERROR; a later pay cannot repair an earlier forbidden shipment. pay pay also enters ERROR. This is the chosen toy policy, not advice to reject real duplicated payment requests. Production retries require an explicit identity and idempotency design, as lesson 22 explains. An unknown token such as refund lies outside Σ and raises ValueError before that transition; a wrong-state known token is a defined rejecting transition instead."
+        ]
+      },
+      {
+        "heading": "Relate the graph, code and bounded evidence",
+        "paragraphs": [
+          "The language is exactly {cancel, pay cancel, pay ship deliver}. This follows by inspecting all routes from NEW to either accepting state, then observing that any extra event enters the absorbing ERROR state. There is no non-error cycle that can create another accepted word. That structural explanation applies to arbitrary lengths in this small machine.",
+          "Separately, standard unittest cases check the total table, sink behavior, traces and boundary errors. bounded_check enumerates all words of lengths 0 through 5 and compares acceptance with an independently stated set of three words: 1+4+16+64+256+1024=1365 checks, three accepted. Testing at a chosen bound is evidence about that bound, not by itself a proof for all lengths. The expected-output file is captured from a real run, not a handwritten answer key."
+        ]
+      },
+      {
+        "heading": "Abstraction helps only when its omissions stay visible",
+        "paragraphs": [
+          "The state intentionally forgets order IDs, amounts, timestamps, authentication, stock, refunds and proof of delivery. PAID is a label produced after reading pay, not evidence that a bank transferred funds. Different histories can share PAID because only their future permitted events matter to this recognizer. If the requirements need a remembered amount or multiple outstanding orders, the abstraction and state space must change.",
+          "This is also a concrete boundary for an AI agent: a proposed event first needs token validation and a permitted current-state transition. Passing this recognizer does not grant permission or execute a tool. Contemporary reasoning systems distinguish translating natural-language requirements from checking formal rules. A perfectly simulated table can implement a mistaken requirement; review the specification, implementation and real effect separately."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Events enter one complete deterministic table",
+      "nodes": [
+        {
+          "label": "Alphabet",
+          "detail": "Four event tokens, with explicit boundary errors"
+        },
+        {
+          "label": "State",
+          "detail": "NEW plus five finite alternatives"
+        },
+        {
+          "label": "Transition",
+          "detail": "One next state for each of 24 pairs"
+        },
+        {
+          "label": "Acceptance",
+          "detail": "Read all tokens, then test DELIVERED or CANCELED"
+        }
+      ],
+      "caption": "The complete table accepts only three words. ERROR absorbs every later known event. Bounded enumeration covers lengths 0–5; payment, authorization and physical delivery remain outside the model.",
+      "alt": "A six-state order automaton with a complete four-event transition table, valid and invalid traces, final-state acceptance and an AI event proposal passing through the same input and state checks."
+    },
+    "walkthrough": [
+      {
+        "title": "Declare the machine",
+        "text": "List Q, Σ, NEW, the accepting states and all 24 transition cells."
+      },
+      {
+        "title": "Run a complete word",
+        "text": "pay ship deliver yields NEW→PAID→SHIPPED→DELIVERED; retain all three trace triples."
+      },
+      {
+        "title": "Separate two failures",
+        "text": "Known ship in NEW enters ERROR; unknown refund raises an input error."
+      },
+      {
+        "title": "Compare specification and evidence",
+        "text": "Only three accepted words follow from the graph; the program independently checks 1365 bounded inputs."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Entering an accepting state makes the remaining input irrelevant.",
+        "correction": "The whole sequence is consumed; any later event here moves the accepting state to ERROR."
+      },
+      {
+        "claim": "A correct PAID state proves payment happened.",
+        "correction": "It proves only that the input symbol and transition matched this teaching model."
+      }
+    ],
+    "industry": {
+      "title": "Workflow rules need precise failure policies",
+      "body": "Order and document workflows can benefit from explicit lifecycle states. Cancellation, duplicate events and terminal behavior are policy decisions. This recognizer exposes those decisions but omits durable storage, concurrency and real effects."
+    },
+    "ai": {
+      "title": "Proposed events are inputs, not authority",
+      "body": "The main poster places an AI event proposal before the same validation and transition gate. Policy-consistent language, authorized action and successful real effects are separate claims. Source documentation verified on 2026-12-06 supports the translation-versus-rule distinction; this demo calls no AI model."
+    },
+    "takeaways": [
+      "A DFA has finite memory and one next state for every alphabet symbol.",
+      "Acceptance checks the final state after the entire input.",
+      "A sink, a boundary error, an incomplete prefix and a real business failure mean different things."
+    ],
+    "glossary": [
+      {
+        "term": "Alphabet",
+        "definition": "The set of symbols that an input string may contain."
+      },
+      {
+        "term": "String / ε",
+        "definition": "A finite symbol sequence / the empty sequence."
+      },
+      {
+        "term": "Formal language",
+        "definition": "A set of strings over an alphabet."
+      },
+      {
+        "term": "DFA",
+        "definition": "A finite-state deterministic recognizer with a total transition function."
+      },
+      {
+        "term": "Accepting state",
+        "definition": "A state indicating acceptance when the input ends."
+      },
+      {
+        "term": "Sink state",
+        "definition": "A state that cannot be left under any alphabet symbol."
+      }
+    ]
+  },
+  "zh": {
+    "title": "亲手造一个规则世界",
+    "dek": "用一张完整有限转移表，识别明确规定的订单事件语言。",
+    "scenario": "完整离线 Python 演示读取一个虚构订单的事件序列，判断整段输入是否完整且符合规则。它不连接商店、不扣款、不确认真实送达；正因为范围小，每条规则与每种失败都能看清。",
+    "sections": [
+      {
+        "heading": "先定义符号，再定义有限记忆",
+        "paragraphs": [
+          "字母表 Σ 是允许符号的集合。本例 Σ={pay,ship,deliver,cancel}；每个事件词是一个符号，不拆成单个英文字母。串是这些符号组成的有限序列，也包括空串 ε；语言是串的集合。本课识别的是事件格式，不是解释任意业务消息。",
+          "有限状态集 Q={NEW,PAID,SHIPPED,DELIVERED,CANCELED,ERROR}，初态 q₀=NEW，接受态集合 F={DELIVERED,CANCELED}。确定有限自动机可以写成 (Q,Σ,δ,q₀,F)，δ 为每个“状态、符号”对指定唯一下一状态。“有限”指状态数有限，不是输入只能有固定最大长度。"
+        ]
+      },
+      {
+        "heading": "把 24 个转移全部规定好",
+        "paragraphs": [
+          "NEW 遇 pay 到 PAID，遇 cancel 到 CANCELED；PAID 遇 ship 到 SHIPPED，遇 cancel 到 CANCELED；SHIPPED 遇 deliver 到 DELIVERED。其余所有状态与符号组合都到 ERROR，包括到达接受态后的任何事件。ERROR 对四个符号均回到自己。六状态乘四符号，正好 24 个已定义转移。",
+          "表是规格；world.py 先把所有格子初始化为 ERROR，再覆盖五个允许转移。transition 校验参数后查一个格子；simulate 从 NEW 开始，记录每次“此前状态、事件、此后状态”，读完全部输入才检查最终状态是否属于 F。不能一到接受态就忽略后续符号。"
+        ]
+      },
+      {
+        "heading": "完整、未完成与非法是不同结果",
+        "paragraphs": [
+          "pay ship deliver 的完整轨迹为 NEW→PAID→SHIPPED→DELIVERED，因此接受；pay cancel 以 CANCELED 结束，也接受。空串停在 NEW，pay 停在 PAID，pay ship 停在 SHIPPED：这些可以是允许的前缀，但作为整段输入还未完成。",
+          "ship pay 会走 NEW→ERROR→ERROR，后来补 pay 不能修复此前非法发货。pay pay 也进入 ERROR；这是本模型选择的规则，不是现实重复支付请求的处理通则。生产重试需要第 22 课的请求身份与幂等设计。refund 等未知符号不属于 Σ，在该步转移前抛 ValueError；已知符号放错位置则是表内明确规定的拒绝转移。"
+        ]
+      },
+      {
+        "heading": "把转移结构、代码与有界证据对齐",
+        "paragraphs": [
+          "接受语言恰为 {cancel, pay cancel, pay ship deliver}：检查从 NEW 到两个接受态的全部路线，再看接受态后任一事件都进入吸收态 ERROR，就能排除其他词。图中没有能产生更多接受词的非错误环。这是针对本自动机任意长度输入的结构性解释。",
+          "另外，unittest 核对表的完备性、吸收态、轨迹与输入错误；bounded_check 枚举长度 0 到 5 的全部串，与独立声明的三词集合比较：1+4+16+64+256+1024=1365 次，接受三个。有界测试只直接说明所选范围，不能单独证明所有长度。expected-output.txt 来自实际执行，不是手写答案。"
+        ]
+      },
+      {
+        "heading": "抽象的价值依赖于记住它省略了什么",
+        "paragraphs": [
+          "模型故意不记订单 ID、金额、时间、身份、库存、退款效果或送达凭证。PAID 只是读取 pay 后的状态标签，不证明银行转账。不同历史可以合并到 PAID，因为对本识别器而言，未来允许事件只需这份有限记忆；若需求要记金额或多个待办订单，就必须改变状态及抽象。",
+          "对 AI 智能体，这给出清楚的候选事件边界：先校验符号，再检查当前状态是否允许。通过识别器也不授予权限、不执行工具。当前自动推理系统仍须区分自然语言翻译与形式规则核验；表被完美模拟，也可能实现了错误需求。规格、实现与真实效果需要分别核对。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "事件经过完整且确定的状态表",
+      "nodes": [
+        {
+          "label": "字母表",
+          "detail": "四个事件符号，未知输入明确报错"
+        },
+        {
+          "label": "状态",
+          "detail": "NEW 与五种有限后续状态"
+        },
+        {
+          "label": "转移",
+          "detail": "24 个组合各有唯一下一个状态"
+        },
+        {
+          "label": "接受",
+          "detail": "读完后检查 DELIVERED 或 CANCELED"
+        }
+      ],
+      "caption": "完整表只接受三个词，ERROR 吸收后续已知事件。枚举覆盖长度 0–5；真实付款、授权和送达均不在模型内。",
+      "alt": "六状态订单自动机展示完整四事件转移表、合法及非法轨迹、输入结束时接受判断，AI 候选事件先经过同样的输入和状态校验。"
+    },
+    "walkthrough": [
+      {
+        "title": "声明自动机",
+        "text": "列出 Q、Σ、NEW、接受态及全部 24 个表格单元。"
+      },
+      {
+        "title": "运行完整词",
+        "text": "pay ship deliver 得到 NEW→PAID→SHIPPED→DELIVERED，并保留三次转移记录。"
+      },
+      {
+        "title": "区分两类失败",
+        "text": "NEW 中读到已知 ship 进入 ERROR；未知 refund 属输入错误。"
+      },
+      {
+        "title": "对齐结构与证据",
+        "text": "图的结构说明只有三个接受词；程序另核对 1365 个有界输入。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "进入接受态后，余下输入就可以不管。",
+        "correction": "本例必须读完整串；接受态后的任一事件都会进入 ERROR。"
+      },
+      {
+        "claim": "PAID 状态正确就证明钱付过了。",
+        "correction": "它只证明输入符号与本教学模型的转移规则匹配。"
+      }
+    ],
+    "industry": {
+      "title": "流程规则需要明确的失败策略",
+      "body": "订单和文件审批可以用生命周期表达规则。何时取消、重复事件如何处理、终态还能做什么，都是政策选择；本识别器让选择可见，但不包含持久化、并发和真实效果。"
+    },
+    "ai": {
+      "title": "提议事件不是获得权限",
+      "body": "主图把 AI 候选事件放在同一校验与状态门禁之前。语言符合政策、动作获得授权、真实效果成功，是三个判断。2026-12-06 核验的文档支持翻译与规则分层；本演示不调用 AI 模型。"
+    },
+    "takeaways": [
+      "DFA 使用有限状态，为每个字母表符号规定唯一下个状态。",
+      "接受只看读完全部输入后的最终状态。",
+      "吸收态、边界错误、未完成前缀与真实业务失败含义不同。"
+    ],
+    "glossary": [
+      {
+        "term": "字母表",
+        "definition": "输入串可以使用的符号集合。"
+      },
+      {
+        "term": "串 / ε",
+        "definition": "有限符号序列 / 空序列。"
+      },
+      {
+        "term": "形式语言",
+        "definition": "某个字母表上的串集合。"
+      },
+      {
+        "term": "确定有限自动机",
+        "definition": "具有有限状态和完整确定转移函数的识别器。"
+      },
+      {
+        "term": "接受态",
+        "definition": "输入结束时表示接受的状态。"
+      },
+      {
+        "term": "吸收态",
+        "definition": "对全部字母表符号都不能离开的状态。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-06",
+  "current_context_ids": [
+    "proofs-and-specifications"
+  ]
+}

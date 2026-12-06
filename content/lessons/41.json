@@ -1,0 +1,307 @@
+{
+  "id": "41",
+  "unit_id": "T04-L3",
+  "slug": "checking-a-tiny-cpu",
+  "track": "T04",
+  "level": "L3",
+  "prerequisites": [
+    "26",
+    "06"
+  ],
+  "season": 4,
+  "verified_at": "2026-12-06",
+  "minutes": 20,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MIT Computation Structures — Building the Beta",
+      "url": "https://computationstructures.org/lectures/beta/beta.html",
+      "supports": "Datapath, control and architectural instruction execution; our ISA is an explicitly different teaching design.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "s2",
+      "title": "MIT Computation Structures — The Memory Hierarchy",
+      "url": "https://computationstructures.org/lectures/caches/caches.html",
+      "supports": "Blocks, direct mapping, tags, valid bits, locality and the distinction between access counts and timing.",
+      "checked": "2026-12-06"
+    }
+  ],
+  "en": {
+    "title": "Inspecting a miniature CPU",
+    "dek": "Four instructions, five cache accesses, and two carefully bounded models.",
+    "scenario": "A photo tool adds two to a teaching brightness value. Instead of guessing what the CPU did, inspect every state change, then separately explain how access order affects a tiny cache.",
+    "sections": [
+      {
+        "heading": "Define the machine before trusting its output",
+        "paragraphs": [
+          "Our simulator has one register, R1, and four data-RAM cells. Each holds an unsigned 8-bit integer from 0 to 255. Instructions live in a separate Python list; the program counter, PC, is an instruction index. Initial state is PC=0, R1=0, RAM=[40,0,0,0], halted=false. This is our own teaching instruction set, not ARM, x86, or the MIT Beta.",
+          "A step fetches the instruction selected by PC, recognizes its operation and operands, checks their validity, and changes architectural state. LOAD copies a RAM byte into R1; ADD uses an immediate constant; STORE copies R1 into RAM; HALT stops execution. Ordinary successful instructions advance PC by one. There are no branches, binary instruction encoding, pipeline stages, or modeled clock cycles. These omissions make the trace inspectable rather than realistic. The brackets in [0] select data RAM, whereas PC=0 selects the first instruction; identical numbers do not make these address spaces the same. Registers keep operands while the ALU computes; neither is interchangeable with the whole RAM."
+        ]
+      },
+      {
+        "heading": "Follow every architectural state",
+        "paragraphs": [
+          "At index 0, LOAD R1,[0] reads 40 from data address 0: R1 becomes 40 and PC becomes 1. At index 1, ADD R1,2 computes 40+2=42: R1 becomes 42 and PC becomes 2. At index 2, STORE R1,[1] writes 42 into address 1: RAM becomes [40,42,0,0] and PC becomes 3.",
+          "At index 3, HALT sets halted=true and deliberately leaves PC at 3. That convention is part of this model, not a universal hardware rule. Loading did not erase RAM[0]; storing did not erase R1. The trace records both sides of each step so a correct final 42 cannot hide an incorrect intermediate transition. A separate unit test compares the entire initial-plus-four-step state sequence. The STORE arrow points from R1 to RAM[1], while PC tracks code rather than a destination data address."
+        ]
+      },
+      {
+        "heading": "A numerical boundary is a design decision",
+        "paragraphs": [
+          "Python integers do not naturally stop at 255, so the simulator must enforce its stated width. Loading 255 and executing ADD R1,2 raises an overflow error. It neither wraps to 1 nor saturates at 255. The rejected step leaves PC, R1, RAM and halted unchanged. Other architectures or language operations can choose different overflow behavior; copying their syntax does not import their semantics.",
+          "Unknown operations, the wrong register, malformed operands, negative addresses, RAM address 4, and an instruction fetch outside the program are rejected. Validate before mutation to avoid a half-completed instruction. A maximum-step guard also bounds execution. These checks express the simulator contract; they do not reproduce privileged exceptions, operating-system recovery, electrical faults, or the entire security boundary of a real processor. For overflow after loading 255, PC remains 1 and R1 remains 255; advancing PC before rejecting the result would violate the failure contract."
+        ]
+      },
+      {
+        "heading": "A separate cache model makes locality visible",
+        "paragraphs": [
+          "The cache demonstration is independent of the four-instruction CPU. It models read addresses with two direct-mapped lines, two bytes per block, and initially invalid lines. Compute block=address//2, line=block%2, tag=block//2. A hit requires a valid matching tag in the selected line. A miss installs the requested block there, replacing any previous block mapped to that same line.",
+          "For addresses 0,1,0,4,0: address 0 misses and installs block 0, containing bytes 0 and 1, in line 0. Address 1 hits through spatial reuse; address 0 hits through temporal reuse. Address 4 is block 2, also line 0 but tag 1, so it misses and replaces block 0. The final address 0 misses again. Total: two hits, three misses. Line 1 staying empty cannot prevent this mapping conflict. A tag identifies a block, not its data value. Address 1 hits even though it has never itself appeared earlier."
+        ]
+      },
+      {
+        "heading": "Measure the question the model can answer",
+        "paragraphs": [
+          "Run examples/tiny-cpu/cpu.py and compare its output with expected-output.txt. The tests check full states, rejection without mutation, overflow, spatial reuse and conflict replacement. Instruction count and cache outcomes are reproducible modeled observations. They do not measure physical instruction latency, memory bandwidth, wall-clock application speed, energy, or a processor comparison.",
+          "In real photo processing and AI inference, layouts and access order can change data movement even when the arithmetic result stays fixed. Our example explains why that question matters; it cannot establish a vendor speedup. A hardware claim needs the actual workload, numerical precision, memory hierarchy, compiler, device, warm-up and measurement method. Correct output and relevant performance evidence are separate requirements. Report the access order and initial empty-cache state alongside any hit percentage; repeating a model is not physical timing evidence."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Inspecting a miniature CPU",
+      "nodes": [
+        {
+          "label": "Initial",
+          "detail": "PC=0; R1=0; RAM[0]=40"
+        },
+        {
+          "label": "LOAD",
+          "detail": "R1=40; PC=1"
+        },
+        {
+          "label": "ADD",
+          "detail": "R1=42; PC=2"
+        },
+        {
+          "label": "STORE",
+          "detail": "RAM[1]=42; PC=3"
+        },
+        {
+          "label": "HALT",
+          "detail": "halted=true; PC=3"
+        }
+      ],
+      "caption": "The instruction list and data RAM are separate. A second, independent cache model follows 0,1,0,4,0 and records miss,hit,hit,miss,miss.",
+      "alt": "The instruction list and data RAM are separate. A second, independent cache model follows 0,1,0,4,0 and records miss,hit,hit,miss,miss."
+    },
+    "walkthrough": [
+      {
+        "title": "Establish the contract",
+        "text": "Unsigned 8-bit values; overflow is an error; PC is an instruction index."
+      },
+      {
+        "title": "Trace 40 to 42",
+        "text": "LOAD, ADD and STORE change the specified destination; HALT leaves PC at 3."
+      },
+      {
+        "title": "Follow replacement",
+        "text": "Blocks 0 and 2 compete for cache line 0 even while line 1 is unused."
+      },
+      {
+        "title": "Read the evidence",
+        "text": "The exact output and tests validate this simulator, not physical hardware speed."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Eight-bit addition always wraps.",
+        "correction": "Overflow policy depends on the system. This teaching machine raises an error without state mutation."
+      },
+      {
+        "claim": "Two cache hits mean the CPU program ran faster.",
+        "correction": "The cache trace is separate and has no timing model. Counts alone cannot establish elapsed speed."
+      }
+    ],
+    "industry": {
+      "title": "A trace for debugging",
+      "body": "A reproducible state trace helps distinguish a bad instruction, a wrong operand and an incorrect measurement. Hardware teams need richer models and physical evidence before claiming performance."
+    },
+    "ai": {
+      "title": "Movement still matters for AI",
+      "body": "Model weights and activations must move through memory. The dated resource context connects this durable mechanism to AI workloads without pretending that a five-access toy predicts accelerator speed."
+    },
+    "takeaways": [
+      "Specify state and integer semantics before execution.",
+      "Correct intermediate transitions explain the final result.",
+      "A reproducible access count is useful evidence within its stated model."
+    ],
+    "glossary": [
+      {
+        "term": "Architectural state",
+        "definition": "Program-visible register, memory and control values represented by this machine."
+      },
+      {
+        "term": "Immediate",
+        "definition": "A constant supplied in an instruction rather than read from RAM."
+      },
+      {
+        "term": "Overflow",
+        "definition": "A result outside the permitted numerical range."
+      },
+      {
+        "term": "Direct-mapped cache",
+        "definition": "A cache in which each block has exactly one eligible line."
+      },
+      {
+        "term": "Tag",
+        "definition": "The identifier distinguishing different blocks mapped to the same line."
+      },
+      {
+        "term": "Conflict miss",
+        "definition": "A miss caused here by another block replacing the requested block in its only eligible line."
+      }
+    ]
+  },
+  "zh": {
+    "title": "给一台微型 CPU 做体检",
+    "dek": "四条指令、五次缓存访问，以及两个边界明确的教学模型。",
+    "scenario": "照片工具把一个教学亮度值增加2。先逐步检查CPU的状态变化，再用独立缓存模型解释访问顺序，避免用最后一个正确答案代替过程证据。",
+    "sections": [
+      {
+        "heading": "先规定机器，才能相信输出",
+        "paragraphs": [
+          "模拟器只有寄存器R1和四个数据RAM单元，均保存0到255的8位无符号整数。指令位于另一份Python列表；程序计数器PC表示指令序号。初始PC=0、R1=0、RAM=[40,0,0,0]，尚未停止。这是本项目自定义的教学指令集，不是ARM、x86或MIT的Beta处理器。",
+          "每一步先按PC取指，识别操作与参数，检查是否合法，再更新状态。LOAD从RAM复制到R1；ADD加上指令中的立即数；STORE从R1复制到RAM；HALT停止。前三种成功后PC加1。这里没有分支、二进制指令编码、流水线或时钟周期，目的是让每一步可核查。指令中的[0]指数据地址0，指令表中的序号0则定位LOAD，两种索引恰好都写成0，含义不同。ALU负责运算，寄存器保存操作数，不能把CPU、寄存器与RAM视为同一个容器。"
+        ]
+      },
+      {
+        "heading": "完整跟踪每次状态改变",
+        "paragraphs": [
+          "序号0执行LOAD R1,[0]，读数据地址0的40，R1变40，PC变1。序号1执行ADD R1,2，计算40+2=42，R1变42，PC变2。序号2执行STORE R1,[1]，把42写入地址1，RAM变[40,42,0,0]，PC变3。",
+          "序号3执行HALT，停止标志变真，PC特意保持3。这是本模型约定，不是所有硬件的规则。LOAD没有擦除RAM[0]，STORE也没有清空R1。记录每步前后状态，可以识别“最后恰好得到42，中间却算错”的实现；单元测试比较初态与四次执行后的完整序列。尤其要核对STORE的箭头从R1指向RAM[1]，而不是从内存回到寄存器。PC从0推进到3并不等于数据从地址0移动到地址3，控制位置与数据位置分别变化。"
+        ]
+      },
+      {
+        "heading": "数值边界必须落实到实现",
+        "paragraphs": [
+          "Python整数不会自动停在255，所以模拟器必须主动限制位宽。载入255后执行ADD R1,2会报溢出错误，不回绕成1，也不截断为255；失败指令保持PC、R1、RAM和停止标志不变。其他机器或语言操作可以选择别的规则，相似指令名称并不代表语义相同。",
+          "未知操作、错误寄存器、参数格式不符、负地址、数据地址4和越出程序的取指均被拒绝。先校验再修改，避免半条指令已生效。步数上限防止执行失控。这些是教学机器的契约，并未模拟特权异常、操作系统恢复、电路故障或真实处理器的全部安全边界。例如溢出发生前PC=1、R1=255，报错后仍是这两个值；程序不能一边声称拒绝加法，一边先把PC加到2。输入检查不是装饰，而是保证失败语义成立的一部分。"
+        ]
+      },
+      {
+        "heading": "独立缓存模型揭示局部性",
+        "paragraphs": [
+          "缓存演示不连接上述CPU。它只模拟读取地址：两个直接映射缓存行，每块2字节，开始都无效。块号=地址//2，行号=块号%2，标签=块号//2。选中行必须有效且标签匹配才命中；未命中便装入所需块，替换同一行的旧块。",
+          "访问0、1、0、4、0：首次0未命中，把含地址0和1的块0装入行0；1因空间复用命中，第二次0因时间复用命中。4属于块2，也映射行0但标签为1，因此替掉块0；最后0再次未命中。合计2次命中、3次未命中。行1仍空，也不能消除行0的映射冲突。标签不是缓存里的数据值，而是用来辨别这一行目前属于哪个内存块。访问1之所以命中，不是因为它此前出现过，而是首次访问0时整块已经带来了相邻字节1。"
+        ]
+      },
+      {
+        "heading": "只测量模型真正回答的问题",
+        "paragraphs": [
+          "运行examples/tiny-cpu/cpu.py，与expected-output.txt对照。测试检查完整状态、拒绝后不变、溢出、整块复用及冲突替换。指令数和命中结果是可复现的模型观察，不是物理指令延迟、内存带宽、应用速度、能耗或芯片排行榜。",
+          "照片处理和AI推理中，即使计算结果不变，数据布局与访问顺序仍可能改变搬运成本。这个样例说明为何需要追问数据移动，却不能证明某厂商加速倍数。真实比较还需工作负载、数值精度、缓存结构、编译器、设备、预热与测量方法；正确性和性能证据分别成立。换一组访问顺序会改变命中轨迹，所以报告必须保留输入顺序和初始空缓存条件，不能只公布一个百分比。重复观察同一模型会得到同样计数，并不会因此获得真实芯片计时证据。先明确问题，再选择证据。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "给一台微型 CPU 做体检",
+      "nodes": [
+        {
+          "label": "初态",
+          "detail": "PC=0；R1=0；RAM[0]=40"
+        },
+        {
+          "label": "载入",
+          "detail": "R1=40；PC=1"
+        },
+        {
+          "label": "加法",
+          "detail": "R1=42；PC=2"
+        },
+        {
+          "label": "存回",
+          "detail": "RAM[1]=42；PC=3"
+        },
+        {
+          "label": "停止",
+          "detail": "停止标志为真；PC=3"
+        }
+      ],
+      "caption": "指令列表与数据RAM分离；另一个独立缓存模型跟踪0、1、0、4、0，结果依次为未命中、命中、命中、未命中、未命中。",
+      "alt": "指令列表与数据RAM分离；另一个独立缓存模型跟踪0、1、0、4、0，结果依次为未命中、命中、命中、未命中、未命中。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定契约",
+        "text": "8位无符号数，溢出报错；PC表示指令序号。"
+      },
+      {
+        "title": "从40走到42",
+        "text": "LOAD、ADD、STORE修改指定目标，HALT把PC留在3。"
+      },
+      {
+        "title": "观察冲突",
+        "text": "块0与块2争抢行0，行1空着也无济于事。"
+      },
+      {
+        "title": "理解证据",
+        "text": "精确输出与测试验证模拟器，不证明真实硬件速度。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "8位加法一定会回绕。",
+        "correction": "溢出策略由系统规定；本教学机器报错并保持状态不变。"
+      },
+      {
+        "claim": "命中两次就证明CPU程序更快。",
+        "correction": "缓存轨迹独立且没有计时模型，仅凭计数不能判断墙钟速度。"
+      }
+    ],
+    "industry": {
+      "title": "调试需要过程证据",
+      "body": "可重现状态轨迹帮助区分指令错误、参数错误与测量错误。实际硬件设计还需更丰富模型与物理测量才能主张性能。"
+    },
+    "ai": {
+      "title": "AI也需要搬运数据",
+      "body": "权重与激活要经过内存层级。带日期的资源背景将这一机制连接AI工作负载，不把五次访问当成加速器预测器。"
+    },
+    "takeaways": [
+      "执行前明确状态与整数语义。",
+      "正确的中间变化解释最终结果。",
+      "可重复访问计数的结论只适用于声明的模型。"
+    ],
+    "glossary": [
+      {
+        "term": "体系结构状态",
+        "definition": "此模型中程序可见的寄存器、内存与控制值。"
+      },
+      {
+        "term": "立即数",
+        "definition": "直接写在指令中的常量，而非从RAM读取。"
+      },
+      {
+        "term": "溢出",
+        "definition": "结果超出允许的数值范围。"
+      },
+      {
+        "term": "直接映射缓存",
+        "definition": "每个内存块只有一个可放置的缓存行。"
+      },
+      {
+        "term": "标签",
+        "definition": "区分映射到同一行的不同块的标识。"
+      },
+      {
+        "term": "冲突未命中",
+        "definition": "此处指所需块被映射到同一行的另一块替换后造成的未命中。"
+      }
+    ]
+  },
+  "current_context_ids": [
+    "resources-and-data-movement"
+  ]
+}
