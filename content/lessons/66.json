@@ -1,0 +1,335 @@
+{
+  "id": "66",
+  "unit_id": "T08-L5",
+  "slug": "verifying-ai-assisted-delivery",
+  "track": "T08",
+  "level": "L5",
+  "prerequisites": [
+    "56"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "original_title_zh": "AI 开发团队如何验证交付",
+  "original_title_en": "Verifying delivery in AI-assisted development teams",
+  "poster_revision": "0.6.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "GitHub Changelog — More visibility into coding agent sessions, March 19, 2026",
+      "url": "https://blog.github.com/changelog/2026-03-19-more-visibility-into-copilot-coding-agent-sessions/",
+      "supports": "Dated session-log visibility for setup and delegated work; observation is not proof that a change is correct.",
+      "supports_zh": "核对代理准备、委派活动与会话日志可见性的日期发布；可见轨迹不是正确性证明。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "SLSA v1.2 — Provenance",
+      "url": "https://slsa.dev/spec/v1.2/provenance",
+      "supports": "Verifiable source/build provenance and its distinction from application correctness.",
+      "supports_zh": "核对可验证的来源与构建记录，以及它和应用正确性的区别。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "GitHub Docs — Artifact attestations",
+      "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations",
+      "supports": "Signed build claims, artifact identification and verification; attestations alone do not guarantee security.",
+      "supports_zh": "核对签名构建声明、构件标识与验证；声明本身不保证安全。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "Google Engineering Practices — What to look for in a code review",
+      "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+      "supports": "Design, functionality, tests, maintainability and the need to read behavior rather than accept generated explanations.",
+      "supports_zh": "核对设计、功能、测试与可维护性审查，不以生成说明代替行为检查。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "NIST — Secure Software Development Framework",
+      "url": "https://csrc.nist.gov/projects/ssdf",
+      "supports": "Lifecycle practices including source protection, component risk and vulnerability response; no certification claim.",
+      "supports_zh": "核对源码保护、组件风险与缺陷响应等生命周期实践；不作认证声明。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s6-delivery-evidence"
+  ],
+  "en": {
+    "title": "AI-assisted software delivery and verification",
+    "dek": "Bind every check to the source, environment and artifact it actually examined.",
+    "scenario": "An assistant fixes a shipping rule and reports that tests passed. Another edit then changes the fee. The team must determine which behavior was reviewed, which package was built and whether the result being released is the checked one.",
+    "sections": [
+      {
+        "heading": "Start with a bounded development task",
+        "paragraphs": [
+          "State the accepted requirement, editable scope, interfaces and prohibited effects before an agent works. A sandbox constrains filesystem, network and process access; it is not a substitute for a correct requirement. Give the agent only the credentials and data its task needs. A repository document can supply context without granting authority to publish, change production records or download arbitrary code.",
+          "The agent may inspect files, plan, edit, run commands and revise its patch. Record what inputs and tools it used, what actions failed and what remained untested. Model and tool versions, runtime, configuration and relevant prompts affect the result. Generated summaries can omit details, so preserve the underlying evidence while redacting secrets and personal data. A transcript records observed activity, not every hidden cause or a correctness proof."
+        ]
+      },
+      {
+        "heading": "Read a trace as a sequence of claims and actions",
+        "paragraphs": [
+          "Suppose the initial revision a has a boundary error. The agent creates revision b, runs the declared checks, and opens the result for review. A useful trace connects the requirement to the patch, command exit status, test assertions and exact revision. “Tests passed” without naming the tests and checked state is incomplete: a command may have been skipped, exercised different inputs or run before the last edit.",
+          "Separate independent expectations from candidate-generated tests, as in lesson 51. Review how failure is handled and whether the change introduces extra permissions, dependencies or hidden side effects. Some tasks are nondeterministic; retain settings and repeated outcomes when necessary. Do not rerun tests merely to obtain a green attempt while hiding earlier failures. Explain the cause of a failure and the scope of the subsequent fix."
+        ]
+      },
+      {
+        "heading": "Follow one change across the artifact boundary",
+        "paragraphs": [
+          "Our fictional English-language shop uses integer US cents (USD 1 = 100 cents); the Chinese edition uses independently localized fictional amounts, not an exchange-rate conversion. Shipping is free at a subtotal of at least 3000 cents; below that it costs 500 cents. Revision b implements this rule. For subtotals 2999, 3000, 3001, expected totals are 3499, 3000, 3001 cents. A CI build packages b together with its selected configuration and locked dependencies; H_b names that particular artifact’s digest, not a real hash printed by this course.",
+          "After those checks, revision c changes the below-threshold fee to 600 cents. At 2999, c now returns 3599 rather than 3499. The old passing result for b does not cover c. Rebuild and check the changed state and its artifact, rather than releasing c under H_b’s evidence. A commit identifier alone also misses an altered build environment or untracked generated input. A digest identifies bytes; it does not prove those bytes implement the desired policy."
+        ]
+      },
+      {
+        "heading": "Combine review with supply-chain evidence",
+        "paragraphs": [
+          "A reviewer examines the diff, behavior, architecture and tests, including the omitted cases. A build record ties the artifact to source, dependencies, configuration, builder and workflow. A signed attestation is useful only when its signature, issuer, subject digest and relevant policy are actually verified. SLSA provenance describes where and how something was produced; a trusted builder can faithfully build faulty code.",
+          "Inventory direct and transitive components, update obligations, vulnerabilities and applicable licenses. A lockfile helps reproduce selected versions but is not a guarantee that downloads, build scripts or runtime services are safe. An SBOM lists components; it is not a scan that establishes all vulnerabilities are absent. Reviews, behavioral tests, isolation and provenance provide complementary evidence with different limits. AI-generated explanations do not remove those limits."
+        ]
+      },
+      {
+        "heading": "Release the checked package and observe its behavior",
+        "paragraphs": [
+          "Record an accepted source state, the exact artifact digest, verification scope, known gaps and accountable approver. Deploy that artifact under a controlled rollout, measure user-visible outcomes and establish a compatible rollback path. Reverting code cannot undo payments or messages already sent, so state changes and migrations need separate recovery handling. Monitor and patch dependencies after release; delivery is not finished when a model stops generating.",
+          "GitHub’s March 19, 2026 session-log update adds visibility into setup and delegated work. It is evidence that trace inspection is becoming part of agent-assisted development, not proof of higher code quality or universal productivity. Our revisions, totals and H_b notation are a synthetic review trace: no agent, CI workflow or signed build was executed for this lesson. Use evidence for the particular release instead of a product label or a success narrative."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Evidence must follow the released bytes",
+      "nodes": [
+        {
+          "label": "Task",
+          "detail": "Accepted policy and bounded agent authority"
+        },
+        {
+          "label": "Trace",
+          "detail": "Revision b and named checks"
+        },
+        {
+          "label": "Artifact",
+          "detail": "Source + configuration + dependencies → artifact H_b"
+        },
+        {
+          "label": "Late edit",
+          "detail": "Revision c: fee 600; 2999→3599 instead of 3499"
+        },
+        {
+          "label": "Release",
+          "detail": "Recheck changed state; verify provenance and observe outcomes"
+        }
+      ],
+      "caption": "The fictional b/c trace shows why old test results and an artifact digest cannot certify a later edit. H_b is symbolic, not an executed build.",
+      "alt": "The fictional b/c trace shows why old test results and an artifact digest cannot certify a later edit. H_b is symbolic, not an executed build."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the specification",
+        "text": "The fee below 3000 cents is 500 cents; equality is free."
+      },
+      {
+        "title": "Bind the evidence",
+        "text": "Attach checks to b and the particular build artifact H_b."
+      },
+      {
+        "title": "Notice the later change",
+        "text": "c changes the fee to 600, making 2999→3599; old evidence no longer covers the release."
+      },
+      {
+        "title": "Check and deliver",
+        "text": "Rebuild, inspect the changed behavior, verify artifact identity and retain recovery scope."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A complete agent log proves its patch is correct.",
+        "correction": "The log reveals actions; requirements, assertions and review still need independent justification."
+      },
+      {
+        "claim": "A signed artifact is safe by definition.",
+        "correction": "It can establish a verified provenance claim while still containing bugs or vulnerable components."
+      }
+    ],
+    "industry": {
+      "title": "Quality evidence belongs to a particular release",
+      "body": "Teams need traceable ownership of requirements, checks, build inputs, approval and operation. Faster drafting changes the workflow, not these responsibilities."
+    },
+    "ai": {
+      "title": "Treat the agent as an actor within the delivery system",
+      "body": "Inspect its authority, patch, commands and omitted work, then evaluate the result with the same release standards as other software changes."
+    },
+    "takeaways": [
+      "A check applies to the state it actually examined.",
+      "Trace logs, tests, reviews and attestations answer different questions.",
+      "Release responsibility includes rollout, maintenance and recovery."
+    ],
+    "glossary": [
+      {
+        "term": "Execution trace",
+        "definition": "A record linking selected agent/tool actions and outcomes over time."
+      },
+      {
+        "term": "Artifact",
+        "definition": "The particular package, binary or image intended for distribution."
+      },
+      {
+        "term": "Digest",
+        "definition": "A cryptographic hash used here to identify artifact bytes."
+      },
+      {
+        "term": "Provenance",
+        "definition": "Information tracing an output to its source and production process."
+      },
+      {
+        "term": "Attestation",
+        "definition": "A signed claim whose issuer, subject and meaning still require verification."
+      },
+      {
+        "term": "SBOM",
+        "definition": "A software bill of materials describing included components."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI辅助软件交付与验证",
+    "dek": "把每项检查绑定到它实际查看的源码、环境和构件。",
+    "scenario": "助手修复运费规则，并报告测试通过。随后另一次修改改变了费用。团队要确认审查的是哪种行为、构建了哪个包，以及将发布的结果是否就是已检查结果。",
+    "sections": [
+      {
+        "heading": "从有边界的开发任务开始",
+        "paragraphs": [
+          "代理开始工作前，先写清已接受需求、可编辑范围、接口和禁止的外部效果。沙箱限制文件、网络和进程访问，不代替正确需求；只提供任务必需的凭据与数据。仓库文档可解释背景，却不自动授权发布、修改生产记录或下载任意代码。",
+          "代理可能读文件、制定计划、修改、运行命令并调整补丁。应记录输入和工具、失败动作及未测范围。模型与工具版本、运行时、配置和相关提示会影响结果；生成摘要可能漏细节，因此保留底层证据并遮蔽秘密与个人资料。轨迹记录观测到的活动，不等于覆盖全部隐含原因，更不是正确性证明。"
+        ]
+      },
+      {
+        "heading": "把轨迹读成有顺序的动作与主张",
+        "paragraphs": [
+          "设初始版本a有边界错误，代理产生b，运行规定检查，再把结果交审。有效轨迹把需求、补丁、命令退出状态、测试断言与准确版本连起来。只说“测试通过”不够：可能有命令被跳过、输入不同，或检查发生在最后修改之前。",
+          "像第51课那样，把独立预期与候选生成的测试分开。审查失败处理，以及改动是否扩大权限、引入依赖或隐藏副作用。任务可能不确定，必要时保留设置与重复结果；不能反复运行只挑一次绿色结果，隐去之前失败，而应解释失败原因与后续修复的覆盖范围。"
+        ]
+      },
+      {
+        "heading": "让一个改动跨过构件边界",
+        "paragraphs": [
+          "虚构商店以整数分计费，1元=100分。小计达到3000分免运费，低于门槛收500分；版本b实现此规则。输入2999、3000、3001分时，预期总价为3499、3000、3001分。CI把b与选定配置、锁定依赖一起打包，H_b代表这个特定构件的摘要，不是本课实际运行所得的哈希。",
+          "检查之后，版本c把门槛下运费改成600分，于是2999分得到3599分，而非3499分。b的旧通过结果不覆盖c；应重新构建并检查变更状态和构件，不能让c借用H_b的证据发布。只有提交编号也可能漏掉被改的构建环境或未跟踪生成输入。摘要标识字节，不证明字节实现了正确政策。"
+        ]
+      },
+      {
+        "heading": "把代码审查与供应链证据结合",
+        "paragraphs": [
+          "评审者检查差异、行为、设计与测试，也看漏测条件。构建记录把构件连接到源码、依赖、配置、构建者与工作流；只有实际核验签名、签发者、对象摘要和适用政策，签名声明才有用。SLSA来源记录说明产物从哪里、怎样产生；可信构建者仍可能忠实构建错误代码。",
+          "清点直接和间接组件、更新责任、漏洞与适用许可。锁文件帮助复现版本，不保证下载、构建脚本或运行服务安全。SBOM列出组件，也不是能证明全部漏洞不存在的扫描。评审、行为测试、隔离和来源记录各有证据范围，彼此补充；AI解释不会消除这些边界。"
+        ]
+      },
+      {
+        "heading": "发布已核对的包，再观测行为",
+        "paragraphs": [
+          "记录被接受源码状态、准确构件摘要、检查范围、已知缺口与负责人。受控发布同一个构件，观测用户结果，并准备兼容的回退路径。回退代码不会撤销已付款项或已发送消息，状态变化与迁移需要单独恢复；发布后仍要监控和更新依赖，模型停止生成不代表交付结束。",
+          "GitHub在2026年3月19日改进代理会话日志，让准备与委派活动更可见。这说明轨迹检查进入了代理辅助开发流程，不证明代码质量或生产力普遍提高。本课版本、金额和H_b都是假设审查过程，没有实际执行代理、CI或签名构建；应评价某个具体交付结果，而不是依赖产品标签或成功叙述。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "证据应跟随真正发布的字节",
+      "nodes": [
+        {
+          "label": "任务",
+          "detail": "接受的政策与受限代理权限"
+        },
+        {
+          "label": "轨迹",
+          "detail": "版本b与有名字的检查"
+        },
+        {
+          "label": "构件",
+          "detail": "源码＋配置＋依赖→构件H_b"
+        },
+        {
+          "label": "后续修改",
+          "detail": "c把运费改600；2999→3599，而非3499"
+        },
+        {
+          "label": "发布",
+          "detail": "重查变更状态，核验来源并观测结果"
+        }
+      ],
+      "caption": "虚构b/c过程说明旧测试与构件摘要不能认证后续修改。H_b是符号，并非实际构建。",
+      "alt": "虚构b/c过程说明旧测试与构件摘要不能认证后续修改。H_b是符号，并非实际构建。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定规格",
+        "text": "低于3000分收500分，达到门槛免运费。"
+      },
+      {
+        "title": "绑定证据",
+        "text": "把检查连接到b与特定构件H_b。"
+      },
+      {
+        "title": "发现后续改动",
+        "text": "c把运费改600，2999→3599，旧证据不再覆盖待发版本。"
+      },
+      {
+        "title": "核对再交付",
+        "text": "重新构建、检查行为、核验构件身份并保留恢复边界。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "代理日志完整，就证明补丁正确。",
+        "correction": "日志揭示动作；需求、断言与评审仍需独立依据。"
+      },
+      {
+        "claim": "构件有签名，就一定安全。",
+        "correction": "来源声明可验证，构件仍可能含错误或脆弱组件。"
+      }
+    ],
+    "industry": {
+      "title": "质量证据属于某个具体版本",
+      "body": "需求、检查、构建输入、批准与运行，都需要可追溯责任。起草更快改变流程，不取消这些责任。"
+    },
+    "ai": {
+      "title": "代理是交付系统中的一个参与者",
+      "body": "检查其权限、补丁、命令与遗漏，再用相同交付标准评价结果。"
+    },
+    "takeaways": [
+      "检查只适用于它实际查看的状态。",
+      "轨迹、测试、评审和签名声明回答不同问题。",
+      "发布责任包含上线、维护与恢复。"
+    ],
+    "glossary": [
+      {
+        "term": "执行轨迹",
+        "definition": "按时间关联代理或工具的部分动作与结果的记录。"
+      },
+      {
+        "term": "构件",
+        "definition": "计划分发的特定包、二进制文件或镜像。"
+      },
+      {
+        "term": "摘要",
+        "definition": "此处用于标识构件字节的密码哈希。"
+      },
+      {
+        "term": "来源记录",
+        "definition": "把产物追溯到来源与生产过程的信息。"
+      },
+      {
+        "term": "签名声明",
+        "definition": "仍需核验签发者、对象与含义的签名主张。"
+      },
+      {
+        "term": "SBOM",
+        "definition": "软件物料清单，说明包含的组件。"
+      }
+    ]
+  }
+}

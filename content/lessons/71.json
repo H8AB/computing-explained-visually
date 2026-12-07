@@ -1,0 +1,336 @@
+{
+  "id": "71",
+  "unit_id": "T12-L4",
+  "slug": "ai-project-costs-benefits",
+  "track": "T12",
+  "level": "L4",
+  "prerequisites": [
+    "70",
+    "45"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "怎样评价技术投入是否值得",
+  "original_title_en": "Evaluating whether technology investment is worthwhile",
+  "poster_revision": "0.6.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "U.S. GAO — Cost Estimating and Assessment Guide, 12 March 2020",
+      "url": "https://www.gao.gov/products/gao-20-195g",
+      "supports": "Documented assumptions, complete lifecycle cost estimates and management of changing costs; the lesson’s amounts are original synthetic estimates.",
+      "supports_zh": "用于核对记录假设、完整生命周期成本和持续管理变化；本课金额是原创虚构估算。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "HM Treasury — The Green Book 2026, updated 28 October 2026",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "supports": "Opportunity cost, options, sensitivity and limitations of a single summary metric; public-appraisal guidance is not a private-project accounting rule.",
+      "supports_zh": "用于核对机会成本、方案比较、敏感性及单个汇总指标的局限；公共评估指引不是私营项目会计规则。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "OECD — Adopting Artificial Intelligence, 4 December 2026",
+      "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
+      "supports": "Dated discussion of complementary integration, workflow and training investments before value is realized; no aggregate forecast adopted.",
+      "supports_zh": "用于核对价值兑现前的数据集成、流程与培训等配套投入；不采用宏观预测数值。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "IEA — Powering Artificial Intelligence, 14 October 2026",
+      "url": "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary",
+      "supports": "Data-centre energy and infrastructure boundaries; the local power calculation is not a measured AI-service footprint.",
+      "supports_zh": "用于核对数据中心能源与基础设施边界；本地功率算例不是 AI 服务能耗实测。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s6-ai-integration-and-realized-value"
+  ],
+  "en": {
+    "title": "Evaluating AI project costs and benefits",
+    "dek": "Compare a complete workflow, realized value and lifecycle costs; keep cash, capacity and energy boundaries separate.",
+    "scenario": "A shop handles 720 knowledge-support tasks each month. It can buy an AI-assisted service or build its own application. A cheaper model call alone cannot tell whether either project is worthwhile.",
+    "sections": [
+      {
+        "heading": "Compare options against the same acceptable outcome",
+        "paragraphs": [
+          "Define the task, expected volume, correctness, permission, accessibility and recovery requirements before pricing solutions. Include the current process and simpler improvements as genuine alternatives. A system that answers faster by skipping evidence or review has changed the service rather than improved the same task. State which requirements are mandatory and which can be traded against cost.",
+          "Build versus buy is usually a system decision: data preparation, integration, evaluation, deployment, monitoring, maintenance and exit must work together. Buying can reduce implementation work while leaving vendor dependence and integration duties. Building may provide needed control but requires skills and ongoing ownership. The example below assumes both alternatives meet the same quality and timing target; no product was tested or recommended."
+        ]
+      },
+      {
+        "heading": "Convert time saved into capacity before claiming value",
+        "paragraphs": [
+          "Assume 720 tasks per month. The manual process uses 10 minutes per task: 720×10/60=120 hours. AI-assisted work, including task review and recovery, uses 4 minutes: 720×4/60=48 hours. Released capacity is 120−48=72 hours per month. This is not automatically 72 fewer paid hours, because staffing, demand, scheduling and the ability to reassign work can prevent cash savings.",
+          "At an illustrative value of 50 yuan per useful hour, the capacity is worth 72×50=3,600 yuan. Assume only 50% is actually reassigned to useful work: realized monthly value is 1,800 yuan. This realization factor is an explicit hypothesis to test, not a universal productivity multiplier. The 4-minute task time excludes separately budgeted maintenance. Do not count the same reviewer’s time twice, or count both avoided work and its replacement output as separate benefits."
+        ]
+      },
+      {
+        "heading": "Build a cost model with a clear time horizon",
+        "paragraphs": [
+          "Allocate setup over 12 months for a simple comparison, without claiming an accounting treatment. Buy: setup 2,400/12=200, monthly license 600, usage 720×0.50=360 and maintenance 240, totaling 1,400 yuan/month. Build: setup 12,000/12=1,000, infrastructure 300, usage 720×0.20=144 and maintenance 600, totaling 2,044 yuan/month. Maintenance is an additional budget, not already included in the task-time reduction.",
+          "At the assumed 1,800-yuan realized value, net monthly value is 1,800−1,400=400 for buying and 1,800−2,044=−244 for building. These are estimated value-minus-cost figures, not accounting profit. Setup is paid up front: the first-month project outlay is 2,400+600+360+240=3,600 for buy and 12,000+300+144+600=13,044 for build, before unchanged baseline staff payroll. Cash timing differs from cost allocation. The toy model excludes tax, financing, discounting, residual value and uncertain major incidents; a real appraisal must handle relevant omissions."
+        ]
+      },
+      {
+        "heading": "Include changing work, constraints and opportunity cost",
+        "paragraphs": [
+          "Workflow redesign determines who checks sources, handles exceptions, owns permissions and updates the system. Tasks can change without a whole occupation disappearing. Training and transition may temporarily consume the very capacity the project hopes to release. Consult affected workers and check service quality, error severity and who takes on new responsibility. A claim about generated output is not a headcount forecast.",
+          "Compare privacy, data location, integration, service limits, licensing, portability and recovery alongside cost. A low-priced purchased service may fail a mandatory requirement; a more expensive build may still be the feasible option. Opportunity cost is the value of the next best use of scarce people or resources. Time spent integrating this assistant cannot simultaneously improve another service. Include that tradeoff, but do not add the same resource cost again merely under a different label."
+        ]
+      },
+      {
+        "heading": "Stress-test the assumptions and energy boundary",
+        "paragraphs": [
+          "If only 25% of released capacity becomes useful, realized value falls to 900 yuan/month; the same purchased system then has net value 900−1,400=−500. Demand, review effort, failure rate and maintenance can also move the result. A limited pilot should measure the complete workflow and update assumptions, with a decision rule for continuing, changing scope or stopping. The OECD’s December 2026 discussion of integration costs illustrates why benefits can lag adoption.",
+          "For a separate energy example, assume an additional local device load of 200 watts for 3 hours: 200×3=600 Wh=0.6 kWh. It is not the whole AI-service footprint: remote inference, networks, cooling and embodied equipment lie outside this boundary. Emissions also depend on place, time and electricity supply. All prices, durations, values and power inputs here are fictional teaching assumptions, not live quotes, measurements or financial advice. A defensible decision explains its omissions as well as its totals."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "From task time to realized project value",
+      "nodes": [
+        {
+          "label": "Baseline",
+          "detail": "720 tasks/month×10 min=120 h"
+        },
+        {
+          "label": "Assisted",
+          "detail": "720×4 min=48 h including review/recovery"
+        },
+        {
+          "label": "Realization",
+          "detail": "72 h×50 yuan×50%=1,800 yuan/month"
+        },
+        {
+          "label": "Costs",
+          "detail": "Buy 1,400; build 2,044 yuan/month"
+        },
+        {
+          "label": "Decision",
+          "detail": "Net value 400/−244 under stated assumptions; compare constraints"
+        }
+      ],
+      "caption": "Synthetic monthly estimates: buy costs 200+600+360+240=1,400; build costs 1,000+300+144+600=2,044. Released capacity is not automatic cash saving; the net figures are not accounting profit.",
+      "alt": "Synthetic monthly estimates: buy costs 200+600+360+240=1,400; build costs 1,000+300+144+600=2,044. Released capacity is not automatic cash saving; the net figures are not accounting profit."
+    },
+    "walkthrough": [
+      {
+        "title": "Hold the outcome fixed",
+        "text": "Compare alternatives meeting the same quality, permission and recovery requirements."
+      },
+      {
+        "title": "Value usable capacity",
+        "text": "120−48=72 hours; 50% of 3,600 yuan capacity value is 1,800."
+      },
+      {
+        "title": "Separate cash and allocation",
+        "text": "First-month outlay 3,600/13,044 differs from monthly allocated cost 1,400/2,044."
+      },
+      {
+        "title": "Test the fragile assumptions",
+        "text": "At 25% realization, buy net value becomes −500; the 0.6 kWh example covers local added load only."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "72 hours saved means 72 hours of payroll disappear.",
+        "correction": "Released capacity needs reassignment or an actual cost change before it becomes realized value or cash saving."
+      },
+      {
+        "claim": "The 400-yuan estimate is monthly accounting profit.",
+        "correction": "It is illustrative realized value minus allocated project cost, with important exclusions."
+      },
+      {
+        "claim": "A local 0.6 kWh calculation measures the full AI service.",
+        "correction": "Its boundary excludes remote compute and other infrastructure; identify each scope before comparing."
+      }
+    ],
+    "industry": {
+      "title": "Integration changes jobs and responsibilities",
+      "body": "Maintaining knowledge, evaluating output and handling exceptions are ongoing tasks. Account for the people doing them and the alternatives their time could serve."
+    },
+    "ai": {
+      "title": "Adoption does not itself realize benefits",
+      "body": "Measure useful completed work after review, quality control and recovery, then compare the full system rather than a token-price headline."
+    },
+    "takeaways": [
+      "Compare the same acceptable task and include non-AI options.",
+      "Distinguish released capacity, realized value, allocated cost and cash outlay.",
+      "Test sensitivity and count people, opportunity and physical-resource boundaries."
+    ],
+    "glossary": [
+      {
+        "term": "Total cost of ownership",
+        "definition": "Relevant setup, running, maintenance, transition and exit costs over a stated horizon."
+      },
+      {
+        "term": "Released capacity",
+        "definition": "Work time no longer required by the original process, before deciding how it can be used."
+      },
+      {
+        "term": "Realization factor",
+        "definition": "The assumed fraction of potential benefit that becomes useful in practice."
+      },
+      {
+        "term": "Opportunity cost",
+        "definition": "The value of the next best alternative use of a scarce resource."
+      },
+      {
+        "term": "Sensitivity analysis",
+        "definition": "Checking how results change when uncertain assumptions change."
+      },
+      {
+        "term": "System boundary",
+        "definition": "The components and activities included in a cost or resource estimate."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 项目的成本与收益评估",
+    "dek": "比较完整流程、实际兑现的价值和生命周期成本，分清现金、容量与能耗范围。",
+    "scenario": "商店每月处理 720 项知识客服任务，可以采购 AI 服务，也可以自建应用。一次模型调用更便宜，并不能直接说明哪个项目值得做。",
+    "sections": [
+      {
+        "heading": "先让方案满足相同的合格结果",
+        "paragraphs": [
+          "定价前，先定义任务、数量、正确性、权限、无障碍和恢复要求，把现有流程及更简单的改进也列为真实选项。若系统靠跳过查证或审阅变快，就不是改善同一个任务，而是改变服务。应说明哪些条件必须满足，哪些才可以和成本一起取舍，避免用价格替代目标。",
+          "自建或采购通常是系统选择，数据准备、集成、评估、部署、监测、维护和退出都要衔接。采购可能减少实现工作，却仍有厂商依赖和集成责任；自建可能提供必要控制，但需要技能和长期负责人。下面假设两方案满足相同质量与时间目标，没有实际测评或推荐某个产品。"
+        ]
+      },
+      {
+        "heading": "先把节时换成容量，再判断能否兑现",
+        "paragraphs": [
+          "假设每月 720 项任务，人工每项 10 分钟，需 720×10/60=120 小时；AI 辅助连同任务审阅与恢复每项 4 分钟，需 720×4/60=48 小时。每月释放 120−48=72 小时容量，却不自动等于少付 72 小时工资：排班、需求与工作重分配都可能限制现金节省。",
+          "若有用工时按虚构的每小时 50 元估值，潜在容量价值为 72×50=3,600 元；再假设只有 50% 真正用于有价值工作，月兑现价值就是 1,800 元。兑现比例是需要验证的假设，不是普遍生产力倍数。4 分钟不含另行列账的维护；不能把同一审阅时间重复计费，也不能把避免的旧工作与替代产出重复当收益。"
+        ]
+      },
+      {
+        "heading": "成本模型要有明确期限与现金时点",
+        "paragraphs": [
+          "为便于比较，假设把启动成本分摊到 12 个月，这不是会计处理规定。采购：启动 2,400/12=200 元、月许可 600 元、用量 720×0.50=360 元、维护 240 元，合计 1,400 元/月。自建：启动 12,000/12=1,000 元、基础设施 300 元、用量 720×0.20=144 元、维护 600 元，合计 2,044 元/月。维护是额外预算，不是已算在任务节时中的工作。",
+          "月兑现价值按 1,800 元计算，采购净价值为 1,800−1,400=400 元，自建为 1,800−2,044=−244 元；它们是估计价值减成本，不是会计利润。启动款先付，首月项目支出分别为 3,600 元和 13,044 元，还未算原本就存在的员工工资。现金时点与成本分摊不同。本模型也未计税、融资、折现、残值和不确定的大事故，实际评估应处理相关遗漏。"
+        ]
+      },
+      {
+        "heading": "把岗位任务、约束与机会成本纳入",
+        "paragraphs": [
+          "流程重组决定谁查来源、处理例外、维护权限和更新系统。任务变化不等于整个岗位消失；培训与过渡也可能先消耗原本希望释放的容量。应了解受影响员工的情况，检查质量、错误严重性，以及谁承担新增责任。关于生成产出的主张，不能直接变成减少人数的预测。",
+          "除价格外，还要比较隐私、数据位置、集成、服务限制、许可、可迁移和恢复。便宜采购若不满足硬性条件，就不是可行选项；更贵的自建也可能有必要。机会成本是稀缺资源下一种最佳用途的价值；花在助手集成上的时间，不能同时改善另一个系统。要说明这个取舍，但不能换个名称把同一资源成本再加一次。"
+        ]
+      },
+      {
+        "heading": "改变假设，检查结论与能耗边界",
+        "paragraphs": [
+          "若只有 25% 释放容量转为有用工作，月兑现价值降到 900 元，同一采购方案净价值就成 900−1,400=−500 元。需求、审阅时间、失败与维护也会改变结果。小范围试点应测完整流程，更新假设，并预先说明继续、缩小或停止的条件。OECD 在 2026 年 12 月讨论配套集成成本，正说明采用之后收益可能延迟。",
+          "另作独立能耗算例：假设本地额外设备负载为 200 瓦，运行 3 小时，需 200×3=600 瓦时=0.6 千瓦时。这不是整个 AI 服务能耗，远程推理、网络、制冷和设备制造均未包括；排放还取决于地点、时间与供电。本课价格、时间、价值和功率都为虚构教学条件，不是报价、实测或投资建议。可靠判断应说明遗漏，而不只列总额。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "从任务时间走向兑现的项目价值",
+      "nodes": [
+        {
+          "label": "基线",
+          "detail": "720 项/月，每项 10 分钟，共 120 小时"
+        },
+        {
+          "label": "辅助",
+          "detail": "每项 4 分钟，共 48 小时，含审阅恢复"
+        },
+        {
+          "label": "兑现",
+          "detail": "72 小时×50 元×50%=1,800 元/月"
+        },
+        {
+          "label": "成本",
+          "detail": "采购 1,400，自建 2,044 元/月"
+        },
+        {
+          "label": "判断",
+          "detail": "假设下净 400/−244，仍需比较硬约束"
+        }
+      ],
+      "caption": "虚构月成本：采购 200+600+360+240=1,400，自建 1,000+300+144+600=2,044。释放容量不自动等于现金节省，净价值也不是会计利润。",
+      "alt": "虚构月成本：采购 200+600+360+240=1,400，自建 1,000+300+144+600=2,044。释放容量不自动等于现金节省，净价值也不是会计利润。"
+    },
+    "walkthrough": [
+      {
+        "title": "保持合格结果一致",
+        "text": "比较相同质量、权限与恢复条件下的方案。"
+      },
+      {
+        "title": "只计可用容量价值",
+        "text": "120−48=72 小时，3,600 元容量价值的 50%为 1,800 元。"
+      },
+      {
+        "title": "区分现金与分摊",
+        "text": "首月支出 3,600/13,044，与月分摊成本 1,400/2,044 不同。"
+      },
+      {
+        "title": "检查脆弱假设",
+        "text": "兑现 25%时采购净值−500；0.6 千瓦时仅涵盖本地额外负载。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "节省 72 小时，就能少发 72 小时工资。",
+        "correction": "容量还需被重新利用，或实际成本发生变化，才能变成兑现价值或现金节省。"
+      },
+      {
+        "claim": "400 元就是每月会计利润。",
+        "correction": "它是虚构兑现价值减分摊项目成本，仍有重要遗漏。"
+      },
+      {
+        "claim": "本地 0.6 千瓦时测出了整个 AI 服务能耗。",
+        "correction": "远程计算等不在该范围内，应先明确边界再比较。"
+      }
+    ],
+    "industry": {
+      "title": "集成会改变工作与责任",
+      "body": "知识维护、结果评估和例外处理持续存在。要说明谁来做，以及他们的时间原本还能服务哪些目标。"
+    },
+    "ai": {
+      "title": "采用本身不会兑现收益",
+      "body": "先衡量审阅、质量控制与恢复后的有效完成工作，再比较完整系统，而不是只看模型单价。"
+    },
+    "takeaways": [
+      "比较相同合格任务，并保留非 AI 选项。",
+      "分清释放容量、兑现价值、分摊成本与现金支出。",
+      "检查敏感性，以及人员、机会成本和实体资源边界。"
+    ],
+    "glossary": [
+      {
+        "term": "总体拥有成本",
+        "definition": "在明确期限内，与启动、运行、维护、过渡及退出有关的成本。"
+      },
+      {
+        "term": "释放容量",
+        "definition": "原流程不再需要的工作时间，尚未决定怎样利用。"
+      },
+      {
+        "term": "兑现比例",
+        "definition": "潜在收益实际转为有用结果的假设比例。"
+      },
+      {
+        "term": "机会成本",
+        "definition": "稀缺资源下一种最佳用途的价值。"
+      },
+      {
+        "term": "敏感性分析",
+        "definition": "改变不确定假设，检查结果怎样变化。"
+      },
+      {
+        "term": "系统边界",
+        "definition": "成本或资源估算所包含的组件与活动范围。"
+      }
+    ]
+  }
+}

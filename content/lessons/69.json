@@ -1,0 +1,344 @@
+{
+  "id": "69",
+  "unit_id": "T11-L5",
+  "slug": "generative-voice-spatial-interfaces",
+  "track": "T11",
+  "level": "L5",
+  "prerequisites": [
+    "59"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "生成式与空间交互走向哪里",
+  "original_title_en": "Where generative and spatial interaction is heading",
+  "poster_revision": "0.6.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OpenAI — Introducing GPT-Live (8 July 2026; update 31 July)",
+      "url": "https://openai.com/index/introducing-gpt-live/",
+      "supports": "Dated vendor description of full-duplex voice and supported-audio provenance signals; no advertised latency or quality estimate adopted.",
+      "supports_zh": "用于核对全双工语音及受支持音频来源信号的厂商发布；不采用宣传的延迟或质量估计。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "W3C — WebXR Device API, Candidate Recommendation Draft, 4 December 2026",
+      "url": "https://www.w3.org/TR/2026/CRD-webxr-20261204/",
+      "supports": "Reference spaces, transforms, metre-based geometry, device access and the explicitly draft status of a spatial-interface specification.",
+      "supports_zh": "用于核对参考空间、坐标变换、以米计的几何与设备访问；该空间接口规范仍是候选推荐草案。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "C2PA — Content Credentials explainer",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.3/explainer/_attachments/Explainer.pdf",
+      "supports": "Signed provenance, content binding, removable metadata and the distinction between verified history and factual truth; the PDF header identifies its release version.",
+      "supports_zh": "用于核对签名来源记录、内容绑定、可移除元数据，以及历史记录可验证与内容属实的区别；以 PDF 页首所列版本为准。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "supports": "Alternative presentation and operation, text alternatives, keyboard access and perceivable status; not a claim of complete user validation.",
+      "supports_zh": "用于核对替代呈现与操作、文本替代、键盘访问及可感知状态；不据此声称完成用户验证。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "WIPO — Generative AI: Navigating Intellectual Property",
+      "url": "https://www.wipo.int/documents/d/frontier-technologies/docs-en-pdf-generative-ai-factsheet.pdf",
+      "supports": "Background checklist on source data, tool terms, output use and consent; legal outcomes depend on context and jurisdiction.",
+      "supports_zh": "用于核对来源数据、工具条款、输出使用与同意的背景清单；法律结果取决于具体情境与司法辖区。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s6-responsive-voice-and-provenance",
+    "s6-spatial-reference-frames"
+  ],
+  "en": {
+    "title": "Generative, voice and spatial interfaces",
+    "dek": "Combine generated media, speech and space without confusing a convincing preview with a verified action.",
+    "scenario": "A photo assistant generates a room preview, accepts “place this photo there” by voice, and anchors it to a virtual wall. The interface must identify the photo, manage interruptions and show what was generated.",
+    "sections": [
+      {
+        "heading": "Generated graphics need editable structure and explicit state",
+        "paragraphs": [
+          "A generative model can propose a layout, image or description from a prompt and reference material. The application still needs stable object identifiers, permitted data, meaningful controls and a rendering contract. A plausible picture of a button is not an operable button; a generated caption can describe a feature that does not exist. Keep the proposed design separate from committed document state.",
+          "In this fictional assistant, selection p7 and document version v4 accompany the instruction. A preview is a candidate that the user can inspect, edit or reject. If selection or document version changes, an old result must not overwrite the new state. Preserve originals and record which transformations produced a derivative. Faster generation can increase review work if alternatives are inconsistent or inaccessible; evaluate the complete task rather than the number of drafts."
+        ]
+      },
+      {
+        "heading": "Voice interaction is a timed process, not just a text answer",
+        "paragraphs": [
+          "A cascaded speech system recognizes speech, interprets a transcript and synthesizes an answer; an audio-native system can retain additional timing and prosodic information. Full-duplex interaction can listen while producing audio. It still needs turn-taking, interruption handling, microphone status and a way to correct misunderstood references. A confident voice is neither identity evidence nor a guarantee that an action succeeded.",
+          "Assume a deliberately sequential teaching budget after the user finishes speaking: endpoint detection 120 ms, interpretation/context 180 ms, tool 220 ms, first audio packet 80 ms, playback buffering 100 ms. Total is 700 ms until first audible response, not until the entire task finishes. Streaming may overlap phases, so real timing needs a measured critical path. At 900 ms an interruption cancels future audio and advances the request epoch. A late result from the canceled epoch is ignored; cancellation does not reverse an external action already committed. No voice model or device was timed here."
+        ]
+      },
+      {
+        "heading": "Multimodal references must resolve to the same object",
+        "paragraphs": [
+          "Speech, a pointer, an image and a document provide different evidence. “This” may refer to a selected photo, the object under a cursor or an earlier conversational topic. Resolve the reference against explicit state, highlight the chosen target and ask when the signals conflict. A camera view does not grant permission to publish everything visible in it. Keep sensor access scoped and make capture status visible.",
+          "Space also requires named coordinate frames. In our toy convention, positive Z points forward. A camera-frame point (1,0,2) metres plus a world translation (2,0,0) becomes world point (3,0,2). With focal scale 100 pixels, horizontal screen displacement is 100×1/2=50 pixels from centre, using the CAMERA coordinates. Substituting world X=3 would wrongly give 150 pixels. Actual APIs have their own axis, pose and projection conventions; tracking drift, occlusion and collision constraints require further treatment. A virtual anchor is not proof of a physical object’s location."
+        ]
+      },
+      {
+        "heading": "Provenance, truth and permission answer different questions",
+        "paragraphs": [
+          "A content credential can bind recorded claims and edit history to an asset with hashes and signatures. Validation checks the binding and relevant trust information; it does not establish that the scene happened or that a caption is accurate. Missing credentials do not automatically prove fabrication, because metadata can be absent or removed. Watermark detection also has supported-format and transformation limits.",
+          "For a generated room preview, distinguish an original photograph, a generated wall texture and the edited composite. Track source, version, license or other permission, human changes and the intended use. Technical provenance does not grant copyright or consent to synthesize someone’s likeness or voice. WIPO’s background guidance highlights context and contractual questions; this course makes no ownership or infringement finding. A clearly labeled synthetic illustration can be useful even though it is not documentary evidence."
+        ]
+      },
+      {
+        "heading": "Current interfaces still need accessible controls and bounded authority",
+        "paragraphs": [
+          "OpenAI’s July 2026 GPT-Live announcement describes full-duplex conversation; W3C’s December 2026 WebXR publication remains a candidate draft. These are dated product and standards observations, not universal device support or measured performance. They make timing, reference frames and understandable control more relevant, rather than removing those design problems.",
+          "Provide captions or transcripts when appropriate, keyboard alternatives, readable text and status messages, pause controls and a fallback that does not require precise speech or movement. Test representative users and failures, including noisy audio, ambiguous selection, lost tracking and delayed tool results. Spatial novelty can increase fatigue, privacy exposure or confusion. Keep consequential tool authorization outside the model, and judge the interface by whether people can complete and recover from the real task."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "One photo across generation, speech and space",
+      "nodes": [
+        {
+          "label": "Candidate",
+          "detail": "p7/v4 preview, editable before commitment"
+        },
+        {
+          "label": "Voice",
+          "detail": "Sequential teaching budget totals 700 ms"
+        },
+        {
+          "label": "Reference",
+          "detail": "Resolve speech, pointer and selected object"
+        },
+        {
+          "label": "Space",
+          "detail": "Camera point (1, 0, 2) m → world point (3, 0, 2) m; screen offset 50 px"
+        },
+        {
+          "label": "Trust",
+          "detail": "Verified provenance is not truth or permission"
+        }
+      ],
+      "caption": "A fictional sequential voice budget totals 700 ms; interruption at 900 ms invalidates stale results. The +Z-forward toy projection uses camera X=1,Z=2, not world X=3.",
+      "alt": "A fictional sequential voice budget totals 700 ms; interruption at 900 ms invalidates stale results. The +Z-forward toy projection uses camera X=1,Z=2, not world X=3."
+    },
+    "walkthrough": [
+      {
+        "title": "Keep the reference explicit",
+        "text": "Bind the request to selected photo p7 and document version v4."
+      },
+      {
+        "title": "Trace timing",
+        "text": "120+180+220+80+100=700 ms to first audible response under sequential assumptions."
+      },
+      {
+        "title": "Transform before projecting",
+        "text": "Translate to world coordinates for placement, but project the camera-frame point."
+      },
+      {
+        "title": "Label and control",
+        "text": "Show synthetic content and provenance limits, preserve originals and provide accessible recovery."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Natural voice proves the assistant understood and acted correctly.",
+        "correction": "Interpretation, permission, execution and observed outcome remain separate checks."
+      },
+      {
+        "claim": "A valid content credential proves a picture is true and free to reuse.",
+        "correction": "It verifies specified provenance relationships, not factual truth or all rights."
+      },
+      {
+        "claim": "Spatial coordinates are interchangeable between devices.",
+        "correction": "Named frames, units, axes and projection conventions must match."
+      }
+    ],
+    "industry": {
+      "title": "A preview can cross several production workflows",
+      "body": "Photo editing, customer assistance and virtual placement combine media creation with interaction. Review, provenance and accessible controls remain work even when generation is fast."
+    },
+    "ai": {
+      "title": "More modalities increase grounding and control requirements",
+      "body": "Combine signals against explicit state and reject stale results. A model suggestion never supplies its own authority."
+    },
+    "takeaways": [
+      "Separate generated candidates from committed state.",
+      "Trace timing and coordinate frames with explicit assumptions.",
+      "Keep provenance, truth, permission and accessibility distinct."
+    ],
+    "glossary": [
+      {
+        "term": "Full duplex",
+        "definition": "Input and output can be active at the same time."
+      },
+      {
+        "term": "Grounding",
+        "definition": "Resolving a reference against explicit objects, data and current state."
+      },
+      {
+        "term": "Reference frame",
+        "definition": "A coordinate system with a defined origin, axes and units."
+      },
+      {
+        "term": "Request epoch",
+        "definition": "A version used to identify which in-flight results still belong to the current interaction."
+      },
+      {
+        "term": "Content provenance",
+        "definition": "Recorded information about an asset’s origin and transformations."
+      },
+      {
+        "term": "Critical path",
+        "definition": "The dependent sequence that determines when an observable result can occur."
+      }
+    ]
+  },
+  "zh": {
+    "title": "生成式、语音与空间交互",
+    "dek": "把生成内容、语音和空间结合起来，同时分清预览、事实与真实操作。",
+    "scenario": "照片助手生成房间预览，听懂“把这张照片放在那里”，再把它锚定到虚拟墙面。界面还得认准照片、处理打断，并说明哪些内容经过生成。",
+    "sections": [
+      {
+        "heading": "生成图形仍需要可编辑结构与明确状态",
+        "paragraphs": [
+          "生成模型可以根据提示和参考资料提出布局、图片或说明，但应用仍需稳定对象编号、获准数据、可用控件与呈现约定。画得像按钮，不等于真能操作；生成说明也可能描述根本不存在的功能。设计候选和正式文档状态应分开，不能因为画面看似完整就跳过确认。",
+          "本虚构助手把选中照片 p7 与文档版本 v4 一起传入。用户可以检查、修改或拒绝预览；选中对象或文档版本改变后，旧结果不能覆盖新状态。应保留原件，并记录衍生内容经过哪些变换。若候选不一致或无法访问，生成更快也可能增加审阅工作；评价应覆盖完整任务，而不是只数初稿。"
+        ]
+      },
+      {
+        "heading": "语音交互是有时间顺序的过程",
+        "paragraphs": [
+          "级联语音系统先识别，再解释文本并合成语音；直接处理音频的系统可以利用更多时序和语调信息。全双工允许一边听一边发声，但仍要处理轮次、打断、麦克风状态和指代纠正。声音自信，不证明身份可信，也不证明操作已完成。",
+          "假设用户说完后，各步骤完全顺序执行：端点判断 120 毫秒、理解与上下文 180 毫秒、工具 220 毫秒、生成首段音频 80 毫秒、播放前缓冲 100 毫秒，合计 700 毫秒才听到首段回应，并非整个任务结束。流式处理可能重叠，真实延迟应测依赖路径。到 900 毫秒用户打断，应用停止后续音频并推进请求版本；旧版本的迟到结果应忽略。取消不会逆转已提交的外部操作，本课也没有实测语音模型或设备。"
+        ]
+      },
+      {
+        "heading": "多模态线索必须指向同一个对象",
+        "paragraphs": [
+          "语音、指针、图片和文档提供不同证据。“这张”可能指当前选中照片、光标下对象或先前话题。应依据明确状态解析指代，高亮真正目标；线索冲突时就澄清。摄像头拍到某物，不等于获得公开它的权限。传感器访问要有限定，采集状态应可见，不能悄悄把背景环境当成额外授权。",
+          "空间交互还要标明坐标系。本教学约定正 Z 向前：相机点 (1,0,2) 米，加世界平移 (2,0,0) 米，得到世界点 (3,0,2) 米。焦距尺度为 100 像素时，水平屏幕偏移为 100×1/2=50 像素，必须使用相机坐标；误用世界 X=3 就会得到错误的 150 像素。实际接口各有轴向、姿态和投影约定，还需考虑跟踪漂移、遮挡与碰撞。虚拟锚点也不证明现实物体位置。"
+        ]
+      },
+      {
+        "heading": "来源、真实性和使用权限是三个问题",
+        "paragraphs": [
+          "内容凭证可以用哈希和签名，把来源主张、编辑历史与文件绑定。验证会检查绑定及相关信任信息，却不能证明场景真的发生，或说明文字准确。凭证缺失也不自动等于伪造，因为元数据可能从未添加或被移除；水印识别也受支持格式与后续变换限制。",
+          "房间预览应分清原始照片、生成墙面纹理和编辑后的合成图，记录来源、版本、许可或其他权限、人工修改与用途。技术来源记录不能授予版权，也不能替代合成人脸或声音所需的同意。WIPO 背景资料强调情境和合同问题；本课不判断作品归谁或是否侵权。清楚标注的合成插图可以有用，但不应被当作现场记录。"
+        ]
+      },
+      {
+        "heading": "当代界面仍需要无障碍控制与有限权限",
+        "paragraphs": [
+          "OpenAI 在 2026 年 7 月的 GPT-Live 发布中介绍全双工对话，W3C 在同年 12 月发布的 WebXR 文档仍是候选草案。这些是有日期的产品与标准观察，不代表所有设备支持，也不是本课性能实测。新能力使时间、参考坐标和可理解控制更重要，并不会消除这些设计问题。",
+          "应按任务提供字幕或转录、键盘替代、易读文本和状态、暂停控制，以及不依赖精确发音或动作的后备方式。检查相关人群与失败情境，包括噪声、指代不清、跟踪丢失和工具结果迟到。空间新鲜感也可能增加疲劳、隐私暴露与困惑。重要动作的授权仍在模型之外执行，最终看人能否完成真实任务并从错误中恢复。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "同一张照片如何跨越生成、语音与空间",
+      "nodes": [
+        {
+          "label": "候选",
+          "detail": "p7/v4 预览，提交前可以修改"
+        },
+        {
+          "label": "语音",
+          "detail": "顺序教学预算合计 700 毫秒"
+        },
+        {
+          "label": "指代",
+          "detail": "对齐语音、指针与选中对象"
+        },
+        {
+          "label": "空间",
+          "detail": "相机点到世界点，投影偏移 50 像素"
+        },
+        {
+          "label": "信任",
+          "detail": "来源可验证，不等于属实或获准使用"
+        }
+      ],
+      "caption": "虚构顺序语音预算为 700 毫秒，900 毫秒打断使旧结果失效。正 Z 向前的教学投影使用相机 X=1、Z=2，不能代入世界 X=3。",
+      "alt": "虚构顺序语音预算为 700 毫秒，900 毫秒打断使旧结果失效。正 Z 向前的教学投影使用相机 X=1、Z=2，不能代入世界 X=3。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确对象",
+        "text": "把请求关联到照片 p7 和文档版本 v4。"
+      },
+      {
+        "title": "走完整时间线",
+        "text": "120+180+220+80+100=700 毫秒，只到首段回应。"
+      },
+      {
+        "title": "区分变换与投影",
+        "text": "放置使用世界坐标，投影使用相机坐标。"
+      },
+      {
+        "title": "标注并保留控制",
+        "text": "标明生成内容及来源边界，保留原件和无障碍恢复。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "语音自然，就证明助手听懂并正确执行了。",
+        "correction": "理解、权限、执行与可观察结果仍是不同检查。"
+      },
+      {
+        "claim": "有效内容凭证证明图片属实，而且可以随意使用。",
+        "correction": "它验证特定来源关系，不证明事实或全部权利。"
+      },
+      {
+        "claim": "不同设备的空间坐标可以直接混用。",
+        "correction": "参考坐标、单位、轴向与投影约定必须对应。"
+      }
+    ],
+    "industry": {
+      "title": "一个预览会跨越多种生产流程",
+      "body": "照片编辑、客服和虚拟放置将媒体生成与交互结合。生成变快后，审阅、来源记录与无障碍控制仍是实际工作。"
+    },
+    "ai": {
+      "title": "模态越多，越要认准对象并保留控制",
+      "body": "依据明确状态组合线索，拒绝过期结果；模型建议不能提供自己的权限。"
+    },
+    "takeaways": [
+      "把生成候选与正式状态分开。",
+      "明确时间条件与参考坐标，再跟踪具体过程。",
+      "区分来源、事实、权限和无障碍支持。"
+    ],
+    "glossary": [
+      {
+        "term": "全双工",
+        "definition": "输入和输出可以同时进行。"
+      },
+      {
+        "term": "指代落地",
+        "definition": "把表达对应到明确对象、资料和当前状态。"
+      },
+      {
+        "term": "参考坐标系",
+        "definition": "具有确定原点、轴向和单位的坐标系统。"
+      },
+      {
+        "term": "请求版本",
+        "definition": "用于识别哪些在途结果仍属于当前交互的编号。"
+      },
+      {
+        "term": "内容来源记录",
+        "definition": "记录文件起源及后续变换的信息。"
+      },
+      {
+        "term": "关键路径",
+        "definition": "决定何时能产生可观察结果的依赖步骤序列。"
+      }
+    ]
+  }
+}

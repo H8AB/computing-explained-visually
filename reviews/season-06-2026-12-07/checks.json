@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-07",
+  "release_version": "0.6.0",
+  "checks": [
+    {
+      "name": "content",
+      "exit_code": 0,
+      "output": "72 lessons × 2 languages: complete, aligned, ordered, sourced; worked examples verified.\n"
+    },
+    {
+      "name": "curriculum",
+      "exit_code": 0,
+      "output": "72/72 units: original mapping, prerequisites and dated industry/society/AI context verified.\n"
+    },
+    {
+      "name": "depth-review",
+      "exit_code": 0,
+      "output": "24-lesson review records verified; current-revision artwork checks: False\n"
+    },
+    {
+      "name": "title-language-review",
+      "exit_code": 0,
+      "output": "48 bilingual title/language review records checked; current artwork checks: False.\n"
+    },
+    {
+      "name": "visuals",
+      "exit_code": 0,
+      "output": "144 high-resolution GPT-generated bilingual posters; prompts and review records present.\n"
+    },
+    {
+      "name": "examples",
+      "exit_code": 0,
+      "output": "test_acceptance_is_only_at_end (test_world.WorldTests) ... ok\ntest_bounded_language_agreement (test_world.WorldTests) ... ok\ntest_complete_success_trace (test_world.WorldTests) ... ok\ntest_input_errors (test_world.WorldTests) ... ok\ntest_sink_and_repeated_pay (test_world.WorldTests) ... ok\ntest_total_deterministic_table (test_world.WorldTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\ntest_all_three_node_graphs_against_independent_oracle (test_planner.PlannerTests) ... ok\ntest_bfs_and_dijkstra_agree_on_all_three_node_unit_graphs (test_planner.PlannerTests) ... ok\ntest_invalid_graphs_and_weights (test_planner.PlannerTests) ... ok\ntest_known_fixture (test_planner.PlannerTests) ... ok\ntest_stale_heap_and_target_discovery (test_planner.PlannerTests) ... ok\ntest_unreachable_identity_and_zero_cycle (test_planner.PlannerTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.036s\n\nOK\ntest_cache_trace_conflicts_and_spatial_reuse (test_cpu.CPUTests) ... ok\ntest_exact_architectural_trace (test_cpu.CPUTests) ... ok\ntest_limits_and_halted_state (test_cpu.CPUTests) ... ok\ntest_overflow_does_not_wrap (test_cpu.CPUTests) ... ok\ntest_rejected_step_preserves_state (test_cpu.CPUTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\ntest_conservation_and_large_quantum (test_scheduling.SchedulingTests) ... ok\ntest_fcfs_reference (test_scheduling.SchedulingTests) ... ok\ntest_invalid_inputs (test_scheduling.SchedulingTests) ... ok\ntest_observations_have_units_not_speed_claims (test_scheduling.SchedulingTests) ... ok\ntest_queue_exactly_once_in_this_run_and_shutdown (test_scheduling.SchedulingTests) ... ok\ntest_rr_reference (test_scheduling.SchedulingTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\ntest_logs_never_copy_request_material (test_service.DeliveryTests) ... ok\ntest_manifest_does_not_accept_arbitrary_file_names (test_service.DeliveryTests) ... ok\ntest_package_hashes_detect_change_and_refuse_overwrite (test_service.DeliveryTests) ... ok\ntest_packaged_service_runs_from_a_fresh_location (test_service.DeliveryTests) ... ok\ntest_real_http_release_selection_and_rollback (test_service.DeliveryTests) ... ok\ntest_unknown_release_rejected_without_state_change (test_service.DeliveryTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.082s\n\nOK\ntest_dependency_review_is_explicit_not_a_vulnerability_scan (test_check.SecurityFixtureTests) ... ok\ntest_owner_read_returns_only_needed_fields (test_check.SecurityFixtureTests) ... ok\ntest_redaction_removes_both_mock_values (test_check.SecurityFixtureTests) ... ok\ntest_restore_bytes_meaning_and_no_overwrite (test_check.SecurityFixtureTests) ... ok\ntest_tamper_fails_before_creating_restore_target (test_check.SecurityFixtureTests) ... ok\ntest_unknown_resource_is_not_an_existence_oracle (test_check.SecurityFixtureTests) ... ok\ntest_wrong_owner_role_and_export_are_denied (test_check.SecurityFixtureTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\ntest_empty_zero_and_oversized (test_optimize.SelectionTests) ... ok\ntest_independent_subset_oracle_on_small_instances (test_optimize.SelectionTests) ... ok\ntest_known_greedy_counterexample (test_optimize.SelectionTests) ... ok\ntest_one_item_cannot_be_reused (test_optimize.SelectionTests) ... ok\ntest_oracle_bound_and_input_not_mutated (test_optimize.SelectionTests) ... ok\ntest_rejects_ambiguous_input (test_optimize.SelectionTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.006s\n\nOK\ntest_amdahl_serial_and_parallel_extremes (test_metrics.MetricsTests) ... ok\ntest_different_bottlenecks (test_metrics.MetricsTests) ... ok\ntest_invalid_denominators_and_counts (test_metrics.MetricsTests) ... ok\ntest_invalid_latency_samples (test_metrics.MetricsTests) ... ok\ntest_percentile_is_defined_and_order_independent (test_metrics.MetricsTests) ... ok\ntest_slo_exact_fraction_and_no_traffic (test_metrics.MetricsTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n8 complete examples linked from 9 lessons: recorded outputs and maintainer tests passed.\n"
+    },
+    {
+      "name": "bill-analyzer",
+      "exit_code": 0,
+      "output": "test_bad_input_does_not_create_output (test_analyze.AnalyzerChecks) ... ok\ntest_complete_example (test_analyze.AnalyzerChecks) ... ok\ntest_existing_output_is_preserved (test_analyze.AnalyzerChecks) ... ok\ntest_input_cannot_be_output (test_analyze.AnalyzerChecks) ... ok\ntest_invalid_date_or_missing_category (test_analyze.AnalyzerChecks) ... ok\ntest_total_limit_is_enforced_before_output (test_analyze.AnalyzerChecks) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.009s\n\nOK\n"
+    },
+    {
+      "name": "order-store",
+      "exit_code": 0,
+      "output": "test_conflicts_duplicates_and_bad_columns_are_not_silently_cleaned (test_report.OrderStoreChecks) ... ok\ntest_historical_prices_and_grouping (test_report.OrderStoreChecks) ... ok\ntest_import_does_not_commit_or_rollback_caller_transaction (test_report.OrderStoreChecks) ... ok\ntest_integer_cents_and_nonnull_identity_are_enforced (test_report.OrderStoreChecks) ... ok\ntest_invalid_second_row_rolls_back_entire_file (test_report.OrderStoreChecks) ... ok\ntest_reject_invalid_references_and_quantities (test_report.OrderStoreChecks) ... ok\ntest_transaction_rolls_back_as_a_unit (test_report.OrderStoreChecks) ... ok\ntest_whitespace_cleaning_and_multiple_order_lines (test_report.OrderStoreChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.013s\n\nOK\n"
+    },
+    {
+      "name": "retry-service",
+      "exit_code": 0,
+      "output": "test_committed_order_survives_lost_response_without_duplicate (test_demo.RetryServiceChecks) ... ok\ntest_invalid_request_has_no_side_effect (test_demo.RetryServiceChecks) ... ok\ntest_real_timeout_does_not_imply_uncommitted_order (test_demo.RetryServiceChecks) ... ok\ntest_reused_key_with_changed_input_is_rejected (test_demo.RetryServiceChecks) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 2.054s\n\nOK\n"
+    },
+    {
+      "name": "source-assistant",
+      "exit_code": 0,
+      "output": "test_deleted_and_old_records_never_rank (test_assistant.SourceAssistantTests) ... ok\ntest_routing_cannot_grant_access (test_assistant.SourceAssistantTests) ... ok\ntest_separate_fixed_bilingual_cases (test_assistant.SourceAssistantTests) ... ok\ntest_update_delete_and_permission_change_take_effect_next_request (test_assistant.SourceAssistantTests) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "name": "browser-model",
+      "exit_code": 0,
+      "output": "Triangle translation, three inclusive center samples and bounded state changes passed.\n"
+    }
+  ]
+}

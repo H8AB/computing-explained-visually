@@ -1,0 +1,335 @@
+{
+  "id": "72",
+  "unit_id": "T12-L5",
+  "slug": "computing-industry-trends",
+  "track": "T12",
+  "level": "L5",
+  "prerequisites": [
+    "71"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "怎样阅读产业变化而不追风口",
+  "original_title_en": "Reading industry change without chasing hype",
+  "poster_revision": "0.6.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Stanford HAI — The 2026 AI Index Report",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "supports": "An annual synthesis separates technical performance, economy, governance and other evidence; report year does not make every observation current.",
+      "supports_zh": "用于核对年度报告怎样分别讨论技术表现、经济与治理等证据；报告年份不代表每项观察都发生在当年。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "OECD — Adopting Artificial Intelligence, 4 December 2026",
+      "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
+      "supports": "Adoption intensity, complementary investment and organizational adjustment separate diffusion from realized economic outcomes.",
+      "supports_zh": "用于核对采用深度、配套投入和组织调整，区分扩散与已兑现经济结果。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "METR — We are Changing our Developer Productivity Experiment Design, 24 February 2026",
+      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "supports": "A researcher’s explicit caution about changing task/participant selection and unreliable effect estimates; not a general productivity verdict.",
+      "supports_zh": "用于核对研究者对任务、人群选择变化及效果估计不稳的明确说明；不是普遍生产力判决。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "European Commission — AI Act policy overview",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "supports": "An official source for following legal status and phase-specific application; no determination of obligations for a particular reader or deployment.",
+      "supports_zh": "用于核对如何追踪正式法律状态与分阶段适用；不判断具体读者或部署承担哪些义务。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s6-capability-adoption-and-outcomes"
+  ],
+  "en": {
+    "title": "Analyzing computing and AI industry trends",
+    "dek": "Separate capability, adoption and realized outcomes, then keep a dated judgment open to disconfirming evidence.",
+    "scenario": "A new model scores better and its advertised call price falls. A team concludes that its entire AI service will become cheaper and more productive. The conclusion crosses several gaps that an industry analysis must test.",
+    "sections": [
+      {
+        "heading": "Distinguish the claim from the decision it is meant to support",
+        "paragraphs": [
+          "A product release establishes that a supplier announced a capability under stated conditions. A benchmark evaluates selected tasks. Adoption statistics describe use under a definition, while a workflow study examines actual consequences for particular people. These observations can inform each other, but none automatically proves the others. Begin with a dated, scoped claim and identify what decision would change if it were true.",
+          "Map the value chain: devices and chips, networks and energy, infrastructure and models, application software, data and organizational work. A model improvement can move the bottleneck to integration, review, data access or infrastructure. Compare supplier incentives and the missing evidence, not just competing headlines. Investment, revenue, profit, usage and user benefit are different measures, even when all appear under a single “AI growth” narrative."
+        ]
+      },
+      {
+        "heading": "Hold the measurement contract still while comparing capability",
+        "paragraphs": [
+          "In a hypothetical fixed set of 200 unseen tasks, version A gets 140 correct and version B gets 160 correct under the same grading and resource conditions. Rates are 140/200=70% and 160/200=80%, a 10-percentage-point increase and 20 additional correct results. It is not merely a 10% relative increase. The counts are teaching assumptions, not a model evaluation performed here.",
+          "A comparison loses that meaning if the task set, grading, available tools or effort budget changes. Check contamination, task subgroups, repeated trials, error severity and the difference between a benchmark answer and a deployed outcome. A saturated benchmark can stop distinguishing systems even while important weaknesses remain. A vendor result can be useful evidence, but call it a vendor result and look for transparent methods or independent evaluation with relevant conditions."
+        ]
+      },
+      {
+        "heading": "Follow the unit price through the whole workflow",
+        "paragraphs": [
+          "Consider a separate fictional usage example, unrelated to the 200-task counts. The price per call falls from 1 yuan to 0.60 yuan, but calls per completed task rise from 2 to 5. Old task usage cost is 1×2=2 yuan; new usage cost is 0.60×5=3 yuan, an increase of (3−2)/2=50%. The call price fell 40%, yet the task’s usage cost rose. These are invented prices, not provider quotes.",
+          "The calculation excludes review, failed tasks, storage, fixed operations and switching costs. A more capable workflow may justify greater cost if its outcomes are better, but that requires another comparison rather than an assumption. Adoption can widen through occasional use while integration remains shallow. Check whether task demand, useful output or responsibility changed. Cheaper inputs can also encourage additional usage, so a per-unit decline does not ensure a smaller total bill or environmental footprint."
+        ]
+      },
+      {
+        "heading": "Read annual data and current events at their own timescales",
+        "paragraphs": [
+          "The 2026 AI Index compiles technical, economic and governance evidence from different underlying periods. Follow important figures back to their original sources, definitions and versions. OECD’s December 2026 discussion distinguishes adoption from integration and realized effects. METR’s February 2026 update explains why changing selection weakened its productivity estimate. None is a universal answer for every model, occupation or organization.",
+          "Maintain separate records for observed facts, forecasts, scenarios and your interpretation. A forecast needs a horizon, assumptions and an outcome that could contradict it. Do not draw a smooth future curve merely because a few past points increased. Watch leading indicators such as usable capacity and deployment constraints alongside lagging outcomes such as reliable work completed. Preserve revisions when methods, coverage or confidence change, rather than silently rewriting past expectations."
+        ]
+      },
+      {
+        "heading": "Include governance and organizational adaptation in the judgment",
+        "paragraphs": [
+          "Technical possibilities interact with standards, policy, licensing, security and worker training. Distinguish a proposal, guidance, voluntary standard, enacted rule and an obligation that applies to a particular actor. Use the responsible authority’s current text and dates; the European Commission’s AI Act overview illustrates a phase-specific policy record. This lesson does not interpret legal duties for a deployment. A regulation headline is not a substitute for checking jurisdiction, role and scope.",
+          "A practical trend assessment ends with a conditional decision: what is supported, what remains unknown, what evidence would reverse the judgment and when to review it. Record model/tool versions, geographic and data periods, source quality and the cost of waiting or switching. Organizational redesign can take longer than a release cycle, while an interface can change overnight. Retain an exit path and update the evidence without treating every launch as a new fundamental law. This is an evidence method, not an investment recommendation or a prediction of guaranteed progress."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "From a model headline to an evidence-based industry judgment",
+      "nodes": [
+        {
+          "label": "Claim",
+          "detail": "Date, supplier, capability and conditions"
+        },
+        {
+          "label": "Comparable capability",
+          "detail": "Fixed 200 tasks: 140→160 correct, 70%→80%"
+        },
+        {
+          "label": "Workflow economics",
+          "detail": "Separate example: call 1→0.60 yuan; 2→5 calls/task; task 2→3 yuan"
+        },
+        {
+          "label": "Adoption and adaptation",
+          "detail": "Inspect integration, quality, people and resource constraints"
+        },
+        {
+          "label": "Revisable judgment",
+          "detail": "Distinguish facts/forecasts, track policy status and review triggers"
+        }
+      ],
+      "caption": "Synthetic capability comparison: 20 additional correct results and 10 percentage points. Separate synthetic usage example: 40% lower call price but 50% higher task usage cost. Neither is a live product measurement.",
+      "alt": "Synthetic capability comparison: 20 additional correct results and 10 percentage points. Separate synthetic usage example: 40% lower call price but 50% higher task usage cost. Neither is a live product measurement."
+    },
+    "walkthrough": [
+      {
+        "title": "Classify the evidence",
+        "text": "A release, benchmark, adoption survey and outcome study answer different questions."
+      },
+      {
+        "title": "Normalize the comparison",
+        "text": "Keep tasks, grading, resources, units and periods aligned."
+      },
+      {
+        "title": "Trace the complete cost unit",
+        "text": "1×2=2 versus 0.60×5=3 yuan per task in the separate teaching example."
+      },
+      {
+        "title": "Keep the judgment conditional",
+        "text": "List unknowns, disconfirming evidence, responsible policy sources and a review date."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An 80% score after 70% means a 10% relative increase.",
+        "correction": "It is 10 percentage points; relative and absolute changes require different denominators."
+      },
+      {
+        "claim": "A cheaper call guarantees a cheaper completed task.",
+        "correction": "Number of calls, quality, retries, review and fixed costs can move in different directions."
+      },
+      {
+        "claim": "An annual report or legal headline settles current deployment decisions.",
+        "correction": "Inspect underlying periods, methods, authority, region and actor-specific scope."
+      }
+    ],
+    "industry": {
+      "title": "The bottleneck can move across the value chain",
+      "body": "A faster model can make data, review, infrastructure or organizational change more consequential. Track the whole system and whose work or costs change."
+    },
+    "ai": {
+      "title": "Capabilities and evidence methods both evolve",
+      "body": "Hold comparison conditions explicit and treat benchmark, adoption and realized benefit as distinct evidence layers."
+    },
+    "takeaways": [
+      "Classify claims before combining evidence.",
+      "Compare stable task contracts and complete economic units.",
+      "Make dated, conditional judgments that new evidence can change."
+    ],
+    "glossary": [
+      {
+        "term": "Percentage point",
+        "definition": "The arithmetic difference between two percentages."
+      },
+      {
+        "term": "Benchmark",
+        "definition": "A defined set of tasks, conditions and grading used to compare behavior."
+      },
+      {
+        "term": "Adoption intensity",
+        "definition": "How deeply or frequently a technology is used, rather than whether it is used at all."
+      },
+      {
+        "term": "Leading indicator",
+        "definition": "An observation that may signal a later outcome without guaranteeing it."
+      },
+      {
+        "term": "Scenario",
+        "definition": "A conditional account of what could happen under specified assumptions."
+      },
+      {
+        "term": "Disconfirming evidence",
+        "definition": "An observation that would weaken or overturn a stated judgment."
+      }
+    ]
+  },
+  "zh": {
+    "title": "计算机与 AI 产业趋势分析",
+    "dek": "分清能力、采用和兑现结果，用有日期、可被反证的判断追踪变化。",
+    "scenario": "新模型得分提高，宣传的单次调用价格下降，团队便断言整个 AI 服务会更便宜、更有效。产业分析要逐一检查这中间跨过了哪些证据缺口。",
+    "sections": [
+      {
+        "heading": "先分清主张，以及它想支持什么决策",
+        "paragraphs": [
+          "产品发布说明供应方在特定条件下宣布某种能力；基准测试检查选定任务；采用统计描述某种定义下的使用；流程研究则观察具体人群的真实后果。它们可以相互补充，却不能自动互相证明。先写清日期、范围和主张，再问如果它成立，哪项决策会因此改变，避免让热度替代问题。",
+          "还要画出价值链：终端与芯片、网络与能源、基础设施与模型、应用软件、数据和组织工作。模型改善后，瓶颈可能转到集成、审阅、资料权限或基础设施。应检查供应方激励和缺少的证据，而不只比较标题。投资、收入、利润、使用量与用户收益，是不同指标，不能都装进“AI 增长”一个词。"
+        ]
+      },
+      {
+        "heading": "比较能力时，让测量约定保持不变",
+        "paragraphs": [
+          "假设固定 200 项未见任务，版本 A 在相同评分与资源条件下答对 140 项，B 答对 160 项。正确率分别为 140/200=70% 和 160/200=80%，增加 10 个百分点、多 20 项正确，不能直接叫相对增加 10%。这些是教学假设，不是本课实际测评模型的结果。",
+          "若任务、评分、工具或计算预算改变，比较就不再具有同样含义。应检查污染、任务分组、重复运行、错误严重性，以及基准回答与真实部署结果的差别。基准趋于饱和后，即使仍有重要弱点，也可能难以区分系统。厂商结果可以有用，但应明确其来源，并寻找透明方法或条件相关的独立核对。"
+        ]
+      },
+      {
+        "heading": "把单价沿完整流程算到任务",
+        "paragraphs": [
+          "另设一个与 200 项测试无关的虚构用量情境：每次调用从 1 元降到 0.60 元，但完成每项任务需要从 2 次增加到 5 次。旧用量成本为 1×2=2 元，新为 0.60×5=3 元，增加 (3−2)/2=50%。单次价格降 40%，任务用量成本却升了。这不是厂商报价，而是提醒我们检查分母与工作量。",
+          "这个计算尚未包括审阅、失败、存储、固定运维和切换成本。更强流程若有更好结果，可能值得多花钱，但需要另行比较，不能预设。采用范围也可能只是更多人偶尔使用，集成仍很浅。应检查需求、有效产出与责任是否改变；输入更便宜还可能刺激更多使用，单位下降并不保证总账单或环境负担下降。"
+        ]
+      },
+      {
+        "heading": "把年度数据与当前事件放在各自时间尺度上",
+        "paragraphs": [
+          "2026 年 AI Index 汇集技术、经济和治理资料，底层观察可能来自不同年份。重要数字应追到原资料、定义和版本。OECD 在同年 12 月区分采用、集成和兑现效果；METR 在 2 月的方法更新中说明选择变化为何削弱生产力估计。这些都不是对每个模型、岗位或组织的通用答案。",
+          "应分开记录观察事实、预测、情景和自己的解释。预测需要期限、假设与可以反驳它的结果，不能因为少数历史点增长就画出平滑未来曲线。既看可用容量、部署约束等先行信号，也看可靠完成工作等较晚结果。方法、覆盖或可信度变化时，要保留修订记录，不能悄悄改写过去的预期。"
+        ]
+      },
+      {
+        "heading": "把治理与组织适应也纳入判断",
+        "paragraphs": [
+          "技术可能性还受标准、政策、许可、安全和员工培训影响。应区分提案、指引、自愿标准、已生效规则及适用于某类主体的义务，核对主管机构的当前文本与日期。欧盟委员会 AI Act 页面是分阶段政策记录的例子；本课不解释具体部署的法律责任。监管标题不能代替地区、主体角色和范围检查。",
+          "实际趋势判断应以有条件的决定收尾：支持什么、未知什么、哪些证据会推翻它、何时复核。记录模型与工具版本、地区和数据时期、来源质量，以及等待和切换的代价。组织重组可能比产品发布周期更久，接口却可能很快改变。应保留退出路径并更新证据，而不把每次发布当成新的基础定律。本课是证据方法，不是投资建议或必然进步预测。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "从模型热点走向有依据的产业判断",
+      "nodes": [
+        {
+          "label": "主张",
+          "detail": "日期、供应方、能力与条件"
+        },
+        {
+          "label": "可比能力",
+          "detail": "固定 200 项，140→160 正确，70%→80%"
+        },
+        {
+          "label": "流程经济",
+          "detail": "独立情境：单次 1→0.60 元，每任务 2→5 次，成本 2→3 元"
+        },
+        {
+          "label": "采用与适应",
+          "detail": "检查集成、质量、人员及资源约束"
+        },
+        {
+          "label": "可修订判断",
+          "detail": "分清事实预测，跟踪政策状态与复核触发"
+        }
+      ],
+      "caption": "虚构能力比较多 20 项正确、增 10 个百分点；独立虚构成本情境单价降 40%，任务用量成本升 50%。两者均非实时产品实测。",
+      "alt": "虚构能力比较多 20 项正确、增 10 个百分点；独立虚构成本情境单价降 40%，任务用量成本升 50%。两者均非实时产品实测。"
+    },
+    "walkthrough": [
+      {
+        "title": "分类证据",
+        "text": "发布、基准、采用调查与结果研究回答不同问题。"
+      },
+      {
+        "title": "统一比较约定",
+        "text": "对齐任务、评分、资源、单位与时期。"
+      },
+      {
+        "title": "追到完整成本单位",
+        "text": "独立教学情境中，每任务 1×2=2 元，对比 0.60×5=3 元。"
+      },
+      {
+        "title": "保留条件",
+        "text": "列出未知、反证、主管机构来源和复核日期。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "70%变 80%，就是相对增加 10%。",
+        "correction": "这是增加 10 个百分点，绝对变化和相对变化的分母不同。"
+      },
+      {
+        "claim": "调用更便宜，完整任务就更便宜。",
+        "correction": "调用次数、质量、重试、审阅与固定成本可能向不同方向变化。"
+      },
+      {
+        "claim": "年度报告或监管标题，就能决定当前部署。",
+        "correction": "仍需检查底层时期、方法、权威来源、地区与主体范围。"
+      }
+    ],
+    "industry": {
+      "title": "瓶颈可能沿价值链移动",
+      "body": "模型加速后，数据、审阅、基础设施或组织变化可能更重要。应跟踪整体系统，以及谁的工作与成本发生变化。"
+    },
+    "ai": {
+      "title": "能力与证据方法都会演进",
+      "body": "把比较条件写清，区分基准、采用与兑现收益三层证据。"
+    },
+    "takeaways": [
+      "先分类主张，再组合证据。",
+      "使用稳定任务约定和完整经济单位比较。",
+      "判断有日期、有条件，允许新证据改变结论。"
+    ],
+    "glossary": [
+      {
+        "term": "百分点",
+        "definition": "两个百分比直接相减得到的差。"
+      },
+      {
+        "term": "基准测试",
+        "definition": "使用明确任务、条件与评分规则比较行为。"
+      },
+      {
+        "term": "采用深度",
+        "definition": "技术使用得多深、多频繁，而不只是有没有使用。"
+      },
+      {
+        "term": "先行指标",
+        "definition": "可能预示后续结果，却不保证结果发生的观察。"
+      },
+      {
+        "term": "情景",
+        "definition": "在明确假设下，描述可能发生什么。"
+      },
+      {
+        "term": "反证信息",
+        "definition": "会削弱或推翻某个既定判断的观察。"
+      }
+    ]
+  }
+}

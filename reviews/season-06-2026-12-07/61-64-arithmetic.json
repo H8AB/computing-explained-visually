@@ -1,0 +1,98 @@
+{
+  "61_independent_amplitude_trace": [
+    {
+      "iterations": 0,
+      "marked_amplitude": "1/4",
+      "marked_probability": "1/16",
+      "success_percent": 6.25
+    },
+    {
+      "iterations": 1,
+      "marked_amplitude": "11/16",
+      "marked_probability": "121/256",
+      "success_percent": 47.27
+    },
+    {
+      "iterations": 2,
+      "marked_amplitude": "61/64",
+      "marked_probability": "3721/4096",
+      "success_percent": 90.84
+    },
+    {
+      "iterations": 3,
+      "marked_amplitude": "251/256",
+      "marked_probability": "63001/65536",
+      "success_percent": 96.13
+    }
+  ],
+  "62_exact_and_candidate_checks": {
+    "scores": {
+      "A": "1",
+      "B": "4/5",
+      "C": "3/5",
+      "D": "0"
+    },
+    "traces": [
+      {
+        "candidates": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "result": [
+          "A",
+          "B"
+        ],
+        "recall_at_2": "1"
+      },
+      {
+        "candidates": [
+          "B",
+          "C"
+        ],
+        "result": [
+          "B",
+          "C"
+        ],
+        "recall_at_2": "1/2"
+      },
+      {
+        "candidates": [
+          "A",
+          "B",
+          "C"
+        ],
+        "result": [
+          "A",
+          "B"
+        ],
+        "recall_at_2": "1"
+      }
+    ],
+    "raw_bytes_small": 32,
+    "raw_bytes_large": 3072000000
+  },
+  "63_capacity": {
+    "before": [
+      12,
+      6,
+      8,
+      10
+    ],
+    "after": [
+      12,
+      10,
+      8,
+      10
+    ]
+  },
+  "64_memory": {
+    "3": 22,
+    "4": 24,
+    "5": 26
+  },
+  "64_reserve": 22,
+  "64_transfer_only_seconds": 0.5,
+  "scope": "Independent arithmetic/structural checks only; no quantum, GPU, vector-library, container or AI-model execution."
+}

@@ -1,0 +1,351 @@
+{
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "notes": [
+    {
+      "id": "s6-quantum-claims",
+      "published": "2026-11-11",
+      "source": "IBM Quantum · provider conference report",
+      "source_zh": "IBM Quantum · 提供方大会报告",
+      "url": "https://www.ibm.com/quantum/blog/qdc-2026",
+      "lesson_ids": [
+        "61"
+      ],
+      "evidence_type": "provider_report",
+      "en": {
+        "category": "Computational claims and quantum systems",
+        "title": "Task-specific advantage is a claim with conditions",
+        "body": "IBM reports quantum-advantage demonstrations and separates frontier circuits, verification workflows and paths toward useful applications.",
+        "implication": "Specify the task, error target, oracle/data access, total resource cost and classical baseline. Distinguish a theorem, a comparison on selected experiments and a future hardware goal.",
+        "limit": "This is the provider’s account. No headline hardware metric or general superiority is adopted. The 16-state Grover probabilities are an ideal calculation, not a replication or a hardware result."
+      },
+      "zh": {
+        "category": "计算主张与量子系统",
+        "title": "特定任务优势，也需要明确条件",
+        "body": "IBM 报告了量子优势演示，并区分前沿电路、验证流程与实用化路径。",
+        "implication": "应说明任务、误差、oracle与数据访问、完整成本和经典基线，并分清定理、特定实验比较与未来硬件目标。",
+        "limit": "这是提供方报告，不采用硬件宣传数字或普遍优越结论；16态Grover概率是理想计算，不是复现或硬件测量。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s6-vector-index",
+      "published": "2026-12-04",
+      "source": "Faiss maintainers · v1.16.1 release record",
+      "source_zh": "Faiss 维护者 · v1.16.1 发布记录",
+      "url": "https://github.com/facebookresearch/faiss/releases/tag/v1.16.1",
+      "lesson_ids": [
+        "62"
+      ],
+      "evidence_type": "maintainer_release",
+      "source_version": "v1.16.1",
+      "en": {
+        "category": "Vector retrieval and changing implementations",
+        "title": "An index upgrade still needs a fixed evaluation",
+        "body": "The release includes search/index changes and a variant that splits IVF-RaBitQ codes between RAM and SSD.",
+        "implication": "Version-specific storage and search choices change the evaluation boundary. Pin implementation, embeddings and metric; compare recall, latency and full memory on representative held-out queries after changes.",
+        "limit": "A release entry is not a measured speed or quality guarantee. An older all-RAM guide must not be generalized to every newer variant. The candidate sets are stipulated examples, not Faiss or HNSW measurements."
+      },
+      "zh": {
+        "category": "向量检索与实现演进",
+        "title": "升级索引后，也要用固定评估重新核对",
+        "body": "发布记录包括检索与索引变化，以及把IVF-RaBitQ编码分布在RAM和SSD上的变体。",
+        "implication": "版本特定的存储和搜索选择会改变评估边界。固定实现、嵌入与相似度，变化后以有代表性的保留查询比较召回、延迟和完整内存。",
+        "limit": "发布条目不是加速或质量保证；较早指南的全内存表述不能推广到每个新变体。本课候选集为教学设定，不是Faiss或HNSW实测。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s6-chip-supply",
+      "published": "2026-04-23",
+      "event_date": "2026-04-22",
+      "source": "TSMC · technology symposium announcement",
+      "source_zh": "TSMC · 技术研讨会公告",
+      "url": "https://pr.tsmc.com/english/news/3302",
+      "lesson_ids": [
+        "63"
+      ],
+      "evidence_type": "vendor_technology_announcement",
+      "en": {
+        "category": "AI hardware and manufacturing dependencies",
+        "title": "Packaging integrates more silicon; a plan is not delivered capacity",
+        "body": "TSMC describes advanced packaging for integrating compute silicon and memory, alongside future production plans. The page issue date is April 23; the event/dateline is April 22.",
+        "implication": "Follow design, fabrication, usable dies, memory, packaging, boards and facilities. Convert each stage into compatible complete products before identifying a supply limit.",
+        "limit": "No advertised performance percentage, vendor capacity, price or shipment forecast is adopted. The 2-die/4-stack recipe and 6→8-per-week result are synthetic and omit inventories, lead times and additional losses."
+      },
+      "zh": {
+        "category": "AI硬件与制造依赖",
+        "title": "封装整合更多硅片，计划不等于已交付产能",
+        "body": "TSMC介绍整合计算硅片和存储的先进封装，并列出未来量产计划；页面4月23日发布，活动与电头为4月22日。",
+        "implication": "追踪设计、制造、合格裸片、存储、封装、板卡与设施，先把各环节换成兼容的完整产品数量，再找供给限制。",
+        "limit": "不采用宣传改善百分比、厂商产能、价格或出货预测；2裸片/4堆栈配方与每周6→8台结果为虚构，省略库存、交付周期及其他损耗。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s6-ai-runtime",
+      "published": "2026-12-04",
+      "source": "PyTorch Foundation · maintainer ecosystem update",
+      "source_zh": "PyTorch 基金会 · 维护者生态更新",
+      "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+      "lesson_ids": [
+        "64"
+      ],
+      "evidence_type": "maintainer_ecosystem_update",
+      "en": {
+        "category": "AI scheduling, memory and isolation",
+        "title": "More runtime features do not remove resource boundaries",
+        "body": "The update describes tiered KV offloading, checkpoint loading, broader accelerator support and experimental sandbox scheduling across foundation projects.",
+        "implication": "Measure changing state, transfers, tail latency and recovery with pinned runtime/driver/model versions. Treat memory admission, durable recovery and tool authority as separate controls.",
+        "limit": "Maintainer milestones are not a universal performance or compatibility guarantee. No throughput headline is adopted. The 24GiB ledger and 0.5-second transfer estimate are synthetic; no GPU, container or model was benchmarked."
+      },
+      "zh": {
+        "category": "AI调度、内存与隔离",
+        "title": "运行时功能增加，并不会消除资源边界",
+        "body": "更新介绍了基金会项目中的分层KV卸载、检查点加载、更多加速器支持与实验性沙箱调度。",
+        "implication": "固定运行时、驱动与模型版本，测量变化中的状态、传输、长尾延迟和恢复。将显存准入、持久恢复与工具权限作为不同控制。",
+        "limit": "维护进展不是普遍性能或兼容保证，不采用吞吐宣传数字。24GiB账本与0.5秒传输估算均虚构，没有测评GPU、容器或模型。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s6-global-routing",
+      "published": "2026-11-18",
+      "source": "AWS · dated vendor product announcement",
+      "source_zh": "AWS · 厂商产品日期公告",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-cross-region-routing/",
+      "lesson_ids": [
+        "65"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "Real-time AI and global deployment",
+        "title": "Routing new inference requests is different from moving a live session",
+        "body": "AWS describes a router that shifts new inference requests among deployed regional endpoints under health or capacity pressure, with policies and visibility into serving destinations.",
+        "implication": "Trace first output and completion separately, and inspect dependencies, session state and permitted data paths before treating regional routing as a reliability solution.",
+        "limit": "This is a vendor feature announcement, not a benchmark or a claim that active sessions migrate transparently. No regional count, price, universal SLA or measured failover time is adopted; the lesson’s timings and routes are fictional."
+      },
+      "zh": {
+        "category": "实时AI与全球部署",
+        "title": "转移新推理请求，不等于迁移活跃会话",
+        "body": "AWS介绍了根据健康和容量，在既有区域端点间转移新推理请求的路由设计，并提供政策控制和处理去向信息。",
+        "implication": "分别跟踪首次输出与全部完成；把区域路由用于可靠性设计前，还要检查依赖、会话状态和允许的数据路径。",
+        "limit": "这是厂商功能公告，不是基准，也不说明活跃会话可以透明迁移；不采用区域数量、价格、通用SLA或实测切换时间，课中时序与路由均为假设。"
+      }
+    },
+    {
+      "id": "s6-delivery-evidence",
+      "published": "2026-03-19",
+      "source": "GitHub · historical product changelog",
+      "source_zh": "GitHub · 历史产品更新记录",
+      "url": "https://blog.github.com/changelog/2026-03-19-more-visibility-into-copilot-coding-agent-sessions/",
+      "lesson_ids": [
+        "66"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "AI-assisted software delivery",
+        "title": "Visible agent activity still needs evidence tied to the release",
+        "body": "GitHub’s March update exposes more setup and delegated-work information in coding-agent session logs, making the path to a proposed change easier to inspect.",
+        "implication": "Use traces to connect actions, checked revisions and build inputs, then verify independent behavior, artifact identity and applicable provenance rather than treating a log as a correctness certificate.",
+        "limit": "The historical feature record does not measure productivity or code quality. The b/c revisions, monetary totals and H_b/H_c symbols are fictional; no agent, CI or signing service was run. English USD and Chinese yuan amounts are independently localized teaching prices, not exchange-rate conversions."
+      },
+      "zh": {
+        "category": "AI辅助软件交付",
+        "title": "能看到代理动作，仍要把证据绑定到交付物",
+        "body": "GitHub在3月更新了编码代理会话日志，让准备与委派活动更可见，便于检查候选改动的产生过程。",
+        "implication": "用轨迹连接动作、被检查版本与构建输入，再核对独立行为、构件身份与来源；不能把日志当成正确性证书。",
+        "limit": "历史功能记录不测生产力或代码质量；b/c版本、金额和H_b/H_c均为假设，没有执行代理、CI或签名服务。英文美元与中文元金额分别本地化，不是汇率换算。"
+      }
+    },
+    {
+      "id": "s6-capability-evidence",
+      "published": "2026-11-20",
+      "source": "METR · primary evaluation research report",
+      "source_zh": "METR · 评测研究原始报告",
+      "url": "https://evals.alignment.org/blog/2026-11-20-q4-2026-capability-update/",
+      "lesson_ids": [
+        "67"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "AI capabilities and evaluation",
+        "title": "A capability trend depends on tasks, resources and measurement choices",
+        "body": "METR’s November report evaluates AI R&D-relevant capabilities and discusses task selection, baselines, inference scaling, uncertainty and limitations alongside its results.",
+        "implication": "Distinguish new model weights from extra inference work or tools, retain paired successes and regressions, and evaluate complete multimodal, agent, device, physical and scientific workflows in their actual conditions.",
+        "limit": "The report concerns its selected systems, task sets and analysis, and is not a universal autonomy guarantee. The lesson does not reproduce it: its 20-task 12-to-15 comparison is synthetic, includes two regressions and leaves five failures. Vendor device/robot reports and a 2026 science survey of mainly 2025 work have their own scopes."
+      },
+      "zh": {
+        "category": "AI能力与评测",
+        "title": "能力趋势取决于任务、资源与测量方法",
+        "body": "METR的11月报告评估与AI研发有关的能力，同时讨论任务选择、基线、推理扩展、不确定性和限制。",
+        "implication": "区分权重进步、额外推理计算与工具变化，保留配对成功和退步，并在实际条件中评价多模态、代理、端侧、物理和科学工作流。",
+        "limit": "报告限于选定系统、任务与分析，不保证普遍自治；课程没有复现报告。20任务从12项到15项的比较是虚构，含2项退步且仍失败5项；厂商端侧/机器人报告及主要回顾2025工作的2026科学综述也各有范围。"
+      }
+    },
+    {
+      "id": "s6-pqc-evidence",
+      "published": "2026-12-03",
+      "source": "NIST · dated cryptographic-security statement",
+      "source_zh": "NIST · 密码安全日期声明",
+      "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+      "lesson_ids": [
+        "68"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2026-12-14",
+      "en": {
+        "category": "Security governance and PQC migration",
+        "title": "Accelerate migration while preserving the exact scope of the guidance",
+        "body": "NIST’s December 3 statement remains confident in its PQC standards, calls for risk-prioritized acceleration and says a revised deprecation timeline is forthcoming, following its October 27 transition report.",
+        "implication": "Inventory cryptographic uses, distinguish key establishment from signatures, and verify implementation, peers and fallback. Keep risk-test populations and privacy mechanisms explicit, and track authoritative document versions and applicable jurisdictions.",
+        "limit": "Confidence in standards is not an eternal-security proof or a certificate for a deployment. The statement’s forthcoming-timeline status is dated; this lesson adopts no universal deadline, legal conclusion or claim that cryptographic migration was executed. Its 100/50 security probe populations are fictional."
+      },
+      "zh": {
+        "category": "安全治理与PQC迁移",
+        "title": "加快迁移，也要保留指导的准确范围",
+        "body": "NIST在12月3日声明仍信任其PQC标准，要求按风险加快迁移，并表示将修订弃用时间表；此前10月27日已发布迁移报告。",
+        "implication": "清点密码用途，区分密钥建立与签名，核验实现、对端和回退；明确风险测试分母与隐私机制，并跟踪权威文档版本和适用辖区。",
+        "limit": "对标准有信心不等于永恒安全证明，也不认证某个部署；“将修订时间表”是日期明确的状态。课程不采用通用期限，不作法律结论，也未执行密码迁移；100/50个探测均为假设。"
+      }
+    },
+    {
+      "id": "s6-responsive-voice-and-provenance",
+      "lesson_ids": [
+        "69"
+      ],
+      "published": "2026-07-08",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "OpenAI — Introducing GPT-Live",
+      "url": "https://openai.com/index/introducing-gpt-live/",
+      "en": {
+        "category": "Current evidence",
+        "title": "Full-duplex voice needs interruption control",
+        "body": "The dated vendor announcement describes listening while speaking.",
+        "implication": "The poster traces state, interruption and checked actions instead of treating a natural voice as authority.",
+        "limit": "Vendor description; no independent latency, reliability or watermark-detection guarantee."
+      },
+      "zh": {
+        "category": "当代证据",
+        "title": "全双工语音仍需打断控制",
+        "body": "这份有日期的厂商发布介绍一边听一边说。",
+        "implication": "图中追踪状态、打断与工具检查，不把自然声音当作授权。",
+        "limit": "厂商说明；不保证独立延迟、可靠性或水印检测效果。"
+      },
+      "updated": "2026-07-31"
+    },
+    {
+      "id": "s6-spatial-reference-frames",
+      "lesson_ids": [
+        "69"
+      ],
+      "published": "2026-12-04",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "W3C — WebXR Device API Candidate Recommendation Draft",
+      "url": "https://www.w3.org/TR/2026/CRD-webxr-20261204/",
+      "en": {
+        "category": "Current evidence",
+        "title": "Spatial interfaces need reference frames",
+        "body": "The dated WebXR publication specifies spaces and device interaction and remains a draft.",
+        "implication": "The toy projection names its own axes and distinguishes camera and world coordinates.",
+        "limit": "Work in progress, not universal browser/device support; the toy +Z convention is not asserted to be WebXR convention."
+      },
+      "zh": {
+        "category": "当代证据",
+        "title": "空间界面需要参考坐标系",
+        "body": "有日期的 WebXR 文档定义空间与设备交互，仍为草案。",
+        "implication": "教学投影单独说明轴向，并区分相机与世界坐标。",
+        "limit": "工作草案，不代表所有浏览器或设备支持；教学正 Z 约定不冒充 WebXR 约定。"
+      }
+    },
+    {
+      "id": "s6-survey-populations-and-data-periods",
+      "lesson_ids": [
+        "70"
+      ],
+      "published": "2026-11-05",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "OECD — Digital Economy and Society Outlook 2026",
+      "url": "https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+      "en": {
+        "category": "Current evidence",
+        "title": "A release date differs from a data period",
+        "body": "The release reports 2025 enterprise observations with explicit employee-size thresholds.",
+        "implication": "Read the denominator and coverage before comparing adoption claims.",
+        "limit": "No survey percentage from the release is reused; the lesson’s 100-invitation counts are fictional."
+      },
+      "zh": {
+        "category": "当代证据",
+        "title": "发布日不等于数据时期",
+        "body": "该发布使用 2025 年企业观察，并明确员工规模门槛。",
+        "implication": "比较采用主张前，应先核对分母和覆盖。",
+        "limit": "不采用该发布的实际比例；本课 100 家邀请名单为虚构。"
+      },
+      "updated": "2026-11-09",
+      "data_period": "2025"
+    },
+    {
+      "id": "s6-ai-integration-and-realized-value",
+      "lesson_ids": [
+        "71"
+      ],
+      "published": "2026-12-04",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "OECD — Adopting Artificial Intelligence",
+      "url": "https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
+      "en": {
+        "category": "Current evidence",
+        "title": "Adoption needs complementary work",
+        "body": "The chapter discusses integration, skills and workflow investment before gains are realized.",
+        "implication": "Separate released capacity, actual useful work and whole-project costs.",
+        "limit": "Aggregate analysis does not establish a project ROI or a job-loss prediction; all lesson amounts are fictional."
+      },
+      "zh": {
+        "category": "当代证据",
+        "title": "采用还需要配套工作",
+        "body": "章节讨论价值兑现前的集成、技能和流程投入。",
+        "implication": "应区分释放容量、实际有用工作与项目整体成本。",
+        "limit": "宏观分析不能证明具体项目回报或岗位减少；课内金额均为虚构。"
+      }
+    },
+    {
+      "id": "s6-capability-adoption-and-outcomes",
+      "lesson_ids": [
+        "72"
+      ],
+      "published": "2026-04-14",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "Stanford HAI — 2026 AI Index",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "en": {
+        "category": "Current evidence",
+        "title": "Annual evidence spans multiple layers",
+        "body": "The report assembles technical, economic and governance evidence from differing periods.",
+        "implication": "Keep benchmarks, adoption and realized outcomes distinct and follow original methods.",
+        "limit": "Annual compilation, not a universal forecast or live model ranking; no headline statistic is adopted."
+      },
+      "zh": {
+        "category": "当代证据",
+        "title": "年度证据包含不同层次",
+        "body": "报告汇集技术、经济和治理资料，底层时期不尽相同。",
+        "implication": "区分基准、采用与兑现结果，并追到原方法。",
+        "limit": "年度汇编，不是普遍预测或实时模型排名；不采用其热点统计。"
+      },
+      "version_record_url": "https://arxiv.org/abs/2606.15708",
+      "version_record_updated": "2026-06-29"
+    }
+  ]
+}

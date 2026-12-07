@@ -1,0 +1,327 @@
+{
+  "id": "70",
+  "unit_id": "T12-L3",
+  "slug": "technology-research-evidence",
+  "track": "T12",
+  "level": "L3",
+  "prerequisites": [
+    "60"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "做一份基于证据的技术调查",
+  "original_title_en": "Conducting an evidence-based technology investigation",
+  "poster_revision": "0.6.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "AAPOR — Best Practices for Survey Research, updated March 2022",
+      "url": "https://aapor.org/wp-content/uploads/2023/06/Survey-Best-Practices.pdf",
+      "supports": "Sampling frames, probability/opt-in samples, nonresponse, consistent measures, weighting and transparent reporting; not evidence for the invented counts.",
+      "supports_zh": "用于核对抽样框、概率与自愿样本、未回应、口径一致、加权和透明报告；不是虚构数字的实测证据。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "OECD — AI adoption accelerates across the OECD, 5 November 2026; updated 9 November",
+      "url": "https://www.oecd.org/en/about/news/press-releases/2026/11/oecd-digital-economy-and-society-outlook-2026.html",
+      "supports": "A dated official example separates 2026 publication from 2025 enterprise data, size thresholds and the measured population.",
+      "supports_zh": "用于核对官方统计如何区分 2026 年发布与 2025 年企业数据，以及规模门槛和统计对象。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "METR — We are Changing our Developer Productivity Experiment Design, 24 February 2026",
+      "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "supports": "A primary researcher account of changed recruitment/task selection and measurement limits; no numerical productivity estimate adopted.",
+      "supports_zh": "用于核对研究者如何说明招募、任务选择及测量局限；不采用其中的生产力估计数值。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s6-survey-populations-and-data-periods"
+  ],
+  "en": {
+    "title": "Investigating computing technology with statistical evidence",
+    "dek": "Define the question, denominator, time window and evidence chain before accepting a technology headline.",
+    "scenario": "A shop considers an AI assistant after reading “70% of firms use AI.” The number came from a small voluntary survey. A technology investigation needs to discover exactly what the claim supports.",
+    "sections": [
+      {
+        "heading": "Turn a headline into a checkable question",
+        "paragraphs": [
+          "Ask which technology, use, people or organizations, geography and period are being measured. “Uses AI” might mean one employee trying a chatbot, an integrated business process or a production service meeting a quality target. These are different variables. Define the unit of observation and the desired decision before collecting numbers, otherwise convenient data may answer an easier but irrelevant question.",
+          "Build an evidence chain from the report to its methods, questionnaire, dataset or original release. A vendor is a primary source for its product announcement, but not an independent evaluator of broad superiority. Several articles repeating the same press release are one originating claim, not multiple confirmations. Keep observed facts, reported claims and your inferences distinct; a quotation cannot make an unsupported inference valid."
+        ]
+      },
+      {
+        "heading": "Trace respondents and missing responses separately",
+        "paragraphs": [
+          "Suppose 100 firms are invited, 40 respond, and 28 respondents report AI use. There are 12 known non-users and 60 firms with unknown answers. Among respondents, adoption is 28/40=70%; the response fraction is 40/100=40%. Neither calculation establishes adoption across all invited firms or beyond that invitation list. These are fictional counts, not a survey performed by this course.",
+          "If every nonrespondent were a non-user, the invited 100 would contain 28 users: 28%. If all 60 nonrespondents were users, there would be 28+60=88 users: 88%. Thus 28%–88% is a missing-response bound for those specific 100 invitations, assuming the 40 answers are accurate. It is not a confidence interval or a population estimate. If the invitation list itself omits small firms, even a complete response would not fix that coverage problem."
+        ]
+      },
+      {
+        "heading": "Sampling uncertainty is different from systematic bias",
+        "paragraphs": [
+          "A random sample can vary from draw to draw; a sampling interval describes uncertainty under a stated model and design. Selection, nonresponse, misleading questions and inaccurate measurement can introduce systematic differences. Adding decimal places or a conventional error bar cannot repair those differences. Our extreme missing-response bounds deliberately make no assumption that respondents resemble nonrespondents.",
+          "Weighting can adjust contributions using known population characteristics, but its justification depends on the available variables and assumptions. Follow-up, response patterns and alternative data can make an estimate more credible; they do not recover missing answers by magic. Report sample size, recruitment, exclusions, missingness, weighting and the exact question. A large convenience sample may remain less informative about the target population than a smaller well-designed study."
+        ]
+      },
+      {
+        "heading": "Keep units and periods attached to every comparison",
+        "paragraphs": [
+          "A publication date tells when a document appeared; a data period tells when observations were made. Record both, along with product/model version and measurement conditions. Comparing 2025 annual data with a 2026 partial quarter may mix seasonality and coverage with real change. Changing the definition of adoption between years can create apparent growth without any underlying behavioral change.",
+          "For a separate fictional tool test, 100 calls cost 12 yuan and only 60 meet a fixed correctness criterion. Cost is 12/100=0.12 yuan per call but 12/60=0.20 yuan per successful result, before review and recovery. A request is not necessarily a completed user task. Align quality, latency and cost with the same unit and denominator; disclose retries and failed attempts. A cheap call or a favorable average cannot answer a different question about reliable completed work."
+        ]
+      },
+      {
+        "heading": "Write a conclusion that can be revised",
+        "paragraphs": [
+          "The OECD’s November 2026 release reports 2025 enterprise use with explicit employee-size thresholds. Its population is not automatically the same as an opt-in software-user survey. METR’s February 2026 methodological update explains why recruitment and task-selection changes weakened interpretation. These examples show why source details belong beside the conclusion, rather than being treated as incidental footnotes.",
+          "A useful investigation states the narrow supported result, remaining unknowns, plausible alternatives and what evidence would change the decision. Save source URL, title, version, original dates, access date, calculation and any transformations. Use original technical documentation and independent outcome checks where possible. Schedule review for changing prices, products or evidence, while preserving the previous conclusion and reason for revision. No source count, confidence label or AI-written summary substitutes for reading the relevant material."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "From a headline to a bounded technology claim",
+      "nodes": [
+        {
+          "label": "Question",
+          "detail": "Define use, population, period and decision"
+        },
+        {
+          "label": "Source chain",
+          "detail": "Trace the claim to original data and methods"
+        },
+        {
+          "label": "Observed sample",
+          "detail": "100 invited→40 respond→28 users/12 non-users"
+        },
+        {
+          "label": "Unknowns",
+          "detail": "60 missing; invited-list range 28%–88%, not a confidence interval"
+        },
+        {
+          "label": "Conclusion",
+          "detail": "Respondent 70% is narrower than population adoption"
+        }
+      ],
+      "caption": "A fictional 100-invitation survey yields 28/40=70% among respondents. Missing-response extremes give 28/100 to 88/100 only for the invited list; they do not estimate a wider population.",
+      "alt": "A fictional 100-invitation survey yields 28/40=70% among respondents. Missing-response extremes give 28/100 to 88/100 only for the invited list; they do not estimate a wider population."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the target",
+        "text": "Specify what counts as AI use and which firms belong in the population."
+      },
+      {
+        "title": "Count the missing answers",
+        "text": "Separate 28 users, 12 known non-users and 60 unknown firms."
+      },
+      {
+        "title": "Compute the correct scope",
+        "text": "70% applies to 40 respondents; 28%–88% only bounds the 100 invited firms."
+      },
+      {
+        "title": "Retain an evidence trail",
+        "text": "Keep methods, periods, denominators, calculations and reasons to review."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "70% of respondents means 70% of all firms.",
+        "correction": "Respondents can differ from nonrespondents, and the invitation frame can omit part of the target population."
+      },
+      {
+        "claim": "28%–88% is a statistical confidence interval.",
+        "correction": "It is an extreme missing-response bound for this invitation list under explicit assumptions."
+      },
+      {
+        "claim": "Many articles repeating a claim create independent evidence.",
+        "correction": "Trace their originating sources; duplicated reporting does not create a new measurement."
+      }
+    ],
+    "industry": {
+      "title": "Technology investigations inform practical procurement",
+      "body": "Scope errors can turn a broad adoption headline into an unjustified purchase decision. Match evidence to the shop’s tasks, people and constraints."
+    },
+    "ai": {
+      "title": "AI summaries need source verification",
+      "body": "A model can help organize claims and calculations, but may omit definitions or merge incompatible periods. Read the source and keep uncertainty visible."
+    },
+    "takeaways": [
+      "Define population, measurement unit and time window first.",
+      "Separate missingness and systematic bias from sampling variation.",
+      "Preserve the chain from original evidence to a revisable conclusion."
+    ],
+    "glossary": [
+      {
+        "term": "Sampling frame",
+        "definition": "The list or mechanism used to reach potential participants."
+      },
+      {
+        "term": "Nonresponse",
+        "definition": "An invited unit provides no usable answer; it is not automatically a non-user."
+      },
+      {
+        "term": "Selection bias",
+        "definition": "Systematic differences caused by which units enter the observed data."
+      },
+      {
+        "term": "Denominator",
+        "definition": "The population of cases used as the basis of a rate."
+      },
+      {
+        "term": "Data period",
+        "definition": "The time during which the reported observations apply."
+      },
+      {
+        "term": "Inference",
+        "definition": "A conclusion drawn from evidence and assumptions, rather than directly observed."
+      }
+    ]
+  },
+  "zh": {
+    "title": "计算机技术调查与统计证据",
+    "dek": "接受技术热点数字前，先说清问题、分母、时间窗口与证据来源。",
+    "scenario": "商店看到“70%的企业使用 AI”，想据此采购助手。这个数字来自小规模自愿调查。技术调查要先发现：它究竟能支持多大范围的判断？",
+    "sections": [
+      {
+        "heading": "把标题改写成可以核对的问题",
+        "paragraphs": [
+          "先问测的是哪种技术、什么使用、人还是组织、哪个地区和时期。“使用 AI”可能指员工试过聊天工具，也可能指核心流程接入，或生产服务持续满足质量要求；这些不是同一变量。收集数字前应确定观察单位和决策目标，否则容易拿方便取得的数据，回答一个更容易却不相关的问题。",
+          "沿着报告追到方法、问卷、数据或原始发布，建立证据链。厂商是其产品发布的一手来源，却不是广泛优越性的独立评估者。多篇文章转述同一新闻稿，仍只有一个原始主张，不是多次独立证实。要分清观察事实、转述主张与自己的推断；加上引文，并不能让缺少依据的推断成立。"
+        ]
+      },
+      {
+        "heading": "把回应者与缺失回答分开计算",
+        "paragraphs": [
+          "假设邀请 100 家企业，40 家回应，其中 28 家报告使用 AI；另有 12 家已知不使用，60 家答案未知。回应者中的使用率为 28/40=70%，回应比例为 40/100=40%。这两个数字都不能直接说明全部受邀企业，更不能说明邀请名单之外的总体。本课数字是虚构推演，没有开展这项调查。",
+          "若 60 家未回应者全部不使用，受邀名单中有 28 家使用，即 28%；若它们全部使用，就有 28+60=88 家，即 88%。因此 28%—88% 是这 100 家受邀企业的缺失回答界限，且假设 40 份答案准确；它不是置信区间，也不是总体比例估计。若邀请名单本就漏掉小企业，即使全部回应，也不能消除覆盖不足。"
+        ]
+      },
+      {
+        "heading": "抽样波动与系统性偏差不是同一问题",
+        "paragraphs": [
+          "随机样本每次抽到的对象会不同，抽样区间描述的是特定模型和设计下的不确定性。选择进入、未回应、误导问题与测量错误，却可能带来系统性差异。多加小数或画上传统误差线，不能修复这些问题。本例采用极端缺失界限，正是没有假设回应者与未回应者相似。",
+          "加权可以依据已知总体特征调整贡献，但是否合理取决于变量与假设。追访、回应模式和其他资料可以提高可信度，却不能凭空恢复答案。报告应说明样本量、招募、排除、缺失、加权与准确问法。规模很大的方便样本，也未必比设计良好的较小样本，更能说明真正关心的人群。"
+        ]
+      },
+      {
+        "heading": "比较时让单位与时期始终跟着数字",
+        "paragraphs": [
+          "发布日期说明文件何时出现，数据时期说明观察发生在何时，两者都应记录，并保留产品、模型版本与测试条件。把 2025 年全年和 2026 年部分季度直接比较，可能把季节性与覆盖差异误当变化。两年之间若改了“采用”的定义，也可能没有行为变化却出现增长曲线。",
+          "另看一个独立的虚构工具测试：100 次调用花 12 元，只有 60 次满足固定正确标准。每次调用成本为 12/100=0.12 元，每个成功结果却为 12/60=0.20 元，还未计审阅与恢复。一次请求不一定等于完成用户任务。质量、延迟和成本应使用相同单位与分母，并披露重试和失败；便宜调用或好看的均值，不能回答可靠完成工作这一不同问题。"
+        ]
+      },
+      {
+        "heading": "写出可以被新证据修订的结论",
+        "paragraphs": [
+          "OECD 在 2026 年 11 月发布的企业采用资料，明确区分 2025 年数据与员工规模门槛；它的统计对象不能直接等同于自愿软件用户调查。METR 在同年 2 月的方法更新中，也说明招募与任务选择变化为何削弱解释。这提醒我们把资料条件放在结论旁，而不是当成可略去的脚注。",
+          "有用调查应说明狭义支持结果、未知项、其他可能解释，以及什么新证据会改变决策。保存网址、标题、版本、原日期、查阅日、计算与数据转换。优先核对原始技术文档和独立结果；价格、产品和证据变化时安排复核，同时保留旧结论与修改理由。来源数量、信心标签或 AI 摘要，都不能替代实际阅读。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "从热点标题走向有边界的技术判断",
+      "nodes": [
+        {
+          "label": "问题",
+          "detail": "明确使用定义、对象、时期与决策"
+        },
+        {
+          "label": "证据链",
+          "detail": "追溯原始数据与方法"
+        },
+        {
+          "label": "已观察",
+          "detail": "100 家受邀，40 家回应，28 使用、12 不使用"
+        },
+        {
+          "label": "未知",
+          "detail": "60 家缺失；28%—88% 仅是名单界限"
+        },
+        {
+          "label": "结论",
+          "detail": "回应者 70%，不能直接推广到总体"
+        }
+      ],
+      "caption": "虚构 100 家受邀调查中，28/40=70%只适用于回应者；缺失极端为 28/100 至 88/100，仅界定受邀名单，不是置信区间或总体估计。",
+      "alt": "虚构 100 家受邀调查中，28/40=70%只适用于回应者；缺失极端为 28/100 至 88/100，仅界定受邀名单，不是置信区间或总体估计。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确调查目标",
+        "text": "先定义何为使用 AI，以及总体包括哪些企业。"
+      },
+      {
+        "title": "保留缺失项",
+        "text": "区分 28 家使用、12 家不使用与 60 家未知。"
+      },
+      {
+        "title": "计算正确范围",
+        "text": "70% 属于 40 家回应者，28%—88% 只界定 100 家受邀名单。"
+      },
+      {
+        "title": "保留证据路径",
+        "text": "记录方法、时期、分母、计算和复核理由。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "回应者 70%，就代表所有企业 70%。",
+        "correction": "回应与未回应者可能不同，邀请名单也可能漏掉总体的一部分。"
+      },
+      {
+        "claim": "28%—88%是统计置信区间。",
+        "correction": "这是在明确假设下，对该邀请名单采用缺失回答极端计算的界限。"
+      },
+      {
+        "claim": "很多文章转述，就有很多独立证据。",
+        "correction": "应追到原始来源，重复报道不会增加一次测量。"
+      }
+    ],
+    "industry": {
+      "title": "技术调查会影响实际采购",
+      "body": "统计范围错误，可能把采用热点变成没有依据的购买决定；应匹配商店的任务、人群和约束。"
+    },
+    "ai": {
+      "title": "AI 摘要仍要核对原资料",
+      "body": "模型能协助组织主张与计算，也可能漏掉定义或混用时期。实际读来源，并保留不确定性。"
+    },
+    "takeaways": [
+      "先确定总体、观察单位和时间窗口。",
+      "区分缺失、系统性偏差与抽样波动。",
+      "保留原始证据到可修订结论的完整路径。"
+    ],
+    "glossary": [
+      {
+        "term": "抽样框",
+        "definition": "用于接触潜在调查对象的名单或机制。"
+      },
+      {
+        "term": "未回应",
+        "definition": "受邀对象没有提供可用答案，不等于不使用。"
+      },
+      {
+        "term": "选择偏差",
+        "definition": "哪些对象进入数据所造成的系统性差异。"
+      },
+      {
+        "term": "分母",
+        "definition": "计算某个比例时作为基础的对象集合。"
+      },
+      {
+        "term": "数据时期",
+        "definition": "观察结果所对应的时间范围。"
+      },
+      {
+        "term": "推断",
+        "definition": "依据证据与假设得到的结论，而非直接观察。"
+      }
+    ]
+  }
+}

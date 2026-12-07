@@ -1,0 +1,13 @@
+Use case scientific-educational. Generate NEW opaque1024×1536 English portrait core teaching poster, original integrated illustration+text, polished white/navy/cyan with amber candidate-loss and green verification. Exact title “Vector search and approximate nearest neighbors”, natural two-line wrap. Subtitle “Fewer candidates can mean a missing best match”. Small realistic knowledge-assistant user and source cards, connected to query→retrieval→sourcechecks→answer. No exercise, no vendor logo, no detached news card.
+Upper math and picture: “Synthetic nonzero unit vectors”. q=(1,0); A=(1,0); B=(0.8,0.6); C=(0.6,0.8); D=(0,1). Draw a simple accurate first-quadrant unit-vector plot if space allows, labelqandA atsamepoint, B lower/torightofC, Dvertical. Axis labelsx/yaremathonly, not invented semantic meaning. A clear score table is mandatory:
+item | A | B | C | D
+cosine(q,item) | 1.0 | 0.8 | 0.6 | 0
+“cos(q,x)=q·x/(‖q‖‖x‖); here all lengths=1”.
+Main visual has three parallel retrieval paths with explicit candidate gates, scores and result identities:
+1 “Exact reference”: candidates A,B,C,D → score4 vectors → top2 {A,B}.
+2 “Restricted candidate example”: candidates {B,C} → score2 vectors → returned {B,C} → “Recall@2=1/2”. Cross out missingA atgate, showBoverlapwithreference. Note “Rescoring cannot recover omittedA”.
+3 “Wider candidate example”: candidates {A,B,C} → score3 vectors → returned {A,B} → “Recall@2=1”.
+Give definition “Recall@2 = recovered exact neighbors / 2”. Candidate sets are stipulated, not a claim about a particularANNimplementation. Noelapsedtimeorbenchmarknumbers.
+Side illustration connected to the candidate gate: “Index narrows exploration” with two miniature mechanisms “IVF: selected clusters” and “Graph: neighbor links + search budget”. “Exact rescoring ranks only retrieved candidates”. No false claim of zero graph-traversal cost.
+Lower resource comparison: “Raw coordinates only:4×2×4bytes=32bytes (float32)”; “1,000,000×768×4bytes=3.072GB (decimal)”. Visually add extra layers labeled “IDs + index links/tables + copies + model”. Distinguish “4/2/3 score counts ≠ measured latency”; compare “Recall / latency percentiles / full memory”, with “same dataset, hardware, batch and query distribution”.
+Connect retrieved source cards to actualAIanswer boundary: “Compatible embeddings → authorized and current sources → cited answer”. Small reminder “Nearest-vector recall ≠ factual answer accuracy”. Footer “Synthetic vectors and candidate sets • no embedding API, Faiss run or timing benchmark”. Avoid decorative prose; core is the explicit scored process and resource tradeoff. AllnumbersandA/B/Cidentitiesmustbeexact.

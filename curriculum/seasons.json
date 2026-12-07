@@ -1,5 +1,5 @@
 {
-  "release_version": "0.5.0",
+  "release_version": "0.6.0",
   "released_at": "2026-12-07",
   "seasons": [
     {
@@ -110,6 +110,28 @@
       "rationale_zh": "继续原规划，比较计算复杂度、程序设计与算法选择，再联系硬件瓶颈、运行隔离、分布式一致性和可靠性，最后跟踪AI应用、工具权限、人机协作与社会影响。",
       "released_at": "2026-12-07",
       "current_context_path": "radar/2026-12-07-season5.json"
+    },
+    {
+      "id": 6,
+      "title_zh": "计算前沿、AI 系统与产业证据",
+      "title_en": "Computing frontiers, AI systems and industry evidence",
+      "lesson_ids": [
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72"
+      ],
+      "rationale_zh": "补齐原规划72个单元，联系计算极限、检索、AI芯片与部署、交付、安全、交互和产业判断；不以厂商主张代替独立验证。",
+      "released_at": "2026-12-07",
+      "current_context_path": "radar/2026-12-07-season6.json"
     }
   ],
   "season2_units": [
@@ -998,5 +1020,201 @@
     "records_path": "reviews/title-language-2026-12-06",
     "reviewed_at": "2026-12-07",
     "review_started_at": "2026-12-06"
-  }
+  },
+  "season6_units": [
+    {
+      "id": "61",
+      "unit_id": "T01-L5",
+      "track": "T01",
+      "level": "L5",
+      "slug": "computational-limits-and-quantum-computing",
+      "title_zh": "怎样判断“突破了计算极限”",
+      "title_en": "Evaluating claims of breaking computational limits",
+      "prerequisites": [
+        "49"
+      ],
+      "plan_prerequisites": [
+        "T01-L4"
+      ],
+      "knowledge": "已证明结论、未解问题与实验主张；量子计算的适用范围；近似与启发式。"
+    },
+    {
+      "id": "62",
+      "unit_id": "T03-L5",
+      "track": "T03",
+      "level": "L5",
+      "slug": "vector-search-and-approximate-neighbors",
+      "title_zh": "AI 检索为什么也需要算法",
+      "title_en": "Why AI retrieval also needs algorithms",
+      "prerequisites": [
+        "52"
+      ],
+      "plan_prerequisites": [
+        "T03-L4"
+      ],
+      "knowledge": "向量相似度、近似最近邻、召回率/延迟/内存；基准与真实数据分布。"
+    },
+    {
+      "id": "63",
+      "unit_id": "T04-L5",
+      "track": "T04",
+      "level": "L5",
+      "slug": "the-ai-chip-supply-chain",
+      "title_zh": "一颗 AI 芯片背后的产业链",
+      "title_en": "The industry chain behind an AI chip",
+      "prerequisites": [
+        "53"
+      ],
+      "plan_prerequisites": [
+        "T04-L4"
+      ],
+      "knowledge": "设计、制造、封装、HBM、互连、软件栈、能耗与供给约束。"
+    },
+    {
+      "id": "64",
+      "unit_id": "T05-L5",
+      "track": "T05",
+      "level": "L5",
+      "slug": "ai-workload-scheduling-and-gpu-memory",
+      "title_zh": "AI 任务如何改变系统需求",
+      "title_en": "How AI workloads change system requirements",
+      "prerequisites": [
+        "54"
+      ],
+      "plan_prerequisites": [
+        "T05-L4"
+      ],
+      "knowledge": "异构调度、显存与卸载、检查点、沙箱；内核与运行时演进。"
+    },
+    {
+      "id": "65",
+      "unit_id": "T06-L5",
+      "track": "T06",
+      "level": "L5",
+      "slug": "realtime-ai-and-global-deployment",
+      "title_zh": "实时 AI 与全球服务怎样部署",
+      "title_en": "Deploying real-time AI and global services",
+      "prerequisites": [
+        "55"
+      ],
+      "plan_prerequisites": [
+        "T06-L4"
+      ],
+      "knowledge": "流式传输、边缘与云、跨区域路由、数据位置、成本与 SLA。"
+    },
+    {
+      "id": "66",
+      "unit_id": "T08-L5",
+      "track": "T08",
+      "level": "L5",
+      "slug": "verifying-ai-assisted-delivery",
+      "title_zh": "AI 开发团队如何验证交付",
+      "title_en": "Verifying delivery in AI-assisted development teams",
+      "prerequisites": [
+        "56"
+      ],
+      "plan_prerequisites": [
+        "T08-L4"
+      ],
+      "knowledge": "AI 编程工作流、代理执行轨迹、代码评审、供应链与质量证据。"
+    },
+    {
+      "id": "67",
+      "unit_id": "T09-L5",
+      "track": "T09",
+      "level": "L5",
+      "slug": "ai-progress-and-evaluation",
+      "title_zh": "读懂新一轮 AI 发展",
+      "title_en": "Understanding new AI developments",
+      "prerequisites": [
+        "57"
+      ],
+      "plan_prerequisites": [
+        "T09-L4"
+      ],
+      "knowledge": "推理时计算、多模态、长任务代理、端侧模型、具身/科学 AI；模型开放程度与评测可信度。"
+    },
+    {
+      "id": "68",
+      "unit_id": "T10-L5",
+      "track": "T10",
+      "level": "L5",
+      "slug": "security-governance-and-post-quantum-migration",
+      "title_zh": "怎样读懂安全与治理主张",
+      "title_en": "Reading security and governance claims",
+      "prerequisites": [
+        "58"
+      ],
+      "plan_prerequisites": [
+        "T10-L4"
+      ],
+      "knowledge": "风险测量、责任分配、隐私技术、标准与法规跟踪；后量子迁移概念。"
+    },
+    {
+      "id": "69",
+      "unit_id": "T11-L5",
+      "track": "T11",
+      "level": "L5",
+      "slug": "generative-voice-spatial-interfaces",
+      "title_zh": "生成式与空间交互走向哪里",
+      "title_en": "Where generative and spatial interaction is heading",
+      "prerequisites": [
+        "59"
+      ],
+      "plan_prerequisites": [
+        "T11-L4"
+      ],
+      "knowledge": "生成图形、实时语音、多模态与空间界面；版权来源与内容真实性。"
+    },
+    {
+      "id": "70",
+      "unit_id": "T12-L3",
+      "track": "T12",
+      "level": "L3",
+      "slug": "technology-research-evidence",
+      "title_zh": "做一份基于证据的技术调查",
+      "title_en": "Conducting an evidence-based technology investigation",
+      "prerequisites": [
+        "60"
+      ],
+      "plan_prerequisites": [
+        "T12-L2"
+      ],
+      "knowledge": "一手资料、统计口径、时间窗口、单位、样本偏差、事实与推断。"
+    },
+    {
+      "id": "71",
+      "unit_id": "T12-L4",
+      "track": "T12",
+      "level": "L4",
+      "slug": "ai-project-costs-benefits",
+      "title_zh": "怎样评价技术投入是否值得",
+      "title_en": "Evaluating whether technology investment is worthwhile",
+      "prerequisites": [
+        "70",
+        "45"
+      ],
+      "plan_prerequisites": [
+        "T12-L3",
+        "T08-L3"
+      ],
+      "knowledge": "自建/购买、总体拥有成本、流程重组、岗位任务变化、能耗和机会成本。"
+    },
+    {
+      "id": "72",
+      "unit_id": "T12-L5",
+      "track": "T12",
+      "level": "L5",
+      "slug": "computing-industry-trends",
+      "title_zh": "怎样阅读产业变化而不追风口",
+      "title_en": "Reading industry change without chasing hype",
+      "prerequisites": [
+        "71"
+      ],
+      "plan_prerequisites": [
+        "T12-L4"
+      ],
+      "knowledge": "年度数据、厂商声明与独立评估、技术周期、监管和组织适应。"
+    }
+  ]
 }

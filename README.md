@@ -4,13 +4,13 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 05: Computing performance, reliability and AI applications](https://h8ab.github.io/computing-explained-visually/en/seasons/05/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 06: Computing frontiers, AI systems and industry evidence](https://h8ab.github.io/computing-explained-visually/en/seasons/06/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**Five seasons: 60 image-led lessons, 120 GPT teaching posters, in selectable English and Chinese.**
+**6 seasons: 72 image-led lessons, 144 GPT teaching posters, in selectable English and Chinese.**
 
 **v0.4.1 reviewed the titles and language of all 48 then-published lessons.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
@@ -114,6 +114,23 @@ evidence to durable principles. Two complete standard-library examples reproduce
 task selection and performance/service-indicator calculations; they are optional
 worked examples, with no exercises or model API requirements.
 
+## The sixth season · original-plan units
+
+61. **T01-L5** — Computational limits and quantum computing
+62. **T03-L5** — Vector search and approximate nearest neighbors
+63. **T04-L5** — The AI chip supply chain
+64. **T05-L5** — Scheduling AI workloads and GPU memory
+65. **T06-L5** — Real-time AI and global service deployment
+66. **T08-L5** — AI-assisted software delivery and verification
+67. **T09-L5** — AI advances and evaluation evidence
+68. **T10-L5** — Security governance and post-quantum migration
+69. **T11-L5** — Generative, voice and spatial interfaces
+70. **T12-L3** — Investigating computing technology with statistical evidence
+71. **T12-L4** — Evaluating AI project costs and benefits
+72. **T12-L5** — Analyzing computing and AI industry trends
+
+This season completes the original 72-unit map. Concrete calculations and traced examples connect computational limits, approximate retrieval, AI infrastructure, verified delivery, security, interfaces and industry evidence. Current claims retain dates and evidence limits; supplier announcements are not independent performance validation.
+
 ## Run and maintain
 
 Python 3.9+ and the standard library build the course and run the Python demonstrations. No install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
@@ -139,7 +156,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 120 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 144 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
@@ -147,10 +164,10 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.5.0 (five seasons, 2026-12-07) was produced with AI assistance and checked for bilingual structure,
+Version 0.6.0 (6 seasons, 2026-12-07) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
-are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and season 05 sources and dated context on 2026-12-07. Earlier observations remain archived. A verification date is not a claim
+are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–06 sources and dated context on 2026-12-07. Earlier observations remain archived. A verification date is not a claim
 that the underlying source was published that day.
 
 The long-term map has 12 directions and six depths: notice, name, explain, follow

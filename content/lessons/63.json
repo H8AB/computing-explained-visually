@@ -1,0 +1,337 @@
+{
+  "id": "63",
+  "unit_id": "T04-L5",
+  "slug": "the-ai-chip-supply-chain",
+  "track": "T04",
+  "level": "L5",
+  "prerequisites": [
+    "53"
+  ],
+  "original_title_zh": "一颗 AI 芯片背后的产业链",
+  "original_title_en": "The industry chain behind an AI chip",
+  "current_context_ids": [
+    "s6-chip-supply"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.6.0",
+  "en": {
+    "title": "The AI chip supply chain",
+    "dek": "Compute dies, memory, packaging, networks and software must all arrive together before useful work can run.",
+    "scenario": "An organization buying AI capacity does not receive useful answers from a bare silicon die. It needs a tested package, memory, a board and server, power and cooling, networking, and compatible software. The hypothetical production example below converts different inputs into the same unit: complete accelerators per week.",
+    "sections": [
+      {
+        "heading": "Design and fabrication create different responsibilities",
+        "paragraphs": [
+          "A chip designer chooses the instruction and execution structures, memory interfaces, data paths and numerical formats for a workload. Electronic design tools help describe, simulate, verify and lay out the circuits. Physical design must meet timing, power and manufacturing rules before masks and a fabrication process can turn the layout into devices. A design mistake and a manufacturing defect need different remedies.",
+          "A fab repeatedly deposits, patterns, etches and modifies materials on wafers to form transistors and interconnects. Lithography transfers patterns; it is one important stage rather than the whole factory. Tests identify usable dies before or during assembly. Yield is the fraction meeting the stated acceptance criteria, not simply the number of shapes printed on a wafer. More wafer starts do not guarantee a proportional number of working packaged systems."
+        ]
+      },
+      {
+        "heading": "Packaging makes compute and memory a usable assembly",
+        "paragraphs": [
+          "An advanced package can connect multiple compute dies and nearby high-bandwidth memory stacks through dense interconnects. HBM stacks DRAM dies and uses a wide interface; it is working memory, not a permanent SSD. Capacity determines what fits, while bandwidth constrains how quickly data moves. A high arithmetic peak cannot compensate for every memory stall, as lesson 53 illustrated.",
+          "Inside a package, between accelerators, and between servers, different links move different traffic. Distributed training or inference may need synchronization and transfers, so link topology, latency and congestion matter. Compilers, drivers, runtimes, libraries and kernels translate the model into supported hardware operations. A program using an unsupported format or kernel does not become fast merely because a spec sheet lists many FLOPS."
+        ]
+      },
+      {
+        "heading": "Convert supply limits into one complete-product unit",
+        "paragraphs": [
+          "Assume one fictional accelerator needs 2 good compute dies and 4 good HBM stacks. In one steady-state week,24 usable compute dies support 24/2=12 accelerators. Twenty-four usable HBM stacks support 24/4=6. Packaging and testing can finish 8 accelerators, and the board stage can finish 10. With matching designs, no opening inventory and no other loss, output is bounded by min(12,6,8,10)=6 complete accelerators per week.",
+          "Now raise only HBM supply to 40 stacks per week. It supports 10 accelerators; the new bound is min(12,10,8,10)=8, so packaging becomes the bottleneck. Increasing one input moved the constraint rather than removing it. These are synthetic compatible capacities after the specified acceptance checks, not measurements of a named vendor, a forecast, or a claim that real inventory, yield and lead times behave this simply."
+        ]
+      },
+      {
+        "heading": "Compare useful capacity and total operating cost",
+        "paragraphs": [
+          "A delivered server also needs installation, power conversion, heat removal, networking, software integration and maintenance. Energy in kWh depends on power in kW and running time in hours; a lower chip-level energy per operation does not by itself establish a lower whole-service bill. Utilization, idle periods, communication, retries and the required answer quality all affect cost per accepted task.",
+          "When comparing hardware, state numerical precision, sparsity assumptions, model size, context length, batch size and latency target. Include memory capacity, bandwidth, interconnect, software support and the measured workload. Separate one-time acquisition and integration from recurring power, space and operations. An announced component, a qualified sample, volume shipments and a working deployment are different supply-chain milestones; dates and evidence must identify which one is claimed."
+        ]
+      },
+      {
+        "heading": "Current AI platforms make the dependencies visible",
+        "paragraphs": [
+          "TSMC’s April 2026 technology announcement describes expanding advanced packaging to integrate more compute silicon and memory, while also listing future production plans. NVIDIA’s July 21, 2026 architecture report connects memory, interconnect, power and cooling with an AI platform. These first-party reports illustrate system co-design; they do not supply our fictional capacity numbers or prove every advertised improvement.",
+          "For an AI purchase or industrial claim, ask who designs each component, who manufactures and qualifies it, where assembly and testing occur, and which software versions and facilities are ready. A shortage can move from wafers to HBM, packaging, boards or site power. Do not infer total available service capacity from one supplier’s peak chip metric. This lesson maps mechanisms and dependencies; it does not rank vendors, quote live prices or forecast shipments."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "From an AI workload to a complete accelerator",
+      "nodes": [
+        {
+          "label": "Design and fab",
+          "detail": "Architecture, EDA, patterns, wafers and usable dies"
+        },
+        {
+          "label": "Memory and package",
+          "detail": "2 compute dies +4 HBM stacks in the fictional product"
+        },
+        {
+          "label": "Common capacity unit",
+          "detail": "12/6/8/10 complete accelerators per week → limit 6"
+        },
+        {
+          "label": "After more HBM",
+          "detail": "12/10/8/10 → limit 8 at packaging"
+        },
+        {
+          "label": "Useful service",
+          "detail": "Board, links, power, cooling, drivers and kernels"
+        }
+      ],
+      "caption": "All production counts are hypothetical steady-state compatible capacities. Real yield, inventories, lead times and facility constraints are additional. No named vendor performance or shipment claim is derived.",
+      "alt": "A design and wafer path and a separate HBM path converge on a package containing two compute dies and four HBM stacks. Capacity conversions feed a minimum gate:12,6,8,10 gives 6; after HBM rises,12,10,8,10 gives 8. The package becomes a powered networked server running an AI software stack."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the product",
+        "text": "Each fictional accelerator consumes 2 usable compute dies and 4 usable HBM stacks."
+      },
+      {
+        "title": "Convert the inputs",
+        "text": "24 dies→12 accelerators;24 stacks→6; packaging 8; boards 10, all per week."
+      },
+      {
+        "title": "Find the first limit",
+        "text": "The smallest compatible capacity is 6 complete accelerators per week."
+      },
+      {
+        "title": "Recompute after a change",
+        "text": "40 HBM stacks→10 accelerators; packaging 8 becomes the new limit. Other stages remain unchanged."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "More compute dies always produce proportionally more AI capacity.",
+        "correction": "The complete system still needs compatible memory, assembly, boards, facilities and software."
+      },
+      {
+        "claim": "HBM capacity and bandwidth measure the same thing.",
+        "correction": "Capacity measures how much data fits; bandwidth measures transfer rate."
+      },
+      {
+        "claim": "Peak FLOPS is the performance of the entire AI service.",
+        "correction": "Precision, memory movement, links, software and the actual workload determine achieved useful throughput."
+      }
+    ],
+    "industry": {
+      "title": "A procurement decision spans several industries",
+      "body": "Design, fabrication, memory, assembly, equipment, servers, networking, facilities and software teams contribute different capabilities. Their schedules and qualification evidence must line up."
+    },
+    "ai": {
+      "title": "An AI model is a workload for an integrated system",
+      "body": "Weights, activations and caches consume memory; kernels use numerical formats and links carry shared work. Model capability does not remove hardware, facility or supply constraints."
+    },
+    "takeaways": [
+      "A functioning accelerator combines distinct manufacturing, memory and packaging stages.",
+      "Convert input capacities into the same complete-product unit before identifying a bottleneck.",
+      "Compare workload-qualified service capacity and total cost, not a chip peak or roadmap alone."
+    ],
+    "glossary": [
+      {
+        "term": "Die",
+        "definition": "One piece of fabricated silicon containing a circuit, before or within packaging."
+      },
+      {
+        "term": "Yield",
+        "definition": "The share of manufactured units meeting specified acceptance criteria."
+      },
+      {
+        "term": "Advanced packaging",
+        "definition": "Connecting dies and memory into an assembly with dense electrical links."
+      },
+      {
+        "term": "HBM",
+        "definition": "Stacked high-bandwidth DRAM placed close to compute in suitable packages."
+      },
+      {
+        "term": "Interconnect",
+        "definition": "A link or network carrying data between components or systems."
+      },
+      {
+        "term": "Bottleneck",
+        "definition": "The limiting capacity or resource under the stated workload and assumptions."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 芯片产业链",
+    "dek": "计算芯片、存储、封装、网络与软件准备齐全，才有可用的 AI 计算服务。",
+    "scenario": "采购 AI 算力时，裸硅片不能直接回答问题。它还需要通过测试的封装、存储、板卡与服务器，供电散热、网络及兼容软件。下面的虚构生产例子，把不同原料和工序统一换算成“每周完整加速器数量”，再找瓶颈。",
+    "sections": [
+      {
+        "heading": "设计与制造，解决的是不同问题",
+        "paragraphs": [
+          "芯片设计方根据工作负载选择指令与执行结构、存储接口、数据通路和数值格式。电子设计工具帮助描述、仿真、验证和布局电路；物理设计要符合时序、功耗和制造规则，之后才能用掩模与工艺制造器件。设计逻辑错误和制造缺陷，需要不同的修复方式。",
+          "晶圆厂反复进行材料沉积、图形化、刻蚀及其他处理，形成晶体管和连线。光刻负责转移图形，是关键步骤之一，不是整座工厂。测试在组装前或组装过程中识别可用裸片。良率是达到明确验收条件的比例，不是晶圆上画了多少块图形。投入更多晶圆，不保证工作的完整系统同比增加。"
+        ]
+      },
+      {
+        "heading": "封装把计算与存储连成可用组件",
+        "paragraphs": [
+          "先进封装可通过高密度连接，把多块计算裸片和邻近的高带宽存储堆栈组合起来。HBM 堆叠 DRAM 裸片，采用宽接口；它是工作内存，不是持久保存数据的 SSD。容量决定能放多少，带宽限制搬运速度。正如第53课说明，算术峰值再高，也不能抵消所有等数据的时间。",
+          "封装内部、加速器之间、服务器之间，使用不同连接搬运不同数据。分布式训练或推理可能需要同步与传输，因此拓扑、延迟和拥堵都会影响结果。编译器、驱动、运行时、库与计算内核，负责把模型映射为硬件支持的操作。若程序使用的格式或内核不受支持，规格表写有很多 FLOPS 也不会自动让它变快。"
+        ]
+      },
+      {
+        "heading": "先把供给换算成相同的完整产品单位",
+        "paragraphs": [
+          "假设一台虚构加速器需要2块合格计算裸片、4个合格 HBM 堆栈。稳态一周内，24块计算裸片可供24/2=12台；24个 HBM 堆栈可供24/4=6台。封装测试每周能完成8台，板卡工序能完成10台。假设型号匹配、没有期初库存且没有其他损耗，完整产出受 min(12,6,8,10)=6台/周限制。",
+          "现在只把 HBM 供给增至每周40个堆栈，可供10台。新的上限为 min(12,10,8,10)=8台/周，瓶颈转为封装。增加某一种投入，只是移动了约束，并未消除全部限制。这些是验收后的虚构兼容产能，不是具名厂商实测、出货预测，也没有假装现实库存、良率与交付周期都如此简单。"
+        ]
+      },
+      {
+        "heading": "比较可用服务能力与完整运营成本",
+        "paragraphs": [
+          "服务器交付后仍需安装、供电转换、移走热量、联网、软件集成和维护。千瓦时能耗取决于千瓦功率与运行小时数；芯片每次运算能耗降低，不自动证明整个服务账单更低。利用率、空闲、通信、重试和答案质量要求，都会影响每项合格任务的成本。",
+          "比较硬件时，要说明数值精度、稀疏性假设、模型规模、上下文长度、批量与延迟目标，同时考虑容量、带宽、互连、软件支持和实际工作负载。一次性采购与集成，应和持续的电力、场地、运维分开计算。宣布组件、提供合格样品、批量出货和完成可用部署，是不同产业环节；来源日期与证据要说明是哪一种。"
+        ]
+      },
+      {
+        "heading": "当前 AI 平台，让依赖关系更明显",
+        "paragraphs": [
+          "TSMC 在2026年4月的技术公告中介绍了扩大先进封装、整合更多计算硅片与存储，也列出未来量产计划。NVIDIA 在2026年7月21日的架构报告中，把内存、互连、供电与散热放进同一个 AI 平台设计。这些第一方资料说明系统协同设计，不提供本课虚构产能，也不证明全部宣传改善。",
+          "判断 AI 采购或产业主张时，应问清楚：谁设计各组件，谁制造和验收，哪里完成封装测试，软件版本与设施是否就绪。短缺可以从晶圆移动到 HBM、封装、板卡或场地供电。不能从一家供应方的芯片峰值，直接推断可交付的服务总量。本课解释机制和依赖，不进行厂商排名，不引用实时价格或预测出货。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "从 AI 负载到完整加速器",
+      "nodes": [
+        {
+          "label": "设计与制造",
+          "detail": "架构、EDA、图形、晶圆与合格裸片"
+        },
+        {
+          "label": "存储与封装",
+          "detail": "虚构产品：2计算裸片+4个HBM堆栈"
+        },
+        {
+          "label": "统一产能单位",
+          "detail": "每周12/6/8/10台→上限6台"
+        },
+        {
+          "label": "增加HBM后",
+          "detail": "每周12/10/8/10台→封装限制8台"
+        },
+        {
+          "label": "可用服务",
+          "detail": "板卡、互连、供电散热、驱动与内核"
+        }
+      ],
+      "caption": "生产数字均为稳态假设下的虚构兼容产能；现实还受良率、库存、交付周期和设施限制，不推导具名厂商性能或出货结论。",
+      "alt": "设计与晶圆路径、HBM路径汇合到2计算裸片加4个HBM堆栈的封装。产能统一换算后，12、6、8、10的最小值为6；HBM增加后12、10、8、10的最小值为8。组件进入供电联网的服务器，再由AI软件栈执行任务。"
+    },
+    "walkthrough": [
+      {
+        "title": "定义产品",
+        "text": "每台虚构加速器使用2块合格计算裸片与4个合格HBM堆栈。"
+      },
+      {
+        "title": "换算供给",
+        "text": "每周24裸片供12台，24堆栈供6台，封装8台，板卡10台。"
+      },
+      {
+        "title": "找第一个上限",
+        "text": "兼容产能最小值为每周6台完整加速器。"
+      },
+      {
+        "title": "变化后重算",
+        "text": "40个HBM堆栈可供10台，封装每周8台成为新瓶颈；其他环节不变。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "计算裸片越多，AI能力就一定同比增加。",
+        "correction": "完整系统还需要兼容存储、封装、板卡、设施与软件。"
+      },
+      {
+        "claim": "HBM容量和带宽是同一指标。",
+        "correction": "容量衡量能放多少，带宽衡量传输速率。"
+      },
+      {
+        "claim": "峰值FLOPS就是整个AI服务性能。",
+        "correction": "精度、数据搬运、互连、软件和实际负载共同决定可用吞吐。"
+      }
+    ],
+    "industry": {
+      "title": "采购横跨多种产业分工",
+      "body": "设计、制造、存储、组装、设备、服务器、网络、设施与软件团队提供不同能力，时间表和验收证据需要配合。"
+    },
+    "ai": {
+      "title": "模型是集成系统上的工作负载",
+      "body": "权重、激活与缓存占用内存，内核使用具体数值格式，互连承担协作流量；模型能力不会消除硬件、设施和供给约束。"
+    },
+    "takeaways": [
+      "可用加速器由不同制造、存储与封装环节共同形成。",
+      "先把各项产能换成相同完整产品单位，再找瓶颈。",
+      "比较符合实际负载的服务能力与总成本，不只比较芯片峰值或路线图。"
+    ],
+    "glossary": [
+      {
+        "term": "裸片",
+        "definition": "一块制造出电路的硅片，可在封装前或封装内讨论。"
+      },
+      {
+        "term": "良率",
+        "definition": "制造单元中达到明确验收条件的比例。"
+      },
+      {
+        "term": "先进封装",
+        "definition": "用高密度电连接，把裸片与存储组合成组件的技术。"
+      },
+      {
+        "term": "HBM",
+        "definition": "在适当封装中靠近计算单元的堆叠高带宽DRAM。"
+      },
+      {
+        "term": "互连",
+        "definition": "在组件或系统间传输数据的连接与网络。"
+      },
+      {
+        "term": "瓶颈",
+        "definition": "在明确工作负载与假设下，限制整体的产能或资源。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "ASML — How microchips are made",
+      "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made",
+      "supports": "Layered wafer fabrication and lithography as part of a multi-step manufacturing process.",
+      "supports_zh": "核对分层晶圆制造，以及光刻在多步骤工艺中的作用。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "TSMC — 2026 North America Technology Symposium announcement",
+      "url": "https://pr.tsmc.com/english/news/3302",
+      "supports": "Advanced packaging integrates compute silicon and memory; separate current statements from future production plans. Page issued 2026-04-23, event/dateline 2026-04-22.",
+      "supports_zh": "核对先进封装整合计算硅片与存储，并区分当前声明和未来量产计划；页面发布日期为4月23日，活动/电头为4月22日。",
+      "checked": "2026-12-07",
+      "published_at": "2026-04-23"
+    },
+    {
+      "id": "s3",
+      "title": "Micron — High-bandwidth memory",
+      "url": "https://www.micron.com/products/memory/hbm",
+      "supports": "HBM wide interfaces, proximity, bandwidth/capacity roles; vendor energy/performance percentages are not adopted.",
+      "supports_zh": "核对HBM宽接口、邻近布局，以及带宽和容量的作用；不采用厂商能耗或性能百分比。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "NVIDIA — Inside Rubin GPU Architecture",
+      "url": "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/",
+      "supports": "First-party account connecting AI workloads, memory, interconnect, power and cooling; no advertised speedup or peak metric is used as a course result.",
+      "supports_zh": "核对AI负载、内存、互连、供电和散热协同的厂商架构说明；不把宣传加速或峰值当作本课结果。",
+      "checked": "2026-12-07",
+      "published_at": "2026-07-21"
+    }
+  ]
+}

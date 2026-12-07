@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-12-07
+
+- Complete the original 72-unit curriculum with lessons 61–72, in selectable English and Chinese, with 24 new built-in GPT teaching posters.
+- Follow concrete calculations and state traces through quantum-algorithm limits, vector search, chip supply, AI resource scheduling, global inference, release evidence, security governance, voice/spatial interfaces and technology/industry investigation.
+- Include dated primary-source records, next-review dates, original prompts, provenance, image inspection notes and release verification records. Preserve prior content and selected artwork.
+
 ## 0.5.0 — 2026-12-07
 
 - Added original-plan units 49–60: complexity/computability, interfaces/types/memory

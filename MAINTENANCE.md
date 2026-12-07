@@ -5,7 +5,7 @@ Dates use ISO 8601 calendar dates. Season 01 text sources were checked on
 The v0.3.1 depth revision rechecks seasons 01/02; each lesson's `revised_at` and
 source `checked` dates distinguish the content revision from the actual source checks.
 Per-lesson records retain their actual verification dates rather than inheriting
-a newer site-build date. The visual release is dated 2026-12-06.
+a newer site-build date. The original visual release is dated 2026-12-06; later releases retain their actual dates below and in the per-lesson records.
 
 - Foundations: season 01 review by 2027-06-02; seasons 02/03 by 2027-06-06,
   then every 6–12 months; fix known errors sooner.
@@ -37,3 +37,5 @@ signals supplement this stable account rather than replacing it with news.
 This release has CI on repository changes. It does not contain a scheduled news
 monitor or promise unattended factual updates. Independent technical and learner
 review remain open contribution opportunities.
+
+Season 06 (0.6.0) source checks: 2026-12-07. Dated current evidence is retained in `radar/2026-12-07-season6.json` with next review 2027-01-07. New durable explanations are due for foundation review by 2027-06-07, or earlier after a known error. Release review scope is recorded under `reviews/season-06-2026-12-07/`.

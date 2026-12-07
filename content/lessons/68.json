@@ -1,0 +1,351 @@
+{
+  "id": "68",
+  "unit_id": "T10-L5",
+  "slug": "security-governance-and-post-quantum-migration",
+  "track": "T10",
+  "level": "L5",
+  "prerequisites": [
+    "58"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "original_title_zh": "怎样读懂安全与治理主张",
+  "original_title_en": "Reading security and governance claims",
+  "poster_revision": "0.6.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "NIST — AI Risk Management Framework 1.0",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+      "supports": "Voluntary risk-management scope, governance and contextual evaluation; not a universal legal certification.",
+      "supports_zh": "核对自愿风险管理框架、治理与情境评估；不把它当作通用法律认证。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "NIST SP 800-226 — Evaluating Differential Privacy Guarantees",
+      "url": "https://csrc.nist.gov/pubs/sp/800/226/final",
+      "supports": "Differential-privacy guarantees, implementation hazards and the need to evaluate the actual privacy mechanism.",
+      "supports_zh": "核对差分隐私保证、实现风险和实际机制核验要求。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "NIST FIPS 203 — ML-KEM",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "supports": "Key encapsulation establishes shared secret material; symmetric encryption and authentication are distinct protocol functions.",
+      "supports_zh": "核对密钥封装用于建立共享秘密，与对称加密和身份认证的协议功能不同。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "NIST IR 8547 — Transition to PQC Standards, October 27, 2026",
+      "url": "https://www.nist.gov/publications/transition-post-quantum-cryptography-standards",
+      "supports": "Risk-prioritized transition of key-establishment and signature mechanisms, including distinct ML-KEM, ML-DSA and SLH-DSA standards; guidance scope and versions need tracking.",
+      "supports_zh": "核对密钥建立与签名机制的风险优先迁移，以及 ML-KEM、ML-DSA 和 SLH-DSA 标准各自的范围；同时跟踪指导版本。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "NIST — Cryptographic-security statement, December 3, 2026",
+      "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+      "supports": "Dated call to accelerate PQC migration, confidence in existing PQC standards and notice of a forthcoming revised timeline.",
+      "supports_zh": "核对加快 PQC 迁移、仍信任现有 PQC 标准，以及将修订时间表的日期声明。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s6",
+      "title": "European Commission — AI Act policy and implementation overview",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "supports": "A jurisdiction-specific legal implementation source; distinguish enacted provisions, guidance and changing application dates.",
+      "supports_zh": "核对特定司法辖区的法律实施资料，区分已通过条款、解释指导和变化中的适用日期。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s6-pqc-evidence"
+  ],
+  "en": {
+    "title": "Security governance and post-quantum migration",
+    "dek": "Turn a security claim into a scoped measurement, accountable decision and tested transition.",
+    "scenario": "A company connects a knowledge assistant to customer records and must also modernize cryptography. “Secure AI” or “quantum safe” on a slide does not identify the protected asset, the responsible owner or what was actually checked.",
+    "sections": [
+      {
+        "heading": "Measure a defined risk, not a reassuring label",
+        "paragraphs": [
+          "Start with assets, permitted users, attackers, failure consequences and trust boundaries. Ask whether the claim concerns unauthorized actions, information disclosure, availability or another property. A measured attack-success rate needs a threat model, test distribution, system version, tools and permissions. Severity matters: one successful export of sensitive data can outweigh many blocked harmless probes.",
+          "In a fictional closed test,100 legitimate requests produce 98 allowed results and 2 mistaken denials. Separately,50 attack probes produce 4 unauthorized successes and 46 denials. Mistaken denial is 2/100=2%; attack success is 4/50=8%. These denominators describe different populations. They do not estimate how often real users attack, prove low production risk or establish safety against an adaptive attacker. The probes and outcomes are teaching assumptions; no security test was executed."
+        ]
+      },
+      {
+        "heading": "Assign responsibility and track the status of rules",
+        "paragraphs": [
+          "A product owner defines intended use and accepts stated residual risk; engineers implement controls; evaluators examine evidence; operators detect incidents and maintain response paths. Data and legal responsibilities must also be assigned. Giving an assistant a policy paragraph does not delegate those obligations to the model. Record who can change permissions, approve release, handle a breach and stop an unsafe workflow.",
+          "A voluntary framework, technical standard, draft proposal, contract and binding law are different documents. NIST AI RMF 1.0 is voluntary; the European Commission’s AI Act material is jurisdiction-specific and has an implementation history. For an actual deployment, record entity, use case, territory, document version and applicable date, checking the authoritative text and updates. A checklist or a vendor’s compliance statement does not establish that every obligation applies or has been met."
+        ]
+      },
+      {
+        "heading": "Choose privacy mechanisms for the information path",
+        "paragraphs": [
+          "Minimize collected data, restrict access, protect transport and storage, and bound retention. Encryption prevents selected observers from reading ciphertext; it does not prevent an authorized service from seeing the plaintext it must process. Removing account names is not the same as anonymization: locations, face labels or linked records may identify people. Logs, retrieved context, indexes and backups need their own access and deletion policies.",
+          "Differential privacy can bound how much a released analysis depends on a person’s contribution under an explicit mechanism and privacy budget. Calibrated noise, contribution bounds and composition across repeated releases matter; it is not random editing of private messages. Stronger privacy constraints can reduce analytic utility. NIST SP 800-226 describes guarantees and implementation hazards. Evaluate the actual mechanism, data flow and adversary rather than assuming a named technique resolves consent, security and all privacy risks."
+        ]
+      },
+      {
+        "heading": "Separate post-quantum key establishment from signatures",
+        "paragraphs": [
+          "A sufficiently capable quantum computer threatens selected widely used public-key mechanisms based on factoring or discrete logarithms. Post-quantum cryptography runs on ordinary computers and is designed to resist known classical and quantum attacks; it is not quantum communication or a proof of eternal security. Long-lived sensitive ciphertext can be collected now for later analysis, so data lifetime and migration lead time affect priority even when the future attack date is uncertain.",
+          "ML-KEM, standardized in FIPS 203, helps parties establish shared secret material over a public channel. A protocol then derives keys for symmetric encryption; ML-KEM is not itself bulk message encryption or a signature. Signature standards such as ML-DSA and SLH-DSA address authenticity and integrity. The authenticated handshake, certificates, key lifecycle and implementation must fit together. “Supports PQC” for one component does not automatically protect every session or software update."
+        ]
+      },
+      {
+        "heading": "Migrate through inventory, compatibility and evidence",
+        "paragraphs": [
+          "Inventory cryptographic uses in TLS endpoints, certificates, code signing, libraries and stored data. Prioritize by sensitivity, retention, exposure and replacement difficulty. Select standardized, maintained implementations and check versions and errata. Test peer compatibility, handshake sizes, latency, failure modes and permitted fallback; stage deployment with observation and a recovery plan. Hybrid protocols require a defined construction, not an improvised mixture. A rollback that silently restores a forbidden weaker mode defeats the migration policy.",
+          "NIST’s October 27, 2026 transition report provides migration guidance; its December 3 statement calls for acceleration, remains confident in its PQC standards and says a revised deprecation timeline is forthcoming. Preserve that dated status rather than treating an older schedule as permanently current or one jurisdiction’s deadline as universal. This lesson does not certify a system, audit legal compliance or implement cryptography. Its purpose is to separate a standard’s claim, actual implementation evidence and the organization’s continuing responsibility."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "From a claim to a maintained security boundary",
+      "nodes": [
+        {
+          "label": "Scope",
+          "detail": "Assets, attackers, permissions and consequences"
+        },
+        {
+          "label": "Measurement",
+          "detail": "2/100 mistaken denials; 4/50 attack successes, separate denominators"
+        },
+        {
+          "label": "Privacy",
+          "detail": "Minimize, control access and evaluate the selected privacy mechanism"
+        },
+        {
+          "label": "Cryptography",
+          "detail": "ML-KEM shared secret; symmetric payload protection; separate signatures"
+        },
+        {
+          "label": "Migration",
+          "detail": "Inventory → prioritize → compatible implementation → staged verification → maintain"
+        }
+      ],
+      "caption": "The 100/50 probe counts are fictional. PQC uses classical computers; key establishment, encryption and signatures have different jobs. No test, certification or migration was executed.",
+      "alt": "The 100/50 probe counts are fictional. PQC uses classical computers; key establishment, encryption and signatures have different jobs. No test, certification or migration was executed."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the claim",
+        "text": "Name the asset, adversary, boundary and failure consequence."
+      },
+      {
+        "title": "Keep denominators separate",
+        "text": "Legitimate mistaken denials are 2/100; attack successes are 4/50."
+      },
+      {
+        "title": "Map cryptographic jobs",
+        "text": "KEM establishes secret material; symmetric encryption protects data; signatures authenticate."
+      },
+      {
+        "title": "Verify the transition",
+        "text": "Check inventory, peers, implementation, fallback policy and dated authoritative guidance."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A low attack-success percentage proves the system is safe.",
+        "correction": "The test population, severity, adaptive behavior and deployment scope still matter."
+      },
+      {
+        "claim": "ML-KEM is a replacement for every encryption and signature algorithm.",
+        "correction": "Key establishment, symmetric payload protection and signatures are distinct functions."
+      },
+      {
+        "claim": "Following a voluntary framework is the same as satisfying every law.",
+        "correction": "Applicability, jurisdiction, document status and evidence of implementation must be checked separately."
+      }
+    ],
+    "industry": {
+      "title": "Migration is an organizational system change",
+      "body": "Inventory, suppliers, peers, certificates, update channels and incident responsibilities determine whether a cryptographic improvement reaches actual users."
+    },
+    "ai": {
+      "title": "AI-assisted analysis does not own the risk",
+      "body": "An assistant can organize evidence and propose actions. Trusted controls and accountable people still decide permissions, acceptance and response."
+    },
+    "takeaways": [
+      "Attach threat model, population and consequence to every security metric.",
+      "Privacy mechanisms and governance documents each have a defined scope.",
+      "Separate cryptographic functions and verify the whole migration path."
+    ],
+    "glossary": [
+      {
+        "term": "Residual risk",
+        "definition": "Risk remaining after selected controls, to be evaluated and owned explicitly."
+      },
+      {
+        "term": "Differential privacy",
+        "definition": "A mathematical privacy framework concerning the effect of an individual contribution on a released result."
+      },
+      {
+        "term": "PQC",
+        "definition": "Classical-computer cryptographic methods designed to resist known quantum as well as classical attacks."
+      },
+      {
+        "term": "KEM",
+        "definition": "A key-encapsulation mechanism for establishing shared secret material."
+      },
+      {
+        "term": "Digital signature",
+        "definition": "A mechanism for checking an authenticated signer’s claim over data, distinct from encrypting it."
+      },
+      {
+        "term": "Crypto agility",
+        "definition": "The ability to change cryptographic mechanisms through controlled, compatible updates."
+      }
+    ]
+  },
+  "zh": {
+    "title": "安全治理与后量子密码迁移",
+    "dek": "把安全主张转成有范围的测量、明确责任和经过验证的迁移。",
+    "scenario": "公司让知识助手访问客户记录，同时需要升级密码系统。“AI安全”或“抗量子”几个字，并没有说明保护什么、谁负责，以及实际检查了什么。",
+    "sections": [
+      {
+        "heading": "测量明确风险，而不是令人安心的标签",
+        "paragraphs": [
+          "从资产、允许用户、攻击者、失败后果与信任边界开始，分清主张针对越权、信息外泄、可用性还是其他性质。攻击成功率需要威胁模型、测试分布、系统版本、工具与权限。严重性也重要：一次敏感资料外传，可能比大量无害探测被挡住更值得关注。",
+          "设封闭虚构测试中，100个正常请求有98个放行、2个误拒；另50个攻击探测有4次越权成功、46次拒绝。正常误拒率为2/100=2%，攻击成功率为4/50=8%，两个分母来自不同人群。它们不估计真实攻击频率，不证明生产风险很低，也不覆盖会适应防御的攻击者。这些只是教学假设，没有执行真实安全测试。"
+        ]
+      },
+      {
+        "heading": "明确责任，也跟踪规则是什么状态",
+        "paragraphs": [
+          "产品负责人定义用途并接受明确剩余风险，工程师实现控制，评估者核对证据，运营者发现事件并维护响应路径；数据和法律责任也要分配。把政策写进助手提示，不等于把义务交给模型。应记录谁能改权限、批准发布、处理泄露，以及停止不安全流程。",
+          "自愿框架、技术标准、草案、合同与有约束力法律是不同文件。NIST AI RMF 1.0 是自愿框架，欧盟委员会的 AI Act 资料则有特定辖区与实施历史。实际部署要记录主体、用途、地区、文档版本与适用日期，核对权威原文和更新；清单或厂商合规声明，不证明每项义务都适用或已经满足。"
+        ]
+      },
+      {
+        "heading": "按信息路径选择隐私机制",
+        "paragraphs": [
+          "减少收集，限制访问，保护传输与存储，并限定保留时间。加密可阻止部分观察者读密文，却不阻止获准服务看见它必须处理的明文。去掉账号姓名也不等于匿名，地点、面孔标签或关联记录仍可能识别人。日志、检索上下文、索引与备份都需自己的访问和删除政策。",
+          "差分隐私在明确机制和隐私预算下，约束发布分析受到个人数据贡献的影响；校准噪声、限制单人贡献与多次发布的组合都重要，不是随意改写私人消息。更强隐私约束可能降低统计效用。NIST SP 800-226 说明保证与实现风险，应核对实际机制、数据流和对手，不能认为一个技术名称解决了同意、安全和全部隐私风险。"
+        ]
+      },
+      {
+        "heading": "区分后量子密钥建立与签名",
+        "paragraphs": [
+          "足够强的量子计算机会威胁部分基于分解或离散对数的常见公钥机制。后量子密码在普通计算机上运行，目标是抵抗已知经典与量子攻击，不是量子通信，也不证明永远安全。长期敏感密文可能现在收集、以后分析，因此即使未来攻击日期不确定，数据保密寿命和迁移耗时仍影响优先级。",
+          "FIPS 203 的 ML-KEM 帮助双方通过公开信道建立共享秘密，协议再派生密钥用于对称加密；ML-KEM 不是直接加密全部消息，也不是签名。ML-DSA、SLH-DSA 等签名标准处理真实性与完整性。带认证的握手、证书、密钥生命周期与实现需要组合正确；一个组件写着“支持 PQC”，不表示每次会话或每个软件更新都已受保护。"
+        ]
+      },
+      {
+        "heading": "通过清点、兼容与证据完成迁移",
+        "paragraphs": [
+          "清点 TLS 端点、证书、代码签名、库与存储数据的密码用途，按敏感性、保留期、暴露和替换难度排序。选择标准化且持续维护的实现，检查版本与勘误；测试对端兼容、握手大小、延迟、失败方式和允许回退，分批发布并准备观测和恢复。混合协议需要已定义构造，不能自行拼装；回退若悄悄恢复政策禁止的弱模式，就破坏迁移目标。",
+          "NIST 在2026年10月27日发布迁移指导，12月3日声明要求加快迁移、仍信任其 PQC 标准，并表示将修订弃用时间表。应保留这个日期状态，不把旧日程永远当最新，也不把某辖区期限当全球要求。本课不认证系统、不审计法律合规，也没有实现密码算法；重点是区分标准主张、实际实现证据与组织持续责任。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "从主张走向持续维护的安全边界",
+      "nodes": [
+        {
+          "label": "范围",
+          "detail": "资产、攻击者、权限与后果"
+        },
+        {
+          "label": "测量",
+          "detail": "正常误拒2/100；攻击成功4/50，分母不同"
+        },
+        {
+          "label": "隐私",
+          "detail": "减少收集、限制访问，核验所选隐私机制"
+        },
+        {
+          "label": "密码功能",
+          "detail": "ML-KEM 建立秘密；对称加密保护内容；签名单独认证"
+        },
+        {
+          "label": "迁移",
+          "detail": "清点→排序→兼容实现→分批核验→持续维护"
+        }
+      ],
+      "caption": "100/50个探测是虚构数据。后量子密码运行在经典计算机上；密钥建立、加密和签名各司其职，没有执行测试、认证或迁移。",
+      "alt": "100/50个探测是虚构数据。后量子密码运行在经典计算机上；密钥建立、加密和签名各司其职，没有执行测试、认证或迁移。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确主张",
+        "text": "写资产、对手、边界和失败后果。"
+      },
+      {
+        "title": "分开分母",
+        "text": "正常误拒2/100，攻击成功4/50。"
+      },
+      {
+        "title": "对应密码功能",
+        "text": "KEM建立秘密，对称加密保护内容，签名认证。"
+      },
+      {
+        "title": "核验迁移",
+        "text": "检查清单、对端、实现、回退政策和日期明确的权威指导。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "攻击成功率低，就证明系统安全。",
+        "correction": "仍需测试分布、严重性、适应行为与部署边界。"
+      },
+      {
+        "claim": "ML-KEM 可以代替所有加密和签名算法。",
+        "correction": "密钥建立、内容对称加密与签名是不同功能。"
+      },
+      {
+        "claim": "遵循自愿框架，就满足全部法律。",
+        "correction": "适用性、辖区、文件状态和实现证据要分别检查。"
+      }
+    ],
+    "industry": {
+      "title": "密码迁移也是组织系统改造",
+      "body": "资产、供应商、对端、证书、更新通道与响应责任，共同决定改进能否真正到达用户。"
+    },
+    "ai": {
+      "title": "AI辅助分析不承担风险所有权",
+      "body": "助手可组织证据并提出动作；可信控制与负责人仍决定权限、接受和响应。"
+    },
+    "takeaways": [
+      "每个安全指标都附威胁模型、测试人群和后果。",
+      "隐私机制与治理文件各有适用范围。",
+      "区分密码功能，核验整条迁移路径。"
+    ],
+    "glossary": [
+      {
+        "term": "剩余风险",
+        "definition": "实施控制后仍然存在、需要明确评估和负责的风险。"
+      },
+      {
+        "term": "差分隐私",
+        "definition": "从数学上刻画个人数据贡献对发布结果影响的隐私框架。"
+      },
+      {
+        "term": "PQC",
+        "definition": "在经典计算机上运行，旨在抵抗已知量子及经典攻击的密码方法。"
+      },
+      {
+        "term": "KEM",
+        "definition": "用于建立共享秘密的密钥封装机制。"
+      },
+      {
+        "term": "数字签名",
+        "definition": "核验签发者对数据的认证主张，与加密内容不同。"
+      },
+      {
+        "term": "密码敏捷性",
+        "definition": "通过受控、兼容更新改变密码机制的能力。"
+      }
+    ]
+  }
+}

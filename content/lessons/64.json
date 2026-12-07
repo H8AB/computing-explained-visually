@@ -1,0 +1,345 @@
+{
+  "id": "64",
+  "unit_id": "T05-L5",
+  "slug": "ai-workload-scheduling-and-gpu-memory",
+  "track": "T05",
+  "level": "L5",
+  "prerequisites": [
+    "54"
+  ],
+  "original_title_zh": "AI 任务如何改变系统需求",
+  "original_title_en": "How AI workloads change system requirements",
+  "current_context_ids": [
+    "s6-ai-runtime"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.6.0",
+  "en": {
+    "title": "Scheduling AI workloads and GPU memory",
+    "dek": "A scheduler must fit changing state into limited memory, move it deliberately and recover the right work after failure.",
+    "scenario": "A shared assistant service tokenizes requests on CPUs, computes model operations on accelerators and may run generated tool code in separate workers. A long prompt, a new request or a training job can change memory demand while the service is running. Scheduling “one more task” is therefore a resource and isolation decision, not just choosing the next queue entry.",
+    "sections": [
+      {
+        "heading": "Match stages to resources and admission rules",
+        "paragraphs": [
+          "CPU preprocessing, GPU matrix operations, network transfers and disk reads have different resource needs. A scheduler tracks readiness, dependencies, device compatibility and available memory before assigning work. Reserving a logical GPU resource does not itself measure free device memory or prevent a program from allocating more than expected. Observe real allocations and enforce the relevant resource boundaries.",
+          "LLM serving has a prefill stage that processes the prompt and a decode stage that generates successive tokens. Their compute and memory-access patterns differ, and each request’s key/value cache grows with context. Batching can improve aggregate throughput, while waiting to fill a batch can harm latency. Preempting a request can free cache but require recomputation or transfer later; priority policies also need protection against indefinite starvation."
+        ]
+      },
+      {
+        "heading": "Build a memory ledger before admitting another request",
+        "paragraphs": [
+          "Assume a fictional GPU has 24 GiB, weights use 12 GiB, and a fixed workspace uses 4 GiB. Each active request is assumed to need exactly 2 GiB of KV cache. Three requests use 12+4+3×2=22 GiB; four use 24 GiB; five require 26 GiB. Thus four is only the zero-margin accounting ceiling, not a safe deployment configuration. GiB means 2^30 bytes, and every quantity here uses that same unit.",
+          "If this toy policy reserves 2 GiB of headroom, its modeled admission budget is 22 GiB and it admits at most three such requests. Real context lengths, temporary buffers, allocator fragmentation, graph capture, drivers and other processes can change demand; even that choice needs measurement. When the fifth request arrives, queue or reject it under a defined policy, or change a resource strategy. Do not silently assume that a model’s weight size describes all its runtime memory."
+        ]
+      },
+      {
+        "heading": "Offloading and recomputation trade capacity for other work",
+        "paragraphs": [
+          "Offloading places selected tensors or cached state in CPU memory or storage, then brings them back when needed. It can make a workload fit, but bandwidth, access latency and overlap determine whether it helps. Moving 4 GiB over an assumed sustained 8 GiB/s path takes 4/8=0.5 seconds for transfer alone in one direction. This excludes setup, contention, additional copies and any return transfer; it is not a measured device rate.",
+          "Activation checkpointing is another tradeoff: during training, retain fewer intermediate activations and recompute them during backward evaluation. It saves memory by spending additional computation. It is different from a durable recovery checkpoint. Model sharding, quantization, shorter contexts and smaller batches change other costs or quality assumptions; none creates free unlimited memory. Select a strategy against the actual workload and latency objective."
+        ]
+      },
+      {
+        "heading": "A restart needs a consistent recovery state",
+        "paragraphs": [
+          "For training, a useful recovery checkpoint may include model parameters, optimizer state, completed-step number, random-generator state and data-iterator progress, plus configuration and versions. The exact requirements depend on the training system. Saving only weights can support inference but need not resume the same training trajectory. Coordinate distributed workers and validate a completed durable snapshot before treating it as recoverable.",
+          "In a toy trace, checkpoint 100 represents completed step 100. The process completes 101 and 102 in memory, then fails before another durable checkpoint. Loading checkpoint 100 resumes the next work at 101, repeating the unsaved steps. A corrupt or partially written checkpoint should not replace a last known valid one. In serving, a lost KV cache may be recomputed from retained input; that is not a guarantee of preserving a user’s complete conversation or exactly-once external actions."
+        ]
+      },
+      {
+        "heading": "Runtime evolution and sandboxing need separate checks",
+        "paragraphs": [
+          "The PyTorch Foundation’s December 4, 2026 update describes tiered KV offloading, checkpoint-loading changes, broader accelerator support and experimental sandbox scheduling in its ecosystem. These are maintainer reports, not a universal speedup or compatibility guarantee. Pin runtime, driver, kernel and model versions, then measure memory and tail latency with representative workloads after changes; an old default or a result from another accelerator may not transfer.",
+          "A scheduler’s memory decision is also separate from a tool worker’s authority. Restrict filesystem mounts, network destinations, credentials, time and resource use outside generated code. A sandbox such as gVisor mediates system calls through an application kernel; its compatibility and threat model still matter, and accelerator/driver access requires its own assessment. A sandbox does not make a model answer true, and a successful allocation does not grant permission to read data. This lesson performs no GPU, container or AI-model benchmark."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Admission, data movement and recovery are different controls",
+      "nodes": [
+        {
+          "label": "Pipeline",
+          "detail": "CPU preparation → GPU prefill/decode → response"
+        },
+        {
+          "label": "Memory ledger",
+          "detail": "24 GiB: weights 12 + workspace 4 +2 per request"
+        },
+        {
+          "label": "Toy admission",
+          "detail": "3 requests=22 GiB;4=24 with no margin;5=26 too large"
+        },
+        {
+          "label": "Movement",
+          "detail": "4 GiB /8 GiB/s=0.5 s, one-way transfer-only estimate"
+        },
+        {
+          "label": "Recovery and authority",
+          "detail": "Saved step 100 → restart 101; tools use a separate sandbox policy"
+        }
+      ],
+      "caption": "All resource sizes and transfer rates are synthetic. Four requests consume the entire modeled GPU with no headroom; the example does not prescribe a real serving configuration. Activation recomputation and durable recovery checkpoints are distinct.",
+      "alt": "CPU and GPU work passes through an admission gate backed by a 24 GiB ledger. A two-GiB headroom policy admits three requests. Arrows move selected state between GPU, CPU and storage, with transfer costs. A saved-step timeline restarts at 101 after failure, while a separate tool-worker boundary restricts data and network access."
+    },
+    "walkthrough": [
+      {
+        "title": "Count the state",
+        "text": "Weights 12 GiB + workspace 4 GiB + three caches of 2 GiB =22 GiB."
+      },
+      {
+        "title": "Keep headroom",
+        "text": "The toy policy reserves 2 GiB; four requests would leave no margin and five exceed 24 GiB."
+      },
+      {
+        "title": "Account for movement",
+        "text": "4 GiB divided by an assumed 8 GiB/s is 0.5 seconds one-way, before other costs."
+      },
+      {
+        "title": "Recover from the last valid checkpoint",
+        "text": "After unsaved steps 101/102 fail, restore completed step 100 and resume 101; external actions need their own idempotency/recovery rules."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "If model weights fit, the whole service fits.",
+        "correction": "Workspace, activations, KV caches, communication and runtime overhead also consume memory."
+      },
+      {
+        "claim": "Offloading makes extra memory free.",
+        "correction": "It moves storage pressure and adds transfer, latency and coordination costs."
+      },
+      {
+        "claim": "Activation checkpointing is a backup for a crash.",
+        "correction": "It normally means recomputing intermediates to save training memory; recovery needs a durable consistent checkpoint."
+      }
+    ],
+    "industry": {
+      "title": "Schedulers coordinate a heterogeneous service",
+      "body": "Training, interactive inference and generated tool jobs can share infrastructure while needing different latency, memory and trust boundaries. Operators need observable admission and recovery policies."
+    },
+    "ai": {
+      "title": "Longer agent tasks retain more state",
+      "body": "Prompts, intermediate tokens, tool results and resumable work change resource demand over time. Plan which state to keep, recompute, move or durably save, and which actions a worker is authorized to take."
+    },
+    "takeaways": [
+      "Account for changing runtime state and leave measured headroom before admitting work.",
+      "Offloading and recomputation trade memory for transfer or computation; they do not remove cost.",
+      "A durable restart state and a sandbox permission boundary solve different problems."
+    ],
+    "glossary": [
+      {
+        "term": "Admission control",
+        "definition": "Deciding whether a new task may start under resource and service constraints."
+      },
+      {
+        "term": "KV cache",
+        "definition": "Stored attention keys and values reused when generating additional tokens."
+      },
+      {
+        "term": "Offloading",
+        "definition": "Moving selected state to another memory/storage tier and transferring it as needed."
+      },
+      {
+        "term": "Activation checkpointing",
+        "definition": "Saving fewer training intermediates and recomputing them later."
+      },
+      {
+        "term": "Recovery checkpoint",
+        "definition": "A durable consistent snapshot of the state needed to resume defined work."
+      },
+      {
+        "term": "Sandbox",
+        "definition": "An enforced execution boundary with a stated isolation mechanism, permissions and limitations."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI 任务调度与显存管理",
+    "dek": "调度器需要容纳变化中的状态，安排数据移动，并在失败后恢复正确的工作。",
+    "scenario": "一个共享助手服务在 CPU 上处理输入，在加速器上计算模型，还可能在独立工作进程中执行生成的工具代码。长提示词、新请求和训练任务，都可能在运行中改变内存需求。因此“再启动一个任务”涉及资源与隔离，不能只看队列里谁排在前面。",
+    "sections": [
+      {
+        "heading": "按阶段安排资源，并明确准入条件",
+        "paragraphs": [
+          "CPU 预处理、GPU 矩阵运算、网络传输和磁盘读取，需要不同资源。调度器分配工作前，要跟踪是否就绪、依赖关系、设备兼容和可用内存。预留一个逻辑 GPU 资源，不等于测到了空闲显存，也不会自动阻止程序超额分配；仍需观察实际分配并执行相应资源边界。",
+          "大语言模型服务分为预填充与解码：前者处理提示词，后者逐步生成后续词元，两者计算和访存特点不同；每个请求的键值缓存还会随上下文增长。批处理可能提高整体吞吐，等待凑批却可能增加延迟。抢占请求可释放缓存，但之后可能要重算或搬回；优先级策略也应避免其他任务无限饥饿。"
+        ]
+      },
+      {
+        "heading": "接收新请求前，先建立显存账本",
+        "paragraphs": [
+          "假设一块虚构 GPU 有24 GiB显存，权重占12 GiB，固定工作区占4 GiB，每个活动请求的 KV 缓存恰好占2 GiB。三个请求需12+4+3×2=22 GiB，四个需24 GiB，五个需26 GiB。因此四个只是零余量的账面上限，不能当作安全部署配置。GiB 表示2^30字节，本例全部数值使用同一单位。",
+          "若教学策略预留2 GiB余量，准入预算就是22 GiB，最多同时启动三个这样的请求。真实上下文长度、临时缓冲、内存碎片、图捕获、驱动和其他进程，都可能改变需求；即使选三个，也需要实际测量。第五个请求到来时，应按明确策略排队、拒绝或调整资源方案；不能把模型权重大小默认为全部运行内存。"
+        ]
+      },
+      {
+        "heading": "卸载和重算，用其他代价换容量",
+        "paragraphs": [
+          "卸载把部分张量或缓存放到 CPU 内存、存储，再按需搬回。它可能让任务装得下，但带宽、访问延迟和能否与计算重叠，决定是否划算。假设持续有效速率为8 GiB/秒，单程搬4 GiB，仅传输估算为4/8=0.5秒。这里不含准备、争用、额外复制和返程，也不是实测设备速率。",
+          "激活检查点是另一种取舍：训练时少保存部分中间激活，在反向计算需要时重新计算，以更多运算换更少内存。它不同于用于故障恢复的持久检查点。模型分片、量化、缩短上下文和减小批量，也会改变通信、质量或其他成本；都不能创造免费无限内存。应对照实际负载与延迟目标选择。"
+        ]
+      },
+      {
+        "heading": "重启需要一致的恢复状态",
+        "paragraphs": [
+          "训练恢复检查点可能需要模型参数、优化器状态、已完成步数、随机数状态、数据迭代位置，以及配置和版本；具体内容取决于训练系统。只存权重可能足以做推理，却未必恢复同一训练轨迹。分布式工作进程需要协调快照，并在检查点完整持久保存后，才能把它视为可恢复状态。",
+          "一个教学轨迹是：检查点100表示第100步已完成。之后内存中完成101、102步，但新检查点尚未持久保存，进程就失败。恢复检查点100后，从101步继续，重复尚未保存的工作。损坏或只写一部分的检查点不应替换最后一份有效版本。推理服务丢失 KV 缓存时，也许能根据保留的输入重算，但这不保证完整对话或外部动作恰好执行一次。"
+        ]
+      },
+      {
+        "heading": "运行时演进与沙箱，需要分别核对",
+        "paragraphs": [
+          "PyTorch 基金会在2026年12月4日的更新中介绍了分层 KV 卸载、检查点加载、更多加速器支持，以及生态中的实验性沙箱调度。这是维护者报告，不是普遍加速或兼容性保证。固定运行时、驱动、计算内核和模型版本，升级后用有代表性的负载重新测显存和长尾延迟；旧默认值或另一种硬件结果，未必能直接沿用。",
+          "调度器判断内存是否够用，与工具进程被允许做什么，也是两回事。应在生成代码之外限制文件挂载、网络去向、凭据、时间和资源。gVisor 等沙箱通过应用内核中介系统调用，仍需考虑兼容性与威胁模型，加速器和驱动访问也要单独评估。沙箱不会让模型答案变真，分配成功也不会授予读取数据的权限。本课没有运行 GPU、容器或 AI 模型性能测评。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "准入、数据移动与恢复，是不同控制",
+      "nodes": [
+        {
+          "label": "任务流水线",
+          "detail": "CPU准备→GPU预填充/解码→响应"
+        },
+        {
+          "label": "显存账本",
+          "detail": "24 GiB：权重12+工作区4+每请求2"
+        },
+        {
+          "label": "教学准入",
+          "detail": "3请求22；4请求24无余量；5请求26超限"
+        },
+        {
+          "label": "数据移动",
+          "detail": "4 GiB / 每秒8 GiB=0.5秒，仅单程传输"
+        },
+        {
+          "label": "恢复与权限",
+          "detail": "保存已完成100步→从101继续；工具另有沙箱权限"
+        }
+      ],
+      "caption": "容量和速率全部虚构。四请求吃满账面显存，没有余量，本例不提供真实部署配置。激活重算与持久恢复检查点含义不同。",
+      "alt": "CPU和GPU任务先过准入门。24 GiB显存账本按2 GiB余量策略容纳三个请求；选定状态在GPU、CPU与存储间移动并产生传输代价。保存步数时间线在失败后从101继续；独立工具边界限制资料和网络访问。"
+    },
+    "walkthrough": [
+      {
+        "title": "统计状态",
+        "text": "权重12 GiB+工作区4 GiB+三个2 GiB缓存=22 GiB。"
+      },
+      {
+        "title": "保留余量",
+        "text": "教学策略预留2 GiB，四请求没有余量，五请求超过24 GiB。"
+      },
+      {
+        "title": "计算移动代价",
+        "text": "4 GiB除以假定8 GiB/秒，得单程0.5秒，尚未计其他成本。"
+      },
+      {
+        "title": "恢复最后有效检查点",
+        "text": "101、102步未保存便失败，恢复已完成100步后，从101继续；外部动作另需幂等与恢复规则。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "模型权重装得下，整个服务就装得下。",
+        "correction": "工作区、激活、KV缓存、通信与运行时也占内存。"
+      },
+      {
+        "claim": "卸载会带来免费内存。",
+        "correction": "它转移存储压力，也增加传输、延迟与协调成本。"
+      },
+      {
+        "claim": "激活检查点就是崩溃后的备份。",
+        "correction": "它通常指少存中间激活并重算；故障恢复另需一致的持久检查点。"
+      }
+    ],
+    "industry": {
+      "title": "调度器协调异构服务",
+      "body": "训练、交互推理和生成工具任务可能共用基础设施，但延迟、内存与信任边界不同；运营需要可观察的准入和恢复策略。"
+    },
+    "ai": {
+      "title": "长任务会保留更多状态",
+      "body": "提示词、中间词元、工具结果和可恢复工作，都让资源需求随时间改变。需要规划哪些状态保留、重算、移动或持久保存，也要明确进程获准执行的动作。"
+    },
+    "takeaways": [
+      "准入前计算变化中的运行状态，并保留经过测量的余量。",
+      "卸载和重算，用传输或计算换内存，不会消除代价。",
+      "持久恢复状态与沙箱权限边界，解决不同问题。"
+    ],
+    "glossary": [
+      {
+        "term": "准入控制",
+        "definition": "依据资源与服务约束，决定新任务是否可以开始。"
+      },
+      {
+        "term": "KV缓存",
+        "definition": "保存注意力键和值，生成后续词元时复用。"
+      },
+      {
+        "term": "卸载",
+        "definition": "把选定状态放到其他内存或存储层，并按需传输。"
+      },
+      {
+        "term": "激活检查点",
+        "definition": "少保存训练中间结果，稍后重新计算。"
+      },
+      {
+        "term": "恢复检查点",
+        "definition": "持久且一致地保存继续完成明确工作所需的状态。"
+      },
+      {
+        "term": "沙箱",
+        "definition": "由明确隔离机制、权限和限制构成的强制执行边界。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "vLLM — Optimization and Tuning",
+      "url": "https://docs.vllm.ai/en/latest/configuration/optimization/",
+      "supports": "Memory accounting, preemption/recomputation, batching and prefill/decode tradeoffs; no current default is treated as universal.",
+      "supports_zh": "核对内存统计、抢占重算、批处理及预填充/解码取舍；不把当前默认值当作通用设置。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "PyTorch — Saving and Loading Models",
+      "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+      "supports": "General training checkpoints include more than model weights, notably optimizer and progress state.",
+      "supports_zh": "核对一般训练恢复检查点除了权重，还需优化器及进度等状态。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "PyTorch — torch.utils.checkpoint",
+      "url": "https://docs.pytorch.org/docs/2.15/checkpoint.html",
+      "supports": "Activation checkpointing trades recomputation for training-memory savings; it is not durable crash recovery.",
+      "supports_zh": "核对激活检查点用重算换训练内存，与持久崩溃恢复不同。",
+      "checked": "2026-12-07",
+      "source_version": "2.15 documentation"
+    },
+    {
+      "id": "s4",
+      "title": "PyTorch Foundation — Quarterly Progress Across Projects",
+      "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+      "supports": "Dated maintainer account of tiered KV offloading, checkpoint loading, hardware coverage and experimental sandbox scheduling; no throughput headline is adopted.",
+      "supports_zh": "核对分层KV卸载、检查点加载、硬件支持与实验性沙箱调度的当代维护者报告；不采用吞吐宣传数字。",
+      "checked": "2026-12-07",
+      "published_at": "2026-12-04"
+    },
+    {
+      "id": "s5",
+      "title": "gVisor — What is gVisor?",
+      "url": "https://gvisor.dev/docs/",
+      "supports": "Application-kernel isolation, system-call mediation, compatibility and overhead boundaries; not complete security or GPU support by assumption.",
+      "supports_zh": "核对应用内核隔离、系统调用中介、兼容性与开销边界；不假定完全安全或自动支持GPU。",
+      "checked": "2026-12-07"
+    }
+  ]
+}

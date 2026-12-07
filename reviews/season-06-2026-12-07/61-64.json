@@ -1,0 +1,442 @@
+{
+  "review_id": "season-06-2026-12-07",
+  "actual_lesson_ids": [
+    "61",
+    "62",
+    "63",
+    "64"
+  ],
+  "status": "frozen",
+  "scope": "Four bilingual lessons, eight selected built-in GPT PNGs, exact prompts and targeted correction histories. Only staging files changed; owner handles repository integration and publication.",
+  "lessons": [
+    {
+      "lesson_id": "61",
+      "unit_id": "T01-L5",
+      "status": "frozen",
+      "display_title": {
+        "en": "Computational limits and quantum computing",
+        "zh": "计算极限与量子计算"
+      },
+      "original_title_zh": "怎样判断“突破了计算极限”",
+      "prerequisites": [
+        "49"
+      ],
+      "related_radar_ids": [
+        "s6-quantum-claims"
+      ],
+      "original_unit_coverage": "Original plan unit, prerequisites and scope retained; direct display topic titles use original writing and visual sequencing.",
+      "mechanisms_and_worked_trace": [
+        "Exactly16 basis states and one marked target; oracle phase flip and mean reflection precede measuring one candidate.",
+        "Initial amplitude1/4, post-flip target−1/4, mean7/32, reflected target11/16 and others3/16, target probability121/256≈47.27%.",
+        "Iteration probabilities6.25/47.27/90.84/96.13%; three iterations count three phase-oracle queries, not all gates or end-to-end time; success is not certainty.",
+        "P=NP is unresolved; theorem/experiment/roadmap distinctions, coherent oracle implementation and classical baseline retained.",
+        "EN single-qubit sphere explicitly labeled as a symbol only; real-amplitude qualifier applies to this example; full-run costs avoid charging data preparation/readout per query. ZH oracle wording and reflection-card shorthand corrected."
+      ],
+      "assumptions_and_tradeoffs": [
+        "Ideal single-target Grover calculation, coherent predicate oracle, no hardware noise; full costs are outside the query count.",
+        "No universal quantum solver is inferred from factoring, a selected experiment or the ideal search; NP/P and halting statuses are distinct.",
+        "IBM is a provider report, not this course’s independent reproduction."
+      ],
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "IBM Quantum Learning — Description of Grover’s algorithm",
+          "url": "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description",
+          "supports": "Phase query gates, coherent oracle construction and the amplitude-amplification mechanism.",
+          "supports_zh": "核对相位查询、相干oracle的实现要求与振幅放大机制。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "Microsoft Azure Quantum — Theory of Grover’s search algorithm",
+          "url": "https://learn.microsoft.com/en-us/azure/quantum/concepts-grovers",
+          "supports": "Success probability after r iterations, marked-state assumptions and quadratic query improvement.",
+          "supports_zh": "核对迭代后的成功概率、目标态数量假设及平方查询加速。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "Peter Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms",
+          "url": "https://arxiv.org/abs/quant-ph/9508027",
+          "supports": "Polynomial quantum algorithms for these specific structured problems; not a solver for all problems.",
+          "supports_zh": "核对特定结构问题的多项式量子算法，不将其扩大为所有问题的求解器。",
+          "checked": "2026-12-07",
+          "published_at": "1996-01-25"
+        },
+        {
+          "id": "s4",
+          "title": "Clay Mathematics Institute — P vs NP",
+          "url": "https://www.claymath.org/millennium/p-vs-np/",
+          "supports": "The public P versus NP question remains listed as unsolved on the verification date.",
+          "supports_zh": "核对检查日公开的 P 与 NP 问题仍列为未解决。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s5",
+          "title": "IBM Quantum — The year of advantage—and what comes next",
+          "url": "https://www.ibm.com/quantum/blog/qdc-2026",
+          "supports": "Dated provider account of task-specific demonstrations, verification and roadmap goals; no hardware metric or general advantage claim is adopted.",
+          "supports_zh": "核对提供方对特定任务演示、验证和路线图目标的报告；不采用硬件性能数字或普遍优势结论。",
+          "checked": "2026-12-07",
+          "published_at": "2026-11-11"
+        },
+        {
+          "id": "s6",
+          "title": "Scott Aaronson — Quantum Computing lecture",
+          "url": "https://www.scottaaronson.com/democritus/lec10.html",
+          "supports": "Quantum computation, interference and the distinction between factoring, black-box search and the unresolved NP-complete question; used for conceptual scope, not a new experimental claim.",
+          "supports_zh": "核对量子计算、干涉，以及因数分解、黑盒搜索与NP完全问题的不同范围；用于概念边界，不作为新实验结论。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/61.png",
+          "prompt_path": "visual-assets/prompts/61-en.txt",
+          "sha256": "708cd08b3859857ca1a16de71e3e7c33ac93131e1f6d23e7752b342d90bf5f53",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. Exactly16 basis states and one marked target; oracle phase flip and mean reflection precede measuring one candidate. Initial amplitude1/4, post-flip target−1/4, mean7/32, reflected target11/16 and others3/16, target probability121/256≈47.27%. Iteration probabilities6.25/47.27/90.84/96.13%; three iterations count three phase-oracle queries, not all gates or end-to-end time; success is not certainty. P=NP is unresolved; theorem/experiment/roadmap distinctions, coherent oracle implementation and classical baseline retained. EN single-qubit sphere explicitly labeled as a symbol only; real-amplitude qualifier applies to this example; full-run costs avoid charging data preparation/readout per query. ZH oracle wording and reflection-card shorthand corrected. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/61-en-correction.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/61.png",
+          "prompt_path": "visual-assets/prompts/61-zh.txt",
+          "sha256": "c08cd6adee6dd1807bd2c13b488eab6d46a921a5569fce9ae2e75627802098bf",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. Exactly16 basis states and one marked target; oracle phase flip and mean reflection precede measuring one candidate. Initial amplitude1/4, post-flip target−1/4, mean7/32, reflected target11/16 and others3/16, target probability121/256≈47.27%. Iteration probabilities6.25/47.27/90.84/96.13%; three iterations count three phase-oracle queries, not all gates or end-to-end time; success is not certainty. P=NP is unresolved; theorem/experiment/roadmap distinctions, coherent oracle implementation and classical baseline retained. EN single-qubit sphere explicitly labeled as a symbol only; real-amplitude qualifier applies to this example; full-run costs avoid charging data preparation/readout per query. ZH oracle wording and reflection-card shorthand corrected. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/61-zh-correction.txt"
+          ]
+        }
+      },
+      "language_review": "All user-facing EN/ZH fields read: title, dek, scenario, ten main paragraphs, diagram labels/alt/caption, walkthrough, misconceptions, industry/AI notes, takeaways, glossary and source explanations. EN number/unit spacing and v1.16.1 notation checked; no exercises.",
+      "content_size": {
+        "en_main_words": 628,
+        "zh_main_characters": 1381
+      },
+      "limits": "AI-assisted source/editorial/visual review, with original arithmetic checks; no external AI model, embedding/vector library, quantum hardware, GPU or container benchmark, and no independent expert or learner study.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "lesson_id": "62",
+      "unit_id": "T03-L5",
+      "status": "frozen",
+      "display_title": {
+        "en": "Vector search and approximate nearest neighbors",
+        "zh": "向量检索与近似最近邻"
+      },
+      "original_title_zh": "AI 检索为什么也需要算法",
+      "prerequisites": [
+        "52"
+      ],
+      "related_radar_ids": [
+        "s6-vector-index"
+      ],
+      "original_unit_coverage": "Original plan unit, prerequisites and scope retained; direct display topic titles use original writing and visual sequencing.",
+      "mechanisms_and_worked_trace": [
+        "All vectors nonzero/unit length: q/A=(1,0), B=(.8,.6), C=(.6,.8), D=(0,1); diagram positions, cosine formula and scores1/.8/.6/0 checked.",
+        "Exact top2 A/B; restricted B/C recovers one of two and Recall@2=1/2; widened A/B/C recovers A/B and recall1.",
+        "Score counts4/2/3 exclude candidate construction and are not timing; omission cannot be repaired by rescoring an absent item.",
+        "Raw32bytes and1,000,000×768×4=3,072,000,000bytes=3.072decimalGB; index/model/copies are additional.",
+        "Candidate sets explicitly stipulated; exact neighbor recall differs from relevance or answer truth; embedding compatibility, source permission and currentness connected to the assistant."
+      ],
+      "assumptions_and_tradeoffs": [
+        "Synthetic normalized two-dimensional vectors and stipulated candidate sets, not an ANN implementation.",
+        "Ties and representative query distributions need an explicit evaluation contract; this example has no score ties.",
+        "Versioned RAM/SSD release details do not generalize historical all-RAM documentation or imply a speedup."
+      ],
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Faiss Wiki — MetricType and distances",
+          "url": "https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances",
+          "supports": "Cosine, normalization, inner product and squared-L2 relationships for unit vectors.",
+          "supports_zh": "核对余弦、归一化、内积与单位向量平方欧氏距离的关系。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "Faiss Wiki — Faiss indexes",
+          "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+          "supports": "Flat exact search, inverted and graph indexes, compression and memory accounting by index type.",
+          "supports_zh": "核对精确扫描、倒排与图索引、压缩及不同索引的内存构成。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "Faiss Wiki — Guidelines to choose an index",
+          "url": "https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index",
+          "supports": "Search effort, accuracy and memory tradeoffs; historical all-RAM wording is not generalized to the newer SSD variant.",
+          "supports_zh": "核对搜索预算、质量与内存取舍；不把指南较早的全内存表述推广到新SSD变体。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s4",
+          "title": "Faiss release v1.16.1",
+          "url": "https://github.com/facebookresearch/faiss/releases/tag/v1.16.1",
+          "supports": "Dated maintainer record including a RAM/SSD IVF-RaBitQ variant; no speed or quality result is adopted.",
+          "supports_zh": "核对包含RAM/SSD IVF-RaBitQ变体的日期发布记录；不采用加速或质量结论。",
+          "checked": "2026-12-07",
+          "published_at": "2026-12-04",
+          "source_version": "v1.16.1"
+        }
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/62.png",
+          "prompt_path": "visual-assets/prompts/62-en.txt",
+          "sha256": "27cb64f06631951ebceb5afbd3b52fb8a2851d8beefdf6bc48f352a33b69fd0b",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. All vectors nonzero/unit length: q/A=(1,0), B=(.8,.6), C=(.6,.8), D=(0,1); diagram positions, cosine formula and scores1/.8/.6/0 checked. Exact top2 A/B; restricted B/C recovers one of two and Recall@2=1/2; widened A/B/C recovers A/B and recall1. Score counts4/2/3 exclude candidate construction and are not timing; omission cannot be repaired by rescoring an absent item. Raw32bytes and1,000,000×768×4=3,072,000,000bytes=3.072decimalGB; index/model/copies are additional. Candidate sets explicitly stipulated; exact neighbor recall differs from relevance or answer truth; embedding compatibility, source permission and currentness connected to the assistant. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": []
+        },
+        "zh": {
+          "path": "visual-assets/zh/62.png",
+          "prompt_path": "visual-assets/prompts/62-zh.txt",
+          "sha256": "6d6cbfdeb4564fe6aa765e73bef0a96fad6cf5f777512e43deaf09130d1cb989",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. All vectors nonzero/unit length: q/A=(1,0), B=(.8,.6), C=(.6,.8), D=(0,1); diagram positions, cosine formula and scores1/.8/.6/0 checked. Exact top2 A/B; restricted B/C recovers one of two and Recall@2=1/2; widened A/B/C recovers A/B and recall1. Score counts4/2/3 exclude candidate construction and are not timing; omission cannot be repaired by rescoring an absent item. Raw32bytes and1,000,000×768×4=3,072,000,000bytes=3.072decimalGB; index/model/copies are additional. Candidate sets explicitly stipulated; exact neighbor recall differs from relevance or answer truth; embedding compatibility, source permission and currentness connected to the assistant. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": []
+        }
+      },
+      "language_review": "All user-facing EN/ZH fields read: title, dek, scenario, ten main paragraphs, diagram labels/alt/caption, walkthrough, misconceptions, industry/AI notes, takeaways, glossary and source explanations. EN number/unit spacing and v1.16.1 notation checked; no exercises.",
+      "content_size": {
+        "en_main_words": 618,
+        "zh_main_characters": 1438
+      },
+      "limits": "AI-assisted source/editorial/visual review, with original arithmetic checks; no external AI model, embedding/vector library, quantum hardware, GPU or container benchmark, and no independent expert or learner study.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "lesson_id": "63",
+      "unit_id": "T04-L5",
+      "status": "frozen",
+      "display_title": {
+        "en": "The AI chip supply chain",
+        "zh": "AI 芯片产业链"
+      },
+      "original_title_zh": "一颗 AI 芯片背后的产业链",
+      "prerequisites": [
+        "53"
+      ],
+      "related_radar_ids": [
+        "s6-chip-supply"
+      ],
+      "original_unit_coverage": "Original plan unit, prerequisites and scope retained; direct display topic titles use original writing and visual sequencing.",
+      "mechanisms_and_worked_trace": [
+        "Distinct design/fabrication/memory/packaging/board paths; fabrication repeated for many layers.",
+        "Fictional package visually has exactly2 compute dies and4 HBM stack units; HBM is stacked DRAM with separate capacity and bandwidth.",
+        "Compatible capacities24/2=12,24/4=6,packaging8,boards10; min=6/week. With HBM40/4=10, min(12,10,8,10)=8/week and packaging becomes the bottleneck.",
+        "Steady-state compatibility, no opening inventory and other-loss exclusions remain; no vendor capacity or shipment inference.",
+        "EN HBM capacity wording no longer implies on-die SRAM; ZH server→AI model execution→answer direction made explicit; software/links/power/cooling conditions retained."
+      ],
+      "assumptions_and_tradeoffs": [
+        "Synthetic matching product inputs and accepted capacities in one steady-state week; no initial inventory or other loss.",
+        "Production bottlenecks, operating performance and procurement milestones are different questions.",
+        "No prices, market shares, shipment forecast or vendor speed claim adopted."
+      ],
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "ASML — How microchips are made",
+          "url": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made",
+          "supports": "Layered wafer fabrication and lithography as part of a multi-step manufacturing process.",
+          "supports_zh": "核对分层晶圆制造，以及光刻在多步骤工艺中的作用。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "TSMC — 2026 North America Technology Symposium announcement",
+          "url": "https://pr.tsmc.com/english/news/3302",
+          "supports": "Advanced packaging integrates compute silicon and memory; separate current statements from future production plans. Page issued 2026-04-23, event/dateline 2026-04-22.",
+          "supports_zh": "核对先进封装整合计算硅片与存储，并区分当前声明和未来量产计划；页面发布日期为4月23日，活动/电头为4月22日。",
+          "checked": "2026-12-07",
+          "published_at": "2026-04-23"
+        },
+        {
+          "id": "s3",
+          "title": "Micron — High-bandwidth memory",
+          "url": "https://www.micron.com/products/memory/hbm",
+          "supports": "HBM wide interfaces, proximity, bandwidth/capacity roles; vendor energy/performance percentages are not adopted.",
+          "supports_zh": "核对HBM宽接口、邻近布局，以及带宽和容量的作用；不采用厂商能耗或性能百分比。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s4",
+          "title": "NVIDIA — Inside Rubin GPU Architecture",
+          "url": "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/",
+          "supports": "First-party account connecting AI workloads, memory, interconnect, power and cooling; no advertised speedup or peak metric is used as a course result.",
+          "supports_zh": "核对AI负载、内存、互连、供电和散热协同的厂商架构说明；不把宣传加速或峰值当作本课结果。",
+          "checked": "2026-12-07",
+          "published_at": "2026-07-21"
+        }
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/63.png",
+          "prompt_path": "visual-assets/prompts/63-en.txt",
+          "sha256": "4129a900bee78a7eb65823307bc3e91eb66d258b2f199939c6bbfcd3e3ec29cd",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. Distinct design/fabrication/memory/packaging/board paths; fabrication repeated for many layers. Fictional package visually has exactly2 compute dies and4 HBM stack units; HBM is stacked DRAM with separate capacity and bandwidth. Compatible capacities24/2=12,24/4=6,packaging8,boards10; min=6/week. With HBM40/4=10, min(12,10,8,10)=8/week and packaging becomes the bottleneck. Steady-state compatibility, no opening inventory and other-loss exclusions remain; no vendor capacity or shipment inference. EN HBM capacity wording no longer implies on-die SRAM; ZH server→AI model execution→answer direction made explicit; software/links/power/cooling conditions retained. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/63-en-correction.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/63.png",
+          "prompt_path": "visual-assets/prompts/63-zh.txt",
+          "sha256": "b53d97be7956963f524fdb5abc1f50898620e237175fa2c8cf5e594050f4850e",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. Distinct design/fabrication/memory/packaging/board paths; fabrication repeated for many layers. Fictional package visually has exactly2 compute dies and4 HBM stack units; HBM is stacked DRAM with separate capacity and bandwidth. Compatible capacities24/2=12,24/4=6,packaging8,boards10; min=6/week. With HBM40/4=10, min(12,10,8,10)=8/week and packaging becomes the bottleneck. Steady-state compatibility, no opening inventory and other-loss exclusions remain; no vendor capacity or shipment inference. EN HBM capacity wording no longer implies on-die SRAM; ZH server→AI model execution→answer direction made explicit; software/links/power/cooling conditions retained. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/63-zh-correction.txt"
+          ]
+        }
+      },
+      "language_review": "All user-facing EN/ZH fields read: title, dek, scenario, ten main paragraphs, diagram labels/alt/caption, walkthrough, misconceptions, industry/AI notes, takeaways, glossary and source explanations. EN number/unit spacing and v1.16.1 notation checked; no exercises.",
+      "content_size": {
+        "en_main_words": 632,
+        "zh_main_characters": 1315
+      },
+      "limits": "AI-assisted source/editorial/visual review, with original arithmetic checks; no external AI model, embedding/vector library, quantum hardware, GPU or container benchmark, and no independent expert or learner study.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "lesson_id": "64",
+      "unit_id": "T05-L5",
+      "status": "frozen",
+      "display_title": {
+        "en": "Scheduling AI workloads and GPU memory",
+        "zh": "AI 任务调度与显存管理"
+      },
+      "original_title_zh": "AI 任务如何改变系统需求",
+      "prerequisites": [
+        "54"
+      ],
+      "related_radar_ids": [
+        "s6-ai-runtime"
+      ],
+      "original_unit_coverage": "Original plan unit, prerequisites and scope retained; direct display topic titles use original writing and visual sequencing.",
+      "mechanisms_and_worked_trace": [
+        "24GiB total; three requests use22GiB, four24GiB with zero margin, five26GiB;2GiB toy reserve gives22GiB budget and at most3 requests.",
+        "Corrected bar now labels12weights+4workspace+6KV(3×2)+2headroom=24; no deployment-safety guarantee.",
+        "Transfer4GiB/8GiB/s=.5s is assumed one-way transfer only; setup/contention/copies/return excluded.",
+        "Activation checkpointing explicitly recomputes intermediates and is not durable crash recovery. Completed-step checkpoint100→unsaved101/102→failure→restore100 and next101.",
+        "Sandbox permission boundaries separate from memory admission; runtime/driver/kernel/model version changes require measurement. EN batch/waiting wording corrected; illustrative scenes and no benchmark boundary explicit."
+      ],
+      "assumptions_and_tradeoffs": [
+        "Synthetic fixed cache2GiB per request; real cache/context/overhead vary, so even three requests need measurement.",
+        "Offloading moves storage pressure and adds movement; recomputation trades compute for memory.",
+        "Checkpoint scope depends on the system; external side effects need separate recovery, and a sandbox is not a truth or universal security guarantee."
+      ],
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "vLLM — Optimization and Tuning",
+          "url": "https://docs.vllm.ai/en/latest/configuration/optimization/",
+          "supports": "Memory accounting, preemption/recomputation, batching and prefill/decode tradeoffs; no current default is treated as universal.",
+          "supports_zh": "核对内存统计、抢占重算、批处理及预填充/解码取舍；不把当前默认值当作通用设置。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "PyTorch — Saving and Loading Models",
+          "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+          "supports": "General training checkpoints include more than model weights, notably optimizer and progress state.",
+          "supports_zh": "核对一般训练恢复检查点除了权重，还需优化器及进度等状态。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "PyTorch — torch.utils.checkpoint",
+          "url": "https://docs.pytorch.org/docs/2.15/checkpoint.html",
+          "supports": "Activation checkpointing trades recomputation for training-memory savings; it is not durable crash recovery.",
+          "supports_zh": "核对激活检查点用重算换训练内存，与持久崩溃恢复不同。",
+          "checked": "2026-12-07",
+          "source_version": "2.15 documentation"
+        },
+        {
+          "id": "s4",
+          "title": "PyTorch Foundation — Quarterly Progress Across Projects",
+          "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+          "supports": "Dated maintainer account of tiered KV offloading, checkpoint loading, hardware coverage and experimental sandbox scheduling; no throughput headline is adopted.",
+          "supports_zh": "核对分层KV卸载、检查点加载、硬件支持与实验性沙箱调度的当代维护者报告；不采用吞吐宣传数字。",
+          "checked": "2026-12-07",
+          "published_at": "2026-12-04"
+        },
+        {
+          "id": "s5",
+          "title": "gVisor — What is gVisor?",
+          "url": "https://gvisor.dev/docs/",
+          "supports": "Application-kernel isolation, system-call mediation, compatibility and overhead boundaries; not complete security or GPU support by assumption.",
+          "supports_zh": "核对应用内核隔离、系统调用中介、兼容性与开销边界；不假定完全安全或自动支持GPU。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/64.png",
+          "prompt_path": "visual-assets/prompts/64-en.txt",
+          "sha256": "c5d9e64390f2e5f3f62fc9d82ff3986920bec07c979c6b01aba3e52df7b31358",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. 24GiB total; three requests use22GiB, four24GiB with zero margin, five26GiB;2GiB toy reserve gives22GiB budget and at most3 requests. Corrected bar now labels12weights+4workspace+6KV(3×2)+2headroom=24; no deployment-safety guarantee. Transfer4GiB/8GiB/s=.5s is assumed one-way transfer only; setup/contention/copies/return excluded. Activation checkpointing explicitly recomputes intermediates and is not durable crash recovery. Completed-step checkpoint100→unsaved101/102→failure→restore100 and next101. Sandbox permission boundaries separate from memory admission; runtime/driver/kernel/model version changes require measurement. EN batch/waiting wording corrected; illustrative scenes and no benchmark boundary explicit. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/64-en-correction.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/64.png",
+          "prompt_path": "visual-assets/prompts/64-zh.txt",
+          "sha256": "04be27a85e15245c235e91707a3a4ca871ca1754b8a4cd41910435e849979729",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "viewed-and-checked",
+          "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. 24GiB total; three requests use22GiB, four24GiB with zero margin, five26GiB;2GiB toy reserve gives22GiB budget and at most3 requests. Corrected bar now labels12weights+4workspace+6KV(3×2)+2headroom=24; no deployment-safety guarantee. Transfer4GiB/8GiB/s=.5s is assumed one-way transfer only; setup/contention/copies/return excluded. Activation checkpointing explicitly recomputes intermediates and is not durable crash recovery. Completed-step checkpoint100→unsaved101/102→failure→restore100 and next101. Sandbox permission boundaries separate from memory admission; runtime/driver/kernel/model version changes require measurement. EN batch/waiting wording corrected; illustrative scenes and no benchmark boundary explicit. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/64-zh-correction.txt"
+          ]
+        }
+      },
+      "language_review": "All user-facing EN/ZH fields read: title, dek, scenario, ten main paragraphs, diagram labels/alt/caption, walkthrough, misconceptions, industry/AI notes, takeaways, glossary and source explanations. EN number/unit spacing and v1.16.1 notation checked; no exercises.",
+      "content_size": {
+        "en_main_words": 681,
+        "zh_main_characters": 1407
+      },
+      "limits": "AI-assisted source/editorial/visual review, with original arithmetic checks; no external AI model, embedding/vector library, quantum hardware, GPU or container benchmark, and no independent expert or learner study.",
+      "reviewed_at": "2026-12-07"
+    }
+  ],
+  "numerical_verification_path": "reviews/season-06-2026-12-07/61-64-arithmetic.json"
+}

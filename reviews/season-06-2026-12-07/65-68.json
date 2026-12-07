@@ -1,0 +1,381 @@
+{
+  "review_id": "season-06-2026-12-07",
+  "scope": "Lessons65–68, both complete language editions, eight core GPT posters, primary-source checks, dated radar candidates and import assets. Work staged only; no repository, build or publication changes.",
+  "reviewed_at": "2026-12-07",
+  "lessons": [
+    {
+      "lesson_id": "65",
+      "unit_id": "T06-L5",
+      "original_scope": "Streaming, edge/cloud placement, cross-region routing, data location, cost and SLA.",
+      "worked_trace": "t=0 is client submission of a completed input, excluding earlier capture. One-way outbound30 ms + queue50 ms + preparation/first generation200 ms + one-way return/render20 ms = first visible token300 ms. Subsequent visible tokens350/400/450 ms are50 ms apart, so this four-token output completes450 ms after t=0. No RTT is counted twice.",
+      "conditions_and_tradeoffs": [
+        "Synthetic timings and routes, not measured cloud or voice performance; real inter-token intervals can vary.",
+        "First output, full output and authoritative business commitment are distinct events.",
+        "Routing a new request does not transparently migrate session context, audio state or submitted side effects.",
+        "Storage, processing, metadata, logs, tools and backups have separate location and permission scopes; dependencies and warm capacity affect latency, resilience and cost.",
+        "SLA scope does not prove the whole application’s user outcome. The English graphic’s5-second deadline icon is explicitly an illustrative example, not the measured or promised service limit."
+      ],
+      "contemporary_integration": "A voice-enabled assistant, regional capacity gate, durable order store, tool dependencies and separate data paths are the mechanism itself. AWS’s dated regional routing announcement is interpreted within that scope.",
+      "poster_changes": [
+        "ZH: labelled the generated regional tick/cross matrix as hypothetical policy rather than a vendor support table; all timing and semantic arrows retained.",
+        "ZH: removed the misleading independent-token phrase; final heading says four tokens are emitted in sequence."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/streaming-responses",
+          "checked": "2026-12-07",
+          "supports": "Incremental events, partial output and completion handling; mutable provider documentation, not a performance benchmark.",
+          "supports_zh": "核对增量事件、部分输出与完成状态；这是会更新的厂商文档，不是性能基准。"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/realtime",
+          "checked": "2026-12-07",
+          "supports": "Stateful real-time interaction and transport choices including WebRTC and WebSocket; no provider-independent latency claim.",
+          "supports_zh": "核对有状态实时交互、WebRTC与WebSocket等传输选择；不推断跨厂商的延迟表现。"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/data-residency",
+          "checked": "2026-12-07",
+          "supports": "Regional storage differs from regional processing; support and exclusions depend on endpoint, model, feature and agreement.",
+          "supports_zh": "核对区域存储与区域处理的区别，以及端点、模型、功能和协议限定的支持范围。"
+        },
+        {
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-cross-region-routing/",
+          "checked": "2026-12-07",
+          "supports": "Dated vendor description of shifting new inference requests between deployed regional endpoints under capacity or health pressure.",
+          "supports_zh": "核对2026年11月跨区域路由新推理请求的厂商发布；不把它等同于迁移进行中的会话。"
+        },
+        {
+          "url": "https://sre.google/workbook/implementing-slos/",
+          "checked": "2026-12-07",
+          "supports": "User-facing indicators, objectives and measurement scope; dependency objectives do not automatically establish end-to-end performance.",
+          "supports_zh": "核对面向用户的指标、目标与统计范围；依赖项的目标不自动证明端到端表现。"
+        }
+      ],
+      "content_sha256": "d7f377110ca51d559456de1a340eb9fbd0c48a90cdc67d500ec8e1aa21658648",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/65.png",
+          "sha256": "3d0ab88e2b80429cb382bd68fd8b7a47576df018b73b562f1492b562083b55d1",
+          "initial_sha256": "3d0ab88e2b80429cb382bd68fd8b7a47576df018b73b562f1492b562083b55d1",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. t=0 is client submission of a completed input, excluding earlier capture. One-way outbound30 ms + queue50 ms + preparation/first generation200 ms + one-way return/render20 ms = first visible token300 ms. Subsequent visible tokens350/400/450 ms are50 ms apart, so this four-token output completes450 ms after t=0. No RTT is counted twice. Synthetic timings and routes, not measured cloud or voice performance; real inter-token intervals can vary. First output, full output and authoritative business commitment are distinct events. Routing a new request does not transparently migrate session context, audio state or submitted side effects. Storage, processing, metadata, logs, tools and backups have separate location and permission scopes; dependencies and warm capacity affect latency, resilience and cost. SLA scope does not prove the whole application’s user outcome. The English graphic’s5-second deadline icon is explicitly an illustrative example, not the measured or promised service limit.",
+          "prompt_path": "visual-assets/prompts/65-en.txt",
+          "correction_prompt_paths": [],
+          "decision": "retained-first-generation"
+        },
+        "zh": {
+          "path": "visual-assets/zh/65.png",
+          "sha256": "2b3dae5115e06f63aa1c234baa3355f81ed83301f92494fc22fdcbcb66c14b63",
+          "initial_sha256": "b6c2c58e403a68a5253ea156e4e1e007e3267c05b43a343536660375fa99f962",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. t=0 is client submission of a completed input, excluding earlier capture. One-way outbound30 ms + queue50 ms + preparation/first generation200 ms + one-way return/render20 ms = first visible token300 ms. Subsequent visible tokens350/400/450 ms are50 ms apart, so this four-token output completes450 ms after t=0. No RTT is counted twice. Synthetic timings and routes, not measured cloud or voice performance; real inter-token intervals can vary. First output, full output and authoritative business commitment are distinct events. Routing a new request does not transparently migrate session context, audio state or submitted side effects. Storage, processing, metadata, logs, tools and backups have separate location and permission scopes; dependencies and warm capacity affect latency, resilience and cost. SLA scope does not prove the whole application’s user outcome. The English graphic’s5-second deadline icon is explicitly an illustrative example, not the measured or promised service limit. Final targeted text correction: four tokens are emitted in sequence; independent-token language removed. Re-inspected all timing labels 300/350/400/450 and adjacent 50 ms interval; no other semantic changes.",
+          "prompt_path": "visual-assets/prompts/65-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/65-zh-correction.txt",
+            "visual-assets/prompts/65-zh-token-correction.txt"
+          ],
+          "decision": "revised"
+        }
+      },
+      "body_counts": {
+        "en": 670,
+        "zh": 1084
+      }
+    },
+    {
+      "lesson_id": "66",
+      "unit_id": "T08-L5",
+      "original_scope": "AI coding workflow, agent execution traces, code review, supply chain and quality evidence.",
+      "worked_trace": "Fictional revision b implements fee0 at subtotal≥3000 and otherwise500. Inputs2999/3000/3001 yield totals3499/3000/3001. A particular build from b with selected configuration, dependencies and builder is labelled H_b. After checks, c changes the lower fee to600;2999 then yields3599 instead of3499. Old evidence for b/H_b does not verify c; rebuild and verify the changed state and artifact. H_b/H_c are symbols, not executed hashes.",
+      "conditions_and_tradeoffs": [
+        "English prices are independently localized to US cents/USD1=100cents; Chinese prices use分/元. This is not currency conversion.",
+        "Traces reveal selected activities and outcomes but do not prove requirement correctness or every hidden cause.",
+        "Tests, review, isolation, lockfiles, SBOM and verified provenance provide different evidence and limitations.",
+        "Artifact identity does not prove business logic; a trusted builder can faithfully produce faulty software.",
+        "No illustrated coding agent, CI or signed build was executed. Release includes an accountable decision, controlled rollout, maintenance and compatible recovery; rollback does not undo external payment."
+      ],
+      "contemporary_integration": "The coding assistant works within a bounded tool gate; trace actions are linked to changed source, review and release artifacts. GitHub’s historical session-log improvement supplies a dated workflow context.",
+      "poster_changes": [
+        "EN: replaced generated fake commands/pass snippets with an explicitly illustrative structured trace and redaction guidance.",
+        "EN: localized monetary units toUS cents/USD without changing any numerical example; improved the crowded late-edit label and review rule."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://blog.github.com/changelog/2026-03-19-more-visibility-into-copilot-coding-agent-sessions/",
+          "checked": "2026-12-07",
+          "supports": "Dated session-log visibility for setup and delegated work; observation is not proof that a change is correct.",
+          "supports_zh": "核对代理准备、委派活动与会话日志可见性的日期发布；可见轨迹不是正确性证明。"
+        },
+        {
+          "url": "https://slsa.dev/spec/v1.2/provenance",
+          "checked": "2026-12-07",
+          "supports": "Verifiable source/build provenance and its distinction from application correctness.",
+          "supports_zh": "核对可验证的来源与构建记录，以及它和应用正确性的区别。"
+        },
+        {
+          "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations",
+          "checked": "2026-12-07",
+          "supports": "Signed build claims, artifact identification and verification; attestations alone do not guarantee security.",
+          "supports_zh": "核对签名构建声明、构件标识与验证；声明本身不保证安全。"
+        },
+        {
+          "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+          "checked": "2026-12-07",
+          "supports": "Design, functionality, tests, maintainability and the need to read behavior rather than accept generated explanations.",
+          "supports_zh": "核对设计、功能、测试与可维护性审查，不以生成说明代替行为检查。"
+        },
+        {
+          "url": "https://csrc.nist.gov/projects/ssdf",
+          "checked": "2026-12-07",
+          "supports": "Lifecycle practices including source protection, component risk and vulnerability response; no certification claim.",
+          "supports_zh": "核对源码保护、组件风险与缺陷响应等生命周期实践；不作认证声明。"
+        }
+      ],
+      "content_sha256": "90b6236a13d07e4dffa2e371ca7cbd8452832244714dfd76a61c424bfdaeffea",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/66.png",
+          "sha256": "58aa405d54578e77bfc828ed25a0ec50c3ef62062a9fb7c784466bf5ae1e5cb5",
+          "initial_sha256": "ca87538884f57604c632f0c8a1fd07d222387b8576b289f36ab737c422735eef",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. Fictional revision b implements fee0 at subtotal≥3000 and otherwise500. Inputs2999/3000/3001 yield totals3499/3000/3001. A particular build from b with selected configuration, dependencies and builder is labelled H_b. After checks, c changes the lower fee to600;2999 then yields3599 instead of3499. Old evidence for b/H_b does not verify c; rebuild and verify the changed state and artifact. H_b/H_c are symbols, not executed hashes. English prices are independently localized to US cents/USD1=100cents; Chinese prices use分/元. This is not currency conversion. Traces reveal selected activities and outcomes but do not prove requirement correctness or every hidden cause. Tests, review, isolation, lockfiles, SBOM and verified provenance provide different evidence and limitations. Artifact identity does not prove business logic; a trusted builder can faithfully produce faulty software. No illustrated coding agent, CI or signed build was executed. Release includes an accountable decision, controlled rollout, maintenance and compatible recovery; rollback does not undo external payment.",
+          "prompt_path": "visual-assets/prompts/66-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/66-en-correction.txt",
+            "visual-assets/prompts/66-en-localization-correction.txt",
+            "visual-assets/prompts/66-en-final-label-correction.txt",
+            "visual-assets/prompts/66-en-spacing-correction.txt"
+          ],
+          "decision": "revised"
+        },
+        "zh": {
+          "path": "visual-assets/zh/66.png",
+          "sha256": "62b77f935cedfabbef607b6a6c67a7ae3ec3549f0eddabe1b5c66f33c6b4435e",
+          "initial_sha256": "62b77f935cedfabbef607b6a6c67a7ae3ec3549f0eddabe1b5c66f33c6b4435e",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. Fictional revision b implements fee0 at subtotal≥3000 and otherwise500. Inputs2999/3000/3001 yield totals3499/3000/3001. A particular build from b with selected configuration, dependencies and builder is labelled H_b. After checks, c changes the lower fee to600;2999 then yields3599 instead of3499. Old evidence for b/H_b does not verify c; rebuild and verify the changed state and artifact. H_b/H_c are symbols, not executed hashes. English prices are independently localized to US cents/USD1=100cents; Chinese prices use分/元. This is not currency conversion. Traces reveal selected activities and outcomes but do not prove requirement correctness or every hidden cause. Tests, review, isolation, lockfiles, SBOM and verified provenance provide different evidence and limitations. Artifact identity does not prove business logic; a trusted builder can faithfully produce faulty software. No illustrated coding agent, CI or signed build was executed. Release includes an accountable decision, controlled rollout, maintenance and compatible recovery; rollback does not undo external payment.",
+          "prompt_path": "visual-assets/prompts/66-zh.txt",
+          "correction_prompt_paths": [],
+          "decision": "retained-first-generation"
+        }
+      },
+      "body_counts": {
+        "en": 683,
+        "zh": 997
+      }
+    },
+    {
+      "lesson_id": "67",
+      "unit_id": "T09-L5",
+      "original_scope": "Inference-time compute, multimodal models, long-task agents, on-device models, embodied/scientific AI, openness and credible evaluation.",
+      "worked_trace": "Fictional paired20-task comparison:10 both succeed,2 baseline-only regressions,5 larger-budget-only improvements,3 both fail. Baseline success(10+2)/20=60%; larger-budget success(10+5)/20=75%, a15-percentage-point difference. The larger budget still fails2+3=5 tasks. It allows up to four candidates plus an imperfect selector; more budget is not a per-task improvement guarantee.",
+      "conditions_and_tradeoffs": [
+        "This is synthetic teaching data, not a benchmark, provider comparison or replication of METR research.",
+        "Training changes weights; extra inference work can search or verify without retraining. It costs resources and need not improve every answer.",
+        "Multimodal perception must be grounded in source evidence; context length does not guarantee relevant memory or safe agent action.",
+        "On-device processing can still call cloud tools; physical action requires feedback and safety controls, while scientific proposals need controlled experiments and independent validation.",
+        "API access, weights, code, data information, rights and training reproducibility are distinct claims. Evaluation needs versions, task scope, budget, repeated runs, residual failures and uncertainty."
+      ],
+      "contemporary_integration": "The core picture connects candidate search, image/audio grounding, agent controls, device/cloud data boundaries, robot feedback and scientific validation. METR’s dated methodology, vendor device/robot reports and a2026 survey mainly covering2025 science are separately bounded.",
+      "poster_changes": [
+        "Both independently generated language posters passed first visual review: all seven topic areas, all four paired groups,60%/75%,15 percentage points, two regressions and five remaining failures inspected."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/reasoning",
+          "checked": "2026-12-07",
+          "supports": "Inference-time reasoning effort and internal reasoning tokens; product documentation does not guarantee improvement on every task.",
+          "supports_zh": "核对推理时计算与内部推理token；产品文档不保证每项任务都改善。"
+        },
+        {
+          "url": "https://evals.alignment.org/blog/2026-11-20-q4-2026-capability-update/",
+          "checked": "2026-12-07",
+          "supports": "Evaluation methodology, task scope, human baselining, inference scaling and limits in interpreting capability trends.",
+          "supports_zh": "核对任务范围、人类基线、推理扩展与能力趋势解释的评测边界。"
+        },
+        {
+          "url": "https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models",
+          "checked": "2026-12-07",
+          "supports": "Dated vendor account spanning on-device, multimodal and server models; no universal quality or privacy guarantee adopted.",
+          "supports_zh": "核对端侧、多模态与服务器模型并存的日期报告；不采用普遍质量或隐私保证。"
+        },
+        {
+          "url": "https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/",
+          "checked": "2026-12-07",
+          "supports": "Dated embodied-AI research and demonstrations; selected robot results do not establish arbitrary real-world safety.",
+          "supports_zh": "核对具身AI研究与演示的日期报告；选定机器人结果不证明任意现实任务安全。"
+        },
+        {
+          "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_5_science.pdf",
+          "checked": "2026-12-07",
+          "supports": "Survey of 2025 scientific-AI workflows, including the distinction between proposals and experimental validation.",
+          "supports_zh": "核对主要覆盖2025年科学AI工作的综述，区分提出候选与实验验证。"
+        },
+        {
+          "url": "https://opensource.org/ai/open-source-ai-definition",
+          "checked": "2026-12-07",
+          "supports": "Freedoms and required code, parameters and data information; access to weights alone is a different claim.",
+          "supports_zh": "核对使用、研究、修改和分享自由，以及代码、参数和数据信息要求；仅开放权重是不同主张。"
+        }
+      ],
+      "content_sha256": "06a206669c9046bdcdc580121d8abb245443c144df72c346c73f87da128b66f0",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/67.png",
+          "sha256": "124d6e58aa99266b364904a5e2992b2ecbf0b64613e97ed673b376d1aecf1f29",
+          "initial_sha256": "124d6e58aa99266b364904a5e2992b2ecbf0b64613e97ed673b376d1aecf1f29",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. Fictional paired20-task comparison:10 both succeed,2 baseline-only regressions,5 larger-budget-only improvements,3 both fail. Baseline success(10+2)/20=60%; larger-budget success(10+5)/20=75%, a15-percentage-point difference. The larger budget still fails2+3=5 tasks. It allows up to four candidates plus an imperfect selector; more budget is not a per-task improvement guarantee. This is synthetic teaching data, not a benchmark, provider comparison or replication of METR research. Training changes weights; extra inference work can search or verify without retraining. It costs resources and need not improve every answer. Multimodal perception must be grounded in source evidence; context length does not guarantee relevant memory or safe agent action. On-device processing can still call cloud tools; physical action requires feedback and safety controls, while scientific proposals need controlled experiments and independent validation. API access, weights, code, data information, rights and training reproducibility are distinct claims. Evaluation needs versions, task scope, budget, repeated runs, residual failures and uncertainty.",
+          "prompt_path": "visual-assets/prompts/67-en.txt",
+          "correction_prompt_paths": [],
+          "decision": "retained-first-generation"
+        },
+        "zh": {
+          "path": "visual-assets/zh/67.png",
+          "sha256": "a6c6b841c712ade555e8f0e5d010d7b968e5fc59e6bdda84d66f352107d66451",
+          "initial_sha256": "a6c6b841c712ade555e8f0e5d010d7b968e5fc59e6bdda84d66f352107d66451",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. Fictional paired20-task comparison:10 both succeed,2 baseline-only regressions,5 larger-budget-only improvements,3 both fail. Baseline success(10+2)/20=60%; larger-budget success(10+5)/20=75%, a15-percentage-point difference. The larger budget still fails2+3=5 tasks. It allows up to four candidates plus an imperfect selector; more budget is not a per-task improvement guarantee. This is synthetic teaching data, not a benchmark, provider comparison or replication of METR research. Training changes weights; extra inference work can search or verify without retraining. It costs resources and need not improve every answer. Multimodal perception must be grounded in source evidence; context length does not guarantee relevant memory or safe agent action. On-device processing can still call cloud tools; physical action requires feedback and safety controls, while scientific proposals need controlled experiments and independent validation. API access, weights, code, data information, rights and training reproducibility are distinct claims. Evaluation needs versions, task scope, budget, repeated runs, residual failures and uncertainty.",
+          "prompt_path": "visual-assets/prompts/67-zh.txt",
+          "correction_prompt_paths": [],
+          "decision": "retained-first-generation"
+        }
+      },
+      "body_counts": {
+        "en": 726,
+        "zh": 1120
+      }
+    },
+    {
+      "lesson_id": "68",
+      "unit_id": "T10-L5",
+      "original_scope": "Risk measurement, responsibility, privacy technologies, standards/regulatory tracking and post-quantum migration.",
+      "worked_trace": "Fictional100 legitimate probes:98 allowed and2 mistakenly denied,2/100=2%. Separately50 attack probes:4 unauthorized successes and46 denied,4/50=8%. These are different populations and not production prevalence. A crypto inventory leads to risk prioritization, maintained compatible implementations, peer/failure/fallback tests, staged deployment and continued maintenance. ML-KEM establishes shared secret material; a protocol derives symmetric keys; signatures are a separate authenticity/integrity function.",
+      "conditions_and_tradeoffs": [
+        "No security test or deployment certification was performed; test distributions, adaptive attackers and severity limit interpretation of counts.",
+        "Model proposals do not own organizational risk or grant authority. Voluntary frameworks, drafts, technical standards, contracts and jurisdiction-specific law have different statuses.",
+        "Differential privacy needs contribution bounds, a budget and a calibrated mechanism before public statistical release; it is not random editing of private messages or a universal privacy solution.",
+        "Encryption does not hide necessary plaintext from an authorized processor. Plain symmetric encryption is not presented as automatically supplying integrity.",
+        "PQC runs on classical computers and is designed against known classical and quantum attacks, without an eternal-security claim. Authentication, certificates, key lifecycle and implementation remain part of the full protocol.",
+        "NIST’s October27 report and December3 statement are dated evidence; the latter calls for acceleration and says a revised timeline is forthcoming. No universal migration deadline is adopted, and fallback must not silently restore a policy-forbidden weaker mode."
+      ],
+      "contemporary_integration": "A customer-data assistant is controlled by an external permission boundary. Human responsibilities, privacy paths and distinct PQC roles connect to a maintained migration journey, with dated NIST guidance in supporting notes.",
+      "poster_changes": [
+        "EN: removed a generated contradictory privacy tradeoff graph and moved the public release after the calibrated mechanism. Added the Differential privacy name in the corrected miniature.",
+        "ZH: removed an unqualified integrity claim from the symmetric-encryption caption, retaining signatures and full-protocol authentication separately."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+          "checked": "2026-12-07",
+          "supports": "Voluntary risk-management scope, governance and contextual evaluation; not a universal legal certification.",
+          "supports_zh": "核对自愿风险管理框架、治理与情境评估；不把它当作通用法律认证。"
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/226/final",
+          "checked": "2026-12-07",
+          "supports": "Differential-privacy guarantees, implementation hazards and the need to evaluate the actual privacy mechanism.",
+          "supports_zh": "核对差分隐私保证、实现风险和实际机制核验要求。"
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/fips/203/final",
+          "checked": "2026-12-07",
+          "supports": "Key encapsulation establishes shared secret material; symmetric encryption and authentication are distinct protocol functions.",
+          "supports_zh": "核对密钥封装用于建立共享秘密，与对称加密和身份认证的协议功能不同。"
+        },
+        {
+          "url": "https://www.nist.gov/publications/transition-post-quantum-cryptography-standards",
+          "checked": "2026-12-07",
+          "supports": "Risk-prioritized transition of key-establishment and signature mechanisms, including distinct ML-KEM, ML-DSA and SLH-DSA standards; guidance scope and versions need tracking.",
+          "supports_zh": "核对密钥建立与签名机制的风险优先迁移，以及 ML-KEM、ML-DSA 和 SLH-DSA 标准各自的范围；同时跟踪指导版本。"
+        },
+        {
+          "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+          "checked": "2026-12-07",
+          "supports": "Dated call to accelerate PQC migration, confidence in existing PQC standards and notice of a forthcoming revised timeline.",
+          "supports_zh": "核对加快 PQC 迁移、仍信任现有 PQC 标准，以及将修订时间表的日期声明。"
+        },
+        {
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+          "checked": "2026-12-07",
+          "supports": "A jurisdiction-specific legal implementation source; distinguish enacted provisions, guidance and changing application dates.",
+          "supports_zh": "核对特定司法辖区的法律实施资料，区分已通过条款、解释指导和变化中的适用日期。"
+        }
+      ],
+      "content_sha256": "5d884376fad9410d3917628a2dc446c77338bef06ac0e64b0ad38bf514168f1d",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/68.png",
+          "sha256": "71f8bae72513bb78f7eeda8e86fc2898f363544405b831d259f7739f1b2e2ea3",
+          "initial_sha256": "e78cf803f90d141821e45f50ebf3a825da6c4b7208e4d1f9912fbdddbfe401bd",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. Fictional100 legitimate probes:98 allowed and2 mistakenly denied,2/100=2%. Separately50 attack probes:4 unauthorized successes and46 denied,4/50=8%. These are different populations and not production prevalence. A crypto inventory leads to risk prioritization, maintained compatible implementations, peer/failure/fallback tests, staged deployment and continued maintenance. ML-KEM establishes shared secret material; a protocol derives symmetric keys; signatures are a separate authenticity/integrity function. No security test or deployment certification was performed; test distributions, adaptive attackers and severity limit interpretation of counts. Model proposals do not own organizational risk or grant authority. Voluntary frameworks, drafts, technical standards, contracts and jurisdiction-specific law have different statuses. Differential privacy needs contribution bounds, a budget and a calibrated mechanism before public statistical release; it is not random editing of private messages or a universal privacy solution. Encryption does not hide necessary plaintext from an authorized processor. Plain symmetric encryption is not presented as automatically supplying integrity. PQC runs on classical computers and is designed against known classical and quantum attacks, without an eternal-security claim. Authentication, certificates, key lifecycle and implementation remain part of the full protocol. NIST’s October27 report and December3 statement are dated evidence; the latter calls for acceleration and says a revised timeline is forthcoming. No universal migration deadline is adopted, and fallback must not silently restore a policy-forbidden weaker mode.",
+          "prompt_path": "visual-assets/prompts/68-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/68-en-correction.txt",
+            "visual-assets/prompts/68-en-final-label-correction.txt"
+          ],
+          "decision": "revised"
+        },
+        "zh": {
+          "path": "visual-assets/zh/68.png",
+          "sha256": "17bc065bcb31262b2b9be208ecc24ff0e472754557b8e7d3e167d770e5af6f90",
+          "initial_sha256": "d4977935b4c32a232845710147c7fd0145d8c5f9cfc2153f9212e55c2ea3ca1f",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "inspection_notes": "Final image individually inspected with view_image. Direct natural topic title, complete visible text, numerical examples, arrows, causal steps and integrated contemporary AI/work context checked. Fictional100 legitimate probes:98 allowed and2 mistakenly denied,2/100=2%. Separately50 attack probes:4 unauthorized successes and46 denied,4/50=8%. These are different populations and not production prevalence. A crypto inventory leads to risk prioritization, maintained compatible implementations, peer/failure/fallback tests, staged deployment and continued maintenance. ML-KEM establishes shared secret material; a protocol derives symmetric keys; signatures are a separate authenticity/integrity function. No security test or deployment certification was performed; test distributions, adaptive attackers and severity limit interpretation of counts. Model proposals do not own organizational risk or grant authority. Voluntary frameworks, drafts, technical standards, contracts and jurisdiction-specific law have different statuses. Differential privacy needs contribution bounds, a budget and a calibrated mechanism before public statistical release; it is not random editing of private messages or a universal privacy solution. Encryption does not hide necessary plaintext from an authorized processor. Plain symmetric encryption is not presented as automatically supplying integrity. PQC runs on classical computers and is designed against known classical and quantum attacks, without an eternal-security claim. Authentication, certificates, key lifecycle and implementation remain part of the full protocol. NIST’s October27 report and December3 statement are dated evidence; the latter calls for acceleration and says a revised timeline is forthcoming. No universal migration deadline is adopted, and fallback must not silently restore a policy-forbidden weaker mode.",
+          "prompt_path": "visual-assets/prompts/68-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/68-zh-correction.txt"
+          ],
+          "decision": "revised"
+        }
+      },
+      "body_counts": {
+        "en": 691,
+        "zh": 1108
+      }
+    }
+  ],
+  "limits": "AI-assisted content and visual review; no independent human expert review or reader study claimed. Built-in GPT image generation was used for artwork. The illustrated model evaluations, coding/CI/signing pipeline, cloud routing, voice service, robot/lab activity, security probes and cryptographic migration were not executed. The owner handles integration, build/CI and publication.",
+  "completed_at": "2026-12-07",
+  "checks": [
+    "4 complete bilingual lessons; five two-paragraph mechanism sections in every language edition and required minimum depth met.",
+    "All eight independent built-in GPT posters individually inspected in initial and selected final forms; 1024×1536, final SHA-256 recorded.",
+    "22 primary source entries with same-meaning English/Chinese support descriptions and actual December 7 verification.",
+    "Four dated radar candidates with bilingual limits; no universal provider/benchmark/security guarantee.",
+    "No code example execution, repository build, deployment, human expert review or learner study performed within this asset task."
+  ]
+}

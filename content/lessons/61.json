@@ -1,0 +1,337 @@
+{
+  "id": "61",
+  "unit_id": "T01-L5",
+  "slug": "computational-limits-and-quantum-computing",
+  "track": "T01",
+  "level": "L5",
+  "prerequisites": [
+    "49"
+  ],
+  "original_title_zh": "怎样判断“突破了计算极限”",
+  "original_title_en": "Evaluating claims of breaking computational limits",
+  "current_context_ids": [
+    "s6-quantum-claims"
+  ],
+  "season": 6,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.6.0",
+  "en": {
+    "title": "Computational limits and quantum computing",
+    "dek": "A theorem, an unresolved question and a successful experiment need different evidence.",
+    "scenario": "An AI assistant proposes searching 16 possible plans with a quantum algorithm and calls it a breakthrough. Before accepting the headline, ask what is being counted, how the answer is checked and which assumptions make the result possible. A useful speedup for a specified task does not erase every computational limit.",
+    "sections": [
+      {
+        "heading": "Separate a theorem from a claim about a machine",
+        "paragraphs": [
+          "A theorem states a conclusion under explicit mathematical assumptions. Lesson 49 proved that no algorithm always correctly decides halting for every arbitrary program/input pair. P versus NP, by contrast, remains an open problem on the Clay institute’s public record checked December 7, 2026. Neither status is changed by one fast demonstration.",
+          "An experimental advantage compares a particular task, input family, error target and resource measure with a stated classical baseline. Check whether the baseline includes strong current algorithms, whether preprocessing and repeated runs are counted, and whether other researchers can verify the output. A vendor roadmap is a plan; a measured result is evidence within its experiment; neither is automatically a general complexity theorem."
+        ]
+      },
+      {
+        "heading": "Amplitudes change what is likely to be measured",
+        "paragraphs": [
+          "A quantum state assigns amplitudes to basis states. For four ideal qubits there are 16 basis states, but measuring once returns one four-bit outcome, not a readable list of all 16 answers. Probabilities are squared magnitudes of amplitudes. An algorithm must arrange interference so useful outcomes become more likely; “trying everything in parallel” omits this crucial mechanism.",
+          "Grover search assumes a coherently implementable oracle that marks candidates satisfying a predicate. Start with equal amplitudes, apply a phase flip to marked states, then reflect amplitudes about their mean. Repeating these operations amplifies the marked outcome. The predicate and the data access must actually be implemented; a black-box oracle call is a cost-model assumption, not free access to an ordinary database."
+        ]
+      },
+      {
+        "heading": "Follow an ideal 16-candidate search",
+        "paragraphs": [
+          "Assume N=16 states, exactly one marked state and error-free operations. Initially each amplitude is 1/4, so the marked probability is 1/16=6.25%. In one iteration the oracle changes its amplitude to −1/4; the mean becomes 7/32. Reflection maps each amplitude a to 2×mean−a, giving the marked amplitude 11/16 and the others 3/16. The marked probability is then 121/256≈47.27%.",
+          "After two and three iterations the marked probabilities are about 90.84% and 96.13%. In general, with sin²θ=1/16, the probability after r iterations is sin²((2 r+1)θ). Three iterations use three phase-oracle queries plus diffusion and other gates; measurement still may miss, and a returned candidate can be checked. More iterations are not always better, because amplification can rotate past the optimum. These are calculated ideal probabilities, not quantum-hardware measurements or a CPU timing comparison."
+        ]
+      },
+      {
+        "heading": "Quantum speedups apply to particular computational structures",
+        "paragraphs": [
+          "Grover gives a quadratic query improvement for unstructured search, from order N classical queries to order √N quantum queries at a suitable success probability. If a brute-force search has 2^n candidates, its square root is 2^(n/2), which remains exponential in n. Data preparation, oracle gates, error correction and readout can dominate elapsed time. Shor’s algorithms exploit different structure to factor integers and compute discrete logarithms in polynomial time on an appropriate quantum-computation model.",
+          "These results do not supply a known efficient quantum algorithm for every NP-complete problem, and they do not settle the classical P=NP question or make the general halting problem decidable. An approximation algorithm may instead relax solution quality with a proved bound; a heuristic may provide good observed results without that guarantee. State which requirement changed before saying a difficult problem has been solved."
+        ]
+      },
+      {
+        "heading": "Read current quantum and AI claims at their actual scope",
+        "paragraphs": [
+          "IBM’s November 11, 2026 conference report describes task-specific quantum-advantage demonstrations, verification workflows and a path toward useful applications. Treat the report as the provider’s account: distinguish its demonstrated circuits from future hardware goals, and inspect the task and classical comparison before adopting an advantage claim. This lesson does not independently reproduce those experiments.",
+          "For an AI-generated algorithm or proof, keep the problem definition and acceptance criterion outside the candidate. Require a valid proof for a theorem, reproducible measurements for a hardware claim, and an explicit error/quality bound for an approximate result. A successful test case can reject an incorrect universal claim through a counterexample; passing a finite set does not prove it. The practical question is what this specific evidence supports, at what cost, for the intended work."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Evidence follows the exact computational claim",
+      "nodes": [
+        {
+          "label": "Claim type",
+          "detail": "Theorem, open question, experiment or roadmap?"
+        },
+        {
+          "label": "Ideal Grover search",
+          "detail": "16 states, one target; phase flip → reflect → measure"
+        },
+        {
+          "label": "Calculated success",
+          "detail": "0/1/2/3 iterations:6.25/47.27/90.84/96.13%"
+        },
+        {
+          "label": "Scope and cost",
+          "detail": "Oracle queries, gates, loading, errors and classical baseline"
+        }
+      ],
+      "caption": "The probabilities come from an ideal single-target amplitude calculation. They are not a hardware benchmark. P versus NP and the unrestricted halting result retain their separate mathematical status.",
+      "alt": "Sixteen equal candidate states feed a phase oracle and reflection loop. A probability progression rises to 96.13% after three iterations; a measurement yields one candidate, then a checker verifies it. An AI-proposed breakthrough is routed to theorem, experiment and scope checks."
+    },
+    "walkthrough": [
+      {
+        "title": "State the model",
+        "text": "N=16, one marked state, a coherent oracle and ideal operations."
+      },
+      {
+        "title": "Trace the first amplification",
+        "text": "Phase flip:−1/4; mean 7/32; reflected marked amplitude 11/16, probability 121/256."
+      },
+      {
+        "title": "Choose the iteration count",
+        "text": "Three iterations give about 96.13% success, not certainty; additional gates and verification still cost resources."
+      },
+      {
+        "title": "Assess the claim",
+        "text": "A query-count improvement does not establish end-to-end hardware advantage or solve every hard problem."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Sixteen amplitudes mean measuring all 16 answers at once.",
+        "correction": "One measurement returns one outcome; interference shapes its probability."
+      },
+      {
+        "claim": "A quantum benchmark settles P versus NP.",
+        "correction": "A specific experimental comparison and the unresolved classical complexity question are different claims."
+      }
+    ],
+    "industry": {
+      "title": "Useful advantage depends on the workflow",
+      "body": "Chemistry, optimization and cryptography ask different questions and require different algorithms, accuracy and hardware resources. Compare the complete useful task and a credible classical method, rather than a qubit count alone."
+    },
+    "ai": {
+      "title": "Generated claims still need the right kind of evidence",
+      "body": "AI can help search for algorithms or proofs. A convincing explanation does not replace a checked theorem, a fair experiment or an explicit approximation guarantee."
+    },
+    "takeaways": [
+      "Quantum interference changes outcome probabilities; measurement does not reveal every amplitude.",
+      "The 16-state example uses three oracle queries and has 96.13% ideal success, with additional costs omitted.",
+      "Keep proven limits, open problems, experimental comparisons and roadmaps separate."
+    ],
+    "glossary": [
+      {
+        "term": "Amplitude",
+        "definition": "A generally complex coefficient whose squared magnitude contributes to a measurement probability."
+      },
+      {
+        "term": "Oracle query",
+        "definition": "One use of an assumed operation that encodes the search predicate; its realization has a cost."
+      },
+      {
+        "term": "Quantum advantage",
+        "definition": "An advantage for a specified task and comparison, requiring a defined resource and error measure."
+      },
+      {
+        "term": "Approximation",
+        "definition": "Relaxing solution quality according to an explicit criterion, sometimes with a proved guarantee."
+      },
+      {
+        "term": "Heuristic",
+        "definition": "A strategy whose usefulness may be empirical without a general quality guarantee."
+      },
+      {
+        "term": "Classical baseline",
+        "definition": "The specified nonquantum method used for a fair comparison."
+      }
+    ]
+  },
+  "zh": {
+    "title": "计算极限与量子计算",
+    "dek": "定理、未解决问题和成功实验，需要不同的证据。",
+    "scenario": "一个 AI 助手提出用量子算法搜索16个候选方案，并称它突破了计算极限。接受这个说法前，要先问：统计的是什么成本，答案怎样核对，结果依赖哪些条件？在一个明确任务上取得加速，并不等于所有计算边界都被消除。",
+    "sections": [
+      {
+        "heading": "先分清定理与机器表现的主张",
+        "paragraphs": [
+          "定理是在明确数学假设下成立的结论。第49课说明，不存在对所有任意程序/输入都正确且停机的通用停机判定算法。相反，P 与 NP 是否相等，在2026年12月7日核对的 Clay 公开记录中仍未解决。一次快速演示，不会改变这两种不同的状态。",
+          "实验中的优势，是针对特定任务、输入族、误差要求和资源口径，与某个经典计算基线比较。要看基线是否包含当前有竞争力的算法，预处理和重复运行是否计入，以及其他研究者能否核对输出。厂商路线图是计划，测量结果是其条件内的证据；两者都不自动成为通用复杂度定理。"
+        ]
+      },
+      {
+        "heading": "振幅变化，决定测到什么的概率",
+        "paragraphs": [
+          "量子状态用振幅描述各个基态。四个理想量子比特有16个基态，但测量一次只得到一个四位结果，不会直接读出16个答案。概率由振幅的模平方给出。算法需要通过干涉，让有用结果更可能出现；只说“同时尝试一切”，省略了真正决定结果的机制。",
+          "Grover 搜索假设存在能相干实现的查询操作，即标记满足判定条件的候选项。先建立相等振幅，再对目标态翻转相位，随后让振幅关于平均值反射。重复这两步，可以放大目标结果的概率。判定条件和数据访问都必须实现；把一次 oracle 查询作为基本成本，不意味着普通数据库能免费变成量子查询接口。"
+        ]
+      },
+      {
+        "heading": "跟踪16个候选项的理想搜索",
+        "paragraphs": [
+          "假设 N=16，恰好一个目标，所有操作无误差。初始各振幅均为1/4，目标概率为1/16=6.25%。第一次查询把目标振幅改为−1/4，此时平均振幅为7/32。反射将振幅 a 变成2×平均值−a，因此目标振幅变为11/16，其他振幅变为3/16；目标概率为121/256，约47.27%。",
+          "两次和三次迭代后，目标概率约为90.84%和96.13%。一般地，令 sin²θ=1/16，r 次迭代后的成功概率为 sin²((2r+1)θ)。三次迭代用了三次相位 oracle 查询，还要执行反射及其他量子门；测量仍可能失败，返回候选也可继续核对。迭代并非越多越好，因为概率放大可能转过最佳位置。这是理想概率计算，不是量子硬件实测，更不是与 CPU 的计时比较。"
+        ]
+      },
+      {
+        "heading": "量子加速依赖特定问题结构",
+        "paragraphs": [
+          "在合适成功概率下，Grover 将无结构搜索的查询数量从经典的 N 量级降为√N 量级，属于平方加速。若原搜索空间有2^n项，平方根仍为2^(n/2)，对 n 依然是指数增长。数据准备、oracle 内部量子门、纠错和读出，可能主导总时间。Shor 算法利用另一类结构，在适当量子计算模型中以多项式时间分解整数、计算离散对数。",
+          "这些结果没有提供一个已知的、能高效解决所有 NP 完全问题的量子算法，也没有解决经典 P=NP 或任意程序的停机问题。另一条路线是允许近似：在明确质量条件下求解，有时能证明误差界限；启发式则可能只有部分实例表现不错。声称解决了难题前，先说明有没有改变答案质量、输入范围或其他要求。"
+        ]
+      },
+      {
+        "heading": "把当前量子与 AI 主张放回证据范围",
+        "paragraphs": [
+          "IBM 在2026年11月11日的开发者大会报告中，介绍了特定任务的量子优势演示、验证流程与实用化路径。这是提供方的报告；应分清已演示的电路与未来硬件目标，再检查任务和经典比较方法，才能评价优势主张。本课没有独立复现这些实验。",
+          "审查 AI 提出的算法或证明时，应在候选内容之外固定问题和通过标准。定理需要有效证明，硬件主张需要可重复测量，近似结果需要明确的误差或质量界限。一个反例就能推翻错误的全称主张；通过有限测试却不能证明全称正确。实际工作中应判断：这份具体证据支持什么结论，代价是什么，是否适用于眼前任务。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "证据需要对应具体计算主张",
+      "nodes": [
+        {
+          "label": "主张类型",
+          "detail": "定理、未解决问题、实验，还是路线图？"
+        },
+        {
+          "label": "理想 Grover 搜索",
+          "detail": "16态、一个目标；相位翻转→反射→测量"
+        },
+        {
+          "label": "计算出的成功率",
+          "detail": "0/1/2/3次迭代：6.25/47.27/90.84/96.13%"
+        },
+        {
+          "label": "条件与成本",
+          "detail": "查询、量子门、加载、误差与经典基线"
+        }
+      ],
+      "caption": "概率来自单目标、无误差的理想振幅计算，不是硬件测评。P 与 NP 以及一般停机问题，保持各自不同的数学状态。",
+      "alt": "16个等振幅候选经过相位查询与反射，三次迭代的目标概率升至96.13%；测量只产生一个候选，再由检查器核对。AI提出的突破主张进入定理、实验与条件检查。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确模型",
+        "text": "N=16、一个目标、相干oracle及无误差操作。"
+      },
+      {
+        "title": "跟踪第一次放大",
+        "text": "翻相位后目标振幅−1/4，均值7/32，反射后11/16，概率121/256。"
+      },
+      {
+        "title": "选择迭代次数",
+        "text": "三次迭代约96.13%成功，并非必然成功；其他量子门与结果核对仍需成本。"
+      },
+      {
+        "title": "判断主张",
+        "text": "查询数量减少，不等于完整硬件流程优于经典机器，也没有解决所有难题。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "有16个振幅，就能一次测到16个答案。",
+        "correction": "一次测量得到一个结果；干涉改变的是各结果出现的概率。"
+      },
+      {
+        "claim": "量子基准取得优势，就解决了 P 与 NP。",
+        "correction": "特定实验比较与尚未解决的经典复杂度问题，是不同主张。"
+      }
+    ],
+    "industry": {
+      "title": "是否有用，要看完整工作流程",
+      "body": "化学、优化和密码学提出不同问题，对算法、精度和硬件资源的要求也不同。应比较完整有用任务和有竞争力的经典方法，不能只看量子比特数。"
+    },
+    "ai": {
+      "title": "生成的主张，也需要合适证据",
+      "body": "AI 可以协助寻找算法或证明；有说服力的解释，不能替代已核对的定理、公平实验或明确的近似保证。"
+    },
+    "takeaways": [
+      "量子干涉改变结果概率；测量不会读出全部振幅。",
+      "16态例子用三次oracle查询达到96.13%的理想成功率，还省略了其他成本。",
+      "分清已证明边界、开放问题、实验比较与未来路线图。"
+    ],
+    "glossary": [
+      {
+        "term": "振幅",
+        "definition": "通常为复数的系数，其模平方决定测量概率。"
+      },
+      {
+        "term": "Oracle 查询",
+        "definition": "调用一次表示搜索判定条件的假定操作，实际实现仍有成本。"
+      },
+      {
+        "term": "量子优势",
+        "definition": "在明确任务、资源和误差要求下，相对指定经典方法的优势。"
+      },
+      {
+        "term": "近似",
+        "definition": "按明确标准放宽答案质量，有时具有已证明保证。"
+      },
+      {
+        "term": "启发式",
+        "definition": "可能依靠经验取得效果，但未必有一般质量保证的方法。"
+      },
+      {
+        "term": "经典基线",
+        "definition": "用于公平比较的明确非量子算法与运行条件。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "IBM Quantum Learning — Description of Grover’s algorithm",
+      "url": "https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/grover-algorithm/grover-algorithm-description",
+      "supports": "Phase query gates, coherent oracle construction and the amplitude-amplification mechanism.",
+      "supports_zh": "核对相位查询、相干oracle的实现要求与振幅放大机制。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Microsoft Azure Quantum — Theory of Grover’s search algorithm",
+      "url": "https://learn.microsoft.com/en-us/azure/quantum/concepts-grovers",
+      "supports": "Success probability after r iterations, marked-state assumptions and quadratic query improvement.",
+      "supports_zh": "核对迭代后的成功概率、目标态数量假设及平方查询加速。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Peter Shor — Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms",
+      "url": "https://arxiv.org/abs/quant-ph/9508027",
+      "supports": "Polynomial quantum algorithms for these specific structured problems; not a solver for all problems.",
+      "supports_zh": "核对特定结构问题的多项式量子算法，不将其扩大为所有问题的求解器。",
+      "checked": "2026-12-07",
+      "published_at": "1996-01-25"
+    },
+    {
+      "id": "s4",
+      "title": "Clay Mathematics Institute — P vs NP",
+      "url": "https://www.claymath.org/millennium/p-vs-np/",
+      "supports": "The public P versus NP question remains listed as unsolved on the verification date.",
+      "supports_zh": "核对检查日公开的 P 与 NP 问题仍列为未解决。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "IBM Quantum — The year of advantage—and what comes next",
+      "url": "https://www.ibm.com/quantum/blog/qdc-2026",
+      "supports": "Dated provider account of task-specific demonstrations, verification and roadmap goals; no hardware metric or general advantage claim is adopted.",
+      "supports_zh": "核对提供方对特定任务演示、验证和路线图目标的报告；不采用硬件性能数字或普遍优势结论。",
+      "checked": "2026-12-07",
+      "published_at": "2026-11-11"
+    },
+    {
+      "id": "s6",
+      "title": "Scott Aaronson — Quantum Computing lecture",
+      "url": "https://www.scottaaronson.com/democritus/lec10.html",
+      "supports": "Quantum computation, interference and the distinction between factoring, black-box search and the unresolved NP-complete question; used for conceptual scope, not a new experimental claim.",
+      "supports_zh": "核对量子计算、干涉，以及因数分解、黑盒搜索与NP完全问题的不同范围；用于概念边界，不作为新实验结论。",
+      "checked": "2026-12-07"
+    }
+  ]
+}

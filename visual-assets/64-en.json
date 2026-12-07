@@ -1,0 +1,39 @@
+{
+  "lesson_id": "64",
+  "language": "en",
+  "path": "visual-assets/en/64.png",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "prompt_path": "visual-assets/prompts/64-en.txt",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "c5d9e64390f2e5f3f62fc9d82ff3986920bec07c979c6b01aba3e52df7b31358",
+  "review_status": "viewed-and-checked",
+  "review_notes": "Each current/edit target and selected final PNG opened with view_image; at most two images per view call. 24GiB total; three requests use22GiB, four24GiB with zero margin, five26GiB;2GiB toy reserve gives22GiB budget and at most3 requests. Corrected bar now labels12weights+4workspace+6KV(3×2)+2headroom=24; no deployment-safety guarantee. Transfer4GiB/8GiB/s=.5s is assumed one-way transfer only; setup/contention/copies/return excluded. Activation checkpointing explicitly recomputes intermediates and is not durable crash recovery. Completed-step checkpoint100→unsaved101/102→failure→restore100 and next101. Sandbox permission boundaries separate from memory admission; runtime/driver/kernel/model version changes require measurement. EN batch/waiting wording corrected; illustrative scenes and no benchmark boundary explicit. AI-assisted editorial and visual checks only; no independent human expert or learner validation.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/64-en-correction.txt"
+  ],
+  "prior_versions": [
+    {
+      "lesson_id": "64",
+      "language": "en",
+      "path": "visual-assets/en/64.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-07",
+      "prompt_path": "visual-assets/prompts/64-en.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "5fb1ae9c4f080fb623f42067e27ee3c56d3792286587ab3b50bcc20c8133ec9a",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "archived_path": "visual-assets/drafts/64-en-5fb1ae9c.png"
+    }
+  ],
+  "revised_at": "2026-12-07",
+  "reviewed_at": "2026-12-07",
+  "review_id": "season-06-2026-12-07"
+}
