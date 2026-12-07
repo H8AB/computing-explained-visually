@@ -1,0 +1,558 @@
+{
+  "review_id": "season-08-2026-12-07-85-88",
+  "reviewed_at": "2026-12-07",
+  "lessons": [
+    {
+      "lesson_id": "85",
+      "unit_id": "T01-L1",
+      "related_unit_ids": [
+        "T01-L1",
+        "T02-L1"
+      ],
+      "prerequisites": [
+        "05",
+        "06"
+      ],
+      "original_title_zh": "信息怎样变成比特",
+      "original_title_en": "How information becomes bits",
+      "title_zh": "Unicode与UTF-8文字编码",
+      "title_en": "Unicode and UTF-8 text encoding",
+      "scope": "Deep-dive expansion of existing units; no new canonical unit.",
+      "depth": {
+        "en_main_words": 734,
+        "zh_main_han_characters": 1004,
+        "sections": 5,
+        "paragraphs_per_section": 2,
+        "walkthrough": 4,
+        "takeaways": 3
+      },
+      "worked_contract": {
+        "text": "Aé中👩‍💻",
+        "code_points": [
+          "U+0041",
+          "U+00E9",
+          "U+4E2D",
+          "U+1F469",
+          "U+200D",
+          "U+1F4BB"
+        ],
+        "utf8_hex_by_code_point": [
+          "41",
+          "C3 A9",
+          "E4 B8 AD",
+          "F0 9F 91 A9",
+          "E2 80 8D",
+          "F0 9F 92 BB"
+        ],
+        "code_point_count": 6,
+        "utf8_bytes": 17,
+        "extended_grapheme_clusters": [
+          "A",
+          "é",
+          "中",
+          "👩‍💻"
+        ],
+        "grapheme_count": 4,
+        "normalization": {
+          "composed": "é",
+          "composed_code_points": 1,
+          "composed_bytes": 2,
+          "decomposed": "é",
+          "decomposed_code_points": 2,
+          "decomposed_bytes": 3,
+          "NFC_equal": true
+        },
+        "token_count": null,
+        "limits": "Unicode18 default extended-grapheme rules for this example; font rendering may vary. No universal model-token count; must name and run tokenizer/version. UTF-8 byte stream split inside a multibyte sequence needs buffering, not independent decoding."
+      },
+      "language_review": "Read all EN/ZH titles, subtitles, scenario, sections, diagrams, walkthroughs, misconceptions, industry/AI text, takeaways, glossary and sources. Natural English number spacing reviewed without breaking UTF-8, binary32/64 or float32 identifiers; Chinese numerical-rule wording clarified.",
+      "sources_verified": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc3629.html",
+          "checked": "2026-12-07",
+          "published_at": "2003-11",
+          "supports": "Checks valid scalar encodings and one-to-four-byte UTF-8 sequences.",
+          "supports_zh": "核对合法标量编码与1至4字节UTF-8序列。"
+        },
+        {
+          "url": "https://www.unicode.org/reports/tr29/tr29-49.html",
+          "checked": "2026-12-07",
+          "published_at": "2026-09-01",
+          "supports": "Checks Unicode 18 default extended-grapheme boundaries, not a universal font-rendering guarantee.",
+          "supports_zh": "核对Unicode18默认扩展字素边界，不代表所有字体渲染保证。"
+        },
+        {
+          "url": "https://www.unicode.org/reports/tr15/tr15-58.html",
+          "checked": "2026-12-07",
+          "published_at": "2026-08-12",
+          "supports": "Checks canonical normalization and NFC; visual confusability is separate.",
+          "supports_zh": "核对规范等价与NFC；形似问题另行处理。"
+        },
+        {
+          "url": "https://github.com/openai/tiktoken",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Checks model-specific byte-pair tokenization; no tokenizer run or token count claimed here.",
+          "supports_zh": "核对模型特定字节对分词；本课未声称实际分词运行或token计数。"
+        }
+      ],
+      "current_context_ids": [
+        "s8-unicode-token-boundaries"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/85.png",
+          "sha256": "feb8fe1d193487200a0f9a893b93d1660ea56b08c5fcc82de57838d78cc19085",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Checked every code point and hex byte, totals of 17 bytes / 6 code points / 4 grapheme clusters, the 11-byte emoji, NFC counts and streaming C3 + A9. Corrected the tokenizer label to specify a named version not run here, and made the final heading natural.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/85-en-correction.txt",
+            "visual-assets/prompts/85-en-correction-2.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/85.png",
+          "sha256": "eb6f20f6478d741acba1666b29c5a075d6a453ffb8f7abedf5221940d958f1bc",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Checked all six encoding rows, totals of 17 / 6 / 4, the 11-byte emoji, NFC and streaming buffering. Changed the final heading to 实际使用时，分开检查 while retaining all mechanisms.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/85-zh-correction.txt"
+          ]
+        }
+      },
+      "limits": "Content arithmetic/logic review and bounded comparisons; no production guarantee, model call, source-code implementation claim or independent human validation. Code links intentionally left for owner integration."
+    },
+    {
+      "lesson_id": "86",
+      "unit_id": "T01-L1",
+      "related_unit_ids": [
+        "T01-L1",
+        "T02-L1"
+      ],
+      "prerequisites": [
+        "05",
+        "06"
+      ],
+      "original_title_zh": "信息怎样变成比特",
+      "original_title_en": "How information becomes bits",
+      "title_zh": "整数溢出与浮点数误差",
+      "title_en": "Integer overflow and floating-point error",
+      "scope": "Deep-dive expansion of existing units; no new canonical unit.",
+      "depth": {
+        "en_main_words": 726,
+        "zh_main_han_characters": 1151,
+        "sections": 5,
+        "paragraphs_per_section": 2,
+        "walkthrough": 4,
+        "takeaways": 3
+      },
+      "worked_contract": {
+        "unsigned_model_bits": 8,
+        "unsigned_range": [
+          0,
+          255
+        ],
+        "input_add": [
+          250,
+          10
+        ],
+        "mathematical_sum": 260,
+        "modulus": 256,
+        "wrapping_result": 4,
+        "checked_result": "reject: out of range",
+        "signed_8bit_range": [
+          -128,
+          127
+        ],
+        "signed_overflow_policy": "checked reject; do not imply all language runtimes wrap",
+        "binary64": {
+          "repr_sum": "0.30000000000000004",
+          "comparison_to_0_3": false,
+          "isclose_default": true
+        },
+        "binary32": {
+          "input": 16777216,
+          "add": 1,
+          "rounding": "nearest, ties to even",
+          "result": 16777216,
+          "next_representable": 16777218
+        },
+        "limits": "Explicit unsigned8 model; binary32/binary64 specified. Python integers arbitrary precision unlike fixed-width hardware values. No hardware/model benchmark; decimal/minor-unit arithmetic still needs currency and rounding policy."
+      },
+      "language_review": "Read all EN/ZH titles, subtitles, scenario, sections, diagrams, walkthroughs, misconceptions, industry/AI text, takeaways, glossary and sources. Natural English number spacing reviewed without breaking UTF-8, binary32/64 or float32 identifiers; Chinese numerical-rule wording clarified.",
+      "sources_verified": [
+        {
+          "url": "https://eel.is/c++draft/basic.fundamental",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Checks unsigned modulo arithmetic and the signed-overflow caveat; the eight-bit cell is an explicit model, not every promoted expression.",
+          "supports_zh": "核对无符号模算术与有符号溢出限制；8位格子是明确模型，不代表任意提升后的表达式。"
+        },
+        {
+          "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Checks binary fraction approximation, display and comparison limits.",
+          "supports_zh": "核对二进制分数近似、显示与比较边界。"
+        },
+        {
+          "url": "https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Current versioned guidance on non-associativity and intermediate precision; no model or accelerator benchmark is run.",
+          "supports_zh": "核对当前版本关于非结合性与中间精度的指南；本课不运行模型或加速器测评。"
+        }
+      ],
+      "current_context_ids": [
+        "s8-numerical-precision"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/86.png",
+          "sha256": "cabe58dfa125b96936f882cdb584c36034a4cbf1b006525a89db999f1675e15e",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Checked both eight-bit ranges, 250 + 10 = 260, wrap result 4, checked rejection, the binary64 result and false comparison, and binary32 endpoints 16777216 / 16777218 with midpoint 16777217 rounding left. Clarified even final significand bit and localized the fictional USD bill to 250 + shipping 10 = 260.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/86-en-correction.txt",
+            "visual-assets/prompts/86-en-correction-2.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/86.png",
+          "sha256": "9ffb2c3124f08997bf03a6ce41de327fa17209395a9d37b6b2a75925d9aae0b8",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Checked every range, value, number-line arrow and AI precision choice. Clarified parity of the binary significand, the fictional CNY bill, natural rule wording and 24 binary significant bits. Fixed a spurious middle digit introduced by an edit: final binary64 text is exactly 0.30000000000000004; comparison is (0.1 + 0.2) == 0.3 → False.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/86-zh-correction.txt",
+            "visual-assets/prompts/86-zh-correction-2.txt"
+          ]
+        }
+      },
+      "limits": "Content arithmetic/logic review and bounded comparisons; no production guarantee, model call, source-code implementation claim or independent human validation. Code links intentionally left for owner integration."
+    },
+    {
+      "lesson_id": "87",
+      "unit_id": "T01-L2",
+      "related_unit_ids": [
+        "T01-L2",
+        "T03-L2"
+      ],
+      "prerequisites": [
+        "37",
+        "39"
+      ],
+      "original_title_zh": "怎样相信一个过程是对的",
+      "original_title_en": "How to trust a process",
+      "title_zh": "循环不变量与二分查找正确性",
+      "title_en": "Loop invariants and binary-search correctness",
+      "scope": "Deep-dive expansion of existing units; no new canonical unit.",
+      "depth": {
+        "en_main_words": 694,
+        "zh_main_han_characters": 922,
+        "sections": 5,
+        "paragraphs_per_section": 2,
+        "walkthrough": 4,
+        "takeaways": 3
+      },
+      "worked_contract": {
+        "array": [
+          2,
+          4,
+          4,
+          7,
+          9,
+          12
+        ],
+        "target": 4,
+        "interval": "[lo,hi)",
+        "rule": "mid=lo+(hi-lo)//2; if a[mid]<x:lo=mid+1; else:hi=mid",
+        "invariant": [
+          "0<=lo<=hi<=n",
+          "every i<lo has a[i]<x",
+          "every i>=hi has a[i]>=x"
+        ],
+        "trace": [
+          {
+            "lo": 0,
+            "hi": 6,
+            "mid": 3,
+            "value": 7,
+            "next": [
+              0,
+              3
+            ]
+          },
+          {
+            "lo": 0,
+            "hi": 3,
+            "mid": 1,
+            "value": 4,
+            "next": [
+              0,
+              1
+            ]
+          },
+          {
+            "lo": 0,
+            "hi": 1,
+            "mid": 0,
+            "value": 2,
+            "next": [
+              1,
+              1
+            ]
+          }
+        ],
+        "result": 1,
+        "postcondition": "first insertion position with a[i]>=4; membership only if lo<n and a[lo]==x",
+        "counterexamples": {
+          "target5_result": 3,
+          "target13_result": 6,
+          "empty_result": 0
+        },
+        "limits": "Nondecreasing array and consistent comparison. hi exclusive; never read a[n]. Duplicates allowed, result first equal. Each iteration reduces hi-lo; no random unsorted input correctness claim."
+      },
+      "language_review": "Read all EN/ZH titles, subtitles, scenario, sections, diagrams, walkthroughs, misconceptions, industry/AI text, takeaways, glossary and sources. Natural English number spacing reviewed without breaking UTF-8, binary32/64 or float32 identifiers; Chinese numerical-rule wording clarified.",
+      "sources_verified": [
+        {
+          "url": "https://docs.python.org/3/library/bisect.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Checks bisect_left partition semantics and linear insertion cost after logarithmic search.",
+          "supports_zh": "核对bisect_left分区语义，以及搜索后数组插入仍可能线性的区别。"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/python/cpython/3.15/Lib/bisect.py",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Checks the half-open lower-bound update pattern; the proof and trace are independently explained here.",
+          "supports_zh": "核对半开下界更新方式；本课独立展开证明与轨迹。"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Current output-structure constraints illustrate why shape validation and algorithm correctness are separate; no model is called.",
+          "supports_zh": "以当前输出结构约束说明格式验证与算法正确性不同；本课不调用模型。"
+        }
+      ],
+      "current_context_ids": [
+        "s8-verified-algorithms"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/87.png",
+          "sha256": "df759fcf89db1bb18b203d043c3834d086122cdbe06c8fbf5fa61d055e971d75",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Checked the six-element array and indices, half-open invariant, every trace row, decreasing measure 6 → 3 → 1 → 0, first match at 1, absent target 5 returning 3, target 13 returning 6 without reading a[6], and the empty case. Simplified the tests/proof note.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/87-en-correction.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/87.png",
+          "sha256": "0a88c2bd3522dd0251603db2089189c81f5a507c9c969e57e56a2bf1726044b0",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Corrected the contradictory region illustration to the actual first-step interval [0, 3): indices 0–2 unresolved, indices 3–5 proved ≥ 4, and an empty proved-left region. Checked the full trace, membership guard and boundary cases; clarified 函数约定 and 终止量.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/87-zh-correction.txt"
+          ]
+        }
+      },
+      "limits": "Content arithmetic/logic review and bounded comparisons; no production guarantee, model call, source-code implementation claim or independent human validation. Code links intentionally left for owner integration."
+    },
+    {
+      "lesson_id": "88",
+      "unit_id": "T01-L3",
+      "related_unit_ids": [
+        "T01-L3",
+        "T06-L1"
+      ],
+      "prerequisites": [
+        "17",
+        "38"
+      ],
+      "original_title_zh": "亲手造一个规则世界",
+      "original_title_en": "Building a small rule-governed world",
+      "title_zh": "有限状态机与协议顺序检查",
+      "title_en": "Finite-state machines and protocol validation",
+      "scope": "Deep-dive expansion of existing units; no new canonical unit.",
+      "depth": {
+        "en_main_words": 733,
+        "zh_main_han_characters": 996,
+        "sections": 5,
+        "paragraphs_per_section": 2,
+        "walkthrough": 4,
+        "takeaways": 3
+      },
+      "worked_contract": {
+        "alphabet": [
+          "HELLO",
+          "AUTH",
+          "DATA",
+          "FIN",
+          "CLOSE"
+        ],
+        "states": [
+          "START",
+          "CONNECTED",
+          "READY",
+          "FINISHED",
+          "CLOSED",
+          "ERROR"
+        ],
+        "start": "START",
+        "accepting": [
+          "CLOSED"
+        ],
+        "transitions": {
+          "START": {
+            "HELLO": "CONNECTED"
+          },
+          "CONNECTED": {
+            "AUTH": "READY"
+          },
+          "READY": {
+            "DATA": "READY",
+            "FIN": "FINISHED"
+          },
+          "FINISHED": {
+            "CLOSE": "CLOSED"
+          }
+        },
+        "all_other_transitions": "ERROR",
+        "ERROR": "all events remain ERROR",
+        "CLOSED": "any further event -> ERROR",
+        "accepted": [
+          "HELLO",
+          "AUTH",
+          "DATA",
+          "DATA",
+          "FIN",
+          "CLOSE"
+        ],
+        "accepted_states": [
+          "START",
+          "CONNECTED",
+          "READY",
+          "READY",
+          "READY",
+          "FINISHED",
+          "CLOSED"
+        ],
+        "zero_data_accepted": [
+          "HELLO",
+          "AUTH",
+          "FIN",
+          "CLOSE"
+        ],
+        "rejected": [
+          "HELLO",
+          "DATA",
+          "AUTH",
+          "FIN",
+          "CLOSE"
+        ],
+        "rejected_states": [
+          "START",
+          "CONNECTED",
+          "ERROR",
+          "ERROR",
+          "ERROR",
+          "ERROR"
+        ],
+        "limits": "Toy operation-order DFA, not real TCP/TLS/authentication or payload protocol. AUTH is a trusted abstract event, not implementation of credentials. Finite words accepted only if final state CLOSED; accepted prefixes may be incomplete. Grammar cannot grant authorization or prove payload safety/liveness."
+      },
+      "language_review": "Read all EN/ZH titles, subtitles, scenario, sections, diagrams, walkthroughs, misconceptions, industry/AI text, takeaways, glossary and sources. Natural English number spacing reviewed without breaking UTF-8, binary32/64 or float32 identifiers; Chinese numerical-rule wording clarified.",
+      "sources_verified": [
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs103/cs103.1264/lectures/14/Condensed%20Lecture%20Slides.pdf",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Checks formal finite-state, alphabet, transition and acceptance concepts; toy protocol is original.",
+          "supports_zh": "核对有限状态、字母表、转移与接受概念；教学协议为本课原创。"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+          "checked": "2026-12-07",
+          "published_at": "2022-08",
+          "supports": "Checks that real TCP has separate state-machine and byte-stream semantics; toy AUTH/DATA protocol does not implement TCP.",
+          "supports_zh": "核对真实TCP另有状态机和字节流语义；本例AUTH/DATA协议不实现TCP。"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "supports": "Current guide explicitly separates schema constraints from application business rules and incomplete/refused responses; no model is called.",
+          "supports_zh": "核对当前指南明确区分模式约束、应用业务规则与未完成或拒答响应；不调用模型。"
+        }
+      ],
+      "current_context_ids": [
+        "s8-protocol-constraints"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/88.png",
+          "sha256": "4e44ff42b3eb403cffd06b4269b9bf0f56203a4fbd324eb8b4aa3c73c64b3252",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Checked all 30 transition cells, five allowed non-error transitions, the DATA loop, absorbing ERROR, events after CLOSED, every accepted/rejected trace, zero DATA and the incomplete prefix. Corrected the AI rejection result to enter ERROR without a business effect.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/88-en-correction.txt"
+          ]
+        },
+        "zh": {
+          "path": "visual-assets/zh/88.png",
+          "sha256": "271ab6b075f984002d7f7c69113f285f0c7bd40c832728766b0e9375c23f0904",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "review_status": "passed",
+          "actual_review": "Final selected image directly viewed with view_image, at most two per call; all labels, values, arithmetic, arrows, states, boundaries and language checked.",
+          "notes": "Checked all 30 cells and every trace and arrow. AUTH remains an externally validated abstraction. Corrected the AI result from remaining CONNECTED to entering ERROR, preserving the separate permission/content checks and no business effect.",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/88-zh-correction.txt"
+          ]
+        }
+      },
+      "limits": "Content arithmetic/logic review and bounded comparisons; no production guarantee, model call, source-code implementation claim or independent human validation. Code links intentionally left for owner integration."
+    }
+  ],
+  "verification_path": "reviews/season-08-2026-12-07/85-88-verification.json",
+  "scope": "Only staging content/art/review assets, no repository or website edits."
+}

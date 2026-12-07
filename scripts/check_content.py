@@ -7,9 +7,9 @@ import sys
 from urllib.parse import urlsplit
 
 ROOT=Path(__file__).resolve().parents[1]
-files=sorted((ROOT/'content/lessons').glob('*.json'))
+files=sorted((ROOT/'content/lessons').glob('*.json'),key=lambda p:int(p.stem))
 manifest=json.loads((ROOT/'curriculum/seasons.json').read_text())
-expected_ids=sorted(i for season in manifest['seasons'] for i in season['lesson_ids'])
+expected_ids=sorted((i for season in manifest['seasons'] for i in season['lesson_ids']),key=int)
 assert len(files)==len(expected_ids)
 lessons=[json.loads(p.read_text()) for p in files]
 ids=[x['id'] for x in lessons]
@@ -40,6 +40,7 @@ for l in lessons:
         from datetime import date
         assert date.fromisoformat(s['checked'])<=date.fromisoformat(manifest['released_at'])
         assert s['title'] and s['supports']
+        if int(l['id'])>=85:assert isinstance(s.get('supports_zh'),str) and s['supports_zh'].strip(),(l['id'],'Chinese source-support note required')
     assert shape(l['zh'])==shape(l['en']), ('bilingual shape',l['id'])
     for lang in ['zh','en']:
         v=l[lang]

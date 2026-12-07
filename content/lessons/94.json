@@ -1,0 +1,317 @@
+{
+  "id": "94",
+  "unit_id": "T03-L4",
+  "related_unit_ids": [
+    "T03-L4",
+    "T02-L2"
+  ],
+  "lesson_type": "deep-dive",
+  "slug": "dynamic-programming-edit-distance",
+  "track": "T03",
+  "level": "L4",
+  "prerequisites": [
+    "11",
+    "52"
+  ],
+  "season": 8,
+  "verified_at": "2026-12-07",
+  "minutes": 24,
+  "original_title_zh": "最优解、够好解与算得动",
+  "original_title_en": "Optimal, good enough and feasible",
+  "poster_revision": "0.8.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "MIT 6.006 Spring 2020 — Recitation 16, edit distance",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/487dc976eabd0f9bcd6a3c385203ea27_MIT6_006S20_r16.pdf",
+      "supports": "Prefix subproblems, boundaries, edit recurrence and path reconstruction.",
+      "supports_zh": "核对前缀子问题、边界、编辑递推与路径恢复。",
+      "checked": "2026-12-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "course term Spring 2020; exact publication date not stated"
+    },
+    {
+      "id": "s2",
+      "title": "Unicode — UAX #29 Unicode Text Segmentation, revision 49",
+      "url": "https://www.unicode.org/reports/tr29/tr29-49.html",
+      "supports": "Distinguishes code points and user-perceived character boundaries; not a semantic-similarity measure.",
+      "supports_zh": "核对码点与用户感知字符边界的区别，不作为语义相似度。",
+      "checked": "2026-12-07",
+      "published": "2026-09-01",
+      "observed_at": "2026-12-07",
+      "publication_date_status": "dated standard version",
+      "source_version": "Unicode 18.0.0 / revision 49"
+    }
+  ],
+  "current_context_ids": [
+    "s8-text-units-and-edit-comparison"
+  ],
+  "en": {
+    "title": "Dynamic programming and text edit distance",
+    "dek": "Build a table of prefix problems, then trace one minimum-cost sequence of edits.",
+    "scenario": "A shop corrects a short OCR result before putting it into a knowledge index. “cat” became “cut”: how much literal text changed, and what can that number actually tell us?",
+    "sections": [
+      {
+        "heading": "Define the allowed edits before measuring distance",
+        "paragraphs": [
+          "This lesson uses unit-cost Levenshtein distance. Insert one character, delete one character or substitute one character for another, each costing 1; matching equal characters costs 0. The answer is the smallest total cost among all allowed edit sequences. Moving a character or swapping adjacent characters is not a primitive operation here. A different operation set or cost schedule defines a different problem, even if an application calls both results similarity.",
+          "The worked strings contain ASCII characters, so each character is one Unicode code point. In general a user-perceived character can contain multiple code points, and a byte sequence uses another unit again. Decide segmentation, normalization, case sensitivity and punctuation rules before comparing multilingual text. Unicode’s current text-segmentation annex makes this distinction explicit. Preprocessing is a policy choice: removing accents or punctuation may erase distinctions needed by names, identifiers or a technical task."
+        ]
+      },
+      {
+        "heading": "Replace repeated whole-string guesses with prefix states",
+        "paragraphs": [
+          "Let D[i,j] be the minimum cost of converting the first i characters of source s into the first j characters of target t. The empty-prefix boundaries are D[i, 0]=i and D[0,j]=j, because deleting or inserting that many characters is necessary. For nonempty prefixes, the final alignment step either deletes s[i−1], inserts t[j−1], or matches/substitutes those last characters.",
+          "Thus D[i,j]=min(D[i−1,j]+1, D[i,j−1]+1, D[i−1,j−1]+cost), where cost is 0 for equal characters and 1 otherwise. Each candidate extends a smaller optimal prefix solution. If the prefix part of an optimal final edit were not itself optimal, replacing it with a cheaper prefix would improve the whole sequence, a contradiction. Shared subproblems make storing results useful; taking a locally plausible edit without comparing the remaining possibilities need not minimize the total."
+        ]
+      },
+      {
+        "heading": "Fill every cell for cat → cut",
+        "paragraphs": [
+          "Use source-prefix rows ε,c,ca,cat and target-prefix columns ε,c,cu,cut. The complete table is [0,1,2,3]; [1,0,1,2]; [2,1,1,2]; [3,2,2,1]. Fill from shorter prefixes to longer ones so the three predecessor cells already exist. For D[2,2], converting ca to cu, deletion costs 1+1=2, insertion costs 1+1=2 and substitution uses D[1,1]+1=0+1=1. Choose 1.",
+          "The last t matches the target’s last t, so D[3,3] can extend D[2,2] at zero extra cost, giving final distance 1. The boundary values also make empty-string behavior explicit: transforming empty text into cut costs 3. Under these unit costs, length difference is a lower bound, while replacing the shared-length portion and inserting or deleting the remainder gives an upper bound of the longer length. Such checks help expose a wrongly initialized table."
+        ]
+      },
+      {
+        "heading": "Backtrack to recover a sequence, not just a number",
+        "paragraphs": [
+          "Start at cell (3,3). A zero-cost diagonal step to (2,2) matches t. A cost 1 diagonal to (1,1) substitutes a→u. A zero-cost diagonal to (0,0) matches c. Read these decisions in forward order: match c, substitute a→u, match t. The model reports the single actual edit at source index 1. Multiple predecessor choices can sometimes tie, so one chosen path is not necessarily the only minimum sequence.",
+          "The table and parent choices are also an explanation record: they reveal which prefixes and costs produced the result. Let m and n be the source and target lengths in the selected text unit. This formulation runs in O(mn) time with O(mn) storage for the full table. If only the distance is needed, rolling rows can reduce storage to O(min(m,n)); recovering an edit path then needs extra stored information or a more careful reconstruction algorithm. Choosing less memory changes what evidence is readily available, rather than making the path free."
+        ]
+      },
+      {
+        "heading": "Use literal similarity without claiming semantic understanding",
+        "paragraphs": [
+          "For ab→ba, the distance is 2 under these operations; a transposition-aware variant could give 1. Near spelling can still change meaning or code behavior dramatically, while different phrases may express similar ideas. An edit score cannot establish a factual answer, entailment, translation quality or permission to use a document. It measures the defined sequence operation, not a universal notion of meaning.",
+          "In contemporary AI-assisted ingestion, a team may compare an OCR correction or generated revision against its source, highlight edits and send consequential changes for review. Fuzzy spelling candidates can complement keyword or semantic retrieval, but must be evaluated against the actual language, errors and task. Keep originals, versions and the chosen text-unit policy. The companion numerical model runs no OCR, language model or semantic evaluator; the table explains the deterministic algorithm, not an industry accuracy claim."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Build a table of prefix problems, then trace one minimum-cost sequence of edits.",
+      "nodes": [
+        {
+          "label": "State",
+          "detail": "D[i,j]: minimum cost for the two prefixes"
+        },
+        {
+          "label": "Boundary",
+          "detail": "D[i, 0]=i; D[0,j]=j"
+        },
+        {
+          "label": "Recurrence",
+          "detail": "Minimum of delete, insert and match/substitute"
+        },
+        {
+          "label": "Complete table",
+          "detail": "cat→cut gives D[3,3]=1"
+        },
+        {
+          "label": "Backtrace",
+          "detail": "match c; substitute a→u; match t"
+        }
+      ],
+      "caption": "Rows ε,c,ca,cat and columns ε,c,cu,cut form the full 4×4 table. Backtracking (3,3)→(2,2)→(1,1)→(0,0) recovers one substitution. The units and allowed operations determine the distance. In the complexity formulas, m and n are the source and target lengths in the selected text unit.",
+      "alt": "Rows ε,c,ca,cat and columns ε,c,cu,cut form the full 4×4 table. Backtracking (3,3)→(2,2)→(1,1)→(0,0) recovers one substitution. The units and allowed operations determine the distance."
+    },
+    "walkthrough": [
+      {
+        "title": "Set the model",
+        "text": "Insert/delete/substitute cost 1; matching costs 0; no swap primitive."
+      },
+      {
+        "title": "Solve the smaller states",
+        "text": "Initialize empty prefixes and fill cells after their predecessors."
+      },
+      {
+        "title": "Inspect the decisive cell",
+        "text": "D[2,2]=min(2,2,1)=1 for ca→cu."
+      },
+      {
+        "title": "Recover and limit",
+        "text": "Reverse the backtrace and distinguish literal edits from meaning."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Edit distance measures how well two texts mean the same thing.",
+        "correction": "It minimizes specified literal edits, not semantic agreement."
+      },
+      {
+        "claim": "ab→ba must cost 1 because the letters only swapped.",
+        "correction": "This operation set has no transposition; its minimum is 2."
+      },
+      {
+        "claim": "A smaller memory table always preserves the same easy explanation.",
+        "correction": "Rolling rows give the distance, but path reconstruction needs additional work or information."
+      }
+    ],
+    "industry": {
+      "title": "Text changes can have consequential effects",
+      "body": "A small edit in a product code, rule or generated answer may require substantial review."
+    },
+    "ai": {
+      "title": "Generated revisions need a comparison contract",
+      "body": "Literal change tracking can assist review without proving the revised text true or semantically equivalent."
+    },
+    "takeaways": [
+      "Define operations, costs and text units first.",
+      "Derive states, boundaries and recurrence before filling the table.",
+      "Recover a path while keeping semantic and implementation limits clear."
+    ],
+    "glossary": [
+      {
+        "term": "Dynamic programming",
+        "definition": "Reuse solutions to overlapping subproblems in a justified dependency order."
+      },
+      {
+        "term": "Prefix state",
+        "definition": "A subproblem involving only the initial portions of the inputs."
+      },
+      {
+        "term": "Backtracking",
+        "definition": "Follow choices from the final state to recover a solution."
+      },
+      {
+        "term": "Grapheme cluster",
+        "definition": "A text segment approximating one user-perceived character."
+      }
+    ]
+  },
+  "zh": {
+    "title": "动态规划与文本编辑距离",
+    "dek": "把前缀问题填成表，再回溯一条最小代价编辑路径。",
+    "scenario": "商店把 OCR 短文本校正后放进知识索引。cat 变成 cut，字面上改了多少？这个数字又不能说明什么？",
+    "sections": [
+      {
+        "heading": "先规定哪些操作允许、每次代价多少",
+        "paragraphs": [
+          "本课采用单位代价的 Levenshtein 编辑距离：插入一个字符、删除一个字符或替换一个字符，每次编辑计 1；相同字符匹配花 0。答案是在全部允许编辑序列中，总代价最小的一个值。移动或交换相邻字符不算独立操作；即使都叫“相似度”，换操作或代价，就变成另一个问题。",
+          "算例只含 ASCII，每个字符对应一个 Unicode 码点。一般文字中，一个人眼看到的字符可能含多个码点，按字节又是另一单位。比较多语文本前，应确定分段、规范化、大小写和标点约定；当前 Unicode 分段规范也明确区分这些元素。预处理不是无害步骤：删除重音或标点，可能抹去姓名、编号或技术任务中的关键差别。"
+        ]
+      },
+      {
+        "heading": "用前缀状态，代替反复猜整段修改",
+        "paragraphs": [
+          "定义 D[i,j]为源文本前 i 个字符变成目标前 j 个字符的最小代价。空前缀边界是 D[i,0]=i、D[0,j]=j，因为必须删除或插入这么多个字符。对非空前缀，最后一步对齐只可能删除源末字符、插入目标末字符，或把两者匹配／替换。",
+          "因此 D[i,j]取三者最小：D[i−1,j]+1、D[i,j−1]+1、D[i−1,j−1]+cost，相同字符 cost=0，否则 1。每项都是在更小前缀的最优解上补最后一步；若最优整段中的前缀不最优，换成更便宜前缀就能再降低总价，产生矛盾。重复出现的子问题值得保存，眼前看似合理的单次修改却未必让全程最省。"
+        ]
+      },
+      {
+        "heading": "为 cat→cut 填完每一个格子",
+        "paragraphs": [
+          "行是源前缀ε、c、ca、cat，列是目标前缀ε、c、cu、cut。完整四行为[0,1,2,3]、[1,0,1,2]、[2,1,1,2]、[3,2,2,1]。从短前缀向长前缀填，三种前驱都已可用。例如 ca→cu 的 D[2,2]：删除 1+1=2，插入 1+1=2，替换 D[1,1]+1=0+1=1，所以取 1。",
+          "最后的 t 相同，D[3,3]可从 D[2,2]零代价匹配，最终距离为 1。边界还说明空文本变为 cut 需 3 次插入。在此单位代价下，长度差是下界；先替换共同长度部分，再补插入或删除，可给出较长长度这个上界。这样的小检查，有助发现边界初始化错误。"
+        ]
+      },
+      {
+        "heading": "回溯得到过程，而不只看最后数字",
+        "paragraphs": [
+          "从(3,3)出发，零代价对角到(2,2)，匹配 t；再花 1 沿对角到(1,1)，把 a 换为 u；最后零代价到(0,0)，匹配 c。按正向读，就是匹配 c、替换 a→u、匹配 t；模型只报告源索引 1 上的那次实际编辑。多个前驱的代价有时相同，所以选到的一条最优路径，不一定是唯一答案。",
+          "完整表与前驱选择也是解释记录，能说明哪些前缀和代价产生了结果。令m、n分别为两串按所选文字单位计算的长度。时间为 O(mn)，完整表占 O(mn)空间；只要距离时，可用滚动行缩到 O(min(m,n))，但恢复路径还需额外信息，或更细致的重建算法。少用内存会改变手边可供追踪的证据，并不会自动保留编辑路径。"
+        ]
+      },
+      {
+        "heading": "使用字面相似，别把它当作理解含义",
+        "paragraphs": [
+          "ab→ba 在本操作集合下需 2，而支持换位的另一种距离可能只算 1。拼写很近也可能含义或代码行为差很多，不同表达却可能意思相近。编辑分数不能证明事实、蕴含关系、翻译质量或文档权限；它测量特定序列操作，不是意义的通用尺度。",
+          "在 AI 辅助文档导入与处理中可以把 OCR 校正或生成修改与原件对照，标出编辑，再交人检查重要变化。模糊拼写候选可以补充关键词或语义检索，但仍须匹配具体语言、错误分布与任务来评估。应保留原文、版本和文字单位约定。配套数值模型没有运行 OCR、大模型或语义评估；这张表说明确定性算法，不是产业准确率主张。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "把前缀问题填成表，再回溯一条最小代价编辑路径。",
+      "nodes": [
+        {
+          "label": "状态",
+          "detail": "D[i,j]是两个前缀的最小代价"
+        },
+        {
+          "label": "边界",
+          "detail": "D[i,0]=i，D[0,j]=j"
+        },
+        {
+          "label": "递推",
+          "detail": "删除、插入、匹配或替换，取最小"
+        },
+        {
+          "label": "完整表",
+          "detail": "cat→cut 的 D[3,3]=1"
+        },
+        {
+          "label": "回溯",
+          "detail": "匹配 c，替换 a→u，匹配 t"
+        }
+      ],
+      "caption": "行ε,c,ca,cat 与列ε,c,cu,cut 构成完整 4×4 表；沿(3,3)→(2,2)→(1,1)→(0,0)回溯得到一次替换。单位和允许操作共同决定距离。 复杂度中的m、n分别为原文与目标文本按所选文字单位计算的长度。",
+      "alt": "行ε,c,ca,cat 与列ε,c,cu,cut 构成完整 4×4 表；沿(3,3)→(2,2)→(1,1)→(0,0)回溯得到一次替换。单位和允许操作共同决定距离。"
+    },
+    "walkthrough": [
+      {
+        "title": "设定模型",
+        "text": "插入删除替换各 1，匹配 0，没有换位操作。"
+      },
+      {
+        "title": "先解小状态",
+        "text": "初始化空前缀，前驱可用后再填格。"
+      },
+      {
+        "title": "检查关键格",
+        "text": "ca→cu 的 D[2,2]=min(2,2,1)=1。"
+      },
+      {
+        "title": "恢复并限定",
+        "text": "倒转回溯顺序，分清字面修改与意义。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "编辑距离衡量意思有多相同。",
+        "correction": "它最小化规定的字面编辑，不判断语义一致。"
+      },
+      {
+        "claim": "ab→ba 只是交换，所以必为 1。",
+        "correction": "本操作集合不含换位，最小值是 2。"
+      },
+      {
+        "claim": "只保留少量行，也自动保留完整解释。",
+        "correction": "滚动行能算距离，恢复路径还要信息或额外工作。"
+      }
+    ],
+    "industry": {
+      "title": "短修改也可能后果很大",
+      "body": "商品编号、规则或生成回答的一处小改动，也可能需要重要审阅。"
+    },
+    "ai": {
+      "title": "生成修改需要比较约定",
+      "body": "字面变化能辅助检查，却不证明修改后真实或意义不变。"
+    },
+    "takeaways": [
+      "先明确操作、代价和文字单位。",
+      "从状态、边界与递推推导表格。",
+      "恢复具体路径，同时保留语义与实现边界。"
+    ],
+    "glossary": [
+      {
+        "term": "动态规划",
+        "definition": "按有依据的依赖顺序，复用重复子问题的解。"
+      },
+      {
+        "term": "前缀状态",
+        "definition": "只涉及输入开头一部分的子问题。"
+      },
+      {
+        "term": "回溯",
+        "definition": "从最终状态沿选择返回，恢复解的过程。"
+      },
+      {
+        "term": "字素簇",
+        "definition": "近似人眼一个字符的文字片段。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-07"
+}

@@ -1,0 +1,318 @@
+{
+  "id": "93",
+  "unit_id": "T03-L2",
+  "related_unit_ids": [
+    "T03-L2",
+    "T03-L1"
+  ],
+  "lesson_type": "deep-dive",
+  "slug": "sorting-stability-search",
+  "track": "T03",
+  "level": "L2",
+  "prerequisites": [
+    "14",
+    "39"
+  ],
+  "season": 8,
+  "verified_at": "2026-12-07",
+  "minutes": 24,
+  "original_title_zh": "沿着图走一遍算法",
+  "original_title_en": "Following an algorithm through a graph",
+  "poster_revision": "0.8.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python Documentation — Sorting Techniques",
+      "url": "https://docs.python.org/3/howto/sorting.html",
+      "supports": "Stable sorting, key functions, multiple sort passes and explicit treatment of unordered values.",
+      "supports_zh": "核对稳定性、取键、多轮排序与无序值的处理。",
+      "checked": "2026-12-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "not stated; observed current documentation",
+      "source_version": "Observed Python 3.15.2 documentation"
+    },
+    {
+      "id": "s2",
+      "title": "Python Documentation — bisect",
+      "url": "https://docs.python.org/3/library/bisect.html",
+      "supports": "Sorted-input precondition, lower-bound partition and search versus insertion cost.",
+      "supports_zh": "核对有序前提、下界分区，以及查找与插入代价。",
+      "checked": "2026-12-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "not stated; observed current documentation",
+      "source_version": "Observed Python 3.15.2 documentation"
+    }
+  ],
+  "current_context_ids": [
+    "s8-sorted-data-contracts"
+  ],
+  "en": {
+    "title": "Sorting, stability and search",
+    "dek": "Order records without losing tie order, then search only under the matching sorted condition.",
+    "scenario": "A shop prioritizes four requests. Two share each priority, so sorting must say what happens to people who arrived earlier, not merely put the numbers in order.",
+    "sections": [
+      {
+        "heading": "Define the key, order and meaning of a tie",
+        "paragraphs": [
+          "Let the arrival sequence be A with priority 2, B with 1, C with 2 and D with 1. We sort by increasing priority, so priority 1 is served first. Labels preserve identity and arrival order; they are not a second alphabetic comparison key. A stable sort keeps the input order among equal keys: B before D and A before C. Stability says nothing about whether the priority policy is fair or the input arrival record is trustworthy.",
+          "Choose an ordering contract before choosing an algorithm. Numeric ascending, text collation and a model score are different keys. Missing values, incomparable types and unordered values such as NaN require explicit treatment. Comparisons must behave consistently; a key that changes during sorting can undermine the result. If arrival order matters, record it rather than assuming that a database query or parallel producer happened to return a repeatable sequence."
+        ]
+      },
+      {
+        "heading": "Follow a stable merge from the leaves to the result",
+        "paragraphs": [
+          "The numerical model splits [A 2,B1,C2,D1] into [A 2,B1] and [C2,D1], then into singletons. Sorting each pair gives [B1,A 2] and [D1,C2]. Merge compares their first remaining keys. B1 and D1 tie, so take the LEFT record B1. Next D1 beats A 2. Then A 2 and C2 tie, so take LEFT A 2, followed by C2. The final order is [B1,D1,A 2,C2].",
+          "Why does the tie rule preserve stability? Each recursively sorted half already preserves its own equal-key order. Every record in the left half originally preceded every record in the right half. Taking left first on equality therefore preserves the original order across halves as well. A merge also selects the smallest remaining front record, so no smaller remaining key is skipped. These two arguments explain both sortedness and stability; a visually plausible final row alone proves neither for all inputs."
+        ]
+      },
+      {
+        "heading": "A sorted result can still be unstable",
+        "paragraphs": [
+          "Consider selection sort that scans for a strictly smaller minimum and swaps it into the current position. On the same input, the first swap produces [B1,A 2,C2,D1]. The second swaps D1 with A 2, producing [B1,D1,C2,A 2]. All keys are correctly ordered, but C2 now precedes the originally earlier A 2. Equal keys were reversed by a swap involving a different key; avoiding swaps between equal elements is not sufficient for stability.",
+          "Sort the secondary key first, then stably sort the main key. Within equal-main-key groups, the earlier secondary order is preserved. An explicit composite key can express the same ordering more directly. Conversely, a fully specified key such as (priority, arrival_sequence) can make ties unambiguous even with an unstable implementation. Specify the desired relation instead of treating the word stable as a universal quality guarantee."
+        ]
+      },
+      {
+        "heading": "Binary search requires the same ordering contract",
+        "paragraphs": [
+          "For sorted keys [1,1,2,2], find the lower bound of target 2: the first index whose key is at least 2. Maintain the half-open unresolved element interval [lo,hi); the insertion boundary can lie at either endpoint. Start [0,4), choose mid 2, observe key 2 and set hi=2. In [0,2), mid 1 has key 1, so set lo=2. Now lo=hi=2: index 2 is the insertion point and, after checking equality, the first matching record A 2 in our stable output.",
+          "The algorithm discards a range only because all smaller or larger positions obey the same monotone ordering. On an unsorted array, that implication fails and a present item can be missed. A lower bound is not automatically a successful membership test: target 3 returns the end index 4, where no element may be read. Search with the same key and direction used for sorting, keep bounds valid, and distinguish the first match from any match or the last match."
+        ]
+      },
+      {
+        "heading": "Compare the work and the application contract",
+        "paragraphs": [
+          "Merge sort divides the data across logarithmically many levels, doing linear merging work per level: O(n log n) time under constant-cost comparisons, with O(n) auxiliary storage in this model and a recursion stack. Binary search makes O(log n) comparisons, but preparing and maintaining sorted data also costs work. Python’s current bisect documentation explicitly distinguishes logarithmic search from linear list insertion. One search may not justify sorting; many searches over unchanged data may.",
+          "Current Python documentation guarantees stable built-in sorting; that library contract does not mean its implementation is this teaching merge sort. In an AI-assisted workflow, equal relevance scores still need a deliberate tie policy, reproducible inputs and source versions. Stability cannot repair an inaccurate score or make ranked access authorized. Benchmark the actual workload, including key computation, updates, memory and the user-visible ordering, rather than inferring elapsed speed from a small comparison trace."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Order records without losing tie order, then search only under the matching sorted condition.",
+      "nodes": [
+        {
+          "label": "Input",
+          "detail": "A 2,B1,C2,D1 in arrival order"
+        },
+        {
+          "label": "Sorted halves",
+          "detail": "B1,A 2 | D1,C2"
+        },
+        {
+          "label": "Stable merge",
+          "detail": "Equal front keys: take left first"
+        },
+        {
+          "label": "Output",
+          "detail": "B1,D1,A 2,C2; preserve B/D and A/C"
+        },
+        {
+          "label": "Lower bound",
+          "detail": "[1,1,2,2], target 2 → index 2, then equality check"
+        }
+      ],
+      "caption": "The stable merge yields B,D,A,C; swapping selection sort can yield B,D,C,A despite sorted keys. Lower-bound states [0,4)→[0,2)→[2,2) locate index 2 only under the stated sorted-key condition.",
+      "alt": "The stable merge yields B,D,A,C; swapping selection sort can yield B,D,C,A despite sorted keys. Lower-bound states [0,4)→[0,2)→[2,2) locate index 2 only under the stated sorted-key condition."
+    },
+    "walkthrough": [
+      {
+        "title": "Keep identities",
+        "text": "Attach A–D to their keys and record input arrival order."
+      },
+      {
+        "title": "Merge with a reason",
+        "text": "Choose the smaller front key; on a tie choose left."
+      },
+      {
+        "title": "Check a counterexample",
+        "text": "Selection swaps reverse A/C without breaking key order."
+      },
+      {
+        "title": "Search the right contract",
+        "text": "Use the same ascending key, half-open bounds and a final equality check."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Sorted output must preserve equal-key arrival order.",
+        "correction": "Sortedness and stability are separate properties."
+      },
+      {
+        "claim": "Binary search works on any list because it checks the middle.",
+        "correction": "Discarding half requires an ordering that justifies excluding that range."
+      },
+      {
+        "claim": "A stable AI ranking is automatically fair and reproducible.",
+        "correction": "The key, input order, model/data version and tie policy still need justification."
+      }
+    ],
+    "industry": {
+      "title": "Ordering is a service decision",
+      "body": "A request queue or report can change meaning when ties change, even while numeric keys stay sorted."
+    },
+    "ai": {
+      "title": "Relevance scores need a tie policy",
+      "body": "Generated scores remain data; consistent ordering and permission checks are application responsibilities."
+    },
+    "takeaways": [
+      "Specify keys and tie behavior before sorting.",
+      "Use a causal merge trace to distinguish stability from sortedness.",
+      "Count sorting and update costs as well as binary-search comparisons."
+    ],
+    "glossary": [
+      {
+        "term": "Stable sort",
+        "definition": "Preserves original relative order among records with equal keys."
+      },
+      {
+        "term": "Merge",
+        "definition": "Combine sorted sequences by repeatedly choosing an eligible front item."
+      },
+      {
+        "term": "Lower bound",
+        "definition": "The first position whose key is at least the target."
+      },
+      {
+        "term": "Half-open interval",
+        "definition": "Includes the lower endpoint and excludes the upper endpoint."
+      }
+    ]
+  },
+  "zh": {
+    "title": "排序、稳定性与查找",
+    "dek": "保持相同键的原顺序，再按相同的有序条件查找。",
+    "scenario": "商店按优先级处理四项请求。同一优先级下谁先到，应由规则说明，而不能只看数字有没有排好。",
+    "sections": [
+      {
+        "heading": "先说清排序键、方向与相同键的含义",
+        "paragraphs": [
+          "到达顺序为 A 的优先级 2、B 为 1、C 为 2、D 为 1，按优先级升序，1 先处理。字母保留身份与到达顺序，不是额外的字母排序键。稳定排序会让相同键保持输入次序：B 在 D 前，A 在 C 前。但它不证明优先级规则公平，也不证明原始到达记录可信。",
+          "选算法前应确定排序约定。数字升序、文字排序规则和模型分数并不相同；缺失值、不同类型以及 NaN 等无序值，都要明确处理。比较必须一致；排序期间若键不断变化，结果就可能失去依据。重视先来顺序，就应保存到达编号，而不是假定数据库或并发生产者碰巧返回了固定次序。"
+        ]
+      },
+      {
+        "heading": "从单项开始，跟踪一次稳定归并",
+        "paragraphs": [
+          "数值模型把[A2,B1,C2,D1]拆成[A2,B1]和[C2,D1]，再拆成单项。各对排好后为[B1,A2]与[D1,C2]。归并先比较队首：B1 与 D1 相同，先取左边 B1；随后 D1 小于 A2，取 D1；A2 与 C2 相同，又先取左边 A2，最后取 C2，得到[B1,D1,A2,C2]。",
+          "相同时先左边，为何能保持稳定？每一半的记录已经保持了内部相同键的原次序，而且左半所有记录原本都早于右半。跨两半的相同键先取左侧，就继续保留原顺序。归并又始终取剩余队首中的较小者，不跳过更小的键。这分别说明有序与稳定；只看一行貌似正确的结果，不能证明所有输入都成立。"
+        ]
+      },
+      {
+        "heading": "排好了，仍可能不稳定",
+        "paragraphs": [
+          "换成选择排序：扫描严格更小的最小值，再与当前位置交换。同一输入第一次交换得到[B1,A2,C2,D1]，第二次把 D1 与 A2 交换，得到[B1,D1,C2,A2]。数字完全有序，原本较早的 A2 却落到了 C2 后。相同键可能被涉及其他键的交换间接倒转，因此“不直接交换相同值”也不足以保证稳定。",
+          "多轮稳定排序可以保留先前的次要顺序，但应先排次要键，再按主要键稳定排序；直接使用复合键往往更清楚。反过来，若把(优先级,到达编号)写成完整键，即使实现不稳定，也能用唯一的先后规则消除歧义。要说明真正想要的关系，而不是把“稳定”当成对一切质量的保证。"
+        ]
+      },
+      {
+        "heading": "二分查找依赖相同的有序约定",
+        "paragraphs": [
+          "对有序键[1,1,2,2]找目标 2 的下界，也就是第一个不小于 2 的位置。使用左闭右开区间[lo,hi)：先从[0,4)取中点 2，键为 2，令 hi=2；再在[0,2)取中点 1，键为 1，令 lo=2；此时 lo=hi=2，得到插入位置 2，检查相等后，才知道它是稳定结果中的第一个匹配 A2。",
+          "能排除半个区间，是因为其他位置服从相同的单调顺序。数组无序时，这个推理失效，明明存在的记录也可能找不到。下界也不自动等于查到：目标 3 会返回末尾位置 4，不能再读取该位置的元素。排序与查找必须使用同一个键和方向，同时保证边界合法，分清第一个匹配、任意匹配与最后匹配。"
+        ]
+      },
+      {
+        "heading": "把准备、更新与实际用途一起计入",
+        "paragraphs": [
+          "归并排序有对数层划分，每层归并总工作与数量成正比；在比较代价固定时，时间为 O(n log n)。本模型还需 O(n)辅助存储和递归栈。二分比较为 O(log n)，但准备与维护有序数据同样有代价。当前 Python bisect 文档也区分对数查找与线性列表插入。只查一次未必值得先排；数据不变而要查多次时，排序成本才可能被分摊。",
+          "当前 Python 文档保证内置排序稳定，却不意味着它内部就是本课归并模型。AI 辅助流程遇到相同相关分数，仍需明确同分时的先后规则、输入次序与资料版本；稳定无法修正分数错误，也不能授权读取排名中的内容。实际比较还应包括取键、更新、内存和用户看到的顺序，不能用几次纸面比较直接推断运行秒数。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "保持相同键的原顺序，再按相同的有序条件查找。",
+      "nodes": [
+        {
+          "label": "输入",
+          "detail": "按到达次序 A2,B1,C2,D1"
+        },
+        {
+          "label": "有序两半",
+          "detail": "B1,A2｜D1,C2"
+        },
+        {
+          "label": "稳定归并",
+          "detail": "队首相同时，先左侧"
+        },
+        {
+          "label": "输出",
+          "detail": "B1,D1,A2,C2，保持 B/D 与 A/C"
+        },
+        {
+          "label": "下界",
+          "detail": "[1,1,2,2]找 2 得位置 2，再查相等"
+        }
+      ],
+      "caption": "稳定归并得到 B,D,A,C；交换式选择排序可能得到 B,D,C,A，虽有序却倒转相同键。下界区间[0,4)→[0,2)→[2,2)只在所述有序条件下确定位置 2。",
+      "alt": "稳定归并得到 B,D,A,C；交换式选择排序可能得到 B,D,C,A，虽有序却倒转相同键。下界区间[0,4)→[0,2)→[2,2)只在所述有序条件下确定位置 2。"
+    },
+    "walkthrough": [
+      {
+        "title": "保留身份",
+        "text": "将 A–D 与键一起保存，并记录到达顺序。"
+      },
+      {
+        "title": "解释归并",
+        "text": "先取较小队首，相同先取左边。"
+      },
+      {
+        "title": "检查反例",
+        "text": "选择交换倒转 A/C，却不破坏键有序。"
+      },
+      {
+        "title": "按约定查找",
+        "text": "同一升序键、左闭右开边界，最后查相等。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "只要有序，就会保留相同键次序。",
+        "correction": "有序与稳定是不同性质。"
+      },
+      {
+        "claim": "二分只查中间，所以任何列表都能用。",
+        "correction": "排除半边需要排序提供依据。"
+      },
+      {
+        "claim": "稳定的 AI 排名自动公平且可重复。",
+        "correction": "键、输入次序、模型资料版本和同分时的先后规则仍要说明。"
+      }
+    ],
+    "industry": {
+      "title": "顺序影响服务含义",
+      "body": "请求队列或报表的相同键顺序改变时，数字有序也可能改变业务含义。"
+    },
+    "ai": {
+      "title": "相关分数仍需同分时的先后规则",
+      "body": "模型分数只是资料，一致排序和权限检查仍由应用负责。"
+    },
+    "takeaways": [
+      "排序前明确键与相同键的规则。",
+      "通过归并过程区分有序与稳定。",
+      "查找比较之外，还要计准备和更新代价。"
+    ],
+    "glossary": [
+      {
+        "term": "稳定排序",
+        "definition": "相同键记录仍保持原来的相对次序。"
+      },
+      {
+        "term": "归并",
+        "definition": "反复取合适队首，把有序序列合在一起。"
+      },
+      {
+        "term": "下界",
+        "definition": "第一个键不小于目标的位置。"
+      },
+      {
+        "term": "左闭右开区间",
+        "definition": "包含左端点，不包含右端点。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-07"
+}

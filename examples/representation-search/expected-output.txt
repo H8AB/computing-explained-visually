@@ -1,0 +1,15 @@
+text: Aé中👩‍💻 code points: 6 UTF-8 bytes: 17
+UTF-8: [('U+0041', '41'), ('U+00E9', 'C3 A9'), ('U+4E2D', 'E4 B8 AD'), ('U+1F469', 'F0 9F 91 A9'), ('U+200D', 'E2 80 8D'), ('U+1F4BB', 'F0 9F 92 BB')]
+NFC: 2 code points -> 1 code point; [('U+00E9', 'C3 A9')]
+uint8 250 + 10: 4
+checked uint8 250 + 10: rejected
+Python integer 250 + 10: 260
+binary float: 0.30000000000000004 equals 0.3: False
+decimal strings: 0.3
+binary32 16777216 + 1: 16777216
+lower_bound [2,4,4,7,9,12], target 4: 1
+search lo hi mid value: 0 6 3 7
+search lo hi mid value: 0 3 1 4
+search lo hi mid value: 0 1 0 2
+protocol: HELLO AUTH DATA DATA FIN CLOSE states: ['START', 'CONNECTED', 'READY', 'READY', 'READY', 'FINISHED', 'CLOSED'] accepted: True
+protocol: HELLO DATA AUTH FIN CLOSE states: ['START', 'CONNECTED', 'ERROR', 'ERROR', 'ERROR', 'ERROR'] accepted: False

@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Split byte addresses into tag, line index and offset, then follow each hit and replacement."><meta name="color-scheme" content="light"><title>CPU caches and memory locality · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.8.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/95-cpu-caches-memory-locality/index.html"><meta property="og:title" content="CPU caches and memory locality"><meta property="og:description" content="Split byte addresses into tag, line index and offset, then follow each hit and replacement."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/95.png"><script defer src="../../../assets/site.js?v=0.8.0"></script></head><body data-lang="en" data-lesson="95"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/95-cpu-caches-memory-locality/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/95-cpu-caches-memory-locality/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 08 / 95 · Deep dive · T04-L2 · <a href="../../../posters/en/95.png?v=0.8.0" data-open-poster>Enlarge</a></p><h1>CPU caches and memory locality</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/26-how-an-instruction-executes/index.html">26 · CPU instructions and caches</a> · <a href="../../../en/lessons/53-compute-is-not-application-speed/index.html">53 · Compute performance and hardware bottlenecks</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/95.png?v=0.8.0" data-open-poster><img src="../../../posters/en/95.png?v=0.8.0" alt="The read-only direct-mapped model has two four-byte lines. Blocks 0 and 2 conflict at line 0. Byte addresses 0,1,8,0,4,5 produce two hits and four misses; these are state-model outcomes, not processor timings." width="1024" height="1536" fetchpriority="high"></a><figcaption>The read-only direct-mapped model has two four-byte lines. Blocks 0 and 2 conflict at line 0. Byte addresses 0,1,8,0,4,5 produce two hits and four misses; these are state-model outcomes, not processor timings.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/95.png?v=0.8.0" download="95-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-07 · Next review 2027-06-07</p><p>An AI-assisted photo workflow repeatedly reads small pieces of an array. Arithmetic is not the only work: which bytes arrive together, and which accesses evict one another?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/26-how-an-instruction-executes/index.html">CPU instructions and caches</a> · <a href="../../../en/lessons/53-compute-is-not-application-speed/index.html">Compute performance and hardware bottlenecks</a></p><section class="reading-section" id="section-0"><h2>A cache line stores neighboring bytes, not an arbitrary object</h2><p>A hardware data cache keeps copies of memory blocks so later accesses can avoid a slower level. Spatial locality means nearby addresses are used close together; temporal locality means recently accessed locations are likely to be used again soon. A line is the transfer and storage unit. It need not align with a source-language object, and a single requested byte can bring neighboring bytes that the program did not yet ask for.</p><p>Our teaching model is initially empty, read-only and direct-mapped: two lines, four bytes of data per line, eight data bytes in total. This is deliberately tiny geometry, not a description of a particular processor. Tags and valid state require storage beyond those eight data bytes. The numerical program tracks addresses and tags, not physical SRAM, real data movement, instruction timing or the complete memory hierarchy.</p></section><section class="reading-section" id="section-1"><h2>Decode the mapping and check both validity and identity</h2><p>For byte address a, block=floor(a/4), offset=a mod 4, line=block mod 2 and tag=floor(block/2). The offset selects a byte inside a four-byte block. The line selects the only cache slot where that block can reside. The tag distinguishes the many different blocks that map to that same slot; an address is not a hit merely because its slot is occupied.</p><p>At address 8, block 2 maps to line 0, tag 1, offset 0. Address 0 maps to the same line 0 but tag 0. A hit requires the selected line to be valid AND its stored tag to equal the requested tag. Otherwise this model counts a miss and replaces that line’s tag, abstracting a full-block fill. Initially every line is invalid. A real set-associative design permits several ways per set and needs more tag comparisons and a replacement policy; it is a different geometry, not a change to the meaning of a hit.</p></section><section class="reading-section" id="section-2"><h2>Trace all six accesses and the final cache state</h2><p>Read byte addresses [0,1,8,0,4,5]. Address 0: block 0,line 0,tag 0,offset 0, miss; fill block 0. Address 1: block 0,line 0,tag 0,offset 1, hit. Address 8: block 2,line 0,tag 1,offset 0, miss; evict block 0. Address 0 again: block 0,line 0,tag 0,offset 0, miss; block 2 displaced it. Address 4: block 1,line 1,tag 0,offset 0, miss; fill the previously unused line 1. Address 5: block 1,line 1,tag 0,offset 1, hit.</p><p>There are two hits and four misses. At the end, line 0 holds block 0, bytes 0–3, and line 1 holds block 1, bytes 4–7; both tags are 0, but their line indices distinguish the blocks. The first references to blocks 0,2 and 1 are cold misses. The second address 0 access is a conflict miss: blocks 0 and 2 compete for line 0, even though line 1 was still empty at that moment. Thus a miss does not by itself prove that the total cache is too small.</p></section><section class="reading-section" id="section-3"><h2>Change the access pattern before promising speed</h2><p>The hits on 1 and 5 demonstrate spatial reuse of the four-byte blocks. A frequently reused value can still miss if conflicting accesses evict it first, as address 0 shows. Contiguous traversal, tiling and grouping work can improve reuse, but the effect depends on layout, alignment, line/set mapping and working-set size. A larger block can exploit neighbors while also fetching unused bytes and consuming capacity. More associativity can reduce some conflicts while adding implementation cost.</p><p>This read-only model omits writes, dirty data, write allocation, coherence, prefetching, multiple levels and concurrent requests. Real misses can overlap, and not every cache level misses together. A hit/miss count is therefore not a direct runtime estimate or a proof of proportional acceleration. A proper comparison measures a relevant workload with equivalent output, records hardware and software configuration, and considers memory bandwidth, stalls and total task time rather than only peak operations per second.</p></section><section class="reading-section" id="section-4"><h2>AI data processing and memory locality</h2><p>AI services still perform CPU-side parsing, tokenization, indexing, image preparation and coordination alongside any accelerator work. These stages can spend substantial effort moving data rather than calculating new values. Repeated model weights and attention-state access also make layout and reuse important at the system level, but their memory sizes and access patterns require separate analysis. An array’s element index must be converted using its actual element size before applying byte-address formulas.</p><p>Cornell’s Spring 2026 cache material develops the tag/index/offset mechanism. NVIDIA’s current CUDA best-practices guide separately emphasizes coordinated accesses and locality for GPU workloads. GPU coalescing groups concurrent thread requests; it is not this two-line CPU-cache simulation. The illustration connects an AI data pipeline to the durable locality question while retaining those boundaries. No CPU, GPU, model inference or bandwidth benchmark was run for the worked trace.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Name the units</h3><p>Addresses are bytes; each line contains four neighboring bytes.</p></div><div class="worked-step"><h3>Separate the fields</h3><p>Compute block, index, tag and offset before checking a hit.</p></div><div class="worked-step"><h3>Track replacements</h3><p>Address 8 evicts block 0, so the next address 0 misses.</p></div><div class="worked-step"><h3>Keep the boundary</h3><p>Infer locality and conflicts, then measure a real workload separately.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>An occupied line always means a hit.</h3><p>The line must be valid and its tag must identify the requested block.</p></div><div class="distinction"><h3>A miss proves the cache lacks total capacity.</h3><p>Different blocks can conflict at one line while another line is unused.</p></div><div class="distinction"><h3>Two hits in six reads predict an exact execution speed.</h3><p>Timing also depends on the hierarchy, overlap, writes and the actual hardware/workload.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Data layout influences service cost</h2><p>Parsing and preparation can remain memory-sensitive even when model arithmetic runs on an accelerator.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI performance includes moving data</h2><p>Analyze CPU and GPU access contracts separately rather than applying a tiny model as a hardware benchmark.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Cache neighboring data in lines and distinguish tag, index and offset.</li><li>Follow replacements as well as reuse.</li><li>Use the model to explain causes, and use measurements for performance claims.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Spatial locality</dt><dd>Nearby addresses tend to be used near one another in time.</dd></div><div><dt>Temporal locality</dt><dd>Recently used data tends to be used again.</dd></div><div><dt>Conflict miss</dt><dd>A needed block was displaced by another block restricted to the same cache location.</dd></div><div><dt>Valid bit</dt><dd>Indicates that a cache entry contains meaningful current state.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html">Cornell CS 3410 Spring 2026 — Caches</a><p>Direct mapping, tag/index/offset, valid bits, block fills and conflict behavior.</p><span>Source checked 2026-12-07</span></li><li><a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html">NVIDIA — CUDA C++ Best Practices Guide</a><p>GPU access coalescing, locality and workload-sensitive profiling; not the CPU model geometry or a speed claim.</p><span>Source checked 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Reproduce stable/unstable sorting, edit distance and explicit cache/paging models. These simulated counts are not hardware timings.</p><pre><code>stable sort: [(1, &#x27;B&#x27;), (1, &#x27;D&#x27;), (2, &#x27;A&#x27;), (2, &#x27;C&#x27;)]
+unstable selection sort: [(1, &#x27;B&#x27;), (1, &#x27;D&#x27;), (2, &#x27;C&#x27;), (2, &#x27;A&#x27;)]
+lower_bound sorted keys [1,1,2,2], target 2: 2
+edit cat -&gt; cut: 1
+edit row: [0, 1, 2, 3]
+edit row: [1, 0, 1, 2]
+edit row: [2, 1, 1, 2]
+edit row: [3, 2, 2, 1]
+edit operations: [(&#x27;substitute&#x27;, 1, &#x27;a&#x27;, &#x27;u&#x27;)]
+cache address/block/line/tag/offset/result: [(0, 0, 0, 0, 0, &#x27;miss&#x27;), (1, 0, 0, 0, 1, &#x27;hit&#x27;), (8, 2, 0, 1, 0, &#x27;miss&#x27;), (0, 0, 0, 0, 0, &#x27;miss&#x27;), (4, 1, 1, 0, 0, &#x27;miss&#x27;), (5, 1, 1, 0, 1, &#x27;hit&#x27;)]
+cache hits: 2 of 6
+LRU pages: [(0, True, None, [0]), (1, True, None, [0, 1]), (0, False, None, [1, 0]), (2, True, 1, [0, 2]), (1, True, 0, [2, 1])]
+page faults: 4
+translate: 6 read {&#x27;page&#x27;: 1, &#x27;offset&#x27;: 2, &#x27;state&#x27;: &#x27;resident&#x27;, &#x27;physical&#x27;: 14}
+translate: 6 write {&#x27;page&#x27;: 1, &#x27;offset&#x27;: 2, &#x27;state&#x27;: &#x27;protection fault&#x27;}
+translate: 9 read {&#x27;page&#x27;: 2, &#x27;offset&#x27;: 1, &#x27;state&#x27;: &#x27;not resident&#x27;}
+translate: 14 read {&#x27;page&#x27;: 3, &#x27;offset&#x27;: 2, &#x27;state&#x27;: &#x27;unmapped&#x27;}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Small deterministic algorithms and memory models, not hardware measurements.&quot;&quot;&quot;
+from dataclasses import dataclass
+from bisect import bisect_left
+
+
+def selection_sort(items, key=lambda item: item):
+    &quot;&quot;&quot;Strict-minimum swap-based version, deliberately demonstrating instability.&quot;&quot;&quot;
+    result = list(items)
+    for i in range(len(result)):
+        smallest = i
+        for j in range(i+1, len(result)):
+            if key(result[j]) &lt; key(result[smallest]):
+                smallest = j
+        result[i], result[smallest] = result[smallest], result[i]
+    return result
+
+
+def merge_sort(items, key=lambda item: item):
+    &quot;&quot;&quot;Stable merge sort; equal keys take the left item first.&quot;&quot;&quot;
+    items = list(items)
+    if len(items) &lt; 2:
+        return items
+    midpoint = len(items) // 2
+    left = merge_sort(items[:midpoint], key)
+    right = merge_sort(items[midpoint:], key)
+    result = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if key(left[i]) &lt;= key(right[j]):
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    return result + left[i:] + right[j:]
+
+
+def edit_distance(source, target):
+    &quot;&quot;&quot;Unit-cost insert/delete/substitute Levenshtein table and one optimal path.&quot;&quot;&quot;
+    table = [[0] * (len(target) + 1) for _ in range(len(source) + 1)]
+    for i in range(len(source) + 1):
+        table[i][0] = i
+    for j in range(len(target) + 1):
+        table[0][j] = j
+    for i, char in enumerate(source, 1):
+        for j, other in enumerate(target, 1):
+            table[i][j] = min(table[i-1][j] + 1, table[i][j-1] + 1,
+                              table[i-1][j-1] + (char != other))
+    i, j = len(source), len(target)
+    reverse = []
+    while i or j:
+        if i and j and table[i][j] == table[i-1][j-1] + (source[i-1] != target[j-1]):
+            if source[i-1] != target[j-1]:
+                reverse.append((&#x27;substitute&#x27;, i-1, source[i-1], target[j-1]))
+            i -= 1; j -= 1
+        elif i and table[i][j] == table[i-1][j] + 1:
+            reverse.append((&#x27;delete&#x27;, i-1, source[i-1])); i -= 1
+        else:
+            reverse.append((&#x27;insert&#x27;, i, target[j-1])); j -= 1
+    return table, list(reversed(reverse))
+
+
+@dataclass(frozen=True)
+class CacheAccess:
+    address: int
+    block: int
+    line: int
+    tag: int
+    offset: int
+    hit: bool
+
+
+def cache_trace(addresses, lines=2, line_bytes=4):
+    &quot;&quot;&quot;Empty, direct-mapped, read-only cache; byte addresses, no timing model.&quot;&quot;&quot;
+    if lines &lt;= 0 or line_bytes &lt;= 0:
+        raise ValueError(&#x27;Positive line count and line size are required&#x27;)
+    tags = [None] * lines
+    trace = []
+    for address in addresses:
+        if not isinstance(address, int) or isinstance(address, bool) or address &lt; 0:
+            raise ValueError(&#x27;Addresses must be nonnegative integers&#x27;)
+        block = address // line_bytes
+        line, tag = block % lines, block // lines
+        trace.append(CacheAccess(address, block, line, tag, address % line_bytes, tags[line] == tag))
+        tags[line] = tag
+    return trace
+
+
+def page_trace(pages, frames=2):
+    &quot;&quot;&quot;Demand paging with LRU; initially empty, no TLB or dirty-write model.&quot;&quot;&quot;
+    if frames &lt;= 0:
+        raise ValueError(&#x27;At least one frame is required&#x27;)
+    resident = []  # Least recently used first; these are page IDs, not addresses.
+    result = []
+    for page in pages:
+        hit = page in resident
+        evicted = None
+        if hit:
+            resident.remove(page)
+        elif len(resident) == frames:
+            evicted = resident.pop(0)
+        resident.append(page)
+        result.append(dict(page=page, fault=not hit, evicted=evicted, resident=list(resident)))
+    return result
+
+
+def translate(address, page_bytes, table, write=False):
+    &quot;&quot;&quot;A supplied page table distinguishes absent mappings, permissions and residency.&quot;&quot;&quot;
+    if address &lt; 0 or page_bytes &lt;= 0:
+        raise ValueError(&#x27;Invalid virtual address or page size&#x27;)
+    page, offset = divmod(address, page_bytes)
+    if page not in table:
+        return dict(page=page, offset=offset, state=&#x27;unmapped&#x27;)
+    entry = table[page]
+    if write and not entry[&#x27;writable&#x27;]:
+        return dict(page=page, offset=offset, state=&#x27;protection fault&#x27;)
+    if not entry[&#x27;present&#x27;]:
+        return dict(page=page, offset=offset, state=&#x27;not resident&#x27;)
+    return dict(page=page, offset=offset, state=&#x27;resident&#x27;,
+                physical=entry[&#x27;frame&#x27;] * page_bytes + offset)
+
+
+def main():
+    records = [(2, &#x27;A&#x27;), (1, &#x27;B&#x27;), (2, &#x27;C&#x27;), (1, &#x27;D&#x27;)]
+    print(&#x27;stable sort:&#x27;, merge_sort(records, key=lambda item: item[0]))
+    print(&#x27;unstable selection sort:&#x27;, selection_sort(records, key=lambda item: item[0]))
+    print(&#x27;lower_bound sorted keys [1,1,2,2], target 2:&#x27;, bisect_left([1,1,2,2],2))
+    table, path = edit_distance(&#x27;cat&#x27;, &#x27;cut&#x27;)
+    print(&#x27;edit cat -&gt; cut:&#x27;, table[-1][-1])
+    for row in table:
+        print(&#x27;edit row:&#x27;, row)
+    print(&#x27;edit operations:&#x27;, path)
+    accesses = cache_trace([0, 1, 8, 0, 4, 5])
+    print(&#x27;cache address/block/line/tag/offset/result:&#x27;, [(r.address, r.block, r.line, r.tag, r.offset, &#x27;hit&#x27; if r.hit else &#x27;miss&#x27;) for r in accesses])
+    print(&#x27;cache hits:&#x27;, sum(r.hit for r in accesses), &#x27;of&#x27;, len(accesses))
+    pages = page_trace([0, 1, 0, 2, 1])
+    print(&#x27;LRU pages:&#x27;, [(r[&#x27;page&#x27;], r[&#x27;fault&#x27;], r[&#x27;evicted&#x27;], r[&#x27;resident&#x27;]) for r in pages])
+    print(&#x27;page faults:&#x27;, sum(r[&#x27;fault&#x27;] for r in pages))
+    table = {1: dict(present=True, frame=3, writable=False),
+             2: dict(present=False, frame=None, writable=True)}
+    for address, write in [(6, False), (6, True), (9, False), (14, False)]:
+        print(&#x27;translate:&#x27;, address, &#x27;write&#x27; if write else &#x27;read&#x27;, translate(address, 4, table, write))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/algorithm-memory-models">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-07 · Current technical evidence</p><h3>AI access patterns still depend on memory architecture</h3><p>Current CUDA best-practice documentation discusses coalesced device-memory access and workload profiling.</p><p><b>Course interpretation：</b>Separate the CPU teaching cache from GPU-specific access constraints.</p><p class="metadata">Observed guide 13.5; no hardware benchmark, bandwidth forecast or universal speedup.</p><a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html">NVIDIA — CUDA C++ Best Practices Guide</a><p class="metadata"><a href="../../../en/lessons/95-cpu-caches-memory-locality/index.html">95</a> · Source checked 2026-12-07 · Next review 2027-01-07</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/94-dynamic-programming-edit-distance/index.html"><span>Previous lesson</span><strong>Dynamic programming and text edit distance</strong></a><a href="../../../en/lessons/96-virtual-memory-page-faults/index.html"><span>Next lesson</span><strong>Virtual memory, address translation and page faults</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/95.png?v=0.8.0" alt="The read-only direct-mapped model has two four-byte lines. Blocks 0 and 2 conflict at line 0. Byte addresses 0,1,8,0,4,5 produce two hits and four misses; these are state-model outcomes, not processor timings."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.8.0 · 2026-12-07</span></footer></body></html>

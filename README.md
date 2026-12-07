@@ -4,13 +4,13 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 07: Messages, shopping, photos and knowledge assistants: complete system cases](https://h8ab.github.io/computing-explained-visually/en/seasons/07/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 08: Programming, algorithms and computer mechanisms](https://h8ab.github.io/computing-explained-visually/en/seasons/08/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**7 seasons: 84 image-led lessons, 168 GPT teaching posters, in selectable English and Chinese.**
+**8 seasons: 96 image-led lessons, 192 GPT teaching posters, in selectable English and Chinese.**
 
 **v0.4.1 reviewed the titles and language of all 48 then-published lessons.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
@@ -148,6 +148,23 @@ This season completes the original 72-unit map. Concrete calculations and traced
 
 These twelve articles follow the four complete cases in the original blueprint: messages, shopping, photos and a knowledge assistant. They reuse the existing 72 units rather than adding a new core curriculum. Four complete offline implementations retain actual outputs and failure cases; no model API, payment service or learner exercises are required. The curriculum keeps 72 canonical links and lists case articles separately.
 
+## The eighth season · topic deep dives
+
+85. **T01-L1** — Unicode and UTF-8 text encoding
+86. **T01-L1** — Integer overflow and floating-point error
+87. **T01-L2** — Loop invariants and binary-search correctness
+88. **T01-L3** — Finite-state machines and protocol validation
+89. **T02-L2** — Function calls, recursion and the call stack
+90. **T02-L2** — Parsing, syntax trees and execution
+91. **T02-L4** — Types, interfaces and memory ownership
+92. **T03-L1** — Hash tables, collisions and resizing
+93. **T03-L2** — Sorting, stability and search
+94. **T03-L4** — Dynamic programming and text edit distance
+95. **T04-L2** — CPU caches and memory locality
+96. **T05-L2** — Virtual memory, address translation and page faults
+
+These twelve articles expand existing original-plan units, retaining the canonical 72-unit map and their background links. Three complete offline examples follow text/number representation, program structures, algorithms and memory models. Mechanisms include full traces, assumptions, counterexamples and dated AI/industry evidence; there are no reader exercises.
+
 ## Run and maintain
 
 Python 3.9+ and the standard library build the course and run the Python demonstrations. No install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
@@ -173,7 +190,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 168 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 192 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
@@ -181,10 +198,10 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.7.0 (7 seasons, 2026-12-07) was produced with AI assistance and checked for bilingual structure,
+Version 0.8.0 (8 seasons, 2026-12-07) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
-are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–07 sources and dated context on 2026-12-07. Earlier observations remain archived. A verification date is not a claim
+are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Earlier observations remain archived. A verification date is not a claim
 that the underlying source was published that day.
 
 The long-term map has 12 directions and six depths: notice, name, explain, follow
@@ -206,6 +223,6 @@ Sources and names retain their own terms: [third-party notices](THIRD_PARTY_NOTI
 
 ## Retained project requirements
 
-Read [PROJECT_BRIEF.md](PROJECT_BRIEF.md), [AGENTS.md](AGENTS.md), and [EDITORIAL.md](EDITORIAL.md). The original user brief and full72-unit plan are retained under `curriculum/`; future seasons must follow them and combine durable fundamentals with contemporary society, work, industry and AI. This is a permanent requirement, not only a season-two theme.
+Read [PROJECT_BRIEF.md](PROJECT_BRIEF.md), [AGENTS.md](AGENTS.md), and [EDITORIAL.md](EDITORIAL.md). The original user brief and full 72-unit plan are retained under `curriculum/`; future seasons must follow them and combine durable fundamentals with contemporary society, work, industry and AI. This is a permanent requirement, not only a season-two theme.
 
 The permanent depth requirement also applies: explanations must be substantial. Use staged detail while retaining mechanisms, assumptions, causal steps, terms, exceptions and tradeoffs; accessibility is not a reason to remove essential knowledge.

@@ -1,0 +1,326 @@
+{
+  "unit_id": "T02-L2",
+  "track": "T02",
+  "level": "L2",
+  "original_title_zh": "代码为什么这样运行",
+  "original_title_en": "How code runs",
+  "id": "89",
+  "slug": "function-calls-recursion-stack",
+  "prerequisites": [
+    "11",
+    "28"
+  ],
+  "related_unit_ids": [
+    "T02-L2",
+    "T05-L1"
+  ],
+  "lesson_type": "deep-dive",
+  "season": 8,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "poster_revision": "0.8.0",
+  "current_context_ids": [
+    "s8-local-shared-state"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python — Execution model",
+      "url": "https://docs.python.org/3/reference/executionmodel.html",
+      "supports": "Execution frames, name binding, lexical scope and local-name errors; language semantics, not an exact interpreter memory layout.",
+      "supports_zh": "核对执行帧、名字绑定、词法作用域与局部名字错误；这是语言语义，不是解释器精确内存布局。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Python Tutorial — Names, objects, scopes and namespaces",
+      "url": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+      "supports": "Aliasing of mutable objects and distinct namespaces; the original recursive trace is independently specified.",
+      "supports_zh": "核对可变对象别名与独立命名空间；递归数值轨迹由本课独立设计。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Python — sys.getrecursionlimit",
+      "url": "https://docs.python.org/3/library/sys.html#sys.getrecursionlimit",
+      "supports": "Finite interpreter recursion limits; not an endorsement of raising them or a timing claim.",
+      "supports_zh": "核对解释器递归深度有限，不据此建议提高上限或宣称速度。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "OpenAI Agents SDK — Context management",
+      "url": "https://openai.github.io/openai-agents-python/context/",
+      "supports": "Current distinction between shared local app context and model-visible context; SDK behavior is not executed here.",
+      "supports_zh": "核对共享本地应用上下文与模型可见上下文的区别；本课未实际运行该SDK。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Function calls, recursion and the call stack",
+    "dek": "Trace suspended work, lexical bindings and one shared list through a three-call recursion.",
+    "scenario": "An AI coding helper suggests a recursive tool. To inspect it, distinguish each invocation’s local names from the mutable state all calls can reach.",
+    "sections": [
+      {
+        "heading": "A call keeps work that has not finished",
+        "paragraphs": [
+          "A function call does more than jump to another line. It binds the supplied arguments to parameter names and creates an execution context that records local bindings and where execution should resume. Consider sum_down(n, trail): it sets a local offset to n, appends that value to trail, returns zero at n == 0, and otherwise returns offset + sum_down(n - 1, trail). The module separately binds offset = 10. The illustrated input is the nonnegative integer 2.",
+          "The first call cannot add its offset until its child returns. Calling with 2 therefore leaves 2 + child-result pending, calling with 1 leaves 1 + child-result pending, and calling with 0 reaches the base case. At that instant, three sum_down calls are active. The diagram counts those calls, not the module, teaching wrapper or interpreter machinery. The newest call appears at the top; suspended callers remain present with their own unfinished work."
+        ]
+      },
+      {
+        "heading": "Descent and return are different sequences",
+        "paragraphs": [
+          "The call arguments descend as 2, 1, 0. Return values instead unwind as 0, then 1 + 0 = 1, then 2 + 1 = 3. The final answer is 3, not the list of arguments. Each return resumes the caller immediately after the nested call and supplies the value needed by its pending expression. Returning removes that activation from the logical call stack; it does not rerun the caller from its first line.",
+          "This distinction helps when reading tracebacks and recursive parsers, tree visitors or AI-generated traversal code. A call stack explains which unfinished calls led to the current position; it is not automatically a full event history or a root-cause diagnosis. A compiler may represent or optimize calls differently, and a frame drawing is not an exact memory layout. The language’s observable results and side effects are the contract we are tracing."
+        ]
+      },
+      {
+        "heading": "Local names do not overwrite every name with the same spelling",
+        "paragraphs": [
+          "Each invocation has its own n and offset bindings. The three local offsets are 2, 1 and 0; the module’s offset remains 10. A local binding shadows a same-named outer binding rather than changing it. Python resolves ordinary names through lexical environments, not by freely searching arbitrary caller locals. Explicit global and nonlocal declarations have defined meanings; they should not be inferred merely because a function was called from another function.",
+          "Assignment also affects how Python classifies a name within a function. Reading a name that the function treats as local before it has a value can raise UnboundLocalError, even if a global with the same spelling exists. This is why adding an assignment while editing code can change more than one line’s behavior. Scope diagrams should show which binding is read or written, rather than draw a single box called variable and let every call overwrite it."
+        ]
+      },
+      {
+        "heading": "Different local bindings can share one mutable object",
+        "paragraphs": [
+          "All three trail parameters point to the same list supplied by the caller. Appends happen during descent, so the shared object changes from [] to [2], then [2, 1], then [2, 1, 0]. Returning a number does not undo those changes. The local names are distinct, but the object identity is shared. This is a real side effect visible to the original caller, not a separate list implicitly copied for every recursive invocation.",
+          "Assigning a new list to a local trail name would instead rebind that name; it would not replace the caller’s binding. Mutating a referenced object, rebinding a name and copying data are three different operations. Even a shallow copy does not recursively duplicate nested mutable objects. If a later append, callback or external action fails, stack unwinding alone does not roll back prior mutations or payments. Recovery needs an explicit data or transaction policy appropriate to the effects."
+        ]
+      },
+      {
+        "heading": "Termination and shared application state need separate controls",
+        "paragraphs": [
+          "For nonnegative integer n, subtracting one moves toward the zero base case. A negative n moves farther away, so the core function’s termination argument does not cover it. The companion wrapper restricts entry to actual integers from 0 through 50 and rejects booleans. In the simple unit-cost model there are n + 1 function calls and linear call-stack growth; the list also grows linearly. These are step and space counts, not a timing benchmark or a claim that arbitrary-size integer arithmetic costs nothing.",
+          "Current OpenAI Agents SDK documentation distinguishes local application context from model-visible context and notes sharing of underlying app state within a run. The poster uses that as a practical reason to inspect aliases: new tool calls or wrappers do not inherently isolate mutable user data. Copying, request scoping, synchronization and authorization answer different questions, and local data is not automatically sent to the model. The bounded Python example and six maintainer tests ran locally; no agent SDK, concurrent workload or model was executed."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Function calls, recursion and the call stack",
+      "nodes": [
+        {
+          "label": "Call",
+          "detail": "2 → 1 → 0"
+        },
+        {
+          "label": "Pending work",
+          "detail": "2 + child; 1 + child"
+        },
+        {
+          "label": "Return",
+          "detail": "0 → 1 → 3"
+        },
+        {
+          "label": "Shared object",
+          "detail": "trail = [2, 1, 0]"
+        },
+        {
+          "label": "Scope",
+          "detail": "global offset stays 10"
+        }
+      ],
+      "caption": "There are three active sum_down calls at the deepest point, with separate locals but one shared trail object. Only the valid nonnegative input domain supports the termination argument. Call labels show only n; every call receives the same trail argument.",
+      "alt": "There are three active sum_down calls at the deepest point, with separate locals but one shared trail object. Only the valid nonnegative input domain supports the termination argument."
+    },
+    "walkthrough": [
+      {
+        "title": "Bind the input",
+        "text": "Start with global offset 10, an empty trail and n=2; local offset becomes 2."
+      },
+      {
+        "title": "Descend",
+        "text": "Append 2, then call with 1; append 1, call with 0, append 0 and return 0."
+      },
+      {
+        "title": "Resume pending expressions",
+        "text": "The n=1 call computes 1+0=1; n=2 computes 2+1=3."
+      },
+      {
+        "title": "Inspect remaining state",
+        "text": "answer is 3, the caller sees [2,1,0], and global offset is still 10."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A new call automatically copies every argument object.",
+        "correction": "It creates parameter bindings; the mutable list may still be shared."
+      },
+      {
+        "claim": "Unwinding calls undoes their side effects.",
+        "correction": "Earlier list mutations remain unless a separate recovery mechanism reverses them."
+      }
+    ],
+    "industry": {
+      "title": "Inspect shared state at software boundaries",
+      "body": "A call frame isolates local bindings, not processes, customers or permissions."
+    },
+    "ai": {
+      "title": "Local context is a real application object",
+      "body": "A tool wrapper can share underlying state; it is not automatically model-visible text or private per call."
+    },
+    "takeaways": [
+      "Track call arguments and return values separately.",
+      "Distinguish local binding, object mutation and copying.",
+      "State the termination domain and resource boundary."
+    ],
+    "glossary": [
+      {
+        "term": "Call frame",
+        "definition": "An execution context holding local bindings and continuation information."
+      },
+      {
+        "term": "Lexical scope",
+        "definition": "Rules that resolve a name through the program’s enclosing environments."
+      },
+      {
+        "term": "Alias",
+        "definition": "Another binding that refers to the same object."
+      },
+      {
+        "term": "Side effect",
+        "definition": "A change observable beyond a function’s returned value."
+      },
+      {
+        "term": "Base case",
+        "definition": "A recursive case that returns without making the next recursive call."
+      }
+    ]
+  },
+  "zh": {
+    "title": "函数调用、递归与调用栈",
+    "dek": "用三层递归，跟踪暂停的计算、词法绑定与同一共享列表。",
+    "scenario": "AI编程助手建议一个递归工具；审查时要分清每次调用的局部名字，与所有调用都能触及的可变状态。",
+    "sections": [
+      {
+        "heading": "一次调用，会保留尚未完成的工作",
+        "paragraphs": [
+          "函数调用不只是跳到另一行。它把实参绑定到形参名字，并建立记录局部绑定与继续执行位置的上下文。sum_down(n,trail)先把局部offset设为n，再把它追加到trail；n等于0时返回0，否则返回offset加sum_down(n−1,trail)。模块另有全局offset=10。本图输入是非负整数2，先固定代码和输入，才有确定轨迹。",
+          "第一次调用必须等子调用返回，才能完成加法。因此n=2时保留“2＋子结果”，n=1时保留“1＋子结果”，n=0才到终止条件。此时三个sum_down调用都活跃。图里只数这三个函数调用，不含模块、教学包装函数和解释器内部工作。最新调用画在顶部；暂停的调用者仍然存在，各自保存等待中的计算。"
+        ]
+      },
+      {
+        "heading": "进入顺序与返回顺序不同",
+        "paragraphs": [
+          "调用参数依次是2、1、0，返回值却是0、1＋0得到1、2＋1得到3。最终answer为3，不是参数列表。每次返回把值交给调用者，后者从嵌套调用之后继续，完成尚未结束的表达式。调用结束后，其调用帧从逻辑调用栈移除，不会让调用者从函数第一行重新跑一遍。",
+          "这个区别有助于读懂错误追踪、递归解析器、树遍历以及AI生成的遍历代码。调用栈说明哪些未完成调用把执行带到当前位置，却不自动记录所有历史事件，也不直接证明故障根因。编译器可能采用不同表示或优化，调用帧示意不是精确内存布局；我们跟踪的是语言可观察的结果与副作用。"
+        ]
+      },
+      {
+        "heading": "同名局部变量不会覆盖所有同名绑定",
+        "paragraphs": [
+          "每次调用各有自己的n与offset，所以三个局部offset分别为2、1、0，而模块offset仍为10。局部绑定遮蔽同名外层绑定，不等于改写它。Python普通名字按词法环境解析，并不会任意搜索所有调用者的局部变量。global和nonlocal有明确规则，不能只因两个函数互相调用，就推断它们的名字自动共享。",
+          "赋值也影响Python如何分类函数内的名字。若函数把某名字视为局部，在它获得值之前读取，即使存在同名全局变量，也可能出现UnboundLocalError。因此修改代码时新增一次赋值，可能改变多处读取的含义。作用域图应说明读取和修改的是哪一个绑定，不能只画一个“变量”框，让所有调用互相覆盖。"
+        ]
+      },
+      {
+        "heading": "局部名字不同，仍可能共享同一可变对象",
+        "paragraphs": [
+          "三个trail形参都指向调用者传入的同一个列表。追加发生在向下调用时，因此共享对象从空列表依次变为[2]、[2,1]、[2,1,0]。返回一个数字不会撤销这些修改。不同的是局部名字，未复制的是对象身份；原调用者能看见变化，这就是副作用，而不是每层自动创建了一份私有列表。",
+          "若给局部trail赋一个新列表，只会改变该名字的绑定，不会替换调用者的绑定。改对象、换绑定和复制数据，是三种操作；浅拷贝也不会递归复制嵌套的可变对象。后续追加、回调或外部动作失败时，展开调用栈不等于回滚先前修改或付款。恢复需要与具体影响匹配的数据恢复规则或事务机制。"
+        ]
+      },
+      {
+        "heading": "终止条件与应用共享状态要分别约束",
+        "paragraphs": [
+          "对非负整数n，减1会趋近0，因此终止论证成立；负数不断减1则离0更远，不能套用同样结论。配套包装函数只接收0到50的实际整数，并拒绝布尔值。在简单单位成本模型中，调用次数为n＋1，调用栈随n线性增长，trail也线性增长。这是步骤与空间估算，不是速度基准，也没把任意大整数运算当作免费。",
+          "当前OpenAI Agents SDK文档区分本地应用上下文与模型可见上下文，并说明同一运行中的底层应用状态可能共享。图用它提醒读者检查别名：新工具调用或包装对象不会天然隔离用户可变数据。复制、请求范围、同步和授权解决不同问题，本地数据也不会自动发送给模型。本地已运行有界Python示例与六项维护测试，未运行代理SDK、并发运行场景或模型。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "函数调用、递归与调用栈",
+      "nodes": [
+        {
+          "label": "进入",
+          "detail": "2→1→0"
+        },
+        {
+          "label": "等待",
+          "detail": "2＋子结果；1＋子结果"
+        },
+        {
+          "label": "返回",
+          "detail": "0→1→3"
+        },
+        {
+          "label": "共享对象",
+          "detail": "trail=[2,1,0]"
+        },
+        {
+          "label": "作用域",
+          "detail": "全局offset仍为10"
+        }
+      ],
+      "caption": "最深处有三个活跃sum_down调用，局部绑定分别存在，但trail指向同一个列表。终止论证只覆盖明确的非负输入范围。 图中调用标签省略了共同的trail参数，只显示n的变化。",
+      "alt": "最深处有三个活跃sum_down调用，局部绑定分别存在，但trail指向同一个列表。终止论证只覆盖明确的非负输入范围。"
+    },
+    "walkthrough": [
+      {
+        "title": "绑定输入",
+        "text": "全局offset为10、trail为空、n为2，局部offset成为2。"
+      },
+      {
+        "title": "逐层进入",
+        "text": "追加2后调用1，追加1后调用0，追加0并返回0。"
+      },
+      {
+        "title": "完成等待计算",
+        "text": "n=1算1＋0=1，n=2算2＋1=3。"
+      },
+      {
+        "title": "检查剩余状态",
+        "text": "answer为3，调用者看见[2,1,0]，全局offset仍为10。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "新调用会自动复制所有实参对象。",
+        "correction": "它建立形参绑定，可变列表仍可能共享。"
+      },
+      {
+        "claim": "展开调用栈会撤销所有副作用。",
+        "correction": "先前列表修改仍存在，除非另有恢复机制撤销。"
+      }
+    ],
+    "industry": {
+      "title": "在软件边界审查共享状态",
+      "body": "调用帧区分局部绑定，不隔离进程、客户或权限。"
+    },
+    "ai": {
+      "title": "本地上下文是实际应用对象",
+      "body": "工具包装可共享底层状态，它不自动成为模型文本或每次调用的私有副本。"
+    },
+    "takeaways": [
+      "分开跟踪实参与返回值。",
+      "区分名字绑定、对象修改和复制。",
+      "说明终止输入范围与资源边界。"
+    ],
+    "glossary": [
+      {
+        "term": "调用帧",
+        "definition": "保存局部绑定与继续执行信息的上下文。"
+      },
+      {
+        "term": "词法作用域",
+        "definition": "按程序外层环境解析名字的规则。"
+      },
+      {
+        "term": "别名",
+        "definition": "指向同一对象的另一个绑定。"
+      },
+      {
+        "term": "副作用",
+        "definition": "函数返回值之外可观察的改变。"
+      },
+      {
+        "term": "终止条件",
+        "definition": "不继续发起下一次递归调用的情况。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-07"
+}

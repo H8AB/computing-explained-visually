@@ -1,0 +1,23 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary computing-course illustration. White background, navy direct title, teal permitted flows, orange heap objects, red rejected operations. Friendly developer and AI coding helper, clear ownership/object arrows and timeline of borrow uses. Main information is graphical, 4–5 roomy panels with concise exact labels. Flat monospace code cards with correct punctuation and indentation. No fake execution terminal, exercise, logo or unsupported compilation claim. All prose English. Title "Types, interfaces and memory ownership". Subtitle "Different checks rule out different kinds of mistake."
+Upper inventory panel shows this Python code exactly:
+def reserve(stock: int, quantity: int) -> int:
+    return stock - quantity
+Input stock1, quantity2 → result−1. Clear green "Result is an int" beside red "Invalid stock: business rule violated". "Python annotations are not runtime enforcement". External business gate checks actual integers (not bool), stock≥0 and 0<quantity≤stock before changing state; reserve(1,2) rejected, no reservation. Interface card includes input/output types PLUS preconditions, effects and error behavior.
+Middle ownership diagram: Rust String "cat" on heap; name a owns it. "let b = a;" moves ownership to b; a is crossed out as an owner, b points to same allocation (not cloned). Caption "Using a after the move is rejected". Borrow/view arrow must be visually distinct from ownership arrow; an immutable reference does not own the String.
+Lower two side-by-side Rust code/timeline panels:
+ALLOWED, conceptual expected behavior:
+let mut owner = String::from("cat");
+let view = &owner;
+println!("{}", view);
+owner.push('!');
+println!("{}", owner);
+Expected displayed values "cat" then "cat!". Mark immutable view's LAST USE at first println; only AFTER that does owner.push happen.
+REJECTED by borrowing rules:
+let mut owner = String::from("cat");
+let view = &owner;
+owner.push('!');
+println!("{}", view);
+Mark view is still live through later println, so intervening push would require a conflicting mutable borrow. Do not show this rejected program executing.
+"Borrow lifetime can end at last use, before the surrounding block ends". Multiple shared reads or exclusive mutable access under the borrowing rules; don't equate & with ownership.
+Bottom AI tool mechanism: assistant proposes typed quantity → parse/type/schema check → business invariant gate → actor/object authorization → controlled effect and audit. Typed but wrong proposal cannot bypass the latter gates. "Memory safety does not prove correct stock policy or permission". "Ownership is not a proof of no leaks, deadlocks or faults in unsafe/FFI dependencies."
+Footer "Rust snippets are conceptual, checked against language documentation; not compiled or run here. Python is a bounded teaching example, not a production inventory service."

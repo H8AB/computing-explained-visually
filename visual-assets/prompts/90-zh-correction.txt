@@ -1,0 +1,6 @@
+Use case: text-localization. Input is the Chinese parsing educational poster. Keep 1024x1536 and every diagram, AST edge, number, expression, arithmetic result, grammar/code card, arrow and other text unchanged. Make ONLY four small wording edits:
+1. In panel2, replace the parenthetical “（分词）” under 词法分析 with “（识别词法单元）”. In its explanatory sentence use “词法单元（token）” instead of “token（记号）”, keeping the rest of that sentence.
+2. Panel3 heading becomes “语法分析：构造抽象语法树（AST），确定表达式的分组”. Parsing establishes structure; it does not itself execute.
+3. Panel4 heading changes “语法（数学小语言）” to “语法（教学算术语言）”.
+4. The final bullet under the grammar must read exactly “解析完成后须已到输入结尾，不得留下多余token。” Replace the literal translation “消费EOF” but retain the actual EOF tile in the token strip.
+No redesign, no extra content. Preserve 14/20, 2+3*4 and (2+3)*4 trees, all rejection examples, external authorization, 256-character boundary and no-model/no-file-access note.

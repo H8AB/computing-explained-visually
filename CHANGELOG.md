@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — 2026-12-07
+
+- Add original-plan topic deep dives 85–96: twelve bilingual articles and 24 new built-in GPT teaching posters.
+- Preserve the 72 canonical units, prior content and selected artwork; list additional articles separately and retain their foundation links.
+- Add three complete standard-library examples with actual outputs and 16 new maintainer tests. Use numeric article ordering, including support for three-digit IDs.
+- Include dated primary-source records, next-review dates, original prompts, provenance, image inspection notes and release verification records. Preserve prior content and selected artwork.
+
 ## 0.7.0 — 2026-12-07
 
 - Add lessons 73–84: the original four recurring cases, each developed across three bilingual image-led articles and a complete offline implementation.

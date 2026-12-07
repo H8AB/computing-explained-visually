@@ -1,0 +1,14 @@
+recursive answer: 3 shared trail: [2, 1, 0] global offset: 10
+source: 2 + 3 * 4 tokens: [('INT', 2), ('+', '+'), ('INT', 3), ('*', '*'), ('INT', 4), ('EOF', None)]
+AST: ('Add', ('Int', 2), ('Mul', ('Int', 3), ('Int', 4))) result: 14
+source: (2 + 3) * 4 tokens: [('(', '('), ('INT', 2), ('+', '+'), ('INT', 3), (')', ')'), ('*', '*'), ('INT', 4), ('EOF', None)]
+AST: ('Mul', ('Add', ('Int', 2), ('Int', 3)), ('Int', 4)) result: 20
+rejected: 2 + * 3
+rejected: 2 @ 3
+rejected: 2 3
+typed but wrong reservation: -1
+checked reservation: rejected
+four buckets: [[], [('ad', 10), ('bc', 20), ('a', 30)], [], []]
+find bc: (True, 20, ['ad', 'bc'])
+find da: (False, None, ['ad', 'bc', 'a'])
+eight buckets: [[], [('a', 30)], [('b', 40)], [], [], [('ad', 10), ('bc', 20)], [], []]

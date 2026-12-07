@@ -1,0 +1,235 @@
+{
+  "review_id": "season-08-2026-12-07",
+  "lessons": [
+    {
+      "lesson_id": "93",
+      "title_en": "Sorting, stability and search",
+      "title_zh": "排序、稳定性与查找",
+      "reviewed_at": "2026-12-07",
+      "worked_trace": "Stable merge B,D,A,C; strict-minimum swap selection B,D,C,A; lower_bound [1,1,2,2], target2 → index2; target3 → end4.",
+      "language_review": "Both languages read in full, direct contract titles retained, numeric spacing and natural terminology checked. Parent independently read both language bodies; requested wording/technical fixes applied.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Python Documentation — Sorting Techniques",
+          "url": "https://docs.python.org/3/howto/sorting.html",
+          "supports": "Stable sorting, key functions, multiple sort passes and explicit treatment of unordered values.",
+          "supports_zh": "核对稳定性、取键、多轮排序与无序值的处理。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation",
+          "source_version": "Observed Python 3.15.2 documentation"
+        },
+        {
+          "id": "s2",
+          "title": "Python Documentation — bisect",
+          "url": "https://docs.python.org/3/library/bisect.html",
+          "supports": "Sorted-input precondition, lower-bound partition and search versus insertion cost.",
+          "supports_zh": "核对有序前提、下界分区，以及查找与插入代价。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation",
+          "source_version": "Observed Python 3.15.2 documentation"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/93.png",
+          "sha256": "a100d8cced6094395748831392069a1f1e480e470cbab9754136bcd0757f473c",
+          "review_status": "passed",
+          "notes": "Individually inspected initial and final PNG. Verified stable merge B,D,A,C, left-on-equal steps, selection swaps B,D,C,A reversing A/C, lower-bound states(0,4,2) then(0,2,1) ending index2 and equality check. Corrected > heading to unambiguous at least the target. Checked sorted preconditions, end4 for target3, workload costs and AI score/access limits.",
+          "corrections": [
+            "visual-assets/prompts/93-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/93.png",
+          "sha256": "af4d5d000450e0635b684237f5c32c133e8cf371a0e26a03636e22644cb94de9",
+          "review_status": "passed",
+          "notes": "逐张检查初稿与终稿。稳定归并B,D,A,C与相同键先左，选择排序反例B,D,C,A，二分两步下界位置2、目标3返回末尾4及所有代价正确。修掉编图指令口吻，将另一组易混淆AI高低分表改成明确排序约定，保留版本、权限和非性能实测边界。",
+          "corrections": [
+            "visual-assets/prompts/93-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Deterministic educational model, not real hardware, AI semantic evaluation or production security. Primary-source explanations are concise; mechanism and examples are original derivations.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "94",
+      "title_en": "Dynamic programming and text edit distance",
+      "title_zh": "动态规划与文本编辑距离",
+      "reviewed_at": "2026-12-07",
+      "worked_trace": "cat→cut full prefix table [[0,1,2,3],[1,0,1,2],[2,1,1,2],[3,2,2,1]]; backwards diagonal path to origin; one substitute at source index1; ab→ba2.",
+      "language_review": "Both languages read in full, direct contract titles retained, numeric spacing and natural terminology checked. Parent independently read both language bodies; requested wording/technical fixes applied.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "MIT 6.006 Spring 2020 — Recitation 16, edit distance",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/487dc976eabd0f9bcd6a3c385203ea27_MIT6_006S20_r16.pdf",
+          "supports": "Prefix subproblems, boundaries, edit recurrence and path reconstruction.",
+          "supports_zh": "核对前缀子问题、边界、编辑递推与路径恢复。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "course term Spring 2020; exact publication date not stated"
+        },
+        {
+          "id": "s2",
+          "title": "Unicode — UAX #29 Unicode Text Segmentation, revision 49",
+          "url": "https://www.unicode.org/reports/tr29/tr29-49.html",
+          "supports": "Distinguishes code points and user-perceived character boundaries; not a semantic-similarity measure.",
+          "supports_zh": "核对码点与用户感知字符边界的区别，不作为语义相似度。",
+          "checked": "2026-12-07",
+          "published": "2026-09-01",
+          "observed_at": "2026-12-07",
+          "publication_date_status": "dated standard version",
+          "source_version": "Unicode 18.0.0 / revision 49"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/94.png",
+          "sha256": "53c43fd2980d4c0797ec0730ba3d4f53636ace964396fff5b14606329b510149",
+          "review_status": "passed",
+          "notes": "Inspected full PNG. Both complete4×4 tables have exact rows0,1,2,3 /1,0,1,2 /2,1,1,2 /3,2,2,1 with source ε,c,ca,cat and target ε,c,cu,cut. Verified recurrence min/delete/insert/diagonal, cell2,2 costs2/2/1, backtrace arrows3,3→2,2→1,1→0,0, match/substitute/match and zero-based edit1. Checked ab→ba2, empty→cut3, time/storage and no OCR/LLM/semantic claims.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/94.png",
+          "sha256": "48327a02540283acb3bf80805b7f4f3edd4a64fef556bed77293fb5caef569d8",
+          "review_status": "passed",
+          "notes": "Inspected final local PNG: both complete 4×4 tables and prefix axes match the model; recurrence uses minimum; the highlighted backwards path goes (3,3) to (0,0), costs 0+1+0=1; ab→ba=2, empty→cut=3; Unicode and AI-use boundaries remain clear.",
+          "corrections": []
+        }
+      ],
+      "assumptions_and_limits": "Deterministic educational model, not real hardware, AI semantic evaluation or production security. Primary-source explanations are concise; mechanism and examples are original derivations.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "95",
+      "title_en": "CPU caches and memory locality",
+      "title_zh": "CPU缓存与内存访问局部性",
+      "reviewed_at": "2026-12-07",
+      "worked_trace": "Addresses [0,1,8,0,4,5], block/line/tag/offset all checked: M,H,M,M,M,H; final L0 block0, L1 block1; both tag0; temporal locality does not require continued residency.",
+      "language_review": "Both languages read in full, direct contract titles retained, numeric spacing and natural terminology checked. Parent independently read both language bodies; requested wording/technical fixes applied.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Cornell CS 3410 Spring 2026 — Caches",
+          "url": "https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html",
+          "supports": "Direct mapping, tag/index/offset, valid bits, block fills and conflict behavior.",
+          "supports_zh": "核对直接映射、标记索引偏移、有效位、块填入与冲突。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "course term Spring 2026; exact publication date not stated"
+        },
+        {
+          "id": "s2",
+          "title": "NVIDIA — CUDA C++ Best Practices Guide",
+          "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+          "supports": "GPU access coalescing, locality and workload-sensitive profiling; not the CPU model geometry or a speed claim.",
+          "supports_zh": "核对GPU合并访问、局部性与相关负载测量，不作为CPU模型结构或加速主张。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation",
+          "source_version": "Observed guide 13.5"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/95.png",
+          "sha256": "a07a8673b7aed7d4bc894cc60fdacbb3f17cf1fdf56f177db01b8453753027e7",
+          "review_status": "passed",
+          "notes": "Inspected final local PNG: four mapping formulas and address 8 decomposition match; all six rows, 2 hits/4 misses, cold/conflict labels and both final tags are correct. Temporal locality is defined independently of residency, with 0→8→0 counterexample. CPU/GPU and non-measurement boundaries are explicit.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/95.png",
+          "sha256": "d4eb4e6bcba809f35980f828b4b4fde1cb7e566f9f975f3abe71a99e9715bc9e",
+          "review_status": "passed",
+          "notes": "Inspected final local PNG: mapping equations, six exact address rows, cold/conflict misses, 2 hits/4 misses and final valid/tag/block states agree with the fixture. Temporal locality and residency are separate. Corrected H×W×3 unit to channel values; all numeric trace and arrows retained.",
+          "corrections": [
+            "visual-assets/prompts/95-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Deterministic educational model, not real hardware, AI semantic evaluation or production security. Primary-source explanations are concise; mechanism and examples are original derivations.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "96",
+      "title_en": "Virtual memory, address translation and page faults",
+      "title_zh": "虚拟内存、地址转换与缺页",
+      "reviewed_at": "2026-12-07",
+      "worked_trace": "Read VA6/page4B → page1,offset2,frame3,PA14; write VA6 denied; read9 nonresident; read14 unmapped. Independent 2-frame LRU [0,1,0,2,1] gives 4 faults/1 hit.",
+      "language_review": "Both languages read in full, direct contract titles retained, numeric spacing and natural terminology checked. Parent independently read both language bodies; requested wording/technical fixes applied.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Linux Kernel Documentation — Page Tables",
+          "url": "https://docs.kernel.org/mm/page_tables.html",
+          "supports": "Page/frame mappings, translation caches, protection and multiple recoverable/nonrecoverable fault causes.",
+          "supports_zh": "核对页与框映射、转换缓存、保护及多种可恢复或不可恢复异常。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation"
+        },
+        {
+          "id": "s2",
+          "title": "Arpaci-Dusseau — OSTEP, Beyond Physical Memory: Policies",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf",
+          "supports": "Replacement policies and explicit workload assumptions; the trace is not Linux’s actual policy or timing.",
+          "supports_zh": "核对替换策略与负载假设；轨迹不代表Linux实际策略或耗时。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "book chapter; exact edition publication date not established in this review"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/96.png",
+          "sha256": "37029f277a7e8ea3d91d904d2b024f7026d093fe6888dda5446cf329a32909bc",
+          "review_status": "passed",
+          "notes": "Inspected local final PNG: VA6 splits to page1/offset2 and PA14 via frame3; TLB miss can refill from resident mapping, write-protection and VA9/VA14 outcomes remain distinct. Independent two-frame LRU rows and eviction order yield 4 faults/1 hit; no accidental reuse of frame3. No real OS or AI measurement claimed.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/96.png",
+          "sha256": "69c8106843da2a8525257c7c9d21de7bd8f49ea8b8f8457f65401a261ec6e7c3",
+          "review_status": "passed",
+          "notes": "Inspected local final PNG: page1→frame3 arrow, preserved offset2/PA14, permitted read versus denied write and nonresident/unmapped examples all match. TLB refill path does not require nonresident fault. Separate LRU page-ID order and 4 faults/1 hit verified; added process-B illustration also computes 5×4+2=22 correctly. Clean-page, real-OS and measurement boundaries retained.",
+          "corrections": []
+        }
+      ],
+      "assumptions_and_limits": "Deterministic educational model, not real hardware, AI semantic evaluation or production security. Primary-source explanations are concise; mechanism and examples are original derivations.",
+      "independent_human_validation": false
+    }
+  ],
+  "fixture_verification": {
+    "path": "work/season8-staging/root/examples/algorithm-memory-models",
+    "read_files": [
+      "models.py",
+      "test_models.py",
+      "README.md",
+      "expected-output.txt"
+    ],
+    "checks": "python3 -m unittest -v: 5 passed; actual stdout compared byte-for-byte with expected-output.txt",
+    "checked_at": "2026-12-07"
+  },
+  "review_limits": "AI-assisted editorial/technical review, no independent expert or learner trial. No hardware timing, model inference, OCR or semantic benchmark."
+}

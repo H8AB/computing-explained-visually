@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从字符到token，再比较两棵分组不同、结果为14或20的树。"><meta name="color-scheme" content="light"><title>代码解析、语法树与执行 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.8.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/90-parsing-syntax-trees-execution/index.html"><meta property="og:title" content="代码解析、语法树与执行"><meta property="og:description" content="从字符到token，再比较两棵分组不同、结果为14或20的树。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/90.png"><script defer src="../../../assets/site.js?v=0.8.0"></script></head><body data-lang="zh" data-lesson="90"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/90-parsing-syntax-trees-execution/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/90-parsing-syntax-trees-execution/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 8 期 / 90 · 专题详解 · T02-L2 · <a href="../../../posters/zh/90.png?v=0.8.0" data-open-poster>点图放大</a></p><h1>代码解析、语法树与执行</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/11-how-code-runs/index.html">11 · 程序执行机制</a> · <a href="../../../zh/lessons/38-a-small-rule-world/index.html">38 · 有限状态机</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/90.png?v=0.8.0" data-open-poster><img src="../../../posters/zh/90.png?v=0.8.0" alt="乘法在term内优先结合，括号可让加法子树先执行，结果变为20。JSON权限示意独立于算术语法。" width="1024" height="1536" fetchpriority="high"></a><figcaption>乘法在term内优先结合，括号可让加法子树先执行，结果变为20。JSON权限示意独立于算术语法。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/90.png?v=0.8.0" download="90-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-07 · 下次复核 2027-06-07</p><p>AI助手输出表达式或结构化请求。解析器可检查形状，执行规则与权限仍是不同检查。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/11-how-code-runs/index.html">程序执行机制</a> · <a href="../../../zh/lessons/38-a-small-rule-world/index.html">有限状态机</a></p><section class="reading-section" id="section-0"><h2>输入先是字符，之后才有结构</h2><p>计算机不会因为一行看着像算术，就自动得到正确表达式树。教学小语言只接收ASCII数字组成的非负整数、加号、乘号、括号和空白，没有变量名、函数调用、赋值、除法或一元负号。输入固定为2 + 3 * 4。先明确语言边界，才能把每一步讲清，而不是把小样例冒充成整个Python。</p><p>词法分析把连续数字组成INT词法单元（token），识别标点并跳过空白，得到INT(2)、+、INT(3)、*、INT(4)、EOF。EOF表示输入结束，不是参与运算的数字。2 @ 3中的@不受支持，会在这一阶段被拒绝。分出token还没有决定哪个运算包含另一个；完整语言工具链还需先处理源文件编码和字符解码。</p></section><section class="reading-section" id="section-1"><h2>语法用结构表达优先级</h2><p>小语法是expr由term及其后的加法组成，term由atom及其后的乘法组成，atom则是INT或括号里的expr。expr先取得完整term，所以乘法比加法结合得紧。解析结果为Add(Int(2),Mul(Int(3),Int(4)))：根为加法，右子树是乘法。抽象语法树保留有意义的结构，不必把每个空格或冗余括号都单独做成节点。</p><p>括号可以主动改变分组。(2 + 3) * 4的根变成乘法，左侧是Add(Int(2),Int(3))，右侧为Int(4)。同一层重复运算通过循环逐步累积，形成语法指定的左结合；其他语言也可以定义不同规则。当前Python完整语法远比本例丰富，手写递归下降解析器不是CPython解析器，也不声称模拟它的内部实现。</p></section><section class="reading-section" id="section-2"><h2>解释器沿树计算，而不是随意扫一遍文字</h2><p>第一棵树先得到子节点的值，乘法子树3乘4得到12，然后2加12得到14。第二棵树先算2加3得到5，再算5乘4得到20。相同数字和符号会因结构不同而产生不同结果。树节点本身只是描述，按求值规则遍历它，才真正执行这次计算。</p><p>解释器可以直接遍历树，编译器则可能把树变成中间表示、字节码或机器码，再由运行时执行。解析、编译和运行是不同活动，只是实际工具常把它们组合。Python的ast文档区分语法树与编译后的代码对象，并没有说解析成功就已执行或语义正确。丰富语言还要考虑名字解析、类型、上下文限制和运行条件。</p></section><section class="reading-section" id="section-3"><h2>在正确边界拒绝错误与残留输入</h2><p>2 + * 3的每个符号都能被词法识别，但加号之后需要atom，解析器却遇到乘号，所以语法失败。2 3的第一个整数是合法表达式前缀，但后面还有token；顶层解析器必须确认已到输入结尾，没有多余token，才能拒绝这种未完成解释。不能只认出一段合法开头就宣告全部成功，缺失右括号也应报错，不能擅自猜补。</p><p>教学词法分析器最多接收256个源字符，解析器也只支持指定语法。这些限制缩小工作范围，但不是通用安全沙箱。真实解析器还须考虑嵌套、数值大小、内存、诊断与恶意输入；若直接接收外部AST，也须另行验证。不能把本例替换成对不可信模型文本调用eval或exec，因为它们开放的执行能力远超这份本例限定的算术语言。</p></section><section class="reading-section" id="section-4"><h2>结构合法与动作获准，是不同问题</h2><p>另一个独立示意请求是{&quot;action&quot;:&quot;read&quot;,&quot;path&quot;:&quot;private.txt&quot;}。它是合法JSON，但不属于本课算术语言。schema可检查字段与结构，应用仍须判断执行者是否有权读该资源。无权限的调用者应被应用的授权规则拒绝；合法结构中的文件名，既不授予权限，也不证明文件存在或读取行为合适。</p><p>当前结构化输出文档区分已完成且符合schema的输出、拒绝、不完整响应与API错误，仍要求应用核对业务规则。图中的AI情境因此把格式化建议送进明确检查，而不是直接执行。本地算术实现与六项共用维护测试已运行；JSON示意没有打开文件、调用模型或工具。解析成功只证明范围内的语言性质，不能代替正确业务判断。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>词法分析</h3><p>识别ASCII数字组成的整数与标点，并加EOF。</p></div><div class="worked-step"><h3>建立结构</h3><p>根为加法，右侧孩子是乘法子树。</p></div><div class="worked-step"><h3>求值</h3><p>3×4=12，再2＋12=14；加括号则(2＋3)×4=20。</p></div><div class="worked-step"><h3>检查完整输入</h3><p>拒绝词法@、语法缺少atom，以及剩余整数token。</p></div><div class="worked-step"><h3>权限留在解析之外</h3><p>无权限执行者的合法JSON读取请求仍被拒绝，不打开文件。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>符号都认得，就一定是合法程序。</h3><p>顺序与分组须满足语法，也不能留多余输入。</p></div><div class="distinction"><h3>AI输出符合schema，就可执行任何动作。</h3><p>应用仍须检查业务规则与资源权限。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>解析器让格式边界明确</h2><p>编译器、解释器、验证器与运行时证据描述不同阶段。</p></div><div><p class="eyebrow">AI 应用</p><h2>结构化输出只是送进检查的建议</h2><p>拒绝、不完整、错误、语义失误与越权请求仍须处理。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>区分词法、语法与执行。</li><li>完整消费输入，并明确资源限制。</li><li>分开判断结构合法和动作获准。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>token</dt><dd>整数、运算符等词法单元。</dd></div><div><dt>AST</dt><dd>表示有意义源结构的树。</dd></div><div><dt>优先级</dt><dd>规定哪些运算结合得更紧。</dd></div><div><dt>EOF</dt><dd>标记输入已经结束。</dd></div><div><dt>解释器</dt><dd>按执行规则对某种表示进行求值的组件。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://docs.python.org/3/reference/lexical_analysis.html">Python — Lexical analysis</a><p>核对源字符到token再到语法结构的阶段；Python的词法规则比本课小语言丰富。</p><span>来源核对 2026-12-07</span></li><li><a href="https://docs.python.org/3/reference/grammar.html">Python — Full grammar specification</a><p>用于比较真实语言语法；教学解析器不是CPython实现。</p><span>来源核对 2026-12-07</span></li><li><a href="https://docs.python.org/3/library/ast.html">Python — ast</a><p>核对AST表示、解析与编译的区别，以及其他有效性和资源限制。</p><span>来源核对 2026-12-07</span></li><li><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI API — Structured model outputs</a><p>核对结构化完成输出仍需业务检查及拒绝、不完整和错误处理；不把格式当授权。</p><span>来源核对 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>完整的小算术解释器、递归与作用域轨迹、业务约束检查和链式哈希表；Rust所有权在课文中独立解释，Python程序不编译Rust。</p><pre><code>recursive answer: 3 shared trail: [2, 1, 0] global offset: 10
+source: 2 + 3 * 4 tokens: [(&#x27;INT&#x27;, 2), (&#x27;+&#x27;, &#x27;+&#x27;), (&#x27;INT&#x27;, 3), (&#x27;*&#x27;, &#x27;*&#x27;), (&#x27;INT&#x27;, 4), (&#x27;EOF&#x27;, None)]
+AST: (&#x27;Add&#x27;, (&#x27;Int&#x27;, 2), (&#x27;Mul&#x27;, (&#x27;Int&#x27;, 3), (&#x27;Int&#x27;, 4))) result: 14
+source: (2 + 3) * 4 tokens: [(&#x27;(&#x27;, &#x27;(&#x27;), (&#x27;INT&#x27;, 2), (&#x27;+&#x27;, &#x27;+&#x27;), (&#x27;INT&#x27;, 3), (&#x27;)&#x27;, &#x27;)&#x27;), (&#x27;*&#x27;, &#x27;*&#x27;), (&#x27;INT&#x27;, 4), (&#x27;EOF&#x27;, None)]
+AST: (&#x27;Mul&#x27;, (&#x27;Add&#x27;, (&#x27;Int&#x27;, 2), (&#x27;Int&#x27;, 3)), (&#x27;Int&#x27;, 4)) result: 20
+rejected: 2 + * 3
+rejected: 2 @ 3
+rejected: 2 3
+typed but wrong reservation: -1
+checked reservation: rejected
+four buckets: [[], [(&#x27;ad&#x27;, 10), (&#x27;bc&#x27;, 20), (&#x27;a&#x27;, 30)], [], []]
+find bc: (True, 20, [&#x27;ad&#x27;, &#x27;bc&#x27;])
+find da: (False, None, [&#x27;ad&#x27;, &#x27;bc&#x27;, &#x27;a&#x27;])
+eight buckets: [[], [(&#x27;a&#x27;, 30)], [(&#x27;b&#x27;, 40)], [], [], [(&#x27;ad&#x27;, 10), (&#x27;bc&#x27;, 20)], [], []]
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Scope, a restricted arithmetic interpreter and a separate-chaining toy table.&quot;&quot;&quot;
+offset = 10
+
+
+def sum_down(n, trail):
+    offset = n
+    trail.append(offset)
+    if n == 0:
+        return 0
+    return offset + sum_down(n-1, trail)
+
+
+def checked_sum_down(n):
+    if not isinstance(n, int) or isinstance(n, bool) or not 0 &lt;= n &lt;= 50:
+        raise ValueError(&#x27;This bounded demonstration accepts integer n from 0 to 50&#x27;)
+    trail = []
+    return sum_down(n, trail), trail
+
+
+def tokenize(source):
+    if len(source) &gt; 256:
+        raise ValueError(&#x27;The demonstration accepts at most 256 source characters&#x27;)
+    result = []
+    i = 0
+    while i &lt; len(source):
+        char = source[i]
+        if char.isspace():
+            i += 1; continue
+        if &#x27;0&#x27; &lt;= char &lt;= &#x27;9&#x27;:
+            end = i+1
+            while end &lt; len(source) and &#x27;0&#x27; &lt;= source[end] &lt;= &#x27;9&#x27;:
+                end += 1
+            result.append((&#x27;INT&#x27;, int(source[i:end]))); i = end
+        elif char in &#x27;+*()&#x27;:
+            result.append((char, char)); i += 1
+        else:
+            raise SyntaxError(f&#x27;Unsupported character: {char}&#x27;)
+    return result + [(&#x27;EOF&#x27;, None)]
+
+
+class Parser:
+    def __init__(self, tokens):
+        self.tokens, self.position = tokens, 0
+
+    def take(self, kind):
+        token = self.tokens[self.position]
+        if token[0] != kind:
+            raise SyntaxError(f&#x27;Expected {kind}, found {token[0]}&#x27;)
+        self.position += 1
+        return token[1]
+
+    def atom(self):
+        if self.tokens[self.position][0] == &#x27;INT&#x27;:
+            return (&#x27;Int&#x27;, self.take(&#x27;INT&#x27;))
+        self.take(&#x27;(&#x27;)
+        value = self.expr()
+        self.take(&#x27;)&#x27;)
+        return value
+
+    def term(self):
+        value = self.atom()
+        while self.tokens[self.position][0] == &#x27;*&#x27;:
+            self.take(&#x27;*&#x27;); value = (&#x27;Mul&#x27;, value, self.atom())
+        return value
+
+    def expr(self):
+        value = self.term()
+        while self.tokens[self.position][0] == &#x27;+&#x27;:
+            self.take(&#x27;+&#x27;); value = (&#x27;Add&#x27;, value, self.term())
+        return value
+
+    def parse(self):
+        tree = self.expr()
+        self.take(&#x27;EOF&#x27;)
+        return tree
+
+
+def evaluate(tree):
+    if tree[0] == &#x27;Int&#x27;:
+        return tree[1]
+    left, right = evaluate(tree[1]), evaluate(tree[2])
+    if tree[0] == &#x27;Add&#x27;: return left+right
+    if tree[0] == &#x27;Mul&#x27;: return left*right
+    raise ValueError(&#x27;Unknown tree node&#x27;)
+
+
+class ToyHashTable:
+    &quot;&quot;&quot;ASCII sum hash and chaining. This is not Python dict&#x27;s implementation.&quot;&quot;&quot;
+    def __init__(self, capacity=4):
+        self.buckets = [[] for _ in range(capacity)]
+        self.size = 0
+
+    @staticmethod
+    def full_hash(key):
+        if not isinstance(key, str) or not key.isascii():
+            raise ValueError(&#x27;Toy keys must be ASCII strings&#x27;)
+        return sum(ord(char) for char in key)
+
+    def find(self, key):
+        chain = self.buckets[self.full_hash(key) % len(self.buckets)]
+        compared = []
+        for stored_key, value in chain:
+            compared.append(stored_key)
+            if stored_key == key:
+                return True, value, compared
+        return False, None, compared
+
+    def put(self, key, value):
+        bucket = self.full_hash(key) % len(self.buckets)
+        for i, (stored_key, _) in enumerate(self.buckets[bucket]):
+            if stored_key == key:
+                self.buckets[bucket][i] = (key, value)
+                return
+        if (self.size+1)/len(self.buckets) &gt; 0.75:
+            previous = [pair for chain in self.buckets for pair in chain]
+            self.buckets = [[] for _ in range(2*len(self.buckets))]
+            for old_key, old_value in previous:
+                self.buckets[self.full_hash(old_key) % len(self.buckets)].append((old_key, old_value))
+        self.buckets[self.full_hash(key) % len(self.buckets)].append((key, value))
+        self.size += 1
+
+
+def reserve_typed_but_wrong(stock: int, quantity: int) -&gt; int:
+    return stock-quantity
+
+
+def reserve_checked(stock, quantity):
+    if any(not isinstance(x, int) or isinstance(x, bool) for x in (stock, quantity)):
+        raise ValueError(&#x27;Stock and quantity must be integers&#x27;)
+    if stock &lt; 0 or quantity &lt;= 0 or quantity &gt; stock:
+        raise ValueError(&#x27;Invalid reservation&#x27;)
+    return stock-quantity
+
+
+def main():
+    answer, trail = checked_sum_down(2)
+    print(&#x27;recursive answer:&#x27;, answer, &#x27;shared trail:&#x27;, trail, &#x27;global offset:&#x27;, offset)
+    for source in [&#x27;2 + 3 * 4&#x27;, &#x27;(2 + 3) * 4&#x27;]:
+        tokens = tokenize(source); tree = Parser(tokens).parse()
+        print(&#x27;source:&#x27;, source, &#x27;tokens:&#x27;, tokens)
+        print(&#x27;AST:&#x27;, tree, &#x27;result:&#x27;, evaluate(tree))
+    for source in [&#x27;2 + * 3&#x27;, &#x27;2 @ 3&#x27;, &#x27;2 3&#x27;]:
+        try:
+            Parser(tokenize(source)).parse()
+        except SyntaxError:
+            print(&#x27;rejected:&#x27;, source)
+    print(&#x27;typed but wrong reservation:&#x27;, reserve_typed_but_wrong(1, 2))
+    try:
+        reserve_checked(1, 2)
+    except ValueError:
+        print(&#x27;checked reservation: rejected&#x27;)
+    table = ToyHashTable()
+    for key, value in [(&#x27;ad&#x27;,10),(&#x27;bc&#x27;,20),(&#x27;a&#x27;,30)]: table.put(key, value)
+    print(&#x27;four buckets:&#x27;, table.buckets)
+    print(&#x27;find bc:&#x27;, table.find(&#x27;bc&#x27;))
+    print(&#x27;find da:&#x27;, table.find(&#x27;da&#x27;))
+    table.put(&#x27;b&#x27;,40)
+    print(&#x27;eight buckets:&#x27;, table.buckets)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/program-structures">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-07 · 语言结构与AI工具请求</p><h3>受约束的输出仍须经过应用检查</h3><p>核对文档把schema符合限定于已完成且非拒绝的输出，并保留拒绝、不完整、错误及结构未表达的业务规则处理。</p><p><b>课程解读：</b>区分词法、语法、求值与AI动作授权；合法JSON请求不授予文件读取权限。</p><p class="metadata">未给出可核实的首次发布日期，12月7日是观察与核验日。厂商文档未实现本课小语法；文件请求仅为示意，未访问私有文件、模型或工具。</p><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI API·持续更新的结构化输出文档</a><p class="metadata"><a href="../../../zh/lessons/90-parsing-syntax-trees-execution/index.html">90</a> · 来源核对 2026-12-07 · 下次复核 2027-01-07</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/89-function-calls-recursion-stack/index.html"><span>上一课</span><strong>函数调用、递归与调用栈</strong></a><a href="../../../zh/lessons/91-types-interfaces-memory-ownership/index.html"><span>下一课</span><strong>类型、接口与内存所有权</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/90.png?v=0.8.0" alt="乘法在term内优先结合，括号可让加法子树先执行，结果变为20。JSON权限示意独立于算术语法。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.8.0 · 2026-12-07</span></footer></body></html>

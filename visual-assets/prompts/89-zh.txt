@@ -1,0 +1,18 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary teaching infographic, matching a friendly illustrated computing course: white background, navy direct title, teal causal arrows, warm orange shared objects, red failure boundaries. A small program, actual call/return trace, separate scope frames and a shared object graph dominate. Readable 4–5 panels with breathing room; concise in-diagram labels, not a prose wall. Code must be flat monospace with exact indentation, not handwriting or skewed paper. No exercises, fake terminal, vendor logo or invented benchmark. 所有说明使用自然中文，代码保留Python语法。标题“函数调用、递归与调用栈”。副标题“每次调用有自己的名字绑定，但可能指向同一个对象。”
+第一部分：开发者与AI编程助手一起检查完全一致的代码卡，等宽排版、缩进准确：
+offset = 10
+def sum_down(n, trail):
+    offset = n
+    trail.append(offset)
+    if n == 0:
+        return 0
+    return offset + sum_down(n - 1, trail)
+
+trail = []
+answer = sum_down(2, trail)
+明确“这里n为非负整数；输入2”。
+第二部分明确“调用逐层进入”：sum_down(2)→sum_down(1)→sum_down(0)。调用栈快照标“三个活跃函数调用，最新在顶部”：顶层n=0、局部offset=0；中层n=1、offset=1、等待1＋子调用结果；底层n=2、offset=2、等待2＋子调用结果。暂停的调用者仍保留。
+第三部分另画“返回逐层展开”：sum_down(0)返回0→sum_down(1)返回1＋0＝1→sum_down(2)返回2＋1＝3。最终“answer＝3”。不能把2／1／0标成返回值。
+第四部分每个调用的trail绑定，都以箭头指向同一个橙色列表对象。修改过程[2]→[2,1]→[2,1,0]，最终共享trail=[2,1,0]。模块命名空间在调用栈之外单独标“全局offset＝10（未变）”。局部offset遮蔽同名全局，不画覆盖全局10的箭头。说明“append修改共享列表；给局部名字赋一个新列表，只改变该名字的绑定”。不同调用帧不等于不同进程，也不代表自动复制对象。
+第五部分把AI工具工作流融入机制：开发者／AI助手调用工具函数，各自的局部绑定可指向共享应用状态，因此须保护请求与用户边界、控制修改。“本地运行上下文，不会自动变成模型可见文本”。“调用追踪说明经过哪些调用，不自动证明根因”。边界小字：要有终止条件和趋近终止的步骤；n<0到不了此终止条件；递归深度与资源有限；异常展开调用帧，不会撤销已经发生的列表修改。没有代理或外部SDK执行宣称。
+底部“分开跟踪名字、对象身份和等待中的工作。”

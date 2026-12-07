@@ -1,0 +1,302 @@
+{
+  "id": "86",
+  "unit_id": "T01-L1",
+  "slug": "integer-overflow-floating-point",
+  "track": "T01",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L1",
+    "T02-L1"
+  ],
+  "prerequisites": [
+    "05",
+    "06"
+  ],
+  "original_title_zh": "信息怎样变成比特",
+  "original_title_en": "How information becomes bits",
+  "season": 8,
+  "poster_revision": "0.8.0",
+  "current_context_ids": [
+    "s8-numerical-precision"
+  ],
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "en": {
+    "title": "Integer overflow and floating-point error",
+    "dek": "A number format chooses which values exist and what happens between them.",
+    "scenario": "An inventory counter, an invoice and an AI tensor may all use numbers, but their ranges, rounding and failure policies differ.",
+    "sections": [
+      {
+        "heading": "1. A fixed-width integer has a finite set of states",
+        "paragraphs": [
+          "An eight-bit cell has 2^8=256 bit patterns. Interpreted as an unsigned integer, they represent 0 through 255. The width and interpretation are both part of the type: the same eight bits can represent a two’s-complement signed value from −128 through 127 instead. A stored pattern has no independent meaning without that contract. More bits extend the range, while arbitrary-precision integer libraries grow the representation rather than silently fitting every result into one fixed cell.",
+          "Our explicit unsigned eight-bit model adds 250 and 10. The mathematical answer is 260, outside 0..255. A wrapping policy stores 260 mod 256=4; a checked policy rejects the out-of-range result. Neither answer is a mysterious arithmetic mistake: they are different representation contracts. The wrap result must not be sold as a valid inventory or invoice total. Python’s ordinary integer addition produces 260; wrapping here is a deliberately specified model, not Python integer behavior."
+        ]
+      },
+      {
+        "heading": "2. Overflow behavior belongs to a language and an operation",
+        "paragraphs": [
+          "Even when hardware uses two’s-complement bits, a programming language need not define signed overflow as wrapping. The current C++ draft specifies modulo arithmetic for unsigned types and undefined behavior for signed arithmetic overflow. Narrow integer operands may also be promoted before arithmetic, so an eight-bit storage example does not directly describe every source-language expression. Specify the actual operand types, intermediate type and conversion back to storage before predicting a result.",
+          "An eight-bit signed range ends at 127, so storing 128 under a checked policy must fail. A system can instead choose saturation, a wider destination or an explicitly wrapping conversion if that fits the domain, but these choices change meaning. Guards should check the intended operation before accepting its result. Testing only typical positive inputs misses boundary values, negative inputs and conversions. An AI-generated counter update needs the same explicit range and policy as hand-written code."
+        ]
+      },
+      {
+        "heading": "3. Floating point stores a grid of approximations",
+        "paragraphs": [
+          "A binary floating-point format combines sign, exponent and a finite significand. The exponent changes scale, so representable numbers are not uniformly spaced across the number line. Some fractions are exact: binary 0.101 equals 1/2+1/8=0.625. Decimal 0.1 is 1/10, whose binary expansion repeats. A finite binary significand stores a nearby value, not the exact fraction, and each arithmetic operation can introduce another rounding step.",
+          "Under ordinary IEEE binary64 round-to-nearest arithmetic, the familiar expression 0.1+0.2 is commonly displayed as 0.30000000000000004 and differs from the stored value written as 0.3. Short decimal printing can conceal approximation; printing more digits exposes it but does not fix it. Rounding the display to two decimal places changes presentation, not the original stored arithmetic. Equality testing therefore needs a domain decision rather than a universal “always compare with equals” or “never compare with equals” rule."
+        ]
+      },
+      {
+        "heading": "4. Precision also limits small changes at large magnitudes",
+        "paragraphs": [
+          "Binary 32 has 24 bits of significand precision including the leading bit for normal values. At 16,777,216=2^24, adjacent representable values above it are two units apart: the next is 16,777,218. The exact sum 16,777,216+1 lies halfway between them. With round-to-nearest, ties-to-even, it rounds back to 16,777,216. Adding a positive one therefore need not increase a binary32 accumulator. This is a calculation for a specified format and rounding rule, not a hardware timing result.",
+          "Changing the order of additions can also change a rounded result; parallel reductions may group terms differently from sequential code. More precision reduces some error but does not make real arithmetic exact or repair a badly conditioned problem. Approximate comparisons need meaningful relative and absolute tolerances, especially near zero. An exact discrete counter should use an appropriate integer; money may use integer minor units or decimal arithmetic with a declared rounding policy. Currency conversion and division still require domain rules."
+        ]
+      },
+      {
+        "heading": "5. AI kernels can use several numerical formats",
+        "paragraphs": [
+          "AI runtimes commonly distinguish weight storage format, multiplication format and accumulation format. A label such as float32 on an input tensor does not by itself describe every intermediate instruction. Lower precision can save memory or computation while changing rounding, overflow and underflow behavior. A comparison should pin model, runtime, hardware, operations and evaluation task, then examine numerical and task-level effects. One stable scalar example cannot predict every neural network’s quality.",
+          "As observed on December 7, 2026, PyTorch 2.15’s numerical-accuracy documentation discusses non-associativity, reduced-precision accumulation and workload-dependent behavior. This is implementation guidance, not an independently reproduced speed or accuracy claim here. The C++ draft and Python floating-point guide establish separate language and representation boundaries. The practical workflow is to choose range and precision from the required meaning, state the error or overflow policy, and check boundary cases before interpreting an apparently reasonable output."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Representation policies change the result",
+      "nodes": [
+        {
+          "label": "Unsigned 8-bit",
+          "detail": "250+10=260; wrap stores 4, checked rejects."
+        },
+        {
+          "label": "Signed 8-bit",
+          "detail": "−128..127; checked storage of 128 rejects."
+        },
+        {
+          "label": "Binary 64",
+          "detail": "0.1+0.2 commonly prints 0.30000000000000004."
+        },
+        {
+          "label": "Binary 32",
+          "detail": "16777216+1 rounds to 16777216 under ties-to-even."
+        }
+      ],
+      "caption": "The mathematical answer, stored answer and display are different stages.",
+      "alt": "An eight-bit wrap wheel and checked guard accompany two floating-point number-line examples and an AI precision pipeline."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the integer contract",
+        "text": "Eight unsigned bits represent 0..255;250+10 is mathematically 260."
+      },
+      {
+        "title": "Apply the chosen policy",
+        "text": "Modulo 256 stores 4; checked range validation rejects 260."
+      },
+      {
+        "title": "Track the binary64 approximation",
+        "text": "Finite approximations of 0.1 and 0.2 produce a sum different from stored 0.3."
+      },
+      {
+        "title": "Inspect a binary32 midpoint",
+        "text": "2^24+1 is halfway to 2^24+2; ties-to-even chooses 2^24."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Every integer overflow wraps.",
+        "correction": "Language, operand promotions, intermediate type and explicit policy matter."
+      },
+      {
+        "claim": "Showing fewer decimal digits makes the computation exact.",
+        "correction": "Display rounding does not change prior representation and arithmetic error."
+      }
+    ],
+    "industry": {
+      "title": "Counters and bills",
+      "body": "Overflow checks and declared monetary rounding are business rules. A plausible-looking wrapped value is not a valid transaction total."
+    },
+    "ai": {
+      "title": "Separate storage and accumulation precision",
+      "body": "AI kernel choices can change intermediate rounding. Evaluate the actual pinned computation rather than inferring quality from a tensor dtype alone."
+    },
+    "takeaways": [
+      "Specify width, interpretation and overflow policy.",
+      "Distinguish mathematical values, stored approximations and display.",
+      "Choose tolerances and precision from the task, then check boundaries."
+    ],
+    "glossary": [
+      {
+        "term": "Overflow",
+        "definition": "A mathematical result lies outside a chosen representation’s range."
+      },
+      {
+        "term": "Significand",
+        "definition": "The finite precision part of a floating-point number."
+      },
+      {
+        "term": "Ties-to-even",
+        "definition": "A nearest-value rounding rule that resolves exact ties toward an even final significand bit."
+      },
+      {
+        "term": "Tolerance",
+        "definition": "An explicitly chosen acceptable comparison difference."
+      }
+    ]
+  },
+  "zh": {
+    "title": "整数溢出与浮点数误差",
+    "dek": "数字格式决定哪些值能表示，也决定间隙中的结果怎样处理。",
+    "scenario": "库存计数、账单和AI张量都使用数字，但范围、舍入和越界处理规则并不相同。",
+    "sections": [
+      {
+        "heading": "1. 固定位宽整数，只有有限种状态",
+        "paragraphs": [
+          "8位单元只有2^8=256种位模式。解释为无符号整数时，范围是0至255；同样8位若按二进制补码解释为有符号数，则是−128至127。位宽和解释方式都是类型的一部分，位模式脱离约定并没有独立含义。更多位能扩大范围，而任意精度整数库会增长表示，不是强行把所有结果装进固定格子。",
+          "本课明确规定一个无符号8位模型：250加10，数学答案260超出0..255。回绕策略保存260 mod 256=4；范围检查策略则拒绝越界。两者不是神秘的算术失灵，而是不同表示约定。但不能把4当成正确库存或账单总额。Python普通整数加法得到260；这里的回绕是主动定义的模型，不是Python整数本身会这样溢出。"
+        ]
+      },
+      {
+        "heading": "2. 溢出行为，取决于语言与具体操作",
+        "paragraphs": [
+          "即使硬件使用补码，语言也不一定规定有符号溢出回绕。当前C++草案对无符号类型规定模算术，对有符号算术溢出则规定为未定义行为。窄整数还可能先提升类型再计算，因此8位存储例子不能直接代替任意源码表达式。预测结果之前，要明确操作数、中间结果和写回存储时的类型转换。",
+          "有符号8位范围止于127，检查式存储128就应失败。系统也可以按领域选择饱和、扩大目标类型或明确回绕转换，但含义随之变化。检查逻辑应针对原本要执行的操作进行验证，不能接受结果后才猜是否出错。只测常见正数会漏掉极值、负输入和转换；AI生成的计数更新也需要同样明确的范围与处理规则。"
+        ]
+      },
+      {
+        "heading": "3. 浮点数保存有限精度的近似值",
+        "paragraphs": [
+          "二进制浮点格式组合符号、指数和位数有限的有效数字部分。指数改变尺度，因此数轴上的可表示值并非处处等距。有些分数可精确表示，例如二进制0.101=1/2+1/8=0.625。十进制0.1即1/10，其二进制展开无限循环，位数有限的有效数字部分只能保存附近值，每一步算术还可能再次舍入。",
+          "在通常的IEEE binary64最近值舍入下，0.1+0.2常显示为0.30000000000000004，并不等于用0.3写出的存储值。简短打印会隐藏近似，多打印几位能暴露误差却不能修复误差。保留两位小数只改变显示，不会追溯修改原来的算术。因此，相等判断需要领域决策，不能一概“永远直接比较”或“永远不能直接比较”。"
+        ]
+      },
+      {
+        "heading": "4. 数值变大后，小变化也可能消失",
+        "paragraphs": [
+          "binary32对规格化数（normal）含隐含首位共24位二进制有效数字精度。在16777216=2^24处，上方相邻可表示值间隔为2，下一个是16777218。精确的16777216+1恰好位于中点，按“最近值、平局取偶数”规则舍入回16777216；这里按二进制有效数字末位判偶，而非按十进制整数奇偶。因此，给binary32累加器加正数1，也不一定使它增长。这是指定格式和舍入规则的计算，不是硬件测速。",
+          "加法顺序变化也可能改变舍入结果，并行归约的分组可能与顺序代码不同。提高精度能减少部分误差，却不能保证所有运算都精确，也不能修复病态问题。近似比较应选择有意义的相对与绝对容差，尤其注意接近零的值。离散计数宜用合适整数；金额可用整数最小单位或有明确舍入规则的十进制数，换汇和除法仍须领域规则。"
+        ]
+      },
+      {
+        "heading": "5. AI内核会使用多种数值格式",
+        "paragraphs": [
+          "AI运行时常区分权重存储格式、乘法格式和累加格式。输入张量标为float32，并不能独自说明全部中间指令。低精度可能节省内存或计算，也会改变舍入、溢出与下溢行为。比较时应固定模型、运行时、硬件、操作与评估任务，同时检查数值和任务层面的影响；一个标量例子不能预测所有网络质量。",
+          "2026年12月7日观察到的PyTorch 2.15数值精度文档，讨论了加法不满足结合律、低精度累加和工作负载相关行为。这是实现指南，不是本课独立复现的速度或准确率。C++草案与Python浮点指南又分别说明语言和表示边界。实际工作应从所需含义选择范围与精度，规定误差标准与越界处理规则，核对边界后再相信看起来合理的输出。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "表示规则，会改变保存的结果",
+      "nodes": [
+        {
+          "label": "无符号8位",
+          "detail": "250+10=260；回绕存4，检查式拒绝。"
+        },
+        {
+          "label": "有符号8位",
+          "detail": "−128..127；检查式存128被拒绝。"
+        },
+        {
+          "label": "Binary64",
+          "detail": "0.1+0.2常显示0.30000000000000004。"
+        },
+        {
+          "label": "Binary32",
+          "detail": "16777216+1按平局取偶舍入回16777216。"
+        }
+      ],
+      "caption": "数学答案、存储结果与显示，是不同阶段。",
+      "alt": "8位回绕环与检查守卫、两种浮点数轴，以及AI存储和累加精度通路。"
+    },
+    "walkthrough": [
+      {
+        "title": "先固定整数约定",
+        "text": "无符号8位表示0..255，250+10的数学结果260。"
+      },
+      {
+        "title": "再执行规则",
+        "text": "模256保存4；检查范围则拒绝260。"
+      },
+      {
+        "title": "追踪binary64近似",
+        "text": "0.1与0.2的有限近似相加，不等于存储的0.3。"
+      },
+      {
+        "title": "检查binary32中点",
+        "text": "2^24+1位于2^24和2^24+2之间，平局取偶选择2^24。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "所有整数溢出都会回绕。",
+        "correction": "语言、类型提升、中间类型和明确策略都会影响结果。"
+      },
+      {
+        "claim": "少显示几位，就能让计算精确。",
+        "correction": "显示舍入不会改变此前的表示与算术误差。"
+      }
+    ],
+    "industry": {
+      "title": "计数和账单",
+      "body": "溢出检查和金额舍入属于业务规则；看起来合理的回绕值不等于正确交易金额。"
+    },
+    "ai": {
+      "title": "分清存储与累加精度",
+      "body": "AI内核选择会改变中间舍入；应评估固定配置下的实际计算，不能仅凭张量类型判断质量。"
+    },
+    "takeaways": [
+      "明确位宽、解释方式与越界处理规则。",
+      "分清数学值、存储近似与显示。",
+      "根据任务选择容差和精度，再检查边界。"
+    ],
+    "glossary": [
+      {
+        "term": "溢出",
+        "definition": "数学结果超出所选表示范围。"
+      },
+      {
+        "term": "有效数",
+        "definition": "浮点数中提供有限精度的部分。"
+      },
+      {
+        "term": "平局取偶",
+        "definition": "恰好位于中点时，选择末位有效位为偶数的最近值。"
+      },
+      {
+        "term": "容差",
+        "definition": "明确选定的可接受比较差异。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cpp-integers",
+      "title": "C++ working draft: Fundamental types",
+      "url": "https://eel.is/c++draft/basic.fundamental",
+      "supports": "Checks unsigned modulo arithmetic and the signed-overflow caveat; the eight-bit cell is an explicit model, not every promoted expression.",
+      "supports_zh": "核对无符号模算术与有符号溢出限制；8位格子是明确模型，不代表任意提升后的表达式。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "python-floats",
+      "title": "Floating-Point Arithmetic: Issues and Limitations",
+      "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+      "supports": "Checks binary fraction approximation, display and comparison limits.",
+      "supports_zh": "核对二进制分数近似、显示与比较边界。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "pytorch-accuracy",
+      "title": "PyTorch 2.15: Numerical accuracy",
+      "url": "https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html",
+      "supports": "Current versioned guidance on non-associativity and intermediate precision; no model or accelerator benchmark is run.",
+      "supports_zh": "核对当前版本关于非结合性与中间精度的指南；本课不运行模型或加速器测评。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "review_due_at": "2027-06-07"
+}

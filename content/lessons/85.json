@@ -1,0 +1,313 @@
+{
+  "id": "85",
+  "unit_id": "T01-L1",
+  "slug": "unicode-utf8-text",
+  "track": "T01",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L1",
+    "T02-L1"
+  ],
+  "prerequisites": [
+    "05",
+    "06"
+  ],
+  "original_title_zh": "信息怎样变成比特",
+  "original_title_en": "How information becomes bits",
+  "season": 8,
+  "poster_revision": "0.8.0",
+  "current_context_ids": [
+    "s8-unicode-token-boundaries"
+  ],
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "en": {
+    "title": "Unicode and UTF-8 text encoding",
+    "dek": "One visible string has several different lengths. Choose the unit before setting a limit.",
+    "scenario": "A name field, a file-size limit and an AI context budget all receive Aé中👩‍💻. They cannot safely use the same “character count”.",
+    "sections": [
+      {
+        "heading": "1. Separate symbols, code points and stored bytes",
+        "paragraphs": [
+          "A code point is a numbered position in the Unicode space. A Unicode scalar value excludes the surrogate range reserved for UTF-16. UTF-8 encodes each scalar value in one to four bytes; it does not mean every character takes eight bits. ASCII letters retain their familiar one-byte values, while many other scripts need more bytes. An encoded byte stream needs an agreed decoding rule before its numbers become text. A font then chooses visible glyphs, which is another layer.",
+          "For the exact composed string Aé中👩‍💻, the six code points are U+0041, U+00E9, U+4E2D, U+1F469, U+200D and U+1F4BB. Their UTF-8 bytes, in hexadecimal, are 41; C3 A9; E4 B8 AD; F0 9F 91 A9; E2 80 8D; F0 9F 92 BB. The lengths are 1+2+3+4+3+4=17 bytes. A six-code-point count is therefore not a six-byte storage estimate. Headers, indexes and in-memory object overhead would add costs beyond this raw payload."
+        ]
+      },
+      {
+        "heading": "2. A cursor needs a different boundary",
+        "paragraphs": [
+          "The woman-technologist sequence contains woman, zero-width joiner and laptop: three code points and eleven UTF-8 bytes. Under Unicode default extended-grapheme-cluster rules it forms one cluster. The full example consequently has four clusters: A, é, 中 and 👩‍💻. A grapheme cluster approximates a user-perceived character for operations such as cursor motion and deletion. It is not a promise that every font renders one indivisible picture or that every language uses identical editing behavior.",
+          "Truncating after an arbitrary byte can leave an incomplete UTF-8 sequence; truncating after a code point can still separate a combining mark or a joined emoji. A display limit should therefore choose grapheme boundaries where appropriate, while a transport limit must still enforce bytes. For example, preserving the first three clusters of our string yields Aé中, three code points and six bytes. An application should not silently confuse that display rule with an AI model’s input-length rule."
+        ]
+      },
+      {
+        "heading": "3. Equivalent appearance does not imply equal sequences",
+        "paragraphs": [
+          "Composed é is U+00E9, one code point and two UTF-8 bytes. Decomposed é is U+0065 followed by U+0301, two code points and three bytes. Both form one extended grapheme cluster here, yet their raw byte sequences differ. A bytewise key comparison or signature can distinguish them even when a person sees the same accent. Unicode normalization defines specific transformations for comparing canonically equivalent forms; NFC maps these two examples to the composed form.",
+          "Normalize only under an explicit application contract. A system may choose NFC for search keys while retaining the original entered text for display or audit. Compatibility normalization can change distinctions that a domain cares about, so “normalize everything” is not a universal repair. Normalization also does not solve visually confusable identifiers: similar-looking letters from different scripts need not be canonically equivalent. Identity, uniqueness and security policy require decisions beyond encoding correctness."
+        ]
+      },
+      {
+        "heading": "4. Decoding a stream requires retained state",
+        "paragraphs": [
+          "UTF-8 marks multibyte sequences with leading and continuation-byte patterns and restricts which sequences are valid. A receiver can reject invalid input or replace it according to a documented policy; silently changing policy between components can make one system accept an identifier another interprets differently. A strict UTF-8 decoder rejects overlong encodings, surrogate code points and values outside the Unicode range. An encoder accepts Unicode scalar values, which exclude the surrogate range.",
+          "A network chunk can end between C3 and A9, the two bytes for é. Those chunks are delivery boundaries, not text boundaries. A streaming decoder retains the incomplete prefix, waits for the continuation and then emits the character; decoding each chunk independently may fail or insert replacements. The same distinction matters when streaming AI text. Reassembling transport bytes correctly is necessary before counting code points, applying normalization or updating a user-visible cursor."
+        ]
+      },
+      {
+        "heading": "5. Tokens introduce a model-specific partition",
+        "paragraphs": [
+          "A model tokenizer maps text to token IDs under a specified vocabulary and algorithm. A token may cover several letters, part of a word, or byte fragments that do not independently form a Unicode character. Token boundaries are not necessarily code-point or grapheme boundaries. This article does not assign a token count to the example because no named tokenizer and version have been executed. A universal conversion such as “one character equals one token” would be wrong.",
+          "As checked on December 7, 2026, Unicode’s current segmentation and normalization annexes identify version 18.0.0; their cited revisions are dated September 1 and August 12, respectively. The tiktoken repository documents byte-pair tokenization as a current model-input practice. For an AI product, enforce raw payload bytes for transport, suitable text boundaries for editing, and actual tokenizer counts for model budgets. These are three separate checks, not a claim about any model’s comprehension or pricing."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Four useful lengths, four different questions",
+      "nodes": [
+        {
+          "label": "17 UTF-8 bytes",
+          "detail": "Raw encoded payload."
+        },
+        {
+          "label": "6 code points",
+          "detail": "Unicode scalar sequence."
+        },
+        {
+          "label": "4 grapheme clusters",
+          "detail": "Default text-editing boundaries for this example."
+        },
+        {
+          "label": "Token count: unspecified",
+          "detail": "Requires a named tokenizer and version."
+        }
+      ],
+      "caption": "Aé中👩‍💻 is not one universal unit of length.",
+      "alt": "The string is divided into six code-point rows with UTF-8 bytes and grouped into four grapheme clusters, then routed through a separate model tokenizer."
+    },
+    "walkthrough": [
+      {
+        "title": "Identify the sequence",
+        "text": "A, é, 中, woman, joiner, laptop: six code points."
+      },
+      {
+        "title": "Encode the payload",
+        "text": "Their byte counts add to 17; the emoji sequence alone uses 11."
+      },
+      {
+        "title": "Choose display boundaries",
+        "text": "Four extended grapheme clusters; first three yield Aé中, six bytes."
+      },
+      {
+        "title": "Compare and budget",
+        "text": "NFC equates é and e+acute; actual token count needs a specified tokenizer."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A visible character is always one code point or one token.",
+        "correction": "Joined emoji, combining marks and model vocabularies use different boundaries."
+      },
+      {
+        "claim": "Normalization makes every look-alike identifier identical.",
+        "correction": "Canonical equivalence is narrower than visual similarity and does not replace identity policy."
+      }
+    ],
+    "industry": {
+      "title": "Forms, storage and transport",
+      "body": "A name field may limit graphemes for editing while a database or API must still account for encoded bytes and the comparison policy."
+    },
+    "ai": {
+      "title": "Count with the actual tokenizer",
+      "body": "Streaming AI output must be decoded correctly; model token budgets use the pinned tokenizer, not a guessed ratio from displayed characters."
+    },
+    "takeaways": [
+      "Define the unit of length before imposing a limit.",
+      "Preserve streaming-decoder state and appropriate editing boundaries.",
+      "Treat normalization, identifier security and model tokenization as separate policies."
+    ],
+    "glossary": [
+      {
+        "term": "Code point",
+        "definition": "A numbered Unicode position; scalar values exclude surrogates."
+      },
+      {
+        "term": "UTF-8",
+        "definition": "An encoding using one to four bytes per Unicode scalar value."
+      },
+      {
+        "term": "Extended grapheme cluster",
+        "definition": "A default text-segmentation unit approximating a user-perceived character."
+      },
+      {
+        "term": "Token",
+        "definition": "A model-specific vocabulary unit represented by an ID."
+      }
+    ]
+  },
+  "zh": {
+    "title": "Unicode与UTF-8文字编码",
+    "dek": "同一串文字有几种不同长度。先确定单位，再设置限制。",
+    "scenario": "姓名输入框、文件大小限制和AI上下文预算都接收到 Aé中👩‍💻，却不能共用一个含糊的“字符数”。",
+    "sections": [
+      {
+        "heading": "1. 符号、码点和字节，属于不同层次",
+        "paragraphs": [
+          "码点是Unicode空间中的编号位置；Unicode标量值排除了为UTF-16保留的代理码点范围。UTF-8把每个标量值编码成1至4个字节，并不表示每个字符都占8位。ASCII字母保留熟悉的单字节值，其他文字可能需要更多字节。字节流必须按约定规则解码才成为文字，字体再把文字绘成可见字形，这是另一层。",
+          "本例采用组合形式的 Aé中👩‍💻，6个码点依次为U+0041、U+00E9、U+4E2D、U+1F469、U+200D、U+1F4BB。UTF-8十六进制字节依次为41；C3 A9；E4 B8 AD；F0 9F 91 A9；E2 80 8D；F0 9F 92 BB。长度1+2+3+4+3+4=17字节。因此，6个码点不等于6字节存储；实际文件头、索引和内存对象还会带来额外开销。"
+        ]
+      },
+      {
+        "heading": "2. 光标移动，需要另一种边界",
+        "paragraphs": [
+          "女程序员表情由女人、零宽连接符、电脑组成，共3个码点、11个UTF-8字节。按Unicode默认扩展字素簇规则，这里属于1个簇，整串因此有4个：A、é、中、👩‍💻。字素簇近似人感知的字符，适合帮助定义光标移动或删除；但不能保证每种字体都显示为同一个不可分图案，也不代表所有语言的编辑习惯完全一样。",
+          "任意按字节截断可能切断UTF-8；即使按码点截断，也可能拆开组合重音或连接表情。显示限制宜选择合适的字素边界，传输限制仍须核对字节。本例保留前3个簇得到 Aé中，正好3个码点、6字节。这条显示规则不能偷偷替代模型自己的输入长度规则。"
+        ]
+      },
+      {
+        "heading": "3. 看起来相同，不代表序列相同",
+        "paragraphs": [
+          "组合形式é是U+00E9，1个码点、2字节；分解形式é是U+0065加U+0301，2个码点、3字节。这里两者各形成1个扩展字素簇，但原始字节不同，因此逐字节键比较或签名会把它们区分开。Unicode规范化定义了特定等价变换，NFC会把本例两种形式都变成组合形式。",
+          "规范化必须服从应用约定。例如搜索键可采用NFC，同时保留用户原文供展示和审计。兼容规范化还可能改变某些领域关心的区别，不能一概“全部处理一下”。规范化也不解决所有形似标识符：不同文字系统中看起来相似的字母，不一定具有规范等价关系。身份、唯一性和安全仍要单独设计。"
+        ]
+      },
+      {
+        "heading": "4. 流式解码，要保留尚未完成的状态",
+        "paragraphs": [
+          "UTF-8用前导与续接字节模式表达多字节序列，并限制合法组合。接收端可以按约定拒绝非法输入或替换错误，但不同组件若采用不一致的静默修复策略，就可能对同一标识符产生不同解释。严格UTF-8解码器拒绝过长编码、代理码点和超出Unicode范围的值；编码器只接受Unicode标量值，不含代理范围。",
+          "网络分块可能刚好落在é的C3与A9之间。分块只是传输边界，不是文字边界。流式解码器应保留未完成的前缀，等续接字节到达后再输出字符；逐块独立解码可能报错或引入替换符。AI文字流也有同样问题：先正确重组并解码，再计算码点、做规范化或更新光标，顺序不能颠倒。"
+        ]
+      },
+      {
+        "heading": "5. Token又是一套模型特定的划分",
+        "paragraphs": [
+          "模型分词器按指定词表和算法把文字变成token编号。一个token可能覆盖几个字母、词的一部分，甚至是不独立构成Unicode字符的字节片段。边界不必与码点或字素一致。本课没有运行某个具名版本分词器，因此不给本例编造token数；“一字就是一个token”这样的通用换算并不成立。",
+          "2026年12月7日核对时，Unicode当前分段与规范化附录标为18.0.0，所引修订分别注明9月1日和8月12日。tiktoken仓库则说明当前模型输入采用的字节对编码实践。AI产品应分别核对传输字节、编辑边界和实际分词器计数，不能把这三者当成一个指标，也不能据此推断模型理解能力或价格。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "四种长度，回答四个问题",
+      "nodes": [
+        {
+          "label": "17字节",
+          "detail": "UTF-8原始载荷。"
+        },
+        {
+          "label": "6码点",
+          "detail": "Unicode标量值序列。"
+        },
+        {
+          "label": "4字素簇",
+          "detail": "本例默认文本编辑边界。"
+        },
+        {
+          "label": "Token数未指定",
+          "detail": "需要实际具名分词器及版本。"
+        }
+      ],
+      "caption": "Aé中👩‍💻没有一种适合所有用途的通用长度。",
+      "alt": "6行码点与UTF-8字节分组为4个字素簇，另经独立分词器进入AI模型。"
+    },
+    "walkthrough": [
+      {
+        "title": "列出序列",
+        "text": "A、é、中、女人、连接符、电脑，共6个码点。"
+      },
+      {
+        "title": "编码字节",
+        "text": "各项合计17字节，表情序列单独占11字节。"
+      },
+      {
+        "title": "按显示边界处理",
+        "text": "4个扩展字素簇，前3个为Aé中，共6字节。"
+      },
+      {
+        "title": "比较与预算",
+        "text": "NFC使é与e加重音等价；token数需实际指定分词器。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "一个看见的字符就是一个码点或token。",
+        "correction": "连接表情、组合重音和模型词表采用不同边界。"
+      },
+      {
+        "claim": "规范化能统一所有形似标识符。",
+        "correction": "规范等价小于视觉相似，不能代替身份安全策略。"
+      }
+    ],
+    "industry": {
+      "title": "输入框、存储与传输",
+      "body": "姓名编辑可按字素限制，数据库和接口仍要核对编码字节与比较规则。"
+    },
+    "ai": {
+      "title": "用真实分词器计数",
+      "body": "AI输出流先正确解码；模型预算使用固定版本的分词器，不按显示字符猜比例。"
+    },
+    "takeaways": [
+      "设置长度限制前，先定义单位。",
+      "保留流式解码状态与合适的编辑边界。",
+      "规范化、标识安全与模型分词分别设计。"
+    ],
+    "glossary": [
+      {
+        "term": "码点",
+        "definition": "Unicode中的编号位置；标量值不含代理码点。"
+      },
+      {
+        "term": "UTF-8",
+        "definition": "每个Unicode标量值用1至4字节表示的编码。"
+      },
+      {
+        "term": "扩展字素簇",
+        "definition": "近似用户感知字符的默认分段单位。"
+      },
+      {
+        "term": "Token",
+        "definition": "由模型特定词表规定、以编号表示的单位。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "utf8",
+      "title": "RFC 3629: UTF-8",
+      "url": "https://www.rfc-editor.org/rfc/rfc3629.html",
+      "supports": "Checks valid scalar encodings and one-to-four-byte UTF-8 sequences.",
+      "supports_zh": "核对合法标量编码与1至4字节UTF-8序列。",
+      "checked": "2026-12-07",
+      "published_at": "2003-11"
+    },
+    {
+      "id": "segmentation",
+      "title": "UAX #29: Unicode Text Segmentation",
+      "url": "https://www.unicode.org/reports/tr29/tr29-49.html",
+      "supports": "Checks Unicode 18 default extended-grapheme boundaries, not a universal font-rendering guarantee.",
+      "supports_zh": "核对Unicode18默认扩展字素边界，不代表所有字体渲染保证。",
+      "checked": "2026-12-07",
+      "published_at": "2026-09-01"
+    },
+    {
+      "id": "normalization",
+      "title": "UAX #15: Unicode Normalization Forms",
+      "url": "https://www.unicode.org/reports/tr15/tr15-58.html",
+      "supports": "Checks canonical normalization and NFC; visual confusability is separate.",
+      "supports_zh": "核对规范等价与NFC；形似问题另行处理。",
+      "checked": "2026-12-07",
+      "published_at": "2026-08-12"
+    },
+    {
+      "id": "tokenizer",
+      "title": "tiktoken",
+      "url": "https://github.com/openai/tiktoken",
+      "supports": "Checks model-specific byte-pair tokenization; no tokenizer run or token count claimed here.",
+      "supports_zh": "核对模型特定字节对分词；本课未声称实际分词运行或token计数。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "review_due_at": "2027-06-07"
+}

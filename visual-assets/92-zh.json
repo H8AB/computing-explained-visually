@@ -1,0 +1,23 @@
+{
+  "lesson_id": "92",
+  "language": "zh",
+  "path": "visual-assets/zh/92.png",
+  "prompt_path": "visual-assets/prompts/92-zh.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "reviewed_at": "2026-12-07",
+  "review_id": "season-08-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "e5112b79a8e9b0ad5c410ba04a305ed24c1aa6bd97ef79d708ee43db28114cd0",
+  "review_notes": "Final selected image individually inspected using view_image. ASCII97/98/99/100 and H197/97/98, all four initial bucket rows and chain order, bc two comparisons returns20, da three comparisons absent, projected load1>0.75, eight final buckets a1/b2/ad-bc5, size4/load0.5 and persistent collision inspected. Expected versus worst versus amortized bounds and length-L cost remain separate. Introduced the natural chain-addressing term and explicit per-bucket key/value list. Removed the generated amortized/average conflation; added distribution/bounded-key assumptions for amortized O(1) insertion. Naturalized runtime hash-strategy wording. Deliberately weak ASCII hash, sequential separate chains, not Python dict or Java implementation. No production cache, cryptographic or timing/security benchmark. Final reopened review and selected output individually inspected with view_image: Rendered the successful lookup's first comparison clearly as ad≠bc, retaining bc=bc and the separate da miss. Expanded the composite key to user,document ID/version,configuration and query parameters, with all result-affecting inputs. All numeric traces preserved.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/92-zh-correction.txt",
+    "visual-assets/prompts/92-zh-key-correction.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/92-zh-correction.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/92-zh-key-correction.txt",
+  "revised_at": "2026-12-07",
+  "previous_sha256": "37ac45219eab949e85b1f4af1ba296ffb59096bde4ba6d56a519d7e0df163c1c"
+}

@@ -1,0 +1,23 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary computing-course illustration. White background, navy direct title, teal permitted flows, orange heap objects, red rejected operations. Friendly developer and AI coding helper, clear ownership/object arrows and timeline of borrow uses. Main information is graphical, 4–5 roomy panels with concise exact labels. Flat monospace code cards with correct punctuation and indentation. No fake execution terminal, exercise, logo or unsupported compilation claim. 所有解释用自然中文。标题“类型、接口与内存所有权”。副标题“不同检查，只能排除各自范围内的错误。”
+上部库存面板准确代码：
+def reserve(stock: int, quantity: int) -> int:
+    return stock - quantity
+输入库存stock=1、数量quantity=2→结果−1。绿色“结果仍是int”与红色“库存为负，违反业务规则”并列。“Python类型注解不在运行时自动强制检查”。外部业务闸门在修改前检查实际整数（不接受bool）、stock≥0、0<quantity≤stock；reserve(1,2)被拒绝，不预留库存。接口卡除输入／输出类型，还列前置条件、影响与错误行为。
+中部Rust所有权图：堆上String“cat”，a拥有它；“let b = a;”把所有权移给b。a作为拥有者被划掉，b指向同一分配对象，不画成复制两份。“移动后再用a会被拒绝”。借用／视图箭头与所有权箭头有不同线型；不可变引用不拥有String。
+下部两块Rust代码与时间线并列：
+允许（概念预期）：
+let mut owner = String::from("cat");
+let view = &owner;
+println!("{}", view);
+owner.push('!');
+println!("{}", owner);
+预期先显示“cat”，再“cat!”。第一处println标为view“最后使用”，之后才执行owner.push。
+拒绝：
+let mut owner = String::from("cat");
+let view = &owner;
+owner.push('!');
+println!("{}", view);
+view在后面的println仍要使用，中间push需要冲突的可变借用，不能把被拒程序画成正在执行。
+“借用可在最后一次使用后结束，不必等到整个代码块结束”。按借用规则可有多个共享读取，或独占可变访问；不能把&误画成取得所有权。
+底部AI工具机制：助手提出带类型数量→解析／类型／schema检查→业务不变量闸门→执行者和对象授权→受控动作与审计。类型符合也不能跳过后两种闸门。“内存安全不证明库存业务正确或拥有权限”。“所有权不保证没有泄漏、死锁，也不替unsafe／FFI依赖证明安全”。
+底部边界“Rust片段依据语言文档解释，本次未编译或运行；Python为有界教学，不是生产库存服务。”

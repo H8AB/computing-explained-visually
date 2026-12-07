@@ -1,0 +1,13 @@
+Use case: scientific-educational. Original core teaching poster, exactly 1024×1536, opaque cream paper, crisp navy typography, teal mechanism arrows and amber cautions, professional friendly illustrations. Match the established illustrated computing-course style. Large direct title; legible labels and generous safe margins. No long paragraphs, logos, exercises or detached news cards. Every table value and count exact. Do not replace the poster with a coded diagram.
+The exact demonstration text is composed Aé中👩‍💻. Show this as a display strip. Six code point rows must be exact:
+A | U+0041 | 41 | 1
+é | U+00E9 | C3 A9 | 2
+中 | U+4E2D | E4 B8 AD | 3
+woman | U+1F469 | F0 9F 91 A9 | 4
+ZWJ | U+200D | E2 80 8D | 3
+laptop | U+1F4BB | F0 9F 92 BB | 4
+Last column means UTF-8 byte count, not code point count. Clearly group final THREE rows into ONE woman-technologist grapheme, not three clusters. Show total1+2+3+4+3+4=17 bytes;6 code points;4 extended grapheme clusters. Four illustrated editing clusters are [A] [é] [中] [👩‍💻]. Joined emoji alone11bytes. Do not count UTF-16 code units.
+Normalization comparison: é(U+00E9),1code point,2bytes; e+combining acute(U+0065 U+0301),2code points,3bytes. NFC arrows converge to é. Each form1grapheme. Do not imply all similar-looking letters normalize together.
+Stream example: first chunk C3, next chunk A9 → buffer prefix → decode é. Do not decode chunks independently or label partial C3 a valid standalone character.
+Integrate an AI tokenizer as a different branch from the same text, not from display clusters: text→named tokenizer/version→token IDs. State no token count was measured; do not invent numbered token IDs or universal bytes-per-token conversion. Pair with3operational checks: bytes for transport, graphemes for editing, actual tokens for model budget. Footer: exact example under Unicode18 default grapheme rules; font rendering can vary; raw payload excludes overhead.
+中文版。主标题逐字“Unicode与UTF-8文字编码”，副标题“先确定长度单位，再设置限制”。所有解释用自然中文，代码与样本保持精确。表头“元素｜码点｜UTF-8十六进制｜字节数”，woman写“女人”，ZWJ写“零宽连接符”，laptop写“电脑”。大字“17个UTF-8字节”“6个码点”“4个扩展字素簇”。最后3行括号合为一个“女程序员表情：1簇、11字节”。规范化面板“规范等价，经NFC得到é”；流式面板“先缓存未完成前缀，再解码”；AI面板“模型分词，是另一套划分”“Token数需要实际具名分词器及版本”。3个检查“传输看字节”“编辑看字素”“模型预算用实际token计数”。页脚“本例按Unicode18默认字素规则；字体呈现可变；原始载荷未含额外开销”。

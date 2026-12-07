@@ -1,0 +1,5 @@
+Use case: text-localization and technical precision. Edit the supplied Chinese hash-table poster only in these text areas. Preserve1024x1536, all tables, row numbers, chain arrows, key values, lookup comparisons, hashes197/97/98, capacities4/8, loads0.75/1/0.5 and all remaining content.
+1. First section heading: use “原理与规则：链地址法哈希表”. The badge should read “链地址法教学表，不是Python字典内部实现”. In the first speaker bubble say “我们用链表处理冲突：每个桶保存键值对列表。下面是本例使用的简单、可见的规则。” Table column captions currently “桶（分离链接）” may use “桶（键值对链）”.
+2. Replace ONLY the amortized-cost paragraph beside the growth icon in panel4 with natural exact text: “在分布合适、键处理成本有界等假设下，几何扩容使插入的摊还成本为O(1)。这不表示每次插入的成本都恒定。” Do not use “摊还（平均）”: amortized cost is not a probabilistic average. Preserve the separate expected O(1), worst O(n), resize O(n) and length-L bullets.
+3. Bottom bullet “真实运行时，政策可能不同” becomes “真实运行时的哈希策略可能不同”; preserve the following Python string-salt statement.
+No new performance measurements, no redesign or other edits.

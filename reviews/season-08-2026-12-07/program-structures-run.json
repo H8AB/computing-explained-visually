@@ -1,0 +1,15 @@
+{
+  "python": "3.9.6 (default, Mar  6 2026, 16:22:43) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+  "stdout": "recursive answer: 3 shared trail: [2, 1, 0] global offset: 10\nsource: 2 + 3 * 4 tokens: [('INT', 2), ('+', '+'), ('INT', 3), ('*', '*'), ('INT', 4), ('EOF', None)]\nAST: ('Add', ('Int', 2), ('Mul', ('Int', 3), ('Int', 4))) result: 14\nsource: (2 + 3) * 4 tokens: [('(', '('), ('INT', 2), ('+', '+'), ('INT', 3), (')', ')'), ('*', '*'), ('INT', 4), ('EOF', None)]\nAST: ('Mul', ('Add', ('Int', 2), ('Int', 3)), ('Int', 4)) result: 20\nrejected: 2 + * 3\nrejected: 2 @ 3\nrejected: 2 3\ntyped but wrong reservation: -1\nchecked reservation: rejected\nfour buckets: [[], [('ad', 10), ('bc', 20), ('a', 30)], [], []]\nfind bc: (True, 20, ['ad', 'bc'])\nfind da: (False, None, ['ad', 'bc', 'a'])\neight buckets: [[], [('a', 30)], [('b', 40)], [], [], [('ad', 10), ('bc', 20)], [], []]\n",
+  "tests_stderr": "test_hash_collision_resize_and_missing_key (test_programs.ProgramTests) ... ok\ntest_hash_updates_are_not_insertions (test_programs.ProgramTests) ... ok\ntest_invalid_language_and_size_limit (test_programs.ProgramTests) ... ok\ntest_precedence_and_parentheses (test_programs.ProgramTests) ... ok\ntest_scope_recursion_and_mutable_alias (test_programs.ProgramTests) ... ok\ntest_semantics_beyond_the_surface_type (test_programs.ProgramTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n",
+  "status": "passed",
+  "date": "2026-12-07",
+  "limits": "Local standard-library demonstration only; no model/tool/private file or Rust compilation.",
+  "expected_output_match": true,
+  "source_sha256": {
+    "expected-output.txt": "a07bbe60a19eb2a54cfe9e52916c0b1d42ef6ff83b72eeae63b192e388248426",
+    "README.md": "8dc5477b3bdfc21db1890435469fbf0db822619484ec0de02ebbcab3d5a28c18",
+    "programs.py": "ffaed7c78be61e2008c92adc46f79c3bd687e86adac84b73b36a8cf6a80e23b4",
+    "test_programs.py": "31cd2710e58b8e14a312078465abb9672323110ec55215a2627d0e04c84811dc"
+  }
+}

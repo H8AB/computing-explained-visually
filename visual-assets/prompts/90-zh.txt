@@ -1,0 +1,11 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary illustrated computing poster, white background, navy title, teal correct causal flow, amber interpretation and red rejection gates. Friendly programmer and AI helper accompany a real source→tokens→syntax-tree→execution mechanism. Trees and token strips dominate, clear 4–5 panels, spacious readable concise labels. No wall of prose, fake terminal, exercises, logos or invented performance results. Maintain exact arithmetic, tree edges and stage ordering. 所有说明用自然中文。标题“代码解析、语法树与执行”。副标题“结构决定怎么算；格式合法，不代表获得权限。”
+顶部源文本“2 + 3 * 4”→词法token条“INT(2)｜+｜INT(3)｜*｜INT(4)｜EOF”。解释词法分析把字符分成token，跳过空白。
+中部两棵足够大的AST并排。左侧输入“2 + 3 * 4”：根节点Add／+；左子节点Int2；右子节点Mul／*，其两个孩子为Int3、Int4。求值从叶子向上：3×4＝12，再2＋12＝14；大结果14。右侧输入“(2 + 3) * 4”：根Mul／*；左孩子Add／+，其孩子Int2、Int3；根右孩子Int4。先2＋3＝5，再5×4＝20；大结果20。树边不可接反。说明“语法让乘法优先；括号改变分组”。这两棵是抽象语法树，不是字节码。
+树下展示紧凑小语法，准确写：
+expr = term ('+' term)*
+term = atom ('*' atom)*
+atom = INT | '(' expr ')'
+“INT：ASCII数字组成的非负整数”。限定这是教学小语言，不是完整Python；没有变量、函数调用、赋值、除法和一元负号。解析必须消费EOF，不能只接受一个合法前缀。
+下部三条红色拒绝轨迹区分阶段：“2 @ 3→词法拒绝@”；“2 + * 3→语法缺少atom”；“2 3→语法发现多余token”。另画“AST→解释器→值”；虚线编译分支“AST→字节码／机器码→运行时”，不要把编译直接画成已经执行。
+底部把AI助手融入工具机制：另一个JSON示例（不属于算术输入）{"action":"read","path":"private.txt"}。顺序“JSON语法合法”→“schema／业务检查”→外部“权限闸门”→无权限执行者被拒绝。不打开文件。强调“语法和schema符合，不等于权限或业务正确”。结构化AI输出仍须处理拒绝、不完整和错误，并在外部校验。标“请求示意；未运行模型或文件访问”。
+末尾“仍需输入与资源限制；有界算术示例最多接收256个源字符。”

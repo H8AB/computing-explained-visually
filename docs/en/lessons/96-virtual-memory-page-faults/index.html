@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Keep virtual pages, physical frames, cached translations and fault handling separate."><meta name="color-scheme" content="light"><title>Virtual memory, address translation and page faults · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.8.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/96-virtual-memory-page-faults/index.html"><meta property="og:title" content="Virtual memory, address translation and page faults"><meta property="og:description" content="Keep virtual pages, physical frames, cached translations and fault handling separate."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/96.png"><script defer src="../../../assets/site.js?v=0.8.0"></script></head><body data-lang="en" data-lesson="96"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/96-virtual-memory-page-faults/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/96-virtual-memory-page-faults/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 08 / 96 · Deep dive · T05-L2 · <a href="../../../posters/en/96.png?v=0.8.0" data-open-poster>Enlarge</a></p><h1>Virtual memory, address translation and page faults</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/26-how-an-instruction-executes/index.html">26 · CPU instructions and caches</a> · <a href="../../../en/lessons/42-scheduling-and-protecting-resources/index.html">42 · Operating system resource management</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/96.png?v=0.8.0" data-open-poster><img src="../../../posters/en/96.png?v=0.8.0" alt="Virtual 6 with four-byte pages maps through page 1/offset 2 to resident frame 3 and physical 14 for a read. The TLB example is conceptual. A separate clean-page two-frame LRU trace has four faults; it does not reuse the frame 3 mapping." width="1024" height="1536" fetchpriority="high"></a><figcaption>Virtual 6 with four-byte pages maps through page 1/offset 2 to resident frame 3 and physical 14 for a read. The TLB example is conceptual. A separate clean-page two-frame LRU trace has four faults; it does not reuse the frame 3 mapping.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/96.png?v=0.8.0" download="96-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-07 · Next review 2027-06-07</p><p>A photo process reads a virtual address while other applications share the machine. The number in the program is not simply a physical RAM location, and a translation-cache miss does not always require loading data.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/42-scheduling-and-protecting-resources/index.html">Operating system resource management</a> · <a href="../../../en/lessons/26-how-an-instruction-executes/index.html">CPU instructions and caches</a></p><section class="reading-section" id="section-0"><h2>Split an address before following its mapping</h2><p>A process uses a virtual address space. A page table associates permitted virtual pages with physical page frames and records state such as residency and protection. A page and a frame have the same size for a particular mapping. The virtual page number chooses the mapping; the offset identifies a byte within that page and is preserved during ordinary page translation. Different processes can use the same virtual number with different mappings.</p><p>Use a deliberately tiny page size of 4 bytes, not a real operating-system page-size claim. Virtual address 6 divides as page 1, offset 2 because 6=1×4+2. The supplied model table says page 1 is present in frame 3 and is not writable. A permitted read therefore reaches physical address 3×4+2=14. This calculation changes the page base while retaining the offset. It is independent of whether an unrelated hardware data cache later hits.</p></section><section class="reading-section" id="section-1"><h2>A TLB miss can end in a successful resident translation</h2><p>The translation lookaside buffer caches recently usable address translations and their relevant protection state. In the conceptual trace it starts empty, so the read of virtual 6 misses in the TLB. Looking up the page-table entry finds the resident, permitted frame 3; the translation can be cached and the read can continue at physical 14. No nonresident-page fault is needed merely because the TLB lacked the mapping.</p><p>Actual architectures differ in page-walk hardware, software-managed refills, levels, address-space tags and invalidation rules. The translation fixture calculates from a supplied table; it does not simulate a TLB, page-walk timing or actual MMU instructions. CPU data-cache misses and TLB misses refer to different cached information. They can interact in a real implementation, but neither term should be substituted for the other in an explanation of a memory stall.</p></section><section class="reading-section" id="section-2"><h2>Distinguish protection, nonresidency and unmapped addresses</h2><p>Writing virtual 6 fails the model’s write-protection check even though page 1 is resident. Reading virtual 9 gives page 2, offset 1; its entry is permitted but not resident, so fault handling is required before a physical address can be used. Reading virtual 14 gives page 3, offset 2, which has no permitted mapping in the supplied model and is reported as unmapped. These outcomes are not three names for an ordinary cache miss.</p><p>In a real OS, the handler checks the process’s legal memory areas and the access type. A missing low-level entry can be part of valid lazy allocation; it is not by itself proof of an illegal address. A valid nonresident page may be read from backing storage, supplied from a file or initialized without disk I/O. Copy-on-write can deliberately fault on a write and create a private copy. An invalid or forbidden access can instead be rejected. The tiny table’s unmapped category is an explicit modeling assumption.</p></section><section class="reading-section" id="section-3"><h2>Trace a separate replacement policy under stated assumptions</h2><p>For a separate demand-paging example, assume two initially empty frames, valid clean pages and least-recently-used replacement. Reference page IDs [0,1,0,2,1]. After 0: fault, resident order [0]. After 1: fault, [0,1]. After 0: hit, [1,0]. After 2: fault, evict 1, [0,2]. After 1: fault, evict 0, [2,1]. The lists run from least to most recently used; they are page IDs, not physical frame numbers or byte addresses.</p><p>This gives four faults and one hit. On a recoverable demand fault, a system must obtain a frame, preserve a dirty victim if necessary, obtain the needed contents, update mapping state and relevant translation caches, then retry the interrupted access. The clean-page model omits write-back and I/O timing. Its two-frame LRU example is independent of the earlier frame 3 translation example. Real kernels approximate or use other replacement policies; current Linux behavior is not claimed to be this exact toy LRU list.</p></section><section class="reading-section" id="section-4"><h2>Understand why the abstraction matters to current AI workloads</h2><p>Virtual memory supports sparse address spaces, protection and controlled sharing; it does not create unlimited fast physical memory. If a workload repeatedly needs more active data than memory can hold, fault and transfer work can dominate useful progress. Pinning, larger pages, file mapping and device-memory management each have constraints and costs. A larger page can reduce translation overhead while wasting space or making allocation harder, so one tuning rule cannot fit every task.</p><p>AI data pipelines can hold decoded images, token buffers, indexes and model-related state at the same time. Linux’s current page-table documentation describes translation caches and multiple fault causes, while the numerical trace isolates the logic needed to reason about them. An out-of-memory decision, a page fault, a swap transfer and a GPU allocation failure are different events. The companion model performs no real address translation, swapping, process isolation, AI inference or latency measurement; its value is the explicit chain from address and permissions to the correct modeled outcome.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Preserve the offset</h3><p>6=1×4+2; replace the page base, not the byte offset.</p></div><div class="worked-step"><h3>Check permission and residency</h3><p>Resident read, forbidden write and nonresident access have different outcomes.</p></div><div class="worked-step"><h3>Handle a recoverable fault</h3><p>Obtain a frame and contents, update mapping state, then retry.</p></div><div class="worked-step"><h3>Separate the models</h3><p>TLB logic, page replacement and byte-address arithmetic have different state.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>Every TLB miss is a page fault that reads disk.</h3><p>A resident page-table mapping can refill translation state without a nonresident fault.</p></div><div class="distinction"><h3>A resident page is always writable.</h3><p>Residency and access permission are different entry properties.</p></div><div class="distinction"><h3>The LRU resident list contains physical addresses.</h3><p>It lists page IDs from least to most recently used in a separate model.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Memory pressure changes system behavior</h2><p>Large working sets can turn useful work into mapping, transfer and recovery work.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI memory spans multiple components</h2><p>Decoded inputs, indexes, model state and device allocations require distinct budgets and failure interpretations.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Translate a page base while preserving its offset.</li><li>Distinguish translation-cache misses, protection and recoverable nonresident faults.</li><li>State replacement, backing and hardware assumptions before interpreting counts.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Virtual page</dt><dd>A page-sized region in a process’s virtual address space.</dd></div><div><dt>Physical frame</dt><dd>A page-sized slot in physical memory.</dd></div><div><dt>TLB</dt><dd>A cache of translations and relevant access state, not a cache of application data.</dd></div><div><dt>Demand fault</dt><dd>An access requires the OS to make a valid page usable before retrying.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://docs.kernel.org/mm/page_tables.html">Linux Kernel Documentation — Page Tables</a><p>Page/frame mappings, translation caches, protection and multiple recoverable/nonrecoverable fault causes.</p><span>Source checked 2026-12-07</span></li><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">Arpaci-Dusseau — OSTEP, Beyond Physical Memory: Policies</a><p>Replacement policies and explicit workload assumptions; the trace is not Linux’s actual policy or timing.</p><span>Source checked 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Reproduce stable/unstable sorting, edit distance and explicit cache/paging models. These simulated counts are not hardware timings.</p><pre><code>stable sort: [(1, &#x27;B&#x27;), (1, &#x27;D&#x27;), (2, &#x27;A&#x27;), (2, &#x27;C&#x27;)]
+unstable selection sort: [(1, &#x27;B&#x27;), (1, &#x27;D&#x27;), (2, &#x27;C&#x27;), (2, &#x27;A&#x27;)]
+lower_bound sorted keys [1,1,2,2], target 2: 2
+edit cat -&gt; cut: 1
+edit row: [0, 1, 2, 3]
+edit row: [1, 0, 1, 2]
+edit row: [2, 1, 1, 2]
+edit row: [3, 2, 2, 1]
+edit operations: [(&#x27;substitute&#x27;, 1, &#x27;a&#x27;, &#x27;u&#x27;)]
+cache address/block/line/tag/offset/result: [(0, 0, 0, 0, 0, &#x27;miss&#x27;), (1, 0, 0, 0, 1, &#x27;hit&#x27;), (8, 2, 0, 1, 0, &#x27;miss&#x27;), (0, 0, 0, 0, 0, &#x27;miss&#x27;), (4, 1, 1, 0, 0, &#x27;miss&#x27;), (5, 1, 1, 0, 1, &#x27;hit&#x27;)]
+cache hits: 2 of 6
+LRU pages: [(0, True, None, [0]), (1, True, None, [0, 1]), (0, False, None, [1, 0]), (2, True, 1, [0, 2]), (1, True, 0, [2, 1])]
+page faults: 4
+translate: 6 read {&#x27;page&#x27;: 1, &#x27;offset&#x27;: 2, &#x27;state&#x27;: &#x27;resident&#x27;, &#x27;physical&#x27;: 14}
+translate: 6 write {&#x27;page&#x27;: 1, &#x27;offset&#x27;: 2, &#x27;state&#x27;: &#x27;protection fault&#x27;}
+translate: 9 read {&#x27;page&#x27;: 2, &#x27;offset&#x27;: 1, &#x27;state&#x27;: &#x27;not resident&#x27;}
+translate: 14 read {&#x27;page&#x27;: 3, &#x27;offset&#x27;: 2, &#x27;state&#x27;: &#x27;unmapped&#x27;}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Small deterministic algorithms and memory models, not hardware measurements.&quot;&quot;&quot;
+from dataclasses import dataclass
+from bisect import bisect_left
+
+
+def selection_sort(items, key=lambda item: item):
+    &quot;&quot;&quot;Strict-minimum swap-based version, deliberately demonstrating instability.&quot;&quot;&quot;
+    result = list(items)
+    for i in range(len(result)):
+        smallest = i
+        for j in range(i+1, len(result)):
+            if key(result[j]) &lt; key(result[smallest]):
+                smallest = j
+        result[i], result[smallest] = result[smallest], result[i]
+    return result
+
+
+def merge_sort(items, key=lambda item: item):
+    &quot;&quot;&quot;Stable merge sort; equal keys take the left item first.&quot;&quot;&quot;
+    items = list(items)
+    if len(items) &lt; 2:
+        return items
+    midpoint = len(items) // 2
+    left = merge_sort(items[:midpoint], key)
+    right = merge_sort(items[midpoint:], key)
+    result = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if key(left[i]) &lt;= key(right[j]):
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    return result + left[i:] + right[j:]
+
+
+def edit_distance(source, target):
+    &quot;&quot;&quot;Unit-cost insert/delete/substitute Levenshtein table and one optimal path.&quot;&quot;&quot;
+    table = [[0] * (len(target) + 1) for _ in range(len(source) + 1)]
+    for i in range(len(source) + 1):
+        table[i][0] = i
+    for j in range(len(target) + 1):
+        table[0][j] = j
+    for i, char in enumerate(source, 1):
+        for j, other in enumerate(target, 1):
+            table[i][j] = min(table[i-1][j] + 1, table[i][j-1] + 1,
+                              table[i-1][j-1] + (char != other))
+    i, j = len(source), len(target)
+    reverse = []
+    while i or j:
+        if i and j and table[i][j] == table[i-1][j-1] + (source[i-1] != target[j-1]):
+            if source[i-1] != target[j-1]:
+                reverse.append((&#x27;substitute&#x27;, i-1, source[i-1], target[j-1]))
+            i -= 1; j -= 1
+        elif i and table[i][j] == table[i-1][j] + 1:
+            reverse.append((&#x27;delete&#x27;, i-1, source[i-1])); i -= 1
+        else:
+            reverse.append((&#x27;insert&#x27;, i, target[j-1])); j -= 1
+    return table, list(reversed(reverse))
+
+
+@dataclass(frozen=True)
+class CacheAccess:
+    address: int
+    block: int
+    line: int
+    tag: int
+    offset: int
+    hit: bool
+
+
+def cache_trace(addresses, lines=2, line_bytes=4):
+    &quot;&quot;&quot;Empty, direct-mapped, read-only cache; byte addresses, no timing model.&quot;&quot;&quot;
+    if lines &lt;= 0 or line_bytes &lt;= 0:
+        raise ValueError(&#x27;Positive line count and line size are required&#x27;)
+    tags = [None] * lines
+    trace = []
+    for address in addresses:
+        if not isinstance(address, int) or isinstance(address, bool) or address &lt; 0:
+            raise ValueError(&#x27;Addresses must be nonnegative integers&#x27;)
+        block = address // line_bytes
+        line, tag = block % lines, block // lines
+        trace.append(CacheAccess(address, block, line, tag, address % line_bytes, tags[line] == tag))
+        tags[line] = tag
+    return trace
+
+
+def page_trace(pages, frames=2):
+    &quot;&quot;&quot;Demand paging with LRU; initially empty, no TLB or dirty-write model.&quot;&quot;&quot;
+    if frames &lt;= 0:
+        raise ValueError(&#x27;At least one frame is required&#x27;)
+    resident = []  # Least recently used first; these are page IDs, not addresses.
+    result = []
+    for page in pages:
+        hit = page in resident
+        evicted = None
+        if hit:
+            resident.remove(page)
+        elif len(resident) == frames:
+            evicted = resident.pop(0)
+        resident.append(page)
+        result.append(dict(page=page, fault=not hit, evicted=evicted, resident=list(resident)))
+    return result
+
+
+def translate(address, page_bytes, table, write=False):
+    &quot;&quot;&quot;A supplied page table distinguishes absent mappings, permissions and residency.&quot;&quot;&quot;
+    if address &lt; 0 or page_bytes &lt;= 0:
+        raise ValueError(&#x27;Invalid virtual address or page size&#x27;)
+    page, offset = divmod(address, page_bytes)
+    if page not in table:
+        return dict(page=page, offset=offset, state=&#x27;unmapped&#x27;)
+    entry = table[page]
+    if write and not entry[&#x27;writable&#x27;]:
+        return dict(page=page, offset=offset, state=&#x27;protection fault&#x27;)
+    if not entry[&#x27;present&#x27;]:
+        return dict(page=page, offset=offset, state=&#x27;not resident&#x27;)
+    return dict(page=page, offset=offset, state=&#x27;resident&#x27;,
+                physical=entry[&#x27;frame&#x27;] * page_bytes + offset)
+
+
+def main():
+    records = [(2, &#x27;A&#x27;), (1, &#x27;B&#x27;), (2, &#x27;C&#x27;), (1, &#x27;D&#x27;)]
+    print(&#x27;stable sort:&#x27;, merge_sort(records, key=lambda item: item[0]))
+    print(&#x27;unstable selection sort:&#x27;, selection_sort(records, key=lambda item: item[0]))
+    print(&#x27;lower_bound sorted keys [1,1,2,2], target 2:&#x27;, bisect_left([1,1,2,2],2))
+    table, path = edit_distance(&#x27;cat&#x27;, &#x27;cut&#x27;)
+    print(&#x27;edit cat -&gt; cut:&#x27;, table[-1][-1])
+    for row in table:
+        print(&#x27;edit row:&#x27;, row)
+    print(&#x27;edit operations:&#x27;, path)
+    accesses = cache_trace([0, 1, 8, 0, 4, 5])
+    print(&#x27;cache address/block/line/tag/offset/result:&#x27;, [(r.address, r.block, r.line, r.tag, r.offset, &#x27;hit&#x27; if r.hit else &#x27;miss&#x27;) for r in accesses])
+    print(&#x27;cache hits:&#x27;, sum(r.hit for r in accesses), &#x27;of&#x27;, len(accesses))
+    pages = page_trace([0, 1, 0, 2, 1])
+    print(&#x27;LRU pages:&#x27;, [(r[&#x27;page&#x27;], r[&#x27;fault&#x27;], r[&#x27;evicted&#x27;], r[&#x27;resident&#x27;]) for r in pages])
+    print(&#x27;page faults:&#x27;, sum(r[&#x27;fault&#x27;] for r in pages))
+    table = {1: dict(present=True, frame=3, writable=False),
+             2: dict(present=False, frame=None, writable=True)}
+    for address, write in [(6, False), (6, True), (9, False), (14, False)]:
+        print(&#x27;translate:&#x27;, address, &#x27;write&#x27; if write else &#x27;read&#x27;, translate(address, 4, table, write))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/algorithm-memory-models">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-07 · Current technical evidence</p><h3>AI memory pressure has several distinct failure paths</h3><p>Current Linux documentation distinguishes page tables, translation caches and multiple fault causes.</p><p><b>Course interpretation：</b>Trace residency, protection and working-set pressure as separate state.</p><p class="metadata">Architecture and kernel policy vary; the model performs no real MMU or swap operations.</p><a href="https://docs.kernel.org/mm/page_tables.html">Linux Kernel Documentation — Page Tables</a><p class="metadata"><a href="../../../en/lessons/96-virtual-memory-page-faults/index.html">96</a> · Source checked 2026-12-07 · Next review 2027-01-07</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/95-cpu-caches-memory-locality/index.html"><span>Previous lesson</span><strong>CPU caches and memory locality</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/96.png?v=0.8.0" alt="Virtual 6 with four-byte pages maps through page 1/offset 2 to resident frame 3 and physical 14 for a read. The TLB example is conceptual. A separate clean-page two-frame LRU trace has four faults; it does not reuse the frame 3 mapping."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.8.0 · 2026-12-07</span></footer></body></html>

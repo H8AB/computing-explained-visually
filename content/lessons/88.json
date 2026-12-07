@@ -1,0 +1,303 @@
+{
+  "id": "88",
+  "unit_id": "T01-L3",
+  "slug": "finite-state-protocol-validation",
+  "track": "T01",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L3",
+    "T06-L1"
+  ],
+  "prerequisites": [
+    "17",
+    "38"
+  ],
+  "original_title_zh": "亲手造一个规则世界",
+  "original_title_en": "Build a small rule-based world",
+  "season": 8,
+  "poster_revision": "0.8.0",
+  "current_context_ids": [
+    "s8-protocol-constraints"
+  ],
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "en": {
+    "title": "Finite-state machines and protocol validation",
+    "dek": "Validate the order of events without confusing a grammar with authentication or delivery.",
+    "scenario": "An AI-assisted upload workflow proposes DATA before authentication. Every individual event name is valid, yet the sequence should be rejected.",
+    "sections": [
+      {
+        "heading": "1. Define the alphabet and the finite memory",
+        "paragraphs": [
+          "A deterministic finite automaton, or DFA, reads a finite sequence of symbols and retains one state from a finite set. Its definition includes an alphabet, states, a starting state, accepting states and a transition for every state/symbol pair. Determinism means there is exactly one next state, not that the environment will behave predictably. The current state summarizes relevant history; it does not retain an unlimited transcript or inspect every possible meaning of a payload.",
+          "Our toy alphabet is HELLO, AUTH, DATA, FIN and CLOSE. The six states are START, CONNECTED, READY, FINISHED, CLOSED and ERROR. START is initial and only CLOSED is accepting. Names describe an application-order model, not real TCP or TLS states. AUTH is a trusted abstract event representing success from an external authentication step; recognizing the word AUTH is not a credential check. A real integration must bind validated events to a session and identity."
+        ]
+      },
+      {
+        "heading": "2. Complete the transition function, including failure",
+        "paragraphs": [
+          "Five non-error transitions define the allowed order: START+HELLO→CONNECTED; CONNECTED+AUTH→READY; READY+DATA→READY; READY+FIN→FINISHED; FINISHED+CLOSE→CLOSED. The DATA self-loop permits zero or more data events before FIN. Every other state/event combination goes to ERROR, including a second HELLO, an early DATA or an event after CLOSED. Once in ERROR, every later event remains ERROR. This default rule completes all thirty pairs in the six-state, five-symbol table.",
+          "The language is HELLO AUTH DATA* FIN CLOSE, where the star means any nonnegative number of DATA events. The empty sequence is not accepted, nor is an incomplete prefix such as HELLO AUTH. Prefixes can be valid so far while still not forming a completed accepted word. Distinguish “no illegal step yet” from “the whole event sequence has completed under the contract”. Resetting ERROR on a later AUTH would silently accept a history that this specified language rejects."
+        ]
+      },
+      {
+        "heading": "3. Trace both acceptance and irreversible rejection",
+        "paragraphs": [
+          "For HELLO AUTH DATA DATA FIN CLOSE, the state trace is START→CONNECTED→READY→READY→READY→FINISHED→CLOSED. Each repeated DATA uses the same self-loop; FIN ends the data phase and CLOSE completes the word. The shorter HELLO AUTH FIN CLOSE is also accepted because zero DATA events are allowed. If the domain required at least one data event, it would need to track whether DATA has appeared, for example with an extra state before the DATA self-loop, rather than merely relabeling the same machine.",
+          "For HELLO DATA AUTH FIN CLOSE, HELLO reaches CONNECTED but DATA there goes to ERROR. AUTH cannot repair that error; FIN and CLOSE also remain in ERROR, so the word is rejected. Another counterexample is the valid completed sequence followed by DATA: CLOSED+DATA→ERROR. A receiver should reject before allowing an unauthorized side effect. Rejection of an event sequence alone does not roll back external work already performed by a careless implementation."
+        ]
+      },
+      {
+        "heading": "4. State order is only one layer of a protocol",
+        "paragraphs": [
+          "A transport byte stream needs framing before it can yield our abstract event symbols. One network read may contain half a message or several messages; a DFA over complete event names does not solve buffering, length limits or malformed payload parsing. Likewise repeating DATA here is legal order, not duplicate-effect suppression. Message IDs, idempotency and durable state need additional contracts if retries can repeat a business action.",
+          "This model is sequential and finite-state. It proves neither eventual progress nor a real peer’s cooperation: a client may remain READY forever, send no FIN, or disconnect. Timeouts, cancellation and recovery require explicitly modeled events and effects. Unbounded matched nesting cannot generally be recognized by a fixed DFA without a bound or extra memory. Real TCP has its own specified state machine and separate sequence-number rules; our diagram must not be read as a replacement for that protocol."
+        ]
+      },
+      {
+        "heading": "5. Constrained AI output still enters an external checker",
+        "paragraphs": [
+          "An assistant can propose an event object whose event field belongs to the five-name enum. A schema can constrain that shape, but DATA in CONNECTED remains illegal even though the object is structurally valid. The application should check session state, authenticated identity, payload constraints and permissions before committing an effect. The model’s assertion that it is authenticated is untrusted text, not a state transition issued by an identity provider.",
+          "As observed on December 7, 2026, OpenAI’s structured-output guide explicitly distinguishes supported schema constraints from application business-rule validation and handling incomplete or refused responses. Stanford’s finite-automata materials supply the formal model, and RFC 9293 provides the real TCP contrast. The table and traces here are specified teaching examples, not a claim that a production protocol or AI system has been implemented or verified. Bounded enumeration can expose disagreements with an independent language description; it cannot alone prove agreement for all lengths."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "A complete order checker",
+      "nodes": [
+        {
+          "label": "START",
+          "detail": "HELLO→CONNECTED; other→ERROR."
+        },
+        {
+          "label": "CONNECTED",
+          "detail": "AUTH→READY; other→ERROR."
+        },
+        {
+          "label": "READY",
+          "detail": "DATA→READY; FIN→FINISHED; other→ERROR."
+        },
+        {
+          "label": "FINISHED / CLOSED",
+          "detail": "FINISHED+CLOSE→CLOSED; CLOSED+anything→ERROR."
+        }
+      ],
+      "caption": "Only a complete word ending in CLOSED is accepted; ERROR is absorbing.",
+      "alt": "The normal chain includes a DATA self-loop; all omitted transitions enter an ERROR sink, and AI-proposed events pass through a separate state-and-permission checker."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the machine",
+        "text": "Five symbols, six states; only CLOSED accepts; all unspecified pairs enter ERROR."
+      },
+      {
+        "title": "Follow the accepted word",
+        "text": "HELLO AUTH DATA DATA FIN CLOSE ends in CLOSED."
+      },
+      {
+        "title": "Follow the rejected word",
+        "text": "HELLO DATA enters ERROR; later AUTH cannot recover."
+      },
+      {
+        "title": "Keep external checks",
+        "text": "Framing, actual authentication, payload safety, duplicate effects and liveness are separate obligations."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A valid event name is valid in every state.",
+        "correction": "The next state depends on both current state and input event."
+      },
+      {
+        "claim": "The AUTH label proves the user is authenticated.",
+        "correction": "It represents an externally validated event; recognizing text is not authentication."
+      }
+    ],
+    "industry": {
+      "title": "Workflow order",
+      "body": "Uploaders, checkout flows and session APIs need explicit event order and complete error handling, including what happens after completion."
+    },
+    "ai": {
+      "title": "Schema then state and authority",
+      "body": "A model-proposed event enters an external checker. A valid enum cannot grant credentials, skip state guards or authorize a side effect."
+    },
+    "takeaways": [
+      "Define every state/event pair, including an absorbing failure state.",
+      "Separate a legal prefix from a completed accepted word.",
+      "Keep framing, authorization, effects and progress outside claims the DFA does not establish."
+    ],
+    "glossary": [
+      {
+        "term": "DFA",
+        "definition": "A finite-state machine with exactly one next state for each state and input symbol."
+      },
+      {
+        "term": "Alphabet",
+        "definition": "The finite set of input symbols."
+      },
+      {
+        "term": "Accepting state",
+        "definition": "A state in which a complete finite input word is accepted."
+      },
+      {
+        "term": "Absorbing error state",
+        "definition": "A failure state that every later input leaves unchanged."
+      }
+    ]
+  },
+  "zh": {
+    "title": "有限状态机与协议顺序检查",
+    "dek": "验证事件顺序，不把形式规则误当成身份认证或可靠送达。",
+    "scenario": "AI辅助上传流程在认证前提出DATA。每个事件名都合法，整段顺序却应被拒绝。",
+    "sections": [
+      {
+        "heading": "1. 明确字母表与有限记忆",
+        "paragraphs": [
+          "确定有限自动机DFA逐个读取有限输入序列，并只保留有限集合中的一个状态。定义包括字母表、状态、初态、接受状态，以及每个状态与输入符号对应的转移。确定性表示下一状态唯一，不代表外部环境可预测。当前状态概括所需历史，不是保存无限日志，也不会自动理解正文的全部含义。",
+          "本例字母表为HELLO、AUTH、DATA、FIN、CLOSE；6个状态为START、CONNECTED、READY、FINISHED、CLOSED、ERROR。初态START，只有CLOSED接受。名称描述应用顺序模型，不是TCP或TLS真实状态。AUTH是外部认证成功后的可信抽象事件；认出AUTH这几个字母，不等于检查凭证。真实集成还必须把获验证事件绑定到会话和身份。"
+        ]
+      },
+      {
+        "heading": "2. 转移函数必须把失败也写全",
+        "paragraphs": [
+          "允许路径为START遇HELLO到CONNECTED；CONNECTED遇AUTH到READY；READY遇DATA仍READY、遇FIN到FINISHED；FINISHED遇CLOSE到CLOSED。DATA自环允许零次或多次数据事件，之后才能FIN。其余组合全部进入ERROR，包括重复HELLO、过早DATA和CLOSED之后的任何事件；ERROR遇任何事件仍ERROR。这条默认规则补齐6状态、5符号的30个组合。",
+          "接受语言可写为HELLO AUTH DATA* FIN CLOSE，星号表示DATA出现任意非负次数。空序列不接受，HELLO AUTH这样的未完成前缀也不接受。一个前缀可以暂未违规，却还没完成被接受的整段流程。应区分“到现在没走错”和“整段事件序列已按约定完成”。若后来的AUTH能重置ERROR，就会悄悄放过本规格拒绝的历史。"
+        ]
+      },
+      {
+        "heading": "3. 完整追踪接受和不可恢复的拒绝",
+        "paragraphs": [
+          "输入HELLO AUTH DATA DATA FIN CLOSE，状态依次为START→CONNECTED→READY→READY→READY→FINISHED→CLOSED。重复DATA走自环，FIN结束数据阶段，CLOSE完成整段输入序列。HELLO AUTH FIN CLOSE也接受，因为允许零次DATA。如果业务要求至少一次数据，就必须额外跟踪是否已出现DATA，例如在READY的数据自环之前增加状态，不能只给同一张图换一个标题。",
+          "输入HELLO DATA AUTH FIN CLOSE时，HELLO到CONNECTED，随后DATA立刻进入ERROR；AUTH、FIN、CLOSE都不能修复，因此拒绝。另一反例是在完整合法序列后再追加DATA，CLOSED遇DATA进入ERROR。接收方应在不获准的副作用发生前拒绝；若实现已经草率执行外部动作，拒绝序列本身不会自动撤销它。"
+        ]
+      },
+      {
+        "heading": "4. 状态顺序，只是协议的一层",
+        "paragraphs": [
+          "传输字节流必须先完成分帧，才能产生这里的事件符号。一次网络读取可能只有半条消息，也可能包含多条；对完整事件名运行DFA，并不解决缓冲、消息内容的格式、长度与取值检查。同样，本例允许重复DATA只是顺序合法，不是业务效果去重。若重试可能重复动作，还需要消息编号、幂等和持久状态约定。",
+          "这是顺序、有限状态模型，不保证最终进展，也不证明对端配合：客户端可能永远停在READY，不发FIN或直接断线。超时、取消和恢复需要明确加入事件与效果。没有长度上限或额外记忆，固定DFA通常不能处理无界的配对嵌套。真实TCP有自己的状态机和序号规则，不能把教学图当成替代协议。"
+        ]
+      },
+      {
+        "heading": "5. 受约束AI输出，仍要进入外部检查器",
+        "paragraphs": [
+          "助手可以提出事件对象，event字段只能取5个枚举值；结构符合模式，并不让CONNECTED中的DATA变合法。应用仍应在提交效果前核对会话状态、已认证身份、消息内容约束与权限。模型声称“我已认证”只是未经信任的文字，不是身份服务签发的状态事件。",
+          "2026年12月7日观察到的OpenAI结构化输出指南，明确把支持的模式约束与应用业务规则验证，以及拒答、未完成响应处理分开。Stanford自动机资料支持形式定义，RFC9293则作为真实TCP对照。这里表格和轨迹是明确的教学设定，不声称已实现或验证生产协议或AI系统。有界枚举可以发现实现与独立语言描述的分歧，但不能独自证明任意长度都一致。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "完整的事件顺序检查器",
+      "nodes": [
+        {
+          "label": "START",
+          "detail": "HELLO→CONNECTED，其余→ERROR。"
+        },
+        {
+          "label": "CONNECTED",
+          "detail": "AUTH→READY，其余→ERROR。"
+        },
+        {
+          "label": "READY",
+          "detail": "DATA自环；FIN→FINISHED，其余→ERROR。"
+        },
+        {
+          "label": "FINISHED／CLOSED",
+          "detail": "FINISHED遇CLOSE→CLOSED；CLOSED后任何输入→ERROR。"
+        }
+      ],
+      "caption": "只有结束在CLOSED的完整输入被接受；ERROR是吸收错误态。",
+      "alt": "正常链含DATA自环，省略转移全部进ERROR；AI候选事件先经过独立状态与权限检查。"
+    },
+    "walkthrough": [
+      {
+        "title": "定义机器",
+        "text": "5符号、6状态，只有CLOSED接受，未列组合都进ERROR。"
+      },
+      {
+        "title": "跟踪接受",
+        "text": "HELLO AUTH DATA DATA FIN CLOSE结束于CLOSED。"
+      },
+      {
+        "title": "跟踪拒绝",
+        "text": "HELLO DATA进入ERROR，后来的AUTH不能补救。"
+      },
+      {
+        "title": "保留外部责任",
+        "text": "分帧、真实认证、消息内容安全、效果去重与最终进展另行设计。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "事件名合法，就能在任何状态执行。",
+        "correction": "转移取决于当前状态和事件两个输入。"
+      },
+      {
+        "claim": "出现AUTH标签就证明用户已认证。",
+        "correction": "它只是外部已验证事件的抽象，识别文字不等于认证。"
+      }
+    ],
+    "industry": {
+      "title": "工作流顺序",
+      "body": "上传、购物和会话接口都需要明确顺序与完整失败处理，包括完成之后收到新事件怎么办。"
+    },
+    "ai": {
+      "title": "结构之后，还要状态与权限",
+      "body": "模型候选进入外部检查器；合法枚举不能授予凭证、跳过守卫或批准副作用。"
+    },
+    "takeaways": [
+      "定义所有状态与事件组合，包括吸收错误态。",
+      "区分合法前缀和完整接受的序列。",
+      "不把分帧、授权、效果和进展归功于DFA没有证明的部分。"
+    ],
+    "glossary": [
+      {
+        "term": "DFA",
+        "definition": "每个状态与输入符号都唯一确定下一状态的有限自动机。"
+      },
+      {
+        "term": "字母表",
+        "definition": "有限输入符号集合。"
+      },
+      {
+        "term": "接受状态",
+        "definition": "完整有限输入结束于此时被接受的状态。"
+      },
+      {
+        "term": "吸收错误态",
+        "definition": "以后任何输入都无法离开的失败状态。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "stanford-dfa",
+      "title": "Stanford CS103 Winter 2026 Lecture14: Finite Automata",
+      "url": "https://web.stanford.edu/class/archive/cs/cs103/cs103.1264/lectures/14/Condensed%20Lecture%20Slides.pdf",
+      "supports": "Checks formal finite-state, alphabet, transition and acceptance concepts; toy protocol is original.",
+      "supports_zh": "核对有限状态、字母表、转移与接受概念；教学协议为本课原创。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "tcp",
+      "title": "RFC 9293: Transmission Control Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "supports": "Checks that real TCP has separate state-machine and byte-stream semantics; toy AUTH/DATA protocol does not implement TCP.",
+      "supports_zh": "核对真实TCP另有状态机和字节流语义；本例AUTH/DATA协议不实现TCP。",
+      "checked": "2026-12-07",
+      "published_at": "2022-08"
+    },
+    {
+      "id": "structured",
+      "title": "Structured model outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "supports": "Current guide explicitly separates schema constraints from application business rules and incomplete/refused responses; no model is called.",
+      "supports_zh": "核对当前指南明确区分模式约束、应用业务规则与未完成或拒答响应；不调用模型。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "review_due_at": "2027-06-07"
+}

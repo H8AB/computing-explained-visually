@@ -1,0 +1,353 @@
+{
+  "season": 8,
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "notes": [
+    {
+      "id": "s8-unicode-token-boundaries",
+      "lesson_ids": [
+        "85"
+      ],
+      "source": "Unicode Consortium · UAX29 revision49",
+      "source_zh": "Unicode联盟 · UAX29第49修订版",
+      "url": "https://www.unicode.org/reports/tr29/tr29-49.html",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Text boundaries in current AI interfaces",
+        "title": "A text limit needs a named unit",
+        "body": "The Unicode 18 segmentation annex identifies its revision date as September 1,2026. Model tokenizers introduce a separate partition of text.",
+        "implication": "Pin text segmentation and tokenizer versions; distinguish encoded bytes, scalar values, grapheme clusters and token IDs.",
+        "limit": "The 6-code-point/17-byte/4-cluster example follows default rules; no model tokenizer is run and no universal token count is claimed. Font behavior can differ."
+      },
+      "zh": {
+        "category": "AI界面中的文字边界",
+        "title": "限制文字长度，先说清单位",
+        "body": "Unicode18分段附录注明修订日期为2026年9月1日；模型分词器另行划分文本。",
+        "implication": "固定分段和分词器版本，分别核对编码字节、标量值、字素簇和token编号。",
+        "limit": "本例6码点/17字节/4簇依默认规则；未运行模型分词器，不给通用token计数，字体呈现可能不同。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "published": "2026-09-01",
+      "date_kind": "specification_revision",
+      "source_version": "Unicode18.0.0 / UAX29 revision49"
+    },
+    {
+      "id": "s8-numerical-precision",
+      "lesson_ids": [
+        "86"
+      ],
+      "source": "PyTorch · version2.15 numerical-accuracy documentation",
+      "source_zh": "PyTorch · 2.15版数值精度文档",
+      "url": "https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI arithmetic and implementation choices",
+        "title": "Tensor type does not define every intermediate operation",
+        "body": "The versioned guide discusses non-associativity, reduced-precision accumulation and operation-dependent numerical behavior. It records creation May 13 and update September 2,2026.",
+        "implication": "Specify storage, multiplication and accumulation formats plus hardware/runtime, then evaluate error and task outcomes under that contract.",
+        "limit": "Document update is not first publication. No accelerator benchmark, model run or universal quality effect is claimed; integer and float examples are specified calculations."
+      },
+      "zh": {
+        "category": "AI算术与实现选择",
+        "title": "张量类型不能决定全部中间运算",
+        "body": "版本指南讨论非结合性、低精度累加及操作相关行为，记录2026年5月13日创建、9月2日更新。",
+        "implication": "说明存储、乘法、累加格式及硬件和运行时，再按同一约定评估误差和任务结果。",
+        "limit": "文档更新不等于首次发布；未进行硬件测评或模型运行，不主张普遍质量效果，整数与浮点例子为指定计算。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "published": null,
+      "document_created_at": "2026-05-13",
+      "document_updated_at": "2026-09-02",
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "document_update",
+      "source_version": "PyTorch2.15"
+    },
+    {
+      "id": "s8-verified-algorithms",
+      "lesson_ids": [
+        "87"
+      ],
+      "source": "OpenAI · current structured-output guide",
+      "source_zh": "OpenAI · 当前结构化输出指南",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Constrained AI outputs",
+        "title": "A valid output structure is not an algorithm proof",
+        "body": "The observed guide separates schema-constrained completed non-refusal output from business-rule validation and response failure handling.",
+        "implication": "Review invariants and termination; compare bounded cases against an independent specification.",
+        "limit": "December 7 is an observation date, not a launch date. No model is called; the search/protocol examples do not reproduce a provider implementation."
+      },
+      "zh": {
+        "category": "受约束的AI输出",
+        "title": "输出结构合法，不等于算法已证明",
+        "body": "核对时的指南把完整非拒答输出的模式约束，与业务规则验证和响应失败处理分开。",
+        "implication": "检查不变量和终止性，以独立规格核对有界案例。",
+        "limit": "12月7日是观察日，不是首发日；不调用模型，搜索和协议示例不复现提供方实现。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "observation"
+    },
+    {
+      "id": "s8-protocol-constraints",
+      "lesson_ids": [
+        "88"
+      ],
+      "source": "OpenAI · current structured-output guide",
+      "source_zh": "OpenAI · 当前结构化输出指南",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Constrained AI outputs",
+        "title": "An event enum does not authorize an action",
+        "body": "The observed guide separates schema-constrained completed non-refusal output from business-rule validation and response failure handling.",
+        "implication": "Check the current session state, real authenticated identity and payload before effects; handle incomplete and refused outputs.",
+        "limit": "December 7 is an observation date, not a launch date. No model is called; the search/protocol examples do not reproduce a provider implementation."
+      },
+      "zh": {
+        "category": "受约束的AI输出",
+        "title": "事件枚举不能授予行动权限",
+        "body": "核对时的指南把完整非拒答输出的模式约束，与业务规则验证和响应失败处理分开。",
+        "implication": "提交效果前检查会话状态、真实认证身份和消息内容，处理未完成与拒答输出。",
+        "limit": "12月7日是观察日，不是首发日；不调用模型，搜索和协议示例不复现提供方实现。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "observation"
+    },
+    {
+      "id": "s8-local-shared-state",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "source": "OpenAI Agents SDK · moving technical documentation",
+      "source_zh": "OpenAI Agents SDK·持续更新的技术文档",
+      "url": "https://openai.github.io/openai-agents-python/context/",
+      "lesson_ids": [
+        "89"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "Tool state and program execution",
+        "title": "New tool wrappers need not isolate the underlying state",
+        "body": "The checked SDK reference distinguishes local application objects from model-visible context and describes shared underlying context within a run.",
+        "implication": "Apply the names-versus-objects model to tool code: inspect aliasing, request boundaries, synchronization and explicit data exposure rather than assume a new call creates a private copy.",
+        "limit": "Undated moving documentation, observed December 7; no first publication date is invented. The lesson’s recursion is original Python teaching data, not an SDK run, model benchmark or concurrent isolation test."
+      },
+      "zh": {
+        "category": "工具状态与程序执行",
+        "title": "新的工具包装不一定隔离底层状态",
+        "body": "本次核对的SDK文档区分本地应用对象与模型可见上下文，并说明同一次运行内底层上下文的共享。",
+        "implication": "把名字与对象的区别用于工具代码，检查别名、请求边界、同步与明确的数据暴露，不假定新调用自动建立私有副本。",
+        "limit": "文档未明确首次发布日期，12月7日为观察和核验日，不编造发布日。递归是原创Python教学轨迹，不是SDK运行、模型基准或并发隔离测试。"
+      }
+    },
+    {
+      "id": "s8-structured-syntax",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "source": "OpenAI API · moving structured-output documentation",
+      "source_zh": "OpenAI API·持续更新的结构化输出文档",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "lesson_ids": [
+        "90"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "Language structure and AI tool requests",
+        "title": "Constrained output still enters application checks",
+        "body": "The checked reference scopes schema adherence to completed non-refusal output and preserves handling of refusals, incomplete results, errors and unexpressed business rules.",
+        "implication": "Separate lexing, parsing and interpretation from the authorization of an AI-proposed action. A valid JSON request does not grant file access.",
+        "limit": "No first publication date is stated here; December 7 is observation/verification. This provider reference does not implement the toy grammar. The file request is illustrative: no private file, model or tool was accessed."
+      },
+      "zh": {
+        "category": "语言结构与AI工具请求",
+        "title": "受约束的输出仍须经过应用检查",
+        "body": "核对文档把schema符合限定于已完成且非拒绝的输出，并保留拒绝、不完整、错误及结构未表达的业务规则处理。",
+        "implication": "区分词法、语法、求值与AI动作授权；合法JSON请求不授予文件读取权限。",
+        "limit": "未给出可核实的首次发布日期，12月7日是观察与核验日。厂商文档未实现本课小语法；文件请求仅为示意，未访问私有文件、模型或工具。"
+      }
+    },
+    {
+      "id": "s8-types-and-ownership",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "source": "Python typing and Rust language book · current technical references",
+      "source_zh": "Python typing与Rust语言书·本次核对的技术参考",
+      "url": "https://docs.python.org/3/library/typing.html",
+      "lesson_ids": [
+        "91"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "AI-generated interfaces and verification",
+        "title": "Type evidence is useful when its actual guarantee is named",
+        "body": "Python documents that annotations are not runtime enforcement; the Rust book separately describes ownership and borrow last-use boundaries.",
+        "implication": "Use static/runtime checks for their stated properties, then add inventory invariants, actor/object permissions and independent tests around AI-generated code.",
+        "limit": "These are moving or undated references, not newly dated language inventions. Publication is unknown; observed December 7. Rust snippets were not compiled or run; Python tests do not prove Rust memory behavior or production authorization."
+      },
+      "zh": {
+        "category": "AI生成接口与核验",
+        "title": "先明确类型证据究竟保证什么",
+        "body": "Python说明注解不在运行时自动强制检查，Rust语言书另行说明所有权与借用最后使用边界。",
+        "implication": "按实际性质使用静态或运行检查，再为AI生成代码加入库存不变量、执行者和对象权限以及独立测试。",
+        "limit": "这是持续更新或未标首次日期的技术参考，不把既有语言机制说成新发明。发布日期未知，12月7日为观察日；Rust未编译或运行，Python测试不证明Rust内存行为或生产授权。"
+      }
+    },
+    {
+      "id": "s8-hash-equality",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "source": "Python data model · moving runtime reference",
+      "source_zh": "Python数据模型·持续更新的运行时参考",
+      "url": "https://docs.python.org/3/reference/datamodel.html#object.__hash__",
+      "lesson_ids": [
+        "92"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "Hashing, reusable results and identity",
+        "title": "Runtime hashes are not persistent identities or access rights",
+        "body": "The checked data-model reference explains equality/hash obligations, salted string hashes and collision-related worst-case concerns.",
+        "implication": "A tool-result index must include every result-affecting input, including user, document identity/version, configuration and request parameters, compare the complete key and still enforce permissions before reuse.",
+        "limit": "First publication date is unknown, and the observation date is not substituted for it. The ASCII-sum chained table is a deliberately weak original example, not Python dict internals, a cryptographic hash or a production speed/security benchmark."
+      },
+      "zh": {
+        "category": "哈希、结果复用与身份",
+        "title": "运行时哈希不是持久身份或访问权",
+        "body": "核对的数据模型参考说明相等与哈希约束、字符串加盐及冲突相关的最坏情况风险。",
+        "implication": "工具结果索引须包含全部影响结果的输入，包括用户、文档ID与版本、配置和请求参数；完整比较后仍须核对权限，不能仅因哈希匹配就复用。",
+        "limit": "首次发布日期未知，不把观察日冒充发布日。ASCII求和链表是故意选择的弱教学设计，不是Python字典内部、密码学哈希或生产速度与安全测评。"
+      }
+    },
+    {
+      "id": "s8-sorted-data-contracts",
+      "lesson_ids": [
+        "93"
+      ],
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "observation; original publication date not stated",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "Python Documentation — Sorting Techniques",
+      "url": "https://docs.python.org/3/howto/sorting.html",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Stable keys in AI result lists",
+        "body": "Current Python documentation specifies stable sorting and lower-bound search contracts.",
+        "implication": "Record key direction and arrival order separately from permissions.",
+        "limit": "Documentation observed on 7 December 2026; not a new algorithm or a ranking-quality benchmark."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "AI结果列表中的稳定取键",
+        "body": "当前Python文档明确规定稳定排序和下界查找的前提。",
+        "implication": "把键的方向和到达顺序与访问权限分别管理。",
+        "limit": "2026年12月7日核对的文档，不是新算法发布或排序质量跑分。"
+      }
+    },
+    {
+      "id": "s8-text-units-and-edit-comparison",
+      "lesson_ids": [
+        "94"
+      ],
+      "published": "2026-09-01",
+      "observed_at": "2026-12-07",
+      "publication_date_status": "dated standard version",
+      "date_kind": "dated standard version",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "Unicode — UAX #29 Unicode Text Segmentation, revision 49",
+      "url": "https://www.unicode.org/reports/tr29/tr29-49.html",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Unicode segmentation remains an explicit text contract",
+        "body": "Unicode Text Segmentation revision 49 is a dated Unicode 18.0.0 reference.",
+        "implication": "Choose text units before comparing AI-assisted edits.",
+        "limit": "Segmentation standards do not turn edit distance into semantic or factual verification."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "文本比较需要明确字符单位",
+        "body": "Unicode文本分段第49版对应Unicode 18.0.0，具有明确版本日期。",
+        "implication": "比较AI辅助修改前，先约定文本单位。",
+        "limit": "分段标准不会使编辑距离成为语义或事实核验。"
+      }
+    },
+    {
+      "id": "s8-memory-access-contracts",
+      "lesson_ids": [
+        "95"
+      ],
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "observation; original publication date not stated",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "NVIDIA — CUDA C++ Best Practices Guide",
+      "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "AI access patterns still depend on memory architecture",
+        "body": "Current CUDA best-practice documentation discusses coalesced device-memory access and workload profiling.",
+        "implication": "Separate the CPU teaching cache from GPU-specific access constraints.",
+        "limit": "Observed guide 13.5; no hardware benchmark, bandwidth forecast or universal speedup."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "AI访问模式仍受内存结构约束",
+        "body": "当前CUDA最佳实践文档讨论设备内存合并访问与工作负载测量。",
+        "implication": "CPU教学缓存与GPU特有访问约束须分别分析。",
+        "limit": "核对时指南为13.5版；未做硬件跑分、带宽预测或通用加速承诺。"
+      }
+    },
+    {
+      "id": "s8-translation-and-memory-pressure",
+      "lesson_ids": [
+        "96"
+      ],
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "observation; original publication date not stated",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "Linux Kernel Documentation — Page Tables",
+      "url": "https://docs.kernel.org/mm/page_tables.html",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "AI memory pressure has several distinct failure paths",
+        "body": "Current Linux documentation distinguishes page tables, translation caches and multiple fault causes.",
+        "implication": "Trace residency, protection and working-set pressure as separate state.",
+        "limit": "Architecture and kernel policy vary; the model performs no real MMU or swap operations."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "AI内存压力对应多种不同路径",
+        "body": "当前Linux文档区分页表、转换缓存和多种异常原因。",
+        "implication": "分别追踪驻留、保护和工作集压力。",
+        "limit": "体系结构和内核策略会变化；模型没有执行真实MMU或换页操作。"
+      }
+    }
+  ]
+}

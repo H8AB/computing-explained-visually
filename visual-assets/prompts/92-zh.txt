@@ -1,0 +1,6 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary illustrated computing poster. White background, navy title, teal lookup arrows, orange chain nodes, red mismatch marks. Friendly engineer and AI assistant operate a visible bucket array and actual separate chains. Four roomy panels dominated by bucket diagrams and before/after state, concise natural labels, not a text wall. Exact integer values and key letters; no exercises, fake terminal, logos or performance benchmark. 所有说明用自然中文。标题“哈希表、冲突与扩容”。副标题“桶缩小查找范围；完整键相等，才算找到。”
+①明确“分离链接教学表，不是Python字典内部实现”。哈希规则“H(key)＝各字符ASCII码之和”“桶号＝H(key) % 容量”。小条标a97、b98、c99、d100；“ad：97＋100＝197”“bc：98＋99＝197”“a：97”“b：98”。故意选弱哈希，不是密码学哈希。
+②扩容前容量4、大小3、负载3/4＝0.75。严格四行桶0、1、2、3；桶1链顺序["ad":10]→["bc":20]→["a":30]；0、2、3为空。查找bc：197%4＝1，再比较完整键ad≠bc、bc＝bc，第2次比较返回20。另示查da：H＝197，197%4＝1，比较ad、bc、a均不相等，第3次后“未找到”。哈希相同不等于键相同。
+③插入新键["b":40]之前，预计负载(3＋1)/4＝1>0.75，触发容量4→8。对每个旧键重新计算桶号，不能只扩大空数组。扩容后严格八行桶0到7：桶1=["a":30]，桶2=["b":40]，桶5=["ad":10]→["bc":20]；0、3、4、6、7全空。重分配箭头97%8＝1、98%8＝2、197%8＝5。ad和bc仍然冲突，因为完整哈希值一样。最终大小4、容量8、负载0.5。更新旧键只改值，不增加大小，也不按新键规则触发扩容。
+④条件和成本图：分布合适、负载受控时，查找期望O(1)；最坏桶链遍历O(n)；一次扩容访问O(n)旧项；几何扩容在操作序列上摊还，不表示每次插入成本恒定。长度L的键，求哈希和比较另有成本。更多桶不能分开相同完整哈希。
+⑤把AI工具结果索引融入流程：完整身份含用户、文档版本、配置，先找桶，再比较完整键，读取仍要授权，之后才能复用答案。哈希冲突不能返回别人的结果。“哈希不等于加密、认证或事实证明”。真实运行时政策不同，Python字符串哈希加盐，表结构也不同。底部“固定ASCII教学轨迹；未运行生产缓存或速度测评。”

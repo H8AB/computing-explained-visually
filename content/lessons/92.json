@@ -1,0 +1,318 @@
+{
+  "unit_id": "T03-L1",
+  "track": "T03",
+  "level": "L1",
+  "original_title_zh": "数据要放在哪一种容器里",
+  "original_title_en": "Which container should hold the data?",
+  "id": "92",
+  "slug": "hash-tables-collisions-resizing",
+  "prerequisites": [
+    "11",
+    "14"
+  ],
+  "related_unit_ids": [
+    "T03-L1",
+    "T02-L2"
+  ],
+  "lesson_type": "deep-dive",
+  "season": 8,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "poster_revision": "0.8.0",
+  "current_context_ids": [
+    "s8-hash-equality"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Java SE 25 — HashMap",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+      "supports": "Explicit distribution/load-factor assumptions, resizing and runtime-specific behavior; the toy table is not Java's implementation.",
+      "supports_zh": "核对分布与负载条件、扩容和运行时差异；教学表并非Java实现。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Python — Data model, object.__hash__",
+      "url": "https://docs.python.org/3/reference/datamodel.html#object.__hash__",
+      "supports": "Equality/hash contract, salted strings and cross-run limits, distinct from a cryptographic or persistent identifier.",
+      "supports_zh": "核对相等与哈希约束、字符串加盐和跨运行限制，不把它当密码学或持久编号。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Hash tables, collisions and resizing",
+    "dek": "Compute collisions, full-key comparisons and a four-to-eight-bucket redistribution.",
+    "scenario": "A service indexes tool results by key. The data structure must find the right identity even when a simple hash sends different keys to the same place.",
+    "sections": [
+      {
+        "heading": "A hash selects a candidate location, not a unique identity",
+        "paragraphs": [
+          "A key-value table needs a way to narrow where it searches. Our original teaching design uses separate chaining: each array bucket holds a list of complete key/value pairs. For ASCII strings only, H(key) is the sum of character codes and bucket = H(key) % capacity. This weak rule is intentionally easy to follow, not secure or representative of Python dict internals. Character codes a=97, b=98, c=99 and d=100 fix every calculation in the example.",
+          "For ad, H is 97 + 100 = 197; for bc it is 98 + 99 = 197. Distinct keys therefore have identical full hashes before a bucket count is even chosen. The one-letter a has H=97. With capacity 4, all three map to bucket 1 because both 197 % 4 and 97 % 4 equal 1. A collision is expected and must be handled correctly; treating the hash or bucket index as the key would return incorrect values."
+        ]
+      },
+      {
+        "heading": "Follow successful and unsuccessful full-key comparisons",
+        "paragraphs": [
+          "Insert ad→10, bc→20 and a→30 in that order. Buckets 0, 2 and 3 remain empty, while bucket 1 contains ad, then bc, then a. Looking up bc computes 197 % 4 = 1, compares ad with bc and rejects that candidate, then compares bc with bc and returns 20. Two full-key comparisons were needed. The chain order is part of this fixed teaching trace, not a universal ordering promise for hash tables.",
+          "Now look up absent da. Its hash is also 197 and its bucket is again 1. The sample compares da with ad, bc and a, finds no equal key and reports not found after three comparisons. A matching bucket does not prove presence; even a matching full hash is insufficient. The table keeps key equality as the final decision. If keys have a richer equality definition, their hashing contract must remain consistent: equal keys must have equal hashes, while the reverse need not hold."
+        ]
+      },
+      {
+        "heading": "Growth requires redistributing existing entries",
+        "paragraphs": [
+          "Before inserting a new key, this implementation checks whether projected load exceeds 0.75. With three entries and four buckets, current load is 3/4 = 0.75; adding b→40 would make it 4/4 = 1. The table therefore doubles capacity to 8 first and recomputes the bucket of every old key. It is not enough to append four empty buckets and leave all existing search positions unchanged while lookups use the new modulus.",
+          "After redistribution and insertion, a is at 97 % 8 = 1, b is at 98 % 8 = 2, and ad and bc are together at 197 % 8 = 5. Size is 4, capacity 8 and load 0.5. The two full-hash collisions remain together: more buckets cannot distinguish equal full hashes. Updating an existing key changes its value without increasing size or applying this new-key growth rule; the sample checks for that case before considering resize."
+        ]
+      },
+      {
+        "heading": "Constant expected work depends on conditions",
+        "paragraphs": [
+          "With suitable hash distribution and bounded load, expected bucket traversal can stay constant as a table grows. A poor or adversarial distribution can instead leave a chain of n entries, making a lookup require O(n) candidate visits. Computing the hash and comparing a length-L string also have costs; O(1) descriptions commonly abstract bounded-size key work. The weak sum hash deliberately demonstrates why distribution is a condition, not an automatic property of the word hash.",
+          "One resize visits all existing entries, giving O(n) entry work under those same per-key assumptions. Geometric growth spreads such costs over a sequence of insertions, producing an amortized statement; it does not make every individual insertion constant time. Reserving capacity uses more memory and can reduce later reallocations. Production implementations can use open addressing, different growth policies or collision mitigations, so this sample is not a recommendation to replace a standard library with a home-made sum-hash table."
+        ]
+      },
+      {
+        "heading": "Correct reuse requires identity, version and authority",
+        "paragraphs": [
+          "An AI service may index tool results or document-derived answers by a composite key: user, source/document identity and version, model/configuration and all relevant request parameters. A collision must still compare the complete identity rather than return another user’s result. Even a correct cache match does not authorize access; permissions must be checked under the service’s policy. Normalization rules matter too, because two differently encoded requests should be merged only when the application actually defines them as equivalent.",
+          "Current Python documentation describes salted string and bytes hashes that can vary across process runs and explains collision-related denial-of-service concerns. That does not make a built-in hash a stable external identifier, cryptographic digest, encryption method or proof that an answer is true. The Java HashMap reference similarly states distribution conditions for its performance contract; neither runtime is the toy implementation. The local sample and six shared maintainer tests reproduce the exact chains, misses, updates and redistribution, without measuring a production cache, attack resistance or speed."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Hash tables, collisions and resizing",
+      "nodes": [
+        {
+          "label": "Hash",
+          "detail": "ad=197, bc=197, a=97"
+        },
+        {
+          "label": "Four buckets",
+          "detail": "All three map to bucket 1"
+        },
+        {
+          "label": "Lookup",
+          "detail": "bc:2 comparisons; da:3, absent"
+        },
+        {
+          "label": "Grow",
+          "detail": "Projected load 1 > 0.75; capacity 8"
+        },
+        {
+          "label": "Redistribute",
+          "detail": "a→1, b→2, ad/bc→5"
+        }
+      ],
+      "caption": "Separate-chaining toy table with ASCII sum hashes. Resizing changes bucket indices but cannot separate keys whose full hashes are equal.",
+      "alt": "Separate-chaining toy table with ASCII sum hashes. Resizing changes bucket indices but cannot separate keys whose full hashes are equal."
+    },
+    "walkthrough": [
+      {
+        "title": "Compute",
+        "text": "Use ASCII a=97, b=98, c=99, d=100 and take each sum modulo 4."
+      },
+      {
+        "title": "Insert and compare",
+        "text": "Store ad→10, bc→20 and a→30 in bucket 1; find bc after 2 full-key comparisons."
+      },
+      {
+        "title": "Confirm a miss",
+        "text": "Absent da shares hash 197, but all 3 candidate keys differ."
+      },
+      {
+        "title": "Resize before insertion",
+        "text": "Adding b→40 would make load 1, so double capacity and rehash all existing keys."
+      },
+      {
+        "title": "Inspect the result",
+        "text": "a is in bucket 1, b in bucket 2, ad and bc in bucket 5; load 4/8=0.5 and the collision remains."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Equal hashes mean the key has been found.",
+        "correction": "Complete key equality still decides a lookup."
+      },
+      {
+        "claim": "Resizing eliminates every collision.",
+        "correction": "Identical full hashes remain identical under any shared modulus."
+      }
+    ],
+    "industry": {
+      "title": "Performance contracts include conditions",
+      "body": "Hash quality, load, key cost, growth policy and adversarial input affect the result."
+    },
+    "ai": {
+      "title": "A result index cannot confuse user identities",
+      "body": "Composite keys and versioning need full comparison, and cache matches still need permission checks."
+    },
+    "takeaways": [
+      "Keep hash, bucket and key equality distinct.",
+      "Recompute old bucket positions when capacity changes.",
+      "Qualify expected, worst-case and amortized costs."
+    ],
+    "glossary": [
+      {
+        "term": "Collision",
+        "definition": "Different keys mapping to the same hash or bucket."
+      },
+      {
+        "term": "Separate chaining",
+        "definition": "Keeping a collection of key/value pairs in each bucket."
+      },
+      {
+        "term": "Load factor",
+        "definition": "Number of entries divided by number of buckets."
+      },
+      {
+        "term": "Rehashing",
+        "definition": "Computing new bucket positions when the table organization changes."
+      },
+      {
+        "term": "Amortized cost",
+        "definition": "A cost bound spread over an operation sequence, rather than every individual operation."
+      }
+    ]
+  },
+  "zh": {
+    "title": "哈希表、冲突与扩容",
+    "dek": "手算冲突、完整键比较，以及四桶扩为八桶后的重新分配。",
+    "scenario": "服务按键索引工具结果。即使简单哈希把不同键送到同处，数据结构也须识别正确身份。",
+    "sections": [
+      {
+        "heading": "哈希选择候选位置，不提供唯一身份",
+        "paragraphs": [
+          "键值表需要缩小搜索范围。本课原创教学设计采用链地址法，也称分离链接：每个数组桶保存一组完整键值对。键限定为ASCII字符串，H(key)等于字符码之和，桶号为H(key)对容量取模。故意选择易算的弱规则，不代表安全设计，也不是Python字典内部实现。固定a=97、b=98、c=99、d=100，所有计算都有明确输入。",
+          "ad的完整哈希为97加100得到197，bc为98加99也得197，所以不同键在尚未选择桶数量前，就已经完整哈希相同。单字符a的H为97。容量4时，197和97对4取模都为1，三个键进入同一桶。冲突必须被正确处理；若把哈希值或桶号直接当唯一键，就会返回错误值。"
+        ]
+      },
+      {
+        "heading": "跟完成功与失败的完整键比较",
+        "paragraphs": [
+          "依次插入ad对应10、bc对应20、a对应30，桶0、2、3为空，桶1链顺序为ad、bc、a。查bc时先算197%4=1，比较ad与bc不相等，再比较bc与bc相等，于是第二次完整键比较后返回20。这个链顺序属于固定教学轨迹，并不是所有哈希表都保证相同遍历次序。",
+          "再查不存在的da，其H也为197，仍到桶1。样例依次把它与ad、bc、a比较，均不相等，第三次后返回未找到。桶匹配不证明存在，完整哈希相同也不够，最终要看键是否相等。对于有更复杂相等定义的键，求哈希必须与之协调：相等键须有相同哈希，但相同哈希不能反推键相等。"
+        ]
+      },
+      {
+        "heading": "扩容必须重新分配旧条目",
+        "paragraphs": [
+          "插入新键前，实现检查预计负载是否超过0.75。当前三个条目、四个桶，负载为3/4=0.75；加入b对应40会变为4/4=1，因此先把容量翻倍到8，再为每个旧键重新计算桶号。不能只追加四个空桶、把旧条目留在原位，却让查询改用新模数，那会破坏查找规则。",
+          "重新分配并插入后，a在97%8=1，b在98%8=2，ad与bc都在197%8=5。大小4、容量8、负载0.5。两个完整哈希相同的键仍在一起，更多桶不能把它们分开。更新已存在键只改值，不增加大小，也不适用这次新键扩容规则；示例会先识别更新，再考虑扩容。"
+        ]
+      },
+      {
+        "heading": "期望常数成本有条件",
+        "paragraphs": [
+          "哈希分布合适、负载受控时，期望桶遍历可随表增长而保持常数。但分布不均或对抗输入会把n个条目挤到同一链，查询最坏需访问O(n)候选。长度L字符串的求哈希与比较也需要工作，通常的O(1)说明把有界键成本作了抽象。弱求和哈希正是为了说明分布是条件，不会因名字叫哈希就自动成立。",
+          "一次扩容会访问全部旧项，在同样的单键成本假设下需要访问O(n)个条目。几何增长把这些成本分摊到一串插入，所以结论是摊还成本，不是每次插入都恒定。预留容量会多用内存，也可能减少之后重新分配。生产实现可能采用开放寻址、其他增长策略与冲突缓解，本例不是建议用自制求和表替换标准库。"
+        ]
+      },
+      {
+        "heading": "正确复用还需要身份、版本与权限",
+        "paragraphs": [
+          "AI服务可能按用户、文档或源对象ID与版本、模型配置及全部有关请求参数组成完整键，索引工具结果或文档答案。发生冲突时仍须比较完整身份，不能返回另一用户的内容；即使匹配，也须按当前授权规则检查读取权限。规范化也有语义：只有应用真正认定等价的请求，才应合并，不能为了命中率随意删掉关键上下文。",
+          "当前Python文档说明字符串与bytes哈希默认加盐、跨进程可能变化，并解释冲突相关拒绝服务风险。不能把内置哈希当作稳定外部编号、密码学摘要、加密或答案真实性证明。Java HashMap参考也为性能结论声明分布条件，两者都不是本课教学表。本地实现与六项共用维护测试复现链、未命中、更新和扩容，没有测量生产缓存、抗攻击性或速度。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "哈希表、冲突与扩容",
+      "nodes": [
+        {
+          "label": "哈希",
+          "detail": "ad=197、bc=197、a=97"
+        },
+        {
+          "label": "四桶",
+          "detail": "三个键都进桶1"
+        },
+        {
+          "label": "查找",
+          "detail": "bc比较2次；da比较3次未找到"
+        },
+        {
+          "label": "扩容",
+          "detail": "预计负载1>0.75，容量变8"
+        },
+        {
+          "label": "重分配",
+          "detail": "a→1、b→2、ad/bc→5"
+        }
+      ],
+      "caption": "ASCII求和、分离链接教学表。扩容改变桶号，不能分开完整哈希相同的键。",
+      "alt": "ASCII求和、分离链接教学表。扩容改变桶号，不能分开完整哈希相同的键。"
+    },
+    "walkthrough": [
+      {
+        "title": "计算",
+        "text": "用ASCII的a97、b98、c99、d100，求和后对4取模。"
+      },
+      {
+        "title": "插入与比较",
+        "text": "桶1依次存ad10、bc20、a30，完整比较2次找到bc。"
+      },
+      {
+        "title": "确认未命中",
+        "text": "da同为197，但三个候选键均不相等。"
+      },
+      {
+        "title": "插入前扩容",
+        "text": "b40会使负载达1，因此翻倍容量并重算全部旧桶号。"
+      },
+      {
+        "title": "核对结果",
+        "text": "a在1，b在2，ad和bc在5；负载4/8=0.5，冲突仍在。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "哈希相同就等于找到了键。",
+        "correction": "最终仍须完整键相等。"
+      },
+      {
+        "claim": "扩容会消除所有冲突。",
+        "correction": "完整哈希相同的键，对同一模数仍会相同。"
+      }
+    ],
+    "industry": {
+      "title": "性能结论包含条件",
+      "body": "分布、负载、键成本、扩容政策和对抗输入都会改变表现。"
+    },
+    "ai": {
+      "title": "结果索引不能混淆用户身份",
+      "body": "组合键与版本仍须完整比较，命中后也要核对权限。"
+    },
+    "takeaways": [
+      "区分哈希、桶号与键相等。",
+      "容量变化后重算旧条目位置。",
+      "为期望、最坏和摊还成本说明条件。"
+    ],
+    "glossary": [
+      {
+        "term": "冲突",
+        "definition": "不同键映到相同哈希或同一桶。"
+      },
+      {
+        "term": "分离链接",
+        "definition": "每个桶保存一组完整键值对。"
+      },
+      {
+        "term": "负载因子",
+        "definition": "条目数量除以桶数量。"
+      },
+      {
+        "term": "重新散列",
+        "definition": "表组织变化后重新计算桶位置。"
+      },
+      {
+        "term": "摊还成本",
+        "definition": "将成本界分布到操作序列，而非每次操作。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-07"
+}

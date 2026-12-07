@@ -1,0 +1,12 @@
+Use case scientific-educational. Original illustrated core poster exactly1024×1536, opaque cream paper, navy clear text, teal active interval, blue/gray proved regions, amber comparisons. Professional friendly computing-course artwork, readable array diagrams, not a dense article. No logos/exercises/news card.
+Exact input array has SIX elements at indices0..5: [2,4,4,7,9,12], target4,n6. Contract lower_bound returns FIRST insertion boundary where values≥target; returnn if none. Boundaries use half-open[lo,hi). Active array ELEMENTS are[lo,hi), but insertion boundaryp satisfieslo≤p≤hi and mayequalhi/n. Never claim answer mustbeinside[lo,hi).
+Invariant prominently3conditions:0≤lo≤hi≤n;∀i<lo:a[i]<x;∀i≥hi:a[i]≥x. Show left proved<4 / unresolved elements / right proved≥4, with an exclusivehi boundary beyond last activecell.
+Pseudocode short exact: while lo<hi: mid=lo+(hi-lo)//2; if a[mid]<x: lo=mid+1; else: hi=mid. Do NOT usehi=mid-1 orlo=mid.
+Main complete trace3rows plusfinal, keep same6arrayvalues eachsnapshot:
+[0,6):mid3,value7≥4→hi3→[0,3)
+[0,3):mid1,value4≥4→hi1→[0,1)
+[0,1):mid0,value2<4→lo1→[1,1)
+Finishlo=hi=1,return1;first4atindex1,index2also4butnotfirst. Show equality branchgoesleft, notexitonfirstequal.
+Termination card measurehi-lo:6→3→1→0,strictlydecreases. Boundarycardtarget5→3butnotpresent(a[3]=7);target13→6,doNOTreada[6];empty→0withoutread. Membershipguardlo<n AND a[lo]==x,checkedinthatorder.
+Integrate AIassistantproposingloop→invariantreview→independentboundarychecks→acceptorrevise. Label noactualmodelcalloruniversaltestproof. Footer sorted stable array and consistent comparison required; logarithmic comparisons, array insertion maystillbelinear.
+中文版。主标题“循环不变量与二分查找正确性”，副标题“寻找第一个插入边界，并说明每次更新为何正确”。主要标签“未决元素区间[lo,hi)”“插入边界可以等于hi或n”“相等仍向左收缩”“终止量hi−lo严格下降”“是否包含目标，另行检查”。3次轨迹用中文比较说明，mid3值7→hi3，mid1值4→hi1，mid0值2→lo1。下标从0开始，返回1而不是第2个4的下标2。AI标签“AI候选代码也要检查不变量和边界”。页脚“要求稳定有序数组与一致比较；比较次数为对数量级，数组插入仍可能线性”。

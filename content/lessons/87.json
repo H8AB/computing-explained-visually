@@ -1,0 +1,302 @@
+{
+  "id": "87",
+  "unit_id": "T01-L2",
+  "slug": "loop-invariants-binary-search",
+  "track": "T01",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L2",
+    "T03-L2"
+  ],
+  "prerequisites": [
+    "37",
+    "39"
+  ],
+  "original_title_zh": "怎样相信一个过程是对的",
+  "original_title_en": "Why a procedure can be trusted",
+  "season": 8,
+  "poster_revision": "0.8.0",
+  "current_context_ids": [
+    "s8-verified-algorithms"
+  ],
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "en": {
+    "title": "Loop invariants and binary-search correctness",
+    "dek": "Explain what remains true after each update, not just why the interval gets smaller.",
+    "scenario": "A sorted price list contains duplicates. Find the first position where 4 could be inserted without breaking order, then distinguish that answer from a membership result.",
+    "sections": [
+      {
+        "heading": "1. Specify the result before choosing the loop",
+        "paragraphs": [
+          "For a nondecreasing array a of length n and target x, lower_bound returns the first index i with a[i]≥x, or n if no such element exists. Equivalently, every earlier element is<x and every element from i onward is≥x. This partition specification covers duplicates and absent values without inventing a special “not found” index. Membership is a separate final check: i<n and a[i]==x. The short-circuit guard must come before reading a[i].",
+          "Use the exact input [2,4,4,7,9,12] and x=4. Both indices 1 and 2 contain 4, but the contract asks for index 1. A loop that stops immediately on any equality might return 2 and therefore solve a different problem. Sorting and the comparison relation are preconditions, not consequences of binary search. An unsorted input or inconsistent comparator can invalidate the partition even when the program terminates and returns an in-range number."
+        ]
+      },
+      {
+        "heading": "2. The invariant describes the regions already ruled out",
+        "paragraphs": [
+          "Keep a half-open active interval [lo,hi), initialized to [0,n). Throughout the loop require 0≤lo≤hi≤n, every index below lo to contain a value<x, and every index at or above hi to contain a value≥x. The active region is unresolved; the two outside regions have established meanings. Initially both outside regions are empty, so the claims are true without reading an element. The insertion boundary may equal hi; the half-open interval refers to unresolved array elements.",
+          "While lo<hi, choose mid=lo+(hi-lo)//2, so lo≤mid<hi and the read a[mid] is valid. If a[mid]<x, sortedness says every position through mid is also too small; update lo=mid+1. Otherwise a[mid]≥x, and all positions from mid onward are large enough; update hi=mid. Keeping mid in this second boundary is essential for the first equal element. Updating hi=mid-1 would mix a closed-interval rule with our half-open contract."
+        ]
+      },
+      {
+        "heading": "3. Follow all three state changes",
+        "paragraphs": [
+          "At [0,6), mid=3 and a[3]=7. Since 7≥4, set hi=3, giving [0,3). The established right region now begins at index 3. Next mid=1 and a[1]=4; equality takes the same hi=mid branch, giving [0,1). This preserves index 1 as a possible insertion boundary while still allowing an earlier match to be investigated. Neither comparison claims that the target appears only once.",
+          "At [0,1), mid=0 and a[0]=2<4, so lo=1. Now lo=hi=1 and the loop stops. The invariant says every index below 1 is too small and every index from 1 onward is at least 4. This is exactly the promised partition; a[1]=4 also establishes membership. The three compared values are 7,4,2. We do not probe index 2 or need to scan the duplicated 4 to find its first position."
+        ]
+      },
+      {
+        "heading": "4. Correctness also needs termination and boundary handling",
+        "paragraphs": [
+          "An invariant alone can hold in a loop that never finishes. Use hi-lo as a nonnegative integer progress measure. In the low branch mid≥lo makes mid+1 strictly larger than old lo; in the high branch mid<hi makes new hi strictly smaller. Every iteration therefore decreases the measure, so the loop terminates. Combining initialization, preservation, termination and the final partition explains total correctness under the preconditions.",
+          "For target 5, the same input returns insertion index 3, but a[3]=7, so membership is false. For target 13 it returns n=6 and must not read a[6]. For an empty array, lo=hi=0 from the start and no element is read. A bug such as lo=mid can freeze a one-element interval. The overflow-conscious midpoint form avoids adding two large bounds in fixed-width arithmetic, though allocation limits and the actual language’s integer rules still matter."
+        ]
+      },
+      {
+        "heading": "5. Use proof, implementation reading and tests together",
+        "paragraphs": [
+          "Binary search makes logarithmically many comparisons because it repeatedly reduces the unresolved interval by about half. This does not automatically make sorted-list insertion logarithmic: shifting elements can be linear. Nor does it account for fetching data from a slow store, computing a costly key or changing the array concurrently. State the operation being measured. A sorted snapshot that is not modified during the search, with a consistent comparison rule, is an important part of the interface.",
+          "Python’s current bisect_left documentation states the corresponding partition contract, and its reference implementation exposes the half-open update pattern. These were checked on December 7, 2026. Current AI output constraints can help produce code or data in a desired shape, but a formatted program is not a correctness proof. For an AI-proposed search, inspect the invariant, compare it with an independent linear partition rule on bounded inputs, and check empty, duplicate and end cases. A finite test set supports the implementation; the reasoning explains arbitrary valid lengths."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "First position with value at least 4",
+      "nodes": [
+        {
+          "label": "Initial",
+          "detail": "[0,6), mid 3, value 7 → hi 3."
+        },
+        {
+          "label": "Equality",
+          "detail": "[0,3), mid 1, value 4 → hi 1."
+        },
+        {
+          "label": "Small value",
+          "detail": "[0,1), mid 0, value 2 → lo 1."
+        },
+        {
+          "label": "Finish",
+          "detail": "[1,1): return 1; a[1]==4."
+        }
+      ],
+      "caption": "Indices belowlo are<x; indices at or abovehi are≥x.",
+      "alt": "Three array snapshots shrink a half-open unresolved interval without discarding the first equal insertion boundary."
+    },
+    "walkthrough": [
+      {
+        "title": "State the partition",
+        "text": "Sorted array, target 4; seek the first index whose value is≥4."
+      },
+      {
+        "title": "Keep the left boundary of equality",
+        "text": "mid 3 gives 7→hi 3; mid 1 gives 4→hi 1."
+      },
+      {
+        "title": "Finish the final interval",
+        "text": "mid 0 gives 2→lo 1; lo==hi==1."
+      },
+      {
+        "title": "Separate membership",
+        "text": "Target 5 returns 3 but is absent; target 13 returns 6; empty returns 0 without an invalid read."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Any matching index is a lower_bound answer.",
+        "correction": "The contract requests the first partition boundary, including duplicates."
+      },
+      {
+        "claim": "An interval shrinking in examples proves correctness.",
+        "correction": "Preserve the invariant and prove progress for every valid iteration."
+      }
+    ],
+    "industry": {
+      "title": "Search versus insertion",
+      "body": "A sorted catalog can locate a boundary quickly while inserting into an array still requires shifting many items. The interface must promise the operation actually needed."
+    },
+    "ai": {
+      "title": "Review generated algorithms",
+      "body": "A plausible loop or valid output schema does not establish the invariant. Use the same specification and independent boundary checks for AI-proposed code."
+    },
+    "takeaways": [
+      "Define the partition and membership as separate results.",
+      "Preserve half-open bounds and show strict progress.",
+      "Combine proof with implementation review and meaningful bounded tests."
+    ],
+    "glossary": [
+      {
+        "term": "Loop invariant",
+        "definition": "A claim true before and after every loop iteration."
+      },
+      {
+        "term": "Half-open interval",
+        "definition": "An interval including its low endpoint but excluding its high endpoint."
+      },
+      {
+        "term": "Variant",
+        "definition": "A nonnegative quantity that strictly decreases toward termination."
+      },
+      {
+        "term": "Lower bound",
+        "definition": "The first insertion boundary whose following values are at least the target."
+      }
+    ]
+  },
+  "zh": {
+    "title": "循环不变量与二分查找正确性",
+    "dek": "解释每次更新后什么仍然成立，而不只说范围越来越小。",
+    "scenario": "有序价格表含重复值。先找4应插入的第一个位置，再判断“找到插入点”和“元素存在”为什么是两回事。",
+    "sections": [
+      {
+        "heading": "1. 先约定结果，再选择循环",
+        "paragraphs": [
+          "对于长度n的非递减数组a和目标x，lower_bound返回第一个a[i]≥x的位置；如果没有，则返回n。等价地，i之前全部小于x，从i开始全部大于等于x。这条分区规格覆盖重复值和缺失值，不必另造“没找到”的特殊下标。成员判断是最后的另一条检查：i<n并且a[i]==x，必须先判断界限，再读取a[i]。",
+          "固定输入[2,4,4,7,9,12]，目标4。下标1和2都含4，但约定要求返回1。碰到任意相等就停止，可能返回2，解决的其实是另一个问题。有序性和比较关系是前置条件，不是二分查找的产物。即使程序结束并返回合法下标，乱序数组或不一致比较器也可能使分区结论失效。"
+        ]
+      },
+      {
+        "heading": "2. 不变量，说明已经排除区域的含义",
+        "paragraphs": [
+          "维护半开活动区间[lo,hi)，初态[0,n)。循环始终要求0≤lo≤hi≤n，lo之前的元素全部小于x，hi及之后的元素全部大于等于x。中间是尚未判定的数组元素，两侧则已经有明确含义。初始两侧都为空，所以无需读取元素就成立。半开区间只描述未判定元素，插入边界可能正好位于hi。",
+          "当lo<hi，取mid=lo+(hi-lo)//2，保证lo≤mid<hi，读取合法。若a[mid]<x，有序性说明直到mid都太小，因此lo=mid+1；否则a[mid]≥x，从mid开始都足够大，因此hi=mid。相等时保留mid作为边界，才能继续寻找更早匹配。如果改成hi=mid-1，就把闭区间规则混进了这里的半开约定。"
+        ]
+      },
+      {
+        "heading": "3. 完整跟踪三次状态变化",
+        "paragraphs": [
+          "[0,6)中mid=3，值7≥4，于是hi=3，进入[0,3)，右侧已判定区域从下标3开始。接着mid=1，值4相等，同样走hi=mid，得到[0,1)。这保留下标1作为可能的插入边界，同时继续调查更早位置；两次比较都没有假设目标只出现一次。",
+          "[0,1)中mid=0，值2<4，因此lo=1。此时lo=hi=1，循环结束。不变量说明下标1之前都太小，从1开始都至少为4，恰好就是目标分区；a[1]=4还证明目标存在。实际比较值依次是7、4、2，不需要探测下标2，也不需要扫描全部重复4。"
+        ]
+      },
+      {
+        "heading": "4. 正确性还需要终止与边界处理",
+        "paragraphs": [
+          "一个永不结束的循环也可能保持不变量，所以还要用非负整数hi-lo说明进展。更新lo的分支中mid≥lo，故mid+1严格大于旧lo；更新hi的分支中mid<hi，故新hi严格小于旧hi。每轮活动长度严格减少，必然终止。初始化、保持、终止和结束时的分区结论共同说明前置条件下的完全正确性。",
+          "目标5返回插入下标3，但a[3]=7，所以不包含5；目标13返回n=6，不能再读a[6]。空数组从初态lo=hi=0就结束，无需读元素。若误写lo=mid，长度1的区间可能停滞。避免相加大边界的中点写法也有助于固定位宽算术，但真实语言整数规则和分配上限仍须单独核对。"
+        ]
+      },
+      {
+        "heading": "5. 证明、读实现和测试互相补充",
+        "paragraphs": [
+          "活动区间约减半，因此比较次数为对数量级；但这不使有序数组插入也成为对数时间，因为搬移元素仍可能是线性的。慢存储读取、昂贵键计算或并发修改也不在这个比较次数里。要说明测量的具体操作，查找期间不修改的有序快照和一致比较规则也是接口条件。",
+          "2026年12月7日核对的Python bisect_left文档给出相应分区约定，参考实现展示半开更新规则。当前AI输出约束能帮助生成指定形状的代码或数据，但格式正确不等于算法正确。审查候选搜索时，应检查不变量，用独立线性分区规则核对有界输入，并覆盖空表、重复值和两端。有限测试支持具体实现，推理才说明任意合法长度为何成立。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "寻找第一个至少为4的位置",
+      "nodes": [
+        {
+          "label": "初态",
+          "detail": "[0,6)，mid3值7 → hi3。"
+        },
+        {
+          "label": "相等",
+          "detail": "[0,3)，mid1值4 → hi1。"
+        },
+        {
+          "label": "太小",
+          "detail": "[0,1)，mid0值2 → lo1。"
+        },
+        {
+          "label": "结束",
+          "detail": "[1,1)，返回1，再检查a[1]==4。"
+        }
+      ],
+      "caption": "lo之前<x；hi及之后≥x。",
+      "alt": "三幅数组快照收缩半开未决区间，保留第一个相等值的插入边界。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确分区",
+        "text": "数组有序，目标4，找第一个值≥4的位置。"
+      },
+      {
+        "title": "相等仍向左收缩",
+        "text": "mid3值7使hi3；mid1值4使hi1。"
+      },
+      {
+        "title": "结束最后区间",
+        "text": "mid0值2使lo1，lo==hi==1。"
+      },
+      {
+        "title": "另判是否存在",
+        "text": "5返回3但不存在；13返回6；空表返回0且不越界读取。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "任意匹配下标都是lower_bound答案。",
+        "correction": "该约定要求第一个分区边界，重复值也不能例外。"
+      },
+      {
+        "claim": "例子里区间变小，就证明算法正确。",
+        "correction": "必须保持不变量，并证明每轮合法更新都严格进展。"
+      }
+    ],
+    "industry": {
+      "title": "搜索和插入要分开",
+      "body": "有序目录能很快定位边界，插入数组仍可能搬移很多项，接口应承诺业务真正需要的操作。"
+    },
+    "ai": {
+      "title": "审查生成算法",
+      "body": "循环看起来合理、输出符合结构，都不能证明不变量；AI候选也按同一规格检查边界。"
+    },
+    "takeaways": [
+      "把分区边界与成员判断分别定义。",
+      "保持半开边界，并证明严格进展。",
+      "用实现审读和有意义的有界测试补充证明。"
+    ],
+    "glossary": [
+      {
+        "term": "循环不变量",
+        "definition": "每轮循环前后都成立的断言。"
+      },
+      {
+        "term": "半开区间",
+        "definition": "包含左端点、不包含右端点的区间。"
+      },
+      {
+        "term": "终止量",
+        "definition": "朝结束严格下降的非负量。"
+      },
+      {
+        "term": "下界位置",
+        "definition": "其后元素都至少为目标值的第一个插入边界。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "bisect",
+      "title": "bisect — Array bisection algorithm",
+      "url": "https://docs.python.org/3/library/bisect.html",
+      "supports": "Checks bisect_left partition semantics and linear insertion cost after logarithmic search.",
+      "supports_zh": "核对bisect_left分区语义，以及搜索后数组插入仍可能线性的区别。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "cpython-bisect",
+      "title": "CPython 3.15 Lib/bisect.py",
+      "url": "https://raw.githubusercontent.com/python/cpython/3.15/Lib/bisect.py",
+      "supports": "Checks the half-open lower-bound update pattern; the proof and trace are independently explained here.",
+      "supports_zh": "核对半开下界更新方式；本课独立展开证明与轨迹。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "structured",
+      "title": "Structured model outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "supports": "Current output-structure constraints illustrate why shape validation and algorithm correctness are separate; no model is called.",
+      "supports_zh": "以当前输出结构约束说明格式验证与算法正确性不同；本课不调用模型。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "review_due_at": "2027-06-07"
+}

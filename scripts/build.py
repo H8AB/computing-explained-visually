@@ -11,12 +11,12 @@ import tempfile
 import textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
-DATE = "2026-12-07"
 SEASONS = json.loads((ROOT/"curriculum/seasons.json").read_text())
+DATE = SEASONS['released_at']
 ROADMAP = json.loads((ROOT/"curriculum/roadmap.json").read_text())
 REPO = "https://github.com/H8AB/computing-explained-visually"
 SITE = "https://h8ab.github.io/computing-explained-visually"
-LESSONS = sorted([json.loads(p.read_text()) for p in (ROOT/"content/lessons").glob("*.json")], key=lambda l:l["id"])
+LESSONS = sorted([json.loads(p.read_text()) for p in (ROOT/"content/lessons").glob("*.json")], key=lambda l:int(l["id"]))
 EXAMPLES = json.loads((ROOT/'examples/catalog.json').read_text())
 RADARS = {season['id']: json.loads((ROOT/season['current_context_path']).read_text())
           for season in SEASONS['seasons']}
@@ -141,6 +141,19 @@ def casebook_links(lang,pre):
     links=''.join(f'<a href="{pre}{lesson_path(l,lang)}">{e(l[lang]["title"])}</a>' for l in cases)
     return f'<section id="casebook" class="home-supplement"><h2>{title}</h2><p>{note}</p><nav class="story-paths">{links}</nav></section>'
 
+def deep_dive_links(lang,pre):
+    articles=[l for l in LESSONS if l.get('lesson_type')=='deep-dive']
+    if not articles:return ''
+    title='基础知识专题详解' if lang=='zh' else 'Explore the mechanisms in depth'
+    note=('沿原单元继续展开具体机制；以下是补充图解，72个基础单元的入口保持不变。' if lang=='zh' else 'These additional illustrated articles develop mechanisms within the original units. The 72 canonical entry points remain unchanged.')
+    groups=''
+    for season in SEASONS['seasons']:
+        items=[l for l in articles if l['id'] in season['lesson_ids']]
+        if not items:continue
+        links=''.join(f'<a href="{pre}{lesson_path(l,lang)}">{e(l[lang]["title"])}</a>' for l in items)
+        groups+=f'<h3>{season_name(season["id"],lang)} · {e(season["title_zh" if lang=="zh" else "title_en"])}</h3><nav class="story-paths">{links}</nav>'
+    return f'<section id="deep-dives" class="home-supplement"><h2>{title}</h2><p>{note}</p>{groups}</section>'
+
 def context_for(lesson_id=None,season_id=None):
     if lesson_id:
         lesson=next(l for l in LESSONS if l['id']==lesson_id)
@@ -168,6 +181,7 @@ def recent_context(lang,pre,lesson_id=None,season_id=None):
 
 def card_scope(lesson,lang):
     if lesson.get("lesson_type")=="case-study":return "综合案例" if lang=="zh" else "Case study"
+    if lesson.get("lesson_type")=="deep-dive":return "专题详解" if lang=="zh" else "Deep dive"
     return lesson["level"]
 
 def poster_cards(items,lang,pre,eager,heading="h3"):
@@ -227,13 +241,13 @@ def curriculum_page(lang):
             cells+=f'<td><code>{uid}</code>{item}</td>'
         rows+=f'<tr><th>{track["id"]}<br>{e(track["name_zh" if lang=="zh" else "name_en"])}</th>{cells}</tr>'
     core_count=sum(l.get('lesson_type','unit')=='unit' for l in LESSONS)
-    content=f'<main id="main" class="visual-home curriculum-page"><header class="gallery-intro"><p class="eyebrow">{core_count} / 72 · {"原规划单元已发布" if lang=="zh" else "original units published"}</p><h1>{title}</h1><p>{info}</p></header><div class="curriculum-table"><table><thead><tr><th>{"方向" if lang=="zh" else "Direction"}</th>'+''.join(f'<th>L{i} · {name}</th>' for i,name in enumerate(labels))+f'</tr></thead><tbody>{rows}</tbody></table></div>{casebook_links(lang,pre)}<p><a href="{REPO}/blob/main/curriculum/original-blueprint.json">{("完整原始规划" if lang=="zh" else "Full original blueprint")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与已确认要求" if lang=="zh" else "Original brief and accepted requirements")}</a></p></main>'
+    content=f'<main id="main" class="visual-home curriculum-page"><header class="gallery-intro"><p class="eyebrow">{core_count} / 72 · {"原规划单元已发布" if lang=="zh" else "original units published"}</p><h1>{title}</h1><p>{info}</p></header><div class="curriculum-table"><table><thead><tr><th>{"方向" if lang=="zh" else "Direction"}</th>'+''.join(f'<th>L{i} · {name}</th>' for i,name in enumerate(labels))+f'</tr></thead><tbody>{rows}</tbody></table></div>{casebook_links(lang,pre)}{deep_dive_links(lang,pre)}<p><a href="{REPO}/blob/main/curriculum/original-blueprint.json">{("完整原始规划" if lang=="zh" else "Full original blueprint")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与已确认要求" if lang=="zh" else "Original brief and accepted requirements")}</a></p></main>'
     return shell(lang,path,title,info,content,f'{other}/curriculum/index.html')
 
 def lesson_page(l,lang):
     t=T[lang];v=l[lang];path=lesson_path(l,lang);pre=root_prefix(path);other='zh' if lang=='en' else 'en'
     season=season_for(l); unit_id=l['track']+'-'+l['level']
-    scope_label=card_scope(l,lang) if l.get('lesson_type')=='case-study' else unit_id
+    scope_label=(card_scope(l,lang)+' · '+unit_id) if l.get('lesson_type') in ['case-study','deep-dive'] else unit_id
     verified=l.get('verified_at',max(src['checked'] for src in l['sources']))
     review=l.get('review_due_at', '2027-06-06' if season['id']>1 else '2027-06-02')
     original=supplement_page(l,lang)
@@ -242,9 +256,9 @@ def lesson_page(l,lang):
     body=re.sub(r'<div class="scenario">.*?</div>','',body,count=1,flags=re.S)
     body=re.sub(r'<figure id="visual".*?</figure>','',body,count=1,flags=re.S)
     body=re.sub(r'<nav class="page-nav".*?</nav>','',body,count=1,flags=re.S)
-    if l.get('lesson_type')=='case-study':
+    if l.get('lesson_type') in ['case-study','deep-dive']:
         related=[next(x for x in LESSONS if x.get('lesson_type','unit')=='unit' and x['track']+'-'+x['level']==uid) for uid in l['related_unit_ids']]
-        label='本篇综合运用的基础知识' if lang=='zh' else 'Foundations applied in this case'
+        label=('本篇展开的基础知识' if lang=='zh' else 'Foundations developed in this article') if l.get('lesson_type')=='deep-dive' else ('本篇综合运用的基础知识' if lang=='zh' else 'Foundations applied in this case')
         links=' · '.join(f'<a href="{pre}{lesson_path(x,lang)}">{e(x[lang]["title"])}</a>' for x in related)
         body=f'<p><b>{label}：</b>{links}</p>'+body
     if l.get('depth_review_id'):
@@ -323,7 +337,7 @@ def build(out):
     write(out,'.nojekyll','')
     write(out,'robots.txt','User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n')
     urls=['en/index.html','zh/index.html']+[f'{lang}/seasons/{season["id"]:02d}/index.html' for lang in ['en','zh'] for season in SEASONS['seasons']]+[f'{lang}/curriculum/index.html' for lang in ['en','zh']]+[lesson_path(l,lang) for l in LESSONS for lang in ['en','zh']]
-    write(out,'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{p}</loc><lastmod>2026-12-07</lastmod></url>' for p in urls)+'</urlset>')
+    write(out,'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{p}</loc><lastmod>{DATE}</lastmod></url>' for p in urls)+'</urlset>')
 
 def fingerprints(path):
     return {str(p.relative_to(path)):hashlib.sha256(p.read_bytes()).hexdigest() for p in path.rglob('*') if p.is_file()}

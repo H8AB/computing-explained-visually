@@ -102,3 +102,16 @@ fundamental topic. No exercises are introduced.
 原规划明确允许单元拆成多篇图解；第六期补齐72个单元，第七期依原有四条案例
 综合运用。综合案例标记为`case-study`，保留所复用的原单元与前置课程链接；
 课程地图仍按72个基础单元统计，不能把文章总数当作基础知识覆盖数。
+
+
+## Additional topic articles / 单元内的专题详解
+
+From Season 08, `deep-dive` articles expand mechanisms inside existing original
+units. `curriculum/deep-dives.json` records primary and related unit IDs and their
+canonical prerequisites. These articles are listed separately on the course map;
+the canonical map remains 72 units. Keep the original limit of 1–3 primary
+articles per unit across core lessons, case studies and deep dives.
+
+第八期起用`deep-dive`专题展开原单元内部机制，保留原单元、相关单元和基础课
+前置链接。课程地图分开列出专题，仍按72个基础单元统计；基础课、综合案例和
+专题合计，每个主归属单元仍遵守原规划的1–3篇范围。

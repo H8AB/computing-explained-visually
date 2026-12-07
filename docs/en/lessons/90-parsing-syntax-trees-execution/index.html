@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Follow characters into tokens and two trees whose grouping produces 14 or 20."><meta name="color-scheme" content="light"><title>Parsing, syntax trees and execution · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.8.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/90-parsing-syntax-trees-execution/index.html"><meta property="og:title" content="Parsing, syntax trees and execution"><meta property="og:description" content="Follow characters into tokens and two trees whose grouping produces 14 or 20."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/90.png"><script defer src="../../../assets/site.js?v=0.8.0"></script></head><body data-lang="en" data-lesson="90"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/90-parsing-syntax-trees-execution/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/90-parsing-syntax-trees-execution/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 08 / 90 · Deep dive · T02-L2 · <a href="../../../posters/en/90.png?v=0.8.0" data-open-poster>Enlarge</a></p><h1>Parsing, syntax trees and execution</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/11-how-code-runs/index.html">11 · How programs execute</a> · <a href="../../../en/lessons/38-a-small-rule-world/index.html">38 · Finite-state machines</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/90.png?v=0.8.0" data-open-poster><img src="../../../posters/en/90.png?v=0.8.0" alt="Multiplication binds within a term; parentheses can make the addition subtree execute first, yielding 20. The JSON permission illustration is separate from the arithmetic grammar." width="1024" height="1536" fetchpriority="high"></a><figcaption>Multiplication binds within a term; parentheses can make the addition subtree execute first, yielding 20. The JSON permission illustration is separate from the arithmetic grammar.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/90.png?v=0.8.0" download="90-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-07 · Next review 2027-06-07</p><p>An AI helper emits an expression or structured request. The parser can establish its shape, while execution rules and permission remain separate checks.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/11-how-code-runs/index.html">How programs execute</a> · <a href="../../../en/lessons/38-a-small-rule-world/index.html">Finite-state machines</a></p><section class="reading-section" id="section-0"><h2>The input is characters before it becomes structure</h2><p>A machine does not obtain an arithmetic tree merely by recognizing that a line looks mathematical. Our deliberately restricted language accepts nonnegative integers written with ASCII digits, the operators + and *, parentheses and whitespace. It has no variable names, function calls, assignments, division or unary minus. The original input is 2 + 3 * 4. Keeping the language boundary explicit makes it possible to explain every stage without pretending to describe all of Python.</p><p>The lexer groups consecutive digits into INT tokens, recognizes punctuation and skips whitespace. This yields INT(2), +, INT(3), *, INT(4), EOF. EOF marks the end, rather than a number in the expression. An unsupported @ in 2 @ 3 fails during tokenization. Lexical analysis identifies tokens; it has not yet decided which arithmetic operation is the parent of which. Source encoding and character decoding precede this stage in a complete real-language toolchain.</p></section><section class="reading-section" id="section-1"><h2>A grammar assigns precedence through its structure</h2><p>The toy grammar is expr = term (&#x27;+&#x27; term)*, term = atom (&#x27;*&#x27; atom)*, and atom = INT or a parenthesized expr. Because an expr obtains complete terms, multiplication groups more tightly than addition. The parser constructs Add(Int(2), Mul(Int(3), Int(4))). The root is addition; its right child is multiplication. An abstract syntax tree records this meaningful structure without preserving every source-space or redundant parenthesis as a separate node.</p><p>Parentheses deliberately change the grouping. For (2 + 3) * 4 the root becomes multiplication with Add(Int(2), Int(3)) on the left and Int(4) on the right. Repeated operators in these rules are built through an iterative accumulation, giving the defined left grouping within a level. A different language could specify different rules. Python’s current full grammar is substantially richer; the sample hand-written recursive-descent parser is not CPython’s parser or a claim about its implementation.</p></section><section class="reading-section" id="section-2"><h2>The interpreter follows the tree, not a convenient visual scan</h2><p>To evaluate the first tree, the interpreter computes its child values. The multiplication subtree gives 3 * 4 = 12, then the addition gives 2 + 12 = 14. For the parenthesized tree, 2 + 3 = 5 is computed before 5 * 4 = 20. The same visible numbers and operator symbols can therefore produce different results because their structure changed. A tree node is a description; traversing it under evaluation rules performs the calculation.</p><p>An interpreter can execute the tree directly, while a compiler may transform it into an intermediate form, bytecode or machine code that a runtime later executes. Parsing, compiling and running are distinct activities, although real systems combine stages. Python’s ast documentation explicitly describes trees and compilation into code objects; it does not say every successfully parsed tree is already executable or semantically correct. Name resolution, type rules, contextual restrictions and runtime conditions can still matter in a richer language.</p></section><section class="reading-section" id="section-3"><h2>Reject malformed input and unfinished parses at the correct boundary</h2><p>In 2 + * 3, lexical analysis can recognize each symbol, but the parser cannot find an atom where one is required after +. In 2 3, the first integer is a valid expression prefix, yet another token remains. The top-level parser must consume EOF to reject that unfinished interpretation. It is not enough to report success after recognizing some valid beginning. Likewise, a missing closing parenthesis must be diagnosed rather than silently guessed.</p><p>The teaching tokenizer limits source length to 256 characters, and the parser supports only the stated grammar. These bounds reduce the scope of work but do not establish a general-purpose sandbox. Real parsers must consider nesting, numeric sizes, memory, diagnostics and adversarial input. ASTs supplied externally would need their own validation. Do not replace this small interpreter with eval or exec on untrusted model text: those functions accept a much broader execution capability than this arithmetic contract.</p></section><section class="reading-section" id="section-4"><h2>Valid structure and permitted action answer different questions</h2><p>A separate illustrative request is {&quot;action&quot;:&quot;read&quot;,&quot;path&quot;:&quot;private.txt&quot;}. It is valid JSON, but it is not part of the arithmetic language. A schema can check expected fields and shapes; the application must still decide whether the actor may read that resource. An unauthorized caller is denied by an external policy. A file name in a valid structure is neither a permission grant nor evidence that the file exists or that reading it would be appropriate.</p><p>Current structured-output documentation distinguishes completed schema-conforming output from refusals, incomplete responses and API failures, and still requires application business checks. This is the contemporary AI connection inside the diagram: format helps route a proposal into explicit checks instead of directly into an effect. The local arithmetic implementation and six shared maintainer tests were executed; the JSON illustration opened no file and invoked no model or tool. Successful parsing proves a language property within scope, not a correct business decision.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Tokenize</h3><p>Group the ASCII digits and punctuation in 2+3*4; add EOF.</p></div><div class="worked-step"><h3>Build structure</h3><p>Create addition at the root with a multiplication subtree on its right.</p></div><div class="worked-step"><h3>Evaluate</h3><p>Compute 3×4=12, then 2+12=14; parentheses instead produce (2+3)×4=20.</p></div><div class="worked-step"><h3>Reject complete-input errors</h3><p>Reject @ lexically, a missing atom syntactically and an unconsumed trailing integer.</p></div><div class="worked-step"><h3>Keep authority outside parsing</h3><p>A valid JSON read request from an unauthorized actor is denied without opening the file.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>All recognized tokens form a valid program.</h3><p>Their order and grouping must satisfy grammar, and no trailing input may remain.</p></div><div class="distinction"><h3>Schema-conforming AI output may execute any requested action.</h3><p>The application must validate business rules and resource permissions.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Parsers make format boundaries explicit</h2><p>Compiler, interpreter, validator and runtime evidence describe different stages.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Structured output is a proposal into checks</h2><p>Refusals, incomplete results, errors, semantic mistakes and unauthorized requests still need handling.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Separate lexing, parsing and execution.</li><li>Require complete-input consumption and explicit resource bounds.</li><li>Treat valid structure and permitted action as different properties.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Token</dt><dd>A lexical unit such as an integer or operator.</dd></div><div><dt>AST</dt><dd>A tree representing meaningful source structure.</dd></div><div><dt>Precedence</dt><dd>Rules determining which operations group more tightly.</dd></div><div><dt>EOF</dt><dd>A marker that the input has ended.</dd></div><div><dt>Interpreter</dt><dd>A component that evaluates a representation under execution rules.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://docs.python.org/3/reference/lexical_analysis.html">Python — Lexical analysis</a><p>Source characters become tokens before parser structure; Python has a richer lexical contract than the toy language.</p><span>Source checked 2026-12-07</span></li><li><a href="https://docs.python.org/3/reference/grammar.html">Python — Full grammar specification</a><p>A current real-language grammar for comparison; the toy parser is not CPython&#x27;s implementation.</p><span>Source checked 2026-12-07</span></li><li><a href="https://docs.python.org/3/library/ast.html">Python — ast</a><p>AST representation, parsing versus compiling and additional validity/resource limits.</p><span>Source checked 2026-12-07</span></li><li><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI API — Structured model outputs</a><p>Schema-adherent completed output still needs business checks and refusal/incomplete/error handling; not authorization.</p><span>Source checked 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>A complete restricted arithmetic interpreter, recursion/scope trace, semantic reservation check and separate-chaining hash table. Rust ownership is explained separately; this Python implementation does not compile Rust.</p><pre><code>recursive answer: 3 shared trail: [2, 1, 0] global offset: 10
+source: 2 + 3 * 4 tokens: [(&#x27;INT&#x27;, 2), (&#x27;+&#x27;, &#x27;+&#x27;), (&#x27;INT&#x27;, 3), (&#x27;*&#x27;, &#x27;*&#x27;), (&#x27;INT&#x27;, 4), (&#x27;EOF&#x27;, None)]
+AST: (&#x27;Add&#x27;, (&#x27;Int&#x27;, 2), (&#x27;Mul&#x27;, (&#x27;Int&#x27;, 3), (&#x27;Int&#x27;, 4))) result: 14
+source: (2 + 3) * 4 tokens: [(&#x27;(&#x27;, &#x27;(&#x27;), (&#x27;INT&#x27;, 2), (&#x27;+&#x27;, &#x27;+&#x27;), (&#x27;INT&#x27;, 3), (&#x27;)&#x27;, &#x27;)&#x27;), (&#x27;*&#x27;, &#x27;*&#x27;), (&#x27;INT&#x27;, 4), (&#x27;EOF&#x27;, None)]
+AST: (&#x27;Mul&#x27;, (&#x27;Add&#x27;, (&#x27;Int&#x27;, 2), (&#x27;Int&#x27;, 3)), (&#x27;Int&#x27;, 4)) result: 20
+rejected: 2 + * 3
+rejected: 2 @ 3
+rejected: 2 3
+typed but wrong reservation: -1
+checked reservation: rejected
+four buckets: [[], [(&#x27;ad&#x27;, 10), (&#x27;bc&#x27;, 20), (&#x27;a&#x27;, 30)], [], []]
+find bc: (True, 20, [&#x27;ad&#x27;, &#x27;bc&#x27;])
+find da: (False, None, [&#x27;ad&#x27;, &#x27;bc&#x27;, &#x27;a&#x27;])
+eight buckets: [[], [(&#x27;a&#x27;, 30)], [(&#x27;b&#x27;, 40)], [], [], [(&#x27;ad&#x27;, 10), (&#x27;bc&#x27;, 20)], [], []]
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Scope, a restricted arithmetic interpreter and a separate-chaining toy table.&quot;&quot;&quot;
+offset = 10
+
+
+def sum_down(n, trail):
+    offset = n
+    trail.append(offset)
+    if n == 0:
+        return 0
+    return offset + sum_down(n-1, trail)
+
+
+def checked_sum_down(n):
+    if not isinstance(n, int) or isinstance(n, bool) or not 0 &lt;= n &lt;= 50:
+        raise ValueError(&#x27;This bounded demonstration accepts integer n from 0 to 50&#x27;)
+    trail = []
+    return sum_down(n, trail), trail
+
+
+def tokenize(source):
+    if len(source) &gt; 256:
+        raise ValueError(&#x27;The demonstration accepts at most 256 source characters&#x27;)
+    result = []
+    i = 0
+    while i &lt; len(source):
+        char = source[i]
+        if char.isspace():
+            i += 1; continue
+        if &#x27;0&#x27; &lt;= char &lt;= &#x27;9&#x27;:
+            end = i+1
+            while end &lt; len(source) and &#x27;0&#x27; &lt;= source[end] &lt;= &#x27;9&#x27;:
+                end += 1
+            result.append((&#x27;INT&#x27;, int(source[i:end]))); i = end
+        elif char in &#x27;+*()&#x27;:
+            result.append((char, char)); i += 1
+        else:
+            raise SyntaxError(f&#x27;Unsupported character: {char}&#x27;)
+    return result + [(&#x27;EOF&#x27;, None)]
+
+
+class Parser:
+    def __init__(self, tokens):
+        self.tokens, self.position = tokens, 0
+
+    def take(self, kind):
+        token = self.tokens[self.position]
+        if token[0] != kind:
+            raise SyntaxError(f&#x27;Expected {kind}, found {token[0]}&#x27;)
+        self.position += 1
+        return token[1]
+
+    def atom(self):
+        if self.tokens[self.position][0] == &#x27;INT&#x27;:
+            return (&#x27;Int&#x27;, self.take(&#x27;INT&#x27;))
+        self.take(&#x27;(&#x27;)
+        value = self.expr()
+        self.take(&#x27;)&#x27;)
+        return value
+
+    def term(self):
+        value = self.atom()
+        while self.tokens[self.position][0] == &#x27;*&#x27;:
+            self.take(&#x27;*&#x27;); value = (&#x27;Mul&#x27;, value, self.atom())
+        return value
+
+    def expr(self):
+        value = self.term()
+        while self.tokens[self.position][0] == &#x27;+&#x27;:
+            self.take(&#x27;+&#x27;); value = (&#x27;Add&#x27;, value, self.term())
+        return value
+
+    def parse(self):
+        tree = self.expr()
+        self.take(&#x27;EOF&#x27;)
+        return tree
+
+
+def evaluate(tree):
+    if tree[0] == &#x27;Int&#x27;:
+        return tree[1]
+    left, right = evaluate(tree[1]), evaluate(tree[2])
+    if tree[0] == &#x27;Add&#x27;: return left+right
+    if tree[0] == &#x27;Mul&#x27;: return left*right
+    raise ValueError(&#x27;Unknown tree node&#x27;)
+
+
+class ToyHashTable:
+    &quot;&quot;&quot;ASCII sum hash and chaining. This is not Python dict&#x27;s implementation.&quot;&quot;&quot;
+    def __init__(self, capacity=4):
+        self.buckets = [[] for _ in range(capacity)]
+        self.size = 0
+
+    @staticmethod
+    def full_hash(key):
+        if not isinstance(key, str) or not key.isascii():
+            raise ValueError(&#x27;Toy keys must be ASCII strings&#x27;)
+        return sum(ord(char) for char in key)
+
+    def find(self, key):
+        chain = self.buckets[self.full_hash(key) % len(self.buckets)]
+        compared = []
+        for stored_key, value in chain:
+            compared.append(stored_key)
+            if stored_key == key:
+                return True, value, compared
+        return False, None, compared
+
+    def put(self, key, value):
+        bucket = self.full_hash(key) % len(self.buckets)
+        for i, (stored_key, _) in enumerate(self.buckets[bucket]):
+            if stored_key == key:
+                self.buckets[bucket][i] = (key, value)
+                return
+        if (self.size+1)/len(self.buckets) &gt; 0.75:
+            previous = [pair for chain in self.buckets for pair in chain]
+            self.buckets = [[] for _ in range(2*len(self.buckets))]
+            for old_key, old_value in previous:
+                self.buckets[self.full_hash(old_key) % len(self.buckets)].append((old_key, old_value))
+        self.buckets[self.full_hash(key) % len(self.buckets)].append((key, value))
+        self.size += 1
+
+
+def reserve_typed_but_wrong(stock: int, quantity: int) -&gt; int:
+    return stock-quantity
+
+
+def reserve_checked(stock, quantity):
+    if any(not isinstance(x, int) or isinstance(x, bool) for x in (stock, quantity)):
+        raise ValueError(&#x27;Stock and quantity must be integers&#x27;)
+    if stock &lt; 0 or quantity &lt;= 0 or quantity &gt; stock:
+        raise ValueError(&#x27;Invalid reservation&#x27;)
+    return stock-quantity
+
+
+def main():
+    answer, trail = checked_sum_down(2)
+    print(&#x27;recursive answer:&#x27;, answer, &#x27;shared trail:&#x27;, trail, &#x27;global offset:&#x27;, offset)
+    for source in [&#x27;2 + 3 * 4&#x27;, &#x27;(2 + 3) * 4&#x27;]:
+        tokens = tokenize(source); tree = Parser(tokens).parse()
+        print(&#x27;source:&#x27;, source, &#x27;tokens:&#x27;, tokens)
+        print(&#x27;AST:&#x27;, tree, &#x27;result:&#x27;, evaluate(tree))
+    for source in [&#x27;2 + * 3&#x27;, &#x27;2 @ 3&#x27;, &#x27;2 3&#x27;]:
+        try:
+            Parser(tokenize(source)).parse()
+        except SyntaxError:
+            print(&#x27;rejected:&#x27;, source)
+    print(&#x27;typed but wrong reservation:&#x27;, reserve_typed_but_wrong(1, 2))
+    try:
+        reserve_checked(1, 2)
+    except ValueError:
+        print(&#x27;checked reservation: rejected&#x27;)
+    table = ToyHashTable()
+    for key, value in [(&#x27;ad&#x27;,10),(&#x27;bc&#x27;,20),(&#x27;a&#x27;,30)]: table.put(key, value)
+    print(&#x27;four buckets:&#x27;, table.buckets)
+    print(&#x27;find bc:&#x27;, table.find(&#x27;bc&#x27;))
+    print(&#x27;find da:&#x27;, table.find(&#x27;da&#x27;))
+    table.put(&#x27;b&#x27;,40)
+    print(&#x27;eight buckets:&#x27;, table.buckets)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/program-structures">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-07 · Language structure and AI tool requests</p><h3>Constrained output still enters application checks</h3><p>The checked reference scopes schema adherence to completed non-refusal output and preserves handling of refusals, incomplete results, errors and unexpressed business rules.</p><p><b>Course interpretation：</b>Separate lexing, parsing and interpretation from the authorization of an AI-proposed action. A valid JSON request does not grant file access.</p><p class="metadata">No first publication date is stated here; December 7 is observation/verification. This provider reference does not implement the toy grammar. The file request is illustrative: no private file, model or tool was accessed.</p><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI API · moving structured-output documentation</a><p class="metadata"><a href="../../../en/lessons/90-parsing-syntax-trees-execution/index.html">90</a> · Source checked 2026-12-07 · Next review 2027-01-07</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/89-function-calls-recursion-stack/index.html"><span>Previous lesson</span><strong>Function calls, recursion and the call stack</strong></a><a href="../../../en/lessons/91-types-interfaces-memory-ownership/index.html"><span>Next lesson</span><strong>Types, interfaces and memory ownership</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/90.png?v=0.8.0" alt="Multiplication binds within a term; parentheses can make the addition subtree execute first, yielding 20. The JSON permission illustration is separate from the arithmetic grammar."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.8.0 · 2026-12-07</span></footer></body></html>

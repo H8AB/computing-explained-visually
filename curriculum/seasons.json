@@ -1,5 +1,5 @@
 {
-  "release_version": "0.7.0",
+  "release_version": "0.8.0",
   "released_at": "2026-12-07",
   "seasons": [
     {
@@ -155,6 +155,29 @@
       "released_at": "2026-12-07",
       "current_context_path": "radar/2026-12-07-season7.json",
       "rationale_zh": "遵循原规划四条贯穿案例。72个原始单元保持不变；每篇综合案例明确复用既有单元，完整追踪状态、失败与取舍。没有练习或测验。"
+    },
+    {
+      "id": 8,
+      "kind": "deep-dive",
+      "title_zh": "编程、算法与计算机运行机制",
+      "title_en": "Programming, algorithms and computer mechanisms",
+      "lesson_ids": [
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96"
+      ],
+      "released_at": "2026-12-07",
+      "current_context_path": "radar/2026-12-07-season8.json",
+      "rationale_zh": "按原规划允许的单元多篇图解继续展开。保留72个基础单元与原URL，专题明确链接基础课，追踪具体机制、条件、失败和当前AI应用。"
     }
   ],
   "season2_units": [
@@ -1396,6 +1419,152 @@
       "slug": "knowledge-assistant-tools-release",
       "zh": "知识助手的工具权限与发布",
       "en": "Knowledge assistant tool permissions and release"
+    }
+  ],
+  "season8_deep_dives": [
+    {
+      "id": "85",
+      "unit_id": "T01-L1",
+      "related_unit_ids": [
+        "T01-L1",
+        "T02-L1"
+      ],
+      "season": 8,
+      "slug": "unicode-utf8-text",
+      "title_en": "Unicode and UTF-8 text encoding",
+      "title_zh": "Unicode与UTF-8文字编码"
+    },
+    {
+      "id": "86",
+      "unit_id": "T01-L1",
+      "related_unit_ids": [
+        "T01-L1",
+        "T02-L1"
+      ],
+      "season": 8,
+      "slug": "integer-overflow-floating-point",
+      "title_en": "Integer overflow and floating-point error",
+      "title_zh": "整数溢出与浮点数误差"
+    },
+    {
+      "id": "87",
+      "unit_id": "T01-L2",
+      "related_unit_ids": [
+        "T01-L2",
+        "T03-L2"
+      ],
+      "season": 8,
+      "slug": "loop-invariants-binary-search",
+      "title_en": "Loop invariants and binary-search correctness",
+      "title_zh": "循环不变量与二分查找正确性"
+    },
+    {
+      "id": "88",
+      "unit_id": "T01-L3",
+      "related_unit_ids": [
+        "T01-L3",
+        "T06-L1"
+      ],
+      "season": 8,
+      "slug": "finite-state-protocol-validation",
+      "title_en": "Finite-state machines and protocol validation",
+      "title_zh": "有限状态机与协议顺序检查"
+    },
+    {
+      "id": "89",
+      "unit_id": "T02-L2",
+      "related_unit_ids": [
+        "T02-L2",
+        "T05-L1"
+      ],
+      "season": 8,
+      "slug": "function-calls-recursion-stack",
+      "title_en": "Function calls, recursion and the call stack",
+      "title_zh": "函数调用、递归与调用栈"
+    },
+    {
+      "id": "90",
+      "unit_id": "T02-L2",
+      "related_unit_ids": [
+        "T02-L2",
+        "T01-L3"
+      ],
+      "season": 8,
+      "slug": "parsing-syntax-trees-execution",
+      "title_en": "Parsing, syntax trees and execution",
+      "title_zh": "代码解析、语法树与执行"
+    },
+    {
+      "id": "91",
+      "unit_id": "T02-L4",
+      "related_unit_ids": [
+        "T02-L4",
+        "T05-L1"
+      ],
+      "season": 8,
+      "slug": "types-interfaces-memory-ownership",
+      "title_en": "Types, interfaces and memory ownership",
+      "title_zh": "类型、接口与内存所有权"
+    },
+    {
+      "id": "92",
+      "unit_id": "T03-L1",
+      "related_unit_ids": [
+        "T03-L1",
+        "T02-L2"
+      ],
+      "season": 8,
+      "slug": "hash-tables-collisions-resizing",
+      "title_en": "Hash tables, collisions and resizing",
+      "title_zh": "哈希表、冲突与扩容"
+    },
+    {
+      "id": "93",
+      "unit_id": "T03-L2",
+      "related_unit_ids": [
+        "T03-L2",
+        "T03-L1"
+      ],
+      "season": 8,
+      "slug": "sorting-stability-search",
+      "title_en": "Sorting, stability and search",
+      "title_zh": "排序、稳定性与查找"
+    },
+    {
+      "id": "94",
+      "unit_id": "T03-L4",
+      "related_unit_ids": [
+        "T03-L4",
+        "T02-L2"
+      ],
+      "season": 8,
+      "slug": "dynamic-programming-edit-distance",
+      "title_en": "Dynamic programming and text edit distance",
+      "title_zh": "动态规划与文本编辑距离"
+    },
+    {
+      "id": "95",
+      "unit_id": "T04-L2",
+      "related_unit_ids": [
+        "T04-L2",
+        "T04-L4"
+      ],
+      "season": 8,
+      "slug": "cpu-caches-memory-locality",
+      "title_en": "CPU caches and memory locality",
+      "title_zh": "CPU缓存与内存访问局部性"
+    },
+    {
+      "id": "96",
+      "unit_id": "T05-L2",
+      "related_unit_ids": [
+        "T05-L2",
+        "T04-L2"
+      ],
+      "season": 8,
+      "slug": "virtual-memory-page-faults",
+      "title_en": "Virtual memory, address translation and page faults",
+      "title_zh": "虚拟内存、地址转换与缺页"
     }
   ]
 }

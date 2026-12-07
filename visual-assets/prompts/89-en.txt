@@ -1,0 +1,18 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary teaching infographic, matching a friendly illustrated computing course: white background, navy direct title, teal causal arrows, warm orange shared objects, red failure boundaries. A small program, actual call/return trace, separate scope frames and a shared object graph dominate. Readable 4–5 panels with breathing room; concise in-diagram labels, not a prose wall. Code must be flat monospace with exact indentation, not handwriting or skewed paper. No exercises, fake terminal, vendor logo or invented benchmark. All visible prose English. Title "Function calls, recursion and the call stack". Subtitle "New local bindings can still point to one shared object."
+Panel 1: friendly developer and AI coding helper inspect this exact Python code card, maintaining every indentation:
+offset = 10
+def sum_down(n, trail):
+    offset = n
+    trail.append(offset)
+    if n == 0:
+        return 0
+    return offset + sum_down(n - 1, trail)
+
+trail = []
+answer = sum_down(2, trail)
+Label valid domain "Here n is a nonnegative integer; input is 2."
+Panel 2: two clearly separated paths. "Calls descend": sum_down(2) → sum_down(1) → sum_down(0). A snapshot labelled "Three active function calls; most recent on top" shows TOP n=0, local offset=0; MIDDLE n=1, offset=1, pending 1 + child result; BOTTOM n=2, offset=2, pending 2 + child result. The paused callers do not disappear.
+Panel 3: distinct "Returns unwind" arrow path sum_down(0) returns 0 → sum_down(1) returns 1+0=1 → sum_down(2) returns 2+1=3. Final "answer = 3". Do NOT label 2/1/0 as return values.
+Panel 4: each call's trail binding points to the SAME orange list object. Mutation history [2] → [2,1] → [2,1,0]. Final shared trail [2,1,0]. Separate module namespace "global offset = 10 (unchanged)" outside call stack. Each local offset shadows the global name; no arrow overwrites global10. Caption "append mutates the shared list; assigning a new local list would rebind only that local name". Different frames are not separate processes or private copies of objects.
+Panel 5: AI tool workflow INSIDE a concrete state boundary: developer/AI helper invokes tool functions whose local bindings point to shared app state; protect request/user boundaries and mutations. "Local runtime context is not automatically model-visible text". "A traceback identifies call history, not proof of root cause." Small limits: base case + progress needed; n<0 does not reach this base case; real recursion depth/resources are finite; exceptions unwind frames without undoing earlier list mutations. No claim the agent or external SDK ran.
+Footer "Trace names, object identity and pending work separately."

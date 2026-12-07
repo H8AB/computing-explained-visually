@@ -1,0 +1,14 @@
+Use case scientific-educational. Original computing-course core poster exactly1024×1536 opaquecream, navy typography, teal allowed transitions, coral ERROR, amber limits. Professional friendly illustrations, readable state nodes/table/trace. No dense prose, logos, exercises or separate news card. Direct large title.
+Toy input alphabet exactly HELLO AUTH DATA FIN CLOSE.6states START CONNECTED READY FINISHED CLOSED ERROR. START initial; only CLOSED accepting(doublecircle). Normal chain START--HELLO→CONNECTED--AUTH→READY--FIN→FINISHED--CLOSE→CLOSED. READY has DATA selfloop. Do not accidentally put DATA loop on CONNECTED or FINISHED. Every unlisted event/state pair→ERROR;ERROR+any→ERROR;CLOSED+any→ERROR. Show a clear red ERROR sink and default rule, not unspecified transitions. AUTH is externally authenticated trusted event, not password validation by matching a string.
+Compact complete transition table6rows×5events; can abbreviate ERROR as E with clearlegend E=ERROR. Columns HELLO|AUTH|DATA|FIN|CLOSE.
+START:CONNECTED,E,E,E,E
+CONNECTED:E,READY,E,E,E
+READY:E,E,READY,FINISHED,E
+FINISHED:E,E,E,E,CLOSED
+CLOSED:E,E,E,E,E
+ERROR:E,E,E,E,E
+All30cells must match, even if ERROR arrows are represented bydefault rule.
+Accepted complete trace HELLO AUTH DATA DATA FIN CLOSE; states START→CONNECTED→READY→READY→READY→FINISHED→CLOSED. Show event labels over corresponding arrows;6events7states. ZeroDATA HELLO AUTH FIN CLOSE alsoaccepted. Rejected trace HELLO DATA AUTH FIN CLOSE;statesSTART→CONNECTED→ERROR→ERROR→ERROR→ERROR. LaterAUTHcannotrepair. Completed valid wordplusDATArejectedbecauseCLOSED+DATA→ERROR. A legal prefix HELLO AUTH is incomplete, not accepted.
+Integrated AI workflow: AI proposes{event:"DATA"}→enum/schema check passes→state checker CONNECTED rejects→noeffect. Separate lock authorization/payload checks, not inferredfromeventnames. Schema-valid doesnotmeans allowed now.
+Footer toysequentialorderchecker;notTCP/TLS/authentication/networkimplementation. Framing, payload safety, deduplication, timeout/liveness require separate design. No model call or production guarantee.
+中文版。主标题“有限状态机与协议顺序检查”，副标题“事件名合法，也可能在当前状态被拒绝”。状态和事件名保留上述英文代码；解释用自然中文。表名“完整转移表”，图例“E=ERROR（错误态）”。重点“只有完整输入结束于CLOSED才接受”“未列转移一律进ERROR”“进入ERROR后不能补救”“AUTH代表外部已验证事件，不是认出文字就完成认证”。两条轨迹标“接受：允许零次或多次DATA”“拒绝：后来的AUTH不能修复”。AI通路“AI候选DATA→结构检查通过→CONNECTED中顺序非法→拒绝，不产生效果”。权限锁旁“权限与正文另查”。页脚“顺序教学模型；未实现TCP/TLS、认证或网络；分帧、去重、超时与最终进展另行设计”。

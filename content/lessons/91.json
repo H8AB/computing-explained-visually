@@ -1,0 +1,342 @@
+{
+  "unit_id": "T02-L4",
+  "track": "T02",
+  "level": "L4",
+  "original_title_zh": "怎样让复杂程序更容易推理",
+  "original_title_en": "Making complex programs easier to reason about",
+  "id": "91",
+  "slug": "types-interfaces-memory-ownership",
+  "prerequisites": [
+    "28",
+    "50"
+  ],
+  "related_unit_ids": [
+    "T02-L4",
+    "T05-L1"
+  ],
+  "lesson_type": "deep-dive",
+  "season": 8,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "poster_revision": "0.8.0",
+  "current_context_ids": [
+    "s8-types-and-ownership"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python — typing",
+      "url": "https://docs.python.org/3/library/typing.html",
+      "supports": "Type annotations are not runtime enforcement; tooling and runtime checks have distinct roles.",
+      "supports_zh": "核对类型注解不在运行时自动强制检查，以及工具分析和运行校验的不同作用。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "The Rust Programming Language — Ownership",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "supports": "Ownership and move versus copy/clone, within the language's stated model.",
+      "supports_zh": "核对所有权以及移动、Copy与clone的区别，保留语言模型的适用范围。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "The Rust Programming Language — References and borrowing",
+      "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+      "supports": "Borrow modes, conflicting access and reference last-use boundaries; snippets were not compiled here.",
+      "supports_zh": "核对借用模式、冲突访问与引用最后使用边界；本环境未编译这些片段。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "OpenAI API — Structured model outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "supports": "Format/schema guarantees leave business validation, refusal and incomplete/error handling to the application.",
+      "supports_zh": "核对格式与schema范围之外仍需业务校验、拒绝、不完整和错误处理。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "Rust standard library — String representation",
+      "url": "https://doc.rust-lang.org/std/string/struct.String.html#representation",
+      "supports": "String value versus its separately heap-allocated byte buffer; ownership/access diagram does not claim physical pointer or exact storage layout.",
+      "supports_zh": "核对String值与其独立堆分配字节缓冲区的区别；持有与访问示意不声称物理指针或精确存储布局。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Types, interfaces and memory ownership",
+    "dek": "Compare a type-correct business error with move and borrow checks over one String.",
+    "scenario": "An AI helper generates a typed inventory function and Rust snippets. Each check must be matched to the property it actually establishes.",
+    "sections": [
+      {
+        "heading": "A type states part of a contract, not the whole task",
+        "paragraphs": [
+          "Types describe permitted values and operations at a chosen level of abstraction. A signature such as reserve(stock: int, quantity: int) -> int tells a checker how arguments and results are intended to relate by type. It does not, by itself, say quantity must be positive, stock must remain nonnegative, or a caller is authorized to reserve an item. An interface also needs preconditions, effects, error behavior and ownership expectations so another component can use it correctly.",
+          "The deliberately wrong implementation simply returns stock - quantity. With stock 1 and quantity 2 it produces -1: still an integer, but an invalid remaining inventory under this business rule. The local sample demonstrates that result, then explicitly rejects the same input in a checked version. Stronger types, refinements or proofs can encode more properties when deliberately designed; the lesson is about the actual guarantee supplied by this signature, not a claim that type systems can never express business constraints."
+        ]
+      },
+      {
+        "heading": "Static analysis and runtime validation meet different inputs",
+        "paragraphs": [
+          "Python’s current documentation states that function and variable annotations are not automatically enforced by its runtime. A type checker or IDE may inspect them, but merely writing int does not stop a caller from supplying an unexpected value. Runtime validation is needed at untrusted boundaries. The checked sample rejects booleans and non-integers, requires nonnegative stock, and requires 0 < quantity <= stock before returning a new count. A valid stock 2, quantity 1 gives remaining stock 1.",
+          "Rejecting booleans is a deliberate policy because Python’s bool is related to int; a generic isinstance check alone can admit True. Even correct validation does not reserve anything atomically across concurrent clients. This bounded function computes a number and raises on invalid input; it is not the transaction protocol from a real inventory service. A typed error/result interface can make failure handling explicit, while business permission, shared-state synchronization and durable effects remain additional obligations."
+        ]
+      },
+      {
+        "heading": "Ownership separates moving a value from copying it",
+        "paragraphs": [
+          "Rust provides a contrasting way to reason about memory. In let a = String::from(\"cat\"); let b = a;, ownership of the String moves to b. The diagram retains the same heap character buffer and crosses out a as an owner: b takes ownership of the String without cloning its character data. A String value and the separately allocated buffer it manages are distinct. The arrows show ownership and access relationships, not exact memory placement or physical pointer layout. Using a afterward is rejected for this non-Copy value. Some types implement Copy, and clone requests an explicit duplication according to a type’s implementation, so not every assignment has identical behavior.",
+          "An owner’s scope and valid references constrain when a value may be accessed and dropped. A reference borrows access rather than taking ownership. These concepts help prevent dangling references and conflicting access within the checked language rules, while exact storage representation remains an implementation detail. Safe abstractions can share ownership or interior mutability through appropriate types; an introductory one-owner String drawing is not a complete account of all Rust concurrency or memory-management facilities."
+        ]
+      },
+      {
+        "heading": "A borrow may end at its last use",
+        "paragraphs": [
+          "Start with a mutable owner String containing cat and create view = &owner. If println uses view, and view is never used again, owner.push('!') can follow; a later println of owner has the conceptual output cat!. The two displayed values are cat, then cat!. The compiler can see that the immutable borrow’s last use precedes the mutation, even though the variable’s enclosing block has not ended. This is the important boundary in the allowed diagram.",
+          "In the contrasting snippet, owner.push('!') comes before a later println of view. The immutable reference remains live across that attempted mutable access, so borrowing rules reject the program; the poster must not show it running or mutating successfully. Multiple shared reads or appropriately exclusive mutable access are different borrowing modes. The snippets were checked against language documentation but were not compiled or executed in this environment. Their expected behavior is a conceptual claim with that explicit evidence limit."
+        ]
+      },
+      {
+        "heading": "AI-written interfaces need layered evidence",
+        "paragraphs": [
+          "An AI assistant may generate typed tool arguments, an interface declaration or Rust code. Schema validation can make the proposal easier to inspect, and static checking can detect particular incompatible operations. Neither automatically proves the inventory rule, selects the correct customer object or grants a model permission. The diagram therefore routes a typed quantity through business-invariant and actor/object authorization gates before any controlled effect. A parseable, well-typed request may still be denied.",
+          "Current structured-output guidance preserves business validation and error handling outside format guarantees. Review the interface specification, independently test boundary cases, inspect ownership and mutation paths, and review unsafe or foreign-function dependencies when present. Memory safety does not establish absence of leaks, deadlocks, wrong calculations or unauthorized actions. Six local shared maintainer tests support the bounded Python examples, not production Rust, transaction, model or security claims. The useful question is which property each piece of evidence actually checks."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Types, interfaces and memory ownership",
+      "nodes": [
+        {
+          "label": "Surface type",
+          "detail": "reserve(1,2) returns int −1"
+        },
+        {
+          "label": "Business check",
+          "detail": "Reject quantity exceeding stock"
+        },
+        {
+          "label": "Move",
+          "detail": "a → b; same String allocation"
+        },
+        {
+          "label": "Borrow",
+          "detail": "Last use before mutation matters"
+        },
+        {
+          "label": "Authority",
+          "detail": "Type/schema ≠ permission"
+        }
+      ],
+      "caption": "The Python surface type does not express the inventory invariant. Rust borrow examples are conceptual expected behavior, checked against documentation but not compiled here.",
+      "alt": "The Python surface type does not express the inventory invariant. Rust borrow examples are conceptual expected behavior, checked against documentation but not compiled here."
+    },
+    "walkthrough": [
+      {
+        "title": "Expose the counterexample",
+        "text": "The annotated subtraction produces integer −1 for stock 1 and quantity 2."
+      },
+      {
+        "title": "State the semantic interface",
+        "text": "Require actual integers, positive quantity and sufficient nonnegative stock before computing."
+      },
+      {
+        "title": "Track ownership",
+        "text": "Moving String a into b changes its owner without cloning; a cannot be reused."
+      },
+      {
+        "title": "Locate the last borrow use",
+        "text": "Reading view before push permits the conceptually shown cat/cat! sequence; retaining its use after push is rejected."
+      },
+      {
+        "title": "Keep independent gates",
+        "text": "AI arguments still pass business and actor/object permission checks before effects."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An int return type proves correct inventory.",
+        "correction": "Negative stock can still be an int; the stated business invariant needs additional evidence."
+      },
+      {
+        "claim": "Any mutation after an immutable borrow is forbidden forever.",
+        "correction": "A borrow can end at its last use, before its enclosing block ends."
+      }
+    ],
+    "industry": {
+      "title": "Semantic interfaces make integration reviewable",
+      "body": "Input types, effects, errors, ownership and concurrency assumptions must agree across modules."
+    },
+    "ai": {
+      "title": "Generated types do not replace independent checks",
+      "body": "Review requirements, unsafe dependencies, boundary tests and external authority."
+    },
+    "takeaways": [
+      "Name the exact property a type or validator checks.",
+      "Distinguish move, borrow and explicit copying.",
+      "Preserve business and authorization rules beyond memory safety."
+    ],
+    "glossary": [
+      {
+        "term": "Interface contract",
+        "definition": "Types plus semantic preconditions, effects and error behavior."
+      },
+      {
+        "term": "Ownership",
+        "definition": "Rules governing who is responsible for a value and its valid use."
+      },
+      {
+        "term": "Move",
+        "definition": "Transfer of ownership for the shown non-Copy String."
+      },
+      {
+        "term": "Borrow",
+        "definition": "Access through a reference without owning the value."
+      },
+      {
+        "term": "Last use",
+        "definition": "The final relevant use that can end a borrow’s lifetime."
+      }
+    ]
+  },
+  "zh": {
+    "title": "类型、接口与内存所有权",
+    "dek": "比较类型符合却业务错误的结果，以及同一String上的移动与借用检查。",
+    "scenario": "AI助手生成带类型库存函数和Rust片段。每种检查必须对应它实际能保证的性质。",
+    "sections": [
+      {
+        "heading": "类型只约束接口的一部分性质",
+        "paragraphs": [
+          "类型在某个抽象层次上描述允许的值与操作。reserve(stock:int,quantity:int)->int说明参数和返回值预期的类型关系，但单凭它不能知道数量应为正、库存不得变负，或调用者是否有权预留商品。接口还须说明前置条件、影响、错误行为与所有权约定，其他组件才能正确使用，而不只是把名字和参数接起来。",
+          "故意写错的实现直接返回stock减quantity。输入库存1、数量2，得到−1：仍是整数，却违反剩余库存非负的业务规则。本地示例先展示这个结果，再用显式校验版本拒绝同样输入。精心设计的精化类型或证明能表达更多性质；这里讨论的是这份具体签名实际保证什么，并不是断言类型系统永远不能表达业务约束。"
+        ]
+      },
+      {
+        "heading": "静态分析与运行校验面对不同输入",
+        "paragraphs": [
+          "当前Python文档明确说明，运行时不会自动强制函数或变量的类型注解。类型检查器、IDE可以分析，但写了int不会自动阻止调用者传入其他值。不可信边界仍需运行校验。示例拒绝布尔与非整数，要求stock非负，并在计算前检查0<quantity<=stock；合法输入库存2、数量1，剩余库存为1。",
+          "本例明确拒绝布尔值，因为Python的bool与int有继承关系，单用一般isinstance判断可能接收True。正确校验也不会自动解决并发客户争抢库存。本课有界函数只计算一个数，对非法输入报错，不是生产库存事务。带类型的错误或结果接口能显式暴露失败，但权限、共享状态同步和持久影响仍要另行设计。"
+        ]
+      },
+      {
+        "heading": "所有权移动不等于复制对象",
+        "paragraphs": [
+          "Rust提供另一种内存推理方式。let a=String::from(\"cat\");let b=a;把String所有权从a移给b。图上保留同一块堆上的字符缓冲区，把a作为拥有者划掉，说明b接手String的所有权；这次移动不克隆字符数据。String值与它持有的缓冲区不能混同，图示持有与访问关系，不表示精确内存布局。对这个非Copy值，之后再使用a会被拒绝。部分类型实现Copy，clone则按类型实现显式复制，因此不能把所有赋值都理解成同样操作。",
+          "拥有者的作用域与有效引用约束值何时可访问、何时释放。引用借用访问权，而非取得所有权；语言检查帮助避免悬垂引用和冲突访问，精确存储表示仍有实现细节。安全抽象还可通过合适类型提供共享所有权或内部可变性，因此一个String的拥有者图，不是Rust全部并发与内存管理机制。"
+        ]
+      },
+      {
+        "heading": "借用可能在最后一次使用后结束",
+        "paragraphs": [
+          "先创建内容为cat的可变owner，再令view=&owner。如果println使用view后，之后不再使用view，就可接着owner.push('!')，再输出owner。概念预期先显示cat，再显示cat!。即使外层代码块尚未结束，编译器也能确定不可变借用的最后使用早于修改；这是允许面板必须画清的边界。",
+          "对照片段把owner.push('!')放到最后一次println(view)之前。view仍跨越修改点存活，push却需要冲突的可变访问，所以借用规则拒绝，不能把程序画成成功运行。多个共享读取与适当独占的可变访问是不同模式。片段依据语言文档解释，但本环境未编译或执行Rust，预期行为带有明确证据边界。"
+        ]
+      },
+      {
+        "heading": "AI生成的接口仍需分层证据",
+        "paragraphs": [
+          "AI助手可以生成有类型的工具参数、接口声明或Rust代码。schema便于检查形状，静态检查能发现某些不兼容操作，却不能自动证明库存规则、选对客户对象或授予模型权限。因此图把带类型数量依次送进业务不变量、执行者和对象授权闸门，再到受控动作。请求既可解析、类型也符合，仍可能被拒绝。",
+          "当前结构化输出指导保留格式之外的业务校验与错误处理。应复核接口规范，独立测试边界，检查所有权和修改路径，并在涉及unsafe或外部函数时审查依赖。内存安全不等于没有泄漏、死锁、错算或越权。六项共用本地维护测试只支持有界Python示例，不能证明生产Rust、事务、模型或安全；关键是每份证据究竟检查哪一种性质。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "类型、接口与内存所有权",
+      "nodes": [
+        {
+          "label": "表面类型",
+          "detail": "reserve(1,2)返回整数−1"
+        },
+        {
+          "label": "业务检查",
+          "detail": "拒绝超过库存的数量"
+        },
+        {
+          "label": "移动",
+          "detail": "a→b，仍为同一String"
+        },
+        {
+          "label": "借用",
+          "detail": "最后使用与修改的先后重要"
+        },
+        {
+          "label": "权限",
+          "detail": "类型／schema不等于授权"
+        }
+      ],
+      "caption": "Python签名没有表达库存不变量。Rust示例依据文档解释预期行为，本次未编译。",
+      "alt": "Python签名没有表达库存不变量。Rust示例依据文档解释预期行为，本次未编译。"
+    },
+    "walkthrough": [
+      {
+        "title": "展示反例",
+        "text": "带注解减法在库存1、数量2时得到整数−1。"
+      },
+      {
+        "title": "说明语义接口",
+        "text": "先要求实际整数、正数量与足够的非负库存。"
+      },
+      {
+        "title": "跟踪所有权",
+        "text": "String从a移到b不复制，a不能继续使用。"
+      },
+      {
+        "title": "定位最后借用",
+        "text": "view先读完再push，概念上得到cat和cat!；修改后还要用view则拒绝。"
+      },
+      {
+        "title": "保留独立闸门",
+        "text": "AI参数仍须经过业务、执行者与对象权限检查。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "返回int就证明库存正确。",
+        "correction": "负库存也能是int，业务不变量需要额外证据。"
+      },
+      {
+        "claim": "不可变借用之后永远不能再修改。",
+        "correction": "借用可在最后一次使用后结束，早于整个代码块结束。"
+      }
+    ],
+    "industry": {
+      "title": "语义接口让集成可审查",
+      "body": "输入类型、影响、错误、所有权和并发假设须在模块间一致。"
+    },
+    "ai": {
+      "title": "生成类型不能代替独立核验",
+      "body": "仍应复核需求、不安全依赖、边界测试与外部权限。"
+    },
+    "takeaways": [
+      "明确类型或校验器检查哪种性质。",
+      "区分移动、借用和显式复制。",
+      "内存安全之外保留业务与授权规则。"
+    ],
+    "glossary": [
+      {
+        "term": "接口约定",
+        "definition": "类型加上语义前提、影响与错误行为。"
+      },
+      {
+        "term": "所有权",
+        "definition": "约束值由谁负责及何时有效使用的规则。"
+      },
+      {
+        "term": "移动",
+        "definition": "转移图中非Copy String的所有权。"
+      },
+      {
+        "term": "借用",
+        "definition": "通过引用访问，但不拥有该值。"
+      },
+      {
+        "term": "最后使用",
+        "definition": "可能让借用生命周期结束的最后相关使用。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-07"
+}

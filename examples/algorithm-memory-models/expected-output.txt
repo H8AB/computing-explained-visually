@@ -1,0 +1,17 @@
+stable sort: [(1, 'B'), (1, 'D'), (2, 'A'), (2, 'C')]
+unstable selection sort: [(1, 'B'), (1, 'D'), (2, 'C'), (2, 'A')]
+lower_bound sorted keys [1,1,2,2], target 2: 2
+edit cat -> cut: 1
+edit row: [0, 1, 2, 3]
+edit row: [1, 0, 1, 2]
+edit row: [2, 1, 1, 2]
+edit row: [3, 2, 2, 1]
+edit operations: [('substitute', 1, 'a', 'u')]
+cache address/block/line/tag/offset/result: [(0, 0, 0, 0, 0, 'miss'), (1, 0, 0, 0, 1, 'hit'), (8, 2, 0, 1, 0, 'miss'), (0, 0, 0, 0, 0, 'miss'), (4, 1, 1, 0, 0, 'miss'), (5, 1, 1, 0, 1, 'hit')]
+cache hits: 2 of 6
+LRU pages: [(0, True, None, [0]), (1, True, None, [0, 1]), (0, False, None, [1, 0]), (2, True, 1, [0, 2]), (1, True, 0, [2, 1])]
+page faults: 4
+translate: 6 read {'page': 1, 'offset': 2, 'state': 'resident', 'physical': 14}
+translate: 6 write {'page': 1, 'offset': 2, 'state': 'protection fault'}
+translate: 9 read {'page': 2, 'offset': 1, 'state': 'not resident'}
+translate: 14 read {'page': 3, 'offset': 2, 'state': 'unmapped'}

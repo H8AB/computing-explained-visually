@@ -1,6 +1,7 @@
 """Enforce the retained curriculum and permanent editorial requirements."""
 from pathlib import Path
 from datetime import date
+from collections import Counter
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -8,15 +9,25 @@ def read(path):return json.loads((ROOT/path).read_text())
 plan=read('curriculum/plan.json');seasons=read('curriculum/seasons.json')
 units={u['id']:u for t in plan['directions'] for u in t['units']}
 assert len(plan['directions'])==12 and len(units)==72
-lessons=[read(str(p.relative_to(ROOT))) for p in sorted((ROOT/'content/lessons').glob('*.json'))]
+lessons=[read(str(p.relative_to(ROOT))) for p in sorted((ROOT/'content/lessons').glob('*.json'),key=lambda p:int(p.stem))]
 by_id={l['id']:l for l in lessons}
 allocated=[i for season in seasons['seasons'] for i in season['lesson_ids']]
 assert len(allocated)==len(set(allocated)) and set(allocated)==set(by_id)
 foundations=[l for l in lessons if l.get('lesson_type','unit')=='unit']
 cases=[l for l in lessons if l.get('lesson_type')=='case-study']
-assert len(foundations)+len(cases)==len(lessons),'Unknown lesson type'
+deep_dives=[l for l in lessons if l.get('lesson_type')=='deep-dive']
+assert len(foundations)+len(cases)+len(deep_dives)==len(lessons),'Unknown lesson type'
 unit_to_lesson={l['track']+'-'+l['level']:l['id'] for l in foundations}
 assert len(unit_to_lesson)==len(foundations),'Canonical original units must not be duplicated.'
+if deep_dives:
+    index=read('curriculum/deep-dives.json')
+    indexed={item['id']:item for item in index['articles']}
+    assert len(indexed)==len(index['articles']) and set(indexed)=={l['id'] for l in deep_dives}
+    for l in deep_dives:
+        assert all(indexed[l['id']][k]==l[k] for k in ['unit_id','related_unit_ids','season','slug'])
+        assert indexed[l['id']]['title_en']==l['en']['title'] and indexed[l['id']]['title_zh']==l['zh']['title'],(l['id'],'Deep-dive index title mismatch')
+    count=Counter(l['track']+'-'+l['level'] for l in lessons)
+    assert all(n<=3 for n in count.values()),'Original scope allows 1–3 primary articles per unit'
 if cases:
     casebook=read('curriculum/casebook.json')
     blueprint=read('curriculum/original-blueprint.json')
@@ -46,12 +57,12 @@ for season in seasons['seasons']:
         if season['id']>1:
             assert l['season']==season['id'] and l['unit_id']==uid
             assert l.get('original_title_zh',l['zh']['title'])==units[uid]['title'],(i,'Original title trace lost')
-            if l.get('lesson_type')=='case-study':
+            if l.get('lesson_type') in ['case-study','deep-dive']:
                 related=l['related_unit_ids']
                 assert uid in related and len(related)==len(set(related))
                 assert set(related)<=set(units),(i,'Unknown related unit')
                 expected=sorted((unit_to_lesson[u] for u in related),key=int)
-                assert l['prerequisites']==expected,(i,'Case prerequisites must link the reused canonical units')
+                assert l['prerequisites']==expected,(i,'Additional articles must link the reused canonical units')
                 assert all(int(p)<int(i) for p in expected)
             else:
                 assert l['prerequisites']==expected,(i,'Original prerequisites changed')
@@ -77,4 +88,4 @@ for season in seasons['seasons']:
 for path in ['AGENTS.md','PROJECT_BRIEF.md','EDITORIAL.md','curriculum/original-blueprint.json',
              '.cursor/rules/course-editorial.mdc']:
     assert (ROOT/path).is_file(),('Retained context missing',path)
-print(f'{len(foundations)}/72 original units + {len(cases)} integrated case lessons: mapping, prerequisites and dated industry/society/AI context verified.')
+print(f'{len(foundations)}/72 original units + {len(cases)} case articles + {len(deep_dives)} deep dives: mapping, prerequisites and dated industry/society/AI context verified.')

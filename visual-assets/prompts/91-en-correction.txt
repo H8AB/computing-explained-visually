@@ -1,0 +1,7 @@
+Use case: precise text-and-arrow correction to the supplied English types/ownership poster. Keep1024x1536, all other layout, code, numbers, ownership arrows and claims.
+Only four local corrections:
+1. Top input strip must read "Input: stock = 1, quantity = 2 → result = −1", with normal spaces.
+2. In the right Interface reserve card, replace the Effects bullet with "Effects: returns the new stock count; does not mutate external inventory." This bounded example computes a number; it does not reserve real shared stock.
+3. In the external business gate's Example bullet, use "Checked version: reserve_checked(1, 2) → rejected, no reservation." This must be distinct from the deliberately wrong annotated subtraction above.
+4. In the ALLOWED Rust timeline, the "view: LAST USE (lifetime ends here)" callout arrow must point to t2 println!("{}", view), NOT t3 owner.push('!'). The borrow's last use precedes the mutation. Keep every Rust code line and displayed cat/cat! value unchanged.
+Preserve the rejected borrow timeline, actor authorization flow and not-compiled footer; no redesign.

@@ -1,0 +1,670 @@
+{
+  "review_id": "season-08-2026-12-07",
+  "reviewed_at": "2026-12-07",
+  "completed_at": "2026-12-07",
+  "scope": "Four bilingual deep-dive articles 89-92, eight independent built-in GPT posters, verified references, dated/unknown-publication radar, and actual local code cross-check. Staging only.",
+  "lessons": [
+    {
+      "lesson_id": "89",
+      "unit_id": "T02-L2",
+      "original_title_zh": "代码为什么这样运行",
+      "original_title_en": "How code runs",
+      "related_unit_ids": [
+        "T02-L2",
+        "T05-L1"
+      ],
+      "prerequisites": [
+        "11",
+        "28"
+      ],
+      "scope_coverage": "Separate call activation, pending continuation, lexical scope/shadowing, mutable aliasing, side effects, termination domain and resource bounds. Modern local tool context is distinct from model text and not implicitly isolated.",
+      "worked_contract": {
+        "lesson_id": "89",
+        "title_en": "Function calls, recursion and the call stack",
+        "language": "Python 3.9+",
+        "source": "offset = 10\n\ndef sum_down(n, trail):\n    offset = n\n    trail.append(offset)\n    if n == 0:\n        return 0\n    return offset + sum_down(n - 1, trail)\n\ntrail = []\nanswer = sum_down(2, trail)",
+        "valid_input": "Nonnegative integer n; example n=2. Core function's termination claim only applies to this domain. Optional owner validation can reject negative/non-integer/bool before entry; do not silently show an unimplemented guard in the poster.",
+        "trace": {
+          "calls": [
+            {
+              "n": 2,
+              "local_offset": 2,
+              "pending": "2 + return(sum_down(1))"
+            },
+            {
+              "n": 1,
+              "local_offset": 1,
+              "pending": "1 + return(sum_down(0))"
+            },
+            {
+              "n": 0,
+              "local_offset": 0,
+              "return": 0
+            }
+          ],
+          "returns": [
+            0,
+            1,
+            3
+          ],
+          "final_answer": 3,
+          "final_global_offset": 10,
+          "shared_trail": [
+            2,
+            1,
+            0
+          ],
+          "maximum_function_frames": 3
+        },
+        "invariants": [
+          "Each call has its own local n and offset; local offset shadows but does not mutate global offset=10.",
+          "All trail parameters refer to the same list object. append mutates this object; assigning a new list to a local name would rebind only that name.",
+          "Show call descent and return/unwind separately. This is not a benchmark or a claim about exact interpreter frame layout."
+        ]
+      },
+      "language_review": "Both complete language editions read; owner natural-language edits applied without reducing mechanisms.",
+      "content_sha256": "ab5a30114d07ca70065ce329f5dff2dd16bf4a84f9bec14ee811991c0fb386e8",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Python — Execution model",
+          "url": "https://docs.python.org/3/reference/executionmodel.html",
+          "supports": "Execution frames, name binding, lexical scope and local-name errors; language semantics, not an exact interpreter memory layout.",
+          "supports_zh": "核对执行帧、名字绑定、词法作用域与局部名字错误；这是语言语义，不是解释器精确内存布局。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "Python Tutorial — Names, objects, scopes and namespaces",
+          "url": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+          "supports": "Aliasing of mutable objects and distinct namespaces; the original recursive trace is independently specified.",
+          "supports_zh": "核对可变对象别名与独立命名空间；递归数值轨迹由本课独立设计。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "Python — sys.getrecursionlimit",
+          "url": "https://docs.python.org/3/library/sys.html#sys.getrecursionlimit",
+          "supports": "Finite interpreter recursion limits; not an endorsement of raising them or a timing claim.",
+          "supports_zh": "核对解释器递归深度有限，不据此建议提高上限或宣称速度。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s4",
+          "title": "OpenAI Agents SDK — Context management",
+          "url": "https://openai.github.io/openai-agents-python/context/",
+          "supports": "Current distinction between shared local app context and model-visible context; SDK behavior is not executed here.",
+          "supports_zh": "核对共享本地应用上下文与模型可见上下文的区别；本课未实际运行该SDK。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en": 749,
+        "zh": 1086
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/89.png",
+          "sha256": "260ef8db5e1c86c59c9d2336a194873e4809b9b95693a5fcc11f356f2ef15108",
+          "initial_sha256": "260ef8db5e1c86c59c9d2336a194873e4809b9b95693a5fcc11f356f2ef15108",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "retained-first-generation",
+          "prompt_path": "visual-assets/prompts/89-en.txt",
+          "correction_prompt_paths": [],
+          "changes": [],
+          "inspection_notes": "Final selected image individually inspected using view_image. Python indentation checked line by line. Three sum_down frames0/1/2 with distinct offsets, call descent2→1→0 versus returns0→1→3, global offset10 unchanged, all trail references to one object, and no rollback/isolation guarantee checked.  Core code is separate from checked_sum_down entry validation. Only six shared local Python tests; no SDK/model/concurrent workload or exact interpreter-memory-layout validation."
+        },
+        "zh": {
+          "path": "visual-assets/zh/89.png",
+          "sha256": "c97ac31dada4dcb0ecdb3c991db6cd932d1d772ce1e3d48cdda8cd0c6666ff9c",
+          "initial_sha256": "a7f4651c9fe3ffaf662ed95b3e4aa882820bc54e8c2c3a3bfa12d254fabb2c79",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/89-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/89-zh-correction.txt"
+          ],
+          "changes": [
+            "Separated one CURRENT shared list object [2,1,0] from its [2]→[2,1]→[2,1,0] mutation history; all frame references now converge on the current object.",
+            "Corrected AI/developer → local tool → shared app-state causal direction."
+          ],
+          "inspection_notes": "Final selected image individually inspected using view_image. Python indentation checked line by line. Three sum_down frames0/1/2 with distinct offsets, call descent2→1→0 versus returns0→1→3, global offset10 unchanged, all trail references to one object, and no rollback/isolation guarantee checked. Separated one CURRENT shared list object [2,1,0] from its [2]→[2,1]→[2,1,0] mutation history; all frame references now converge on the current object. Corrected AI/developer → local tool → shared app-state causal direction. Core code is separate from checked_sum_down entry validation. Only six shared local Python tests; no SDK/model/concurrent workload or exact interpreter-memory-layout validation."
+        }
+      },
+      "limits": "Core code is separate from checked_sum_down entry validation. Only six shared local Python tests; no SDK/model/concurrent workload or exact interpreter-memory-layout validation."
+    },
+    {
+      "lesson_id": "90",
+      "unit_id": "T02-L2",
+      "original_title_zh": "代码为什么这样运行",
+      "original_title_en": "How code runs",
+      "related_unit_ids": [
+        "T02-L2",
+        "T01-L3"
+      ],
+      "prerequisites": [
+        "11",
+        "38"
+      ],
+      "scope_coverage": "Source characters, ASCII integer tokenization, restricted grammar, precedence/parentheses, full-input parse, AST versus compilation/interpretation, stage-specific rejection, resource limits and separate authorization.",
+      "worked_contract": {
+        "lesson_id": "90",
+        "title_en": "Parsing, syntax trees and execution",
+        "language": "Toy nonnegative-integer arithmetic, not Python eval",
+        "grammar": {
+          "expr": "term ('+' term)*",
+          "term": "atom ('*' atom)*",
+          "atom": "INT | '(' expr ')'",
+          "INT": "one or more ASCII digits; optional whitespace between tokens"
+        },
+        "worked": [
+          {
+            "source": "2 + 3 * 4",
+            "tokens": [
+              "INT(2)",
+              "+",
+              "INT(3)",
+              "*",
+              "INT(4)",
+              "EOF"
+            ],
+            "AST": "Add(Int(2), Mul(Int(3), Int(4)))",
+            "evaluation": [
+              "3 * 4 = 12",
+              "2 + 12 = 14"
+            ],
+            "result": 14
+          },
+          {
+            "source": "(2 + 3) * 4",
+            "AST": "Mul(Add(Int(2), Int(3)), Int(4))",
+            "evaluation": [
+              "2 + 3 = 5",
+              "5 * 4 = 20"
+            ],
+            "result": 20
+          }
+        ],
+        "rejections": [
+          {
+            "source": "2 + * 3",
+            "stage": "parser",
+            "reason": "atom required after +"
+          },
+          {
+            "source": "2 @ 3",
+            "stage": "lexer",
+            "reason": "unsupported character @"
+          },
+          {
+            "source": "2 3",
+            "stage": "parser",
+            "reason": "unconsumed trailing token"
+          }
+        ],
+        "separate_authority_example": {
+          "source": "{\"action\":\"read\",\"path\":\"private.txt\"}",
+          "syntax": "valid JSON only; not input to the arithmetic grammar",
+          "authorization": "A caller without permission must be denied by an external policy. Valid syntax or schema does not grant authority."
+        },
+        "limits": [
+          "No identifiers/function calls/assignments/negative literals/division in the toy language.",
+          "Source→tokens→AST→interpretation; a compiler may instead lower to bytecode/machine code. Never execute arbitrary model text with eval/exec.",
+          "Resource limits are needed even for a small grammar; no actual tools or private files are accessed."
+        ]
+      },
+      "language_review": "Both complete language editions read; owner natural-language edits applied without reducing mechanisms.",
+      "content_sha256": "150802787e60fe5db175a7313859f536ed8a8a21955fb18db8a71cf6dcce530e",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Python — Lexical analysis",
+          "url": "https://docs.python.org/3/reference/lexical_analysis.html",
+          "supports": "Source characters become tokens before parser structure; Python has a richer lexical contract than the toy language.",
+          "supports_zh": "核对源字符到token再到语法结构的阶段；Python的词法规则比本课小语言丰富。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "Python — Full grammar specification",
+          "url": "https://docs.python.org/3/reference/grammar.html",
+          "supports": "A current real-language grammar for comparison; the toy parser is not CPython's implementation.",
+          "supports_zh": "用于比较真实语言语法；教学解析器不是CPython实现。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "Python — ast",
+          "url": "https://docs.python.org/3/library/ast.html",
+          "supports": "AST representation, parsing versus compiling and additional validity/resource limits.",
+          "supports_zh": "核对AST表示、解析与编译的区别，以及其他有效性和资源限制。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s4",
+          "title": "OpenAI API — Structured model outputs",
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+          "supports": "Schema-adherent completed output still needs business checks and refusal/incomplete/error handling; not authorization.",
+          "supports_zh": "核对结构化完成输出仍需业务检查及拒绝、不完整和错误处理；不把格式当授权。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en": 737,
+        "zh": 1051
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/90.png",
+          "sha256": "a9113112d067fa0f5a3ba431ce7e35b753c2a255769cd2888e73e9cc8c879d47",
+          "initial_sha256": "a9113112d067fa0f5a3ba431ce7e35b753c2a255769cd2888e73e9cc8c879d47",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "retained-first-generation",
+          "prompt_path": "visual-assets/prompts/90-en.txt",
+          "correction_prompt_paths": [],
+          "changes": [],
+          "inspection_notes": "Final selected image individually inspected using view_image. All token tiles and EOF, both AST roots/edges/leaves,3×4=12→14 versus2+3=5→20, exact grammar quotes/repetition, unsupported@/missing atom/trailing token errors, compiler/runtime separation and authorization denial without file access checked.  256-character restricted toy grammar, not CPython or a universal sandbox. JSON request is a separate illustration with no private file/tool/model access."
+        },
+        "zh": {
+          "path": "visual-assets/zh/90.png",
+          "sha256": "e572f4beba6ba146c3a330a8604aeca1677a701fc6677289b6ce00ecf0b0488a",
+          "initial_sha256": "6b8c5dfce772184bc119808b84e172b93d7d70d15ee65d7b9de24c3514a794a5",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/90-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/90-zh-correction.txt",
+            "visual-assets/prompts/90-zh-label-correction.txt"
+          ],
+          "changes": [
+            "Replaced literal consume-EOF wording with a complete-input requirement and clarified token as lexical unit rather than AI tokenization.",
+            "Changed parser heading to expression grouping and simplified the arithmetic-grammar label."
+          ],
+          "inspection_notes": "Final selected image individually inspected using view_image. All token tiles and EOF, both AST roots/edges/leaves,3×4=12→14 versus2+3=5→20, exact grammar quotes/repetition, unsupported@/missing atom/trailing token errors, compiler/runtime separation and authorization denial without file access checked. Replaced literal consume-EOF wording with a complete-input requirement and clarified token as lexical unit rather than AI tokenization. Changed parser heading to expression grouping and simplified the arithmetic-grammar label. 256-character restricted toy grammar, not CPython or a universal sandbox. JSON request is a separate illustration with no private file/tool/model access."
+        }
+      },
+      "limits": "256-character restricted toy grammar, not CPython or a universal sandbox. JSON request is a separate illustration with no private file/tool/model access."
+    },
+    {
+      "lesson_id": "91",
+      "unit_id": "T02-L4",
+      "original_title_zh": "怎样让复杂程序更容易推理",
+      "original_title_en": "Making complex programs easier to reason about",
+      "related_unit_ids": [
+        "T02-L4",
+        "T05-L1"
+      ],
+      "prerequisites": [
+        "28",
+        "50"
+      ],
+      "scope_coverage": "Surface typing versus semantic interface, runtime validation, explicit inventory counterexample and guard, Rust move/reference ownership and last-use borrow boundaries, unsafe/dependency limits, business and actor/object gates. String values are distinguished from their heap character buffers; arrows show ownership/access rather than physical pointer layout.",
+      "worked_contract": {
+        "lesson_id": "91",
+        "title_en": "Types, interfaces and memory ownership",
+        "python_contract": {
+          "signature": "reserve(stock: int, quantity: int) -> int",
+          "typed_but_wrong": "return stock - quantity",
+          "input": {
+            "stock": 1,
+            "quantity": 2
+          },
+          "result": -1,
+          "business_rule": "quantity must be positive and not exceed stock; resulting stock must be nonnegative",
+          "meaning": "An integer result meets the surface return type but violates the business requirement; Python annotations are not runtime enforcement."
+        },
+        "rust_contract": {
+          "language": "Safe Rust conceptual examples; no compilation claim until owner actually compiles",
+          "move_example": "let a = String::from(\"cat\");\nlet b = a;\n// b is the owner; using a after move is rejected",
+          "allowed_example": "let mut owner = String::from(\"cat\");\nlet view = &owner;\nprintln!(\"{}\", view);\nowner.push('!');\nprintln!(\"{}\", owner);",
+          "allowed_output": [
+            "cat",
+            "cat!"
+          ],
+          "reason": "The immutable borrow's last use precedes the mutation; non-lexical lifetimes.",
+          "rejected_example": "let mut owner = String::from(\"cat\");\nlet view = &owner;\nowner.push('!');\nprintln!(\"{}\", view);",
+          "rejection": "Cannot mutably borrow owner while immutable view remains live through its later use."
+        },
+        "limits": [
+          "Do not claim a Rust compile/run if rustc unavailable.",
+          "A safe-language ownership check does not prove authorization, correct stock policy, absence of deadlock, leaks or all unsafe/FFI dependencies.",
+          "Interfaces need semantic contracts in addition to signatures; mutable alias sharing differs from copying."
+        ]
+      },
+      "language_review": "Both complete language editions read; owner natural-language edits applied without reducing mechanisms.",
+      "content_sha256": "a5ea0d78697c5f11706e7328734b611d989b1ed34fa4beeee8b9e18fc8119a96",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Python — typing",
+          "url": "https://docs.python.org/3/library/typing.html",
+          "supports": "Type annotations are not runtime enforcement; tooling and runtime checks have distinct roles.",
+          "supports_zh": "核对类型注解不在运行时自动强制检查，以及工具分析和运行校验的不同作用。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "The Rust Programming Language — Ownership",
+          "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+          "supports": "Ownership and move versus copy/clone, within the language's stated model.",
+          "supports_zh": "核对所有权以及移动、Copy与clone的区别，保留语言模型的适用范围。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "The Rust Programming Language — References and borrowing",
+          "url": "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+          "supports": "Borrow modes, conflicting access and reference last-use boundaries; snippets were not compiled here.",
+          "supports_zh": "核对借用模式、冲突访问与引用最后使用边界；本环境未编译这些片段。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s4",
+          "title": "OpenAI API — Structured model outputs",
+          "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+          "supports": "Format/schema guarantees leave business validation, refusal and incomplete/error handling to the application.",
+          "supports_zh": "核对格式与schema范围之外仍需业务校验、拒绝、不完整和错误处理。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s5",
+          "title": "Rust standard library — String representation",
+          "url": "https://doc.rust-lang.org/std/string/struct.String.html#representation",
+          "supports": "String value versus its separately heap-allocated byte buffer; ownership/access diagram does not claim physical pointer or exact storage layout.",
+          "supports_zh": "核对String值与其独立堆分配字节缓冲区的区别；持有与访问示意不声称物理指针或精确存储布局。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en": 791,
+        "zh": 1120
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/91.png",
+          "sha256": "db5b99b3d9064c1e1d85976698e718e2e7847d1fab69ace2fc5ebb8ac927f26d",
+          "initial_sha256": "ae62f335334615cbafe1a6e4a2b5d560ba778c9c1c982bc33182206175beb2e3",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/91-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/91-en-correction.txt",
+            "visual-assets/prompts/91-en-buffer-correction.txt",
+            "visual-assets/prompts/91-en-footer-correction.txt"
+          ],
+          "changes": [
+            "Corrected stock/quantity spacing, clarified that the bounded interface returns a count without mutating inventory, and distinguished reserve_checked from the deliberately wrong signature.",
+            "Moved last-use arrow to t2 println(view), before t3 push.",
+            "Separated the String value from its heap character buffer in all three clouds and the legend; the move preserves one buffer allocation. Added an ownership/access-not-physical-layout note, retained t2 last-use arrow and all allowed/rejected code. Refit vertical spacing so both full footer boundaries are visible."
+          ],
+          "inspection_notes": "Final selected image individually inspected using view_image. Python indentation and int−1 from1−2, actual-integer/not-bool guard, no real reservation, a→b move to same allocation, dashed borrow not ownership, exact Rust quote/semicolon syntax, expected cat/cat!, last use before mutation and rejected later-view-use sequence checked. Corrected stock/quantity spacing, clarified that the bounded interface returns a count without mutating inventory, and distinguished reserve_checked from the deliberately wrong signature. Moved last-use arrow to t2 println(view), before t3 push. Rust snippets conceptually checked against language references, not compiled/run. Six Python tests do not prove ownership or production inventory/authorization. Advanced types can express more than the shown signature. Final reopened review and selected output individually inspected with view_image: Separated the String value from its heap character buffer in all three clouds and the legend; the move preserves one buffer allocation. Added an ownership/access-not-physical-layout note, retained t2 last-use arrow and all allowed/rejected code. Refit vertical spacing so both full footer boundaries are visible.",
+          "previous_sha256": "79a7f44fd4d8c026af7c09afab4e0e5b22cbe2c0d448acf3615133899acf751d"
+        },
+        "zh": {
+          "path": "visual-assets/zh/91.png",
+          "sha256": "f953a119147b37f8ea48a71ba04fbc2105613bb987d98cf21ca688bb3230f9c0",
+          "initial_sha256": "6b99bf4fa3e84c374eb18c1773499cb1621b109313ae68b20acc91b84e188d0d",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/91-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/91-zh-correction.txt",
+            "visual-assets/prompts/91-zh-buffer-correction.txt",
+            "visual-assets/prompts/91-zh-footer-correction.txt"
+          ],
+          "changes": [
+            "Naturalized interface wording and clarified no external inventory mutation.",
+            "Distinguished reserve_checked rejection from the wrong annotated subtraction.",
+            "Separated String from its heap character data, changed the ownership heading, and added a conceptual ownership/access rather than exact-memory-layout note; all move/borrow and code/last-use relationships preserved.",
+            "Restored complete two-line footer inside canvas with a visible bottom margin."
+          ],
+          "inspection_notes": "Final selected image individually inspected using view_image. Python indentation and int−1 from1−2, actual-integer/not-bool guard, no real reservation, a→b move to same allocation, dashed borrow not ownership, exact Rust quote/semicolon syntax, expected cat/cat!, last use before mutation and rejected later-view-use sequence checked. Naturalized interface wording and clarified no external inventory mutation. Distinguished reserve_checked rejection from the wrong annotated subtraction. Rust snippets conceptually checked against language references, not compiled/run. Six Python tests do not prove ownership or production inventory/authorization. Advanced types can express more than the shown signature. Final reopened review and selected output individually inspected with view_image: Separated String from its heap character data, changed the ownership heading, and added a conceptual ownership/access rather than exact-memory-layout note; all move/borrow and code/last-use relationships preserved. Final footer fit correction individually inspected: full two-line Rust-not-compiled/run and bounded-Python-not-production disclosure visible with bottom margin. All code, buffer/ownership distinction, last-use timeline and numeric rules preserved.",
+          "previous_sha256": "3f9350f648a4f419c0c99ec20d24b01f844fec40e322cfecfb8d3ab034778145"
+        }
+      },
+      "limits": "Rust snippets conceptually checked against language references, not compiled/run. Six Python tests do not prove ownership or production inventory/authorization. Advanced types can express more than the shown signature."
+    },
+    {
+      "lesson_id": "92",
+      "unit_id": "T03-L1",
+      "original_title_zh": "数据要放在哪一种容器里",
+      "original_title_en": "Which container should hold the data?",
+      "related_unit_ids": [
+        "T03-L1",
+        "T02-L2"
+      ],
+      "prerequisites": [
+        "11",
+        "14"
+      ],
+      "scope_coverage": "Concrete ASCII sum hashing, separate chaining, full-key equality for hit/miss, load-factor threshold, new key versus update, full rehash on expansion, expected/worst/amortized/key-length cost conditions and identity/permission in AI result reuse. Composite identity explicitly includes document ID/version and request parameters, not only user/version/configuration.",
+      "worked_contract": {
+        "lesson_id": "92",
+        "title_en": "Hash tables, collisions and resizing",
+        "model": "Explicit separate-chaining teaching table, not Python dict internals",
+        "hash_function": "H(key) = sum(ord(c) for c in key), restricted to ASCII keys; bucket = H(key) % capacity",
+        "initial_capacity": 4,
+        "resize_rule": "Before insertion of a NEW key, double capacity if (size+1)/capacity > 0.75; updates do not increase size.",
+        "inserts": [
+          [
+            "ad",
+            10
+          ],
+          [
+            "bc",
+            20
+          ],
+          [
+            "a",
+            30
+          ]
+        ],
+        "hashes": {
+          "ad": 197,
+          "bc": 197,
+          "a": 97,
+          "b": 98,
+          "da": 197
+        },
+        "initial_buckets": {
+          "0": [],
+          "1": [
+            [
+              "ad",
+              10
+            ],
+            [
+              "bc",
+              20
+            ],
+            [
+              "a",
+              30
+            ]
+          ],
+          "2": [],
+          "3": []
+        },
+        "lookups": [
+          {
+            "key": "bc",
+            "bucket": 1,
+            "comparisons": [
+              "ad != bc",
+              "bc == bc"
+            ],
+            "result": 20
+          },
+          {
+            "key": "da",
+            "bucket": 1,
+            "comparisons": [
+              "ad != da",
+              "bc != da",
+              "a != da"
+            ],
+            "result": "not found"
+          }
+        ],
+        "resize_trigger": {
+          "new_key": "b",
+          "value": 40,
+          "old_size": 3,
+          "old_load": 0.75,
+          "projected_load": 1,
+          "new_capacity": 8
+        },
+        "final_buckets": {
+          "0": [],
+          "1": [
+            [
+              "a",
+              30
+            ]
+          ],
+          "2": [
+            [
+              "b",
+              40
+            ]
+          ],
+          "3": [],
+          "4": [],
+          "5": [
+            [
+              "ad",
+              10
+            ],
+            [
+              "bc",
+              20
+            ]
+          ],
+          "6": [],
+          "7": []
+        },
+        "limits": [
+          "Recompute bucket for every existing key using new capacity. ad/bc still collide because their full toy hashes are equal.",
+          "Poor sum hash is deliberately collision-prone and not cryptographic; full-key equality is still required.",
+          "Expected O(1) under suitable distribution and bounded load; worst-case O(n) bucket traversal, one resize O(n), insertion amortized only over a sequence. Hashing/comparing a length-L key has its own cost.",
+          "No universal performance benchmark and no claim that more buckets eliminates adversarial equal-hash collisions."
+        ]
+      },
+      "language_review": "Both complete language editions read; owner natural-language edits applied without reducing mechanisms.",
+      "content_sha256": "ff682e01a958c73b1eea8bd5c3a3b11f53cba23fafef8aaf5246f905b332a573",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Java SE 25 — HashMap",
+          "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html",
+          "supports": "Explicit distribution/load-factor assumptions, resizing and runtime-specific behavior; the toy table is not Java's implementation.",
+          "supports_zh": "核对分布与负载条件、扩容和运行时差异；教学表并非Java实现。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "Python — Data model, object.__hash__",
+          "url": "https://docs.python.org/3/reference/datamodel.html#object.__hash__",
+          "supports": "Equality/hash contract, salted strings and cross-run limits, distinct from a cryptographic or persistent identifier.",
+          "supports_zh": "核对相等与哈希约束、字符串加盐和跨运行限制，不把它当密码学或持久编号。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en": 775,
+        "zh": 1041
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/92.png",
+          "sha256": "831f849340d14546c88d091d5ecf34fc6ab200ffeb3ef684ca73d678f1122774",
+          "initial_sha256": "466acee999a00b31897743baff20a373a4d6a0a13d40a4b8db9853bcd220715b",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/92-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/92-en-key-correction.txt"
+          ],
+          "changes": [
+            "Expanded the composite key to user1001,doc d1 v3,config A,query q1 and stated all result-affecting inputs; renamed safe reuse to Reuse after checks. All hashes,buckets,comparisons and growth/cost conditions preserved."
+          ],
+          "inspection_notes": "Final selected image individually inspected using view_image. ASCII97/98/99/100 and H197/97/98, all four initial bucket rows and chain order, bc two comparisons returns20, da three comparisons absent, projected load1>0.75, eight final buckets a1/b2/ad-bc5, size4/load0.5 and persistent collision inspected. Expected versus worst versus amortized bounds and length-L cost remain separate.  Deliberately weak ASCII hash, sequential separate chains, not Python dict or Java implementation. No production cache, cryptographic or timing/security benchmark. Final reopened review and selected output individually inspected with view_image: Expanded the composite key to user1001,doc d1 v3,config A,query q1 and stated all result-affecting inputs; renamed safe reuse to Reuse after checks. All hashes,buckets,comparisons and growth/cost conditions preserved.",
+          "previous_sha256": "466acee999a00b31897743baff20a373a4d6a0a13d40a4b8db9853bcd220715b"
+        },
+        "zh": {
+          "path": "visual-assets/zh/92.png",
+          "sha256": "e5112b79a8e9b0ad5c410ba04a305ed24c1aa6bd97ef79d708ee43db28114cd0",
+          "initial_sha256": "eb8b86b21558b1d0fc2f8bd8b25558aff20d2c9df7d0c826705b5fe4024398cf",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/92-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/92-zh-correction.txt",
+            "visual-assets/prompts/92-zh-key-correction.txt"
+          ],
+          "changes": [
+            "Introduced the natural chain-addressing term and explicit per-bucket key/value list.",
+            "Removed the generated amortized/average conflation; added distribution/bounded-key assumptions for amortized O(1) insertion.",
+            "Naturalized runtime hash-strategy wording.",
+            "Rendered the successful lookup's first comparison clearly as ad≠bc, retaining bc=bc and the separate da miss. Expanded the composite key to user,document ID/version,configuration and query parameters, with all result-affecting inputs. All numeric traces preserved."
+          ],
+          "inspection_notes": "Final selected image individually inspected using view_image. ASCII97/98/99/100 and H197/97/98, all four initial bucket rows and chain order, bc two comparisons returns20, da three comparisons absent, projected load1>0.75, eight final buckets a1/b2/ad-bc5, size4/load0.5 and persistent collision inspected. Expected versus worst versus amortized bounds and length-L cost remain separate. Introduced the natural chain-addressing term and explicit per-bucket key/value list. Removed the generated amortized/average conflation; added distribution/bounded-key assumptions for amortized O(1) insertion. Naturalized runtime hash-strategy wording. Deliberately weak ASCII hash, sequential separate chains, not Python dict or Java implementation. No production cache, cryptographic or timing/security benchmark. Final reopened review and selected output individually inspected with view_image: Rendered the successful lookup's first comparison clearly as ad≠bc, retaining bc=bc and the separate da miss. Expanded the composite key to user,document ID/version,configuration and query parameters, with all result-affecting inputs. All numeric traces preserved.",
+          "previous_sha256": "37ac45219eab949e85b1f4af1ba296ffb59096bde4ba6d56a519d7e0df163c1c"
+        }
+      },
+      "limits": "Deliberately weak ASCII hash, sequential separate chains, not Python dict or Java implementation. No production cache, cryptographic or timing/security benchmark."
+    }
+  ],
+  "execution_record": "reviews/season-08-2026-12-07/program-structures-run.json",
+  "execution_summary": "Python3.9.6 programs.py stdout exactly matches owner expected-output.txt; six maintainer tests passed. No Rust, SDK, model, private-file/tool or production performance execution.",
+  "limits": "AI-assisted technical/editorial and visual review; no independent human expert or learner validation. Owner integrates, builds, checks browsers and publishes.",
+  "reopened_final_review": {
+    "date": "2026-12-07",
+    "findings": [
+      "Final internal review identified the need to distinguish String value from its separate heap buffer.",
+      "Final internal review required unambiguous bc comparison, all result-affecting composite-key inputs and reuse wording without a correctness guarantee."
+    ],
+    "resolution": "Four posters edited with built-in image_gen and individually inspected; 91/92 body scope clarified, String primary reference added; EN91 footer restored after layout pressure. Every final poster is passed.",
+    "unaffected": "89/90 posters unchanged."
+  }
+}
