@@ -75,3 +75,19 @@ The user requires this permanently for the whole project and every later season:
   一个过程是对的” and “亲手造一个规则世界”.
 - The review applies to all existing seasons as well as future content. Record
   reviewed scope, decisions and actual corrections; do not claim human validation.
+
+
+## Core units and integrated case articles / 基础单元与综合案例
+
+The original blueprint explicitly says a unit may have 1–3 illustrated articles
+and “72 不是最终文章总数”. Season 06 completes the 72 canonical units. Season 07
+follows the four original recurring cases across twelve additional illustrated
+articles. These reuse original unit IDs and link their canonical background
+lessons; they do not add or replace core units. `curriculum/casebook.json` records
+the original-case trace. Keep curriculum coverage separate from article count,
+preserve all canonical URLs, and distinguish a new case application from a new
+fundamental topic. No exercises are introduced.
+
+原规划明确允许单元拆成多篇图解；第六期补齐72个单元，第七期依原有四条案例
+综合运用。综合案例标记为`case-study`，保留所复用的原单元与前置课程链接；
+课程地图仍按72个基础单元统计，不能把文章总数当作基础知识覆盖数。

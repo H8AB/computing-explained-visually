@@ -1,0 +1,336 @@
+{
+  "unit_id": "T04-L4",
+  "track": "T04",
+  "level": "L4",
+  "original_title_zh": "算力为什么不等于实际速度",
+  "original_title_en": "Why peak compute is not actual speed",
+  "id": "80",
+  "slug": "photo-processing-memory-cache",
+  "prerequisites": [
+    "53",
+    "63",
+    "64"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "lesson_type": "case-study",
+  "case_id": "photos",
+  "related_unit_ids": [
+    "T04-L4",
+    "T05-L5",
+    "T04-L5"
+  ],
+  "current_context_ids": [
+    "s7-memory-measurement"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "PyTorch 2.15 — CUDA semantics, memory management",
+      "url": "https://docs.pytorch.org/docs/2.15/notes/cuda.html#cuda-memory-management",
+      "supports": "Caching allocator versus live tensor memory, asynchronous device work and profiling boundaries; no GPU measurements were run.",
+      "supports_zh": "核对分配器缓存与活跃张量内存、异步设备工作及测量边界；未实际测评GPU。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Python — tracemalloc",
+      "url": "https://docs.python.org/3/library/tracemalloc.html",
+      "supports": "Python allocation tracing and snapshot scope; it is not a universal resident/native/device-memory measurement.",
+      "supports_zh": "核对Python分配追踪和快照范围，不把它当作驻留、原生和设备内存的全面测量。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Pillow 13.0.0 — Image module",
+      "url": "https://pillow.readthedocs.io/en/stable/reference/Image.html",
+      "supports": "File identification versus deferred pixel loading, crop coordinates and image-processing buffers; Pillow is not used by the local tuple demo.",
+      "supports_zh": "核对文件识别与延后像素加载、裁切坐标及图像处理边界；本地元组演示没有使用Pillow。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "NumPy 2.5 — Copies and views",
+      "url": "https://numpy.org/doc/stable/user/basics.copies.html",
+      "supports": "Shared data views, materialized copies and non-contiguous reshape conditions; no NumPy performance claim.",
+      "supports_zh": "核对共享视图、实际副本与非连续重排的条件，不据此提出NumPy性能实测结论。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s5",
+      "title": "Pillow — 13.0.0 release notes, October 16, 2026",
+      "url": "https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html",
+      "supports": "Dated image-parser and resource-handling security maintenance; not a claim that a version guarantees safety or that the teaching code uses Pillow.",
+      "supports_zh": "核对图像解析器及资源处理的日期安全维护记录；不声称某版本保证安全，本课代码也不使用Pillow。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Photo processing memory, caches and performance",
+    "dek": "Estimate live image data, separate three kinds of cache and locate the actual processing bottleneck.",
+    "scenario": "An album adds AI features and parallel workers. Performance depends on how much decoded data remains alive, what can be reused and how work crosses CPU/device boundaries.",
+    "sections": [
+      {
+        "heading": "Decoded pixels, files and process memory are different quantities",
+        "paragraphs": [
+          "A photo file can be small while its decoded image is large. For a hypothetical 4000 × 3000 opaque image with three 8-bit RGB channels, raw channel payload is 4000 × 3000 × 3 = 36,000,000 bytes, or 36 decimal MB. Here MB means 1,000,000 bytes, not MiB. This assumes no alpha channel or row padding. Encoded size depends on a file format and compression, while runtime memory also contains objects, buffers and allocations.",
+          "Eight such decoded images alive together require 8 × 36 = 288 MB of payload. Adding a hypothetical shared 64 MB workspace gives 352 MB. This is a capacity estimate, not an allocation measurement: the code prints the teaching budget and does not decode eight real photos. Extra copies, high-precision pixels, metadata, decoder state, model data and runtime overhead can raise the actual peak. A small source file is therefore not a sufficient admission rule. For untrusted uploads, dimension checks and bounded decoder work matter as well: a file-size limit alone does not control expansion. Pillow’s October 2026 release notes also illustrate that native image parsers have a separate maintenance and security boundary."
+        ]
+      },
+      {
+        "heading": "Bound the amount of work that is simultaneously alive",
+        "paragraphs": [
+          "An eager producer can decode images faster than workers finish, growing a queue that retains every buffer. Increasing workers may worsen memory pressure rather than improve completion time. A bounded pipeline limits in-flight work and applies backpressure, making producers wait or reject new work under an explicit policy. Release or reuse buffers after their final consumer; a lingering reference can keep data alive even when the visible task appears finished.",
+          "If only two decoded images are live with the same shared 64 MB workspace, the modeled payload-plus-workspace budget is 2 × 36 + 64 = 136 MB. That conditional estimate is not a recommendation to always use two workers, and other resources still need headroom. Larger batches can improve throughput or amortize overhead while increasing peak memory and first-result delay. Choose concurrency from resource budgets, workload and measured outcomes, not from a CPU-core count alone."
+        ]
+      },
+      {
+        "heading": "Distinguish locality, result reuse and allocator reuse",
+        "paragraphs": [
+          "A CPU cache holds nearby memory data so repeated or spatially local accesses can avoid slower transfers. Traversing a contiguous image predictably can use locality better than scattered access, subject to the actual layout. A crop or transpose is not universally free: array libraries may produce a shared view or materialize a copy. NumPy documents that views share storage and that some reshapes of non-contiguous data require copies; the standard-library teaching tuples are a different representation.",
+          "An album’s result cache instead reuses completed thumbnails. A meaningful key includes photo identity and version, orientation/crop, output size, color pipeline and algorithm version. A stale source must invalidate or change the key, and permission must still be checked on retrieval. Caching a result does not grant access. A device allocator cache is yet another concept: it retains reusable memory blocks, not necessarily image results. Conflating these caches hides both correctness and capacity problems."
+        ]
+      },
+      {
+        "heading": "A faster accelerator does not remove the rest of the pipeline",
+        "paragraphs": [
+          "An AI image workflow may read and decode on the CPU, preprocess, transfer data to a GPU, run inference and return or store results. Host RAM and device memory are separate resources, and source, staging and output buffers can coexist. Model weights, activations and workspaces consume additional device capacity. Offloading or transferring data can reduce one pressure while adding bandwidth and synchronization costs; it is not free memory.",
+          "Draw and measure the critical path before buying more arithmetic throughput. Decode, queueing, storage or transfer can dominate while a GPU waits. Conversely, reuse and sufficient batching can make accelerator work worthwhile for the right workload. The checked PyTorch 2.15 documentation distinguishes memory occupied by live tensors from memory reserved by its caching allocator. Clearing unused allocator cache does not free live tensors. This course ran no PyTorch, GPU, image model or hardware benchmark."
+        ]
+      },
+      {
+        "heading": "Measure the boundary that the user experiences",
+        "paragraphs": [
+          "A useful comparison fixes the source images, orientation, crop, output color/quality and workload. Separate cold from warm result-cache runs, include queueing and transfer in end-to-end latency, and report throughput together with peak memory. An asynchronous launch returning quickly is not completed device work; timing needs appropriate synchronization or device events. Python tracemalloc tracks allocations through Python’s tracing hooks, not a universal measurement of resident RAM, native decoder buffers or GPU memory.",
+          "The companion photo.py exercises the synthetic color-array pipeline and prints the budget, with expected output and five maintainer tests. It does not implement the bounded worker queue or the proposed profiling setup. Those are explicit engineering extensions, not claimed results. AI-generated optimization suggestions should preserve the 188/188/0 color result and coordinate semantics, or clearly declare a changed output contract. Budget live data, choose a bounded policy, then measure the bottleneck before claiming faster, cheaper or more reliable processing."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Photo processing memory, caches and performance",
+      "nodes": [
+        {
+          "label": "One image",
+          "detail": "4000 × 3000 × 3 = 36 MB"
+        },
+        {
+          "label": "Eight live",
+          "detail": "8 × 36 = 288 MB"
+        },
+        {
+          "label": "Workspace",
+          "detail": "288 + 64 = 352 MB"
+        },
+        {
+          "label": "Conditional alternative",
+          "detail": "2 × 36 + 64 = 136 MB"
+        },
+        {
+          "label": "Evidence",
+          "detail": "Bound in-flight work and measure end to end"
+        }
+      ],
+      "caption": "All MB are decimal and the workspace is hypothetical. The estimates do not measure process RAM or device memory; code runs only synthetic RGB arrays.",
+      "alt": "All MB are decimal and the workspace is hypothetical. The estimates do not measure process RAM or device memory; code runs only synthetic RGB arrays."
+    },
+    "walkthrough": [
+      {
+        "title": "Budget",
+        "text": "Distinguish encoded files, raw pixels and actual peak memory."
+      },
+      {
+        "title": "Bound work",
+        "text": "Limit simultaneously live data and account for other buffers."
+      },
+      {
+        "title": "Identify reuse",
+        "text": "Separate CPU, image-result and allocator caches."
+      },
+      {
+        "title": "Measure",
+        "text": "Include queueing, decode, transfer and output quality in the comparison."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A 36 MB image always uses exactly 36 MB of process memory.",
+        "correction": "That is only the hypothetical raw channel payload; layout, copies and runtime add costs."
+      },
+      {
+        "claim": "Clearing GPU cache frees every tensor.",
+        "correction": "It can release unused allocator blocks; live tensors still occupy memory."
+      }
+    ],
+    "industry": {
+      "title": "Data movement and software choices shape hardware value",
+      "body": "Layout, decoder work, device capacity and resource policies decide whether extra compute helps."
+    },
+    "ai": {
+      "title": "Model capacity is additional work and memory",
+      "body": "Weights, activations and transfer buffers share a workflow with image preprocessing; no GPU was run here."
+    },
+    "takeaways": [
+      "Budget simultaneous live buffers, not source file sizes.",
+      "Reuse only under correct identity, version and permission rules.",
+      "Measure quality, latency, throughput and peak memory together."
+    ],
+    "glossary": [
+      {
+        "term": "Backpressure",
+        "definition": "Making upstream work slow or wait when downstream capacity is limited."
+      },
+      {
+        "term": "In-flight work",
+        "definition": "Tasks and associated data accepted but not yet fully released."
+      },
+      {
+        "term": "View",
+        "definition": "A different interpretation of shared array storage, rather than an independent data copy."
+      },
+      {
+        "term": "Result cache",
+        "definition": "Stored completed output reused for a matching request identity."
+      },
+      {
+        "term": "Reserved device memory",
+        "definition": "Memory a runtime allocator manages, including blocks not occupied by live tensors."
+      }
+    ]
+  },
+  "zh": {
+    "title": "相册处理的内存、缓存与性能",
+    "dek": "估算同时存活的图像数据，区分三种缓存，再找真正的处理瓶颈。",
+    "scenario": "相册加入AI与并行工作线程后，性能取决于多少解码数据仍然存活、哪些工作可以复用，以及CPU与设备之间怎样搬运。",
+    "sections": [
+      {
+        "heading": "解码像素、文件与进程内存是不同数量",
+        "paragraphs": [
+          "照片文件很小，解码图像仍可能很大。假设宽4000、高3000、不透明、每个RGB通道8位，原始通道负载为4000乘3000乘3，共36,000,000字节，即36 MB。本课MB按1,000,000字节计算，不是MiB；并假设没有alpha通道和行填充。编码大小取决于格式与压缩，运行内存还要容纳对象、缓冲区和分配开销。",
+          "八张这样的解码图同时存活，像素负载为8乘36，共288 MB。再加假设共享工作区64 MB，得到352 MB。这是容量估算，不是实际分配测量；代码只是打印预算，没有解码八张真实照片。额外副本、高精度像素、元数据、解码状态、模型和运行时都可能抬高峰值，因此不能仅按上传文件大小决定能接多少任务。 对不可信上传，还须检查尺寸并限制解码工作量，文件大小上限不能单独约束展开规模。Pillow在2026年10月的发布记录也说明，原生图像解析器另有维护与安全边界。"
+        ]
+      },
+      {
+        "heading": "限制同时存活的工作量",
+        "paragraphs": [
+          "若生产者解码速度比工作线程处理速度快，队列会不断保留图像缓冲区。加线程可能加剧内存压力，而不是缩短完成时间。有界流水线限制在途工作，并通过背压让生产者等待，或按明确策略拒绝新任务。最后一个使用者完成后应释放或复用缓冲区；只要还保留引用，即使界面显示任务结束，数据仍可能存活。",
+          "若只有两张解码图同时存活，仍共用64 MB工作区，则该部分预算为2乘36加64，共136 MB。这不表示任何系统都应该用两个工作线程，其他资源仍须留余量。大批次可能提高吞吐、摊薄固定开销，也会增加峰值内存与首结果等待。并发度应依据预算、工作量和实测结果决定，不能只看CPU核心数量。"
+        ]
+      },
+      {
+        "heading": "区分局部性、结果复用与内存块复用",
+        "paragraphs": [
+          "CPU缓存保存附近内存数据，让重复或相邻访问有机会少走较慢传输路径。按连续布局遍历图像，通常比散乱访问更容易利用局部性，但取决于实际布局。裁切或转置并非永远不复制：数组库可能返回共享视图，也可能物化副本。NumPy文档说明视图共享存储，某些非连续数组重排需要复制；本课标准库元组则是另一种表示。",
+          "相册结果缓存复用的是已经生成的缩略图。有效缓存键应包含照片身份与版本、方向与裁切、目标尺寸、颜色流程及算法版本；源内容改变要失效或换键，读取时仍须检查权限。缓存命中不能授予访问权。设备分配器缓存又不同，它保留可复用内存块，不一定保留图像结果。混淆这些缓存，会同时掩盖正确性与容量问题。"
+        ]
+      },
+      {
+        "heading": "加速器更快，不会消除其余流程",
+        "paragraphs": [
+          "AI图像工作流可能先由CPU读取、解码和预处理，再传到GPU推理，最后返回或存储结果。主机RAM与设备显存是不同资源，源图、传输暂存和输出缓冲区可能同时存在；模型权重、激活和工作区也占显存。卸载或搬运可能减轻某处容量压力，却新增带宽与同步成本，并不是免费增加内存。",
+          "采购更多算术吞吐之前，应先画出并测量关键路径。解码、排队、存储或传输可能占主导，让GPU等待；在适当工作量下，复用和足够批次又能让加速器发挥作用。核对的PyTorch 2.15文档区分活跃张量占用与分配器保留内存，清理闲置缓存不会释放活跃张量。本课程未执行PyTorch、GPU、图像模型或硬件测评。"
+        ]
+      },
+      {
+        "heading": "测量用户真正经历的边界",
+        "paragraphs": [
+          "公平比较要固定源图、方向、裁切、颜色与质量，以及工作量。结果缓存冷、热状态分开，端到端延迟须计排队和传输，并同时报告吞吐与内存峰值。异步任务启动迅速返回，不代表设备已经完成；计时要采用适当同步或设备事件。Python的tracemalloc追踪经Python钩子记录的分配，不能代替驻留RAM、原生解码缓冲区或GPU显存的全面测量。",
+          "配套photo.py运行合成色块流程并打印预算，附精确预期输出与五项维护测试；它没有实现图中的有界工作队列或性能采样方案。这些属于明确提出的工程扩展，不是已取得的结果。AI生成的优化应保持188/188/0颜色和坐标语义，或清楚声明改变了输出合同。先数存活数据、设有界策略，再测瓶颈，才有依据判断更快、更省或更可靠。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "相册处理的内存、缓存与性能",
+      "nodes": [
+        {
+          "label": "单图",
+          "detail": "4000×3000×3＝36 MB"
+        },
+        {
+          "label": "八图存活",
+          "detail": "8×36＝288 MB"
+        },
+        {
+          "label": "工作区",
+          "detail": "288＋64＝352 MB"
+        },
+        {
+          "label": "另一个条件",
+          "detail": "2×36＋64＝136 MB"
+        },
+        {
+          "label": "证据",
+          "detail": "限制在途工作，测量完整路径"
+        }
+      ],
+      "caption": "MB均为十进制，工作区为假设。这些估算没有测量驻留RAM或设备显存；代码只运行合成RGB数组。",
+      "alt": "MB均为十进制，工作区为假设。这些估算没有测量驻留RAM或设备显存；代码只运行合成RGB数组。"
+    },
+    "walkthrough": [
+      {
+        "title": "预算",
+        "text": "区分编码文件、原始像素与实际峰值。"
+      },
+      {
+        "title": "限制工作",
+        "text": "约束同时存活数据，计入其他缓冲区。"
+      },
+      {
+        "title": "识别复用",
+        "text": "区分CPU缓存、图像结果缓存与分配器缓存。"
+      },
+      {
+        "title": "测量",
+        "text": "比较时计入排队、解码、传输与输出质量。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "36 MB图像总是恰好占36 MB进程内存。",
+        "correction": "36 MB只是假设原始通道负载，布局、副本与运行时还会占用。"
+      },
+      {
+        "claim": "清理GPU缓存会释放全部张量。",
+        "correction": "能释放的是闲置分配器内存块；活跃张量仍占内存。"
+      }
+    ],
+    "industry": {
+      "title": "数据移动与软件选择决定硬件价值",
+      "body": "布局、解码、设备容量和资源策略，决定更多算力能否起作用。"
+    },
+    "ai": {
+      "title": "模型容量是额外工作和内存",
+      "body": "权重、激活、搬运缓冲区与图像预处理同处一条流程；本例未运行GPU。"
+    },
+    "takeaways": [
+      "按同时存活缓冲区预算，不只看源文件大小。",
+      "结果复用须匹配身份、版本和权限。",
+      "同时测质量、延迟、吞吐与内存峰值。"
+    ],
+    "glossary": [
+      {
+        "term": "背压",
+        "definition": "下游容量有限时，让上游减速或等待的机制。"
+      },
+      {
+        "term": "在途工作",
+        "definition": "已接收、但任务与数据还没有完全释放的工作。"
+      },
+      {
+        "term": "视图",
+        "definition": "对共享数组存储的另一种解释，不是独立数据副本。"
+      },
+      {
+        "term": "结果缓存",
+        "definition": "保存已完成输出，在请求身份匹配时复用。"
+      },
+      {
+        "term": "设备保留内存",
+        "definition": "运行时分配器管理的内存，包括没有被活跃张量占用的块。"
+      }
+    ]
+  }
+}

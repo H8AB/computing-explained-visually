@@ -12,8 +12,22 @@ lessons=[read(str(p.relative_to(ROOT))) for p in sorted((ROOT/'content/lessons')
 by_id={l['id']:l for l in lessons}
 allocated=[i for season in seasons['seasons'] for i in season['lesson_ids']]
 assert len(allocated)==len(set(allocated)) and set(allocated)==set(by_id)
-unit_to_lesson={l['track']+'-'+l['level']:l['id'] for l in lessons}
-assert len(unit_to_lesson)==len(lessons),'Original units must not be duplicated.'
+foundations=[l for l in lessons if l.get('lesson_type','unit')=='unit']
+cases=[l for l in lessons if l.get('lesson_type')=='case-study']
+assert len(foundations)+len(cases)==len(lessons),'Unknown lesson type'
+unit_to_lesson={l['track']+'-'+l['level']:l['id'] for l in foundations}
+assert len(unit_to_lesson)==len(foundations),'Canonical original units must not be duplicated.'
+if cases:
+    casebook=read('curriculum/casebook.json')
+    blueprint=read('curriculum/original-blueprint.json')
+    assert len(unit_to_lesson)==72,'Casebook follows the complete original core'
+    assert len(casebook['cases'])==len(blueprint['case_studies'])==4
+    assert [c['original_name_zh'] for c in casebook['cases']]==[c['name'] for c in blueprint['case_studies']]
+    case_ids=[i for c in casebook['cases'] for i in c['lesson_ids']]
+    assert len(case_ids)==len(set(case_ids)) and set(case_ids)=={l['id'] for l in cases}
+    for c in casebook['cases']:
+        assert len(c['lesson_ids'])==3
+        assert all(by_id[i]['case_id']==c['id'] for i in c['lesson_ids'])
 roadmap=read('curriculum/roadmap.json')
 mapped={u['id']:u for track in roadmap['tracks'] for u in track['units']}
 assert set(mapped)==set(units)
@@ -32,7 +46,15 @@ for season in seasons['seasons']:
         if season['id']>1:
             assert l['season']==season['id'] and l['unit_id']==uid
             assert l.get('original_title_zh',l['zh']['title'])==units[uid]['title'],(i,'Original title trace lost')
-            assert l['prerequisites']==expected,(i,'Original prerequisites changed')
+            if l.get('lesson_type')=='case-study':
+                related=l['related_unit_ids']
+                assert uid in related and len(related)==len(set(related))
+                assert set(related)<=set(units),(i,'Unknown related unit')
+                expected=sorted((unit_to_lesson[u] for u in related),key=int)
+                assert l['prerequisites']==expected,(i,'Case prerequisites must link the reused canonical units')
+                assert all(int(p)<int(i) for p in expected)
+            else:
+                assert l['prerequisites']==expected,(i,'Original prerequisites changed')
     if season.get('current_context_path'):
         context=read(season['current_context_path']);ids=set(season['lesson_ids'])
         evidence={n['id']:n for n in context['notes']}
@@ -41,7 +63,11 @@ for season in seasons['seasons']:
         for n in evidence.values():
             assert n['url'].startswith('https://') and n['source'] and n['lesson_ids']
             assert set(n['lesson_ids'])<=ids
-            assert date.fromisoformat(n['published'])<=date.fromisoformat(context['verified_at'])
+            event=n.get('published') or n.get('document_updated_at') or n.get('observed_at')
+            assert event and date.fromisoformat(event)<=date.fromisoformat(context['verified_at'])
+            if not n.get('published'):
+                assert n.get('publication_date_status')=='unknown'
+                assert n.get('document_updated_at') or n.get('observed_at')
             for lang in ['en','zh']:
                 assert all(n[lang][k] for k in ['body','implication','limit'])
         for i in ids:
@@ -51,4 +77,4 @@ for season in seasons['seasons']:
 for path in ['AGENTS.md','PROJECT_BRIEF.md','EDITORIAL.md','curriculum/original-blueprint.json',
              '.cursor/rules/course-editorial.mdc']:
     assert (ROOT/path).is_file(),('Retained context missing',path)
-print(f'{len(lessons)}/72 units: original mapping, prerequisites and dated industry/society/AI context verified.')
+print(f'{len(foundations)}/72 original units + {len(cases)} integrated case lessons: mapping, prerequisites and dated industry/society/AI context verified.')

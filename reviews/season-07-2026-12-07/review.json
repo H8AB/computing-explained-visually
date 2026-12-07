@@ -1,0 +1,70 @@
+{
+  "release_version": "0.7.0",
+  "reviewed_at": "2026-12-07",
+  "lesson_ids": [
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84"
+  ],
+  "selected_posters": 24,
+  "original_units": 72,
+  "integrated_case_articles": 12,
+  "review_mode": "AI-assisted author inspection and owner technical, visual, source and implementation review; no independent human peer review or learner study",
+  "preservation": {
+    "baseline_commit": "a310f5a1467662df90e56b8c8c8c103ab2230cf1",
+    "all_prior_lesson_language_objects_unchanged": 72,
+    "prior_lesson_json_exact_bytes": 70,
+    "citation_only_updates": [
+      "17",
+      "46"
+    ],
+    "prior_selected_pngs_preserved": 144
+  },
+  "integration_corrections": [
+    "Industry/AI supplements73–76 normalized from strings to title/body objects without changing their existing bodies; validator now checks this schema.",
+    "Browser regression found case h4 headings broke the old h3-only bookmark lookup; semantic title attributes and backwards-compatible heading lookup repaired it. Search now hides empty case groups.",
+    "Actual publication dates remain distinct from document updates or observation dates; unknown publication dates remain null.",
+    "17/46 cite RFC9846 with the original RFC8446 reference and actual old check dates retained; the teaching text and selected images are unchanged.",
+    "Payment timeout illustration77 now distinguishes the still-reserved database order from the client’s unknown payment outcome."
+  ],
+  "implementation_checks": {
+    "python_maintainer_tests": 96,
+    "new_case_tests": 26,
+    "new_examples": [
+      "message-case",
+      "shopping-case",
+      "photo-case",
+      "assistant-case"
+    ],
+    "scope": "Local standard-library fixtures; synthetic inputs, separate ledgers, trusted preset identities; no LLM, payment API, real photo, GPU or production deployment benchmark."
+  },
+  "technical_cross_checks": [
+    "Stored/delivered/read evidence and lost-acknowledgement retry, separate sender/recipient persistence",
+    "Atomic outbox and receiver deduplication versus global consensus; bounded key retention",
+    "Request-based SLO9992/10000, error budget10 used8 remaining2, endpoint/AI data paths",
+    "Conditional stock reservation, insertion rollback, payment ambiguity and cumulative sequential refund authority",
+    "Scoped monthly cost400+500+100=1000 and0.10/completed order; candidate/control release evidence",
+    "Clockwise orientation before cropping; linear-light average188/188/0 versus encoded average128/128/0",
+    "Raw RGB payload24→3 bytes; modeled decode36MB, eight288+64=352MB and conditional two136MB",
+    "Source permissions, logical cache invalidation, deletion replay, provenance/consent limits",
+    "Quoted source versions and eight separately specified behavior checks; not general AI answer accuracy",
+    "Ticket version4→5, persistent r1 replay, new stale r2 and changed-payload rejection; trusted BooleanTrue validation"
+  ],
+  "validation_evidence": [
+    "checks.json",
+    "site-qa.json",
+    "73-76.json",
+    "73-76-verification.json",
+    "77-80.json",
+    "81-84.json"
+  ]
+}

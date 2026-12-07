@@ -45,6 +45,10 @@ for l in lessons:
         v=l[lang]
         assert required<=set(v), (l['id'],lang)
         assert not({'activity','quiz','exercises','assignments'}&set(v))
+        for context in ['industry','ai']:
+            assert isinstance(v[context],dict),(l['id'],lang,context,'Expected title/body object')
+            assert {'title','body'}<=set(v[context])
+            assert all(isinstance(v[context][key],str) and v[context][key].strip() for key in ['title','body'])
         assert 4<=len(v['sections'])<=6
         assert 3<=len(v['walkthrough'])<=5
         assert len(v['takeaways'])==3

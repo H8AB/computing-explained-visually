@@ -39,3 +39,5 @@ monitor or promise unattended factual updates. Independent technical and learner
 review remain open contribution opportunities.
 
 Season 06 (0.6.0) source checks: 2026-12-07. Dated current evidence is retained in `radar/2026-12-07-season6.json` with next review 2027-01-07. New durable explanations are due for foundation review by 2027-06-07, or earlier after a known error. Release review scope is recorded under `reviews/season-06-2026-12-07/`.
+
+Season 07 (0.7.0) source checks: 2026-12-07. Dated current evidence is retained in `radar/2026-12-07-season7.json` with next review 2027-01-07. New durable explanations are due for foundation review by 2027-06-07, or earlier after a known error. Release review scope is recorded under `reviews/season-07-2026-12-07/`.

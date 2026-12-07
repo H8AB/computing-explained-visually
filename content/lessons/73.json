@@ -1,0 +1,297 @@
+{
+  "id": "73",
+  "unit_id": "T06-L2",
+  "related_unit_ids": [
+    "T06-L2",
+    "T10-L2",
+    "T07-L2"
+  ],
+  "case_id": "messages",
+  "slug": "message-delivery-receipts",
+  "track": "T06",
+  "level": "L2",
+  "lesson_type": "case-study",
+  "prerequisites": [
+    "18",
+    "20",
+    "46"
+  ],
+  "original_title_zh": "一个请求经历了什么",
+  "original_title_en": "The life of a request",
+  "current_context_ids": [
+    "s7-endpoint-ai-access"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "en": {
+    "title": "Message sending, delivery and read receipts",
+    "dek": "One message, several pieces of evidence: follow what each participant can actually know.",
+    "scenario": "Alice sends “Meet at 18:00” to Bob with operation ID m1. The first delivery acknowledgement is lost. Why can Bob already have the message while Alice still sees an unconfirmed status?",
+    "sections": [
+      {
+        "heading": "1. A status describes evidence, not the whole world",
+        "paragraphs": [
+          "A send button starts a process rather than proving a result. Before an application request, a real client may resolve a service name, establish a connection and authenticate the service; cached answers and existing connections can skip some setup. Network packets then carry an application request. A successful transport write does not by itself show that the service committed a message, much less that Bob received it. These are distinct boundaries with different acknowledgements.",
+          "Our local demonstration starts at the application boundary. Alice supplies sender alice, recipient bob, stable operation ID m1 and body “Meet at 18:00”. The server commits a message plus a pending-delivery record and returns sequence 1. Its status is stored. This is a teaching status, not a claim about a particular app’s internal schema. Signal’s published sending, sent, delivered and read indicators provide a real example of separating stages."
+        ]
+      },
+      {
+        "heading": "2. The acknowledgement can disappear after the message arrives",
+        "paragraphs": [
+          "On delivery attempt 1, the recipient inserts m1 into its separate SQLite inbox and commits. The simulated acknowledgement disappears before the server records success. The recipient now has one copy, but the server still reports stored. A timeout establishes that the expected response did not arrive in time; it cannot distinguish “nothing happened” from “the action happened and its reply was lost”. Both histories fit the same observation.",
+          "The server retries the same operation. The receiver recognizes the persisted key (alice, m1, bob), avoids another insert, and acknowledges. Only then does the server mark its outbox row delivered. The final count is two delivery attempts and one recipient copy. This does not mean only one packet or execution occurred. It means the chosen receiver effect is deduplicated while the key and its record remain valid."
+        ]
+      },
+      {
+        "heading": "3. Read is a separate recipient event",
+        "paragraphs": [
+          "Delivery confirms a receiving endpoint, not a person’s attention. In the demonstration, mark_read accepts Bob’s trusted identity only after the server has a delivery acknowledgement. It rejects another recipient and rejects an early read event. After Bob’s event, status changes from delivered to read. Real products choose their own receipt policies; an open conversation, a notification preview or a disabled receipt can lead to different observable behavior.",
+          "Signal documents read receipts as optional and requires both contacts to enable them. Therefore a missing read indication is not evidence that a person ignored the message. Even a valid receipt cannot prove comprehension, agreement or consent. A work notification asking for a decision should have an explicit acknowledgement action when the business needs one, rather than treating a visual tick as authorization."
+        ]
+      },
+      {
+        "heading": "4. Message order and protected transport have limited scope",
+        "paragraphs": [
+          "Sequence 1 is assigned by this one server database. The dispatcher reads pending rows in sequence order, but a single-message run cannot establish global ordering across devices, regions or concurrent senders. A production design must state whether order is per conversation, sender or queue, and how gaps and retries are handled. Likewise a CDN cache can accelerate public assets without making a private chat response safe to share between users.",
+          "Transport encryption protects a connection between its endpoints; message delivery and read receipts are application decisions above it. End-to-end encryption changes which parties can recover content, but decrypted text still appears on an authorized recipient’s device. Giving an AI assistant permission to inspect that screen or notifications creates another data path. Reliability evidence and permission to read content must be reviewed separately."
+        ]
+      },
+      {
+        "heading": "5. Use the trace without overstating the model",
+        "paragraphs": [
+          "The complete offline example is examples/message-case/message.py. It uses one process and two SQLite files, with preset trusted identities and simulated delivery. It implements no public network, authentication, TLS, end-to-end encryption or consensus. Its five maintenance tests cover restart deduplication, conflicting payloads, acknowledgement loss, read-event checks and rollback when the outbox insert fails. Passing these checks is evidence about this implementation and these cases, not every failure schedule.",
+          "On November 20, 2026, Signal reported restrictions on operating-system AI capture of message content, while describing platform gaps and an incomplete remedy. The enduring lesson is to draw the boundary after decryption as well as along the network. This article uses that provider report to motivate permission review; it neither tests those protections nor treats a delivery receipt as a privacy guarantee. Sources were checked on December 7, 2026."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Two attempts, one recipient copy",
+      "nodes": [
+        {
+          "label": "stored",
+          "detail": "Server committed message + pending record."
+        },
+        {
+          "label": "ack lost",
+          "detail": "Recipient has 1 copy; server still says stored."
+        },
+        {
+          "label": "delivered",
+          "detail": "Same-key retry acknowledged; still 1 copy."
+        },
+        {
+          "label": "read",
+          "detail": "Bob supplies a separate read event."
+        }
+      ],
+      "caption": "A sender-visible state can lag the recipient’s committed state.",
+      "alt": "Swimlanes separate Alice, server and Bob; the lost acknowledgement leaves the server stored while Bob already has one copy."
+    },
+    "walkthrough": [
+      {
+        "title": "Submit m1",
+        "text": "Alice reuses m1 for the same body; sequence remains 1."
+      },
+      {
+        "title": "Lose the first acknowledgement",
+        "text": "Recipient commits one copy; server status stays stored."
+      },
+      {
+        "title": "Retry and read",
+        "text": "Attempt 2 is deduplicated; delivery acknowledgement then Bob’s event produce delivered and read."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A timeout means the message was not delivered.",
+        "correction": "A committed delivery with a lost reply looks the same to the waiting sender."
+      },
+      {
+        "claim": "Read proves the person understood.",
+        "correction": "A receipt is an application event with a policy, not a test of comprehension."
+      }
+    ],
+    "industry": {
+      "title": "Receipts for work messages",
+      "body": "Work chat, incident alerts and appointment reminders need a defined receiving endpoint and sometimes an explicit human response. A fast request is not enough to prove either."
+    },
+    "ai": {
+      "title": "Drafts, sending and content access",
+      "body": "An AI-generated reply remains a draft until a permitted send action is performed. An assistant’s access to decrypted chat text is a separate authorization decision from message transport."
+    },
+    "takeaways": [
+      "Separate committed facts from what each participant has observed.",
+      "Reuse a stable operation ID when retrying the same operation.",
+      "Delivery, read status, human consent and content privacy are different claims."
+    ],
+    "glossary": [
+      {
+        "term": "Acknowledgement",
+        "definition": "A response asserting that a particular stage has completed."
+      },
+      {
+        "term": "Deduplication",
+        "definition": "Recognizing a repeated operation so a selected effect is not repeated."
+      },
+      {
+        "term": "Read receipt",
+        "definition": "An application event indicating a read condition under the product’s policy."
+      }
+    ]
+  },
+  "zh": {
+    "title": "消息发送、送达与已读状态",
+    "dek": "同一条消息会留下几种证据：分别追踪每一方实际知道什么。",
+    "scenario": "Alice 用操作编号 m1 给 Bob 发送“18:00见”。第一次送达确认丢失。为什么 Bob 已有消息，Alice 却还看不到送达状态？",
+    "sections": [
+      {
+        "heading": "1. 状态说明已获知的证据，不是全部事实",
+        "paragraphs": [
+          "点击发送只启动流程，并不直接证明结果。真实客户端可能先查询服务域名、建立连接并核验服务身份；缓存和已有连接可以省去部分准备。网络分组随后承载应用请求。把数据写入连接成功，不等于服务端已提交消息，更不等于 Bob 已收到。不同边界需要不同确认，不能把一个成功信号无限向后解释。",
+          "本地演示从应用层开始：Alice 提交发送者 alice、接收者 bob、稳定操作编号 m1，以及正文“18:00见”。服务端把消息和待投递记录共同提交，再返回序号1，状态为 stored（已存储）。这是教学模型的状态名称，不是在揭示某个聊天产品的内部表结构。Signal 公开区分发送中、已发送、已送达与已读，可作为真实产品中分阶段表达进度的例子。"
+        ]
+      },
+      {
+        "heading": "2. 消息到达后，确认仍可能丢失",
+        "paragraphs": [
+          "第一次投递中，接收端把 m1 插入另一份 SQLite 收件箱并提交。随后模拟的确认丢失，服务端来不及记下成功。此时接收端已有1份，服务端仍显示已存储。超时只说明预期响应未在期限内到达；“操作没发生”与“操作已发生，但回复丢了”都能产生同样的观察，因此不能仅凭超时判定送达失败。",
+          "服务端用同一操作再次投递。接收端找到已持久化的键 (alice, m1, bob)，不再插入第二份，随后返回确认。服务端收到确认才把待发记录标为 delivered（已送达）。最终是2次投递尝试、1份接收端副本。这不表示网络只传了一次，也不表示代码只运行一次；保证只针对去重记录保留期间、这个键所约束的接收效果。"
+        ]
+      },
+      {
+        "heading": "3. 已读需要另一个接收者事件",
+        "paragraphs": [
+          "送达确认指向接收端，不证明人的注意力。演示里的 mark_read 只接受可信预设身份 Bob，并要求服务端已获送达确认；换成其他接收者，或在确认之前报告已读，都会被拒绝。Bob 触发事件后才进入 read（已读）。真实产品可以采用不同策略，打开会话、预览通知与关闭回执都可能改变发送者看到的结果。",
+          "Signal 将已读回执设计为可选功能，双方都启用时才显示。因此，没有已读标记，不能推断对方故意不看。即使存在有效回执，也不能证明理解、同意或授权。在工作中，如果通知要求负责人批准变更，应设计明确的批准操作，而不是把一个勾或一次界面打开当成业务上的同意。"
+        ]
+      },
+      {
+        "heading": "4. 顺序和受保护连接各有作用范围",
+        "paragraphs": [
+          "序号1由这一份服务端数据库分配，投递器按序读取待发记录。但只有一条消息的演示，无法证明多设备、多地区、并发发送者之间的全局顺序。生产系统还要说明顺序是针对会话、发送者还是队列，如何处理空缺与重试。同样，CDN 能加速公开资源，不意味着私人聊天响应可以跨用户共用缓存；缓存键和访问控制都需要独立设计。",
+          "传输加密保护连接两端之间的数据，送达与已读则是更上层的应用判断。端到端加密进一步限制能恢复正文的参与方，但解密后的文字仍要在获授权的设备上显示。如果 AI 助手有权读取屏幕、通知或文件，数据就多了一条出口。消息是否可靠送达，与助手是否有权读取内容，必须分别审查。"
+        ]
+      },
+      {
+        "heading": "5. 完整追踪，也明确教学模型的边界",
+        "paragraphs": [
+          "完整离线示例位于 examples/message-case/message.py，使用单进程、两份 SQLite 文件、可信预设身份和模拟投递。它没有实现公网、认证、TLS、端到端加密或分布式共识。5项维护测试覆盖重启后去重、同键不同内容拒绝、确认丢失、已读事件检查，以及待发记录插入失败时的回滚。通过这些检查，是关于这段实现和这些案例的证据，不能扩展成任意故障时序下都正确。",
+          "2026年11月20日，Signal 公告限制操作系统 AI 捕获消息内容，同时说明措施不完整、不同平台存在缺口。这个当代情境提醒我们：除了画出网络通路，还要画出解密之后的数据访问边界。本课用提供方公告说明权限问题，没有实测这些保护，也不把送达回执当成隐私保证。资料于2026年12月7日核对。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "2次尝试，1份消息",
+      "nodes": [
+        {
+          "label": "已存储",
+          "detail": "服务端已提交消息与待发记录。"
+        },
+        {
+          "label": "确认丢失",
+          "detail": "接收端已有1份，服务端仍为已存储。"
+        },
+        {
+          "label": "已送达",
+          "detail": "同键重试获确认，副本仍为1份。"
+        },
+        {
+          "label": "已读",
+          "detail": "Bob 另行触发已读事件。"
+        }
+      ],
+      "caption": "发送端看到的状态，可能落后于接收端已经提交的事实。",
+      "alt": "Alice、服务端与Bob三条泳道分别展示请求、确认丢失、去重重试与已读事件。"
+    },
+    "walkthrough": [
+      {
+        "title": "提交 m1",
+        "text": "同一次发送使用相同编号和正文，序号仍为1。"
+      },
+      {
+        "title": "丢失首次确认",
+        "text": "接收端已提交1份，服务端状态仍为已存储。"
+      },
+      {
+        "title": "重试后再已读",
+        "text": "第2次投递去重；送达确认与Bob的已读事件分别推进状态。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "超时就说明消息没送到。",
+        "correction": "已提交但回复丢失，也会让等待者看到超时。"
+      },
+      {
+        "claim": "已读说明对方理解了。",
+        "correction": "回执是按产品策略产生的应用事件，不能检验理解。"
+      }
+    ],
+    "industry": {
+      "title": "工作消息的回执",
+      "body": "工作聊天、故障告警和预约提醒，需要先定义“谁收到”这一边界；有时还需要明确的人类回应，单看请求快不快并不足够。"
+    },
+    "ai": {
+      "title": "草稿、发送与读取权限",
+      "body": "AI 生成回复先是候选内容，只有获准发送操作才会提交；助手读取解密后聊天文字的权限，也应单独控制。"
+    },
+    "takeaways": [
+      "分清已提交的事实与各方已经观察到的证据。",
+      "同一操作重试时沿用稳定编号。",
+      "送达、已读、人类同意和内容隐私是不同判断。"
+    ],
+    "glossary": [
+      {
+        "term": "确认",
+        "definition": "说明某一具体处理阶段已完成的响应。"
+      },
+      {
+        "term": "去重",
+        "definition": "识别重复操作，避免再次产生指定效果。"
+      },
+      {
+        "term": "已读回执",
+        "definition": "按照产品策略报告已读条件成立的应用事件。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "signal-status",
+      "title": "How do I know if my message was delivered or read?",
+      "url": "https://support.signal.org/hc/en-us/articles/360007320751-How-do-I-know-if-my-message-was-delivered-or-read",
+      "supports": "Checks the product-level distinctions between sending, sent, delivered and read; does not specify our toy schema.",
+      "supports_zh": "核对产品层面的发送中、已发送、已送达、已读区别，不用于声称本例复现其内部结构。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "signal-read",
+      "title": "Read Receipts",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059812-Read-Receipts",
+      "supports": "Checks that read receipts are optional and both contacts must enable them.",
+      "supports_zh": "核对已读回执为可选功能，以及双方启用的条件。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "sqlite-transaction",
+      "title": "Transaction",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "supports": "Checks SQLite transaction boundaries used by the local example.",
+      "supports_zh": "核对本地示例所用 SQLite 事务边界。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "signal-ai-boundary",
+      "title": "Signal is Serious About Protecting Your Privacy",
+      "url": "https://signal.org/blog/protecting-your-privacy/",
+      "supports": "Provider report motivating an endpoint AI-access boundary; protections and platform limitations are not independently tested here.",
+      "supports_zh": "提供方公告用于说明端点 AI 访问边界；本课没有独立实测其保护措施与平台限制。",
+      "checked": "2026-12-07",
+      "published_at": "2026-11-20"
+    }
+  ]
+}

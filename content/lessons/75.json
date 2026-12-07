@@ -1,0 +1,307 @@
+{
+  "id": "75",
+  "unit_id": "T08-L4",
+  "related_unit_ids": [
+    "T08-L4",
+    "T10-L2",
+    "T06-L5"
+  ],
+  "case_id": "messages",
+  "slug": "message-reliability-privacy",
+  "track": "T08",
+  "level": "L4",
+  "lesson_type": "case-study",
+  "prerequisites": [
+    "46",
+    "56",
+    "65"
+  ],
+  "original_title_zh": "可靠性与成本如何一起设计",
+  "original_title_en": "Designing reliability and cost together",
+  "current_context_ids": [
+    "s7-endpoint-ai-access"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "en": {
+    "title": "Message service reliability and privacy",
+    "dek": "Measure a user-visible outcome, then trace what the measurement and the data access leave out.",
+    "scenario": "A work-message service meets a 99.9% target in a synthetic window. Can the team conclude that every message is timely, private and ready for an AI assistant to read?",
+    "sections": [
+      {
+        "heading": "1. Define the outcome before calculating availability",
+        "paragraphs": [
+          "A service level indicator, or SLI, turns a user expectation into a measurable ratio. For this hypothetical service, define a good send as a valid authenticated submission that receives a durable server-acceptance response within two seconds. Count each logical operation once, even if it has retries. Include eligible operations that time out or exceed that threshold as bad. Exclude malformed unauthenticated requests by a documented rule, not after seeing the result.",
+          "This acceptance SLI stops at the server boundary. It does not measure eventual delivery, read receipts or human response time. An offline recipient may take hours to reconnect while acceptance remains healthy. A team wanting a delivery objective must define another denominator and deadline, including how offline devices are treated. Otherwise excluding difficult cases can produce an attractive percentage that does not describe users’ experience."
+        ]
+      },
+      {
+        "heading": "2. Follow every number in the error budget",
+        "paragraphs": [
+          "In a fixed synthetic reporting window, 10,000 eligible logical sends include 8 bad outcomes and 9,992 good ones. The measured ratio is 9,992/10,000 = 99.92%. A service level objective, or SLO, of 99.9% permits a bad fraction of 0.1%; 10,000 × 0.001 = 10 bad outcomes. Eight have been used, leaving 2 for this fixed denominator. At 10 bad outcomes the SLO is just met; 11 would miss it.",
+          "This budget is not permission to lose any two particular messages, nor a prediction of the next failure. It supports an agreed operational decision: investigate consumption, compare changes and prioritize reliability work. A rolling window changes as old events leave and new ones enter, so its denominator and remaining budget can change. Our offline program prints the arithmetic from stipulated counts; it does not generate or monitor 10,000 production requests."
+        ]
+      },
+      {
+        "heading": "3. Observe the path without copying private content",
+        "paragraphs": [
+          "The lost-acknowledgement trace gives useful diagnostic events: operation accepted as sequence 1, dispatch attempt 1, receiver commit, acknowledgement timeout, attempt 2, confirmed delivery and a later read event. Server status alone cannot reveal every receiver fact. In production, correlate authorized records across boundaries and state clock or sampling limits. Prefer an opaque correlation identifier to copying message bodies, addresses, tokens or keys into unrestricted logs.",
+          "A durable queue also creates an operational obligation. If arrivals exceed completions, backlog grows even when individual accepted requests look fast. Queue depth, age of the oldest pending item, retry rate and latency percentiles expose different failures. Adding workers can raise pressure on the receiver; backoff, admission limits and recovery capacity need to be designed together. Retention and deletion policies apply to messages, outboxes, deduplication records, backups and diagnostic copies."
+        ]
+      },
+      {
+        "heading": "4. Encryption and AI access protect different boundaries",
+        "paragraphs": [
+          "TLS protects a connection against specified network threats; end-to-end encryption protects message content between its intended cryptographic endpoints. Neither means that displayed plaintext is inaccessible to software granted privileges on a recipient device. A screen-reading assistant, notification collector or copied transcript can move private content outside the original messaging path. Conversely, a reliable delivery service can still have poor access control or excessive retention.",
+          "Draw the data path explicitly: encrypted transport, authorized decryption, displayed message, optional assistant access, and any assistant storage or external processing. Put a permission decision at that new branch. Limit what the assistant can read and send, separate read permission from action permission, and avoid treating a message’s untrusted text as an instruction that grants tools. Our local example stores plaintext and trusted identities; it implements none of these cryptographic or authentication protections."
+        ]
+      },
+      {
+        "heading": "5. Use dated evidence to guide a bounded decision",
+        "paragraphs": [
+          "Signal’s November 20, 2026 announcement describes restricting operating-system AI capture of its screen content. It also states that screenshot restrictions are incomplete and cannot cover all platforms or other access paths. This provider account illustrates why endpoint permissions remain important after decryption. It is not an independent audit or evidence that every AI assistant reads every message. The referenced July 2026 TLS 1.3 specification, RFC 9846, supersedes RFC 8446.",
+          "For a work deployment, publish separate acceptance and delivery objectives, explain receipt privacy choices, test recovery, and assign responsibility for access and retention. Additional replicas or regions can change cost, latency, data location and failure modes; they do not remove these decisions. Google’s SRE guidance supplies a method for agreeing on objectives and error-budget policy, not a universal target. All counts here are synthetic; sources were checked on December 7, 2026."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "A good send is a defined event",
+      "nodes": [
+        {
+          "label": "SLI boundary",
+          "detail": "Durable acceptance response within 2 seconds; logical sends counted once."
+        },
+        {
+          "label": "Synthetic window",
+          "detail": "9992 good / 10000 eligible = 99.92%."
+        },
+        {
+          "label": "99.9% SLO",
+          "detail": "Bad budget 10; used 8; remaining 2."
+        },
+        {
+          "label": "Separate privacy branch",
+          "detail": "Decrypted text → permission gate → AI assistant."
+        }
+      ],
+      "caption": "Availability, delivery, human attention and private data access need separate definitions.",
+      "alt": "An acceptance boundary feeds the error-budget arithmetic; a separate endpoint diagram shows decrypted text passing through an AI permission gate."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the eligible population",
+        "text": "10000 valid logical sends in one synthetic window; retries do not inflate the denominator."
+      },
+      {
+        "title": "Calculate the ratio",
+        "text": "8 bad leaves 9992 good: 99.92%, above the 99.9% target."
+      },
+      {
+        "title": "Keep the boundaries",
+        "text": "Budget remaining is 2; this does not establish delivery, read status, privacy or future reliability."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "99.92% availability proves every message arrived.",
+        "correction": "This SLI measures timely durable acceptance; delivery requires another definition."
+      },
+      {
+        "claim": "Encrypted messages are automatically safe from endpoint AI access.",
+        "correction": "Decrypted screen, notification or file content can cross a separately authorized boundary."
+      }
+    ],
+    "industry": {
+      "title": "Operational indicators and private logs",
+      "body": "On-call teams need a shared outcome, denominator, window and response policy. Logging everything can make debugging easier while creating a second store of sensitive content."
+    },
+    "ai": {
+      "title": "Permission for AI summaries",
+      "body": "An AI summarizer should receive only permitted message content. Reliability dashboards and read receipts cannot grant it access or permission to act."
+    },
+    "takeaways": [
+      "Define good, eligible, deadline and reporting window before interpreting a percentage.",
+      "Use an error budget to coordinate change and reliability work.",
+      "Trace plaintext and metadata access after the encrypted network path ends."
+    ],
+    "glossary": [
+      {
+        "term": "SLI",
+        "definition": "A defined measure of an outcome users care about."
+      },
+      {
+        "term": "SLO",
+        "definition": "An agreed target for an SLI over a stated window."
+      },
+      {
+        "term": "Error budget",
+        "definition": "The permitted amount of bad outcomes under the chosen SLO and population."
+      },
+      {
+        "term": "Endpoint",
+        "definition": "A participant where protected communication is received or decrypted."
+      }
+    ]
+  },
+  "zh": {
+    "title": "消息服务的可靠性与隐私",
+    "dek": "先定义用户可感知的结果，再说明指标和数据权限各自没有覆盖什么。",
+    "scenario": "工作消息服务在虚构统计窗口里达到了99.9%的目标。团队能因此断言每条消息都及时、私密，而且可直接交给 AI 助手阅读吗？",
+    "sections": [
+      {
+        "heading": "1. 先定义结果，再计算可用性",
+        "paragraphs": [
+          "服务水平指标 SLI 把用户期待变成可测量的比例。本例假设“好”的发送是：有效、已认证的提交，在2秒内收到服务端持久接受的响应。按逻辑操作计数，同一次重试不多算一条；符合条件但超时或超过时限的操作算坏结果。格式错误、未通过认证的请求可按事先说明的规则排除，不能看完结果再调整口径。",
+          "这个“接受”指标止于服务端，不衡量最终送达、已读或人的回应。接收者离线数小时才上线，也可能不影响接受指标。如果团队需要送达目标，就要另定分母和期限，说明离线设备如何计入。否则只把困难情况排除，就能得到漂亮百分比，却不能描述用户实际体验。"
+        ]
+      },
+      {
+        "heading": "2. 把错误预算的每个数都算清楚",
+        "paragraphs": [
+          "在固定的虚构统计窗口中，10000次符合条件的逻辑发送里有8次坏结果、9992次好结果，指标为9992/10000=99.92%。服务水平目标 SLO 为99.9%，允许坏比例0.1%，所以10000×0.001=10次坏结果。已经用掉8次，还剩2次；这一结论以固定分母为条件。坏结果达到10次刚好满足目标，达到11次则不满足。",
+          "预算不是允许随意丢掉某两条消息，也不是对下一次故障的预测。它为事先约定的运维决策提供依据：调查消耗原因、比较变更影响、安排可靠性工作。滚动窗口会随旧事件退出、新事件进入而改变，分母和剩余额度也可能变化。离线程序只是打印预设计数的算术，没有实际生成或监测10000次生产请求。"
+        ]
+      },
+      {
+        "heading": "3. 观察处理链路，不顺手复制私密正文",
+        "paragraphs": [
+          "确认丢失轨迹能产生有用诊断事件：接受为序号1、第1次投递、接收提交、确认超时、第2次投递、送达确认以及后来的已读事件。只看服务端状态，无法得知接收端全部事实。生产环境需在授权范围内关联跨边界记录，并说明时钟和采样限制。宜采用不含个人信息的关联编号，避免把正文、地址、令牌或密钥复制到权限宽松的日志中。",
+          "持久队列还意味着运维责任。如果到达速度持续超过完成速度，即使单次接受很快，积压仍会增长。队列长度、最老待发项年龄、重试率和延迟分位数分别揭示不同问题。增加工作进程也可能压垮接收方，因此退避、准入限制与恢复容量要共同设计。消息、发件箱、去重记录、备份和诊断副本都应有保留与删除政策。"
+        ]
+      },
+      {
+        "heading": "4. 加密和 AI 访问，保护的是不同边界",
+        "paragraphs": [
+          "TLS 针对连接上的指定网络威胁提供保护，端到端加密则把正文保护延伸到预期的加密端点。但这不表示接收设备上已经显示的明文，对获得权限的软件也不可访问。读屏助手、通知采集器和复制出的聊天记录，都可能把内容带出原消息通路。反过来，消息可靠送达，也不证明访问控制合理、数据没有过度保留。",
+          "应明确画出数据路径：受保护传输、获准解密、屏幕显示、可选助手读取，以及助手自己的存储或外部处理；在新增分支放置权限决定。限制助手可读和可发送的范围，将读取权与行动权分开，不把消息中不可信的文字当成工具授权。本地示例使用明文和可信预设身份，没有实现这些加密或认证保护。"
+        ]
+      },
+      {
+        "heading": "5. 用有日期的证据支持有限结论",
+        "paragraphs": [
+          "Signal 在2026年11月20日公告限制操作系统 AI 捕获其屏幕内容，也说明截图限制并不完整，无法覆盖全部平台和其他访问方式。这是提供方说明，用来解释解密后为何仍需端点权限；它不是独立审计，也不能证明所有助手都会读取所有消息。本课引用2026年7月的 TLS 1.3 规范 RFC 9846，该文档已替代 RFC 8446。",
+          "工作部署应分别公布接受与送达目标，说明回执的隐私选择，验证恢复流程，并落实访问和保留责任。增加副本或地区会改变成本、延迟、数据位置和故障模式，不能省去这些决定。Google SRE 指南提供协商目标和错误预算政策的方法，并未给所有服务规定同一个目标。本课计数全部虚构，资料于2026年12月7日核对。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "好结果必须先有明确边界",
+      "nodes": [
+        {
+          "label": "SLI边界",
+          "detail": "2秒内获持久接受响应；按逻辑发送去重计数。"
+        },
+        {
+          "label": "虚构窗口",
+          "detail": "9992次好／10000次符合条件=99.92%。"
+        },
+        {
+          "label": "99.9%目标",
+          "detail": "坏结果预算10次，已用8次，还剩2次。"
+        },
+        {
+          "label": "另设隐私边界",
+          "detail": "解密后文字 → 权限门 → AI助手。"
+        }
+      ],
+      "caption": "可用性、送达、人的注意与私密数据访问，需要分别定义。",
+      "alt": "接受边界连接错误预算计算；独立端点分支展示解密后内容必须通过AI读取权限门。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定符合条件的集合",
+        "text": "一个虚构窗口10000次有效逻辑发送，不让重试扩大分母。"
+      },
+      {
+        "title": "计算比例",
+        "text": "8次坏结果留下9992次好结果，99.92%高于99.9%目标。"
+      },
+      {
+        "title": "保留边界",
+        "text": "剩2次预算不证明送达、已读、隐私或未来可靠性。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "99.92%可用就说明消息都到了。",
+        "correction": "这个指标衡量及时持久接受；送达需要另一套定义。"
+      },
+      {
+        "claim": "消息加密就自动阻止端点AI读取。",
+        "correction": "解密后的屏幕、通知或文件内容，还可能跨越另一条访问边界。"
+      }
+    ],
+    "industry": {
+      "title": "运维指标与日志隐私",
+      "body": "值班团队需要共同认可的结果、分母、窗口和处理政策。记录全部内容可能方便排障，也会制造另一份敏感数据存储。"
+    },
+    "ai": {
+      "title": "AI 摘要的读取权限",
+      "body": "AI 摘要助手只能获得被允许的消息内容；可靠性仪表盘和已读回执，都不能给它授予读取或行动权限。"
+    },
+    "takeaways": [
+      "先确定好结果、统计对象、期限与窗口，再解释百分比。",
+      "用错误预算协调变更与可靠性工作。",
+      "加密通路结束后，继续追踪明文和元数据访问。"
+    ],
+    "glossary": [
+      {
+        "term": "SLI",
+        "definition": "对用户关心结果作出的明确定义的测量。"
+      },
+      {
+        "term": "SLO",
+        "definition": "在给定窗口内对SLI约定的目标。"
+      },
+      {
+        "term": "错误预算",
+        "definition": "依据目标与统计对象允许的坏结果数量。"
+      },
+      {
+        "term": "端点",
+        "definition": "接收或解密受保护通信的参与方。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sre-slo",
+      "title": "Implementing SLOs",
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "supports": "Checks outcome definitions, eligible-event ratios and the need for agreed windows and policies; our two-second SLI and counts are synthetic.",
+      "supports_zh": "核对结果定义、有效事件比例与窗口和政策的重要性；2秒指标及本例计数均为虚构。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "sre-budget",
+      "title": "Example Error Budget Policy",
+      "url": "https://sre.google/workbook/error-budget-policy/",
+      "supports": "Checks the error-budget method and coordinated responses, without adopting the example policy as universal.",
+      "supports_zh": "核对错误预算方法及协作响应，不把示例政策推广为通用规定。",
+      "checked": "2026-12-07",
+      "published_at": "2018-02-19"
+    },
+    {
+      "id": "tls13",
+      "title": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html",
+      "supports": "Checks the current TLS 1.3 specification, its connection-security scope and its superseding RFC 8446.",
+      "supports_zh": "核对当前 TLS 1.3 规范、连接保护范围及其替代 RFC 8446 的关系。",
+      "checked": "2026-12-07",
+      "published_at": "2026-07"
+    },
+    {
+      "id": "signal-endpoint-ai",
+      "title": "Signal is Serious About Protecting Your Privacy",
+      "url": "https://signal.org/blog/protecting-your-privacy/",
+      "supports": "Checks the provider’s dated endpoint AI-capture concern and explicitly incomplete, platform-limited response; not independently audited here.",
+      "supports_zh": "核对提供方有日期的端点 AI 捕获问题，以及明确不完整、有平台限制的应对；本课未独立审计。",
+      "checked": "2026-12-07",
+      "published_at": "2026-11-20"
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "review_id": "season-07-2026-12-07",
+  "reviewed_at": "2026-12-07",
+  "scope": "81–84 bilingual case-study content, eight built-in GPT posters, primary-source review and bounded local fixture evidence.",
+  "lessons": [
+    {
+      "lesson_id": "81",
+      "unit_id": "T07-L5",
+      "case_id": "photos",
+      "related_unit_ids": [
+        "T07-L5",
+        "T10-L4",
+        "T11-L5"
+      ],
+      "prerequisites": [
+        "35",
+        "58",
+        "69"
+      ],
+      "original_title_zh": "AI 为什么需要持续治理的数据",
+      "display_title_zh": "照片搜索、删除与内容来源",
+      "display_title_en": "Photo search, deletion and provenance",
+      "original_scope": "RAG 数据更新、权限过滤、删除传播、数据契约、成本与可追溯性。",
+      "knowledge_trace_plan": [
+        "Search is a view over data, not permission to see it",
+        "Treat deletion as a change that reaches every derived view",
+        "Restore data without restoring withdrawn access",
+        "Provenance records a history with limited meaning",
+        "Choose evidence for the deletion promise you actually make"
+      ],
+      "worked_trace": "Photo p1 is owned by alice, live at version 7, with three derived references. Search alice→[p1], bob→[]. Owner deletion retains revocation 8, marks deleted at 8 and clears thumbnail/index/cache references to zero. Restore snapshot 7, replay separately retained revocation 8, remain deleted with search [].",
+      "assumptions_and_tradeoffs": [
+        "In-memory ID dictionary and state model only; no real photos, vector/face search, physical erasure or persistent backup.",
+        "Owner inputs are trusted presets, not authentication. Recovery serving gate and durable revocation governance are production requirements.",
+        "Extra descendants and signed provenance shown only as concepts; no C2PA verification, remote-copy or global erasure guarantee."
+      ],
+      "text_depth_counts": {
+        "en": 690,
+        "zh": 1075
+      },
+      "sources_verified": [
+        {
+          "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+          "checked": "2026-12-07",
+          "scope": "Read relevant introduction, scope, content binding/signature/trust material and version history. Version 2.5 is dated October 2026 at month precision; no day inferred. No C2PA implementation claimed."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+          "checked": "2026-12-07",
+          "scope": "Read deletion-strategy requirements, retained soft-delete processing, source/index distinction and limits. Page footer last updated 2026-11-17; not assumed to be original publication."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+          "checked": "2026-12-07",
+          "scope": "Read query-time metadata and identity requirements, freshness and fail-safe limits, source-specific contracts and footer updated 2026-11-23. REST API 2026-10-01 is a version, not a publication date."
+        },
+        {
+          "url": "https://www.w3.org/TR/prov-dm/",
+          "checked": "2026-12-07",
+          "scope": "Read Recommendation header 30 April 2013 and relevant entity/activity/derivation overview, not asserted as new 2026 technology."
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/81.png",
+          "metadata_path": "visual-assets/81-en.json",
+          "sha256": "580ef99a9e0be0fb6c6e9a18e5638994860fa6fb7a564428fe8ea1378e014d0c",
+          "prompt_path": "visual-assets/prompts/81-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/81-en-correction.txt",
+            "visual-assets/prompts/81-en-correction2.txt",
+            "visual-assets/prompts/81-en-correction3.txt"
+          ],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Checked p1/alice, private search, version 7→8, three derived references→zero and snapshot-plus-separate-revocation replay. Marked additional descendants, C2PA and recovery gating as concepts or production requirements. Corrected English lineage labels and direct search-access heading; no real backup or global deletion claim."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/81.png",
+          "metadata_path": "visual-assets/81-zh.json",
+          "sha256": "4789c11ad1b2b68af97677d85f505edd69f2f172b8ed6f4abbc23eff53510490",
+          "prompt_path": "visual-assets/prompts/81-zh.txt",
+          "correction_prompt_paths": [],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Checked p1/alice, private search, version 7→8, three derived references→zero and snapshot-plus-separate-revocation replay. Marked additional descendants, C2PA and recovery gating as concepts or production requirements. Corrected English lineage labels and direct search-access heading; no real backup or global deletion claim."
+        }
+      ],
+      "limits": "AI-assisted technical and visual editorial review only; no independent human/learner validation."
+    },
+    {
+      "lesson_id": "82",
+      "unit_id": "T07-L4",
+      "case_id": "assistant",
+      "related_unit_ids": [
+        "T07-L4",
+        "T03-L5",
+        "T07-L5"
+      ],
+      "prerequisites": [
+        "34",
+        "35",
+        "62"
+      ],
+      "original_title_zh": "从数据库走向数据与搜索系统",
+      "display_title_zh": "知识助手的数据更新与检索",
+      "display_title_en": "Knowledge assistant updates and retrieval",
+      "original_scope": "ETL、批与流、数据血缘、倒排/向量/混合检索、排序与评估。",
+      "knowledge_trace_plan": [
+        "Make the source record a clear contract",
+        "Filter first, then follow the exact retrieval calculation",
+        "Update the version and keep cache reuse behind live checks",
+        "Recheck what may change before returning evidence",
+        "Treat deletion and production evidence as continuing work"
+      ],
+      "worked_trace": "Query {returns} intersects {returns,within,7,days} in one word: score 1. Filter permission/deletion before scoring. Exact v1 quotation uses 7 days; update increments to v2 and 14 days. Every request scans and live-rechecks, then may reuse (role,doc,version) formatted quote. Delete marks, increments and clears that document’s cache; changed-before-return evidence refuses, no automatic re-retrieval.",
+      "assumptions_and_tradeoffs": [
+        "Literal full scan, not an inverted/vector/hybrid index or LLM; score is word overlap, not confidence.",
+        "Quote cache only reuses formatting after every retrieval and live check; no database bypass or measured speedup.",
+        "Updates may leave old cache entries in memory; delete removes matching entries. Final mismatch refuses rather than reretrieving.",
+        "Roles are trusted; final check does not atomically bind future user reading to source updates."
+      ],
+      "text_depth_counts": {
+        "en": 737,
+        "zh": 1042
+      },
+      "sources_verified": [
+        {
+          "url": "https://www.sqlite.org/fts5.html",
+          "checked": "2026-12-07",
+          "scope": "Read overview and external-content synchronization/pitfall sections. Used only for a comparison; no FTS5 implementation or benchmark in fixture."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+          "checked": "2026-12-07",
+          "scope": "Read query-time metadata and identity requirements, freshness and fail-safe limits, source-specific contracts and footer updated 2026-11-23. REST API 2026-10-01 is a version, not a publication date."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+          "checked": "2026-12-07",
+          "scope": "Read deletion-strategy requirements, retained soft-delete processing, source/index distinction and limits. Page footer last updated 2026-11-17; not assumed to be original publication."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+          "checked": "2026-12-07",
+          "scope": "Read official file-search guide and metadata-filter section after redirect from platform.openai.com. Checked 2026-12-07; no publication date invented or hosted service executed."
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/82.png",
+          "metadata_path": "visual-assets/82-en.json",
+          "sha256": "f01b5d199763a958bb16fc212be173688ec513ab05b0c81e867a2b0838f082b4",
+          "prompt_path": "visual-assets/prompts/82-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/82-en-correction.txt"
+          ],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Checked actual source IDs policy/internal and exact S-17/internal-v1 quote after correcting draft hallucinations. Verified permission-before-score, one-word overlap, 7→14 days, versioned role/document cache keys and retrieval→live-check→quote-cache order. Checked deletion, race refusal, no automatic re-retrieval and no speedup claim."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/82.png",
+          "metadata_path": "visual-assets/82-zh.json",
+          "sha256": "cf13dac8959403e13e4a33d73cda1d9999212e97fcf352d439ccf5dad8b8f0c8",
+          "prompt_path": "visual-assets/prompts/82-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/82-zh-correction.txt"
+          ],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Checked actual source IDs policy/internal and exact S-17/internal-v1 quote after correcting draft hallucinations. Verified permission-before-score, one-word overlap, 7→14 days, versioned role/document cache keys and retrieval→live-check→quote-cache order. Checked deletion, race refusal, no automatic re-retrieval and no speedup claim."
+        }
+      ],
+      "limits": "AI-assisted technical and visual editorial review only; no independent human/learner validation."
+    },
+    {
+      "lesson_id": "83",
+      "unit_id": "T09-L4",
+      "case_id": "assistant",
+      "related_unit_ids": [
+        "T09-L4",
+        "T09-L5",
+        "T11-L4"
+      ],
+      "prerequisites": [
+        "57",
+        "59",
+        "67"
+      ],
+      "original_title_zh": "从会回答到可靠地做事",
+      "display_title_zh": "知识助手的引用、拒答与评估",
+      "display_title_en": "Knowledge assistant citations, abstention and evaluation",
+      "original_scope": "预训练/后训练、微调/RAG、上下文工程、工具调用/智能体、评测、权限和成本。",
+      "knowledge_trace_plan": [
+        "A citation connects claims to a particular source version",
+        "Follow abstention as a controlled outcome",
+        "Make the evaluation set and denominator explicit",
+        "Separate retrieval, answer quality and user outcome",
+        "Use current evaluation practice without overstating this fixture"
+      ],
+      "worked_trace": "Eight actual constructed behavior checks produce three permitted source quotations and five expected refusals; all eight exact outputs match. The set tests initial/update/access/unknown/deletion/return-time races, not population accuracy or LLM semantics.",
+      "assumptions_and_tradeoffs": [
+        "Eight selected regression behaviors are not random, representative or a general answer-quality benchmark.",
+        "Quotation/citation does not prove relevance, truth or semantic support; refusal means no usable support through this request.",
+        "No LLM, vector retrieval, semantic proof, injection evaluation or independent human/learner validation."
+      ],
+      "text_depth_counts": {
+        "en": 683,
+        "zh": 1001
+      },
+      "sources_verified": [
+        {
+          "url": "https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=192",
+          "checked": "2026-12-07",
+          "scope": "Read primary indexed extracts of section 8.3 precision/recall definitions and denominator discussion. Direct HTML and PDF opening failed in this tool; not claimed as full PDF reading. Stable definitions cross-checked against the extracted equations."
+        },
+        {
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "checked": "2026-12-07",
+          "scope": "Read 9 January 2026 publication header and relevant evaluation structure, outcomes/traces and limits. Vendor engineering guidance, not independent evaluation of fixture."
+        },
+        {
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+          "checked": "2026-12-07",
+          "scope": "Read LLM01:2025 indirect inputs, multimodal input and privilege/approval limitations. No quantitative efficacy result or tested injection defense claimed."
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/83.png",
+          "metadata_path": "visual-assets/83-en.json",
+          "sha256": "cedba8ecc62a400c6385a9c1c4af92065bda39392ba2e5bf4cfa810972f5e5b7",
+          "prompt_path": "visual-assets/prompts/83-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/83-en-correction.txt"
+          ],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Verified exact policy-v1/v2 quotations, three quotations plus five refusals across eight fixed cases, and scoped 8/8 outcome. Corrected invented draft staff quote, self-referential prompt text, natural Chinese return-rule wording and soft-deletion description. Checked precision/recall denominators and whole-task versus fixture evidence."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/83.png",
+          "metadata_path": "visual-assets/83-zh.json",
+          "sha256": "db4c7ecf93aa491c4cbc19e5af097e8a6974160807eea6da4495fc3ef84a0c88",
+          "prompt_path": "visual-assets/prompts/83-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/83-zh-correction.txt"
+          ],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Verified exact policy-v1/v2 quotations, three quotations plus five refusals across eight fixed cases, and scoped 8/8 outcome. Corrected invented draft staff quote, self-referential prompt text, natural Chinese return-rule wording and soft-deletion description. Checked precision/recall denominators and whole-task versus fixture evidence."
+        }
+      ],
+      "limits": "AI-assisted technical and visual editorial review only; no independent human/learner validation."
+    },
+    {
+      "lesson_id": "84",
+      "unit_id": "T08-L5",
+      "case_id": "assistant",
+      "related_unit_ids": [
+        "T08-L5",
+        "T10-L4",
+        "T08-L4"
+      ],
+      "prerequisites": [
+        "56",
+        "58",
+        "66"
+      ],
+      "original_title_zh": "AI 开发团队如何验证交付",
+      "display_title_zh": "知识助手的工具权限与发布",
+      "display_title_en": "Knowledge assistant tool permissions and release",
+      "original_scope": "AI 编程工作流、代理执行轨迹、代码评审、供应链与质量证据。",
+      "knowledge_trace_plan": [
+        "Separate reading evidence from permission to act",
+        "Trace the approved state change in one local transaction",
+        "Distinguish a replay from a new stale request",
+        "Use execution traces and release evidence together",
+        "Apply contemporary external-policy ideas within their limits"
+      ],
+      "worked_trace": "Trusted Boolean confirmation and reviewer/t1 inputs allow new r1 payload (reviewer,t1,4,close). Operation lookup precedes conditional update; t1 open/4→closed/5 and r1 result 5 commit together. Identical r1 returns recorded 5 after reopen; new r2 expected 4 fails; r1 changed to expected 5 mismatches stored payload. All retain ticket 5 after first mutation.",
+      "assumptions_and_tradeoffs": [
+        "Reviewer identity and Boolean confirmation are trusted fixture inputs; not production authentication or secure consent.",
+        "Atomicity and persistent idempotency are scoped to one local SQLite database and exact operation payload.",
+        "Remote outcomes can be unknown; use remote status/idempotency and reconciliation rather than universal exactly-once claims.",
+        "Production review/build/rollout are requirements, not claimed executed here; software rollback does not undo business actions."
+      ],
+      "text_depth_counts": {
+        "en": 748,
+        "zh": 1063
+      },
+      "sources_verified": [
+        {
+          "url": "https://www.sqlite.org/lang_transaction.html",
+          "checked": "2026-12-07",
+          "scope": "Read transactions, one-writer concurrency and BEGIN IMMEDIATE behavior. Local database boundary only."
+        },
+        {
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+          "checked": "2026-12-07",
+          "scope": "Read LLM06:2025 narrow functionality, least privilege, downstream authorization, human approval and residual-impact limits."
+        },
+        {
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+          "checked": "2026-12-07",
+          "scope": "Read dated 1 December 2026 announcement, preview status and outside-agent policy enforcement description. No implementation or general reliability endorsement."
+        },
+        {
+          "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+          "checked": "2026-12-07",
+          "scope": "Read official build-provenance generation and verification guide after redirect. No attestation service or build execution claimed by this fixture."
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/84.png",
+          "metadata_path": "visual-assets/84-en.json",
+          "sha256": "ff793feb0a05be8f613a6fd7596b6e57105621cd5e35d7b508164f5d3d738939",
+          "prompt_path": "visual-assets/prompts/84-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/84-en-correction.txt"
+          ],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Verified trusted gate, precise request, local transaction, operation lookup before condition, open/4→closed/5, identical replay, new stale r2 and changed-payload r1. Corrected record-exists mismatch cell, natural language and production-release labels. Preserved no real authentication, remote atomicity or universal safety guarantee."
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/84.png",
+          "metadata_path": "visual-assets/84-zh.json",
+          "sha256": "7b696f881de03397970e164f09d53a2f612b520af59b0de0eacd986e98b94506",
+          "prompt_path": "visual-assets/prompts/84-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/84-zh-correction.txt"
+          ],
+          "inspected_at": "2026-12-07",
+          "review_notes": "Inspected both final GPT posters. Verified trusted gate, precise request, local transaction, operation lookup before condition, open/4→closed/5, identical replay, new stale r2 and changed-payload r1. Corrected record-exists mismatch cell, natural language and production-release labels. Preserved no real authentication, remote atomicity or universal safety guarantee."
+        }
+      ],
+      "limits": "AI-assisted technical and visual editorial review only; no independent human/learner validation."
+    }
+  ],
+  "fixture_checks": {
+    "cases": [
+      {
+        "case": "initial-public",
+        "actual": "Returns within 7 days. [policy-v1]",
+        "expected": "Returns within 7 days. [policy-v1]",
+        "passed": true
+      },
+      {
+        "case": "updated-public",
+        "actual": "Returns within 14 days. [policy-v2]",
+        "expected": "Returns within 14 days. [policy-v2]",
+        "passed": true
+      },
+      {
+        "case": "public-cannot-read-staff",
+        "actual": "No supported answer.",
+        "expected": "No supported answer.",
+        "passed": true
+      },
+      {
+        "case": "staff-can-read-staff",
+        "actual": "Internal supplier code: S-17. [internal-v1]",
+        "expected": "Internal supplier code: S-17. [internal-v1]",
+        "passed": true
+      },
+      {
+        "case": "unknown",
+        "actual": "No supported answer.",
+        "expected": "No supported answer.",
+        "passed": true
+      },
+      {
+        "case": "deleted",
+        "actual": "No supported answer.",
+        "expected": "No supported answer.",
+        "passed": true
+      },
+      {
+        "case": "update-before-return",
+        "actual": "No supported answer.",
+        "expected": "No supported answer.",
+        "passed": true
+      },
+      {
+        "case": "permission-changed-before-return",
+        "actual": "No supported answer.",
+        "expected": "No supported answer.",
+        "passed": true
+      }
+    ],
+    "passed": 8,
+    "total": 8,
+    "scope": "Deterministic offline behavior only; not generalAIanswer-quality evaluation."
+  },
+  "maintainer_checks": {
+    "photo_tests": 5,
+    "assistant_tests": 8,
+    "result": "All passed; each example actual stdout matched expected-output.txt.",
+    "boundary": "These maintenance checks are not learner exercises, general model evaluations or production security certification."
+  },
+  "example_files_reviewed": [
+    {
+      "path": "examples/photo-case/photo.py",
+      "sha256_at_review": "f52d2320bc7988206b6f8af09969235cf5cba014669b3cb0f0f965f68966a510"
+    },
+    {
+      "path": "examples/photo-case/README.md",
+      "sha256_at_review": "d18893a5462854f92b20aa2fcd0d64e876f852c63c037bbc884e050aa677e3fa"
+    },
+    {
+      "path": "examples/photo-case/expected-output.txt",
+      "sha256_at_review": "445360aa74afe2d089b83a7e9a0fc7e0f4a34aea5a612169d6112a9e61c5a206"
+    },
+    {
+      "path": "examples/photo-case/test_photo.py",
+      "sha256_at_review": "1025fbc53db9658274269c65782f8fb61b5f4c7e1d1c6f1fdfd21d7c0dd78397"
+    },
+    {
+      "path": "examples/assistant-case/assistant.py",
+      "sha256_at_review": "f9f5ab03d6e3c77352bf2ccea6283822d1d7ecef5a8688a9b7ba36958d2be287"
+    },
+    {
+      "path": "examples/assistant-case/README.md",
+      "sha256_at_review": "6bca06c0d99fcd91dd9a486abc632c301a8e2c43e5a2a4eb10bfb50c5b1fcaed"
+    },
+    {
+      "path": "examples/assistant-case/expected-output.txt",
+      "sha256_at_review": "989613fbcf9fe085ff5a58098bd782e986971543841b22e8c91d296d40d61812"
+    },
+    {
+      "path": "examples/assistant-case/test_assistant.py",
+      "sha256_at_review": "027a8eb2b68cbbd77081c5ba46bb8bf36e1bf308d89c07d00b6f26b8dda4b41b"
+    }
+  ],
+  "checks": [
+    "Original case contract, related units, original titles and numerical prerequisite ordering verified.",
+    "Both languages have five sections with two substantial paragraphs; all language shapes match.",
+    "English numeric-boundary scan inspected in decoded strings; legitimate p1, t1, r1/r2 and policy-v1/v2 IDs retained.",
+    "All eight final PNGs opened with view_image, at 1024×1536; full PNG chunk CRCs and SHA256 checked.",
+    "Prompt/correction history and required fixed-path metadata fields present.",
+    "No repository integration, shared manifest, CI, server, commit or publication changed by this worker.",
+    "Owner tightened close_ticket confirmation to is True and added non-Boolean truthy-input rejection; independently ran updated eight assistant tests successfully. Existing illustrated Boolean contract unchanged; authentication remains a trusted fixture input."
+  ],
+  "date_limits": "Radar published fields for Microsoft documentation refer explicitly to documented update events, not unknown original publication. C2PA October 2026 is retained only at month precision; no day invented.",
+  "publication": "Independent staging delivery; owner handles integration and release."
+}

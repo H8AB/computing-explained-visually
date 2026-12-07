@@ -47,7 +47,7 @@ def shell(lang,path,title,description,content,otherpath,lesson_id=None):
         current='aria-current="page"' if code==lang else ''
         href=pre+(path if code==lang else otherpath)
         languages+=f'<a data-language="{code}" lang="{code}" hreflang="{code if code=="en" else "zh-CN"}" href="{href}" {current}>{label}</a>'
-    return f'''<!doctype html><html lang="{'en' if lang=='en' else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}"><meta name="color-scheme" content="light"><title>{e(title)} · {e(t['brand'])}</title><link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css"><link rel="alternate" hreflang="{'zh-CN' if other=='zh' else 'en'}" href="{pre}{otherpath}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}/posters/{lang}/{lesson_id or "01"}.png"><script defer src="{pre}assets/site.js"></script></head><body data-lang="{lang}" data-lesson="{lesson_id or ''}"><a class="skip" href="#main">{'Skip to content' if lang=='en' else '跳到正文'}</a><header class="site-header"><a class="brand" href="{pre}{lang}/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>{e(t['brand'])}</span></a><nav class="main-nav" aria-label="{'Main navigation' if lang=='en' else '主导航'}">{nav}</nav><nav class="languages" aria-label="{'Language' if lang=='en' else '语言'}">{languages}</nav></header>{content}<footer class="site-footer"><div><b>{e(t['brand'])}</b><p>{e(t['footer'])}</p></div><a href="{REPO}">{e(t['source'])}</a><span>v{SEASONS['release_version']} · {SEASONS['released_at']}</span></footer></body></html>'''
+    return f'''<!doctype html><html lang="{'en' if lang=='en' else 'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}"><meta name="color-scheme" content="light"><title>{e(title)} · {e(t['brand'])}</title><link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{pre}assets/site.css?v={SEASONS['release_version']}"><link rel="alternate" hreflang="{'zh-CN' if other=='zh' else 'en'}" href="{pre}{otherpath}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="article"><meta property="og:image" content="{SITE}/posters/{lang}/{lesson_id or "01"}.png"><script defer src="{pre}assets/site.js?v={SEASONS['release_version']}"></script></head><body data-lang="{lang}" data-lesson="{lesson_id or ''}"><a class="skip" href="#main">{'Skip to content' if lang=='en' else '跳到正文'}</a><header class="site-header"><a class="brand" href="{pre}{lang}/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>{e(t['brand'])}</span></a><nav class="main-nav" aria-label="{'Main navigation' if lang=='en' else '主导航'}">{nav}</nav><nav class="languages" aria-label="{'Language' if lang=='en' else '语言'}">{languages}</nav></header>{content}<footer class="site-footer"><div><b>{e(t['brand'])}</b><p>{e(t['footer'])}</p></div><a href="{REPO}">{e(t['source'])}</a><span>v{SEASONS['release_version']} · {SEASONS['released_at']}</span></footer></body></html>'''
 
 def wrapped(text,width):
     # East-Asian characters get roughly twice the width of Latin glyphs.
@@ -132,11 +132,29 @@ def season_for(l):
 def season_name(number,lang):
     return f'第 {number} 期' if lang=='zh' else f'Season {number:02d}'
 
+def casebook_links(lang,pre):
+    """Keep the 72-unit map separate from articles applying those units."""
+    cases=[l for l in LESSONS if l.get('lesson_type')=='case-study']
+    if not cases:return ''
+    title='四个完整系统案例' if lang=='zh' else 'Four complete system cases'
+    note=('以下图解复用原规划知识，追踪消息、购物、相册和知识助手的完整过程；不增加新的基础单元。' if lang=='zh' else 'These articles apply the original units to messages, shopping, photos and a knowledge assistant; they add no new core units.')
+    links=''.join(f'<a href="{pre}{lesson_path(l,lang)}">{e(l[lang]["title"])}</a>' for l in cases)
+    return f'<section id="casebook" class="home-supplement"><h2>{title}</h2><p>{note}</p><nav class="story-paths">{links}</nav></section>'
+
 def context_for(lesson_id=None,season_id=None):
     if lesson_id:
         lesson=next(l for l in LESSONS if l['id']==lesson_id)
         season_id=season_for(lesson)['id']
     return RADARS[season_id or max(RADARS)]
+
+def evidence_dateline(note,lang):
+    if note.get('published'):
+        label='发布' if lang=='zh' else 'Published';stamp=note['published']
+    elif note.get('document_updated_at'):
+        label='文档更新' if lang=='zh' else 'Document updated';stamp=note['document_updated_at']
+    else:
+        label='资料观察' if lang=='zh' else 'Documentation observed';stamp=note['observed_at']
+    return f'{label} {stamp}'
 
 def recent_context(lang,pre,lesson_id=None,season_id=None):
     radar=context_for(lesson_id,season_id)
@@ -145,8 +163,15 @@ def recent_context(lang,pre,lesson_id=None,season_id=None):
     for note in notes:
         related=' · '.join(f'<a href="{pre}{lesson_path(next(x for x in LESSONS if x["id"]==i),lang)}">{i}</a>' for i in note.get('lesson_ids',[]))
         label='课程解读' if lang=='zh' else 'Course interpretation'
-        result+=f'<article class="radar-note"><p class="eyebrow">{e(note["published"])} · {e(note[lang]["category"])}</p><h3>{e(note[lang]["title"])}</h3><p>{e(note[lang]["body"])}</p><p><b>{label}：</b>{e(note[lang]["implication"])}</p><p class="metadata">{e(note[lang].get("limit", ""))}</p><a href="{e(note["url"])}">{e(note.get("source_zh",note["source"]) if lang=="zh" else note["source"])}</a><p class="metadata">{related} · {T[lang]["checked"]} {radar["verified_at"]} · {T[lang]["review"]} {radar["review_due_at"]}</p></article>'
+        result+=f'<article class="radar-note"><p class="eyebrow">{e(evidence_dateline(note,lang))} · {e(note[lang]["category"])}</p><h3>{e(note[lang]["title"])}</h3><p>{e(note[lang]["body"])}</p><p><b>{label}：</b>{e(note[lang]["implication"])}</p><p class="metadata">{e(note[lang].get("limit", ""))}</p><a href="{e(note["url"])}">{e(note.get("source_zh",note["source"]) if lang=="zh" else note["source"])}</a><p class="metadata">{related} · {T[lang]["checked"]} {radar["verified_at"]} · {T[lang]["review"]} {radar["review_due_at"]}</p></article>'
     return result
+
+def card_scope(lesson,lang):
+    if lesson.get("lesson_type")=="case-study":return "综合案例" if lang=="zh" else "Case study"
+    return lesson["level"]
+
+def poster_cards(items,lang,pre,eager,heading="h3"):
+    return ''.join(f'<a class="poster-card" data-course data-course-id="{l["id"]}" data-search="{e(l[lang]["title"]+" "+l[lang]["dek"])}" href="{pre}{lesson_path(l,lang)}"><img src="{poster_source(l,lang,pre)}" alt="{e(l[lang]["diagram"]["alt"])}" width="1024" height="1536" loading="{"eager" if l["id"] in eager else "lazy"}"><div class="poster-card-caption"><span>{l["id"]} · {card_scope(l,lang)}</span><{heading} data-course-title>{e(l[lang]["title"])}</{heading}></div></a>' for l in items)
 
 def home(lang,path,selected_season=None):
     t=T[lang];pre=root_prefix(path);other='zh' if lang=='en' else 'en'
@@ -161,8 +186,17 @@ def home(lang,path,selected_season=None):
     for season in reversed(SEASONS['seasons']):
         if selected_season and selected_season!=season['id']:continue
         items=[l for l in LESSONS if l['id'] in season['lesson_ids']]
-        cards=''.join(f'<a class="poster-card" data-course data-course-id="{l["id"]}" data-search="{e(l[lang]["title"]+" "+l[lang]["dek"])}" href="{pre}{lesson_path(l,lang)}"><img src="{poster_source(l,lang,pre)}" alt="{e(l[lang]["diagram"]["alt"])}" width="1024" height="1536" loading="{"eager" if l in items[:3] and (selected_season or season["id"]==SEASONS["seasons"][-1]["id"]) else "lazy"}"><div class="poster-card-caption"><span>{l["id"]} · {l["level"]}</span><h3>{e(l[lang]["title"])}</h3></div></a>' for l in items)
-        groups+=f'<section class="season-group" id="season-{season["id"]}"><header><p class="eyebrow">{season_name(season["id"],lang)} · {len(items)} {"课" if lang=="zh" else "lessons"}</p><h2>{e(season["title_zh" if lang=="zh" else "title_en"])}</h2></header><div class="poster-grid">{cards}</div></section>'
+        eager={l['id'] for l in items[:3]} if selected_season or season['id']==SEASONS['seasons'][-1]['id'] else set()
+        if season.get('kind')=='case-study':
+            casebook=json.loads((ROOT/'curriculum/casebook.json').read_text())
+            cards=''
+            for case in casebook['cases']:
+                articles=[l for l in items if l['id'] in case['lesson_ids']]
+                name=case['title_zh' if lang=='zh' else 'title_en']
+                cards+=f'<section class="case-group" id="case-{case["id"]}"><h3>{e(name)}</h3><div class="poster-grid">{poster_cards(articles,lang,pre,eager,"h4")}</div></section>'
+        else:
+            cards=f'<div class="poster-grid">{poster_cards(items,lang,pre,eager)}</div>'
+        groups+=f'<section class="season-group" id="season-{season["id"]}"><header><p class="eyebrow">{season_name(season["id"],lang)} · {len(items)} {"课" if lang=="zh" else "lessons"}</p><h2>{e(season["title_zh" if lang=="zh" else "title_en"])}</h2></header>{cards}</section>'
     discovery=''
     if selected_season is None:
         first=LESSONS[0]
@@ -186,18 +220,20 @@ def curriculum_page(lang):
         cells=''
         for unit in track['units']:
             name=unit['title_zh' if lang=='zh' else 'title_en'];uid=unit['id']
-            published=next((l for l in LESSONS if l['track']+'-'+l['level']==uid),None)
+            published=next((l for l in LESSONS if l.get('lesson_type','unit')=='unit' and l['track']+'-'+l['level']==uid),None)
             if published:
                 item=f'<a href="{pre}{lesson_path(published,lang)}">{e(published[lang]["title"])}</a><small>{season_name(season_for(published)["id"],lang)} · {published["id"]}</small>'
             else:item=f'<span>{e(name)}</span><small>{"待发布" if lang=="zh" else "Planned"}</small>'
             cells+=f'<td><code>{uid}</code>{item}</td>'
         rows+=f'<tr><th>{track["id"]}<br>{e(track["name_zh" if lang=="zh" else "name_en"])}</th>{cells}</tr>'
-    content=f'<main id="main" class="visual-home curriculum-page"><header class="gallery-intro"><p class="eyebrow">{len(LESSONS)} / 72 · {"已发布" if lang=="zh" else "published"}</p><h1>{title}</h1><p>{info}</p></header><div class="curriculum-table"><table><thead><tr><th>{"方向" if lang=="zh" else "Direction"}</th>'+''.join(f'<th>L{i} · {name}</th>' for i,name in enumerate(labels))+f'</tr></thead><tbody>{rows}</tbody></table></div><p><a href="{REPO}/blob/main/curriculum/original-blueprint.json">{("完整原始规划" if lang=="zh" else "Full original blueprint")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与已确认要求" if lang=="zh" else "Original brief and accepted requirements")}</a></p></main>'
+    core_count=sum(l.get('lesson_type','unit')=='unit' for l in LESSONS)
+    content=f'<main id="main" class="visual-home curriculum-page"><header class="gallery-intro"><p class="eyebrow">{core_count} / 72 · {"原规划单元已发布" if lang=="zh" else "original units published"}</p><h1>{title}</h1><p>{info}</p></header><div class="curriculum-table"><table><thead><tr><th>{"方向" if lang=="zh" else "Direction"}</th>'+''.join(f'<th>L{i} · {name}</th>' for i,name in enumerate(labels))+f'</tr></thead><tbody>{rows}</tbody></table></div>{casebook_links(lang,pre)}<p><a href="{REPO}/blob/main/curriculum/original-blueprint.json">{("完整原始规划" if lang=="zh" else "Full original blueprint")}</a> · <a href="{REPO}/blob/main/PROJECT_BRIEF.md">{("原始需求与已确认要求" if lang=="zh" else "Original brief and accepted requirements")}</a></p></main>'
     return shell(lang,path,title,info,content,f'{other}/curriculum/index.html')
 
 def lesson_page(l,lang):
     t=T[lang];v=l[lang];path=lesson_path(l,lang);pre=root_prefix(path);other='zh' if lang=='en' else 'en'
     season=season_for(l); unit_id=l['track']+'-'+l['level']
+    scope_label=card_scope(l,lang) if l.get('lesson_type')=='case-study' else unit_id
     verified=l.get('verified_at',max(src['checked'] for src in l['sources']))
     review=l.get('review_due_at', '2027-06-06' if season['id']>1 else '2027-06-02')
     original=supplement_page(l,lang)
@@ -206,6 +242,11 @@ def lesson_page(l,lang):
     body=re.sub(r'<div class="scenario">.*?</div>','',body,count=1,flags=re.S)
     body=re.sub(r'<figure id="visual".*?</figure>','',body,count=1,flags=re.S)
     body=re.sub(r'<nav class="page-nav".*?</nav>','',body,count=1,flags=re.S)
+    if l.get('lesson_type')=='case-study':
+        related=[next(x for x in LESSONS if x.get('lesson_type','unit')=='unit' and x['track']+'-'+x['level']==uid) for uid in l['related_unit_ids']]
+        label='本篇综合运用的基础知识' if lang=='zh' else 'Foundations applied in this case'
+        links=' · '.join(f'<a href="{pre}{lesson_path(x,lang)}">{e(x[lang]["title"])}</a>' for x in related)
+        body=f'<p><b>{label}：</b>{links}</p>'+body
     if l.get('depth_review_id'):
         label='按信息充实度要求逐课审查并修订' if lang=='zh' else 'Reviewed and revised for explanatory depth'
         body=f'<p class="metadata">{label} · {l["revised_at"]} · <a href="{REPO}/tree/main/reviews/{l["depth_review_id"]}">{"逐课审查记录" if lang=="zh" else "Lesson review records"}</a></p>'+body
@@ -253,7 +294,7 @@ def lesson_page(l,lang):
         body+=f'<section class="reading-section" id="current-context"><h2>{context_title}</h2>{recent_context(lang,pre,l["id"])}</section>'
     prerequisite_links=' · '.join(f'<a href="{pre}{lesson_path(next(x for x in LESSONS if x["id"]==i),lang)}">{i} · {e(next(x for x in LESSONS if x["id"]==i)[lang]["title"])}</a>' for i in l['prerequisites'])
     prerequisite_text=(f'<details class="prerequisite-links"><summary>{T[lang]["prior"]} · {len(l["prerequisites"])}</summary><p>{prerequisite_links}</p></details>' if prerequisite_links else '')
-    content=f'<main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">{season_name(season["id"],lang)} / {l["id"]} · {unit_id} · <a href="{image}" data-open-poster>{("点图放大" if lang=="zh" else "Enlarge")}</a></p><h1>{e(v["title"])}</h1>{prerequisite_text}</header><figure id="visual" class="teaching-poster"><a class="poster-open" href="{image}" data-open-poster><img src="{image}" alt="{e(v["diagram"]["alt"])}" width="1024" height="1536" fetchpriority="high"></a><figcaption>{e(caption)}</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>{e(enlarge)}</button><a href="{image}" download="{l["id"]}-{lang}.png">{e(download)}</a></div><details id="notes" class="supporting-notes"><summary>{e(supplement_title)}</summary><div class="supplement-content"><p class="metadata">{e(t["updated"])} {verified} · {e(t["review"])} {review}</p><p>{prose(v["scenario"])}</p>{body}</div></details><nav class="page-nav">{nav}</nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>{e(close)}</button></form><img src="{image}" alt="{e(v["diagram"]["alt"])}"></dialog></main>'
+    content=f'<main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">{season_name(season["id"],lang)} / {l["id"]} · {scope_label} · <a href="{image}" data-open-poster>{("点图放大" if lang=="zh" else "Enlarge")}</a></p><h1>{e(v["title"])}</h1>{prerequisite_text}</header><figure id="visual" class="teaching-poster"><a class="poster-open" href="{image}" data-open-poster><img src="{image}" alt="{e(v["diagram"]["alt"])}" width="1024" height="1536" fetchpriority="high"></a><figcaption>{e(caption)}</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>{e(enlarge)}</button><a href="{image}" download="{l["id"]}-{lang}.png">{e(download)}</a></div><details id="notes" class="supporting-notes"><summary>{e(supplement_title)}</summary><div class="supplement-content"><p class="metadata">{e(t["updated"])} {verified} · {e(t["review"])} {review}</p><p>{prose(v["scenario"])}</p>{body}</div></details><nav class="page-nav">{nav}</nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>{e(close)}</button></form><img src="{image}" alt="{e(v["diagram"]["alt"])}"></dialog></main>'
     return shell(lang,path,v['title'],v['dek'],content,lesson_path(l,other),l['id'])
 
 

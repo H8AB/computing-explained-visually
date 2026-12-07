@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把获准动作绑定到操作者、对象、准确内容与当前版本。"><meta name="color-scheme" content="light"><title>知识助手的工具权限与发布 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.7.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/84-knowledge-assistant-tools-release/index.html"><meta property="og:title" content="知识助手的工具权限与发布"><meta property="og:description" content="把获准动作绑定到操作者、对象、准确内容与当前版本。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/84.png"><script defer src="../../../assets/site.js?v=0.7.0"></script></head><body data-lang="zh" data-lesson="84"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/84-knowledge-assistant-tools-release/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/84-knowledge-assistant-tools-release/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 7 期 / 84 · 综合案例 · <a href="../../../posters/zh/84.png?v=0.7.0" data-open-poster>点图放大</a></p><h1>知识助手的工具权限与发布</h1><details class="prerequisite-links"><summary>相关基础 · 3</summary><p><a href="../../../zh/lessons/56-designing-reliability-and-cost/index.html">56 · 服务可靠性、容量与成本</a> · <a href="../../../zh/lessons/58-trust-boundaries-in-ai-systems/index.html">58 · AI 工具调用安全</a> · <a href="../../../zh/lessons/66-verifying-ai-assisted-delivery/index.html">66 · AI辅助软件交付与验证</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/84.png?v=0.7.0" data-open-poster><img src="../../../posters/zh/84.png?v=0.7.0" alt="实际本地轨迹：确认的 r1 将 t1 从 open/版本 4 改为 closed/版本 5；相同重放仍返回 5。旧版本 4 的新 r2，或复用 r1 却改变内容，都被拒绝。身份与确认是可信预设输入。" width="1024" height="1536" fetchpriority="high"></a><figcaption>实际本地轨迹：确认的 r1 将 t1 从 open/版本 4 改为 closed/版本 5；相同重放仍返回 5。旧版本 4 的新 r2，或复用 r1 却改变内容，都被拒绝。身份与确认是可信预设输入。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/84.png?v=0.7.0" download="84-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-07 · 下次复核 2027-06-06</p><p>助手可以解释工单，并建议关闭它。资料里写着“关闭工单”，不能因此获得修改顾客记录的权限。</p><p><b>本篇综合运用的基础知识：</b><a href="../../../zh/lessons/66-verifying-ai-assisted-delivery/index.html">AI辅助软件交付与验证</a> · <a href="../../../zh/lessons/58-trust-boundaries-in-ai-systems/index.html">AI 工具调用安全</a> · <a href="../../../zh/lessons/56-designing-reliability-and-cost/index.html">服务可靠性、容量与成本</a></p><section class="reading-section" id="section-0"><h2>分开读取证据与执行权限</h2><p>检索文字、模型输出和工具结果都可能错误或带有恶意；它们能提出动作，不能授予执行权限。只提供必要的窄工具，校验参数，并在可信应用或下游代码里实施规则。能够读取知识文档，不代表有权关闭工单、导出记录或发送消息。</p><p>本例只有针对 t1 的 close_ticket，要求 actor 为 reviewer 且 confirmed=True；缺确认或 actor=document 时，在修改前就拒绝。确认值在示例中预设为真或假；这些是封闭示例的可信输入，没有实现登录、安全确认界面或密码学同意。生产服务器必须认证身份，把确认绑定到准确对象、动作、内容及相关版本；操作改变后，应重新决定，不能复用模糊的旧批准。</p></section><section class="reading-section" id="section-1"><h2>在一个本地事务里跟踪状态变化</h2><p>工单 t1 初始为 open、版本 4。获准 r1 绑定（reviewer、t1、预期版本 4、close）。权限检查后开启 SQLite 立即写事务，先查有无 r1，再只更新 version=4 且 state=open 的 t1。恰好一行变化时，工单变成 closed、版本 5，并在同一事务保存操作记录与结果 5。</p><p>条件更新防止新请求覆盖意料之外的工单变化；共同事务使本地工单修改和操作结果一起提交或回滚。但这只限一个数据库，不是跨远程工单 API、邮件或支付服务的事务。并发写入还可能等待或报忙，生产处理需要有限重试和可观察结果。数据库更新成功，也不证明操作者的业务决定本身恰当。</p></section><section class="reading-section" id="section-2"><h2>分清重放与新的过期请求</h2><p>相同绑定内容重试 r1，会返回已记下的 5，不再增加版本。操作查询先于新版本检查，所以工单已到 5 时，这次合法重放仍成立；测试关闭并重开数据库，确认记录持久保留。若把 r1 的预期版本改为 5，内容就不同，会被拒绝。</p><p>新编号 r2 携带旧版本 4 则不同：没有 r2 的已存结果，条件更新也匹配不到已经关闭的版本 5，所以因过期或非开放状态被拒绝，工单仍为 5。幂等只限保存的编号与准确内容，不是普遍的恰好一次保证。外部动作还要遵守对方的操作与状态约定，结果不明时查询并对账；一个本地事务不能同时提交两项服务。</p></section><section class="reading-section" id="section-3"><h2>执行轨迹与发布证据要相互连接</h2><p>AI 辅助开发应从明确要求开始，读代码并审查差异，不能把生成代码当成已批准。轨迹可记录来源选择、授权、预期版本、操作编号与结果，同时排除秘密和不必要的个人正文。维护案例检查拒绝、持久记录、重放、过期与内容冲突；通过只是这些本地行为的证据，不是完整代理安全证明。</p><p>生产发布还需要依赖与许可审查、可复现或有记录的构建、包内运行测试、配置权限检查、分阶段上线、监测和退出方案。构建来源证明可在信任条件下说明制品从哪来，却不能证明程序行为正确。记录源代码、测试与实际部署的精确制品。软件回滚只是换回运行实现，不会自动重开工单、召回消息或撤销其他已提交业务动作。</p></section><section class="reading-section" id="section-4"><h2>参考当代外部策略机制，同时保留边界</h2><p>AWS 在 2026 年 12 月的 Greenlight 预览中介绍审核规则后，在代理外部做确定性动作检查。这是有日期的厂商预览，不证明本例使用该服务，也不保证所有代理行为安全。可借鉴的是独立动作边界：不可信检索内容不能授权执行自己提出的动作。</p><p>接入真实模型前，应检查恶意资料、伪造身份、确认变化、工具失败、超时与部署权限，同时评价人的任务和恢复，限制网络目的地，并提供停止后续动作的方法。本例没有运行大模型、远程工具、付款或外部部署；可信 reviewer 输入与极小表结构刻意没有覆盖认证、安全同意、生产审计保留和广泛策略，这些仍需真实系统实现与验证。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>绑定请求</h3><p>reviewer、t1、close、预期版本 4 和编号 r1。</p></div><div class="worked-step"><h3>本地共同提交</h3><p>条件更新与操作结果处于同一 SQLite 事务。</p></div><div class="worked-step"><h3>准确重放</h3><p>只有相同操作内容才复用已存结果。</p></div><div class="worked-step"><h3>依据证据交付</h3><p>检查代码、权限与制品；回滚不撤销业务历史。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>检索到的指令可以授权工具。</h3><p>权限只能来自可信应用或下游规则。</p></div><div class="distinction"><h3>首次修改后，所有预期版本 4 的请求都必须失败。</h3><p>相同 r1 重放返回已存结果；新的旧版本 r2 才被拒绝。</p></div><div class="distinction"><h3>构建签名或测试通过能证明代理全面安全。</h3><p>来源与有界测试只支持特定主张，认证和更多失败仍需证据。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>工具会改变真实业务状态</h2><p>执行正确与业务决定合理，是不同责任。</p></div><div><p class="eyebrow">AI 应用</p><h2>代理需要独立动作边界</h2><p>资料和生成计划始终是建议，可信代码检查每次获准动作。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>授权放在来源文字和模型建议之外。</li><li>按真实事务范围结合版本条件和持久操作记录。</li><li>交付审查过的制品，把回滚与逆转动作分开。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>乐观并发条件</dt><dd>只有当前对象版本仍匹配预期时才修改。</dd></div><div><dt>操作编号</dt><dd>把准确请求内容与已存结果关联，支持受控重放的键。</dd></div><div><dt>完整仲裁</dt><dd>每项重要请求都在可信执行边界检查。</dd></div><div><dt>构建来源</dt><dd>制品起源与构建过程的证据，不是完整行为证明。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.sqlite.org/lang_transaction.html">SQLite — Transaction control</a><p>核对立即写事务、单写者及本地事务边界。</p><span>来源核对 2026-12-07</span></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP GenAI — LLM 06: 2025 Excessive Agency</a><p>核对最小权限、窄工具与下游系统授权。</p><span>来源核对 2026-12-07</span></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/">AWS — Greenlight preview, 1 December 2026</a><p>核对审核策略在代理外执行的有日期厂商说明；本例未使用该服务，也无普遍安全保证。</p><span>来源核对 2026-12-07</span></li><li><a href="https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations">GitHub Docs — Artifact attestations</a><p>核对构建来源及验证，区分程序行为与任务安全。</p><span>来源核对 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>确定性的摘录式检索器复查来源版本和访问范围；经预设操作员确认的本地工具绑定工单版本及操作编号。没有测评大模型质量，也未实现语义检索或真实认证。</p><pre><code>Initial answer: Returns within 7 days. [policy-v1]
+After source update: Returns within 14 days. [policy-v2]
+Public query for internal supplier: No supported answer.
+Unknown query: No supported answer.
+After source deletion: No supported answer.
+Unconfirmed tool write: denied
+Confirmed r1: ticket t1 version 5
+Retry r1: ticket t1 version 5
+New write using stale version 4: rejected
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Offline quoted retrieval and operator-confirmed ticket mutation; no LLM/API.&quot;&quot;&quot;
+import sqlite3
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+class Assistant:
+    def __init__(self, path):
+        self.db = sqlite3.connect(str(path))
+        self.db.executescript(&#x27;&#x27;&#x27;
+          CREATE TABLE IF NOT EXISTS docs(id TEXT PRIMARY KEY,version INTEGER,audience TEXT,body TEXT,deleted INTEGER DEFAULT 0);
+          CREATE TABLE IF NOT EXISTS tickets(id TEXT PRIMARY KEY,state TEXT,version INTEGER);
+          CREATE TABLE IF NOT EXISTS operations(op TEXT PRIMARY KEY,actor TEXT,ticket TEXT,expected INTEGER,action TEXT,result INTEGER);
+          INSERT OR IGNORE INTO docs VALUES(&#x27;policy&#x27;,1,&#x27;public&#x27;,&#x27;Returns within 7 days.&#x27;,0);
+          INSERT OR IGNORE INTO docs VALUES(&#x27;internal&#x27;,1,&#x27;staff&#x27;,&#x27;Internal supplier code: S-17.&#x27;,0);
+          INSERT OR IGNORE INTO tickets VALUES(&#x27;t1&#x27;,&#x27;open&#x27;,4);
+        &#x27;&#x27;&#x27;)
+        self.cache = {}
+        self.cache_hits = 0
+
+    def update(self, doc, body):
+        with self.db:
+            self.db.execute(&#x27;UPDATE docs SET body=?,version=version+1 WHERE id=?&#x27;, (body, doc))
+
+    def delete(self, doc):
+        with self.db:
+            self.db.execute(&#x27;UPDATE docs SET deleted=1,version=version+1 WHERE id=?&#x27;, (doc,))
+        self.cache = {key: value for key, value in self.cache.items() if key[1] != doc}
+
+    @staticmethod
+    def allowed(role, audience):
+        return role in (&#x27;public&#x27;, &#x27;staff&#x27;) and (audience == &#x27;public&#x27; or role == &#x27;staff&#x27;)
+
+    def answer(self, query, role=&#x27;public&#x27;, before_return=None):
+        # Literal token overlap illustrates retrieval only. It is not an embedding,
+        # language model, semantic entailment check or calibrated confidence score.
+        words = set(query.lower().replace(&#x27;?&#x27;, &#x27;&#x27;).split())
+        candidates = []
+        for doc, version, audience, body, deleted in self.db.execute(&#x27;SELECT * FROM docs&#x27;):
+            if deleted or not self.allowed(role, audience):
+                continue
+            score = len(words &amp; set(body.lower().replace(&#x27;.&#x27;, &#x27;&#x27;).split()))
+            if score:
+                candidates.append((score, doc, version, audience, body))
+        if not candidates:
+            return &#x27;No supported answer.&#x27;
+        _, doc, version, audience, body = sorted(candidates, key=lambda row: (-row[0], row[1]))[0]
+        if before_return:
+            before_return()
+        live = self.db.execute(&#x27;SELECT version,audience,body,deleted FROM docs WHERE id=?&#x27;, (doc,)).fetchone()
+        if live is None or live[0] != version or live[3] or not self.allowed(role, live[1]):
+            return &#x27;No supported answer.&#x27;
+        key = (role, doc, version)
+        if key in self.cache:
+            self.cache_hits += 1
+            return self.cache[key]
+        self.cache[key] = &#x27;%s [%s-v%d]&#x27; % (body, doc, version)
+        return self.cache[key]
+
+    def close_ticket(self, actor, ticket, expected_version, op, confirmed=False):
+        # The operator identity and confirmation are trusted test inputs. A real
+        # server must authenticate them and bind consent to this exact operation.
+        if actor != &#x27;reviewer&#x27; or confirmed is not True or ticket != &#x27;t1&#x27;:
+            raise PermissionError(&#x27;specific operator confirmation required&#x27;)
+        if type(expected_version) is not int or not isinstance(op, str) or not op:
+            raise ValueError(&#x27;invalid operation&#x27;)
+        with self.db:
+            self.db.execute(&#x27;BEGIN IMMEDIATE&#x27;)
+            old = self.db.execute(&#x27;SELECT actor,ticket,expected,action,result FROM operations WHERE op=?&#x27;, (op,)).fetchone()
+            payload = (actor, ticket, expected_version, &#x27;close&#x27;)
+            if old:
+                if old[:4] != payload:
+                    raise ValueError(&#x27;operation id payload changed&#x27;)
+                return old[4]
+            if self.db.execute(&#x27;UPDATE tickets SET state=?,version=version+1 WHERE id=? AND version=? AND state=?&#x27;,
+                               (&#x27;closed&#x27;, ticket, expected_version, &#x27;open&#x27;)).rowcount != 1:
+                raise ValueError(&#x27;stale version or ticket not open&#x27;)
+            result = expected_version + 1
+            self.db.execute(&#x27;INSERT INTO operations VALUES(?,?,?,?,?,?)&#x27;, (op,) + payload + (result,))
+            return result
+
+    def close(self):
+        self.db.close()
+
+
+def demo():
+    with TemporaryDirectory() as folder:
+        assistant = Assistant(Path(folder) / &#x27;assistant&#x27;)
+        print(&#x27;Initial answer: &#x27; + assistant.answer(&#x27;returns&#x27;))
+        assistant.update(&#x27;policy&#x27;, &#x27;Returns within 14 days.&#x27;)
+        print(&#x27;After source update: &#x27; + assistant.answer(&#x27;returns&#x27;))
+        print(&#x27;Public query for internal supplier: &#x27; + assistant.answer(&#x27;supplier&#x27;))
+        print(&#x27;Unknown query: &#x27; + assistant.answer(&#x27;weather&#x27;))
+        assistant.delete(&#x27;policy&#x27;)
+        print(&#x27;After source deletion: &#x27; + assistant.answer(&#x27;returns&#x27;))
+        try:
+            assistant.close_ticket(&#x27;reviewer&#x27;, &#x27;t1&#x27;, 4, &#x27;r1&#x27;)
+        except PermissionError:
+            print(&#x27;Unconfirmed tool write: denied&#x27;)
+        print(&#x27;Confirmed r1: ticket t1 version %d&#x27; % assistant.close_ticket(&#x27;reviewer&#x27;, &#x27;t1&#x27;, 4, &#x27;r1&#x27;, True))
+        print(&#x27;Retry r1: ticket t1 version %d&#x27; % assistant.close_ticket(&#x27;reviewer&#x27;, &#x27;t1&#x27;, 4, &#x27;r1&#x27;, True))
+        try:
+            assistant.close_ticket(&#x27;reviewer&#x27;, &#x27;t1&#x27;, 4, &#x27;r2&#x27;, True)
+        except ValueError:
+            print(&#x27;New write using stale version 4: rejected&#x27;)
+        assistant.close()
+
+
+if __name__ == &#x27;__main__&#x27;:
+    demo()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/assistant-case">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-12-01 · 当代技术证据</p><h3>动作检查应在代理之外执行</h3><p>预览发布介绍审核过的策略在代理外实施。</p><p><b>课程解读：</b>工单例子由可信代码核对准确请求，拒绝旧状态或改变的操作。</p><p class="metadata">有日期的厂商预览；示例没有调用该服务，也不提供全面安全证明或生产认证。</p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/">AWS — Greenlight preview</a><p class="metadata"><a href="../../../zh/lessons/84-knowledge-assistant-tools-release/index.html">84</a> · 来源核对 2026-12-07 · 下次复核 2027-01-07</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/83-knowledge-assistant-citations-evaluation/index.html"><span>上一课</span><strong>知识助手的引用、拒答与评估</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/84.png?v=0.7.0" alt="实际本地轨迹：确认的 r1 将 t1 从 open/版本 4 改为 closed/版本 5；相同重放仍返回 5。旧版本 4 的新 r2，或复用 r1 却改变内容，都被拒绝。身份与确认是可信预设输入。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.7.0 · 2026-12-07</span></footer></body></html>

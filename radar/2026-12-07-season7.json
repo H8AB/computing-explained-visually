@@ -1,0 +1,295 @@
+{
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "review_due_at": "2027-01-07",
+  "notes": [
+    {
+      "id": "s7-endpoint-ai-access",
+      "published": "2026-11-20",
+      "date_kind": "publication",
+      "source": "Signal · provider privacy announcement",
+      "source_zh": "Signal · 提供方隐私公告",
+      "url": "https://signal.org/blog/protecting-your-privacy/",
+      "lesson_ids": [
+        "73",
+        "75"
+      ],
+      "evidence_type": "provider_report",
+      "en": {
+        "category": "Messages, endpoint permissions and AI",
+        "title": "Decryption does not end the privacy boundary",
+        "body": "Signal describes restrictions on operating-system AI capture of message screen content, and explicitly reports incomplete protection and platform gaps.",
+        "implication": "Separate sending, delivery and read evidence; then trace the decrypted screen, notifications, files and any authorized assistant access. Reliable receipts and encrypted transport cannot grant an assistant permission.",
+        "limit": "This is a provider announcement, not an independent audit or a finding about every assistant. The offline example has no cryptography or authentication, and its synthetic SLO counts are unrelated to Signal service measurements."
+      },
+      "zh": {
+        "category": "消息、端点权限与AI",
+        "title": "解密之后，仍有隐私边界",
+        "body": "Signal介绍限制操作系统AI捕获消息屏幕内容的措施，同时明确保护不完整、不同平台有缺口。",
+        "implication": "分别说明发送、送达与已读证据，再追踪解密屏幕、通知、文件及获准助手访问；可靠回执与传输加密都不能授予助手权限。",
+        "limit": "这是提供方公告，不是独立审计，也不是对所有助手的结论。离线示例没有加密或认证，虚构SLO计数与Signal服务实测无关。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s7-agentic-transactions",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "source": "Stripe · current agentic-commerce and idempotency documentation",
+      "source_zh": "Stripe · 当前代理商务与幂等文档",
+      "url": "https://docs.stripe.com/agentic-commerce",
+      "related_urls": [
+        "https://docs.stripe.com/api/idempotent_requests",
+        "https://docs.stripe.com/error-low-level",
+        "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent"
+      ],
+      "lesson_ids": [
+        "74",
+        "76"
+      ],
+      "evidence_type": "product_documentation_observation",
+      "en": {
+        "category": "Agent actions and transaction boundaries",
+        "title": "A conversational action still needs an operation contract",
+        "body": "The observed documentation describes agent purchase flows and scoped payment credentials. Its retry guidance continues to distinguish repeating the same operation from starting a new one, with API-specific replay rules.",
+        "implication": "Keep approved recipient or order details, amount and stable operation ID outside model discretion. Commit local intent atomically, deduplicate the receiving effect, and reconcile ambiguous remote results before taking a new action.",
+        "limit": "December 7 is an observation date, not a launch date. Product availability, supported regions, versions and retry windows vary. No payment integration, live money movement or model benchmark is performed; the examples are local SQLite simulations."
+      },
+      "zh": {
+        "category": "代理动作与事务边界",
+        "title": "对话发起的动作，也要有明确操作约定",
+        "body": "核对时的文档介绍代理购买流程和限定范围支付凭证；重试指南仍区分同一操作重放与新操作，具体响应规则随API而异。",
+        "implication": "把获准接收者或订单、金额与稳定操作编号放在模型自行决定范围之外；本地意图原子提交，接收效果去重，远端结果未知时先核对再采取新动作。",
+        "limit": "12月7日是资料观察日，不是首发日。产品地区、阶段、版本与重试窗口各不相同；本课不运行支付集成、不移动真实资金、不作模型测评，示例均为本地SQLite模拟。"
+      },
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s7-agent-payment-controls",
+      "published": "2026-10-21",
+      "source": "Stripe developer blog · dated vendor integration account",
+      "source_zh": "Stripe开发者博客·厂商集成日期说明",
+      "url": "https://stripe.dev/blog/your-ai-agent-can-move-money-in-stripe",
+      "lesson_ids": [
+        "77"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "Agentic commerce and authority",
+        "title": "Agent-initiated money actions still need an external authority",
+        "body": "Stripe’s October article describes account access scopes and confirmation for sensitive writes in its own agent integration.",
+        "implication": "Bind approval to an actor, order, amount and operation; keep retries and reconciliation separate from the model’s description of success.",
+        "limit": "Vendor integration behavior, not a universal agent standard or security certification. The lesson uses a local simulator with trusted identity/confirmation inputs, no money or payment API, and a sequential refund budget rather than concurrent authorization."
+      },
+      "zh": {
+        "category": "代理购物与权限",
+        "title": "代理提出资金动作，仍须外部授权",
+        "body": "Stripe的10月文章介绍其特定代理集成的账户访问范围与敏感写操作确认。",
+        "implication": "确认应绑定执行者、订单、金额和操作；重试与对账必须独立于模型对成功的描述。",
+        "limit": "这是厂商集成说明，不是通用代理标准或安全认证。课程仅用本地模拟器，身份与确认是可信输入，不调用真实支付或移动资金，退款额度仍是顺序模型。"
+      }
+    },
+    {
+      "id": "s7-outcome-cost-evidence",
+      "published": "2026-11-18",
+      "source": "FinOps Foundation · guidance updated November 18, 2026",
+      "source_zh": "FinOps Foundation·2026年11月18日更新指导",
+      "url": "https://www.finops.org/wg/total-cost-of-ai-tca/",
+      "lesson_ids": [
+        "78"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "AI cost and useful outcomes",
+        "title": "Connect product outcomes with allocated cost and human work",
+        "body": "The FinOps guidance separates shared delivery-path rates from product-level consumption and delivery labor, including idle commitments and double-counting boundaries.",
+        "implication": "Use a clearly scoped completed-order denominator, retain review and recovery effort, and compare release behavior as well as a model invoice.",
+        "limit": "A community measurement framework, not a measured return on investment or vendor price. The lesson’s 400 + 500 + 100 = 1000 and 0.10 per order are fictional, independently localized arithmetic. No cloud rollout or model-cost benchmark was executed."
+      },
+      "zh": {
+        "category": "AI成本与有用结果",
+        "title": "把产品结果与分摊成本、人员工作连接起来",
+        "body": "该指导区分共享交付路径费率、产品使用量和交付人工，并说明闲置承诺资源与避免重复计算的边界。",
+        "implication": "为完成订单定义清晰范围，计入复核与恢复工作，比较版本行为，而不只比较模型账单。",
+        "limit": "这是社区测量框架，不是实测投资回报或厂商报价。400加500加100等于1000、单均0.10都是分别本地化的虚构算术；未执行云发布或模型成本测评。"
+      }
+    },
+    {
+      "id": "s7-color-preprocessing",
+      "published": "2026-12-06",
+      "source": "W3C · CSS Color 4 Candidate Recommendation Draft",
+      "source_zh": "W3C·CSS Color 4候选推荐草案",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261206/",
+      "lesson_ids": [
+        "79"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "Image preprocessing and multimodal evidence",
+        "title": "A current color specification preserves an older mathematical distinction",
+        "body": "The December 6 draft documents nonlinear sRGB and linear-light conversion, with explicit interpolation and color-space scope.",
+        "implication": "Track orientation and crop before forming model inputs, and select averaging math for the quantity being combined. The same four synthetic pixels yield 128/128/0 by byte averaging and 188/188/0 by linear-light averaging and encoding.",
+        "limit": "Work in progress, not a final standard or a test of browser/model behavior. The code runs original opaque RGB arrays only; there is no real photo, EXIF parser, codec, GPU or model. Other filters, transparency and artistic interpolation require their own rules."
+      },
+      "zh": {
+        "category": "图像预处理与多模态证据",
+        "title": "新的颜色草案仍须明确编码值与光强的区别",
+        "body": "12月6日草案记录非线性sRGB与线性光转换，并明确插值及颜色空间的适用范围。",
+        "implication": "生成模型输入前先跟踪方向与裁切，再为目标物理量选择平均方法。同四个合成像素，字节平均为128/128/0，线性光平均再编码为188/188/0。",
+        "limit": "这是仍在推进的草案，不是最终标准或浏览器、模型实测。代码只运行原创不透明RGB数组，没有真实照片、EXIF解析、编解码器、GPU或模型；其他滤波、透明度与艺术插值另有规则。"
+      }
+    },
+    {
+      "id": "s7-memory-measurement",
+      "published": "2026-10-16",
+      "source": "Pillow 13.0.0 · dated release notes and current technical references",
+      "source_zh": "Pillow 13.0.0·日期发布记录与当前技术文档",
+      "url": "https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html",
+      "lesson_ids": [
+        "80"
+      ],
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "en": {
+        "category": "Image resources and AI runtime boundaries",
+        "title": "Raw pixel budgets do not cover a decoder or an AI runtime",
+        "body": "Pillow’s dated release record includes native image parsing and resource-handling security maintenance. Checked Image-module and PyTorch 2.15 references separately distinguish pixel loading and live versus allocator-reserved device memory.",
+        "implication": "Bound decoding and in-flight work, include copies and model buffers, and name what each profiler actually observes before making performance claims.",
+        "limit": "Release notes do not guarantee safety, and documentation is not a hardware benchmark. The tuple demo uses neither Pillow nor PyTorch. The 36/288/64/352 MB budgets and the conditional 136 MB alternative are hypothetical decimal-MB arithmetic, not measured RAM or VRAM."
+      },
+      "zh": {
+        "category": "图像资源与AI运行边界",
+        "title": "原始像素预算不能代表整个解码器或AI运行时",
+        "body": "Pillow的日期记录包含原生图像解析与资源处理的安全维护。本次核对的Image模块和PyTorch 2.15文档又分别区分像素加载、活跃显存与分配器保留显存。",
+        "implication": "限制解码与在途工作，计入副本和模型缓冲区，并先说清采样工具看到什么，再判断性能。",
+        "limit": "发布记录不保证安全，文档也不是硬件基准。元组演示不使用Pillow或PyTorch；36、288、64、352 MB及条件性136 MB都是十进制假设算术，不是RAM或显存实测。"
+      }
+    },
+    {
+      "id": "s7-media-provenance-and-withdrawal",
+      "lesson_ids": [
+        "81"
+      ],
+      "published": null,
+      "date_kind": "documentation update; first publication not identified",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "Microsoft Learn — Change and delete detection",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "A source deletion needs an index strategy",
+        "body": "Documentation updated on 17 November 2026 distinguishes source changes from explicit index-deletion handling.",
+        "implication": "Track derived photo data and replay retained withdrawals during recovery.",
+        "limit": "Product-specific documentation, not a global deletion guarantee; the fixture is an in-memory state model."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "源删除需要对应索引策略",
+        "body": "2026 年 11 月 17 日更新的文档区分来源变化与明确的索引删除处理。",
+        "implication": "管理照片衍生数据，并在恢复时重放保留的撤回记录。",
+        "limit": "产品文档，不是全球删除保证；示例只是内存状态模型。"
+      },
+      "additional_sources": [
+        {
+          "source": "C2PA Technical Specification 2.5",
+          "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+          "version_month": "2026-10",
+          "date_precision": "month only; no day invented",
+          "scope_en": "Signed provenance has a trust scope; it does not grant truth or reuse rights.",
+          "scope_zh": "签名来源有明确信任范围，不授予事实真实性或使用权。"
+        }
+      ],
+      "document_updated_at": "2026-11-17",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s7-permission-aware-retrieval",
+      "lesson_ids": [
+        "82"
+      ],
+      "published": null,
+      "date_kind": "documentation update; first publication not identified",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "Microsoft Learn — Query-time ACL and RBAC enforcement",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Permission-aware retrieval needs fresh metadata",
+        "body": "The documentation updated on 23 November 2026 describes query-time permissions and freshness limits.",
+        "implication": "Keep source version, permission and deletion checks ahead of quote-cache reuse.",
+        "limit": "API version and source-specific contracts differ; no Azure service, authentication flow or performance test is implemented here."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "权限检索需要及时更新元数据",
+        "body": "2026 年 11 月 23 日更新的文档说明查询时权限与更新延迟。",
+        "implication": "摘录缓存复用前，继续检查来源版本、权限与删除状态。",
+        "limit": "API 版本与来源约定各有范围；本例未实现 Azure 服务、认证流程或性能测评。"
+      },
+      "source_version": "REST API 2026-10-01 is a documented API version, not the publication date",
+      "document_updated_at": "2026-11-23",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s7-agent-evaluation-traces",
+      "lesson_ids": [
+        "83"
+      ],
+      "published": "2026-01-09",
+      "date_kind": "publication",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "Anthropic — Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Inspect execution traces and outcomes",
+        "body": "The January 2026 engineering article explains agent evaluation beyond final text.",
+        "implication": "The case separates eight deterministic behavior checks from semantic quality and human task outcomes.",
+        "limit": "Vendor method guidance, not independent validation or an LLM benchmark of this fixture."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "同时检查执行轨迹与结果",
+        "body": "2026 年 1 月的工程文章讨论超出最终文字的代理评估。",
+        "implication": "本课把八个确定性行为检查与语义质量、人的任务结果分开。",
+        "limit": "厂商方法资料，不是本例的独立验证或大模型基准。"
+      }
+    },
+    {
+      "id": "s7-independent-tool-policy",
+      "lesson_ids": [
+        "84"
+      ],
+      "published": "2026-12-01",
+      "date_kind": "publication",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07",
+      "source": "AWS — Greenlight preview",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Action checks belong outside an agent",
+        "body": "The preview announcement describes reviewed policies enforced outside an agent.",
+        "implication": "The ticket example gives trusted code the authority to validate exact requests and reject stale or changed operations.",
+        "limit": "Dated vendor preview; no service call, broad safety proof or production authentication is provided by the example."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "动作检查应在代理之外执行",
+        "body": "预览发布介绍审核过的策略在代理外实施。",
+        "implication": "工单例子由可信代码核对准确请求，拒绝旧状态或改变的操作。",
+        "limit": "有日期的厂商预览；示例没有调用该服务，也不提供全面安全证明或生产认证。"
+      }
+    }
+  ]
+}

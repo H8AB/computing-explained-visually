@@ -1,0 +1,296 @@
+{
+  "id": "74",
+  "unit_id": "T06-L4",
+  "related_unit_ids": [
+    "T06-L4",
+    "T06-L3",
+    "T07-L2"
+  ],
+  "case_id": "messages",
+  "slug": "message-outbox-retries",
+  "track": "T06",
+  "level": "L4",
+  "lesson_type": "case-study",
+  "prerequisites": [
+    "20",
+    "22",
+    "55"
+  ],
+  "original_title_zh": "多台机器怎样协作",
+  "original_title_en": "How multiple machines coordinate",
+  "current_context_ids": [
+    "s7-agentic-transactions"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "en": {
+    "title": "Message transactions, retries and deduplication",
+    "dek": "Commit the intention to deliver, then make repetition safe at the receiving boundary.",
+    "scenario": "A server saves Alice’s message and crashes before sending it. Another run delivers it but loses the acknowledgement. One design must handle both gaps without inventing a global transaction.",
+    "sections": [
+      {
+        "heading": "1. Two independent writes create two failure windows",
+        "paragraphs": [
+          "Suppose a service first inserts a message and then calls a remote receiver. If it crashes between the actions, the message exists but nobody may remember to deliver it. Reversing the order creates another problem: the receiver may act before the sender’s database commits, and a rollback leaves a downstream effect with no corresponding local record. Merely putting the remote call inside a database transaction does not make a different system join that transaction.",
+          "The transactional outbox stores the intention to send beside the local business record. In the example, one SQLite transaction inserts messages(sequence 1, alice, m1, bob, body) and outbox(sequence 1, delivered 0). Both commit or the transaction rolls back. A separate dispatch step can rediscover a committed pending row after a restart. The outbox closes the local “saved but forgotten” gap; it does not make the recipient commit simultaneous with the server commit."
+        ]
+      },
+      {
+        "heading": "2. Bind a retry key to the original operation",
+        "paragraphs": [
+          "Alice chooses m1 before the first submission and reuses it for the same operation. The server enforces UNIQUE(sender, op), reads any existing row, and checks that recipient and body still match. A same-key retry returns sequence 1 rather than inserting a second message. Reusing m1 with a different body is rejected: silently returning the old result would disguise an unintended request, while overwriting the body would change the meaning of a previously accepted operation.",
+          "The operation key is not the database sequence. A client that never received the first response can still retry m1 without knowing sequence 1. A production contract must define key scope, collision avoidance, retention and payload comparison. Deleting the remembered key too early can make an old retry look new. Authentication must also establish who the sender is; our example trusts the supplied identity and does not implement that security layer."
+        ]
+      },
+      {
+        "heading": "3. Persist receiver deduplication separately from the outbox",
+        "paragraphs": [
+          "The dispatcher reads pending messages ordered by sequence. Attempt 1 reaches the recipient’s separate inbox database, whose primary key is (sender, op, recipient). The receiver inserts and commits one row. We then deliberately lose its acknowledgement. The server’s outbox still says delivered 0, so the server cannot claim confirmed delivery even though the recipient already has one copy.",
+          "Attempt 2 carries the same key and payload. INSERT OR IGNORE leaves the existing recipient row untouched; a returned acknowledgement lets the server commit delivered 1. There are two attempts and one inbox row. This receiver accepts trusted dispatches from our server, which has already rejected conflicting payloads. Exposing it to untrusted callers would require payload-conflict validation and authentication there too. Deduplication must cover the effect being promised, not just the incoming packet."
+        ]
+      },
+      {
+        "heading": "4. A crash test is narrower than a distributed guarantee",
+        "paragraphs": [
+          "The maintenance tests close and reopen the server database before replaying m1, check that a changed body is refused, and inject an outbox insert failure that must roll back the message insert. They also exercise the lost-acknowledgement path and read-event restrictions. The tests run in one process with local files. They do not simulate arbitrary power failure, disk corruption, multi-region replication, leader election or network partitions.",
+          "At larger scale, workers need retry backoff, queue limits and a policy for permanently failing deliveries. Multiple workers also need a safe claiming protocol and a defined ordering scope. A network partition can delay acknowledgements while another side keeps working; an outbox is not consensus and cannot make every replica immediately agree. The useful claim here is durable local intent plus repeat-safe receiver storage under stated conditions, not unrestricted “exactly once”."
+        ]
+      },
+      {
+        "heading": "5. AI automation must reuse the same operation boundary",
+        "paragraphs": [
+          "An assistant that drafts or sends a work message can time out just like a human-operated client. Retrying the whole conversation with a fresh operation ID risks a second send; treating generated text as approval creates a separate authorization error. The authorized recipient, exact body and stable ID should be fixed by the application before execution. Model output is a proposal, while the persisted operation record decides whether a permitted effect has already occurred.",
+          "Current Stripe agentic-commerce documentation shows agents initiating real commerce flows, and its idempotency documentation still distinguishes safe same-operation retries from new operations. This is a useful industry parallel, not a claim that our message service implements Stripe’s API. API versions, retry windows and replay rules differ. Sources were checked on December 7, 2026; the complete offline message example implements no network, payment API, encryption or consensus."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Two local commits, one safe replay",
+      "nodes": [
+        {
+          "label": "Server transaction",
+          "detail": "Message + outbox commit together; failure rolls both back."
+        },
+        {
+          "label": "Recipient commit",
+          "detail": "Inbox key (alice,m1,bob) stores one copy."
+        },
+        {
+          "label": "Lost acknowledgement",
+          "detail": "Server still sees pending; receiver already committed."
+        },
+        {
+          "label": "Replay",
+          "detail": "Same key is ignored by inbox; ack marks outbox delivered."
+        }
+      ],
+      "caption": "The atomic boundary surrounds only the server’s own two table writes.",
+      "alt": "One transaction encloses messages and outbox; a separate recipient transaction is connected by two attempts, with the first acknowledgement lost."
+    },
+    "walkthrough": [
+      {
+        "title": "Commit local intent",
+        "text": "Store message and outbox row together; same-key replay returns sequence 1."
+      },
+      {
+        "title": "Commit receiver effect",
+        "text": "Attempt 1 inserts one inbox row but its acknowledgement is lost."
+      },
+      {
+        "title": "Recover by replay",
+        "text": "Attempt 2 creates no extra row and allows delivered 1 to be committed."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An outbox is a transaction spanning both machines.",
+        "correction": "It makes local record and send intent atomic; delivery remains an independent step."
+      },
+      {
+        "claim": "The same key can be reused for edited content.",
+        "correction": "An accepted operation binds its key to a recipient and payload; changed content needs a separately authorized operation."
+      }
+    ],
+    "industry": {
+      "title": "Recoverable event delivery",
+      "body": "Notification pipelines, audit events and order updates all have a local-record/remote-effect boundary. A durable outbox makes that boundary recoverable but introduces queue storage, delay and operational work."
+    },
+    "ai": {
+      "title": "Persistent boundaries for agent actions",
+      "body": "AI-triggered actions need the same persisted operation key and payload checks as any other caller. A natural-language retry must not silently become a newly authorized send."
+    },
+    "takeaways": [
+      "Commit local business state and send intent together.",
+      "Deduplicate at the boundary of the promised receiving effect.",
+      "State key retention, trusted identities and ordering limits before claiming repeat safety."
+    ],
+    "glossary": [
+      {
+        "term": "Transactional outbox",
+        "definition": "A pending-event record committed in the same local transaction as business data."
+      },
+      {
+        "term": "Idempotent operation",
+        "definition": "An operation whose repeated application has the same intended effect under its contract."
+      },
+      {
+        "term": "Retry key",
+        "definition": "A stable identifier that binds retries to the same accepted operation."
+      }
+    ]
+  },
+  "zh": {
+    "title": "消息事务、重试与去重",
+    "dek": "先保存投递意图，再让接收边界能够安全处理重复。",
+    "scenario": "服务端存下消息，却在发送前崩溃；另一次运行中消息已经送达，确认却丢了。同一个设计怎样处理这两个缺口，而不虚构一个跨系统的全局事务？",
+    "sections": [
+      {
+        "heading": "1. 两次独立写入，会留下两个故障窗口",
+        "paragraphs": [
+          "如果服务先插入消息，再调用远端接收方，中间崩溃就会留下“消息已存下，却无人记得投递”。把顺序倒过来也有问题：接收方可能已经产生效果，发送方数据库却随后回滚，导致下游行动找不到本地记录。仅把远程调用写进数据库事务的代码块，并不能让另一个系统自动加入同一个事务。",
+          "事务发件箱把投递意图放在业务记录旁边。本例在一个 SQLite 事务中插入消息表记录，以及 outbox 中序号1、delivered=0的待发记录；要么共同提交，要么共同回滚。重启后，独立投递步骤仍能找到已经提交的待发记录。它修补本地“保存后遗忘”的缺口，但不会让接收端与服务端同时提交。"
+        ]
+      },
+      {
+        "heading": "2. 重试编号必须绑定原来的操作",
+        "paragraphs": [
+          "Alice 在第一次提交之前就选好 m1，同一次操作始终沿用它。服务端以 UNIQUE(sender, op) 限制重复，找到旧记录后还要核对接收者和正文。相同编号、相同内容的重试返回序号1，不再新增消息。若沿用 m1 却更改正文，则明确拒绝：直接返回旧结果会掩盖请求变化，覆盖旧正文则会改变已经接受的操作含义。",
+          "操作编号不是数据库序号。即使客户端没收到首次响应、不知道序号1，也仍然知道自己发出的 m1，能够安全发起同一次重试。生产约定还需规定编号范围、防碰撞、保留期限和内容比较方式。过早删除去重记录，会让迟到重试看起来像新操作；身份也必须经过认证，而本例只接受可信预设发送者，没有实现这层安全机制。"
+        ]
+      },
+      {
+        "heading": "3. 接收端去重，与发件箱分别持久化",
+        "paragraphs": [
+          "投递器按序号读取待发消息。第1次投递到另一份接收端数据库，收件箱以 (sender, op, recipient) 为主键，插入并提交1行。然后我们故意丢失确认。服务端 outbox 仍为 delivered=0，所以即使接收端已经有消息，服务端也不能宣称它已经获得送达确认。",
+          "第2次沿用相同键与内容。接收端 INSERT OR IGNORE 保留已有行，不重复插入；返回确认后，服务端才提交 delivered=1。结果是2次尝试、1行收件箱记录。这里接收端只接收可信服务端投递，冲突内容已在上游拒绝。如果直接向不可信调用者开放，接收端也要核对内容冲突并认证身份。去重必须覆盖承诺的业务效果，不能只针对收到的分组。"
+        ]
+      },
+      {
+        "heading": "4. 故障测试，不等于分布式保证",
+        "paragraphs": [
+          "维护测试会关闭并重新打开服务端数据库，再重放 m1；检查同键改正文被拒绝，并注入 outbox 插入故障，要求消息插入随事务回滚。测试还覆盖确认丢失与已读限制。这些检查运行于单进程、本地文件，没有模拟任意断电、磁盘损坏、跨地区复制、选主或网络分区。",
+          "规模扩大后，还需要重试退避、队列容量上限和永久失败处理；多个工作进程必须有安全领取任务的协议，并定义顺序的适用范围。网络分区可能让一侧继续工作、另一侧迟迟收不到确认。发件箱不是共识算法，不能让全部副本立刻一致。本课的准确结论是：在明确条件下，持久保留本地意图，并让接收端存储可重复执行，而不是无条件地“恰好一次”。"
+        ]
+      },
+      {
+        "heading": "5. AI 自动化，也必须沿用操作边界",
+        "paragraphs": [
+          "助手代拟或发送工作消息时，同样可能等待超时。若重新运行整段对话时自动生成新编号，就可能发出第二条；若把模型生成文字当成批准，则又跨越了权限边界。应用应在执行前固定获准的接收者、准确正文和稳定操作编号。模型输出是候选，持久操作记录才用来判断一个获准效果是否已经发生。",
+          "当前 Stripe 代理商务文档展示 AI 代理参与交易，但幂等文档仍区分同一次操作的安全重试和新操作。这是可借鉴的产业关系，并不意味着消息示例实现了 Stripe 接口；API版本、重试窗口和响应重放规则各不相同。资料于2026年12月7日核对。完整离线消息示例没有实现网络、支付接口、加密或共识。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "本地事务和接收提交，分清两条边界",
+      "nodes": [
+        {
+          "label": "服务端事务",
+          "detail": "消息与待发记录共同提交；失败共同回滚。"
+        },
+        {
+          "label": "接收端提交",
+          "detail": "键(alice,m1,bob)约束1份收件箱记录。"
+        },
+        {
+          "label": "确认丢失",
+          "detail": "服务端仍待发，接收端已经提交。"
+        },
+        {
+          "label": "沿用编号重试",
+          "detail": "接收端不新增，确认后服务端记为已送达。"
+        }
+      ],
+      "caption": "原子边界只包住服务端自己的两张表写入。",
+      "alt": "一个事务框包住消息表与待发表；另一个接收端事务通过两次投递和首次丢失确认与之相连。"
+    },
+    "walkthrough": [
+      {
+        "title": "提交本地意图",
+        "text": "消息和待发记录同事务保存；同键重试仍返回序号1。"
+      },
+      {
+        "title": "提交接收效果",
+        "text": "第1次插入1行，但确认丢失。"
+      },
+      {
+        "title": "重放并恢复",
+        "text": "第2次不增加行，成功确认后记 delivered=1。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "发件箱就是跨两台机器的事务。",
+        "correction": "它使本地业务记录和投递意图原子提交；投递仍是独立步骤。"
+      },
+      {
+        "claim": "同一个编号也可以提交改过的正文。",
+        "correction": "已接受操作把编号绑定到接收者和正文；变更应作为另一次获准操作处理。"
+      }
+    ],
+    "industry": {
+      "title": "可恢复的事件投递",
+      "body": "通知流水线、审计事件和订单更新，都有本地记录与远端效果的边界。发件箱使边界可恢复，也带来队列存储、延迟和运维工作。"
+    },
+    "ai": {
+      "title": "代理动作的持久边界",
+      "body": "AI 发起动作也要经过持久操作编号与内容核对；自然语言中的“再试一次”，不能悄悄变成又一次获准发送。"
+    },
+    "takeaways": [
+      "本地业务状态和发送意图共同提交。",
+      "在承诺业务效果的接收边界去重。",
+      "说明编号保留、可信身份与顺序范围，再谈安全重试。"
+    ],
+    "glossary": [
+      {
+        "term": "事务发件箱",
+        "definition": "与业务数据同一个本地事务提交的待发事件记录。"
+      },
+      {
+        "term": "幂等操作",
+        "definition": "在其约定条件下，重复执行仍保持同样预期效果的操作。"
+      },
+      {
+        "term": "重试编号",
+        "definition": "把重试绑定到同一个已接受操作的稳定标识。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "aws-outbox",
+      "title": "Transactional outbox pattern",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "supports": "Checks local business-data/outbox atomicity and the continued need for duplicate handling; cloud examples are not implemented here.",
+      "supports_zh": "核对业务数据与发件箱的本地原子性，以及下游仍需处理重复；本例未实现该页面的云服务方案。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "sqlite-transaction",
+      "title": "Transaction",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "supports": "Checks BEGIN IMMEDIATE, commit and rollback behavior for the local model.",
+      "supports_zh": "核对本地模型中 BEGIN IMMEDIATE、提交与回滚行为。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "stripe-idempotency",
+      "title": "Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "supports": "Industry parallel for client-generated keys and version-specific replay semantics; our message model uses its own contract.",
+      "supports_zh": "作为客户端生成编号与版本特定重放语义的产业参照；消息模型使用自己的约定。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "stripe-agentic",
+      "title": "Agentic commerce",
+      "url": "https://docs.stripe.com/agentic-commerce",
+      "supports": "Current documentation observation connecting agent actions to ordinary transaction boundaries; availability varies and no product integration is tested.",
+      "supports_zh": "以当前文档连接代理动作与普通事务边界；可用范围有差异，本课不测试产品集成。",
+      "checked": "2026-12-07"
+    }
+  ]
+}

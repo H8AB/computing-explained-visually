@@ -1,0 +1,17 @@
+Use case: scientific-educational. Original English educational core poster exactly1024×1536, opaque cream paper. Deep navy highly readable text, teal successful paths, amber unknown results, coral refused paths. Rich professional editorial illustrations of last-item shelf, two customers, database tables, separate provider ledger and AI shopping helper. High information density without long prose; no logos. Direct large title and safe margins.
+Exact title: "Shopping orders and inventory transactions"
+Subtitle: "Reserve atomically; resolve an uncertain payment before releasing stock"
+Price label at start: "Fictional price: USD 20.00 = 2000 US cents". Shelf clearly "Initial stock: 1". Alice order ticket "o1" and second buyer "o2". Include an AI shopping helper proposing o1 through visible gate "Approved order + spending authority"; below "AI proposals use the same guards". No agent self-approval.
+Central big box "ONE SHOP TRANSACTION" containing numbered operations:
+"BEGIN IMMEDIATE"
+"UPDATE stock SET qty=qty-1 WHERE id=1 AND qty>=1"
+Use2lines readable SQL, preserveexact meaning.
+Branch "1 changed row → insert order o1, reserved → COMMIT" resulting "stock 1 → 0". A separate alternative branch insidebox "Order insert fails → ROLLBACK: stock 1; no order". Successful commit and failure rollback must NOT be drawn in sequence or connected to one another. Second order outside appropriate lower branch "o2: 0 changed rows → out of stock" / "stock remains 0". Invariant badge "qty ≥ 0; reservation and order commit together". Small retry chip "Same o1 + same price: no second reservation". Clearly illustrate concurrency: "Two readers can both see 1; conditional write decides".
+Lower half two clearly separate storage columns Shop DB / Simulated payment provider, with explicit boundary text "SEPARATE COMMITS — NOT ONE GLOBAL TRANSACTION". Ordered trace:
+1 Shop "o1: reserved; stock 0" → provider arrow "pay p1 · 2000 cents".
+2 Provider ledger "p1 committed · paid 2000". Returnresponsearrow provider→shop brokenbyX "response lost". Shop amber "Payment outcome unknown" / "o1 still reserved".
+3 Shop→provider "Query durable records"; provider→shop "paid 2000; refunded 0"; shop becomes "o1: paid".
+4 Same-key replay "Retry p1, same order + amount"; provider "One payment remains".
+Prominent safety banner "Timeout ≠ failed payment" / "Do not free stock or start a fresh charge while the outcome is unresolved".
+Bottom compact test-evidence illustration: "Two SQLite connections: one buyer succeeds, one is rejected"; "Insert failure: reservation rolls back". Footer "Local persistent simulator; no real payment, network, stock expiry, shipping or distributed-atomicity guarantee."
+Never release inventory at timeout; no duplicate charge; no refund branch in this lesson; no exact-once universalclaim. Keep1/0,2000,p1,o1,o2exact. No exercises or detached contemporary card.

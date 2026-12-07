@@ -1,0 +1,320 @@
+{
+  "unit_id": "T11-L2",
+  "track": "T11",
+  "level": "L2",
+  "original_title_zh": "一张图和一个界面如何形成",
+  "original_title_en": "How an image and an interface are formed",
+  "id": "79",
+  "slug": "photo-orientation-color-thumbnail",
+  "prerequisites": [
+    "05",
+    "30",
+    "31"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "lesson_type": "case-study",
+  "case_id": "photos",
+  "related_unit_ids": [
+    "T11-L2",
+    "T01-L1",
+    "T11-L1"
+  ],
+  "current_context_ids": [
+    "s7-color-preprocessing"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "W3C — CSS Color Module Level 4, Candidate Recommendation Draft, December 6, 2026",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261206/",
+      "supports": "sRGB transfer functions, linear-light representation and color-interpolation scope; the checked version is a draft.",
+      "supports_zh": "核对sRGB分段传递函数、线性光表示与颜色插值范围；所用日期版本为草案。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Pillow 13.0.0 — ImageOps.exif_transpose",
+      "url": "https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose",
+      "supports": "Applying EXIF orientation and removing the orientation tag; the teaching array does not run Pillow or parse EXIF.",
+      "supports_zh": "核对按EXIF方向变换并移除标签的行为；教学数组没有运行Pillow或读取EXIF。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "W3C — CSS Images Module Level 3, image orientation",
+      "url": "https://www.w3.org/TR/css-images-3/#the-image-orientation",
+      "supports": "Image orientation changes displayed dimensions and the coordinate interpretation of subsequent processing; no browser behavior was measured.",
+      "supports_zh": "核对方向规范化对显示尺寸与后续坐标解释的影响；未测评浏览器实际行为。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Photo orientation, color and thumbnails",
+    "dek": "Follow exact pixels through rotation, cropping and a linear-light thumbnail calculation.",
+    "scenario": "An AI album assistant sees a thumbnail rather than the whole source. The geometry and color pipeline decide what evidence reaches it.",
+    "sections": [
+      {
+        "heading": "Fix coordinates and orientation before selecting a region",
+        "paragraphs": [
+          "The input is an original synthetic array, not a photograph: four columns and two rows of opaque RGB pixels, written R G B W / K Y C M. R, G and B mean full red, green and blue; W is white, K black, Y yellow, C cyan and M magenta. Coordinates start at the upper left, x increases rightward and y downward. Dimensions throughout are width × height. Giving these conventions prevents a plausible-looking diagram from silently changing the task.",
+          "First rotate 90 degrees clockwise. With source height h, an integer source pixel at (x, y) moves to (h−1−y, x). Here the new size is 2 × 4, with rows K R / Y G / C B / M W. Only then crop the upper-left rectangle at (0, 0), width 2 and height 2. It contains K R / Y G. Cropping the original first would choose different pixels, so these operations do not generally commute."
+        ]
+      },
+      {
+        "heading": "Stored pixels and a viewing instruction are different things",
+        "paragraphs": [
+          "A real image may store pixels with an orientation tag that tells a viewer how to display them. A pipeline should normalize that orientation consistently and avoid applying it twice. Pillow’s current ImageOps documentation describes transforming according to EXIF Orientation and removing the orientation information. Our standard-library array example instead performs an explicit rotation and parses no EXIF. Its source remains unchanged; the returned tuples describe a new arrangement.",
+          "A crop must be interpreted in the intended coordinate system. Validate integer coordinates, positive dimensions and bounds before slicing. If a photo editor displays an oriented preview while a model receives differently oriented pixels, a selection can point at the wrong object. Preserve the transformation and source version so annotations can be mapped back. This connects image geometry to interface correctness, not just to a decorative rotation animation."
+        ]
+      },
+      {
+        "heading": "Average light rather than confusing it with encoded bytes",
+        "paragraphs": [
+          "The selected pixels are black (0,0,0), red (255,0,0), yellow (255,255,0) and green (0,255,0). Directly averaging each encoded channel gives red and green 127.5, rounded half-up to 128, and blue 0: RGB (128,128,0). But sRGB channel encoding is nonlinear. For an equal-area light average, normalize bytes by 255, decode to linear-light values, average there and encode the result again.",
+          "For these endpoint colors, the linear average is (0.5,0.5,0). Encoding 0.5 gives approximately 0.73536; multiplying by 255 gives about 187.52, rounded to 188. The one-pixel thumbnail is therefore RGB (188,188,0). The code uses the piecewise sRGB transfer function: decoding switches at 0.04045 and encoding at 0.0031308. W3C Color 4 documents these functions; its checked December 2026 text is a Candidate Recommendation Draft, not a final guarantee about every application’s implementation."
+        ]
+      },
+      {
+        "heading": "A thumbnail is a sampling decision with information loss",
+        "paragraphs": [
+          "The demonstration treats four opaque pixels as equal-area contributions to one output pixel. Real resizing uses a chosen filter, boundary rules and possibly transparency; averaging every channel identically without considering alpha can create artifacts. Other color spaces can be appropriate for perceptual or artistic interpolation. The specific claim here concerns averaging physical light represented by sRGB, not a universal rule that every visual transition must use the same color space.",
+          "The original eight RGB pixels have a raw channel payload of 8 × 3 = 24 bytes; a single RGB thumbnail pixel has 3 bytes. These counts exclude encoded-file headers, compression, metadata, row padding and all Python object overhead. The intermediate crop is 2 × 2; the final averaged thumbnail is 1 × 1. A smaller file or pixel count does not prove a particular codec ratio, memory footprint or processing speed."
+        ]
+      },
+      {
+        "heading": "Keep preview, AI input and user feedback aligned",
+        "paragraphs": [
+          "An AI album assistant may inspect a thumbnail, recognize objects or suggest a crop. Cropping or reducing resolution can remove a small label or important context before any model runs. A fluent description cannot recover source evidence that was never supplied. Keep the preview and model preprocessing consistent, preserve original pixels and versioned transforms, and verify important conclusions against the source. No image model, real photo, codec or GPU was executed in this example.",
+          "A responsive interface can process work asynchronously, but a late result for an older crop must not overwrite a newer selection. Tie results to an image and edit version, display pending and completed states, and offer undo through preserved originals or revisions. Letter labels accompany colors so the explanatory grid does not depend on color perception alone. The runnable photo.py and its five maintainer tests check transform order, crop bounds, all-byte sRGB round trips and this exact color result; they do not constitute a user study."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Photo orientation, color and thumbnails",
+      "nodes": [
+        {
+          "label": "Source",
+          "detail": "4 × 2: R G B W / K Y C M"
+        },
+        {
+          "label": "Clockwise",
+          "detail": "2 × 4: K R / Y G / C B / M W"
+        },
+        {
+          "label": "Crop",
+          "detail": "Top-left 2 × 2: K R / Y G"
+        },
+        {
+          "label": "Linear average",
+          "detail": "(0.5, 0.5, 0)"
+        },
+        {
+          "label": "Encode",
+          "detail": "One RGB pixel: (188, 188, 0)"
+        }
+      ],
+      "caption": "Rotate first, then crop, then decode/average/encode. Directly averaging encoded channels instead gives (128, 128, 0). The original and thumbnail payloads are 24 and 3 bytes, excluding overhead.",
+      "alt": "Rotate first, then crop, then decode/average/encode. Directly averaging encoded channels instead gives (128, 128, 0). The original and thumbnail payloads are 24 and 3 bytes, excluding overhead."
+    },
+    "walkthrough": [
+      {
+        "title": "Orient",
+        "text": "Rotate the 4 × 2 source clockwise to 2 × 4."
+      },
+      {
+        "title": "Select",
+        "text": "Crop the upper-left 2 × 2, keeping K, R, Y and G."
+      },
+      {
+        "title": "Average light",
+        "text": "Decode sRGB, average equally and encode back to (188, 188, 0)."
+      },
+      {
+        "title": "Retain evidence",
+        "text": "Preserve the original, transform map and version for preview and AI input."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Crop and rotation can always be swapped.",
+        "correction": "The crop refers to a coordinate system, so the selected source pixels can change."
+      },
+      {
+        "claim": "Encoded channel values are proportional to light.",
+        "correction": "sRGB encoding is nonlinear; a light average requires decoding first."
+      }
+    ],
+    "industry": {
+      "title": "Preprocessing is part of the output contract",
+      "body": "Orientation, color space, sampling filters and alpha handling must agree across tools."
+    },
+    "ai": {
+      "title": "Small inputs can lose decisive evidence",
+      "body": "A model cannot verify a source detail removed by the crop or thumbnail."
+    },
+    "takeaways": [
+      "Declare coordinates and transformation order.",
+      "Choose color math for the intended quantity.",
+      "Keep originals and versioned mappings; label asynchronous results."
+    ],
+    "glossary": [
+      {
+        "term": "Orientation tag",
+        "definition": "Metadata describing how stored pixels should be displayed."
+      },
+      {
+        "term": "Crop",
+        "definition": "Selecting a bounded rectangle in a declared coordinate system."
+      },
+      {
+        "term": "Linear light",
+        "definition": "Channel values proportional to the represented light quantity."
+      },
+      {
+        "term": "sRGB transfer function",
+        "definition": "The nonlinear relationship between encoded sRGB channels and linear-light values."
+      },
+      {
+        "term": "Resampling",
+        "definition": "Computing output samples from source samples using a specified rule."
+      }
+    ]
+  },
+  "zh": {
+    "title": "照片方向、颜色与缩略图",
+    "dek": "逐个跟踪像素旋转、裁切，再计算在线性光强中平均的缩略图。",
+    "scenario": "AI相册助手接收的可能只是缩略图。几何与颜色处理流程，决定哪些源证据真正到达模型。",
+    "sections": [
+      {
+        "heading": "先约定坐标与方向，再选区域",
+        "paragraphs": [
+          "输入是原创合成数组，不是真实照片：宽4、高2的不透明RGB像素，两行写作R G B W与K Y C M。R、G、B分别代表满值红、绿、蓝；W为白、K为黑、Y为黄、C为青、M为品红。坐标原点在左上，x向右、y向下；尺寸统一按宽乘高书写。这些约定能防止一张看似合理的图，在不知不觉中改变了任务。",
+          "第一步顺时针旋转90度。源图高度为h时，整数像素坐标(x,y)变为(h−1−y,x)。本例得到宽2、高4，四行为K R、Y G、C B、M W。然后才从新图左上(0,0)裁宽2、高2，得到K R与Y G。若先裁原图再旋转，就会选到不同像素，因此两个操作通常不能任意交换。"
+        ]
+      },
+      {
+        "heading": "存储像素与显示方向不是一回事",
+        "paragraphs": [
+          "真实图像可能携带方向标签，告诉查看器如何呈现存储像素。处理流程应一致地规范方向，并避免重复旋转。Pillow当前ImageOps文档介绍了依据EXIF Orientation变换并移除方向信息的行为；本课标准库数组则直接执行旋转，不读取EXIF。源数组保持原样，返回的新元组描述另一种排列。",
+          "裁切坐标必须对应预期的坐标系。切片前应检查坐标是整数、尺寸为正并且没有越界。若编辑器展示已转正的预览，模型却接收另一种方向，用户选区就可能指向错误对象。保留变换与源版本，才有办法把标注映回原图。这把图像几何与界面正确性连起来，而不只是播放一个旋转动画。"
+        ]
+      },
+      {
+        "heading": "平均光强，不把它与编码字节混同",
+        "paragraphs": [
+          "选中四像素依次为黑(0,0,0)、红(255,0,0)、黄(255,255,0)、绿(0,255,0)。若直接平均编码通道，红和绿均为127.5，按四舍五入得到128，蓝为0，所以结果是RGB(128,128,0)。但sRGB通道编码是非线性的。若目标是等面积光强平均，应先除以255归一化，解码为线性光强，在那里平均，再编码。",
+          "这组端点色的线性均值为(0.5,0.5,0)。把0.5编码为sRGB约得0.73536，再乘255约为187.52，舍入到188，因此最终单像素缩略图为RGB(188,188,0)。代码采用分段传递函数，解码阈值0.04045，编码阈值0.0031308。W3C Color 4记录了这些函数；核对的2026年12月文本仍为候选推荐草案，不代表每个应用都已正确实现。"
+        ]
+      },
+      {
+        "heading": "缩略图是有信息损失的采样选择",
+        "paragraphs": [
+          "演示把四个不透明像素当成等面积贡献，合为一个输出像素。真实缩放还有滤波器、边界规则和透明度问题，不考虑alpha就机械平均通道，可能出现伪影。感知或艺术插值也可能选其他颜色空间。本课的具体结论针对sRGB表示的光强平均，并不是要求所有视觉过渡都使用同一种颜色空间。",
+          "原图八个RGB像素的原始通道负载为8乘3，共24字节；单个RGB缩略像素为3字节。这不包含压缩文件、文件头、元数据、行填充或Python对象开销。中间裁切结果是2乘2，最终平均结果才是1乘1。文件或像素更少，不能直接证明某种压缩比、运行内存或处理速度。"
+        ]
+      },
+      {
+        "heading": "让预览、模型输入与用户反馈一致",
+        "paragraphs": [
+          "AI相册助手可能检查缩略图、识别物体或建议裁切；缩小和裁切也可能在模型运行前，就删掉细小标签和关键上下文。流畅描述不能补回从未提供的源证据。预览与模型应采用一致预处理，保留原始像素和有版本的变换，重要结论再回原图核对。本例未运行图像模型、真实照片、编解码器或GPU。",
+          "界面可以异步处理，但旧裁切的迟到结果不能覆盖新选区。应把结果绑定图像与编辑版本，区分等待和完成状态，并依靠原图或修订记录提供撤销。色块同时带字母标签，避免只靠颜色理解。可运行的photo.py与五项维护测试检查变换顺序、裁切边界、全部字节的sRGB往返及本例颜色，不能冒称完成了用户研究。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "照片方向、颜色与缩略图",
+      "nodes": [
+        {
+          "label": "原图",
+          "detail": "4×2：R G B W／K Y C M"
+        },
+        {
+          "label": "顺时针",
+          "detail": "2×4：K R／Y G／C B／M W"
+        },
+        {
+          "label": "裁切",
+          "detail": "左上2×2：K R／Y G"
+        },
+        {
+          "label": "线性均值",
+          "detail": "(0.5,0.5,0)"
+        },
+        {
+          "label": "重新编码",
+          "detail": "单个RGB像素：(188,188,0)"
+        }
+      ],
+      "caption": "先旋转，再裁切，再解码、平均与编码。直接平均编码通道得到(128,128,0)。原图和缩略像素负载为24与3字节，未含其他开销。",
+      "alt": "先旋转，再裁切，再解码、平均与编码。直接平均编码通道得到(128,128,0)。原图和缩略像素负载为24与3字节，未含其他开销。"
+    },
+    "walkthrough": [
+      {
+        "title": "规范方向",
+        "text": "把4×2原图顺时针旋转成2×4。"
+      },
+      {
+        "title": "选择区域",
+        "text": "裁左上2×2，保留K、R、Y、G。"
+      },
+      {
+        "title": "平均光强",
+        "text": "解码sRGB，等权平均，再编码为(188,188,0)。"
+      },
+      {
+        "title": "保留证据",
+        "text": "预览与AI输入共用原图、变换映射和版本。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "旋转与裁切总能交换。",
+        "correction": "裁切依赖坐标系，改变顺序可能选到不同源像素。"
+      },
+      {
+        "claim": "编码通道值与光强成正比。",
+        "correction": "sRGB编码非线性，光强平均前须先解码。"
+      }
+    ],
+    "industry": {
+      "title": "预处理也是输出合同的一部分",
+      "body": "不同工具的方向、颜色空间、采样滤波器与透明度处理须一致。"
+    },
+    "ai": {
+      "title": "小输入可能丢掉关键依据",
+      "body": "裁切或缩小删去的源细节，模型无法据此核实。"
+    },
+    "takeaways": [
+      "明确坐标与变换顺序。",
+      "按目标物理量或视觉目的选择颜色计算。",
+      "保留原图与版本映射，区分异步结果。"
+    ],
+    "glossary": [
+      {
+        "term": "方向标签",
+        "definition": "描述存储像素应如何显示的元数据。"
+      },
+      {
+        "term": "裁切",
+        "definition": "在明确定义的坐标系中选择一个有边界的矩形。"
+      },
+      {
+        "term": "线性光强",
+        "definition": "与所表示光强成比例的通道值。"
+      },
+      {
+        "term": "sRGB传递函数",
+        "definition": "编码sRGB通道与线性光强之间的非线性关系。"
+      },
+      {
+        "term": "重采样",
+        "definition": "按指定规则从源采样计算输出采样。"
+      }
+    ]
+  }
+}

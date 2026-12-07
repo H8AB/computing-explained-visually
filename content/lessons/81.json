@@ -1,0 +1,328 @@
+{
+  "id": "81",
+  "unit_id": "T07-L5",
+  "related_unit_ids": [
+    "T07-L5",
+    "T10-L4",
+    "T11-L5"
+  ],
+  "lesson_type": "case-study",
+  "case_id": "photos",
+  "slug": "photo-search-deletion-provenance",
+  "track": "T07",
+  "level": "L5",
+  "prerequisites": [
+    "35",
+    "58",
+    "69"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "AI 为什么需要持续治理的数据",
+  "original_title_en": "Why AI needs continuously governed data",
+  "poster_revision": "0.7.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "C2PA — Technical Specification 2.5, October 2026",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+      "supports": "Signed assertions, asset binding and trust scope; not factual truth or reuse rights.",
+      "supports_zh": "核对签名主张、内容绑定与信任范围，不据此证明事实或使用权。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Microsoft Learn — Change and delete detection",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+      "supports": "A product example shows that source deletion and index deletion require an explicit propagation strategy.",
+      "supports_zh": "核对源删除与索引删除需要明确传播策略这一产品实例。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Microsoft Learn — Query-time ACL and RBAC enforcement",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+      "supports": "Permission metadata, query-time checks and freshness limits; no Azure service is used by the fixture.",
+      "supports_zh": "核对权限元数据、查询时检查与更新延迟；本例不使用 Azure 服务。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "W3C — PROV-DM, 30 April 2013",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "supports": "Entities, activities and derivation relationships as a foundation for data lineage.",
+      "supports_zh": "核对实体、活动及衍生关系，作为数据血缘的基础。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s7-media-provenance-and-withdrawal"
+  ],
+  "en": {
+    "title": "Photo search, deletion and provenance",
+    "dek": "Follow one private photo through search results, derived copies and an old snapshot.",
+    "scenario": "Alice deletes a photo from her album. Its thumbnail, search entry and cached preview must stop resurfacing it, including after an old snapshot is restored.",
+    "sections": [
+      {
+        "heading": "Search is a view over data, not permission to see it",
+        "paragraphs": [
+          "An album often stores an original plus metadata, thumbnails, search records and cached previews. A search engine may first find candidate identifiers, then resolve permitted live records. A keyword match or a similar embedding is evidence of relevance, not authorization. Private photos must remain excluded for other users even when a search term or generated description matches perfectly.",
+          "The offline fixture has one synthetic photo record p1, owned by alice at version 7, with thumbnail, index and cache references to that version. Searching as alice returns [p1]; bob receives []. The role names are trusted inputs to a small in-memory model, not authenticated accounts. The index is a dictionary of identifiers, not a working text, face or vector search engine. Its live owner/deletion checks illustrate the access boundary without claiming a production search implementation."
+        ]
+      },
+      {
+        "heading": "Treat deletion as a change that reaches every derived view",
+        "paragraphs": [
+          "When alice deletes p1, the model records a revocation at version 8, marks the photo deleted and removes p1 from all three derived dictionaries. There are now zero thumbnail/index/cache entries for p1, and search returns []. A request by bob to delete it is rejected because the owner does not match. The version identifies the newer deletion state; it is not a count of physical copies destroyed.",
+          "A real pipeline can create many more descendants: resized images, OCR text, embeddings, generated captions, CDN objects and answer caches. Each needs a source identifier and a way to process updates or withdrawals. Publish a clear data contract covering identity, owner, version, derived relationships, permitted uses and deletion status. Source removal alone need not notify an external index. The currently documented Azure indexer example explicitly requires a deletion strategy; its product-specific configuration is not implemented here."
+        ]
+      },
+      {
+        "heading": "Restore data without restoring withdrawn access",
+        "paragraphs": [
+          "The demonstration saves a snapshot while p1 is live at version 7. Deleting the current record is insufficient if restoring that snapshot can also restore its old index and cache. The revocation map is intentionally kept outside the restorable snapshot. Restore first loads the old photo and derived state, then reapplies the retained revocation: p1 becomes deleted at version 8 again, its three references disappear, and search remains [].",
+          "This is a state transition model, not durable backup infrastructure. Losing the separate revocation map would lose the protection. Production restoration needs durable, access-controlled withdrawal records, retention decisions, replay procedures, replica reconciliation and a gate that prevents serving stale data during recovery. Retained backups may have different restricted lifecycle rules from online serving. Removing current access, physically erasing storage and proving that every party destroyed a copy are distinct claims."
+        ]
+      },
+      {
+        "heading": "Provenance records a history with limited meaning",
+        "paragraphs": [
+          "Keep a lineage from the original photo to a crop, a thumbnail or a generated composite, including transformation and version. Hashes can compare bytes against a trusted reference; signatures can bind recorded claims to an asset under a trust model. Neither establishes that the depicted event happened or that the uploader had consent or copyright permission. Missing credentials do not by themselves prove fabrication.",
+          "C2PA version 2.5, whose version history identifies October 2026, is a contemporary example of signed media provenance. Our diagram uses the idea to distinguish original, edited and generated content; the Python model does not create or validate C2PA manifests. A signed history cannot grant a search service access rights or make deletion propagate to independent copies. Provenance can also expose sensitive metadata, so record only what is justified and control who can read it."
+        ]
+      },
+      {
+        "heading": "Choose evidence for the deletion promise you actually make",
+        "paragraphs": [
+          "Test owner and non-owner paths, stale search results, cached previews, failed deletion work and restoration from old state. Record which source version each subsystem has acknowledged, what remains pending and when a result may be served. In a distributed service, stop access promptly while cleanup proceeds, retry failures and reconcile omissions; do not promise instantaneous global erasure from one successful API response.",
+          "The included maintainer test checks permission rejection, version 8, empty derived dictionaries and no search result after restoration. It does not exercise real files, remote replicas, CDN invalidation, encrypted backups, a generative model or third-party devices. AI-generated descriptions make these data-lifecycle questions more important, because derived information can outlive its original. Once someone has downloaded a copy, this model cannot force their device to forget it."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Follow one private photo through search results, derived copies and an old snapshot.",
+      "nodes": [
+        {
+          "label": "Live photo",
+          "detail": "p1 / alice / version 7"
+        },
+        {
+          "label": "Private search",
+          "detail": "alice→[p1]; bob→[]"
+        },
+        {
+          "label": "Delete",
+          "detail": "revocation 8; mark deleted; remove three references"
+        },
+        {
+          "label": "Restore",
+          "detail": "old snapshot 7 + separately retained revocation 8"
+        },
+        {
+          "label": "Result",
+          "detail": "deleted 8; derived entries 0; search []"
+        }
+      ],
+      "caption": "Actual offline model trace: p1 version 7→8; thumbnail/index/cache references fall from three to zero. Restoring the old snapshot reapplies revocation 8. The state is in memory, not a real backup or global erasure guarantee.",
+      "alt": "Actual offline model trace: p1 version 7→8; thumbnail/index/cache references fall from three to zero. Restoring the old snapshot reapplies revocation 8. The state is in memory, not a real backup or global erasure guarantee."
+    },
+    "walkthrough": [
+      {
+        "title": "Resolve access",
+        "text": "Candidate relevance never grants another user access."
+      },
+      {
+        "title": "Propagate withdrawal",
+        "text": "Mark p1 deleted at 8 and clear all three derived views."
+      },
+      {
+        "title": "Replay on restore",
+        "text": "Keep withdrawal state outside the snapshot being restored."
+      },
+      {
+        "title": "State the evidence limit",
+        "text": "Provenance, permission and third-party erasure are separate claims."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Deleting the original necessarily deletes its search and generated derivatives.",
+        "correction": "Derived stores need their own linkage, withdrawal work and checks."
+      },
+      {
+        "claim": "Restoring a backup should make every old record live again.",
+        "correction": "Reapply retained withdrawals before permitting restored data to be served."
+      },
+      {
+        "claim": "A valid provenance signature proves truth and reuse permission.",
+        "correction": "It verifies specified claims and binding under trust assumptions, not every fact or right."
+      }
+    ],
+    "industry": {
+      "title": "A photo may feed many services",
+      "body": "Search, editing and AI descriptions can hold separate derived state; assign responsibility for each lifecycle."
+    },
+    "ai": {
+      "title": "Generated media still has a data lifecycle",
+      "body": "Label transformations and manage access and withdrawal rather than treating a generated result as detached from its sources."
+    },
+    "takeaways": [
+      "Check access against live source state.",
+      "Track and withdraw derived data as well as originals.",
+      "Restore with revocation history and make bounded deletion claims."
+    ],
+    "glossary": [
+      {
+        "term": "Derived data",
+        "definition": "Information produced from an original, such as a thumbnail or embedding."
+      },
+      {
+        "term": "Revocation record",
+        "definition": "A retained statement that an earlier permission or live record must no longer be used."
+      },
+      {
+        "term": "Lineage",
+        "definition": "Links between sources, transformations and resulting data."
+      },
+      {
+        "term": "Tombstone",
+        "definition": "A deletion marker that can prevent stale data from becoming live again."
+      }
+    ]
+  },
+  "zh": {
+    "title": "照片搜索、删除与内容来源",
+    "dek": "跟踪同一张私有照片的搜索结果、衍生数据与旧快照。",
+    "scenario": "Alice 删除了相册中的照片。缩略图、搜索记录和缓存预览都应停止让它重新出现，恢复旧快照时也一样。",
+    "sections": [
+      {
+        "heading": "搜索结果不是查看权限",
+        "paragraphs": [
+          "相册除了原件，往往还有元数据、缩略图、搜索记录和缓存预览。搜索系统可以先找到候选编号，再读取获准的当前记录。关键词命中或向量相似只说明可能相关，不代表有权查看；即使生成说明完全匹配，私有照片也不应因此向其他用户开放。",
+          "离线示例只有一条合成照片记录 p1，属于 alice，版本为 7；缩略图、索引和缓存都引用该版本。alice 搜索得到 [p1]，bob 得到 []。身份名是内存模型中的可信预设输入，不是真实登录账户；索引只是编号字典，没有实现文本、人脸或向量搜索。当前所有者和删除状态检查说明访问边界，不冒充生产搜索服务。"
+        ]
+      },
+      {
+        "heading": "删除要传到每个衍生视图",
+        "paragraphs": [
+          "alice 删除 p1 时，模型记录版本 8 的撤回，把照片标记为已删除，并从三个衍生字典移除 p1。此后缩略图、索引、缓存引用合计为 0，搜索结果为空；bob 请求删除则因不是所有者被拒绝。版本表示更新的删除状态，不是已经销毁多少份物理副本。",
+          "真实流水线还可能产生缩放图、OCR 文字、向量、生成说明、CDN 对象和回答缓存。它们都需要来源编号和处理更新、撤回的方式。数据契约应说明身份、所有者、版本、衍生关系、允许用途与删除状态。删掉源文件并不一定通知外部索引；当前 Azure 索引器文档也明确要求删除策略，但本例没有实现其产品配置。"
+        ]
+      },
+      {
+        "heading": "恢复数据时，不能恢复已撤回的访问",
+        "paragraphs": [
+          "演示先在 p1 仍为版本 7 时保存快照。若恢复快照会带回旧索引与缓存，仅删除当前记录就不够。模型故意把撤回表保存在可恢复快照之外：先载入旧照片与衍生状态，再重放撤回记录，于是 p1 又成为版本 8 的已删除记录，三个引用被清除，搜索仍为 []。",
+          "这只是状态转移模型，不是持久化备份设施；单独的撤回表若丢失，保护也会丢失。生产恢复需要持久且受控的撤回记录、保留期限、重放流程、副本核对，以及恢复完成前不提供旧数据的访问关卡。受限备份与在线服务可以有不同生命周期规则。停止当前访问、擦除存储，以及证明所有第三方销毁副本，是三种不同承诺。"
+        ]
+      },
+      {
+        "heading": "来源记录说明历史，但含义有限",
+        "paragraphs": [
+          "应连接原照片、裁剪图、缩略图和生成合成图，记录变换与版本。哈希能与可信参考比较字节，签名能在信任模型下把记录主张绑定到文件；它们不能证明画面事件发生过，也不能证明上传者拥有同意或版权许可。没有凭证，同样不能直接推断照片是伪造的。",
+          "C2PA 2.5 的版本历史标为 2026 年 10 月，是当代签名媒体来源的实例。图中借此区分原件、编辑与生成内容；Python 模型没有生成或验证 C2PA 清单。签名历史不能赋予搜索服务访问权，也不能让删除自动传到独立副本。来源元数据还可能泄露敏感信息，因此只记录有理由保留的内容，并控制读取范围。"
+        ]
+      },
+      {
+        "heading": "承诺什么，就验证对应的证据",
+        "paragraphs": [
+          "应检查所有者与其他用户、旧搜索结果、缓存预览、删除失败，以及恢复旧状态的情况。记录各子系统确认到哪个版本、还有哪些任务待处理，以及什么时候允许提供结果。分布式服务通常需要先阻断访问，再清理、重试并核对遗漏，不能用一次成功 API 回应承诺瞬间全球擦除。",
+          "附带维护测试核对拒绝越权、版本 8、空衍生字典，以及恢复后仍搜不到；它不覆盖真实文件、远程副本、CDN、加密备份、生成模型或第三方设备。AI 生成说明可能比原件存活更久，因此更需要完整生命周期。别人已经下载的副本，不会因为本模型删除了一条记录，就被迫从其设备上消失。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "跟踪同一张私有照片的搜索结果、衍生数据与旧快照。",
+      "nodes": [
+        {
+          "label": "当前照片",
+          "detail": "p1／alice／版本 7"
+        },
+        {
+          "label": "私有搜索",
+          "detail": "alice 得到 [p1]；bob 得到 []"
+        },
+        {
+          "label": "删除",
+          "detail": "撤回版本 8，标记删除，清三个引用"
+        },
+        {
+          "label": "恢复",
+          "detail": "旧快照 7＋单独保留的撤回 8"
+        },
+        {
+          "label": "结果",
+          "detail": "已删除版本 8，衍生引用 0，搜索 []"
+        }
+      ],
+      "caption": "实际离线模型中，p1 从版本 7 变为 8，缩略图、索引、缓存引用从 3 个降为 0；恢复旧快照后重放撤回 8。状态仅在内存，不是真实备份或全球擦除保证。",
+      "alt": "实际离线模型中，p1 从版本 7 变为 8，缩略图、索引、缓存引用从 3 个降为 0；恢复旧快照后重放撤回 8。状态仅在内存，不是真实备份或全球擦除保证。"
+    },
+    "walkthrough": [
+      {
+        "title": "先检查访问",
+        "text": "候选相关性不能授予其他用户权限。"
+      },
+      {
+        "title": "传播撤回",
+        "text": "标记 p1 版本 8 已删除，并清三个衍生视图。"
+      },
+      {
+        "title": "恢复时重放",
+        "text": "撤回记录与被恢复的旧快照分开保留。"
+      },
+      {
+        "title": "限定承诺",
+        "text": "来源、许可与第三方擦除不是同一问题。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "删原件就一定删掉搜索与生成衍生物。",
+        "correction": "衍生存储需要自己的关联、撤回任务和检查。"
+      },
+      {
+        "claim": "恢复备份就应让所有旧记录重新上线。",
+        "correction": "提供访问前，要先重放仍有效的撤回记录。"
+      },
+      {
+        "claim": "有效来源签名能证明真实且可自由使用。",
+        "correction": "它验证特定主张与绑定，不证明每项事实或权利。"
+      }
+    ],
+    "industry": {
+      "title": "同一照片会进入多种服务",
+      "body": "搜索、编辑与 AI 说明可能各自保存衍生状态，需要明确每一部分的生命周期负责人。"
+    },
+    "ai": {
+      "title": "生成内容也有数据生命周期",
+      "body": "标注变换，并管理访问和撤回，不能把生成结果当成与来源无关。"
+    },
+    "takeaways": [
+      "依据当前来源状态检查访问。",
+      "原件与衍生数据一起管理撤回。",
+      "恢复时保留撤回历史，删除承诺应有明确边界。"
+    ],
+    "glossary": [
+      {
+        "term": "衍生数据",
+        "definition": "从原件生成的信息，例如缩略图或向量。"
+      },
+      {
+        "term": "撤回记录",
+        "definition": "要求停止使用较早权限或有效记录的保留声明。"
+      },
+      {
+        "term": "数据血缘",
+        "definition": "来源、变换与结果之间的关联。"
+      },
+      {
+        "term": "删除标记",
+        "definition": "防止旧数据重新变为有效状态的记录。"
+      }
+    ]
+  }
+}

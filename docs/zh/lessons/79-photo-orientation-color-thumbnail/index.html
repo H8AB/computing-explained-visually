@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="逐个跟踪像素旋转、裁切，再计算在线性光强中平均的缩略图。"><meta name="color-scheme" content="light"><title>照片方向、颜色与缩略图 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.7.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/79-photo-orientation-color-thumbnail/index.html"><meta property="og:title" content="照片方向、颜色与缩略图"><meta property="og:description" content="逐个跟踪像素旋转、裁切，再计算在线性光强中平均的缩略图。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/79.png"><script defer src="../../../assets/site.js?v=0.7.0"></script></head><body data-lang="zh" data-lesson="79"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/79-photo-orientation-color-thumbnail/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/79-photo-orientation-color-thumbnail/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 7 期 / 79 · 综合案例 · <a href="../../../posters/zh/79.png?v=0.7.0" data-open-poster>点图放大</a></p><h1>照片方向、颜色与缩略图</h1><details class="prerequisite-links"><summary>相关基础 · 3</summary><p><a href="../../../zh/lessons/05-bits-and-encoding/index.html">05 · 信息编码与压缩</a> · <a href="../../../zh/lessons/30-pixels-coordinates-and-states/index.html">30 · 像素、坐标与交互状态</a> · <a href="../../../zh/lessons/31-how-images-and-interfaces-form/index.html">31 · 图形渲染与事件循环</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/79.png?v=0.7.0" data-open-poster><img src="../../../posters/zh/79.png?v=0.7.0" alt="先旋转，再裁切，再解码、平均与编码。直接平均编码通道得到(128,128,0)。原图和缩略像素负载为24与3字节，未含其他开销。" width="1024" height="1536" fetchpriority="high"></a><figcaption>先旋转，再裁切，再解码、平均与编码。直接平均编码通道得到(128,128,0)。原图和缩略像素负载为24与3字节，未含其他开销。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/79.png?v=0.7.0" download="79-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-07 · 下次复核 2027-06-06</p><p>AI相册助手接收的可能只是缩略图。几何与颜色处理流程，决定哪些源证据真正到达模型。</p><p><b>本篇综合运用的基础知识：</b><a href="../../../zh/lessons/31-how-images-and-interfaces-form/index.html">图形渲染与事件循环</a> · <a href="../../../zh/lessons/05-bits-and-encoding/index.html">信息编码与压缩</a> · <a href="../../../zh/lessons/30-pixels-coordinates-and-states/index.html">像素、坐标与交互状态</a></p><section class="reading-section" id="section-0"><h2>先约定坐标与方向，再选区域</h2><p>输入是原创合成数组，不是真实照片：宽4、高2的不透明RGB像素，两行写作R G B W与K Y C M。R、G、B分别代表满值红、绿、蓝；W为白、K为黑、Y为黄、C为青、M为品红。坐标原点在左上，x向右、y向下；尺寸统一按宽乘高书写。这些约定能防止一张看似合理的图，在不知不觉中改变了任务。</p><p>第一步顺时针旋转90度。源图高度为h时，整数像素坐标(x,y)变为(h−1−y,x)。本例得到宽2、高4，四行为K R、Y G、C B、M W。然后才从新图左上(0,0)裁宽2、高2，得到K R与Y G。若先裁原图再旋转，就会选到不同像素，因此两个操作通常不能任意交换。</p></section><section class="reading-section" id="section-1"><h2>存储像素与显示方向不是一回事</h2><p>真实图像可能携带方向标签，告诉查看器如何呈现存储像素。处理流程应一致地规范方向，并避免重复旋转。Pillow当前ImageOps文档介绍了依据EXIF Orientation变换并移除方向信息的行为；本课标准库数组则直接执行旋转，不读取EXIF。源数组保持原样，返回的新元组描述另一种排列。</p><p>裁切坐标必须对应预期的坐标系。切片前应检查坐标是整数、尺寸为正并且没有越界。若编辑器展示已转正的预览，模型却接收另一种方向，用户选区就可能指向错误对象。保留变换与源版本，才有办法把标注映回原图。这把图像几何与界面正确性连起来，而不只是播放一个旋转动画。</p></section><section class="reading-section" id="section-2"><h2>平均光强，不把它与编码字节混同</h2><p>选中四像素依次为黑(0,0,0)、红(255,0,0)、黄(255,255,0)、绿(0,255,0)。若直接平均编码通道，红和绿均为127.5，按四舍五入得到128，蓝为0，所以结果是RGB(128,128,0)。但sRGB通道编码是非线性的。若目标是等面积光强平均，应先除以255归一化，解码为线性光强，在那里平均，再编码。</p><p>这组端点色的线性均值为(0.5,0.5,0)。把0.5编码为sRGB约得0.73536，再乘255约为187.52，舍入到188，因此最终单像素缩略图为RGB(188,188,0)。代码采用分段传递函数，解码阈值0.04045，编码阈值0.0031308。W3C Color 4记录了这些函数；核对的2026年12月文本仍为候选推荐草案，不代表每个应用都已正确实现。</p></section><section class="reading-section" id="section-3"><h2>缩略图是有信息损失的采样选择</h2><p>演示把四个不透明像素当成等面积贡献，合为一个输出像素。真实缩放还有滤波器、边界规则和透明度问题，不考虑alpha就机械平均通道，可能出现伪影。感知或艺术插值也可能选其他颜色空间。本课的具体结论针对sRGB表示的光强平均，并不是要求所有视觉过渡都使用同一种颜色空间。</p><p>原图八个RGB像素的原始通道负载为8乘3，共24字节；单个RGB缩略像素为3字节。这不包含压缩文件、文件头、元数据、行填充或Python对象开销。中间裁切结果是2乘2，最终平均结果才是1乘1。文件或像素更少，不能直接证明某种压缩比、运行内存或处理速度。</p></section><section class="reading-section" id="section-4"><h2>让预览、模型输入与用户反馈一致</h2><p>AI相册助手可能检查缩略图、识别物体或建议裁切；缩小和裁切也可能在模型运行前，就删掉细小标签和关键上下文。流畅描述不能补回从未提供的源证据。预览与模型应采用一致预处理，保留原始像素和有版本的变换，重要结论再回原图核对。本例未运行图像模型、真实照片、编解码器或GPU。</p><p>界面可以异步处理，但旧裁切的迟到结果不能覆盖新选区。应把结果绑定图像与编辑版本，区分等待和完成状态，并依靠原图或修订记录提供撤销。色块同时带字母标签，避免只靠颜色理解。可运行的photo.py与五项维护测试检查变换顺序、裁切边界、全部字节的sRGB往返及本例颜色，不能冒称完成了用户研究。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>规范方向</h3><p>把4×2原图顺时针旋转成2×4。</p></div><div class="worked-step"><h3>选择区域</h3><p>裁左上2×2，保留K、R、Y、G。</p></div><div class="worked-step"><h3>平均光强</h3><p>解码sRGB，等权平均，再编码为(188,188,0)。</p></div><div class="worked-step"><h3>保留证据</h3><p>预览与AI输入共用原图、变换映射和版本。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>旋转与裁切总能交换。</h3><p>裁切依赖坐标系，改变顺序可能选到不同源像素。</p></div><div class="distinction"><h3>编码通道值与光强成正比。</h3><p>sRGB编码非线性，光强平均前须先解码。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>预处理也是输出合同的一部分</h2><p>不同工具的方向、颜色空间、采样滤波器与透明度处理须一致。</p></div><div><p class="eyebrow">AI 应用</p><h2>小输入可能丢掉关键依据</h2><p>裁切或缩小删去的源细节，模型无法据此核实。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>明确坐标与变换顺序。</li><li>按目标物理量或视觉目的选择颜色计算。</li><li>保留原图与版本映射，区分异步结果。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>方向标签</dt><dd>描述存储像素应如何显示的元数据。</dd></div><div><dt>裁切</dt><dd>在明确定义的坐标系中选择一个有边界的矩形。</dd></div><div><dt>线性光强</dt><dd>与所表示光强成比例的通道值。</dd></div><div><dt>sRGB传递函数</dt><dd>编码sRGB通道与线性光强之间的非线性关系。</dd></div><div><dt>重采样</dt><dd>按指定规则从源采样计算输出采样。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.w3.org/TR/2026/CRD-css-color-4-20261206/">W3C — CSS Color Module Level 4, Candidate Recommendation Draft, December 6, 2026</a><p>核对sRGB分段传递函数、线性光表示与颜色插值范围；所用日期版本为草案。</p><span>来源核对 2026-12-07</span></li><li><a href="https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose">Pillow 13.0.0 — ImageOps.exif_transpose</a><p>核对按EXIF方向变换并移除标签的行为；教学数组没有运行Pillow或读取EXIF。</p><span>来源核对 2026-12-07</span></li><li><a href="https://www.w3.org/TR/css-images-3/#the-image-orientation">W3C — CSS Images Module Level 3, image orientation</a><p>核对方向规范化对显示尺寸与后续坐标解释的影响；未测评浏览器实际行为。</p><span>来源核对 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>原创合成RGB像素实际演示方向、裁剪和线性光平均；另一个状态模型演示权限过滤、恢复快照后重放删除记录；未处理真实照片、运行GPU或实现持久化备份平台。</p><pre><code>Source 4x2: R G B W / K Y C M
+Rotate clockwise to 2x4: K R / Y G / C B / M W
+Crop 2x2: K R / Y G
+Encoded-channel average: 128 128 0
+Linear-light average, encoded as sRGB: 188 188 0
+Raw RGB payload only: input 24 bytes; thumbnail 3 bytes
+Synthetic decode budget: 8 x 36 MB + 64 MB = 352 MB
+Private search: alice [&#x27;p1&#x27;]; bob []
+Delete p1: version 8; derived copies 0
+Restore old snapshot, replay revocation: search []
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Synthetic RGB pipeline and derived-data deletion model. No real photos/GPU.&quot;&quot;&quot;
+import copy
+import math
+
+COLORS = {&#x27;R&#x27;: (255, 0, 0), &#x27;G&#x27;: (0, 255, 0), &#x27;B&#x27;: (0, 0, 255),
+          &#x27;W&#x27;: (255, 255, 255), &#x27;K&#x27;: (0, 0, 0), &#x27;Y&#x27;: (255, 255, 0),
+          &#x27;C&#x27;: (0, 255, 255), &#x27;M&#x27;: (255, 0, 255)}
+SOURCE = ((&#x27;R&#x27;, &#x27;G&#x27;, &#x27;B&#x27;, &#x27;W&#x27;), (&#x27;K&#x27;, &#x27;Y&#x27;, &#x27;C&#x27;, &#x27;M&#x27;))
+
+
+def rotate_clockwise(rows):
+    if not rows or not rows[0] or any(len(row) != len(rows[0]) for row in rows):
+        raise ValueError(&#x27;nonempty rectangular input required&#x27;)
+    return tuple(tuple(column) for column in zip(*rows[::-1]))
+
+
+def crop(rows, x, y, width, height):
+    if any(type(n) is not int for n in (x, y, width, height)):
+        raise ValueError(&#x27;integer crop required&#x27;)
+    if min(x, y) &lt; 0 or min(width, height) &lt; 1 or x + width &gt; len(rows[0]) or y + height &gt; len(rows):
+        raise ValueError(&#x27;crop outside image&#x27;)
+    return tuple(tuple(row[x:x + width]) for row in rows[y:y + height])
+
+
+def decode_srgb(byte):
+    value = byte / 255
+    return value / 12.92 if value &lt;= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+
+
+def encode_srgb(value):
+    encoded = 12.92 * value if value &lt;= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055
+    return math.floor(max(0, min(1, encoded)) * 255 + 0.5)
+
+
+def average(rows, linear_light=True):
+    pixels = [COLORS[name] for row in rows for name in row]
+    if linear_light:
+        return tuple(encode_srgb(sum(decode_srgb(pixel[c]) for pixel in pixels) / len(pixels)) for c in range(3))
+    return tuple(math.floor(sum(pixel[c] for pixel in pixels) / len(pixels) + 0.5) for c in range(3))
+
+
+class Album:
+    def __init__(self):
+        self.photos = {&#x27;p1&#x27;: {&#x27;owner&#x27;: &#x27;alice&#x27;, &#x27;version&#x27;: 7, &#x27;deleted&#x27;: False}}
+        self.derived = {name: {&#x27;p1&#x27;: 7} for name in (&#x27;thumbnail&#x27;, &#x27;index&#x27;, &#x27;cache&#x27;)}
+        # Held outside a restorable snapshot in this model; a real system needs
+        # durable, access-controlled revocation records and restoration procedures.
+        self.revocations = {}
+
+    def search(self, actor):
+        return sorted(pid for pid in self.derived[&#x27;index&#x27;]
+                      if pid in self.photos and not self.photos[pid][&#x27;deleted&#x27;]
+                      and self.photos[pid][&#x27;owner&#x27;] == actor)
+
+    def snapshot(self):
+        return copy.deepcopy((self.photos, self.derived))
+
+    def delete(self, pid, actor):
+        if pid not in self.photos or self.photos[pid][&#x27;owner&#x27;] != actor:
+            raise PermissionError(&#x27;owner required&#x27;)
+        version = max(self.photos[pid][&#x27;version&#x27;], self.revocations.get(pid, 0)) + 1
+        self.revocations[pid] = version
+        self._apply_revocations()
+
+    def _apply_revocations(self):
+        for pid, version in self.revocations.items():
+            if pid in self.photos:
+                self.photos[pid].update(version=version, deleted=True)
+            for values in self.derived.values():
+                values.pop(pid, None)
+
+    def restore(self, snapshot):
+        self.photos, self.derived = copy.deepcopy(snapshot)
+        self._apply_revocations()
+
+
+def demo():
+    oriented = rotate_clockwise(SOURCE)
+    selected = crop(oriented, 0, 0, 2, 2)
+    print(&#x27;Source 4x2: R G B W / K Y C M&#x27;)
+    print(&#x27;Rotate clockwise to 2x4: &#x27; + &#x27; / &#x27;.join(&#x27; &#x27;.join(row) for row in oriented))
+    print(&#x27;Crop 2x2: &#x27; + &#x27; / &#x27;.join(&#x27; &#x27;.join(row) for row in selected))
+    print(&#x27;Encoded-channel average: %d %d %d&#x27; % average(selected, False))
+    print(&#x27;Linear-light average, encoded as sRGB: %d %d %d&#x27; % average(selected))
+    print(&#x27;Raw RGB payload only: input 24 bytes; thumbnail 3 bytes&#x27;)
+    print(&#x27;Synthetic decode budget: 8 x 36 MB + 64 MB = 352 MB&#x27;)
+    album = Album()
+    snapshot = album.snapshot()
+    print(&#x27;Private search: alice %s; bob %s&#x27; % (album.search(&#x27;alice&#x27;), album.search(&#x27;bob&#x27;)))
+    album.delete(&#x27;p1&#x27;, &#x27;alice&#x27;)
+    print(&#x27;Delete p1: version %d; derived copies %d&#x27; % (album.photos[&#x27;p1&#x27;][&#x27;version&#x27;], sum(len(v) for v in album.derived.values())))
+    album.restore(snapshot)
+    print(&#x27;Restore old snapshot, replay revocation: search %s&#x27; % album.search(&#x27;alice&#x27;))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    demo()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/photo-case">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-12-06 · 图像预处理与多模态证据</p><h3>新的颜色草案仍须明确编码值与光强的区别</h3><p>12月6日草案记录非线性sRGB与线性光转换，并明确插值及颜色空间的适用范围。</p><p><b>课程解读：</b>生成模型输入前先跟踪方向与裁切，再为目标物理量选择平均方法。同四个合成像素，字节平均为128/128/0，线性光平均再编码为188/188/0。</p><p class="metadata">这是仍在推进的草案，不是最终标准或浏览器、模型实测。代码只运行原创不透明RGB数组，没有真实照片、EXIF解析、编解码器、GPU或模型；其他滤波、透明度与艺术插值另有规则。</p><a href="https://www.w3.org/TR/2026/CRD-css-color-4-20261206/">W3C·CSS Color 4候选推荐草案</a><p class="metadata"><a href="../../../zh/lessons/79-photo-orientation-color-thumbnail/index.html">79</a> · 来源核对 2026-12-07 · 下次复核 2027-01-07</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/78-shopping-service-costs-rollout/index.html"><span>上一课</span><strong>购物服务的成本与上线验证</strong></a><a href="../../../zh/lessons/80-photo-processing-memory-cache/index.html"><span>下一课</span><strong>相册处理的内存、缓存与性能</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/79.png?v=0.7.0" alt="先旋转，再裁切，再解码、平均与编码。直接平均编码通道得到(128,128,0)。原图和缩略像素负载为24与3字节，未含其他开销。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.7.0 · 2026-12-07</span></footer></body></html>

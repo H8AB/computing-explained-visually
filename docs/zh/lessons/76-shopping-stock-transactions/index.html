@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="原子地预留最后一件商品，再处理独立支付账本带来的结果未知。"><meta name="color-scheme" content="light"><title>购物订单与库存事务 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.7.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/76-shopping-stock-transactions/index.html"><meta property="og:title" content="购物订单与库存事务"><meta property="og:description" content="原子地预留最后一件商品，再处理独立支付账本带来的结果未知。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/76.png"><script defer src="../../../assets/site.js?v=0.7.0"></script></head><body data-lang="zh" data-lesson="76"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/76-shopping-stock-transactions/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/76-shopping-stock-transactions/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 7 期 / 76 · 综合案例 · <a href="../../../posters/zh/76.png?v=0.7.0" data-open-poster>点图放大</a></p><h1>购物订单与库存事务</h1><details class="prerequisite-links"><summary>相关基础 · 3</summary><p><a href="../../../zh/lessons/20-fast-queries-correct-records/index.html">20 · 数据库索引与事务</a> · <a href="../../../zh/lessons/37-trusting-a-procedure/index.html">37 · 程序正确性证明</a> · <a href="../../../zh/lessons/55-how-machines-work-together/index.html">55 · 分布式系统与一致性</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/76.png?v=0.7.0" data-open-poster><img src="../../../posters/zh/76.png?v=0.7.0" alt="库存与订单同属一个原子框；独立支付账本在框外，结果未知时查询并沿用同一操作恢复。" width="1024" height="1536" fetchpriority="high"></a><figcaption>不要仅因支付响应超时，就释放库存。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/76.png?v=0.7.0" download="76-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-07 · 下次复核 2027-06-06</p><p>虚构商店只剩1件商品，价格20.00元。两个订单竞争这件商品；成功订单的支付已经提交，响应却在商店获知结果前丢失。</p><p><b>本篇综合运用的基础知识：</b><a href="../../../zh/lessons/20-fast-queries-correct-records/index.html">数据库索引与事务</a> · <a href="../../../zh/lessons/55-how-machines-work-together/index.html">分布式系统与一致性</a> · <a href="../../../zh/lessons/37-trusting-a-procedure/index.html">程序正确性证明</a></p><section class="reading-section" id="section-0"><h2>1. 先说明数量与不变量</h2><p>教学商店初始库存1件，价格用整数2000分表示，100分=1元，即20.00元。整数最小单位让指定货币的算术更明确，但仍需货币代码、舍入规则和权限。英文版另以2000美分、20.00美元作本地化虚构价格；两种版本既不提供市场报价，也不表达汇率换算。</p><p>库存不变量是 qty≥0，但只有非负计数还不够：预留一旦提交，对应订单也必须存在；同一订单重试不能再消耗一件。orders 表用订单编号作主键。reserve 先检查旧编号，价格改变则拒绝；以相同价格重放 o1 返回已有操作结果，不再建立第二次预留。</p></section><section class="reading-section" id="section-1"><h2>2. 检查与扣减，放在同一个事务里</h2><p>先读后写可能失效：两个调用者都读到1，都判断可以买，随后各自继续。本例先执行 BEGIN IMMEDIATE，再运行 UPDATE stock SET qty=qty-1 WHERE id=1 AND qty&gt;=1。是否成功由实际修改行数决定：修改1行才允许插入订单，修改0行就是缺货。条件更新把“此刻仍有库存”的守卫与扣减合成一个受保护步骤。</p><p>o1 把库存从1改成0，并在同一个事务插入 reserved（已预留）订单。随后 o2 修改0行而被拒绝，库存仍为0。若订单插入失败，事务应把扣减一起回滚，恢复库存1且没有新订单。代码还用两个线程、独立连接竞争最后一件，检查一方成功、一方缺货。SQLite 使写事务依次进行，这不等于证明分布式库存服务正确。</p></section><section class="reading-section" id="section-2"><h2>3. 支付引入另一条提交边界</h2><p>模拟支付方使用另一份 SQLite 账本。o1 的支付 p1、金额2000分，先在支付方提交；随后故意丢失响应并抛出超时。商店状态仍为已预留。它知道结果不确定，却不知道支付失败。此时释放库存，可能让别人买走已经付款的商品；在真实集成中，换新编号再发起支付也可能造成重复收费。</p><p>本例查询支付方持久记录，得到 o1 已付2000分、已退0分，才解决这次不确定性，并把商店订单标为已付款。以相同类型、订单和金额重放 p1，不会新增账本行。模拟器还额外拒绝已经付款订单的第二笔支付，但不能假设每家支付方都有这条规则。真实协议需要验证支付结果来源，保持操作与订单的关联，并处理仍在等待或记录矛盾的情况。</p></section><section class="reading-section" id="section-3"><h2>4. 本地保证，不会自动变成全局事务</h2><p>库存扣减和订单插入属于一个本地事务；支付方付款与商店核对则不属于同一个事务，两个提交之间仍可能崩溃。因此恢复要读取持久事实、修复商店状态，不能假装全部系统在同一瞬间改变。这就是本地原子状态与跨系统流程的区别。结果未定时，界面可以明确显示“核对支付中”，不能把超时误报成已经退款或取消。</p><p>生产预留往往需要过期、取消与补偿政策。过期任务必须与支付状态协调，否则迟到的支付确认可能遇到已经释放的库存。本例没有预留过期、发货、税费或争议处理，也不会因支付超时自动释放库存。按订单编号查找的主键支持重放查询，约束和事务才保护业务关系；索引更快不能替代这些逻辑。</p></section><section class="reading-section" id="section-4"><h2>5. 代理既需要可靠执行，也需要权限</h2><p>AI 购物助手可以建议商品或组织结账请求，但应用仍须在资金动作之前落实可信身份、获准订单内容、额度和稳定操作编号。模型文字不能绕过库存守卫，也不能自行创造支付授权。当前 Stripe 代理商务文档介绍代理购买流程和限定范围的支付凭证，但可用地区、阶段和集成要求各异；产品文档不能证明代理购买默认安全。</p><p>完整示例位于 examples/shopping-case/shop.py，只使用本地 SQLite 账本，不移动资金。8项维护测试覆盖顺序及并发争最后一件、订单插入回滚、重启后的支付结果未知、退款授权边界、无效金额，以及虚构成本算术。本课集中讨论预留与支付恢复，下一篇再展开退款和账本核对。实际输出已经归档，资料于2026年12月7日核对。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>只预留一次</h3><p>o1以2000分价格，在一个本地事务消耗最后一件。</p></div><div class="worked-step"><h3>拒绝竞争订单</h3><p>o2缺货；若订单插入失败，则应回滚先前扣减。</p></div><div class="worked-step"><h3>核对p1</h3><p>支付方已付2000分、已退0分；同键重试仍一笔付款，商店订单改为已付款。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>读到库存1，稍后再扣就够了。</h3><p>可用条件与修改必须和订单插入共同受保护。</p></div><div class="distinction"><h3>支付超时，就取消并释放商品。</h3><p>付款可能已经提交；应查明结果并执行明确的恢复政策。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>稀缺资源的预留</h2><p>限量商品、预约名额和座位，都需要稀缺资源不变量与持久预留；取消规则也是设计的一部分，不只是界面细节。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI 购物的检查与授权</h2><p>代理候选请求要经过与普通客户端相同的库存守卫和获准支付流程。同一操作重试保留身份与内容，不临时另造一笔收费。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>条件写入与本地事务共同保护库存和订单。</li><li>明确画出商店与支付方各自的提交边界。</li><li>支付结果未知时，先核对，再决定释放库存或发起新支付。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>条件更新</dt><dd>仅在指定条件此刻仍成立时执行的数据修改。</dd></div><div><dt>预留</dt><dd>按明确业务规则，对有限资源建立持久占用。</dd></div><div><dt>核对</dt><dd>比较不同系统的持久记录，查明或修复结果。</dd></div><div><dt>最小单位</dt><dd>指定货币用于记账的最小单位，本例为分。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.sqlite.org/lang_transaction.html">Transaction</a><p>核对 BEGIN IMMEDIATE 以及本地提交和回滚边界。</p><span>来源核对 2026-12-07</span></li><li><a href="https://www.sqlite.org/isolation.html">Isolation In SQLite</a><p>核对写事务依次执行与连接之间的隔离，不据此宣称分布式库存正确。</p><span>来源核对 2026-12-07</span></li><li><a href="https://docs.stripe.com/error-low-level">Advanced error handling</a><p>核对网络故障导致的结果未知、同键重试与核对；不能推广特定API规则和窗口。</p><span>来源核对 2026-12-07</span></li><li><a href="https://docs.stripe.com/agentic-commerce">Agentic commerce</a><p>以当前文档连接代理商务与支付控制；不运行产品集成或真实收费。</p><span>来源核对 2026-12-07</span></li><li><a href="https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent">Shared payment tokens — Agents</a><p>核对代理支付凭证可限定范围；可用范围和配置仍取决于具体产品。</p><span>来源核对 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>订单库与模拟支付方账本分别提交，跟踪最后一件库存、支付结果未知和退款核对；整数最小货币单位及服务成本均为虚构，没有资金移动。</p><pre><code>Reserve o1: price 2000 minor units; stock 0
+Reserve o2: rejected; stock 0
+Payment response lost: outcome unknown to client
+Provider query: paid 2000; refunded 0
+Retry p1: one payment; order paid
+Refund 600: denied by 500 authorization budget
+Refund r1 retried: paid 2000; refunded 300; net 1700
+Synthetic monthly service cost: 1000.00; per completed order 0.10
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Two separately committed SQLite ledgers; no payment API or real money.&quot;&quot;&quot;
+import sqlite3
+from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def minor(value):
+    if type(value) is not int or value &lt;= 0:
+        raise ValueError(&#x27;positive integer minor units required&#x27;)
+    return value
+
+
+class Provider:
+    def __init__(self, path):
+        self.db = sqlite3.connect(str(path))
+        self.db.execute(&#x27;&#x27;&#x27;CREATE TABLE IF NOT EXISTS ledger(
+          op TEXT PRIMARY KEY,kind TEXT,order_id TEXT,amount INTEGER)&#x27;&#x27;&#x27;)
+
+    def record(self, op, kind, order, amount):
+        minor(amount)
+        with self.db:
+            self.db.execute(&#x27;BEGIN IMMEDIATE&#x27;)
+            row = self.db.execute(&#x27;SELECT kind,order_id,amount FROM ledger WHERE op=?&#x27;, (op,)).fetchone()
+            if row:
+                if row != (kind, order, amount):
+                    raise ValueError(&#x27;operation id payload changed&#x27;)
+                return False
+            if kind not in (&#x27;pay&#x27;, &#x27;refund&#x27;):
+                raise ValueError(&#x27;invalid kind&#x27;)
+            paid, refunded = self.totals(order)
+            if kind == &#x27;pay&#x27; and paid:
+                raise ValueError(&#x27;order already paid&#x27;)
+            if kind == &#x27;refund&#x27; and amount + refunded &gt; paid:
+                raise ValueError(&#x27;refund exceeds received payment&#x27;)
+            self.db.execute(&#x27;INSERT INTO ledger VALUES(?,?,?,?)&#x27;, (op, kind, order, amount))
+            return True
+
+    def totals(self, order):
+        rows = self.db.execute(&#x27;SELECT kind,SUM(amount) FROM ledger WHERE order_id=? GROUP BY kind&#x27;, (order,)).fetchall()
+        values = dict(rows)
+        return values.get(&#x27;pay&#x27;, 0), values.get(&#x27;refund&#x27;, 0)
+
+    def close(self):
+        self.db.close()
+
+
+class Shop:
+    def __init__(self, path, provider):
+        self.provider = provider
+        self.db = sqlite3.connect(str(path))
+        self.db.executescript(&#x27;&#x27;&#x27;
+          CREATE TABLE IF NOT EXISTS stock(id INTEGER PRIMARY KEY,qty INTEGER CHECK(qty&gt;=0));
+          INSERT OR IGNORE INTO stock VALUES(1,1);
+          CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,price INTEGER,state TEXT);
+        &#x27;&#x27;&#x27;)
+
+    def reserve(self, order, price=2000):
+        minor(price)
+        with self.db:
+            self.db.execute(&#x27;BEGIN IMMEDIATE&#x27;)
+            old = self.db.execute(&#x27;SELECT price FROM orders WHERE id=?&#x27;, (order,)).fetchone()
+            if old:
+                if old[0] != price:
+                    raise ValueError(&#x27;order id payload changed&#x27;)
+                return False
+            if self.db.execute(&#x27;UPDATE stock SET qty=qty-1 WHERE id=1 AND qty&gt;=1&#x27;).rowcount != 1:
+                raise ValueError(&#x27;out of stock&#x27;)
+            self.db.execute(&#x27;INSERT INTO orders VALUES(?,?,?)&#x27;, (order, price, &#x27;reserved&#x27;))
+            return True
+
+    def pay(self, order, op, lose_response=False):
+        row = self.db.execute(&#x27;SELECT price FROM orders WHERE id=?&#x27;, (order,)).fetchone()
+        if row is None:
+            raise ValueError(&#x27;no order&#x27;)
+        self.provider.record(op, &#x27;pay&#x27;, order, row[0])
+        if lose_response:
+            raise TimeoutError(&#x27;payment committed; response lost&#x27;)
+        self.reconcile(order)
+
+    def reconcile(self, order):
+        paid, refunded = self.provider.totals(order)
+        row = self.db.execute(&#x27;SELECT price FROM orders WHERE id=?&#x27;, (order,)).fetchone()
+        if row is None:
+            raise ValueError(&#x27;no order&#x27;)
+        if paid == row[0]:
+            with self.db:
+                self.db.execute(&#x27;UPDATE orders SET state=? WHERE id=?&#x27;, (&#x27;paid&#x27;, order))
+        return paid, refunded
+
+    def refund(self, order, op, amount, confirmed=False):
+        minor(amount)
+        # Confirmation is a trusted test input from an operator, not from model text.
+        if confirmed is not True:
+            raise PermissionError(&#x27;specific operator confirmation required&#x27;)
+        prior = self.provider.db.execute(&#x27;SELECT kind,order_id,amount FROM ledger WHERE op=?&#x27;, (op,)).fetchone()
+        if prior:
+            if prior != (&#x27;refund&#x27;, order, amount):
+                raise ValueError(&#x27;operation id payload changed&#x27;)
+            return False
+        paid, refunded = self.reconcile(order)
+        if amount + refunded &gt; 500:
+            raise PermissionError(&#x27;teaching authorization budget exceeded&#x27;)
+        self.provider.record(op, &#x27;refund&#x27;, order, amount)
+        return True
+
+    def close(self):
+        self.db.close()
+
+
+def monthly_cost():
+    return Decimal(&#x27;400&#x27;) + 10000 * Decimal(&#x27;.05&#x27;) + 20 * 5 * Decimal(&#x27;1&#x27;)
+
+
+def demo():
+    with TemporaryDirectory() as folder:
+        provider = Provider(Path(folder) / &#x27;provider&#x27;)
+        shop = Shop(Path(folder) / &#x27;shop&#x27;, provider)
+        shop.reserve(&#x27;o1&#x27;)
+        print(&#x27;Reserve o1: price 2000 minor units; stock 0&#x27;)
+        try:
+            shop.reserve(&#x27;o2&#x27;)
+        except ValueError:
+            print(&#x27;Reserve o2: rejected; stock 0&#x27;)
+        try:
+            shop.pay(&#x27;o1&#x27;, &#x27;p1&#x27;, lose_response=True)
+        except TimeoutError:
+            print(&#x27;Payment response lost: outcome unknown to client&#x27;)
+        print(&#x27;Provider query: paid %d; refunded %d&#x27; % shop.reconcile(&#x27;o1&#x27;))
+        shop.pay(&#x27;o1&#x27;, &#x27;p1&#x27;)
+        print(&#x27;Retry p1: one payment; order paid&#x27;)
+        try:
+            shop.refund(&#x27;o1&#x27;, &#x27;r-denied&#x27;, 600, confirmed=True)
+        except PermissionError:
+            print(&#x27;Refund 600: denied by 500 authorization budget&#x27;)
+        shop.refund(&#x27;o1&#x27;, &#x27;r1&#x27;, 300, confirmed=True)
+        shop.refund(&#x27;o1&#x27;, &#x27;r1&#x27;, 300, confirmed=True)
+        paid, refunded = shop.reconcile(&#x27;o1&#x27;)
+        print(&#x27;Refund r1 retried: paid %d; refunded %d; net %d&#x27; % (paid, refunded, paid - refunded))
+        print(&#x27;Synthetic monthly service cost: %.2f; per completed order %.2f&#x27; % (monthly_cost(), monthly_cost()/10000))
+        shop.close()
+        provider.close()
+
+
+if __name__ == &#x27;__main__&#x27;:
+    demo()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/shopping-case">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-07 · 代理动作与事务边界</p><h3>对话发起的动作，也要有明确操作约定</h3><p>核对时的文档介绍代理购买流程和限定范围支付凭证；重试指南仍区分同一操作重放与新操作，具体响应规则随API而异。</p><p><b>课程解读：</b>把获准接收者或订单、金额与稳定操作编号放在模型自行决定范围之外；本地意图原子提交，接收效果去重，远端结果未知时先核对再采取新动作。</p><p class="metadata">12月7日是资料观察日，不是首发日。产品地区、阶段、版本与重试窗口各不相同；本课不运行支付集成、不移动真实资金、不作模型测评，示例均为本地SQLite模拟。</p><a href="https://docs.stripe.com/agentic-commerce">Stripe · 当前代理商务与幂等文档</a><p class="metadata"><a href="../../../zh/lessons/74-message-outbox-retries/index.html">74</a> · <a href="../../../zh/lessons/76-shopping-stock-transactions/index.html">76</a> · 来源核对 2026-12-07 · 下次复核 2027-01-07</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/75-message-reliability-privacy/index.html"><span>上一课</span><strong>消息服务的可靠性与隐私</strong></a><a href="../../../zh/lessons/77-payment-refund-reconciliation/index.html"><span>下一课</span><strong>支付、退款与账单核对</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/76.png?v=0.7.0" alt="库存与订单同属一个原子框；独立支付账本在框外，结果未知时查询并沿用同一操作恢复。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.7.0 · 2026-12-07</span></footer></body></html>

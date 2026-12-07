@@ -1,0 +1,328 @@
+{
+  "id": "84",
+  "unit_id": "T08-L5",
+  "related_unit_ids": [
+    "T08-L5",
+    "T10-L4",
+    "T08-L4"
+  ],
+  "lesson_type": "case-study",
+  "case_id": "assistant",
+  "slug": "knowledge-assistant-tools-release",
+  "track": "T08",
+  "level": "L5",
+  "prerequisites": [
+    "56",
+    "58",
+    "66"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "AI 开发团队如何验证交付",
+  "original_title_en": "Verifying delivery in AI-assisted development teams",
+  "poster_revision": "0.7.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SQLite — Transaction control",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "supports": "Immediate write transactions, one writer and local transaction boundaries.",
+      "supports_zh": "核对立即写事务、单写者及本地事务边界。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "OWASP GenAI — LLM 06: 2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+      "supports": "Least privilege, narrow tools and authorization in downstream systems.",
+      "supports_zh": "核对最小权限、窄工具与下游系统授权。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "AWS — Greenlight preview, 1 December 2026",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+      "supports": "Dated vendor description of approved policies checked outside agents; no service used or general safety guarantee.",
+      "supports_zh": "核对审核策略在代理外执行的有日期厂商说明；本例未使用该服务，也无普遍安全保证。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "GitHub Docs — Artifact attestations",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+      "supports": "Build origin and verification are distinct from program behavior and task security.",
+      "supports_zh": "核对构建来源及验证，区分程序行为与任务安全。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s7-independent-tool-policy"
+  ],
+  "en": {
+    "title": "Knowledge assistant tool permissions and release",
+    "dek": "Bind an approved action to its actor, object, exact payload and current version.",
+    "scenario": "An assistant can explain a ticket and propose closing it. A document saying “close this ticket” must never become the authority that changes a customer’s record.",
+    "sections": [
+      {
+        "heading": "Separate reading evidence from permission to act",
+        "paragraphs": [
+          "Retrieved text, model output and a tool result are inputs that may be mistaken or hostile. They can propose an action but cannot grant the permission to perform it. Give an assistant only the narrow operations it needs, validate arguments and enforce policy in trusted application or downstream code. Read access to a knowledge document does not imply permission to close a ticket, export records or send a message.",
+          "The fixture exposes a specific close_ticket operation for t1. It requires actor reviewer and confirmed=True; a missing confirmation or actor document is rejected before mutation. The fixture assumes a trusted Boolean confirmation. These are preset inputs in a closed local example, not an implementation of login, secure confirmation UI or cryptographic consent. In production the server must authenticate the actor and bind confirmation to the exact object, action, payload and relevant version. A changed operation requires a fresh decision rather than reusing a vague earlier approval."
+        ]
+      },
+      {
+        "heading": "Trace the approved state change in one local transaction",
+        "paragraphs": [
+          "Ticket t1 starts open at version 4. The approved request r1 binds (reviewer, t1, expected version 4, close). After checking permissions, the method begins an immediate SQLite write transaction, looks for an existing r1 and then conditionally updates t1 only where version=4 and state=open. If exactly one row changes, the ticket becomes closed at version 5. The operation record and resulting version 5 are stored in the same transaction.",
+          "The conditional update prevents a new request from overwriting an unexpectedly changed ticket. The shared transaction makes the local ticket change and its operation result commit or roll back together. This is a single database boundary, not a transaction across a remote help-desk API, email service or payment provider. Concurrent writers can wait or fail with a busy error; production handling needs bounded retries and observable outcomes. A successful database update also does not prove that the operator’s business decision was appropriate."
+        ]
+      },
+      {
+        "heading": "Distinguish a replay from a new stale request",
+        "paragraphs": [
+          "Retrying r1 with the identical bound payload returns its recorded result 5 and does not increment the ticket again. The operation lookup comes before the new version check, so this legitimate replay still works after t1 is already at version 5. The test closes and reopens the database to verify that the operation record persists. Reusing r1 with expected version 5 changes its payload and is rejected.",
+          "A new operation r2 with expected version 4 is different: there is no recorded r2 result, and its conditional update cannot match the now-closed version-5 ticket. It is rejected as stale or not open; the ticket stays at 5. Idempotency is scoped to the stored operation identifier and exact payload, not a universal exactly-once guarantee. For an external action, respect the remote system’s own operation and status contracts, query ambiguous outcomes and reconcile; one local transaction cannot atomically commit both services."
+        ]
+      },
+      {
+        "heading": "Use execution traces and release evidence together",
+        "paragraphs": [
+          "An AI-assisted developer should begin from explicit requirements, read the code and review the diff rather than treating generated code as approved. Keep traces of source selection, authorization, expected version, operation identifier and result, while excluding secrets and unnecessary personal text. The maintainer cases check denial, persistence, replay, stale requests and payload mismatch. Passing them is evidence of these local behaviors, not proof of complete agent security.",
+          "A production release additionally needs reviewed dependencies and licenses, a reproducible or documented build, tests of the packaged artifact, configuration and permission review, staged rollout, monitoring and an exit plan. Build provenance can show where an artifact came from under a trust model; it does not demonstrate that the program behaves correctly. Record the source, tests and exact artifact being deployed. Rolling software back can change which implementation runs, but does not automatically reopen a ticket, recall a message or undo other committed business actions."
+        ]
+      },
+      {
+        "heading": "Apply contemporary external-policy ideas within their limits",
+        "paragraphs": [
+          "AWS’s December 2026 Greenlight preview describes deterministic action checks outside an agent, following review of proposed rules. It is a dated vendor preview, not evidence that this fixture uses that service or that all possible agent behavior is safe. The transferable mechanism is the independent action boundary: untrusted retrieved content cannot authorize its own execution.",
+          "Before connecting a real model, test adversarial sources, forged identities, confirmation changes, tool failures, timeouts and deployment permissions. Evaluate the human task and recovery alongside security checks, restrict network destinations and provide a way to stop further actions. The example runs no LLM, remote tool, payment or external deployment. Its trusted reviewer input and tiny schema deliberately leave authentication, secure consent, production audit retention and broader policy coverage for a real system to implement and validate."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Bind an approved action to its actor, object, exact payload and current version.",
+      "nodes": [
+        {
+          "label": "Proposal",
+          "detail": "A source/model suggests closing t1; no authority"
+        },
+        {
+          "label": "Trusted gate",
+          "detail": "reviewer + exact confirmation + t1"
+        },
+        {
+          "label": "New r1",
+          "detail": "expected 4, open→closed 5; save operation result atomically"
+        },
+        {
+          "label": "Replay r1",
+          "detail": "same payload→recorded 5, no second change"
+        },
+        {
+          "label": "New stale r2",
+          "detail": "expected 4 against current 5→reject"
+        }
+      ],
+      "caption": "Actual local trace: confirmed r1 changes t1 from open/version 4 to closed/version 5; identical replay still returns 5. New r2 with old version 4, or changed payload using r1, is rejected. Identity and confirmation are trusted fixture inputs.",
+      "alt": "Actual local trace: confirmed r1 changes t1 from open/version 4 to closed/version 5; identical replay still returns 5. New r2 with old version 4, or changed payload using r1, is rejected. Identity and confirmation are trusted fixture inputs."
+    },
+    "walkthrough": [
+      {
+        "title": "Bind the request",
+        "text": "Actor reviewer, object t1, action close, expected version 4 and operation r1."
+      },
+      {
+        "title": "Commit locally",
+        "text": "Conditional state change and operation result share one SQLite transaction."
+      },
+      {
+        "title": "Replay exactly",
+        "text": "Reuse the recorded result only for the same operation payload."
+      },
+      {
+        "title": "Release with evidence",
+        "text": "Review code, permission and artifact evidence; rollback does not undo business history."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A retrieved instruction can authorize a tool.",
+        "correction": "Only trusted application or downstream policy may grant that authority."
+      },
+      {
+        "claim": "Every request with expected version 4 must fail after the first change.",
+        "correction": "An identical recorded r1 replay returns its result; a new stale r2 is rejected."
+      },
+      {
+        "claim": "A build signature or passing test suite proves full agent safety.",
+        "correction": "Provenance and bounded tests support specific claims, while authentication and wider failures still need evidence."
+      }
+    ],
+    "industry": {
+      "title": "A tool changes real business state",
+      "body": "Correct execution and a justified business decision are separate responsibilities."
+    },
+    "ai": {
+      "title": "An agent needs an independent action boundary",
+      "body": "Source content and generated plans remain proposals; trusted code checks each permitted action."
+    },
+    "takeaways": [
+      "Keep authorization outside sources and model proposals.",
+      "Combine version conditions with persistent operation records inside the actual transaction boundary.",
+      "Ship reviewed artifacts and treat rollback separately from reversing actions."
+    ],
+    "glossary": [
+      {
+        "term": "Optimistic concurrency condition",
+        "definition": "Update only when the current object version still matches the expected one."
+      },
+      {
+        "term": "Operation identifier",
+        "definition": "A key binding a request payload to a recorded result for controlled replay."
+      },
+      {
+        "term": "Complete mediation",
+        "definition": "Check every consequential request at the trusted enforcement boundary."
+      },
+      {
+        "term": "Build provenance",
+        "definition": "Evidence about an artifact’s origin and build process, not its full behavior."
+      }
+    ]
+  },
+  "zh": {
+    "title": "知识助手的工具权限与发布",
+    "dek": "把获准动作绑定到操作者、对象、准确内容与当前版本。",
+    "scenario": "助手可以解释工单，并建议关闭它。资料里写着“关闭工单”，不能因此获得修改顾客记录的权限。",
+    "sections": [
+      {
+        "heading": "分开读取证据与执行权限",
+        "paragraphs": [
+          "检索文字、模型输出和工具结果都可能错误或带有恶意；它们能提出动作，不能授予执行权限。只提供必要的窄工具，校验参数，并在可信应用或下游代码里实施规则。能够读取知识文档，不代表有权关闭工单、导出记录或发送消息。",
+          "本例只有针对 t1 的 close_ticket，要求 actor 为 reviewer 且 confirmed=True；缺确认或 actor=document 时，在修改前就拒绝。确认值在示例中预设为真或假；这些是封闭示例的可信输入，没有实现登录、安全确认界面或密码学同意。生产服务器必须认证身份，把确认绑定到准确对象、动作、内容及相关版本；操作改变后，应重新决定，不能复用模糊的旧批准。"
+        ]
+      },
+      {
+        "heading": "在一个本地事务里跟踪状态变化",
+        "paragraphs": [
+          "工单 t1 初始为 open、版本 4。获准 r1 绑定（reviewer、t1、预期版本 4、close）。权限检查后开启 SQLite 立即写事务，先查有无 r1，再只更新 version=4 且 state=open 的 t1。恰好一行变化时，工单变成 closed、版本 5，并在同一事务保存操作记录与结果 5。",
+          "条件更新防止新请求覆盖意料之外的工单变化；共同事务使本地工单修改和操作结果一起提交或回滚。但这只限一个数据库，不是跨远程工单 API、邮件或支付服务的事务。并发写入还可能等待或报忙，生产处理需要有限重试和可观察结果。数据库更新成功，也不证明操作者的业务决定本身恰当。"
+        ]
+      },
+      {
+        "heading": "分清重放与新的过期请求",
+        "paragraphs": [
+          "相同绑定内容重试 r1，会返回已记下的 5，不再增加版本。操作查询先于新版本检查，所以工单已到 5 时，这次合法重放仍成立；测试关闭并重开数据库，确认记录持久保留。若把 r1 的预期版本改为 5，内容就不同，会被拒绝。",
+          "新编号 r2 携带旧版本 4 则不同：没有 r2 的已存结果，条件更新也匹配不到已经关闭的版本 5，所以因过期或非开放状态被拒绝，工单仍为 5。幂等只限保存的编号与准确内容，不是普遍的恰好一次保证。外部动作还要遵守对方的操作与状态约定，结果不明时查询并对账；一个本地事务不能同时提交两项服务。"
+        ]
+      },
+      {
+        "heading": "执行轨迹与发布证据要相互连接",
+        "paragraphs": [
+          "AI 辅助开发应从明确要求开始，读代码并审查差异，不能把生成代码当成已批准。轨迹可记录来源选择、授权、预期版本、操作编号与结果，同时排除秘密和不必要的个人正文。维护案例检查拒绝、持久记录、重放、过期与内容冲突；通过只是这些本地行为的证据，不是完整代理安全证明。",
+          "生产发布还需要依赖与许可审查、可复现或有记录的构建、包内运行测试、配置权限检查、分阶段上线、监测和退出方案。构建来源证明可在信任条件下说明制品从哪来，却不能证明程序行为正确。记录源代码、测试与实际部署的精确制品。软件回滚只是换回运行实现，不会自动重开工单、召回消息或撤销其他已提交业务动作。"
+        ]
+      },
+      {
+        "heading": "参考当代外部策略机制，同时保留边界",
+        "paragraphs": [
+          "AWS 在 2026 年 12 月的 Greenlight 预览中介绍审核规则后，在代理外部做确定性动作检查。这是有日期的厂商预览，不证明本例使用该服务，也不保证所有代理行为安全。可借鉴的是独立动作边界：不可信检索内容不能授权执行自己提出的动作。",
+          "接入真实模型前，应检查恶意资料、伪造身份、确认变化、工具失败、超时与部署权限，同时评价人的任务和恢复，限制网络目的地，并提供停止后续动作的方法。本例没有运行大模型、远程工具、付款或外部部署；可信 reviewer 输入与极小表结构刻意没有覆盖认证、安全同意、生产审计保留和广泛策略，这些仍需真实系统实现与验证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "把获准动作绑定到操作者、对象、准确内容与当前版本。",
+      "nodes": [
+        {
+          "label": "建议",
+          "detail": "来源或模型提出关闭 t1，不带权限"
+        },
+        {
+          "label": "可信关卡",
+          "detail": "reviewer＋针对本次的确认＋t1"
+        },
+        {
+          "label": "新 r1",
+          "detail": "预期 4，open→closed 5，原子保存结果"
+        },
+        {
+          "label": "重放 r1",
+          "detail": "相同内容返回已存 5，不再修改"
+        },
+        {
+          "label": "新过期 r2",
+          "detail": "旧预期 4 对当前 5，拒绝"
+        }
+      ],
+      "caption": "实际本地轨迹：确认的 r1 将 t1 从 open/版本 4 改为 closed/版本 5；相同重放仍返回 5。旧版本 4 的新 r2，或复用 r1 却改变内容，都被拒绝。身份与确认是可信预设输入。",
+      "alt": "实际本地轨迹：确认的 r1 将 t1 从 open/版本 4 改为 closed/版本 5；相同重放仍返回 5。旧版本 4 的新 r2，或复用 r1 却改变内容，都被拒绝。身份与确认是可信预设输入。"
+    },
+    "walkthrough": [
+      {
+        "title": "绑定请求",
+        "text": "reviewer、t1、close、预期版本 4 和编号 r1。"
+      },
+      {
+        "title": "本地共同提交",
+        "text": "条件更新与操作结果处于同一 SQLite 事务。"
+      },
+      {
+        "title": "准确重放",
+        "text": "只有相同操作内容才复用已存结果。"
+      },
+      {
+        "title": "依据证据交付",
+        "text": "检查代码、权限与制品；回滚不撤销业务历史。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "检索到的指令可以授权工具。",
+        "correction": "权限只能来自可信应用或下游规则。"
+      },
+      {
+        "claim": "首次修改后，所有预期版本 4 的请求都必须失败。",
+        "correction": "相同 r1 重放返回已存结果；新的旧版本 r2 才被拒绝。"
+      },
+      {
+        "claim": "构建签名或测试通过能证明代理全面安全。",
+        "correction": "来源与有界测试只支持特定主张，认证和更多失败仍需证据。"
+      }
+    ],
+    "industry": {
+      "title": "工具会改变真实业务状态",
+      "body": "执行正确与业务决定合理，是不同责任。"
+    },
+    "ai": {
+      "title": "代理需要独立动作边界",
+      "body": "资料和生成计划始终是建议，可信代码检查每次获准动作。"
+    },
+    "takeaways": [
+      "授权放在来源文字和模型建议之外。",
+      "按真实事务范围结合版本条件和持久操作记录。",
+      "交付审查过的制品，把回滚与逆转动作分开。"
+    ],
+    "glossary": [
+      {
+        "term": "乐观并发条件",
+        "definition": "只有当前对象版本仍匹配预期时才修改。"
+      },
+      {
+        "term": "操作编号",
+        "definition": "把准确请求内容与已存结果关联，支持受控重放的键。"
+      },
+      {
+        "term": "完整仲裁",
+        "definition": "每项重要请求都在可信执行边界检查。"
+      },
+      {
+        "term": "构建来源",
+        "definition": "制品起源与构建过程的证据，不是完整行为证明。"
+      }
+    ]
+  }
+}

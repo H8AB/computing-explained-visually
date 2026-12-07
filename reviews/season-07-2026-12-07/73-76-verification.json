@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-07",
+  "examples": [
+    {
+      "example": "examples/message-case",
+      "entry": "message.py",
+      "actual_stdout": "Accepted: sequence 1; status stored\nSame-key retry: sequence 1\nDelivery attempt 1: acknowledgement lost; server status stored\nDelivery attempt 2: recipient copies 1; status delivered\nRecipient event: status read\nSynthetic SLO: 9992/10000 = 99.92%; bad budget 10; remaining 2\n",
+      "expected_matches": true,
+      "expected_sha256": "5c7db0833897c85d824485f12edbb9a41fd071811e4e22c105b2e72b44ebb75b",
+      "code_sha256": "00bc411eb0669a224c7be7051e1a3789b75cd1cdd421eb88b4273e5f8955449e",
+      "tests": 5
+    },
+    {
+      "example": "examples/shopping-case",
+      "entry": "shop.py",
+      "actual_stdout": "Reserve o1: price 2000 minor units; stock 0\nReserve o2: rejected; stock 0\nPayment response lost: outcome unknown to client\nProvider query: paid 2000; refunded 0\nRetry p1: one payment; order paid\nRefund 600: denied by 500 authorization budget\nRefund r1 retried: paid 2000; refunded 300; net 1700\nSynthetic monthly service cost: 1000.00; per completed order 0.10\n",
+      "expected_matches": true,
+      "expected_sha256": "b38fe7a000589a3590062372a9d29750ce71aad9286c940462012f9d8dc416f6",
+      "code_sha256": "f6c4b40fa25548bc13b58f3b1ad78a2cd5b3f8ac6241ffdc23841cb18ba33428",
+      "tests": 8
+    }
+  ],
+  "arithmetic": {
+    "good": 9992,
+    "eligible": 10000,
+    "bad": 8,
+    "percent": 99.92,
+    "target_percent": 99.9,
+    "budget": 10,
+    "remaining": 2
+  },
+  "limits": "Synthetic counts are arithmetic, not production or generated-request measurements. Local example outputs and bounded tests do not establish distributed correctness."
+}

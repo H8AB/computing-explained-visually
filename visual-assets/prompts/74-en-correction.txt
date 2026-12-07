@@ -1,0 +1,5 @@
+Use case: precise-object-edit / scientific-educational.
+Edit the referenced English poster, preserve exact1024×1536 dimensions, all layout, title, diagrams, arrows, transaction boundaries, formulas, IDs, values, other labels and colors. Change only two small text blocks to avoid implying that operational policies are implemented in the toy code or that arbitrary key expiry is safe:
+1 In the dispatcher box replace “Sends from outbox with retries / backoff” with “Sends pending rows; retries after a missing ack”.
+2 In the lower “Bound key retention” card replace its explanatory paragraph with “Define the retry window before expiring remembered keys.” Keep the heading, clock illustration and other three cards unchanged.
+All other content invariant, especially m1≠sequence1, delivered=0 then1, two attempts one inbox row, local atomicity not consensus, approval gate and AI illustration.

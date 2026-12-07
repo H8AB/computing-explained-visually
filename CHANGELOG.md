@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-07
+
+- Add lessons 73–84: the original four recurring cases, each developed across three bilingual image-led articles and a complete offline implementation.
+- Keep 72 original units and their canonical URLs intact. Case articles explicitly link reused units, and the curriculum counts core coverage separately from article count.
+- Persist actual outputs for message acknowledgement loss and deduplication, stock/payment reconciliation, color/thumbnail/deletion processing, and source-version/tool-authorization behavior.
+- Include dated primary-source records, next-review dates, original prompts, provenance, image inspection notes and release verification records. Preserve prior content and selected artwork.
+- Keep reading bookmarks and search working across case groups, version static assets, and distinguish publication, document-update and observation dates. Refresh the TLS references in lessons 17/46 while preserving their teaching text and artwork.
+
 ## 0.6.0 — 2026-12-07
 
 - Complete the original 72-unit curriculum with lessons 61–72, in selectable English and Chinese, with 24 new built-in GPT teaching posters.

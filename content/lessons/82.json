@@ -1,0 +1,328 @@
+{
+  "id": "82",
+  "unit_id": "T07-L4",
+  "related_unit_ids": [
+    "T07-L4",
+    "T03-L5",
+    "T07-L5"
+  ],
+  "lesson_type": "case-study",
+  "case_id": "assistant",
+  "slug": "knowledge-assistant-retrieval",
+  "track": "T07",
+  "level": "L4",
+  "prerequisites": [
+    "34",
+    "35",
+    "62"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "从数据库走向数据与搜索系统",
+  "original_title_en": "From databases to data and search systems",
+  "poster_revision": "0.7.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SQLite — FTS 5 external content and consistency",
+      "url": "https://www.sqlite.org/fts5.html",
+      "supports": "A comparison explains why a real external-content index needs synchronization; the fixture uses no FTS 5 index.",
+      "supports_zh": "核对真实外部内容索引为何需同步；本例没有使用 FTS5 索引。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Microsoft Learn — Query-time ACL and RBAC enforcement",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-query-access-control-rbac-enforcement",
+      "supports": "Current permission metadata, query filtering and freshness limits; product configuration is outside the fixture.",
+      "supports_zh": "核对当前权限元数据、查询过滤和更新延迟；产品配置不在示例范围内。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Microsoft Learn — Change and delete detection",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted",
+      "supports": "Separate update and deletion propagation in a managed-index example.",
+      "supports_zh": "核对托管索引中更新与删除分别传播的实例。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "OpenAI Docs — File search",
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "supports": "Hosted retrieval and metadata filtering as a contemporary extension, not an implemented or benchmarked component.",
+      "supports_zh": "核对托管检索与元数据过滤这一当代扩展，本例未实现或测评。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s7-permission-aware-retrieval"
+  ],
+  "en": {
+    "title": "Knowledge assistant updates and retrieval",
+    "dek": "Keep source versions, access rules and cached quotations aligned.",
+    "scenario": "A shop changes its fictional return policy from seven days to fourteen. The assistant must use the new source, exclude staff-only material and stop quoting deleted records.",
+    "sections": [
+      {
+        "heading": "Make the source record a clear contract",
+        "paragraphs": [
+          "The source table stores document identifier, version, audience, body and deletion flag. The initial public policy is version 1 with the exact text “Returns within 7 days.” Another document is staff-only. These fields serve different purposes: the identifier links a record across edits, the version identifies an edit, and audience/deletion constrain whether it can be used. A newer model cannot repair a missing ownership rule or an unknown source version.",
+          "In a larger ingestion pipeline, extraction, normalization, chunking and indexing create derived records. Preserve document and chunk identities, version, permissions and lineage, whether updates arrive in batches or streams. Rebuilding all content is simpler but can cost more; incremental updates save work while requiring reliable change tracking and reconciliation. Our fixture stores whole documents in SQLite and edits them directly. It does not implement an ingestion queue, chunk index or streaming ETL service."
+        ]
+      },
+      {
+        "heading": "Filter first, then follow the exact retrieval calculation",
+        "paragraphs": [
+          "The query “returns” becomes the set {returns}. For the public role, deleted or inaccessible documents are skipped before scoring. The policy body is lowercased, its period removed and its words put in a set: {returns, within, 7, days}. Their intersection contains one word, so the score is 1. A positive score makes a candidate; candidates sort by descending score, then document identifier to break ties. With no eligible positive candidate, the result is “No supported answer.”",
+          "This is a full scan with literal word overlap, not an inverted index, embedding or nearest-neighbor algorithm. The score is neither a probability of correctness nor semantic support. Singular “return” need not match plural “returns”; punctuation handling is deliberately limited. A production keyword index can map terms to document lists. Vector retrieval can find related wording, while hybrid ranking can combine signals. Those extensions need their own evaluation, memory/latency budgets and permission filters; none is executed by this example."
+        ]
+      },
+      {
+        "heading": "Update the version and keep cache reuse behind live checks",
+        "paragraphs": [
+          "The first answer is “Returns within 7 days. [policy-v1]”. Updating policy changes the body to fourteen days and increments the version to 2 in a local transaction. The next query quotes “Returns within 14 days. [policy-v2]”. The formatted-quote cache key is (role, document, version), so a public version-2 answer cannot reuse the public version-1 entry. Old entries may remain in memory after update; that is logical invalidation through a new key, not a promise of physical erasure.",
+          "Every request still scans the source table and performs the live recheck described below. Only afterward can the same key reuse its already formatted quote and increment cache_hits. This cache therefore does not bypass database queries or establish a measured speedup. A public query cannot obtain a staff cache entry because the role is part of the key and authorization is checked independently. Deleting a document also removes its entries from the cache."
+        ]
+      },
+      {
+        "heading": "Recheck what may change before returning evidence",
+        "paragraphs": [
+          "After choosing a candidate, the method reads its current version, audience and deletion flag again. If the source changed version, was deleted or is no longer allowed, it refuses the answer. A test hook changes these fields between selection and return to demonstrate the boundary. The method does not automatically rerun retrieval when that check fails. A caller that wants a new attempt must initiate another controlled request.",
+          "The final check narrows stale-read risk but cannot make subsequent user reading atomic with future source changes. Real multi-service systems need a freshness policy, revocation propagation, source-version labels and appropriate consistency choices. Current managed-search documentation likewise explains that copied permission metadata depends on ingestion and authorization-cache freshness. A scheduled refresh is not automatically a completion deadline. Never recover from an access error by silently retrying without filtering."
+        ]
+      },
+      {
+        "heading": "Treat deletion and production evidence as continuing work",
+        "paragraphs": [
+          "Deleting policy marks it deleted, increments its version and removes its cached quotations. The next “returns” query has no eligible candidate and refuses. Public “supplier” cannot use the staff document; staff can retrieve it. An unknown query such as “weather” also refuses, but for a different reason. Do not reveal a restricted document’s contents through refusal text, debug logs or an alternative unfiltered query.",
+          "The offline tests check these specific transitions and actual quote-cache reuse. They do not establish semantic answer quality, multilingual search, prompt-injection resistance or production authentication: role is a trusted fixture input. A real AI knowledge service must additionally evaluate retrieval coverage, source quality, unsupported answers, permissions, update delay, deletion propagation, costs and operational recovery. The durable lesson is that relevant text remains usable only while its source contract and current authority still hold."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Keep source versions, access rules and cached quotations aligned.",
+      "nodes": [
+        {
+          "label": "Source",
+          "detail": "policy v1/public/live: 7 days"
+        },
+        {
+          "label": "Filter and score",
+          "detail": "public + not deleted; literal overlap returns→score 1"
+        },
+        {
+          "label": "Live recheck",
+          "detail": "same version, permitted audience, not deleted"
+        },
+        {
+          "label": "Quote cache",
+          "detail": "(public,policy,version), reused only after checks"
+        },
+        {
+          "label": "Update/delete",
+          "detail": "v2→14 days; deletion→no supported answer"
+        }
+      ],
+      "caption": "The actual offline retriever uses literal word overlap and quotes source text. Updating policy-v1 to policy-v2 changes seven to fourteen days. Every request still queries the database; quote-cache reuse happens only after live checks.",
+      "alt": "The actual offline retriever uses literal word overlap and quotes source text. Updating policy-v1 to policy-v2 changes seven to fourteen days. Every request still queries the database; quote-cache reuse happens only after live checks."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the record",
+        "text": "Keep identifier, version, audience, body and deletion status separate."
+      },
+      {
+        "title": "Compute relevance",
+        "text": "The word returns intersects one source term; score 1 is not confidence."
+      },
+      {
+        "title": "Check current authority",
+        "text": "Reject changed, deleted or inaccessible evidence before cache reuse."
+      },
+      {
+        "title": "Follow changes",
+        "text": "A new version uses a new key; deletion also clears the document’s cache entries."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The cache makes old permissions irrelevant.",
+        "correction": "Every request checks access and source state before reading the formatted quote cache."
+      },
+      {
+        "claim": "A score of 1 means the answer is certainly correct.",
+        "correction": "It counts shared words; no semantic or probability calculation is implemented."
+      },
+      {
+        "claim": "A final version check guarantees the source cannot change afterward.",
+        "correction": "It only checks at that moment; later reading and updates are not one atomic action."
+      }
+    ],
+    "industry": {
+      "title": "Managed retrieval still depends on metadata",
+      "body": "Permission-aware enterprise search requires correct ingestion and update handling as well as query logic."
+    },
+    "ai": {
+      "title": "Retrieval infrastructure is not a model capability",
+      "body": "A more fluent model cannot replace source-version tracking, deletion handling or application authorization."
+    },
+    "takeaways": [
+      "Preserve source identity, version and permission through derived systems.",
+      "Separate relevance scoring from authority and semantic quality.",
+      "Recheck live state before quote reuse and explain freshness limits."
+    ],
+    "glossary": [
+      {
+        "term": "Literal overlap",
+        "definition": "The number of distinct query words also present in the document."
+      },
+      {
+        "term": "Logical invalidation",
+        "definition": "Make an old cache key ineligible for current use without necessarily deleting its bytes."
+      },
+      {
+        "term": "Query-time access control",
+        "definition": "Apply current caller permissions while selecting usable search results."
+      },
+      {
+        "term": "Freshness policy",
+        "definition": "A stated rule for how current data must be and what happens when it may be stale."
+      }
+    ]
+  },
+  "zh": {
+    "title": "知识助手的数据更新与检索",
+    "dek": "让来源版本、访问规则与缓存摘录保持一致。",
+    "scenario": "商店把虚构退货期从 7 天改为 14 天。助手必须使用新资料，排除仅员工可见的内容，并停止引用已删除记录。",
+    "sections": [
+      {
+        "heading": "先明确来源记录的数据约定",
+        "paragraphs": [
+          "来源表保存文档编号、版本、访问范围、正文和删除标记。最初公开 policy 为版本 1，原文是“Returns within 7 days.”，另有仅 staff 可见的内部文档。编号让不同编辑仍能对应同一记录，版本指明哪次编辑，访问范围与删除状态决定还能否使用。模型更新，不能替代缺失的归属规则或来源版本。",
+          "更大的摄取流水线会经过提取、规范化、分块和建索引；不论批处理还是流处理，都要保留文档与块编号、版本、权限和血缘。全量重建较简单，但成本可能较高；增量更新少做重复工作，却需可靠变更记录与核对。本例把完整文档存入 SQLite 并直接修改，没有实现摄取队列、分块索引或流式 ETL。"
+        ]
+      },
+      {
+        "heading": "先过滤，再跟踪真正的评分过程",
+        "paragraphs": [
+          "查询“returns”变成集合 {returns}。公开角色下，先跳过已删除或无权使用的文档；policy 正文转小写、去句号，再分词为 {returns, within, 7, days}。交集只有一个词，分数就是 1。分数大于零才进入候选，按分数降序、文档编号升序打破平分；没有获准且正分的候选，就返回“No supported answer.”。",
+          "这是逐文档扫描的字面词重合，不是倒排索引、向量或最近邻算法，分数也不是正确率或语义支持。单数 return 不一定匹配复数 returns，标点处理同样有限。生产关键词索引可把词映射到文档列表，向量检索可找相关表达，混合排序则组合信号；这些扩展仍需评估、内存与延迟预算和权限过滤，本例都没有运行。"
+        ]
+      },
+      {
+        "heading": "更新版本，缓存复用放在当前检查之后",
+        "paragraphs": [
+          "首次回答为“Returns within 7 days. [policy-v1]”。本地事务更新正文为 14 天并把版本增为 2，下一次查询得到“Returns within 14 days. [policy-v2]”。已排版摘录的缓存键为（角色、文档、版本），因此公开版本 2 不会复用公开版本 1 的条目。更新后旧条目可能仍在内存；这是新键使旧内容不再适用，并不是物理擦除。",
+          "每次请求仍扫描来源表，并做下节所述的当前状态复核，之后才可能按相同键复用摘录、增加 cache_hits。缓存没有绕过查库，也没有加速实测。公开查询不能取得员工缓存：角色是键的一部分，授权还会独立检查。删除文档时，也会移除该文档对应的缓存条目。"
+        ]
+      },
+      {
+        "heading": "返回前，再核对可能变化的条件",
+        "paragraphs": [
+          "选好候选后，方法重新读取其当前版本、访问范围和删除状态。来源若已改版、被删除或不再允许使用，就拒答；测试钩子在选择与返回之间修改这些字段，展示这道边界。检查失败后不会自动重新检索，调用方若要重试，需要发起另一个受控请求。",
+          "最后检查能缩小旧读取窗口，却不能把用户稍后阅读与未来资料变化锁成一个原子操作。真实多服务系统需要新鲜度约定、撤回传播、来源版本标签和适当一致性选择。当前托管搜索文档也说明，复制的权限元数据取决于摄取和授权缓存何时更新；定时刷新不自动等于完成期限。访问出错时，不能偷偷取消过滤再试。"
+        ]
+      },
+      {
+        "heading": "删除与生产验证都要持续进行",
+        "paragraphs": [
+          "删除 policy 会标记删除、增加版本并清理其缓存；之后查询 returns 没有合格候选，因而拒答。公开 supplier 查询不能读内部文档，staff 可以；weather 等未知查询也拒答，但原因不同。不能通过拒答文字、调试日志或另一次未过滤查询泄露受限内容。",
+          "离线测试验证这些具体转移和真实摘录缓存复用，不证明语义质量、多语检索、提示注入防御或生产认证；角色是可信预设输入。真实 AI 知识服务还需检查检索覆盖、来源质量、无依据回答、权限、更新延迟、删除传播、费用与恢复。相关资料只有在来源约定和当前授权仍成立时，才适合继续使用。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "让来源版本、访问规则与缓存摘录保持一致。",
+      "nodes": [
+        {
+          "label": "来源",
+          "detail": "policy v1／公开／有效：7 天"
+        },
+        {
+          "label": "过滤评分",
+          "detail": "公开＋未删除，returns 重合分数 1"
+        },
+        {
+          "label": "当前复核",
+          "detail": "版本相同，访问获准，未删除"
+        },
+        {
+          "label": "摘录缓存",
+          "detail": "角色、文档、版本为键，检查后才复用"
+        },
+        {
+          "label": "更新删除",
+          "detail": "v2 为 14 天；删除后无支持答案"
+        }
+      ],
+      "caption": "实际离线检索按字面词重合，逐字引用英文来源；policy-v1 的 7 天更新为 policy-v2 的 14 天。每次仍查库，摘录缓存只能在当前状态检查后复用。",
+      "alt": "实际离线检索按字面词重合，逐字引用英文来源；policy-v1 的 7 天更新为 policy-v2 的 14 天。每次仍查库，摘录缓存只能在当前状态检查后复用。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确来源",
+        "text": "编号、版本、访问范围、正文与删除状态各有作用。"
+      },
+      {
+        "title": "计算相关性",
+        "text": "returns 重合一个词，分数 1 不是信心。"
+      },
+      {
+        "title": "复核当前权限",
+        "text": "变版、删除或无权时拒答，再考虑缓存复用。"
+      },
+      {
+        "title": "跟踪变化",
+        "text": "新版本用新键；删除还会清该文档缓存。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "有缓存就不用管旧权限。",
+        "correction": "每次都先检查访问与来源状态，再读已排版摘录缓存。"
+      },
+      {
+        "claim": "分数 1 就代表肯定正确。",
+        "correction": "它只数重合词，没有语义判断或概率计算。"
+      },
+      {
+        "claim": "最后检查过，来源就不会再变。",
+        "correction": "它只说明检查当时的状态，后续阅读与更新不是原子操作。"
+      }
+    ],
+    "industry": {
+      "title": "托管检索也依赖元数据",
+      "body": "企业权限搜索除了查询逻辑，还需要正确摄取和处理更新。"
+    },
+    "ai": {
+      "title": "检索设施不是模型能力",
+      "body": "模型更流畅，不能替代版本跟踪、删除处理或应用授权。"
+    },
+    "takeaways": [
+      "把来源身份、版本和权限传到衍生系统。",
+      "区分相关评分、使用授权与语义质量。",
+      "复用摘录前检查当前状态，说明更新边界。"
+    ],
+    "glossary": [
+      {
+        "term": "字面重合",
+        "definition": "查询中的不同词有多少也出现在文档中。"
+      },
+      {
+        "term": "逻辑失效",
+        "definition": "让旧缓存键不再用于当前结果，不一定删除字节。"
+      },
+      {
+        "term": "查询时访问控制",
+        "definition": "选择可用结果时，按当前调用方权限过滤。"
+      },
+      {
+        "term": "新鲜度约定",
+        "definition": "说明资料要多新，以及可能过期时如何处理。"
+      }
+    ]
+  }
+}

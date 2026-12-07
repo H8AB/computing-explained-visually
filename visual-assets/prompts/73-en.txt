@@ -1,0 +1,14 @@
+Use case: scientific-educational
+Asset: original bilingual-course English core teaching poster, exactly 1024×1536 pixels, opaque background.
+Create a richly illustrated, precise information-dense infographic. Crisp navy text, cream paper, teal/blue paths, amber uncertainty, restrained coral failures, professional friendly editorial illustration. Main teaching must be the illustrated causal process, not paragraphs. No brand logos. Huge direct title, readable labels. Three vertical swimlanes Alice / Server / Bob with time downward. Keep text inside safe margins.
+Exact title: "Message sending, delivery and read receipts"
+Subtitle: "A message can arrive before its acknowledgement does"
+Intro illustrated Alice phone bubble "Meet at 18:00"; operation "m1"; "alice → bob".
+Core sequence diagram, explicitly separate server knowledge and recipient facts:
+1. Alice → Server "Submit m1". Server disk icon "Commit message + outbox"; "sequence 1"; prominent status "stored". Return small acceptance arrow to Alice.
+2. Server → Bob "Attempt 1". Bob disk "Commit 1 copy". Reverse acknowledgement arrow Bob → Server is broken by a clear orange X, labeled "ack lost". Large linked paired callout "Server: stored" / "Bob: 1 copy". Explain "Timeout ≠ proof of failure".
+3. Server → Bob "Attempt 2 · same m1". Bob checks key "(alice, m1, bob)"; "Already stored → no new copy". Successful reverse arrow "ack". Server status "delivered". Bold result "2 attempts · 1 recipient copy".
+4. Bob event icon "Read event"; arrow Bob → Server; status "read". Small note "A separate recipient event; not proof of understanding".
+Lower integrated mechanism cross-section, linked to Bob phone: encrypted-connection padlock icon → phone with "Decrypted text"; separate gate leading to AI assistant "Screen / notification access?"; label "Separate permission decision". Must not imply encryption grants AI permission or prevents authorized endpoint capture. Alongside show three meaning chips: "stored: server committed"; "delivered: recipient ack received"; "read: recipient event". Small note "Real apps set receipt policies; missing read status is ambiguous".
+Footer exact: "Offline teaching model: one process, two SQLite files; no network, authentication or encryption implementation."
+Do not show receipt as proof of consent, global ordering, universal exactly-once delivery, or an actual Signal implementation. Every arrow must show the described direction. No detached contemporary-news card, no exercises, no tiny source list; the AI access boundary belongs inside the mechanism drawing.

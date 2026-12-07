@@ -1,0 +1,212 @@
+{
+  "version": "0.7.0",
+  "as_of": "2026-12-07",
+  "scope": {
+    "zh": "原规划的四条贯穿案例。复用既有72个单元；72不是文章总数。",
+    "en": "The four recurring cases from the original blueprint. These reuse the existing 72 units; 72 is not an article-count limit."
+  },
+  "cases": [
+    {
+      "id": "messages",
+      "original_name_zh": "一条消息的旅行",
+      "title_zh": "消息服务",
+      "title_en": "Message service",
+      "lesson_ids": [
+        "73",
+        "74",
+        "75"
+      ]
+    },
+    {
+      "id": "shopping",
+      "original_name_zh": "一次购物与一张账单",
+      "title_zh": "购物与账单",
+      "title_en": "Shopping and billing",
+      "lesson_ids": [
+        "76",
+        "77",
+        "78"
+      ]
+    },
+    {
+      "id": "photos",
+      "original_name_zh": "一张照片的一生",
+      "title_zh": "相册处理",
+      "title_en": "Photo processing",
+      "lesson_ids": [
+        "79",
+        "80",
+        "81"
+      ]
+    },
+    {
+      "id": "assistant",
+      "original_name_zh": "一个可靠的知识助手",
+      "title_zh": "可靠知识助手",
+      "title_en": "Reliable knowledge assistant",
+      "lesson_ids": [
+        "82",
+        "83",
+        "84"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "73",
+      "unit_id": "T06-L2",
+      "related_unit_ids": [
+        "T06-L2",
+        "T10-L2",
+        "T07-L2"
+      ],
+      "case_id": "messages",
+      "slug": "message-delivery-receipts",
+      "zh": "消息发送、送达与已读状态",
+      "en": "Message sending, delivery and read receipts"
+    },
+    {
+      "id": "74",
+      "unit_id": "T06-L4",
+      "related_unit_ids": [
+        "T06-L4",
+        "T06-L3",
+        "T07-L2"
+      ],
+      "case_id": "messages",
+      "slug": "message-outbox-retries",
+      "zh": "消息事务、重试与去重",
+      "en": "Message transactions, retries and deduplication"
+    },
+    {
+      "id": "75",
+      "unit_id": "T08-L4",
+      "related_unit_ids": [
+        "T08-L4",
+        "T10-L2",
+        "T06-L5"
+      ],
+      "case_id": "messages",
+      "slug": "message-reliability-privacy",
+      "zh": "消息服务的可靠性与隐私",
+      "en": "Message service reliability and privacy"
+    },
+    {
+      "id": "76",
+      "unit_id": "T07-L2",
+      "related_unit_ids": [
+        "T07-L2",
+        "T06-L4",
+        "T01-L2"
+      ],
+      "case_id": "shopping",
+      "slug": "shopping-stock-transactions",
+      "zh": "购物订单与库存事务",
+      "en": "Shopping orders and inventory transactions"
+    },
+    {
+      "id": "77",
+      "unit_id": "T10-L4",
+      "related_unit_ids": [
+        "T10-L4",
+        "T06-L3",
+        "T07-L2"
+      ],
+      "case_id": "shopping",
+      "slug": "payment-refund-reconciliation",
+      "zh": "支付、退款与账单核对",
+      "en": "Payments, refunds and reconciliation"
+    },
+    {
+      "id": "78",
+      "unit_id": "T12-L4",
+      "related_unit_ids": [
+        "T12-L4",
+        "T08-L4",
+        "T08-L5"
+      ],
+      "case_id": "shopping",
+      "slug": "shopping-service-costs-rollout",
+      "zh": "购物服务的成本与上线验证",
+      "en": "Shopping service costs and release validation"
+    },
+    {
+      "id": "79",
+      "unit_id": "T11-L2",
+      "related_unit_ids": [
+        "T11-L2",
+        "T01-L1",
+        "T11-L1"
+      ],
+      "case_id": "photos",
+      "slug": "photo-orientation-color-thumbnail",
+      "zh": "照片方向、颜色与缩略图",
+      "en": "Photo orientation, color and thumbnails"
+    },
+    {
+      "id": "80",
+      "unit_id": "T04-L4",
+      "related_unit_ids": [
+        "T04-L4",
+        "T05-L5",
+        "T04-L5"
+      ],
+      "case_id": "photos",
+      "slug": "photo-processing-memory-cache",
+      "zh": "相册处理的内存、缓存与性能",
+      "en": "Photo processing memory, caches and performance"
+    },
+    {
+      "id": "81",
+      "unit_id": "T07-L5",
+      "related_unit_ids": [
+        "T07-L5",
+        "T10-L4",
+        "T11-L5"
+      ],
+      "case_id": "photos",
+      "slug": "photo-search-deletion-provenance",
+      "zh": "照片搜索、删除与内容来源",
+      "en": "Photo search, deletion and provenance"
+    },
+    {
+      "id": "82",
+      "unit_id": "T07-L4",
+      "related_unit_ids": [
+        "T07-L4",
+        "T03-L5",
+        "T07-L5"
+      ],
+      "case_id": "assistant",
+      "slug": "knowledge-assistant-retrieval",
+      "zh": "知识助手的数据更新与检索",
+      "en": "Knowledge assistant updates and retrieval"
+    },
+    {
+      "id": "83",
+      "unit_id": "T09-L4",
+      "related_unit_ids": [
+        "T09-L4",
+        "T09-L5",
+        "T11-L4"
+      ],
+      "case_id": "assistant",
+      "slug": "knowledge-assistant-citations-evaluation",
+      "zh": "知识助手的引用、拒答与评估",
+      "en": "Knowledge assistant citations, abstention and evaluation"
+    },
+    {
+      "id": "84",
+      "unit_id": "T08-L5",
+      "related_unit_ids": [
+        "T08-L5",
+        "T10-L4",
+        "T08-L4"
+      ],
+      "case_id": "assistant",
+      "slug": "knowledge-assistant-tools-release",
+      "zh": "知识助手的工具权限与发布",
+      "en": "Knowledge assistant tool permissions and release"
+    }
+  ]
+}

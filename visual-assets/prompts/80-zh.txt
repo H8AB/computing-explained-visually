@@ -1,0 +1,7 @@
+Use case: scientific-educational. Original primary computing course poster, exactly 1024x1536 portrait. A visual album-processing workplace with images, memory banks, bounded queues, CPU and GPU paths, small charts and an AI image worker. White background, navy heading, teal correct paths, amber capacity warnings. Diagrams teach causal mechanisms, not a text wall. No vendor logo, code output, exercise or invented hardware benchmark. 所有说明用自然中文。标题“相册处理的内存、缓存与性能”。副标题“加工作线程或换加速器之前，先数清同时存活的数据。”
+①压缩照片文件图标展开为解码像素。“编码文件大小≠解码内存”。一个假设的不透明8位RGB图像：“4000×3000×3＝36,000,000字节＝36 MB”。明确“MB＝1,000,000字节；不含alpha、行填充、文件头”。画恰好八张解码图像卡：“8×36＝288 MB”；另加“工作区64 MB”，大算式“288＋64＝352 MB”。这些是假设负载与工作区预算，不是进程实测或GPU实际分配。
+②对比无限堆积输入队列与限制在途图像的有界流水线，后者用背压让生产者等待。另一个明确假设“若仅2张解码图同时存活：2×36＋64＝136 MB”。注明“其他缓冲区、模型与运行时仍需余量”。最后使用后释放或复用缓冲区；仍持有引用则不能回收。批处理可能提高吞吐，也会增加峰值内存和首结果等待。2张只是例子，不是通用线程推荐。
+③图形区分缓存：CPU缓存利用相邻访问的局部性；缩略图／结果缓存只在身份匹配时跳过工作。结果键含照片ID／版本、方向／裁切、目标尺寸、颜色流程与算法版本。命中后仍须校验读取权限，缓存不授予访问权。源版本变更→失效重算，不复用旧缩略图。GPU分配器缓存是第三种不同概念，不等于图像结果缓存。
+④照片处理链“CPU读取／解码→预处理→主机到设备传输→可选AI GPU计算→返回／存储”。分开画主机RAM和设备显存，缓冲区可能同时存在。AI模型权重、激活与工作区也占显存；算术更快不会消除解码、排队或搬运。标“本例未运行GPU或模型”。
+⑤测量镜：相同输入与输出质量；结果缓存冷／热分开；端到端延迟与吞吐；驻留RAM峰值；活跃张量与分配器保留显存分开。异步设备任务要合理同步后计时，启动返回不是完成。保留显存不等于活跃张量字节，清理闲置分配器缓存不会释放活跃张量。不生成虚构提速曲线或实测数字。
+底部“预算→限制并发→保持图像语义→测真正瓶颈”。“仅合成RGB代码与算术；未执行真实照片编解码器、GPU或生产测评。原始估算未计实际行距、alpha、副本和运行开销。”

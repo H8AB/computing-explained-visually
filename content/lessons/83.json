@@ -1,0 +1,320 @@
+{
+  "id": "83",
+  "unit_id": "T09-L4",
+  "related_unit_ids": [
+    "T09-L4",
+    "T09-L5",
+    "T11-L4"
+  ],
+  "lesson_type": "case-study",
+  "case_id": "assistant",
+  "slug": "knowledge-assistant-citations-evaluation",
+  "track": "T09",
+  "level": "L4",
+  "prerequisites": [
+    "57",
+    "59",
+    "67"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 23,
+  "original_title_zh": "从会回答到可靠地做事",
+  "original_title_en": "From answering to acting reliably",
+  "poster_revision": "0.7.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Manning, Raghavan and Schütze — Introduction to Information Retrieval, section 8.3",
+      "url": "https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=192",
+      "supports": "Precision and recall require relevant-item sets and stated evaluation conditions.",
+      "supports_zh": "核对精确率、召回率需要相关集合与明确评估条件。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Anthropic — Demystifying evals for AI agents, 9 January 2026",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "supports": "Task outcomes, traces and evaluation limitations; not independent validation of the fixture.",
+      "supports_zh": "核对任务结果、执行轨迹与评估边界，不作为本例独立验证。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "OWASP GenAI — LLM 01: 2025 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "supports": "Retrieved content remains untrusted; RAG or citations alone do not resolve prompt injection.",
+      "supports_zh": "核对检索内容仍不可信，RAG 或引用本身不能解决提示注入。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "current_context_ids": [
+    "s7-agent-evaluation-traces"
+  ],
+  "en": {
+    "title": "Knowledge assistant citations, abstention and evaluation",
+    "dek": "Check what the answer says, which source it uses and when it should decline.",
+    "scenario": "A shop assistant returns a quoted policy with a version label. A reassuring citation is useful only if the source is permitted, current and relevant to the customer’s actual question.",
+    "sections": [
+      {
+        "heading": "A citation connects claims to a particular source version",
+        "paragraphs": [
+          "The offline answer for query “returns” is the complete source sentence followed by its identifier and version. Initially it is “Returns within 7 days. [policy-v1]”; after update it is “Returns within 14 days. [policy-v2]”. The label distinguishes an older rule from the current fictional policy. It does not independently verify the policy’s truth, legal validity or suitability for an actual customer.",
+          "A useful production citation should let a permitted reader inspect the supporting passage and its scope, version and context. Keep a claim close to the evidence that supports it. A citation to a related document does not support every sentence in a generated answer, and a correctly copied sentence may still be irrelevant to the question. Our example emits exact quotations, not an LLM synthesis or a semantic entailment verdict."
+        ]
+      },
+      {
+        "heading": "Follow abstention as a controlled outcome",
+        "paragraphs": [
+          "If there is no permitted positive-overlap candidate, the method returns “No supported answer.” Public “supplier” cannot retrieve the staff record, while staff can. Unknown “weather” has no matching evidence. Deleting policy removes its eligibility, so “returns” also declines. These different causes share a deliberately minimal response, rather than disclosing staff-only text or suggesting that no such information exists anywhere.",
+          "After a candidate is selected, a final check can also cause refusal: a version update, deletion or permission change invalidates the selected evidence. The method returns the same refusal and does not automatically retrieve again. A real interface should distinguish safe next steps, such as asking a clearer question, using an authorized source or escalating to a person, without inventing content to avoid a disappointing answer. Refusal is useful when evidence is insufficient; excessive refusal can also make a service unusable."
+        ]
+      },
+      {
+        "heading": "Make the evaluation set and denominator explicit",
+        "paragraphs": [
+          "We ran eight deterministic behavior cases: initial public answer, updated public answer, public denial of staff material, permitted staff answer, unknown query, deleted source, update before return and permission revocation before return. The expected outcomes are three quoted answers and five refusals. All eight matched their specified output. Thus 8/8 describes this fixed set of implementation checks, not accuracy on a population of customer questions.",
+          "The set was intentionally built around state and access boundaries. It is not a random sample, an unseen model benchmark or a study with real users. Repeatedly passing it cannot establish multilingual understanding or resistance to adversarial documents. Keep regression cases when fixing defects, but use separate task data to judge generalization. Record source snapshots, roles, queries, expected outputs, versions and test conditions so a changed policy does not silently change what a pass means."
+        ]
+      },
+      {
+        "heading": "Separate retrieval, answer quality and user outcome",
+        "paragraphs": [
+          "Retrieval evaluation asks whether needed evidence is found and whether retrieved items are relevant. Precision concerns the relevant share of returned items; recall concerns how much of the relevant set was found. Both need relevance judgments and a defined corpus. The literal overlap score here is not either metric, and our eight behavior checks do not supply a representative retrieval benchmark.",
+          "An end-to-end assessment additionally checks whether claims follow the source, citations cover them, permissions hold, refusals are appropriate and the user finishes the task after review and recovery. Track severe errors separately from minor wording, and include latency, cost and accessibility. Human review can catch failures but also consumes time and can introduce overtrust. A fluent answer or an 8/8 regression result does not tell how people will act on it."
+        ]
+      },
+      {
+        "heading": "Use current evaluation practice without overstating this fixture",
+        "paragraphs": [
+          "Anthropic’s January 2026 engineering account describes evaluating agent outcomes and execution traces rather than relying on a single final response. That distinction applies here: inspect source selection, permission checks, version changes and cache behavior as well as the displayed sentence. Vendor guidance is a method reference, not independent validation of this assistant or a universal model reliability claim.",
+          "Before adding a generative model, preserve the deterministic access boundary and create evidence-based task evaluations for synthesis, ambiguity, unsupported claims and adversarial content. Source text must remain data, not authority to use tools. Model-based graders can assist but need checks against human judgments and known failures. This lesson reports actual local fixture outcomes only; no LLM, vector index, semantic correctness proof, prompt-injection assessment or independent learner study was performed."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Check what the answer says, which source it uses and when it should decline.",
+      "nodes": [
+        {
+          "label": "Source",
+          "detail": "policy-v1 7 days→policy-v2 14 days"
+        },
+        {
+          "label": "Allowed evidence",
+          "detail": "role, live version and deletion checks"
+        },
+        {
+          "label": "Output",
+          "detail": "exact quote + [document-version], or refusal"
+        },
+        {
+          "label": "Fixed checks",
+          "detail": "3 permitted quotations +5 refusals =8 cases"
+        },
+        {
+          "label": "Scope",
+          "detail": "8/8 specified behaviors, not general answer accuracy"
+        }
+      ],
+      "caption": "Eight actual deterministic cases produced three expected quotations and five expected refusals. Passing all eight checks does not evaluate an LLM, semantic support, representative customer accuracy or prompt-injection resistance.",
+      "alt": "Eight actual deterministic cases produced three expected quotations and five expected refusals. Passing all eight checks does not evaluate an LLM, semantic support, representative customer accuracy or prompt-injection resistance."
+    },
+    "walkthrough": [
+      {
+        "title": "Inspect the claim",
+        "text": "Read the sentence and the exact cited version."
+      },
+      {
+        "title": "Trace refusal",
+        "text": "Missing, restricted, deleted or changed evidence can all block return."
+      },
+      {
+        "title": "Keep the denominator",
+        "text": "8/8 is this constructed behavior set only."
+      },
+      {
+        "title": "Evaluate the whole task",
+        "text": "Measure source support, access, user decisions and recovery separately."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A citation makes every answer factually correct.",
+        "correction": "It identifies a source; relevance, support, authority and truth need separate checks."
+      },
+      {
+        "claim": "8/8 means the assistant answers every customer correctly.",
+        "correction": "It passed eight specific deterministic checks, including five intended refusals."
+      },
+      {
+        "claim": "A refusal proves the information does not exist.",
+        "correction": "It means this request did not obtain usable support through this process."
+      }
+    ],
+    "industry": {
+      "title": "Evidence quality shapes customer decisions",
+      "body": "Incorrect or outdated policy advice can create disputes even when wording sounds polished."
+    },
+    "ai": {
+      "title": "Evaluate traces as well as final text",
+      "body": "Source choice, permissions, updates and tool actions can fail independently of fluency."
+    },
+    "takeaways": [
+      "Attach claims to inspectable source versions.",
+      "Treat well-justified abstention as part of the service contract.",
+      "Separate regression behavior from semantic quality and human task outcomes."
+    ],
+    "glossary": [
+      {
+        "term": "Abstention",
+        "definition": "Declining to answer when the process lacks usable support."
+      },
+      {
+        "term": "Citation coverage",
+        "definition": "Whether evidence is provided for the claims that need support."
+      },
+      {
+        "term": "Retrieval precision",
+        "definition": "The relevant fraction of retrieved items under stated relevance judgments."
+      },
+      {
+        "term": "Regression check",
+        "definition": "A fixed case retained to detect an unwanted behavior change."
+      }
+    ]
+  },
+  "zh": {
+    "title": "知识助手的引用、拒答与评估",
+    "dek": "核对回答说了什么、引用哪个版本，以及何时应拒答。",
+    "scenario": "商店助手给出带版本标签的规则摘录。引用令人放心，仍要检查资料是否获准、最新，以及能否支持顾客真正的问题。",
+    "sections": [
+      {
+        "heading": "引用把主张连接到特定来源版本",
+        "paragraphs": [
+          "离线示例回答 returns 查询时，输出完整来源句子和编号版本。最初为“Returns within 7 days. [policy-v1]”，更新后为“Returns within 14 days. [policy-v2]”。标签把旧规则与当前虚构规则区分开，却没有独立验证规则真实、合法，或适用于某个真实顾客。",
+          "生产引用应让获准读者查看支持段落、范围、版本和上下文；主张与对应证据应靠近。引用相关文档，不代表生成回答每一句都有依据；逐字抄对，也可能没有回答问题。本例只输出精确摘录，没有大模型综合，也没有语义蕴含判断。"
+        ]
+      },
+      {
+        "heading": "把拒答当作受控结果来追踪",
+        "paragraphs": [
+          "没有获准且词重合为正的候选，方法就返回“No supported answer.”。公开 supplier 查询不能使用内部记录，staff 可以；weather 没有匹配证据；policy 删除后，returns 也拒答。不同原因使用刻意简短的同一输出，不透露内部内容，也不暗示世界上根本不存在相关信息。",
+          "选中候选后，最后检查也可能因改版、删除或权限变化而拒答，且不会自动再检索。真实界面可给安全后续路径，例如澄清问题、换获准来源或转交人工，不能为了避免失望就编答案。证据不足时拒答有价值，但过度拒答也会降低服务可用性，需要结合任务评估。"
+        ]
+      },
+      {
+        "heading": "把评估集合与分母说清楚",
+        "paragraphs": [
+          "我们实跑了 8 个确定性行为案例：首次公开回答、更新后回答、公开角色拒读内部资料、员工获准回答、未知查询、来源删除、返回前改版、返回前撤权。预期为 3 个引用回答与 5 个拒答，8 个输出均符合指定结果。因此 8/8 只表示这组实现检查，不是顾客问题总体正确率。",
+          "这组案例专门围绕状态和权限边界构造，不是随机样本、未见模型基准或真人研究。反复通过，不能证明多语理解或恶意文档防御。修复缺陷后应保留回归案例，但判断泛化要用另行设计的任务资料。保存来源快照、角色、问题、预期、版本与条件，避免规则更新后，“通过”的含义也悄悄改变。"
+        ]
+      },
+      {
+        "heading": "分开检查检索、回答与人的任务结果",
+        "paragraphs": [
+          "检索评估关注所需证据是否找到，以及返回内容是否相关。精确率看返回项中相关的比例，召回率看相关集合中找到多少；两者都需要明确语料和相关性判断。本例的词重合分数不是这两个指标，8 个行为案例也不是代表性检索基准。",
+          "完整评估还要看主张是否符合来源、引用是否覆盖主张、权限是否成立、拒答是否合理，以及用户在审阅和恢复后能否完成任务。严重错误应与措辞小问题分开记录，同时检查延迟、成本与无障碍。人工审阅能发现问题，也占用时间并可能过度相信系统；流畅回答或 8/8 回归结果都不能说明人最终会如何行动。"
+        ]
+      },
+      {
+        "heading": "参考当代评估方法，但不夸大本例",
+        "paragraphs": [
+          "Anthropic 在 2026 年 1 月的工程文章中讨论同时评估代理结果与执行轨迹，而不只看最终回答。这也适用于本例：除了显示句子，还应看来源选择、权限检查、版本变化与缓存行为。厂商方法资料不是本助手的独立验证，也不是所有模型可靠性的通用结论。",
+          "加入生成模型前，应保留确定性访问边界，并为综合、歧义、无依据主张与恶意内容设计有证据的任务评估。来源文字仍是资料，不能授予工具权限。模型评分可辅助，但要对照人工判断与已知失败。本课只报告实际本地案例，没有运行大模型、向量索引、语义正确性证明、提示注入评测或独立学习者研究。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "核对回答说了什么、引用哪个版本，以及何时应拒答。",
+      "nodes": [
+        {
+          "label": "来源",
+          "detail": "policy-v1 的 7 天→policy-v2 的 14 天"
+        },
+        {
+          "label": "合格证据",
+          "detail": "检查角色、当前版本与删除状态"
+        },
+        {
+          "label": "输出",
+          "detail": "逐字摘录＋版本标签，或拒答"
+        },
+        {
+          "label": "固定检查",
+          "detail": "3 个获准摘录＋5 个拒答＝8 例"
+        },
+        {
+          "label": "边界",
+          "detail": "8/8 指定行为，不是通用回答正确率"
+        }
+      ],
+      "caption": "实际 8 个确定性案例得到 3 个预期引用与 5 个预期拒答。全部通过不代表已评测大模型、语义支持、代表性顾客正确率或提示注入防御。",
+      "alt": "实际 8 个确定性案例得到 3 个预期引用与 5 个预期拒答。全部通过不代表已评测大模型、语义支持、代表性顾客正确率或提示注入防御。"
+    },
+    "walkthrough": [
+      {
+        "title": "检查主张",
+        "text": "阅读句子及其引用的确切版本。"
+      },
+      {
+        "title": "追踪拒答",
+        "text": "缺失、受限、删除或变版都可能阻止返回。"
+      },
+      {
+        "title": "保留分母",
+        "text": "8/8 只适用于这组构造的行为案例。"
+      },
+      {
+        "title": "评估整项任务",
+        "text": "分开看来源支持、权限、人的决定和恢复。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "有引用就代表每个回答都真实。",
+        "correction": "引用标出来源，相关性、支持、权限和真实仍要分别核对。"
+      },
+      {
+        "claim": "8/8 代表每个顾客都能得到正确答案。",
+        "correction": "它通过 8 个特定确定性检查，其中 5 个本来就应拒答。"
+      },
+      {
+        "claim": "拒答能证明相关信息不存在。",
+        "correction": "它只说明这次流程没有得到可使用的支持。"
+      }
+    ],
+    "industry": {
+      "title": "证据质量影响顾客决策",
+      "body": "即使措辞精美，过时或错误规则也可能引发争议。"
+    },
+    "ai": {
+      "title": "评估轨迹，也评估最终文字",
+      "body": "来源、权限、更新和动作可以在回答流畅时独立失败。"
+    },
+    "takeaways": [
+      "把主张连接到可查看的来源版本。",
+      "把有理由的拒答纳入服务约定。",
+      "区分回归行为、语义质量与人完成任务的结果。"
+    ],
+    "glossary": [
+      {
+        "term": "拒答",
+        "definition": "流程缺乏可使用支持时，不提供答案。"
+      },
+      {
+        "term": "引用覆盖",
+        "definition": "需要证据的主张是否都有对应来源。"
+      },
+      {
+        "term": "检索精确率",
+        "definition": "在明确相关性判断下，返回结果中相关的比例。"
+      },
+      {
+        "term": "回归检查",
+        "definition": "保留固定案例，以发现不希望发生的行为变化。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+Use case: text-localization.
+Asset type: precise correction to an existing English educational poster, 1024x1536.
+The supplied image is the edit target. Change ONLY the orange card in the Order database lane immediately beside the red "Response lost" arrow. The current text "Order o1 / state: outcome unknown / (not failed)" incorrectly implies that the database state changed to unknown. Replace the text inside that orange card with exactly these two statements, with wrapping allowed:
+"Order o1: still reserved"
+"Client observation: payment outcome unknown"
+This separates the unchanged persisted order state from the caller's observation. Do not add an unknown database state.
+Preserve the orange card and question-mark icon. Adjust only the text size/line wrapping inside this card as needed for legibility. Keep the rest of the poster unchanged: all title/subtitle, other text, illustrations, layout, payment/query/retry arrows, p1/r1 identifiers, refund permission gate, 2000/0/300/500/600/1700 values, separate commits, provider ledger, query-before-paid flow, computed reconciliation view and single retry-r1 arrow. Keep 1024x1536. No redesign or new content.

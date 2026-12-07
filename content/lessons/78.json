@@ -1,0 +1,320 @@
+{
+  "unit_id": "T12-L4",
+  "track": "T12",
+  "level": "L4",
+  "original_title_zh": "怎样评价技术投入是否值得",
+  "original_title_en": "Evaluating whether technology investment is worthwhile",
+  "id": "78",
+  "slug": "shopping-service-costs-rollout",
+  "prerequisites": [
+    "56",
+    "66",
+    "71"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "lesson_type": "case-study",
+  "case_id": "shopping",
+  "related_unit_ids": [
+    "T12-L4",
+    "T08-L4",
+    "T08-L5"
+  ],
+  "current_context_ids": [
+    "s7-outcome-cost-evidence"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "FinOps Foundation — Unit Economics",
+      "url": "https://www.finops.org/framework/capabilities/unit-economics/",
+      "supports": "Outcome-aligned cost denominators and AI usage metrics; a measurement framework, not the fictional rates in the example.",
+      "supports_zh": "核对以结果为单位的成本分母与AI使用指标；这是测量框架，不是例子中虚构费率的来源。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "FinOps Foundation — The Total Cost of AI and per Product TCA, updated November 18, 2026",
+      "url": "https://www.finops.org/wg/total-cost-of-ai-tca/",
+      "supports": "Dated guidance on product-level allocation, labor and idle commitments, with double-counting boundaries.",
+      "supports_zh": "核对产品层面成本归属、人工、闲置承诺资源与避免重复计算的日期指导。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Google SRE Workbook — Canarying Releases",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "supports": "Bounded release populations, representative observation, useful service metrics and comparison contamination; no canary was deployed here.",
+      "supports_zh": "核对小范围发布、代表性观察、服务指标与对照污染；本项目未实际执行灰度发布。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Shopping service costs and release validation",
+    "dek": "Connect monthly cost arithmetic with the exact version, behavior and people behind completed orders.",
+    "scenario": "A shop wants AI-assisted development to reduce operating costs. The useful comparison includes manual review, correct completed orders and the evidence needed to release a change.",
+    "sections": [
+      {
+        "heading": "Define the service boundary before dividing costs",
+        "paragraphs": [
+          "A shopping service does more than execute model calls. It receives orders, reserves stock, waits on payment, handles refunds, records evidence and supports customers. To compare designs, first define an outcome: here, a completed order counted once in a specified month. An attempted checkout, a repeated payment request and a manual review are not automatically additional completions. The cost numerator and the outcome denominator must cover the same service boundary and accounting period.",
+          "The course uses independently localized fictional monetary units: USD in English and 元 in Chinese. Its arithmetic is a teaching model, not a provider quote, sales figure or profit calculation. Taxes, financing, product cost, revenue and wider organizational overhead are not comprehensively modeled. Stating what is omitted makes this small model useful; calling it the complete economics of a real shop would hide material decisions."
+        ]
+      },
+      {
+        "heading": "Trace fixed, usage and human work into one total",
+        "paragraphs": [
+          "Assume 10,000 completed orders in one month. Fixed service cost is 400. Modeled usage cost is 10,000 × 0.05 = 500. Twenty review cases each take five minutes at one currency unit per minute: 20 × 5 × 1 = 100. The total is 400 + 500 + 100 = 1000, so scoped service cost per completed order is 1000 / 10,000 = 0.10. The 20 reviews do not add 20 orders to the denominator.",
+          "The runnable shopping example calculates this total with Decimal values and checks it in a maintainer test. It does not observe a cloud bill or measure staff productivity. The simplified 0.05 rate stands in for modeled usage; real failed attempts, retries, storage, transfers and idle commitments need their own observed allocations. Additional review or incident labor can outweigh a reduced model invoice. A larger denominator can lower an average while total spending still rises."
+        ]
+      },
+      {
+        "heading": "An optimization must preserve the actual business behavior",
+        "paragraphs": [
+          "An AI coding assistant may propose cheaper inference, a smaller context, caching or fewer verification steps. These changes can reduce one resource while introducing stale prices, authorization mistakes or extra support work. Treat the proposal as a versioned software change. Review the requirement independently, inspect the diff and retain source, configuration, dependencies and the exact built artifact. Tests of an earlier source revision do not automatically cover a later edit.",
+          "The related local asset has eight shopping maintainer tests, including the last-stock race, rollback when order insertion fails, unknown payment outcome after a shop restart, same-key refund replay and permission limits. They provide evidence about that bounded implementation. They do not validate a real bank, production authentication, concurrent refund-budget reservation or a new model. Security, privacy, latency and useful outcomes remain constraints on cost optimization, not optional costs that can simply be removed."
+        ]
+      },
+      {
+        "heading": "Release evidence must follow the candidate into operation",
+        "paragraphs": [
+          "After relevant offline checks, a production team can expose a bounded candidate population and compare it with the current version. Track order correctness, failures, latency, review burden and cost per completed order by version and comparable workload. Choose observation windows and stop conditions before widening exposure. A fast, cheap response that charges twice is not a successful outcome, and a small quiet canary may not reveal rare faults or peak-load behavior.",
+          "The diagram proposes this release method; no canary was actually deployed. Shared databases, traffic changes and seasonal demand can contaminate comparisons, so temporal correlation alone does not prove the change caused a difference. An accountable owner decides whether to continue, investigate or recover. Rollback must remain compatible with changed data, and it cannot undo external payments; reconciliation and compensation are separate work. Recovery capacity and observation also belong in the cost boundary."
+        ]
+      },
+      {
+        "heading": "Compare whole workflows, including build-or-buy consequences",
+        "paragraphs": [
+          "A November 2026 FinOps Foundation guidance update connects product outcomes with fully allocated AI costs, including labor and unused commitments. This informs the cost ledger, not its fictional rates. Keep bills, usage allocation and staff effort traceable without counting the same shared labor twice. A token price is an input to an economic model, while a verified useful outcome is closer to what the organization actually needs.",
+          "Buying a service can reduce implementation work yet add integration, recurring fees, migration constraints and reliance on a supplier. Building can provide control while requiring maintenance, security response, specialist skills and power. Consider opportunity cost: staff improving this pipeline cannot simultaneously improve another one. The practical decision compares alternatives under common quality and service requirements, makes uncertainty visible and revisits assumptions as task mix, capability, staffing and prices change. No universal winner follows from the 0.10 example."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Shopping service costs and release validation",
+      "nodes": [
+        {
+          "label": "Fixed",
+          "detail": "400"
+        },
+        {
+          "label": "Usage",
+          "detail": "10,000 × 0.05 = 500"
+        },
+        {
+          "label": "People",
+          "detail": "20 × 5 × 1 = 100"
+        },
+        {
+          "label": "Outcome unit",
+          "detail": "1000 / 10,000 = 0.10"
+        },
+        {
+          "label": "Release",
+          "detail": "Candidate and current versions compared"
+        }
+      ],
+      "caption": "Fictional USD service costs total 1000 for 10,000 completed orders. The proposed release comparison is a method, not an executed production deployment.",
+      "alt": "Fictional USD service costs total 1000 for 10,000 completed orders. The proposed release comparison is a method, not an executed production deployment."
+    },
+    "walkthrough": [
+      {
+        "title": "Set the boundary",
+        "text": "Use the same month and scoped service for numerator and completions."
+      },
+      {
+        "title": "Include people",
+        "text": "Add fixed 400, usage 500 and review 100."
+      },
+      {
+        "title": "Verify the change",
+        "text": "Connect behavior checks, review and the exact candidate artifact."
+      },
+      {
+        "title": "Observe cautiously",
+        "text": "Compare a candidate population with the current version before widening."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A cheaper token invoice proves the service is cheaper.",
+        "correction": "Review, failures, idle capacity and integration may change the total."
+      },
+      {
+        "claim": "A small canary guarantees a safe full release.",
+        "correction": "Rare failures, workload differences and shared dependencies limit the evidence."
+      }
+    ],
+    "industry": {
+      "title": "Compare full build-or-buy workflows",
+      "body": "Maintenance, migration, security, staffing, energy and opportunity cost affect the decision."
+    },
+    "ai": {
+      "title": "Measure accepted outcomes and rework",
+      "body": "An AI-generated optimization must preserve permissions and correct order behavior."
+    },
+    "takeaways": [
+      "Define and count useful completions consistently.",
+      "Include human and shared operational costs without double counting.",
+      "Release the checked artifact and compare outcomes by version."
+    ],
+    "glossary": [
+      {
+        "term": "Unit cost",
+        "definition": "Scoped total cost divided by a clearly defined outcome count."
+      },
+      {
+        "term": "Total cost of ownership",
+        "definition": "Costs of acquiring, integrating, operating, maintaining and retiring a choice over its relevant lifetime."
+      },
+      {
+        "term": "Canary release",
+        "definition": "A bounded candidate rollout observed against defined criteria before wider exposure."
+      },
+      {
+        "term": "Control group",
+        "definition": "A comparison population still using the existing version."
+      },
+      {
+        "term": "Opportunity cost",
+        "definition": "The value of an alternative use of constrained resources."
+      }
+    ]
+  },
+  "zh": {
+    "title": "购物服务的成本与上线验证",
+    "dek": "把月成本算式，与实际发布版本、业务行为和完成人员连接起来。",
+    "scenario": "商店希望用AI辅助开发降低运维成本。有效比较必须包含人工复核、正确完成的订单，以及允许修改上线的证据。",
+    "sections": [
+      {
+        "heading": "除成本之前，先界定什么算完成",
+        "paragraphs": [
+          "购物服务不只调用模型，还接收订单、预留库存、等待付款、处理退款、保留证据并支持顾客。比较方案前要先定义结果：本课把一个指定月份内真正完成的订单各计一次。发起结账、重复付款请求和人工复核，不自动变成额外完成单数。成本分子与结果分母必须来自相同服务范围和统计期间，否则单均成本没有可比意义。",
+          "中文用元，英文另用美元，数值均为分别本地化的虚构假设。算式不是厂商报价、销售额或利润模型，也未完整计算税费、融资、商品成本、收入与全公司的间接开支。明确省略项，才能把小模型用于推理；若把它称为真实商店的完整经济账，就会掩盖影响决策的重要条件。"
+        ]
+      },
+      {
+        "heading": "把固定投入、用量和人工汇入同一账本",
+        "paragraphs": [
+          "假设一个月完成10,000单，固定服务成本400元。模型中的使用成本为10,000乘每单0.05元，得到500元。20次人工复核各用5分钟，每分钟1元，合计100元。总成本400加500加100为1000元，除以10,000单，每完成一单0.10元。20次复核是处理工作量，不能又给分母加上20单。",
+          "购物代码用Decimal完成该计算，并由维护测试核对；它没有读取真实云账单，也没有测量劳动生产率。0.05元只是简化使用成本，实际失败、重试、存储、传输与闲置承诺资源仍须按真实消耗分摊。减少模型账单，可能同时增加复核或事故处理。订单量增大也可能让单均成本下降而总支出上升，两者不能混为一谈。"
+        ]
+      },
+      {
+        "heading": "降本修改必须保持业务行为",
+        "paragraphs": [
+          "AI编程助手可能建议换小模型、缩短上下文、增加缓存或减少核验。这些方案会节省某种资源，也可能引入旧价格、越权动作或更多客服工作。应把建议当成有版本的软件修改：独立核对需求、阅读差异，并记录源码、配置、依赖和确切构建产物。旧版本测试通过，不能自动覆盖后来又改过的代码。",
+          "关联代码有八项购物维护测试，覆盖争抢最后库存、订单插入故障时回滚、订单库重启后的付款核对、同键退款重试与权限额度。它们只证明有界实现中的相关行为，未验证真实银行、生产认证、并发退款额度预留或新模型。安全、隐私、延迟和有用结果是降本必须满足的条件，不是可以随意删去的负担。"
+        ]
+      },
+      {
+        "heading": "让证据跟随候选版本进入运行环境",
+        "paragraphs": [
+          "离线核验后，生产团队可让小范围用户使用候选版本，与现行版本并行比较。按版本和可比工作量追踪订单正确性、失败、延迟、人工负担与每完成单成本，扩大前先约定观察窗口和停止条件。便宜且快速的重复扣款并不是成功结果；样本很小、流量平静的灰度，也可能漏掉罕见故障或高峰问题。",
+          "图中提出这种发布方法，但本次没有实际部署灰度。共享数据库、流量结构与季节变化会干扰比较，因此时间上同时发生不等于修改导致差异。负责人应决定继续、调查或恢复；回退须兼容已经改变的数据，也不能撤销外部付款，对账与补偿仍需处理。观测、恢复容量及其人工投入同样属于成本边界。"
+        ]
+      },
+      {
+        "heading": "比较完整流程，而不是一张模型价目表",
+        "paragraphs": [
+          "FinOps Foundation在2026年11月更新的指导，把产品结果与分摊后的AI成本连接起来，包含人工和未使用的承诺容量。本课借此组织账本，并不借它证明虚构费率。账单、用量归属与人员投入应可追溯，共享人工不能重复计入。token价格只是经济模型的一项输入，组织需要的是经过核验的有用结果。",
+          "购买服务可以减少实现工作，也会增加集成、持续付费、迁移约束与供应方依赖；自建能加强控制，却需要维护、安全响应、专业人员和能源。还要考虑机会成本：投入这里的人员不能同时完成其他改进。应在相同质量与服务要求下比较方案，明确不确定性，并随任务、能力、人员和价格变化复核，而不是从0.10元算式推导出永久最优方案。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "购物服务的成本与上线验证",
+      "nodes": [
+        {
+          "label": "固定",
+          "detail": "400元"
+        },
+        {
+          "label": "使用",
+          "detail": "10,000×0.05＝500元"
+        },
+        {
+          "label": "人工",
+          "detail": "20×5×1＝100元"
+        },
+        {
+          "label": "结果单位",
+          "detail": "1000÷10,000＝0.10元"
+        },
+        {
+          "label": "发布",
+          "detail": "候选与现行版本对照"
+        }
+      ],
+      "caption": "虚构月服务成本1000元，完成10,000单，单均0.10元。图中的灰度比较是方法示意，未执行生产发布。",
+      "alt": "虚构月服务成本1000元，完成10,000单，单均0.10元。图中的灰度比较是方法示意，未执行生产发布。"
+    },
+    "walkthrough": [
+      {
+        "title": "界定范围",
+        "text": "成本与完成单数使用同月、同一服务范围。"
+      },
+      {
+        "title": "计入人工",
+        "text": "固定400、使用500、复核100汇入账本。"
+      },
+      {
+        "title": "核验修改",
+        "text": "把行为检查、评审与确切候选产物关联。"
+      },
+      {
+        "title": "谨慎观察",
+        "text": "候选组与现行版本对照后，再决定是否扩大。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "token账单更低，就说明服务更便宜。",
+        "correction": "复核、失败、闲置容量和集成工作可能改变总成本。"
+      },
+      {
+        "claim": "小范围灰度保证全面上线安全。",
+        "correction": "罕见故障、工作量差异和共享依赖会限制证据。"
+      }
+    ],
+    "industry": {
+      "title": "比较完整的自建或购买流程",
+      "body": "维护、迁移、安全、人员、能耗与机会成本都会影响选择。"
+    },
+    "ai": {
+      "title": "衡量被接受的结果及返工",
+      "body": "AI生成的降本修改仍须保持权限边界与正确订单行为。"
+    },
+    "takeaways": [
+      "一致定义并统计有用完成结果。",
+      "计入人工和共享运行成本，避免重复计算。",
+      "发布经过核验的产物，按版本比较结果。"
+    ],
+    "glossary": [
+      {
+        "term": "单位成本",
+        "definition": "统计范围内总成本除以明确定义的结果数量。"
+      },
+      {
+        "term": "总体拥有成本",
+        "definition": "在相关生命周期内取得、集成、运行、维护和退出某方案的成本。"
+      },
+      {
+        "term": "灰度发布",
+        "definition": "按预定条件观察有限范围候选版本，再考虑扩大。"
+      },
+      {
+        "term": "对照组",
+        "definition": "继续使用现行版本的比较人群。"
+      },
+      {
+        "term": "机会成本",
+        "definition": "有限资源用于当前方案时，放弃的其他用途价值。"
+      }
+    ]
+  }
+}

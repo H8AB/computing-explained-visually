@@ -19,7 +19,7 @@ if (input) input.addEventListener('input', () => {
     row.hidden = !matches;
     if (matches) count++;
   });
-  document.querySelectorAll('.lesson-group, .season-group').forEach(group => {
+  document.querySelectorAll('.lesson-group, .season-group, .case-group').forEach(group => {
     group.hidden = ![...group.querySelectorAll('[data-course]')].some(row => !row.hidden);
   });
   document.getElementById('search-empty').hidden = count !== 0;
@@ -45,9 +45,10 @@ try {
     const last = localStorage.getItem(key);
     const card = [...document.querySelectorAll('[data-course-id]')].find(el => el.dataset.courseId === last);
     const resume = document.querySelector('.resume-reading');
-    if (resume && card) {
+    const title = card?.querySelector('[data-course-title], h3, h4');
+    if (resume && card && title) {
       resume.href = card.href;
-      resume.textContent = resume.dataset.resumeLabel + ' · ' + card.querySelector('h3').textContent;
+      resume.textContent = resume.dataset.resumeLabel + ' · ' + title.textContent;
       resume.hidden = false;
     }
   }

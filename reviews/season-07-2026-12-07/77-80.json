@@ -1,0 +1,434 @@
+{
+  "review_id": "season-07-2026-12-07",
+  "reviewed_at": "2026-12-07",
+  "scope": "Bounded lessons 77–80: bilingual case-study content, eight independent core GPT posters, primary-source verification, dated radar notes and import assets. All work staged; no repository integration or publication.",
+  "lessons": [
+    {
+      "lesson_id": "77",
+      "unit_id": "T10-L4",
+      "related_unit_ids": [
+        "T10-L4",
+        "T06-L3",
+        "T07-L2"
+      ],
+      "scope_trace": "Integrates external AI tool authority with timeouts/idempotency and independently committed records, using the original shopping case rather than replacing the canonical unit.",
+      "worked_trace": "Order o1 reserves at 2000 minor units. Provider operation p1 commits payment, response is lost, and caller outcome is unknown. Query reports paid 2000/refunded 0. Same p1 and unchanged payload do not insert another payment. Cumulative refund authorization is 500: 600 denied; confirmed r1 for 300 accepted and replayed without a second refund. Net is 2000 − 300 = 1700. Remaining authority 200 means a fresh 201 request is denied.",
+      "assumptions_and_tradeoffs": [
+        "Chinese integer 分/元 and English US cents/USD are separately localized fictional prices, not FX conversion.",
+        "Order and payment simulator use distinct persistent SQLite databases and separate commits. No distributed atomicity, real API, money movement or authentication is implemented.",
+        "Idempotency is durable identifier plus matching payload; provider contracts differ. Stripe API v1/v2 and key-retention limits are not silently imported into the simulator.",
+        "Refund authority is sequential, single-operator trusted confirmation. Its budget check and external commit are not a concurrent reservation protocol.",
+        "Provider record, order state and bank settlement are distinct. Pending/failed real refunds, authenticated callbacks, discrepancy investigation and compensation are production concerns; rollback cannot undo payment.",
+        "Exact boolean True required for confirmation; truthy strings/numbers rejected. This remains a trusted-input guard rather than authentication.",
+        "After the simulated provider response is lost, shop.orders.state is still reserved; unknown is the client payment observation, not a newly persisted order state. Provider query/reconciliation establishes paid."
+      ],
+      "poster_changes": {
+        "en": [
+          "Replaced order-record label in the comparison miniature with Reconciled order view, so computed refunded/net totals are not presented as actual sample order-table columns.",
+          "Changed the retry r1 loop to a single arrow pointing only to the refund row, leaving payment p1 unchanged.",
+          "Corrected the timeout card to explicitly retain reserved database state while identifying payment outcome uncertainty as the client observation."
+        ],
+        "zh": [
+          "Corrected the timeout card to explicitly retain reserved database state while identifying payment outcome uncertainty as the client observation."
+        ]
+      },
+      "visual_evidence": "Both posters show separate commit lanes, lost response before query/retry, external gate, 600 denial under 500 limit, r1 refund 300, no duplicate row and net 1700. Same-key changed-payload rejection, sequential limit, no real transfer and settlement distinction inspected. Both final timeout cards now explicitly distinguish reserved order state from unknown client observation; all other numbered flows and amounts preserved.",
+      "contemporary_integration": "AI commerce assistant proposes actions but cannot expand the operator budget or credentials. Stripe’s dated confirmation account informs that boundary without claiming universal security.",
+      "limits": "No live payment/settlement, banking or production security validation. Trusted identity/confirmation are test inputs.",
+      "sources_verified": [
+        {
+          "url": "https://docs.stripe.com/api/idempotent_requests",
+          "checked": "2026-12-07",
+          "supports": "Provider-defined idempotency scope, matching parameters and API-version-specific retry semantics; not a universal exactly-once guarantee.",
+          "supports_zh": "核对支付方定义的幂等作用域、参数一致性与不同API版本的重试规则，不把它当成通用的恰好一次保证。"
+        },
+        {
+          "url": "https://docs.stripe.com/refunds",
+          "checked": "2026-12-07",
+          "supports": "Partial refunds, integer minor-unit amounts, amount limits and asynchronous refund failures; provider-specific behavior.",
+          "supports_zh": "核对部分退款、整数最小金额单位、金额上限与异步失败；这些属于该支付方的具体规则。"
+        },
+        {
+          "url": "https://stripe.dev/blog/your-ai-agent-can-move-money-in-stripe",
+          "checked": "2026-12-07",
+          "supports": "Dated vendor account of access scope and sensitive-action confirmation for its agent integration; not security certification.",
+          "supports_zh": "核对2026年10月该厂商代理集成的访问范围与敏感动作确认，不把发布说明视为安全认证。"
+        }
+      ],
+      "body_counts": {
+        "en": 726,
+        "zh": 1191
+      },
+      "content_sha256": "e92b37e3110934578a076347e1deda300b3404b74fc5c7b7c3b845b3842faa2e",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/77.png",
+          "sha256": "1043b56060248768d8572ca89b627337e28a4833317480643ce7ff277b24bccc",
+          "initial_sha256": "2070802cf2a138acdbb5a78d29d4af3895cfabe6adc3cd3185af2afc0c7ab5a1",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/77-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/77-en-correction.txt",
+            "visual-assets/prompts/77-en-state-correction.txt"
+          ],
+          "inspection_notes": "Final image individually inspected using view_image. Both posters show separate commit lanes, lost response before query/retry, external gate, 600 denial under 500 limit, r1 refund 300, no duplicate row and net 1700. Same-key changed-payload rejection, sequential limit, no real transfer and settlement distinction inspected. Replaced order-record label in the comparison miniature with Reconciled order view, so computed refunded/net totals are not presented as actual sample order-table columns. Changed the retry r1 loop to a single arrow pointing only to the refund row, leaving payment p1 unchanged. No live payment/settlement, banking or production security validation. Trusted identity/confirmation are test inputs. Final targeted status-label correction: the persisted order remains reserved after the provider response is lost; only the client observes an unknown payment outcome. Individually re-inspected with view_image. Provider query then reconciliation to paid, all p1/r1 identities, payment/refund arrows and 2000/0/300/500/600/1700 quantities retained.",
+          "previous_sha256": "f6609c32cc8d232a784f8e45ce542fefe321c4d70a0bf0f5f9974f28deeb3826"
+        },
+        "zh": {
+          "path": "visual-assets/zh/77.png",
+          "sha256": "b0ce15c7941b8cec15517ff7b54c9d9160654a794a993f8e5f2de52206e1c9e3",
+          "initial_sha256": "edee0ceca5f12eef6d7a77dab23faeaffdaae2b93663a26156d085614cdfa680",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/77-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/77-zh-state-correction.txt"
+          ],
+          "inspection_notes": "Final image individually inspected using view_image. Both posters show separate commit lanes, lost response before query/retry, external gate, 600 denial under 500 limit, r1 refund 300, no duplicate row and net 1700. Same-key changed-payload rejection, sequential limit, no real transfer and settlement distinction inspected.  No live payment/settlement, banking or production security validation. Trusted identity/confirmation are test inputs. Final targeted status-label correction: the persisted order remains reserved after the provider response is lost; only the client observes an unknown payment outcome. Individually re-inspected with view_image. Provider query then reconciliation to paid, all p1/r1 identities, payment/refund arrows and 2000/0/300/500/600/1700 quantities retained.",
+          "previous_sha256": "edee0ceca5f12eef6d7a77dab23faeaffdaae2b93663a26156d085614cdfa680"
+        }
+      },
+      "asset_revision_note": "Owner tightened the refund confirmation guard to identity with boolean True and added a maintainer test. Agent re-ran the final shopping source: expected stdout unchanged and 8 tests passed; identity remains a trusted input, not implemented authentication."
+    },
+    {
+      "lesson_id": "78",
+      "unit_id": "T12-L4",
+      "related_unit_ids": [
+        "T12-L4",
+        "T08-L4",
+        "T08-L5"
+      ],
+      "scope_trace": "Applies total ownership/opportunity cost, reliability and AI delivery evidence to the original shopping workflow; canonical units remain prerequisites.",
+      "worked_trace": "For one fictional month, 10,000 completed orders incur fixed 400 + usage 10,000×0.05=500 + manual review 20×5×1=100 = 1000 major currency units; 1000/10,000=0.10 per completed order. Twenty review cases are not extra completions. A candidate artifact feeds only its canary group, while an independent current artifact feeds the control group; both are compared on correctness, latency, errors, review and unit cost.",
+      "assumptions_and_tradeoffs": [
+        "Fictional USD and 元 totals are independently localized, not quotes, revenue, profit or ROI. Same period/boundary required for numerator and denominator; omitted tax/product/revenue/organization-wide costs disclosed.",
+        "The 0.05 usage rate is a simplified model. Failures, retries, idle commitments, staff/recovery work and shared allocations must be measured in real services without double counting.",
+        "AI coding changes can shift rework and correctness while lowering one invoice; source, configuration, dependencies and artifact identity must follow the checked change.",
+        "Eight local shopping maintainer tests provide bounded implementation evidence, not a concurrent refund-budget or banking proof.",
+        "No actual canary exists. Comparable workloads, observation window, rare failures, shared backends and version identity limit release inference; compatible rollback does not reverse external effects.",
+        "Build/buy choices include integration, migration, staffing, maintenance, power and opportunity cost."
+      ],
+      "poster_changes": {
+        "en": [
+          "Corrected release arrows: candidate artifact → canary only; separate current artifact → current control. Both then flow to comparative measurement."
+        ],
+        "zh": [
+          "Corrected release arrows and heading to make candidate-versus-current comparison explicit; current group no longer receives the candidate artifact."
+        ]
+      },
+      "visual_evidence": "Both language posters preserve 10,000 orders, 400/500/100, 1000 total, 0.10 per outcome and staff-time terms. Corrected distinct artifact origins, comparison metrics, small-sample warning and rollback external-effect boundary re-inspected.",
+      "contemporary_integration": "AI efficiency proposal connects to labor-inclusive FinOps guidance and the version-specific delivery/observation process, rather than a detached news panel.",
+      "limits": "Arithmetic and local maintainer behavior were run; no cloud bill, ROI, model performance, production rollout or canary measurement was performed.",
+      "sources_verified": [
+        {
+          "url": "https://www.finops.org/framework/capabilities/unit-economics/",
+          "checked": "2026-12-07",
+          "supports": "Outcome-aligned cost denominators and AI usage metrics; a measurement framework, not the fictional rates in the example.",
+          "supports_zh": "核对以结果为单位的成本分母与AI使用指标；这是测量框架，不是例子中虚构费率的来源。"
+        },
+        {
+          "url": "https://www.finops.org/wg/total-cost-of-ai-tca/",
+          "checked": "2026-12-07",
+          "supports": "Dated guidance on product-level allocation, labor and idle commitments, with double-counting boundaries.",
+          "supports_zh": "核对产品层面成本归属、人工、闲置承诺资源与避免重复计算的日期指导。"
+        },
+        {
+          "url": "https://sre.google/workbook/canarying-releases/",
+          "checked": "2026-12-07",
+          "supports": "Bounded release populations, representative observation, useful service metrics and comparison contamination; no canary was deployed here.",
+          "supports_zh": "核对小范围发布、代表性观察、服务指标与对照污染；本项目未实际执行灰度发布。"
+        }
+      ],
+      "body_counts": {
+        "en": 714,
+        "zh": 1160
+      },
+      "content_sha256": "068a06b2e0ba716b5fd12bb737e89a56b498616c05bbc17d63a7e690a836303f",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/78.png",
+          "sha256": "63c2b5bd8e5a147a422f259c6c9f0f999fee903ce0b3c408e71941a1d8c028ec",
+          "initial_sha256": "e91fe50ef6a06a46297924d3c6c02d85ebcd7bc195e2c1e9df4eb01d236715c0",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/78-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/78-en-correction.txt"
+          ],
+          "inspection_notes": "Final image individually inspected using view_image. Both language posters preserve 10,000 orders, 400/500/100, 1000 total, 0.10 per outcome and staff-time terms. Corrected distinct artifact origins, comparison metrics, small-sample warning and rollback external-effect boundary re-inspected. Corrected release arrows: candidate artifact → canary only; separate current artifact → current control. Both then flow to comparative measurement. Arithmetic and local maintainer behavior were run; no cloud bill, ROI, model performance, production rollout or canary measurement was performed."
+        },
+        "zh": {
+          "path": "visual-assets/zh/78.png",
+          "sha256": "4c5d85267ec33f30ff8b63b73ed34db93f595b4432e0d9443ecb8adbae2985eb",
+          "initial_sha256": "a258a61280eeac51392691e92da2c2504d3f3504e535c15da92cba409ddb3515",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/78-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/78-zh-correction.txt"
+          ],
+          "inspection_notes": "Final image individually inspected using view_image. Both language posters preserve 10,000 orders, 400/500/100, 1000 total, 0.10 per outcome and staff-time terms. Corrected distinct artifact origins, comparison metrics, small-sample warning and rollback external-effect boundary re-inspected. Corrected release arrows and heading to make candidate-versus-current comparison explicit; current group no longer receives the candidate artifact. Arithmetic and local maintainer behavior were run; no cloud bill, ROI, model performance, production rollout or canary measurement was performed."
+        }
+      },
+      "asset_revision_note": "Owner tightened the refund confirmation guard to identity with boolean True and added a maintainer test. Agent re-ran the final shopping source: expected stdout unchanged and 8 tests passed; identity remains a trusted input, not implemented authentication."
+    },
+    {
+      "lesson_id": "79",
+      "unit_id": "T11-L2",
+      "related_unit_ids": [
+        "T11-L2",
+        "T01-L1",
+        "T11-L1"
+      ],
+      "scope_trace": "Uses original photo case to connect transformations, coordinates, color/sampling and asynchronous interface state; AI evidence loss is part of the same pipeline.",
+      "worked_trace": "Source width×height 4×2 rows R G B W / K Y C M → clockwise 2×4 rows K R / Y G / C B / M W → crop (0,0), width2,height2 gives K R / Y G. Linear light average is (0.5,0.5,0); sRGB encode gives ≈0.73536×255≈187.52, rounded half-up to (188,188,0). Direct encoded average gives (128,128,0). Eight RGB source pixels payload24 bytes → one RGB pixel payload3 bytes.",
+      "assumptions_and_tradeoffs": [
+        "Original opaque RGB array only, equal-area averaging, width×height convention, upper-left origin, x right/y down. Real resampling filters, transparency, color management and artistic interpolation have additional contracts.",
+        "Clockwise mapping (x,y)→(h−1−y,x); crop is in the rotated coordinate system. Reverse mappings displayed in ZH final: crop(0,0)→source(0,1); (1,0)→(0,0); (0,1)→(1,1); (1,1)→(1,0).",
+        "No EXIF parsing, Pillow execution, real photo/codec/GPU/model. Orientation-tag normalization is documented context, not a claim of implementation.",
+        "24/3 are raw RGB payloads, not tuple memory or encoded file sizes. Intermediate crop is2×2, averaged thumbnail1×1.",
+        "sRGB piecewise thresholds0.04045/0.0031308 checked. W3C dated Color4 text is a Candidate Recommendation Draft.",
+        "Preprocessing can remove model evidence. Keep source/version/mapping; late old results must not overwrite a newer crop, and use labels alongside colors."
+      ],
+      "poster_changes": {
+        "en": [
+          "Adjusted green-channel encoded averaging addends to match K/R/Y/G order; numerical result remains128."
+        ],
+        "zh": [
+          "Corrected generated source-mapping box to the four actual inverse coordinates after clockwise rotation and upper-left crop."
+        ]
+      },
+      "visual_evidence": "Every grid’s letters, cell colors, row order, dimensions, crop bounds and arrow sequence inspected. Four linear endpoint vectors, 0.5, 0.73536,187.52,188 versus128, 24/3 bytes and final single-pixel distinction inspected. ZH coordinate map rechecked individually.",
+      "contemporary_integration": "AI photo assistant receives the same oriented/cropped evidence as the preview. Current W3C draft and image-library orientation documentation bound the processing contract.",
+      "limits": "No actual image UI, async race, model evaluation or reader usability study executed; local tuples and maintenance tests are the runnable evidence.",
+      "sources_verified": [
+        {
+          "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261206/",
+          "checked": "2026-12-07",
+          "supports": "sRGB transfer functions, linear-light representation and color-interpolation scope; the checked version is a draft.",
+          "supports_zh": "核对sRGB分段传递函数、线性光表示与颜色插值范围；所用日期版本为草案。"
+        },
+        {
+          "url": "https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose",
+          "checked": "2026-12-07",
+          "supports": "Applying EXIF orientation and removing the orientation tag; the teaching array does not run Pillow or parse EXIF.",
+          "supports_zh": "核对按EXIF方向变换并移除标签的行为；教学数组没有运行Pillow或读取EXIF。"
+        },
+        {
+          "url": "https://www.w3.org/TR/css-images-3/#the-image-orientation",
+          "checked": "2026-12-07",
+          "supports": "Image orientation changes displayed dimensions and the coordinate interpretation of subsequent processing; no browser behavior was measured.",
+          "supports_zh": "核对方向规范化对显示尺寸与后续坐标解释的影响；未测评浏览器实际行为。"
+        }
+      ],
+      "body_counts": {
+        "en": 739,
+        "zh": 1005
+      },
+      "content_sha256": "b7fa2eef35de591d285fe4c9c6bfb16ee1627e2351628bfe3204dd4a6aa389db",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/79.png",
+          "sha256": "320ea946dadf029356e2543002816fccf1b089617ef482b22523345fca3f1d82",
+          "initial_sha256": "8640b08b0bedc002ab07b36df021afea99ce95103ba3ce7aa81e47ab763bc866",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/79-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/79-en-correction.txt"
+          ],
+          "inspection_notes": "Final image individually inspected using view_image. Every grid’s letters, cell colors, row order, dimensions, crop bounds and arrow sequence inspected. Four linear endpoint vectors, 0.5, 0.73536,187.52,188 versus128, 24/3 bytes and final single-pixel distinction inspected. ZH coordinate map rechecked individually. Adjusted green-channel encoded averaging addends to match K/R/Y/G order; numerical result remains128. No actual image UI, async race, model evaluation or reader usability study executed; local tuples and maintenance tests are the runnable evidence."
+        },
+        "zh": {
+          "path": "visual-assets/zh/79.png",
+          "sha256": "7fb9507506986d37900e7a7dae7b9217ecad7d00cba71112a5ccb928ebbcaf2b",
+          "initial_sha256": "8d0762adc83f069103669c87a3810def5cb2a8676e223f40194dcae143e28c27",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/79-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/79-zh-correction.txt"
+          ],
+          "inspection_notes": "Final image individually inspected using view_image. Every grid’s letters, cell colors, row order, dimensions, crop bounds and arrow sequence inspected. Four linear endpoint vectors, 0.5, 0.73536,187.52,188 versus128, 24/3 bytes and final single-pixel distinction inspected. ZH coordinate map rechecked individually. Corrected generated source-mapping box to the four actual inverse coordinates after clockwise rotation and upper-left crop. No actual image UI, async race, model evaluation or reader usability study executed; local tuples and maintenance tests are the runnable evidence."
+        }
+      }
+    },
+    {
+      "lesson_id": "80",
+      "unit_id": "T04-L4",
+      "related_unit_ids": [
+        "T04-L4",
+        "T05-L5",
+        "T04-L5"
+      ],
+      "scope_trace": "Connects original photo case to bandwidth/data movement, resource policies, accelerator capacity and the software stack; not a new canonical course unit.",
+      "worked_trace": "Opaque 8-bit RGB:4000×3000×3=36,000,000 bytes=36 decimal MB. Eight simultaneously live decoded payloads=288 MB; shared hypothetical workspace64 gives352 MB. A separate conditional model with only two live images gives2×36+64=136 MB, before other buffers/overhead. CPU/result/allocator caches are distinct. CPU decode/preprocess→transfer→optional device compute→return/store retains separate host/device budgets.",
+      "assumptions_and_tradeoffs": [
+        "MB is1,000,000 bytes; no alpha/padding/headers in raw estimate. Workspace is hypothetical. These are not measured RSS/VRAM allocations; no real image decoding or GPU/model execution.",
+        "Bound in-flight work and account for producer/queue/consumer buffers together. Bounded queue capacity alone is not a guarantee of exactly two live images;136 MB explicitly conditions on that total.",
+        "Higher batching/concurrency may improve throughput while raising peaks and first-result waiting. Retained references and materialized copies matter; NumPy view rules are not claimed for tuple code.",
+        "Result cache key binds source/version, orientation/crop,size,color pipeline,algorithm; authorize reads independently. CPU cache and GPU allocator cache do not substitute for result identity or permission.",
+        "PyTorch2.15 docs distinguish live allocated tensors from allocator-reserved memory; empty_cache cannot free live tensors. Async launches require completion-aware timing.",
+        "tracemalloc scope is Python allocator tracing, not complete resident/native/device memory. Compare same quality/input, cold/warm result cache, end-to-end latency,throughput,peak usage.",
+        "Untrusted image decoding has separate resource/security maintenance; a file-size cap does not bound expansion, and no library version is presented as a safety guarantee."
+      ],
+      "poster_changes": {
+        "en": [
+          "Removed generated capacity=2 caption from a queue with illustrative slots, replacing it with finite capacity. Kept the conditional two-live-image budget and every number unchanged."
+        ],
+        "zh": []
+      },
+      "visual_evidence": "Eight decoded image cards counted in each edition. All36/288/64/352/136 MB arithmetic, decimal definition, workspace/raw limits, cache roles and permission gate, CPU→device arrows, allocator/live distinction and no-GPU execution boundary inspected.",
+      "contemporary_integration": "AI album workers, host/device transfers and model buffers are inside the mechanism. Current PyTorch allocator documentation and dated Pillow parser maintenance inform profiling/admission boundaries.",
+      "limits": "The runnable asset prints budgets and transforms synthetic arrays; it does not implement the bounded pipeline or profiling setup. No RSS/VRAM, codec/GPU throughput, cloud cost or hardware benchmark was measured.",
+      "sources_verified": [
+        {
+          "url": "https://docs.pytorch.org/docs/2.15/notes/cuda.html#cuda-memory-management",
+          "checked": "2026-12-07",
+          "supports": "Caching allocator versus live tensor memory, asynchronous device work and profiling boundaries; no GPU measurements were run.",
+          "supports_zh": "核对分配器缓存与活跃张量内存、异步设备工作及测量边界；未实际测评GPU。"
+        },
+        {
+          "url": "https://docs.python.org/3/library/tracemalloc.html",
+          "checked": "2026-12-07",
+          "supports": "Python allocation tracing and snapshot scope; it is not a universal resident/native/device-memory measurement.",
+          "supports_zh": "核对Python分配追踪和快照范围，不把它当作驻留、原生和设备内存的全面测量。"
+        },
+        {
+          "url": "https://pillow.readthedocs.io/en/stable/reference/Image.html",
+          "checked": "2026-12-07",
+          "supports": "File identification versus deferred pixel loading, crop coordinates and image-processing buffers; Pillow is not used by the local tuple demo.",
+          "supports_zh": "核对文件识别与延后像素加载、裁切坐标及图像处理边界；本地元组演示没有使用Pillow。"
+        },
+        {
+          "url": "https://numpy.org/doc/stable/user/basics.copies.html",
+          "checked": "2026-12-07",
+          "supports": "Shared data views, materialized copies and non-contiguous reshape conditions; no NumPy performance claim.",
+          "supports_zh": "核对共享视图、实际副本与非连续重排的条件，不据此提出NumPy性能实测结论。"
+        },
+        {
+          "url": "https://pillow.readthedocs.io/en/stable/releasenotes/13.0.0.html",
+          "checked": "2026-12-07",
+          "supports": "Dated image-parser and resource-handling security maintenance; not a claim that a version guarantees safety or that the teaching code uses Pillow.",
+          "supports_zh": "核对图像解析器及资源处理的日期安全维护记录；不声称某版本保证安全，本课代码也不使用Pillow。"
+        }
+      ],
+      "body_counts": {
+        "en": 774,
+        "zh": 1227
+      },
+      "content_sha256": "3ae6463b4cc6367b36e8f8c77b7f7fd941c9ab964651de320db302efea346afb",
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/80.png",
+          "sha256": "5fa8ebd182012885163adf2ddf4ed63b2d8b059d379e72391865ad47053aed07",
+          "initial_sha256": "b75dbc5c857b0eba2b4ecf49690266e1ecbd2fa66901b6af85d0f8cbce2f28fc",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/80-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/80-en-correction.txt"
+          ],
+          "inspection_notes": "Final image individually inspected using view_image. Eight decoded image cards counted in each edition. All36/288/64/352/136 MB arithmetic, decimal definition, workspace/raw limits, cache roles and permission gate, CPU→device arrows, allocator/live distinction and no-GPU execution boundary inspected. Removed generated capacity=2 caption from a queue with illustrative slots, replacing it with finite capacity. Kept the conditional two-live-image budget and every number unchanged. The runnable asset prints budgets and transforms synthetic arrays; it does not implement the bounded pipeline or profiling setup. No RSS/VRAM, codec/GPU throughput, cloud cost or hardware benchmark was measured."
+        },
+        "zh": {
+          "path": "visual-assets/zh/80.png",
+          "sha256": "b8062e073e448108b54ccb96012dc2dcdadc64fceccf56d997bcc32a6fa1cef8",
+          "initial_sha256": "b8062e073e448108b54ccb96012dc2dcdadc64fceccf56d997bcc32a6fa1cef8",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "decision": "retained-first-generation",
+          "prompt_path": "visual-assets/prompts/80-zh.txt",
+          "correction_prompt_paths": [],
+          "inspection_notes": "Final image individually inspected using view_image. Eight decoded image cards counted in each edition. All36/288/64/352/136 MB arithmetic, decimal definition, workspace/raw limits, cache roles and permission gate, CPU→device arrows, allocator/live distinction and no-GPU execution boundary inspected.  The runnable asset prints budgets and transforms synthetic arrays; it does not implement the bounded pipeline or profiling setup. No RSS/VRAM, codec/GPU throughput, cloud cost or hardware benchmark was measured."
+        }
+      }
+    }
+  ],
+  "execution": {
+    "date": "2026-12-07",
+    "read_assets": [
+      "examples/shopping-case/README.md",
+      "examples/shopping-case/shop.py",
+      "examples/shopping-case/test_shop.py",
+      "examples/shopping-case/expected-output.txt",
+      "examples/photo-case/README.md",
+      "examples/photo-case/photo.py",
+      "examples/photo-case/test_photo.py",
+      "examples/photo-case/expected-output.txt"
+    ],
+    "performed": [
+      "Ran shop.py from staged root example directory; stdout exactly matched expected-output.txt.",
+      "Ran shopping-case unittest discovery:7 tests passed.",
+      "Ran photo.py from staged root example directory; stdout exactly matched expected-output.txt.",
+      "Ran photo-case unittest discovery:5 tests passed.",
+      "Final owner revision: re-ran shop.py with exact expected stdout and shopping unittest discovery: 8 tests passed."
+    ],
+    "not_performed": [
+      "No real payment API or funds, production auth, concurrent refund authorization, bank settlement, cloud canary, image codec, GPU, model inference, profiling or UI user study."
+    ],
+    "python_version": "3.9.6",
+    "source_asset_sha256": {
+      "examples/shopping-case/expected-output.txt": "b38fe7a000589a3590062372a9d29750ce71aad9286c940462012f9d8dc416f6",
+      "examples/shopping-case/README.md": "246e7f405ccf41b6593fc8f61daef89c078dc38eb3c2702c28c57d71b509df4c",
+      "examples/shopping-case/test_shop.py": "b8b58d0546e4f5bfab561858df37914fd51b784bd3ccc36a7b37f2c4ee8d30dc",
+      "examples/shopping-case/shop.py": "f6c4b40fa25548bc13b58f3b1ad78a2cd5b3f8ac6241ffdc23841cb18ba33428",
+      "examples/photo-case/expected-output.txt": "445360aa74afe2d089b83a7e9a0fc7e0f4a34aea5a612169d6112a9e61c5a206",
+      "examples/photo-case/test_photo.py": "1025fbc53db9658274269c65782f8fb61b5f4c7e1d1c6f1fdfd21d7c0dd78397",
+      "examples/photo-case/README.md": "d18893a5462854f92b20aa2fcd0d64e876f852c63c037bbc884e050aa677e3fa",
+      "examples/photo-case/photo.py": "f52d2320bc7988206b6f8af09969235cf5cba014669b3cb0f0f965f68966a510"
+    },
+    "final_asset_revision": "Owner tightened the refund confirmation guard to identity with boolean True and added a maintainer test. Agent re-ran the final shopping source: expected stdout unchanged and 8 tests passed; identity remains a trusted input, not implemented authentication."
+  },
+  "limits": "AI-assisted technical/editorial and image inspection only; no independent human expert review, certification or learner study claimed. Owner performs shared integration, build/CI, browser checks and publication.",
+  "completed_at": "2026-12-07",
+  "checks": [
+    "Exact contract titles/slugs/related units and numerically sorted canonical prerequisites.",
+    "Eight independent built-in GPT images, final1024×1536 and SHA-256, with original/correction prompts and complete visual inspection.",
+    "Fourteen verified primary-source entries with bilingual support descriptions; four dated radar candidates with bilingual evidence limits.",
+    "All eight language editions contain5sections×2paragraphs and required substantive minimum depth.",
+    "Two existing standard-library assets executed with exact expected stdout;8 shopping + 5 photo maintainer tests passed; assets not edited.",
+    "No shared repository/build/manifests/CI/publication files edited."
+  ],
+  "final_status_label_revision": {
+    "revised_at": "2026-12-07",
+    "scope": "Only lesson 77 EN/ZH timeout cards; no 78–80 changes or repeated review.",
+    "inspection": "Both selected final 1024×1536 images individually viewed; card wording, query-to-paid causality, all ledger quantities and refund-loop direction checked.",
+    "final_sha256": {
+      "en": "1043b56060248768d8572ca89b627337e28a4833317480643ce7ff277b24bccc",
+      "zh": "b0ce15c7941b8cec15517ff7b54c9d9160654a794a993f8e5f2de52206e1c9e3"
+    }
+  }
+}

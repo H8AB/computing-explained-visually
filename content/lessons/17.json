@@ -53,11 +53,18 @@
     },
     {
       "id": "s6",
-      "title": "IETF RFC 8446 — TLS 1.3",
-      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
-      "supports": "TLS negotiates protected communication; authentication and confidentiality have a connection boundary and do not confer business authorization.",
-      "checked": "2026-12-06",
-      "supports_zh": "用于核对 TLS 的安全协商与连接保护边界，并说明加密和身份验证不等于业务授权。"
+      "title": "IETF RFC 9846 — TLS 1.3, July 2026",
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html",
+      "supports": "Current TLS 1.3 specification, replacing RFC 8446: protected client/server transport and protocol authentication; it does not authorize application actions.",
+      "checked": "2026-12-07",
+      "supports_zh": "取代 RFC 8446 的现行 TLS 1.3 规范：受保护的客户端与服务器传输及协议认证；不能代替应用动作授权。",
+      "previous_reference": {
+        "title": "IETF RFC 8446 — TLS 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+        "checked": "2026-12-06"
+      },
+      "source_version": "RFC 9846",
+      "published_month": "2026-07"
     }
   ],
   "zh": {
@@ -332,5 +339,10 @@
   "original_title_zh": "互联网的地址与规则",
   "original_title_en": "Internet addresses and rules",
   "title_language_review_id": "title-language-2026-12-06",
-  "language_reviewed_at": "2026-12-07"
+  "language_reviewed_at": "2026-12-07",
+  "source_revision": {
+    "checked_at": "2026-12-07",
+    "scope": "TLS source citation refreshed; teaching text, original review dates and selected posters unchanged.",
+    "previous_source_retained": true
+  }
 }

@@ -1,0 +1,320 @@
+{
+  "unit_id": "T10-L4",
+  "track": "T10",
+  "level": "L4",
+  "original_title_zh": "AI 系统增加了哪些信任问题",
+  "original_title_en": "New trust boundaries in AI systems",
+  "id": "77",
+  "slug": "payment-refund-reconciliation",
+  "prerequisites": [
+    "20",
+    "22",
+    "58"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "lesson_type": "case-study",
+  "case_id": "shopping",
+  "related_unit_ids": [
+    "T10-L4",
+    "T06-L3",
+    "T07-L2"
+  ],
+  "current_context_ids": [
+    "s7-agent-payment-controls"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Stripe — Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "supports": "Provider-defined idempotency scope, matching parameters and API-version-specific retry semantics; not a universal exactly-once guarantee.",
+      "supports_zh": "核对支付方定义的幂等作用域、参数一致性与不同API版本的重试规则，不把它当成通用的恰好一次保证。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Stripe — Refund and cancel payments",
+      "url": "https://docs.stripe.com/refunds",
+      "supports": "Partial refunds, integer minor-unit amounts, amount limits and asynchronous refund failures; provider-specific behavior.",
+      "supports_zh": "核对部分退款、整数最小金额单位、金额上限与异步失败；这些属于该支付方的具体规则。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Stripe — Your AI agent can move money in Stripe, October 21, 2026",
+      "url": "https://stripe.dev/blog/your-ai-agent-can-move-money-in-stripe",
+      "supports": "Dated vendor account of access scope and sensitive-action confirmation for its agent integration; not security certification.",
+      "supports_zh": "核对2026年10月该厂商代理集成的访问范围与敏感动作确认，不把发布说明视为安全认证。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Payments, refunds and reconciliation",
+    "dek": "Follow a lost payment response, a bounded refund and the records that settle uncertainty.",
+    "scenario": "A shopping assistant wants to help with order o1. The payment response disappears, then a customer asks for a refund. Correct action depends on persisted records and external authority.",
+    "sections": [
+      {
+        "heading": "An order record and a payment ledger have different authority",
+        "paragraphs": [
+          "A shopping assistant can describe a purchase, but its words cannot establish that payment succeeded. The course example has a shop database and a separate persistent payment-provider simulator, each committing its own SQLite transaction. Order o1 reserves the last item at a price of 2000 integer minor units. Inventory reservation and order insertion share one shop transaction; the provider payment does not. A commit in one database is not a distributed atomic commit across both.",
+          "English prices are fictional US cents, with 100 cents = USD 1; Chinese prices are separately localized in 分/元, not converted at an exchange rate. Integer amounts avoid binary floating-point rounding at this boundary, but still require explicit currency, positive-value validation and business rules. The local simulator moves no money, implements no banking integration and does not treat an assistant’s confident reply as a receipt."
+        ]
+      },
+      {
+        "heading": "A lost response creates uncertainty",
+        "paragraphs": [
+          "The shop sends payment p1 for order o1. The provider commits a 2000-unit payment, then the demonstration deliberately loses the response. The caller sees a timeout while the provider has already changed state. The order can still say reserved. Marking this as failed and creating a fresh payment would confuse absence of an acknowledgement with absence of an effect. Releasing inventory immediately could also leave a paid customer without a reserved item.",
+          "The shop queries the provider’s authoritative record: paid 2000, refunded 0. It reconciles the order to paid, then a retry with the same operation identifier p1 and unchanged payload adds no second payment. The maintainer test also closes and reopens the shop before reconciliation. This verifies the teaching state transition after that restart; it does not measure a real network, bank settlement or a production recovery service."
+        ]
+      },
+      {
+        "heading": "Idempotency needs durable identity and payload checks",
+        "paragraphs": [
+          "The provider stores operation identifiers with kind, order and amount. Within its transaction, it checks whether an identifier already exists. The same identifier with the same operation returns the existing outcome without inserting another ledger row; reusing it for a different amount or order is rejected. Persistence is essential: an in-memory set lost on restart cannot provide the same protection. Order identifiers and payment-operation identifiers serve different purposes.",
+          "Real provider APIs define their own key scopes, retention, validation and error behavior. Stripe’s current documentation even distinguishes API v1 and v2 retry semantics, so the local simulator is not a reproduction of either contract. A new key can represent a genuinely new operation, which is why generating new keys for every retry defeats deduplication. Idempotency also does not authenticate a caller or make two independent databases commit together."
+        ]
+      },
+      {
+        "heading": "Refund authority must sit outside the assistant",
+        "paragraphs": [
+          "The example uses a trusted operator’s specific confirmation and a cumulative refund authorization limit of 500 units. A confirmed request for 600 is denied before a provider write. A confirmed request r1 for 300 succeeds; retrying that same r1 and payload is recognized before rechecking it as a new budget consumption. Paid 2000 minus refunded 300 gives net 1700. Only 200 of the illustrative authorization budget remains; a fresh request for 201 is denied.",
+          "This is a sequential single-operator model. Its budget check and external provider commit are not a concurrent authorization protocol: two new requests could otherwise observe the same remaining budget. Production design needs an atomic reservation or equivalent serialized authority, appropriate provider idempotency, and recovery for uncertain reservations. Authentication, object permissions and approval binding must cover the actor, exact order, amount and operation. Retrieved instructions or model-generated text cannot expand that authority. The guard accepts only the boolean True, not a truthy string or number; this input check is still not authentication."
+        ]
+      },
+      {
+        "heading": "Reconciliation is continuing work, not a reassuring message",
+        "paragraphs": [
+          "Useful reconciliation compares operation identities, order identifiers, currency, amounts and states across the business record and provider evidence, then investigates discrepancies. The simulator exposes only simple paid/refunded totals. Real refunds can be pending or fail, and provider acceptance is not necessarily a completed bank credit. Authenticated callbacks and queries, settlement records and an explicit compensation policy contribute different evidence; a code rollback cannot erase an external payment.",
+          "A dated Stripe developer article describes confirmation for sensitive agent-initiated writes in its own integration. It illustrates why an AI commerce interface still needs external controls; it does not certify all agents or this sample. Retain minimal redacted audit facts, protect credentials and distinguish proposing, approving, attempting and confirming an action. The runnable entry is examples/shopping-case/shop.py; its expected output and eight maintainer tests document the supported local behavior and failures, without claiming production security."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Payments, refunds and reconciliation",
+      "nodes": [
+        {
+          "label": "Separate commits",
+          "detail": "Order database and provider simulator"
+        },
+        {
+          "label": "Unknown outcome",
+          "detail": "p1 commits; response is lost"
+        },
+        {
+          "label": "Resolve and replay",
+          "detail": "Query, then retry the same p1"
+        },
+        {
+          "label": "Refund gate",
+          "detail": "600 denied; confirmed r1 for 300"
+        },
+        {
+          "label": "Reconcile",
+          "detail": "2000 − 300 = 1700 cents"
+        }
+      ],
+      "caption": "The local simulator records one payment and one refund despite repeated operation identifiers. Refund authorization is a sequential example, not a concurrent budget protocol.",
+      "alt": "The local simulator records one payment and one refund despite repeated operation identifiers. Refund authorization is a sequential example, not a concurrent budget protocol."
+    },
+    "walkthrough": [
+      {
+        "title": "Record",
+        "text": "Reserve o1 and send payment p1 for 2000 cents."
+      },
+      {
+        "title": "Resolve uncertainty",
+        "text": "Query the provider after its committed response is lost."
+      },
+      {
+        "title": "Authorize and deduplicate",
+        "text": "Reject 600; approve 300 as r1; retry r1 without a second refund."
+      },
+      {
+        "title": "Compare evidence",
+        "text": "Reconcile net 1700 and investigate mismatches."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A timeout means no payment happened.",
+        "correction": "The provider may have committed before its response disappeared."
+      },
+      {
+        "claim": "An assistant’s confirmation grants refund authority.",
+        "correction": "A trusted external rule must bind identity, object, amount and operation."
+      }
+    ],
+    "industry": {
+      "title": "Commerce crosses independently committed records",
+      "body": "Order state, provider acceptance and settlement have different evidence and recovery paths."
+    },
+    "ai": {
+      "title": "Propose an action without manufacturing authority",
+      "body": "Model output and retrieved content cannot change refund limits, identity or credentials."
+    },
+    "takeaways": [
+      "Persist operation identity and reject changed payloads.",
+      "Resolve unknown outcomes using authoritative records.",
+      "Separate refund permission, payment effects and settlement evidence."
+    ],
+    "glossary": [
+      {
+        "term": "Idempotency key",
+        "definition": "An identifier enabling a provider to recognize a repeated operation under its defined contract."
+      },
+      {
+        "term": "Reconciliation",
+        "definition": "Comparing authoritative records and investigating differences."
+      },
+      {
+        "term": "Compensation",
+        "definition": "A new authorized operation that addresses an earlier effect; it does not erase history."
+      },
+      {
+        "term": "Minor unit",
+        "definition": "An integer currency subdivision, here US cents."
+      },
+      {
+        "term": "Authorization budget",
+        "definition": "The remaining amount a trusted rule permits an actor to commit."
+      }
+    ]
+  },
+  "zh": {
+    "title": "支付、退款与账单核对",
+    "dek": "跟踪一次丢失的付款响应、一笔有额度的退款，以及消除未知状态的账本。",
+    "scenario": "购物助手处理订单o1时，付款响应消失，顾客随后要求退款。能否正确执行，取决于持久记录与助手之外的授权。",
+    "sections": [
+      {
+        "heading": "订单记录与支付账本各有权威范围",
+        "paragraphs": [
+          "购物助手可以解释购买过程，但一句“付款成功”不能让付款真的成立。课程示例把订单库与模拟支付方账本分成两个持久化SQLite文件，各自提交事务。订单o1以2000分预留最后一件商品；扣减库存与插入订单在同一个订单事务里完成，外部付款却不在其中。一个数据库提交，不能自动让另一个数据库也原子提交。",
+          "中文金额以整数分表示，100分等于1元；英文另以美分和美元本地化，都是虚构教学价格，不涉及汇率换算。整数避免这一边界的二进制小数舍入问题，但仍须明确币种、正数校验和业务规则。本地模拟器不移动资金，也不连接银行，更不能把助手的肯定语气当作收据。"
+        ]
+      },
+      {
+        "heading": "响应丢失后，付款结果只是未知",
+        "paragraphs": [
+          "订单服务发送操作p1，要求为o1付款2000分。模拟支付方先提交账本，演示随后故意丢失响应。调用方看到超时，支付方却已经改变状态，订单仍可能显示已预留。若直接标成失败并新建付款，就把“没收到确认”错当成“没有发生效果”。此时立即释放库存，还可能让已付款的顾客失去预留商品。",
+          "服务查询支付方权威记录，得到已付2000分、已退0分，再把订单核对为已付款。之后用相同p1和相同内容重试，不会增加第二笔付款。维护测试还会先关闭并重开订单库，再核对结果；这验证的是该重启条件下的教学状态变化，并未测量真实网络、银行结算或生产恢复服务。"
+        ]
+      },
+      {
+        "heading": "幂等依赖持久编号与内容一致",
+        "paragraphs": [
+          "模拟支付方记录操作编号、类型、订单和金额，在自己的事务内查询编号是否存在。同一编号且内容一致，就返回原结果而不新增账本行；同一编号改金额或订单则拒绝。持久化很关键：进程重启即丢失的内存集合，无法提供同样保护。订单编号识别业务对象，付款操作编号识别一次动作，两者不能混用。",
+          "真实接口有各自的编号作用域、保留期、参数校验和错误重试规则。Stripe当前文档甚至区分API v1与v2的处理方式，因此本地模拟器并未复刻其中任何一种合同。每次重试都生成新编号，恰好会绕过去重。幂等也不等于身份认证，更不能把两个独立数据库变成一个共同事务。"
+        ]
+      },
+      {
+        "heading": "退款权限必须由助手之外的规则决定",
+        "paragraphs": [
+          "示例要求可信操作员对具体动作确认，并设累计退款授权上限500分。即使已确认，申请退600分仍会在写支付方前被拒绝；r1申请300分则成功。同一r1、同一内容的重试先识别为旧操作，不把它再次扣额度。已付2000减已退300，净额为1700分；授权额度仅余200分，新的201分申请会被拒绝。",
+          "这是单操作员顺序处理模型。额度检查与外部提交之间没有并发授权协议；若两个新申请同时读取相同余额，就可能都获准。生产设计需要原子额度预留或等效的串行权威、支付方幂等支持，以及结果未知时的预留恢复。身份、对象权限和确认应绑定执行者、订单、金额与编号，检索文档或模型文字不能扩大权限。 代码只接受布尔值True，不能把非空字符串或数字的真值当作确认；这项输入检查仍不是身份认证。"
+        ]
+      },
+      {
+        "heading": "对账需要持续证据，而不是一句保证",
+        "paragraphs": [
+          "实际对账要比较业务记录与支付方证据中的操作编号、订单、币种、金额和状态，再调查差异。本例只提供简单的已付与已退总额。真实退款可能待处理或失败，支付方接收申请也不等于银行已经入账。经过认证的回调、主动查询、结算记录与明确补偿规则各有作用；回退程序版本不会抹掉外部付款。",
+          "Stripe的日期文章介绍了其特定代理集成对敏感写操作的确认机制，说明AI购物界面仍需要外部控制，并不证明所有代理安全，也不替本例背书。审计只保留必要且脱敏的事实，凭据须隔离，并区分提出、批准、尝试与确认动作。可运行入口为examples/shopping-case/shop.py，预期输出与八项维护测试说明本地行为和失败边界，不代表生产安全验证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "支付、退款与账单核对",
+      "nodes": [
+        {
+          "label": "各自提交",
+          "detail": "订单库与模拟支付账本"
+        },
+        {
+          "label": "结果未知",
+          "detail": "p1已落账，响应却丢失"
+        },
+        {
+          "label": "查询与重试",
+          "detail": "先核对，再用同一p1"
+        },
+        {
+          "label": "退款授权",
+          "detail": "拒600分；确认r1退300分"
+        },
+        {
+          "label": "核对金额",
+          "detail": "2000－300＝1700分"
+        }
+      ],
+      "caption": "本地模拟器对重复操作编号只保留一笔付款与一笔退款。退款权限属于顺序示例，未实现并发额度协议。",
+      "alt": "本地模拟器对重复操作编号只保留一笔付款与一笔退款。退款权限属于顺序示例，未实现并发额度协议。"
+    },
+    "walkthrough": [
+      {
+        "title": "记录动作",
+        "text": "为o1预留商品，发送2000分付款p1。"
+      },
+      {
+        "title": "消除未知",
+        "text": "响应丢失后，查询支付方已提交记录。"
+      },
+      {
+        "title": "授权并去重",
+        "text": "拒绝600分，确认r1退300分；重试不重复退。"
+      },
+      {
+        "title": "比较证据",
+        "text": "核对净额1700分，调查不一致记录。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "超时就表示没有付款。",
+        "correction": "支付方可能先提交，响应随后丢失。"
+      },
+      {
+        "claim": "助手说确认，就有退款权限。",
+        "correction": "外部可信规则必须绑定身份、对象、金额和操作。"
+      }
+    ],
+    "industry": {
+      "title": "购物跨越各自提交的记录",
+      "body": "订单状态、支付方接收与银行结算，需要不同证据和恢复路径。"
+    },
+    "ai": {
+      "title": "可以提出动作，不能创造权限",
+      "body": "模型输出和检索内容不能修改额度、身份或凭据。"
+    },
+    "takeaways": [
+      "持久保存操作编号，拒绝同编号改内容。",
+      "用权威记录核对结果未知的操作。",
+      "区分退款权限、付款效果与结算证据。"
+    ],
+    "glossary": [
+      {
+        "term": "幂等编号",
+        "definition": "支付方按具体接口规则识别重复操作的编号。"
+      },
+      {
+        "term": "对账",
+        "definition": "比较权威记录并调查差异。"
+      },
+      {
+        "term": "补偿",
+        "definition": "为处理既有影响而执行新的获授权动作，不是抹掉历史。"
+      },
+      {
+        "term": "最小货币单位",
+        "definition": "按整数记录的货币细分单位，本课中文为分。"
+      },
+      {
+        "term": "授权额度",
+        "definition": "可信规则允许某个执行者继续提交的剩余金额。"
+      }
+    ]
+  }
+}

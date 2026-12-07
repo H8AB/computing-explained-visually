@@ -1,0 +1,445 @@
+{
+  "review_id": "season-07-2026-12-07-73-76",
+  "reviewed_at": "2026-12-07",
+  "scope": "Lessons 73–76 only: 4 bilingual JSON files, 8 selected built-in GPT posters, prompts, metadata, revision history, primary sources and current-context notes.",
+  "method": "Read contract/canonical mapping and original plan; read all message/shop code, README, expected output and maintenance tests before drawing. Actually ran message 5 tests and updated shopping 8 tests; actual demo stdout matched archived expected output. Inspected every final PNG separately via view_image, maximum 2 per call.",
+  "actual_example_checks": {
+    "message_case_tests": 5,
+    "shopping_case_tests": 8,
+    "all_passed": true,
+    "stdout_matches_expected": true,
+    "network_calls": false,
+    "real_money": false
+  },
+  "lessons": [
+    {
+      "lesson_id": "73",
+      "lesson_type": "case-study",
+      "case_id": "messages",
+      "unit_id": "T06-L2",
+      "related_unit_ids": [
+        "T06-L2",
+        "T10-L2",
+        "T07-L2"
+      ],
+      "prerequisites": [
+        "18",
+        "20",
+        "46"
+      ],
+      "original_title_zh": "一个请求经历了什么",
+      "original_title_en": "What a request goes through",
+      "display_title_zh": "消息发送、送达与已读状态",
+      "display_title_en": "Message sending, delivery and read receipts",
+      "curriculum_trace": "Applied case spanning the stated existing canonical units; does not add to or replace the72 original units.",
+      "language_review": "Read both language editions across title, subtitle, scenario, all10mainparagraphs, diagrams, walkthrough, misconceptions, industry/AI supplements, takeaways, glossary and source-support strings. English spacing scan reviewed; alphanumeric candidates are intentional IDs m1/o1/o2/p1 and SQL/code identifiers.",
+      "depth": {
+        "en_main_words": 676,
+        "zh_main_han_characters": 1171,
+        "sections_per_language": 5,
+        "paragraphs_per_section": 2,
+        "mechanisms": [
+          "Application acceptance is separate from transport completion, receiver commit and read event.",
+          "Stable sender operation m1 versus server sequence 1; receiver deduplication key scope.",
+          "Sender-visible stored can coexist with one committed receiver copy after acknowledgement loss.",
+          "Receipt policy, per-scope ordering and endpoint AI permissions remain independent."
+        ]
+      },
+      "worked_trace": "alice/m1/bob accepted as sequence 1 → stored; attempt 1 commits recipient copy 1, acknowledgement lost, server still stored; attempt 2 uses the same key, no new row, acknowledgement makes delivered; Bob event makes read.",
+      "assumptions_and_limits": [
+        "Trusted preset sender and recipient identities; no authentication implementation.",
+        "One process, two SQLite files, simulated delivery and acknowledgement.",
+        "The receiver deduplication database survives retries; no arbitrary retention or failure guarantee.",
+        "No global ordering, real network, encryption, consensus or proof of human understanding."
+      ],
+      "tradeoffs": [
+        "A visible state can lag actual committed effects; truthful uncertainty avoids misleading failure reports.",
+        "Read receipts aid coordination but reveal behavior and remain optional under product policy.",
+        "An AI draft or decrypted screen is not itself permission to send or read."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://support.signal.org/hc/en-us/articles/360007320751-How-do-I-know-if-my-message-was-delivered-or-read",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://support.signal.org/hc/en-us/articles/360007059812-Read-Receipts",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://www.sqlite.org/lang_transaction.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://signal.org/blog/protecting-your-privacy/",
+          "checked": "2026-12-07",
+          "published_at": "2026-11-20",
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        }
+      ],
+      "current_context_ids": [
+        "s7-endpoint-ai-access"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/73.png",
+          "sha256": "e786d3860bc240cfe86085906418b4c9a91c3ea207a2ab125921525a5ca56088",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/73-en.txt",
+          "correction_prompt_paths": [],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Retained original after direct view: title, m1/sequence 1, all four stages, failed reverse acknowledgement, two forward attempts, 2 attempts/1 copy and endpoint AI decision are correct."
+        },
+        "zh": {
+          "path": "visual-assets/zh/73.png",
+          "sha256": "ea0e1fe13d2080fda94905bb547935897c31fd965aac84e87773a02c4277f7f6",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/73-zh.txt",
+          "correction_prompt_paths": [],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Retained original after direct view: states and arrows align; recipient 1 copy while server stored is explicit; read is separate; AI access gate and model limits remain visible."
+        }
+      },
+      "limits": "AI-assisted content and visual checks, not independent expert review, user study, production benchmark or proof for arbitrary schedules. No repo/site changes or publishing in this delegated asset task."
+    },
+    {
+      "lesson_id": "74",
+      "lesson_type": "case-study",
+      "case_id": "messages",
+      "unit_id": "T06-L4",
+      "related_unit_ids": [
+        "T06-L4",
+        "T06-L3",
+        "T07-L2"
+      ],
+      "prerequisites": [
+        "20",
+        "22",
+        "55"
+      ],
+      "original_title_zh": "多台机器怎样协作",
+      "original_title_en": "How multiple machines cooperate",
+      "display_title_zh": "消息事务、重试与去重",
+      "display_title_en": "Message transactions, retries and deduplication",
+      "curriculum_trace": "Applied case spanning the stated existing canonical units; does not add to or replace the72 original units.",
+      "language_review": "Read both language editions across title, subtitle, scenario, all10mainparagraphs, diagrams, walkthrough, misconceptions, industry/AI supplements, takeaways, glossary and source-support strings. English spacing scan reviewed; alphanumeric candidates are intentional IDs m1/o1/o2/p1 and SQL/code identifiers.",
+      "depth": {
+        "en_main_words": 699,
+        "zh_main_han_characters": 1141,
+        "sections_per_language": 5,
+        "paragraphs_per_section": 2,
+        "mechanisms": [
+          "Atomic local messages+outbox insertion closes saved-but-forgotten intent gap.",
+          "UNIQUE(sender,op) plus unchanged payload check; client m1 known before server response.",
+          "Independent recipient primary key(sender,op,recipient) deduplicates the selected inbox effect.",
+          "Receiver commit and server delivered update are independent; outbox is not consensus or a cross-store transaction."
+        ]
+      },
+      "worked_trace": "one local transaction inserts sequence-1 message and delivered=0 outbox; duplicate submission returns 1; receiver commits one row; first acknowledgement lost; repeated m1 adds no row; returned acknowledgement permits delivered=1.",
+      "assumptions_and_limits": [
+        "Server rejects changed recipient/body for an existing sender/op key.",
+        "Recipient accepts trusted server dispatch; exposed receiver would additionally need payload-conflict validation and authentication.",
+        "One-process local files; no arbitrary crash, corruption, partitions or replication schedule is proven.",
+        "Retention, backoff and queue caps are design requirements, not implemented production controls."
+      ],
+      "tradeoffs": [
+        "Outbox storage and asynchronous delivery improve recoverability but add lag and operational load.",
+        "Key expiry must be coordinated with retry window; a fresh AI conversation must not create new authorization.",
+        "Successful commit and failed-insert rollback are alternative outcomes, never a commit-then-rollback sequence."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://www.sqlite.org/lang_transaction.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://docs.stripe.com/api/idempotent_requests",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://docs.stripe.com/agentic-commerce",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        }
+      ],
+      "current_context_ids": [
+        "s7-agentic-transactions"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/74.png",
+          "sha256": "6a4f2f043a0cf812adb9cc468c64d369e231febee2ab81f2d3e2df3820b6b334",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/74-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/74-en-correction.txt",
+            "visual-assets/prompts/74-en-correction-2.txt"
+          ],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Two precise edits: clarified dispatch and retention language; removed misleading red rollback→COMMIT arrow, labeling failed insert as Alternative. Final direct view verifies both table rows, keys, ack directions, 0→1, two attempts one row, approval and AI mechanism."
+        },
+        "zh": {
+          "path": "visual-assets/zh/74.png",
+          "sha256": "7eb43e8586877c7832d18f1d55432e4bd161c81973f8a797390ff60377aaf02c",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/74-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/74-zh-correction.txt",
+            "visual-assets/prompts/74-zh-correction-2.txt"
+          ],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Two precise edits: added AI helper to existing m1 authorization path; deleted commit→rollback arrow and marked separate failure path. Final direct view verifies local-only transaction boundary, independent receiver, values and arrows."
+        }
+      },
+      "limits": "AI-assisted content and visual checks, not independent expert review, user study, production benchmark or proof for arbitrary schedules. No repo/site changes or publishing in this delegated asset task."
+    },
+    {
+      "lesson_id": "75",
+      "lesson_type": "case-study",
+      "case_id": "messages",
+      "unit_id": "T08-L4",
+      "related_unit_ids": [
+        "T08-L4",
+        "T10-L2",
+        "T06-L5"
+      ],
+      "prerequisites": [
+        "46",
+        "56",
+        "65"
+      ],
+      "original_title_zh": "可靠性与成本如何一起设计",
+      "original_title_en": "Designing reliability and cost together",
+      "display_title_zh": "消息服务的可靠性与隐私",
+      "display_title_en": "Message service reliability and privacy",
+      "curriculum_trace": "Applied case spanning the stated existing canonical units; does not add to or replace the72 original units.",
+      "language_review": "Read both language editions across title, subtitle, scenario, all10mainparagraphs, diagrams, walkthrough, misconceptions, industry/AI supplements, takeaways, glossary and source-support strings. English spacing scan reviewed; alphanumeric candidates are intentional IDs m1/o1/o2/p1 and SQL/code identifiers.",
+      "depth": {
+        "en_main_words": 687,
+        "zh_main_han_characters": 1168,
+        "sections_per_language": 5,
+        "paragraphs_per_section": 2,
+        "mechanisms": [
+          "Example acceptance SLI counts eligible logical operations once and requires durable response within two seconds.",
+          "Synthetic 9992/10000=99.92%;99.9% target permits10 bad,8used,2remaining for fixed denominator.",
+          "Acceptance, delivery, read and human response are different boundaries; rolling-window budget changes.",
+          "Diagnostics and queue signals should avoid sensitive logs; encrypted transport and post-decryption AI access are separate."
+        ]
+      },
+      "worked_trace": "fixed synthetic window: eligible 10000, bad8, good9992; good ratio99.92%; allowed bad10000×0.001=10; remaining10−8=2; request→server commit→acceptance reply returns to Alice, while delivery to Bob lies outside SLI.",
+      "assumptions_and_limits": [
+        "Two-second threshold and population rules are a hypothetical specified SLI, not code timing.",
+        "10000 requests were not generated or monitored; arithmetic is independent of the one-message trace.",
+        "Read/AI permissions and any assistant external processing need separate control; toy implements no crypto or authentication.",
+        "Signal November 20 source is a provider report with incomplete platform-limited measures; RFC9846 published month precision is July 2026."
+      ],
+      "tradeoffs": [
+        "Better instrumentation helps recovery but copying bodies/keys into logs creates privacy risk.",
+        "More workers or replicas can increase receiver load, cost or data-location complexity.",
+        "Error budget supports an agreed release/recovery policy, not prediction or permission to lose particular messages."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://sre.google/workbook/implementing-slos/",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://sre.google/workbook/error-budget-policy/",
+          "checked": "2026-12-07",
+          "published_at": "2018-02-19",
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9846.html",
+          "checked": "2026-12-07",
+          "published_at": "2026-07",
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://signal.org/blog/protecting-your-privacy/",
+          "checked": "2026-12-07",
+          "published_at": "2026-11-20",
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        }
+      ],
+      "current_context_ids": [
+        "s7-endpoint-ai-access"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/75.png",
+          "sha256": "bf9168cc5454de8ea44b619aecb94b2ff091bc730c0da26bf345d206a894434d",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/75-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/75-en-correction.txt"
+          ],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Corrected only upper sequence: acceptance reply now points server→Alice and delivery server→Bob is explicitly outside SLI; bracket covers Alice/server only. Final direct view checks all arithmetic, exactly10 budget segments(8orange+2teal), diagnostics and AI gates."
+        },
+        "zh": {
+          "path": "visual-assets/zh/75.png",
+          "sha256": "dc7faf616deef1b0289dbbbebb09b5a4cc769af98c3536cb98c53d02a027cd63",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/75-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/75-zh-correction.txt"
+          ],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Corrected upper diagram to explicit valid submission→server and durable acceptance reply←Alice; Bob delivery is outside bracket. Final direct view verifies all equations,10segments8+2, privacy access/send separation and synthetic labels."
+        }
+      },
+      "limits": "AI-assisted content and visual checks, not independent expert review, user study, production benchmark or proof for arbitrary schedules. No repo/site changes or publishing in this delegated asset task."
+    },
+    {
+      "lesson_id": "76",
+      "lesson_type": "case-study",
+      "case_id": "shopping",
+      "unit_id": "T07-L2",
+      "related_unit_ids": [
+        "T07-L2",
+        "T06-L4",
+        "T01-L2"
+      ],
+      "prerequisites": [
+        "20",
+        "37",
+        "55"
+      ],
+      "original_title_zh": "为什么查得快，还不能记错账",
+      "original_title_en": "Fast queries must still keep accurate accounts",
+      "display_title_zh": "购物订单与库存事务",
+      "display_title_en": "Shopping orders and inventory transactions",
+      "curriculum_trace": "Applied case spanning the stated existing canonical units; does not add to or replace the72 original units.",
+      "language_review": "Read both language editions across title, subtitle, scenario, all10mainparagraphs, diagrams, walkthrough, misconceptions, industry/AI supplements, takeaways, glossary and source-support strings. English spacing scan reviewed; alphanumeric candidates are intentional IDs m1/o1/o2/p1 and SQL/code identifiers.",
+      "depth": {
+        "en_main_words": 728,
+        "zh_main_han_characters": 1113,
+        "sections_per_language": 5,
+        "paragraphs_per_section": 2,
+        "mechanisms": [
+          "Inventory invariant qty>=0 plus order-existence and same-order replay requirements.",
+          "BEGIN IMMEDIATE and conditional UPDATE bind availability guard to decrement; order insert shares transaction.",
+          "Separate provider payment commit can precede lost response; local order remains reserved until reconciliation.",
+          "Stable p1 payload replay and provider-record query resolve this example; no automatic release, new charge or global transaction."
+        ]
+      },
+      "worked_trace": "initial stock1,fictional price2000 minor units; o1 conditional update changes1row,order insert commits stock0; o2changes0rows and is rejected; p1 provider commits2000,response lost; query returns paid2000/refunded0,shop becomes paid;samep1 replay leaves1payment. Separate insert-fault case: successful decrement then INSERT fault rolls back to stock1/noorder.",
+      "assumptions_and_limits": [
+        "Chinese20.00yuan=2000fen and EnglishUSD20.00=2000UScents are independent fictional localization, no exchange rate or price claim.",
+        "Shop and provider are separate persistent local SQLite simulators with trusted identities; no funds or network.",
+        "Provider additionally rejects a second payment for an already-paid order; do not assume every real provider does.",
+        "No reservation expiry, shipping, tax, disputes, real authentication or distributed atomicity.",
+        "Latest code confirmation guard requires native Boolean True;8shopping maintenance tests passed, not an authentication proof."
+      ],
+      "tradeoffs": [
+        "Atomic local mutation prevents the demonstrated oversell but does not synchronize an external provider commit.",
+        "Holding inventory during uncertain payment preserves this trace; production needs explicit timeout/recovery/compensation policy.",
+        "AI order proposals require independent spending authority, stock guards and stable operation keys."
+      ],
+      "sources_verified": [
+        {
+          "url": "https://www.sqlite.org/lang_transaction.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://www.sqlite.org/isolation.html",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://docs.stripe.com/error-low-level",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://docs.stripe.com/agentic-commerce",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        },
+        {
+          "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent",
+          "checked": "2026-12-07",
+          "published_at": null,
+          "method": "Opened and read primary web source; scope reflected in bilingual supports."
+        }
+      ],
+      "current_context_ids": [
+        "s7-agentic-transactions"
+      ],
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/76.png",
+          "sha256": "9598daee0c0abc290c152177cedf1ed489e56881ffda1d2d59b069ad7da13026",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/76-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/76-en-correction.txt"
+          ],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Corrected invented bottom rollback case to startstock1→decrementsucceeds/INSERTfails→ROLLBACKstock1/noorder. Aligned orders table toid/price/state and provider selected fields toop/order_id/amount. Final direct view checks SQL, stock1→0, o2rejection0, p1unknown→query→paid, onepayment and2000cents."
+        },
+        "zh": {
+          "path": "visual-assets/zh/76.png",
+          "sha256": "e434083123fa8ed4fb8edc2546c48156cb1d5cb25ae2c78a9542dba900b88ba1",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "prompt_path": "visual-assets/prompts/76-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/76-zh-correction.txt"
+          ],
+          "actual_review": "Directly viewed final selected PNG using view_image, at most two images per call; checked title, language, labels, values, arithmetic, causal arrows, boundaries and evidence limits.",
+          "notes": "Corrected failure heading to订单插入故障, excluding concurrency rejection fromstock1rollback case. Final direct view verifies SQL, both separate failure cases,20元/2000分, independent ledgers and no-release warning."
+        }
+      },
+      "limits": "AI-assisted content and visual checks, not independent expert review, user study, production benchmark or proof for arbitrary schedules. No repo/site changes or publishing in this delegated asset task."
+    }
+  ]
+}

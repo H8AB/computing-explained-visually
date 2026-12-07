@@ -1,0 +1,312 @@
+{
+  "id": "76",
+  "unit_id": "T07-L2",
+  "related_unit_ids": [
+    "T07-L2",
+    "T06-L4",
+    "T01-L2"
+  ],
+  "case_id": "shopping",
+  "slug": "shopping-stock-transactions",
+  "track": "T07",
+  "level": "L2",
+  "lesson_type": "case-study",
+  "prerequisites": [
+    "20",
+    "37",
+    "55"
+  ],
+  "original_title_zh": "为什么查得快，还不能记错账",
+  "original_title_en": "Fast queries, correct records",
+  "current_context_ids": [
+    "s7-agentic-transactions"
+  ],
+  "season": 7,
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "poster_revision": "0.7.0",
+  "en": {
+    "title": "Shopping orders and inventory transactions",
+    "dek": "Reserve the last item atomically, then handle payment uncertainty across a separate ledger.",
+    "scenario": "A fictional shop has one item at USD 20.00. Two orders compete for it. The successful order’s payment commits, but the response disappears before the shop learns the result.",
+    "sections": [
+      {
+        "heading": "1. State the quantities and the invariant",
+        "paragraphs": [
+          "The teaching shop starts with stock quantity 1. Its price is the integer 2000 US cents, equal to USD 20.00. Integer minor units keep this chosen currency’s arithmetic explicit; they do not remove the need for currency codes, rounding rules or authorization. The Chinese edition independently localizes the fictional price to 20 yuan. Neither amount is a market quote, and the two editions do not assert an exchange rate.",
+          "The inventory invariant is qty ≥ 0. But a nonnegative counter alone is insufficient: the order must also exist whenever the reservation commits, and retrying one order must not consume another unit. The orders table has an order-ID primary key. Before changing stock, reserve checks for an existing ID and rejects a changed price. Replaying o1 at the same price returns the existing operation’s outcome rather than making another reservation."
+        ]
+      },
+      {
+        "heading": "2. Put the check and decrement in one transaction",
+        "paragraphs": [
+          "A read-then-write sequence can fail: two callers both read 1, both believe a purchase is possible, and both proceed. Instead, this SQLite example starts BEGIN IMMEDIATE and runs UPDATE stock SET qty=qty-1 WHERE id=1 AND qty>=1. The number of changed rows is the decision. One changed row permits the order insert; zero means out of stock. The conditional mutation combines the availability guard with the decrement.",
+          "Order o1 changes stock from 1 to 0 and inserts a reserved order in that same transaction. Order o2 then changes zero rows and is rejected; stock remains 0. If order insertion fails, the transaction rolls back the decrement, restoring stock 1 with no new order. The code’s thread test uses separate connections to race for the last unit and checks one success and one rejection. SQLite serializes writers; this does not establish correctness for a distributed stock service."
+        ]
+      },
+      {
+        "heading": "3. Payment introduces another commit boundary",
+        "paragraphs": [
+          "The simulated provider has a different SQLite ledger. Payment p1 for order o1 and amount 2000 commits there, then a deliberately lost response raises a timeout. The shop still has state reserved. It knows the request became uncertain, not that payment failed. Releasing the item at this point could allow another sale even though the first buyer has already paid. Starting a fresh payment with another ID can be dangerous in a real integration.",
+          "The demonstration queries the provider’s persisted totals for o1: paid 2000, refunded 0. This resolves this example’s uncertainty and lets the shop mark the order paid. Replaying p1 with identical kind, order and amount adds no ledger row. The local simulator also rejects a second payment for an already-paid order, an extra rule that must not be assumed for every provider. A real protocol must authenticate provider results, preserve operation-to-order linkage and handle pending or inconsistent results."
+        ]
+      },
+      {
+        "heading": "4. Local guarantees do not create a global transaction",
+        "paragraphs": [
+          "The inventory update and order insert share one local transaction; provider payment and shop reconciliation do not. A crash can occur between those commits. Recovery therefore reads durable facts and repairs the shop state, instead of pretending all systems changed at one instant. This is the difference between atomic local state and a cross-system workflow. A UI can say “checking payment” while the outcome is unresolved; a timeout message should not falsely declare a refund or cancellation.",
+          "Production reservations often need expiry, cancellation and compensation rules. An expiry worker must coordinate with payment state so a late confirmed payment is not silently paired with released inventory. This example implements no expiry, shipping, tax or dispute handling and never automatically releases stock after an ambiguous timeout. Its primary-key lookup supports replay by order ID, while constraints and transactions enforce the business relationship; a faster index cannot replace that logic."
+        ]
+      },
+      {
+        "heading": "5. Agents need authority as well as reliable execution",
+        "paragraphs": [
+          "An AI shopping assistant may propose a product or construct a checkout request. The application still needs trusted identity, approved order details, a spending limit and a stable operation ID before any money-moving action. Model text cannot waive stock checks or mint new payment authority. Stripe’s current agentic-commerce documentation describes agent purchase flows and scoped payment credentials; availability and integration requirements vary. These are current product documents, not proof that an agent purchase is safe by default.",
+          "The complete example is examples/shopping-case/shop.py. It uses only local SQLite ledgers and moves no money. Eight maintenance tests cover sequential and concurrent last-item contention, insertion rollback, payment uncertainty across restart, refund authorization boundaries, invalid amounts and synthetic cost arithmetic. This lesson focuses on reservation and payment recovery; the following case article develops refunds and reconciliation. The actual stdout is archived, and sources were checked on December 7, 2026."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "One local transaction, then a separate payment",
+      "nodes": [
+        {
+          "label": "Initial",
+          "detail": "stock 1; fictional USD 20.00 = 2000 cents."
+        },
+        {
+          "label": "Reserve o1",
+          "detail": "Conditional decrement plus order insert commit together: stock 0."
+        },
+        {
+          "label": "Reject o2",
+          "detail": "No row passes qty>=1; stock stays 0."
+        },
+        {
+          "label": "Payment p1",
+          "detail": "Provider committed; reply lost; query and reuse p1 before deciding."
+        }
+      ],
+      "caption": "Do not release inventory merely because a payment response timed out.",
+      "alt": "An atomic stock/order boundary is separate from a provider ledger; an ambiguous payment is resolved by query and same-operation replay."
+    },
+    "walkthrough": [
+      {
+        "title": "Reserve once",
+        "text": "o1 at 2000 cents consumes the last item in one local transaction."
+      },
+      {
+        "title": "Reject the competing order",
+        "text": "o2 is out of stock; an insert failure would instead roll back the decrement."
+      },
+      {
+        "title": "Resolve p1",
+        "text": "Provider reports paid 2000/refunded 0; same-key replay keeps one payment and shop state becomes paid."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Read stock 1, then decrement later, is enough.",
+        "correction": "The availability condition and mutation must be protected together with the order insert."
+      },
+      {
+        "claim": "Payment timeout means cancel and free the item.",
+        "correction": "A payment may already be committed; establish the outcome and apply a defined recovery policy."
+      }
+    ],
+    "industry": {
+      "title": "Reservations for scarce resources",
+      "body": "Flash sales, appointment slots and limited seats all combine a scarce-resource invariant with a durable reservation. Their cancellation rules are part of the design, not an optional UI detail."
+    },
+    "ai": {
+      "title": "Guarding AI purchases",
+      "body": "An agent proposal enters the same stock guard and authorized payment workflow as any other client. Same-operation retries preserve identity and payload instead of inventing a fresh charge."
+    },
+    "takeaways": [
+      "Use a conditional write and one local transaction for stock plus order.",
+      "Keep provider and shop commit boundaries visible.",
+      "Resolve ambiguous payment outcomes before releasing stock or starting a new charge."
+    ],
+    "glossary": [
+      {
+        "term": "Conditional update",
+        "definition": "A database mutation applied only when its stated condition still holds."
+      },
+      {
+        "term": "Reservation",
+        "definition": "A durable claim on a limited item under defined business rules."
+      },
+      {
+        "term": "Reconciliation",
+        "definition": "Comparing durable records across systems to establish or repair an outcome."
+      },
+      {
+        "term": "Minor unit",
+        "definition": "A currency’s chosen smallest accounting unit, cents here."
+      }
+    ]
+  },
+  "zh": {
+    "title": "购物订单与库存事务",
+    "dek": "原子地预留最后一件商品，再处理独立支付账本带来的结果未知。",
+    "scenario": "虚构商店只剩1件商品，价格20.00元。两个订单竞争这件商品；成功订单的支付已经提交，响应却在商店获知结果前丢失。",
+    "sections": [
+      {
+        "heading": "1. 先说明数量与不变量",
+        "paragraphs": [
+          "教学商店初始库存1件，价格用整数2000分表示，100分=1元，即20.00元。整数最小单位让指定货币的算术更明确，但仍需货币代码、舍入规则和权限。英文版另以2000美分、20.00美元作本地化虚构价格；两种版本既不提供市场报价，也不表达汇率换算。",
+          "库存不变量是 qty≥0，但只有非负计数还不够：预留一旦提交，对应订单也必须存在；同一订单重试不能再消耗一件。orders 表用订单编号作主键。reserve 先检查旧编号，价格改变则拒绝；以相同价格重放 o1 返回已有操作结果，不再建立第二次预留。"
+        ]
+      },
+      {
+        "heading": "2. 检查与扣减，放在同一个事务里",
+        "paragraphs": [
+          "先读后写可能失效：两个调用者都读到1，都判断可以买，随后各自继续。本例先执行 BEGIN IMMEDIATE，再运行 UPDATE stock SET qty=qty-1 WHERE id=1 AND qty>=1。是否成功由实际修改行数决定：修改1行才允许插入订单，修改0行就是缺货。条件更新把“此刻仍有库存”的守卫与扣减合成一个受保护步骤。",
+          "o1 把库存从1改成0，并在同一个事务插入 reserved（已预留）订单。随后 o2 修改0行而被拒绝，库存仍为0。若订单插入失败，事务应把扣减一起回滚，恢复库存1且没有新订单。代码还用两个线程、独立连接竞争最后一件，检查一方成功、一方缺货。SQLite 使写事务依次进行，这不等于证明分布式库存服务正确。"
+        ]
+      },
+      {
+        "heading": "3. 支付引入另一条提交边界",
+        "paragraphs": [
+          "模拟支付方使用另一份 SQLite 账本。o1 的支付 p1、金额2000分，先在支付方提交；随后故意丢失响应并抛出超时。商店状态仍为已预留。它知道结果不确定，却不知道支付失败。此时释放库存，可能让别人买走已经付款的商品；在真实集成中，换新编号再发起支付也可能造成重复收费。",
+          "本例查询支付方持久记录，得到 o1 已付2000分、已退0分，才解决这次不确定性，并把商店订单标为已付款。以相同类型、订单和金额重放 p1，不会新增账本行。模拟器还额外拒绝已经付款订单的第二笔支付，但不能假设每家支付方都有这条规则。真实协议需要验证支付结果来源，保持操作与订单的关联，并处理仍在等待或记录矛盾的情况。"
+        ]
+      },
+      {
+        "heading": "4. 本地保证，不会自动变成全局事务",
+        "paragraphs": [
+          "库存扣减和订单插入属于一个本地事务；支付方付款与商店核对则不属于同一个事务，两个提交之间仍可能崩溃。因此恢复要读取持久事实、修复商店状态，不能假装全部系统在同一瞬间改变。这就是本地原子状态与跨系统流程的区别。结果未定时，界面可以明确显示“核对支付中”，不能把超时误报成已经退款或取消。",
+          "生产预留往往需要过期、取消与补偿政策。过期任务必须与支付状态协调，否则迟到的支付确认可能遇到已经释放的库存。本例没有预留过期、发货、税费或争议处理，也不会因支付超时自动释放库存。按订单编号查找的主键支持重放查询，约束和事务才保护业务关系；索引更快不能替代这些逻辑。"
+        ]
+      },
+      {
+        "heading": "5. 代理既需要可靠执行，也需要权限",
+        "paragraphs": [
+          "AI 购物助手可以建议商品或组织结账请求，但应用仍须在资金动作之前落实可信身份、获准订单内容、额度和稳定操作编号。模型文字不能绕过库存守卫，也不能自行创造支付授权。当前 Stripe 代理商务文档介绍代理购买流程和限定范围的支付凭证，但可用地区、阶段和集成要求各异；产品文档不能证明代理购买默认安全。",
+          "完整示例位于 examples/shopping-case/shop.py，只使用本地 SQLite 账本，不移动资金。8项维护测试覆盖顺序及并发争最后一件、订单插入回滚、重启后的支付结果未知、退款授权边界、无效金额，以及虚构成本算术。本课集中讨论预留与支付恢复，下一篇再展开退款和账本核对。实际输出已经归档，资料于2026年12月7日核对。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "一个库存事务，另一个支付提交",
+      "nodes": [
+        {
+          "label": "初态",
+          "detail": "库存1；虚构价格20.00元=2000分。"
+        },
+        {
+          "label": "预留o1",
+          "detail": "条件扣减与订单插入共同提交，库存0。"
+        },
+        {
+          "label": "拒绝o2",
+          "detail": "qty>=1条件不满足，库存仍为0。"
+        },
+        {
+          "label": "支付p1",
+          "detail": "支付方已提交、响应丢失；查询并沿用p1核对。"
+        }
+      ],
+      "caption": "不要仅因支付响应超时，就释放库存。",
+      "alt": "库存与订单同属一个原子框；独立支付账本在框外，结果未知时查询并沿用同一操作恢复。"
+    },
+    "walkthrough": [
+      {
+        "title": "只预留一次",
+        "text": "o1以2000分价格，在一个本地事务消耗最后一件。"
+      },
+      {
+        "title": "拒绝竞争订单",
+        "text": "o2缺货；若订单插入失败，则应回滚先前扣减。"
+      },
+      {
+        "title": "核对p1",
+        "text": "支付方已付2000分、已退0分；同键重试仍一笔付款，商店订单改为已付款。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "读到库存1，稍后再扣就够了。",
+        "correction": "可用条件与修改必须和订单插入共同受保护。"
+      },
+      {
+        "claim": "支付超时，就取消并释放商品。",
+        "correction": "付款可能已经提交；应查明结果并执行明确的恢复政策。"
+      }
+    ],
+    "industry": {
+      "title": "稀缺资源的预留",
+      "body": "限量商品、预约名额和座位，都需要稀缺资源不变量与持久预留；取消规则也是设计的一部分，不只是界面细节。"
+    },
+    "ai": {
+      "title": "AI 购物的检查与授权",
+      "body": "代理候选请求要经过与普通客户端相同的库存守卫和获准支付流程。同一操作重试保留身份与内容，不临时另造一笔收费。"
+    },
+    "takeaways": [
+      "条件写入与本地事务共同保护库存和订单。",
+      "明确画出商店与支付方各自的提交边界。",
+      "支付结果未知时，先核对，再决定释放库存或发起新支付。"
+    ],
+    "glossary": [
+      {
+        "term": "条件更新",
+        "definition": "仅在指定条件此刻仍成立时执行的数据修改。"
+      },
+      {
+        "term": "预留",
+        "definition": "按明确业务规则，对有限资源建立持久占用。"
+      },
+      {
+        "term": "核对",
+        "definition": "比较不同系统的持久记录，查明或修复结果。"
+      },
+      {
+        "term": "最小单位",
+        "definition": "指定货币用于记账的最小单位，本例为分。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sqlite-transaction",
+      "title": "Transaction",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "supports": "Checks BEGIN IMMEDIATE and local commit/rollback boundaries.",
+      "supports_zh": "核对 BEGIN IMMEDIATE 以及本地提交和回滚边界。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "sqlite-isolation",
+      "title": "Isolation In SQLite",
+      "url": "https://www.sqlite.org/isolation.html",
+      "supports": "Checks writer serialization and isolation across connections; not a distributed-stock guarantee.",
+      "supports_zh": "核对写事务依次执行与连接之间的隔离，不据此宣称分布式库存正确。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "stripe-retries",
+      "title": "Advanced error handling",
+      "url": "https://docs.stripe.com/error-low-level",
+      "supports": "Checks ambiguous network outcomes, same-key retries and reconciliation; specific API rules and windows must not be generalized.",
+      "supports_zh": "核对网络故障导致的结果未知、同键重试与核对；不能推广特定API规则和窗口。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "stripe-agentic",
+      "title": "Agentic commerce",
+      "url": "https://docs.stripe.com/agentic-commerce",
+      "supports": "Current documentation connecting agent commerce to ordinary payment controls; no product integration or live charge is run.",
+      "supports_zh": "以当前文档连接代理商务与支付控制；不运行产品集成或真实收费。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "stripe-scoped",
+      "title": "Shared payment tokens — Agents",
+      "url": "https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens.md?agent-seller=agent",
+      "supports": "Checks that agent payment credentials can be scoped; availability and setup remain product-specific.",
+      "supports_zh": "核对代理支付凭证可限定范围；可用范围和配置仍取决于具体产品。",
+      "checked": "2026-12-07"
+    }
+  ]
+}

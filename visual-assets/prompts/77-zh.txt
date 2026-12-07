@@ -1,0 +1,8 @@
+Use case: scientific-educational
+Asset type: primary illustrated course poster, exactly 1024x1536 portrait. Original editorial infographic with friendly people, shopping/order objects, ledgers and clearly directed arrows. White background, navy headings, teal successful paths, amber unknown state, red rejected actions. Substantial integrated diagrams and concise labels, not a wall of prose or a collection of abstract boxes. Natural direct topic title, readable accurate typography. Contemporary AI assistant appears INSIDE the mechanism but cannot grant its own authority. No exercises, vendor logos, URLs or invented performance results.
+全部可见文字使用自然中文，保留必要操作编号。标题“支付、退款与账单核对”。副标题“超时，只说明没有及时拿到结果。”以连续图形讲清：
+1. 顶部购物助手与买家提出订单o1。明确“整数分；100分＝1元”“虚构教学价格，不移动真实资金”。画“订单数据库”和“模拟支付方账本”两条泳道，用明显边界标“不同数据库，各自提交”。o1已预留，金额2000分。向支付方发送付款操作p1，支付方先落账“p1｜付款｜o1｜2000分”。返回箭头断开并标“响应丢失”。客户端和订单状态为黄色“结果未知”，不能标付款失败。随后查询支付方返回“已付2000分，已退0分”。用同一p1、同一内容重试，账本仍只有一笔付款，订单再核对为已付款。不要画成新编号盲目再付。
+2. 中部AI与可信授权闸门分开；“助手可提出申请，权限由外部规则决定”。明确“单操作员顺序示例”“累计退款授权上限：500分”。“申请退600分”经闸门变红“拒绝，未写支付方账本”。操作员对订单o1、300分、操作r1作具体确认，额度内放行；确认绑定身份、订单、金额、编号，同编号改内容要拒绝。模型文字不能改额度或获取凭据。
+3. 下部账本“r1｜退款｜o1｜300分”。“同一r1、同一内容重试”回指原行，标“不新增退款”。清楚算式“已付2000－已退300＝净额1700分”。订单记录与支付方操作、金额双向核对；差异进入人工调查，付款记录不等于银行结算完成。
+4. 末尾图形流程：核验支付方证据→中断后核对→最少且脱敏的审计信息→兼容恢复。强调“回退代码，不会撤销付款”。边界“本地持久化模拟器；未调用真实支付接口，未实现认证，不发生真实转账”。重要小字“退款额度检查与外部提交不是并发额度协议；生产环境还需原子额度预留与支付方幂等支持”。真实退款可能待处理或失败，不把操作确认画成银行已经到账。
+数字、编号、箭头必须严格准确。不要生成伪执行终端或代码块。
