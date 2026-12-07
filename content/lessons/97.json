@@ -1,0 +1,313 @@
+{
+  "id": "97",
+  "unit_id": "T06-L1",
+  "slug": "dns-resolution-cache",
+  "track": "T06",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T06-L1",
+    "T06-L2"
+  ],
+  "prerequisites": [
+    "17",
+    "18"
+  ],
+  "original_title_zh": "互联网的地址与规则",
+  "original_title_en": "Internet addresses and rules",
+  "season": 9,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-dns-policy"
+  ],
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "en": {
+    "title": "DNS resolution and caching",
+    "dek": "Follow the name lookup and the remaining lifetime of one cached answer.",
+    "scenario": "An AI client keeps reaching the previous service address after a DNS record changes. Is the resolver broken, or is it still following the cached record’s lifetime?",
+    "sections": [
+      {
+        "heading": "1. A name lookup returns a record, not a web response",
+        "paragraphs": [
+          "DNS associates names with typed records. An A record supplies an IPv4 address; other record types answer different questions. The client normally asks a recursive resolver to find an answer, while authoritative servers publish data for their zones. A recursive resolver can answer from its cache or query other servers. These roles are different: a root or top-level-domain referral can tell the resolver where to ask next without containing the requested final address.",
+          "Our synthetic lookup asks for the A record of api.example.com. The invented addresses 203.0.113.10 and 203.0.113.20 come from a documentation block; they are not claims about the real domain. DNS resolution is only an early dependency. An application still needs a reachable endpoint, a transport connection, service authentication and an application response. Receiving an address proves neither that a model server is healthy nor that the latest account or catalog data is available."
+        ]
+      },
+      {
+        "heading": "2. Trace a cold recursive lookup",
+        "paragraphs": [
+          "At synthetic time t=0, assume relevant answer and delegation caches are empty. The client asks the recursive resolver. The resolver obtains a root referral toward the .com servers, a .com referral toward the example.com authoritative servers, and finally the authoritative A answer 203.0.113.10 with TTL 60 seconds. The client does not need to perform these iterative steps itself. Real exchanges also need server addresses and may involve cached glue, aliases, retries or multiple records; our diagram isolates one positive A answer.",
+          "The resolver stores that answer with expiry time 60. TTL is a remaining cache lifetime associated with DNS data, not a command that will later push a replacement into every cache. Different resolvers can have learned the same record at different times. Delegation records have their own lifetimes. For the refresh in our example, assume the resolver still knows a usable authoritative-server location; delegation expiry and network timing are outside the synthetic clock model."
+        ]
+      },
+      {
+        "heading": "3. A record update does not evict a still-fresh cache",
+        "paragraphs": [
+          "At t=20, the authoritative source changes its A answer to 203.0.113.20, again with TTL 60 seconds. Nothing is pushed to the existing resolver cache. At t=30, the cached .10 record still has 60−30=30 seconds remaining, so the resolver returns 203.0.113.10 without querying the authoritative source. This is an expected consequence of the chosen TTL. A lower future TTL does not retroactively shorten a record already stored under an earlier lifetime.",
+          "At t=60 the old entry reaches expiry; this ordinary positive-cache model no longer uses it as fresh. The resolver refreshes from the authoritative source and obtains 203.0.113.20 with a new 60-second TTL, expiring at t=120. At t=61, it returns .20 from cache with 59 seconds remaining. The address transition thus occurs at the refresh, not necessarily at the source edit. All times are stipulated seconds, not observed DNS latency or a live lookup."
+        ]
+      },
+      {
+        "heading": "4. TTL changes a tradeoff, not every failure mode",
+        "paragraphs": [
+          "Longer lifetimes can reduce repeated lookups and dependence on authoritative availability, while extending how long an earlier answer can remain in use. Shorter lifetimes can make address changes visible sooner after expiry, but increase refresh traffic and do not guarantee immediate failover. Existing connections can continue using a previously selected address; DNS cache expiry alone does not force them to reconnect. Client, operating-system and resolver caches can add different layers to the path.",
+          "Negative answers also have caching rules, and some resolvers implement a distinct serve-stale policy when refresh fails. RFC 8767 describes using retained expired DNS data under stated resilience conditions; this is not the same as an ordinary fresh TTL hit and is not enabled by our example. A DNS change is also not an HTTP purge. DNS caches records used to locate services; an HTTP cache can retain representations at a URL, under separate keys, age calculations and access rules."
+        ]
+      },
+      {
+        "heading": "5. Apply the boundary to changing AI infrastructure",
+        "paragraphs": [
+          "A client calling an AI API may encounter endpoint rotation, regional routing or maintenance. DNS can participate in selecting an address, but it does not by itself choose the correct model version, establish user authorization or guarantee an in-flight action was not executed before a timeout. Retrying a money-moving tool call still needs an operation contract. Observability should distinguish name resolution, connection setup and application failure instead of calling every delay “the network”.",
+          "Cloudflare’s current TTL documentation, updated April 16, 2026 and checked December 7, 2026, explicitly connects lifetime to the lag of record changes. We use it as current provider guidance, not as a measured guarantee or a statement that every resolver implements identical policy. RFC 1034 supplies the delegation/cache foundation, RFC 8767 states the serve-stale exception, and RFC 5737 identifies documentation addresses. This is a complete clock-and-record trace for teaching, not an implementation of a DNS stack or a benchmark of any AI provider."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "DNS resolution and caching",
+      "nodes": [
+        {
+          "label": "t=0",
+          "detail": "Miss; referrals then A 203.0.113.10,TTL 60,expires 60."
+        },
+        {
+          "label": "t=20 /30",
+          "detail": "Source changes to.20; at 30 cached.10 still has 30 seconds."
+        },
+        {
+          "label": "t=60",
+          "detail": "Expired; refresh gets.20,TTL 60,expires 120."
+        },
+        {
+          "label": "t=61",
+          "detail": "Hit.20; remaining 59 seconds."
+        }
+      ],
+      "caption": "Source edits, cache expiry, connections and HTTP responses are separate events.",
+      "alt": "A client and recursive resolver follow root/top-level/authoritative referrals, then a four-stage cache clock shows the old and refreshed A answers."
+    },
+    "walkthrough": [
+      {
+        "title": "Resolve on a miss",
+        "text": "At 0, obtain referrals and authoritative.10; cache until 60."
+      },
+      {
+        "title": "Change the source",
+        "text": "At 20, authority changes to.20; the existing cache is not pushed an eviction."
+      },
+      {
+        "title": "Use then expire",
+        "text": "At 30, return.10 with 30 seconds; at 60 refresh.20 until 120."
+      },
+      {
+        "title": "Keep layers separate",
+        "text": "At 61,.20 has 59 seconds; connection reuse and HTTP cache rules do not follow automatically."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Changing DNS instantly updates every client.",
+        "correction": "Each cached record has a remaining lifetime; existing connections add another boundary."
+      },
+      {
+        "claim": "A DNS cache hit proves the latest web or model result.",
+        "correction": "DNS returns a typed record, not an application response or model-version guarantee."
+      }
+    ],
+    "industry": {
+      "title": "Changing an endpoint",
+      "body": "Service moves need a plan for existing caches and connections as well as the new authoritative record. Record-change time is not a universal cutover time."
+    },
+    "ai": {
+      "title": "Locate the inference service",
+      "body": "An AI client’s name lookup is separate from model selection, authentication and safe retry of tool effects. Diagnose each boundary with appropriate evidence."
+    },
+    "takeaways": [
+      "Separate recursive resolution, authoritative data and referrals.",
+      "Track remaining TTL from when an answer is cached.",
+      "Distinguish DNS records, existing connections and HTTP representations."
+    ],
+    "glossary": [
+      {
+        "term": "Recursive resolver",
+        "definition": "A service that obtains a DNS answer on behalf of its client."
+      },
+      {
+        "term": "Authoritative server",
+        "definition": "A server publishing DNS data for a zone."
+      },
+      {
+        "term": "TTL",
+        "definition": "The time-to-live field governing a DNS record’s cache lifetime."
+      },
+      {
+        "term": "Referral",
+        "definition": "A response directing a resolver toward another set of name servers."
+      }
+    ]
+  },
+  "zh": {
+    "title": "DNS解析与缓存",
+    "dek": "跟着一次名称查询，算清一条缓存答案还剩多少时间。",
+    "scenario": "AI客户端在DNS记录更新后仍访问旧服务地址，是解析器坏了，还是仍按缓存寿命工作？",
+    "sections": [
+      {
+        "heading": "1. 名称查询返回记录，不返回网页",
+        "paragraphs": [
+          "DNS把名称与有类型的记录关联起来。A记录提供IPv4地址，其他类型回答不同问题。客户端通常请递归解析器代为查找，权威服务器则发布所属区域的数据。递归解析器可从缓存回答，也可继续询问其他服务器。根或顶级域返回的转介，只告诉下一步去哪里问，不一定含有所求最终地址。",
+          "本例查询api.example.com的A记录，203.0.113.10和203.0.113.20均为文档地址段中的虚构答案，不描述真实域名。名称解析只是早期依赖；应用还要连接可达端点、核验服务身份并取得应用响应。拿到地址不能证明模型服务器健康，也不能证明账户或目录数据是最新版本。"
+        ]
+      },
+      {
+        "heading": "2. 完整跟踪一次冷缓存解析",
+        "paragraphs": [
+          "在虚构时间t=0，假设相关答案和委派缓存都为空。客户端询问递归解析器，解析器先获根服务器指向.com的转介，再获.com指向example.com权威服务器的转介，最后取得A答案203.0.113.10、TTL为60秒。客户端不必亲自完成这些迭代。真实通信还可能涉及服务器地址、胶水记录（帮助定位名称服务器的地址）、别名、重试或多个答案；本图只隔离一条正向A记录。",
+          "解析器把它保存到到期时刻60。TTL是DNS数据的剩余缓存寿命，不是稍后主动向全部缓存推送替换的命令。不同解析器可能在不同时间学到同一记录；委派记录也有自己的寿命。为专注本例刷新过程，假设到60时解析器仍知道可用权威服务器位置，委派过期与真实网络耗时不在合成时钟模型里。"
+        ]
+      },
+      {
+        "heading": "3. 源记录改变，不会使仍有效的缓存失效",
+        "paragraphs": [
+          "t=20时，权威源把答案改成203.0.113.20，并再次给60秒TTL；旧解析器缓存不会收到主动推送。t=30时，旧.10记录还剩60−30=30秒，所以无需询问权威服务器，直接返回203.0.113.10。这是所选TTL的正常结果。以后再调低源记录TTL，也不会倒过来缩短已经按旧寿命保存的记录。",
+          "t=60时旧项到期，本例普通正向缓存不再把它当新鲜答案，刷新得到203.0.113.20和新的60秒TTL，到期时刻为120。t=61再查，命中.20并剩59秒。因此地址改变发生在刷新时，不一定发生在源编辑的瞬间。所有时间均为预设秒数，不是实测DNS延迟，也没有执行真实查询。"
+        ]
+      },
+      {
+        "heading": "4. TTL改变取舍，不能包办故障恢复",
+        "paragraphs": [
+          "较长寿命可减少重复查询和对权威源在线状态的依赖，也会延长旧答案可能使用的时间。较短寿命可在过期后较快看到改变，却增加刷新流量，不能保证立即故障转移。已有连接还可能继续使用此前选定地址；DNS到期不会强制连接重建。客户端、操作系统和递归解析器缓存，也可能构成不同层次。",
+          "否定答案另有缓存规则，有些解析器还在刷新失败时实施serve-stale策略。RFC8767说明在刷新失败等规定条件下继续使用保留的过期DNS数据，它不同于普通TTL有效命中，本例没有启用。改DNS也不等于清HTTP缓存：前者缓存定位服务的记录，后者可能按URL等键保留响应表示，寿命、访问规则和失效机制都不同。"
+        ]
+      },
+      {
+        "heading": "5. 把边界应用到变化中的AI基础设施",
+        "paragraphs": [
+          "AI接口客户端会遇到端点轮换、地区路由或维护，DNS可参与选择地址，但不能单独决定模型版本、授予用户权限，或证明超时前某个动作没执行。涉及资金的工具重试仍需操作约定。观察系统应分别记录名称解析、连接建立和应用失败，不能把每次等待都笼统叫作“网络问题”。",
+          "2026年12月7日核对的Cloudflare TTL文档注明4月16日更新，直接说明记录寿命与变更生效延迟的关系。这是提供方指南，不是本课实测保证，也不说明所有解析器采用同一策略。RFC1034支持委派与缓存基础，RFC8767说明过期应答例外，RFC5737确认文档地址。本课给出完整时钟轨迹，不实现DNS协议栈，也不测评任何AI提供方。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "DNS解析与缓存",
+      "nodes": [
+        {
+          "label": "t=0",
+          "detail": "未命中，经转介获.10，TTL60，到期60。"
+        },
+        {
+          "label": "t=20／30",
+          "detail": "源改.20；30时旧.10仍剩30秒。"
+        },
+        {
+          "label": "t=60",
+          "detail": "到期刷新获.20，TTL60，到期120。"
+        },
+        {
+          "label": "t=61",
+          "detail": "命中.20，剩59秒。"
+        }
+      ],
+      "caption": "源编辑、缓存到期、连接和HTTP响应是不同事件。",
+      "alt": "客户端经递归解析器与根、顶级域、权威源交互，时钟轨迹分清旧记录与新记录。"
+    },
+    "walkthrough": [
+      {
+        "title": "未命中时解析",
+        "text": "0时经转介获得权威.10，保存至60。"
+      },
+      {
+        "title": "改变源记录",
+        "text": "20时权威改.20，不会主动使已有缓存失效。"
+      },
+      {
+        "title": "先使用，再到期",
+        "text": "30时.10剩30秒；60时刷新.20，至120。"
+      },
+      {
+        "title": "分清其他层",
+        "text": "61时.20剩59秒，连接复用和HTTP缓存规则不会自动跟随。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "改DNS会瞬间更新全部客户端。",
+        "correction": "每条缓存有剩余寿命，已有连接又是一条边界。"
+      },
+      {
+        "claim": "DNS命中说明拿到最新网页或模型结果。",
+        "correction": "DNS返回有类型记录，不是应用响应或模型版本保证。"
+      }
+    ],
+    "industry": {
+      "title": "更换服务端点",
+      "body": "迁移计划须兼顾已有缓存、已有连接和新权威记录，编辑时刻不是通用切换时刻。"
+    },
+    "ai": {
+      "title": "定位推理服务",
+      "body": "AI名称查询与模型选择、认证及安全重试分别处理，每个边界需要相应证据。"
+    },
+    "takeaways": [
+      "区分递归解析、权威数据与转介。",
+      "从答案进入缓存时追踪剩余TTL。",
+      "DNS记录、已有连接与HTTP响应表示分别检查。"
+    ],
+    "glossary": [
+      {
+        "term": "递归解析器",
+        "definition": "代表客户端获得DNS答案的服务。"
+      },
+      {
+        "term": "权威服务器",
+        "definition": "发布某个区域DNS数据的服务器。"
+      },
+      {
+        "term": "TTL",
+        "definition": "规定DNS记录缓存寿命的存活时间字段。"
+      },
+      {
+        "term": "转介",
+        "definition": "引导解析器向另一组名称服务器继续查询的响应。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "dns",
+      "title": "RFC1034: Domain Names — Concepts and Facilities",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+      "supports": "Checks recursive/iterative resolution, referrals and positive-record caching foundations.",
+      "supports_zh": "核对递归与迭代解析、转介和正向记录缓存基础。",
+      "checked": "2026-12-07",
+      "published_at": "1987-11"
+    },
+    {
+      "id": "stale",
+      "title": "RFC8767: Serving Stale Data to Improve DNS Resiliency",
+      "url": "https://www.rfc-editor.org/rfc/rfc8767.html",
+      "supports": "Checks the explicitly separate serve-stale exception; not enabled in the synthetic trace.",
+      "supports_zh": "核对另行规定的过期应答例外；本例未启用。",
+      "checked": "2026-12-07",
+      "published_at": "2020-03"
+    },
+    {
+      "id": "ttl",
+      "title": "Cloudflare DNS: Time to Live",
+      "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+      "supports": "Current provider guidance on TTL and update lag, observed December 7; update date is not first publication.",
+      "supports_zh": "核对当前提供方关于TTL和变更延迟的指南；12月7日观察，文档更新不当作首次发布。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "addresses",
+      "title": "RFC5737: IPv4 Address Blocks Reserved for Documentation",
+      "url": "https://www.rfc-editor.org/rfc/rfc5737.html",
+      "supports": "Checks that 203.0.113.0/24 is a documentation block; no live domain-address claim.",
+      "supports_zh": "核对203.0.113.0/24为文档地址段，不主张真实域名地址。",
+      "checked": "2026-12-07",
+      "published_at": "2010-01"
+    }
+  ],
+  "review_due_at": "2027-06-08"
+}

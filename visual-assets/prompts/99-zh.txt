@@ -1,0 +1,11 @@
+Use case: scientific-educational / infographic-diagram. Produce one finished original educational infographic, 1024×1536 portrait, opaque ivory background. Match the course's polished hand-drawn technical explainer style: dark navy headings and outlines, mint/sky blue table cells, amber warnings, restrained purple highlights; small server/database/assistant illustrations connected to the actual mechanism. Clean readable typography, generous spacing, concise labels; no wall of prose or tiny footnotes. The figure is the main lesson, so keep every required state and number legible. Do not create a web page, exercises, QR codes or watermark. Accurate arrows and tables matter more than decoration. All prose in the requested language, code/SQL/version identifiers unchanged. Do not make additional numeric claims. The AI relationship must be integrated into the diagram, not a detached news card. 
+语言：简体中文。主标题准确写“数据复制、读写仲裁与旧数据”，副标题“响应集合有重叠，还不等于完整的一致性协议”。
+顶部紧凑约定：“虚构库存，数量单位：件”；“固定副本 A、B、C”；“N=3，W=2，R=2”；“每条记录＝（版本，数量）”；“人为约定版本顺序：v0 < v1 < v2”。
+主体自上而下按时间展示，A/B/C三个列的位置保持一致。v0:0等格式表示版本:数量。
+①“初始状态”：A v0:0、B v0:0、C v0:0。
+②“写入 v1:10”：箭头只到A和B；状态A v1:10、B v1:10、C v0:0。A/B返回两个不同响应→“收到2份确认，写入获确认”。小侧框“单看C→0；这不满足R=2”。另画一次满足要求的读B、C：收到v1:10与v0:0，选择较大版本→“返回10件”。
+旁边用集合{A,B}写与{B,C}读，标出交集B，公式“R+W>N：2+2>3”，“至少重叠一个成员”。条件：“同一固定成员集合，已确认版本保留”。警示“集合重叠本身不证明线性一致”。不要把教学算法说成真实产品的强一致实现。
+③“部分写入 v2:20”：只有一支箭头到C；状态A v1:10、B v1:10、C v2:20。“只有1份响应 < W=2，未获确认”；琥珀色强调“超时不会撤回C已收到的更新”。
+④从这一固定状态，画前后两次读，不发生修复或额外写入：“第1次读 B、C → {v1:10, v2:20} → 返回20件”；中间箭头“第1次完成后，第2次才开始”；“第2次读 A、B → {v1:10, v1:10} → 返回10件”。大结论“20→10：只满足响应数量，仍不能保证线性一致”。明确本例“取较大版本；没有读取修复或写回”。
+底部把AI关系融入业务箭头：AI助手读取库存→明确一致性约定与权限→保留记录编号、实际版本、库存数量→可信的预留检查。写“读到库存不等于预留库存；流畅回答不能让旧记录变新”。侧边条件：“只有1个副本可达：R=2、W=2均无法按要求完成”；“更强保证需要完整协议：版本、未完成写入、协调/修复、成员与故障范围”。
+页脚：“顺序教学模型，不是Cassandra或Cosmos DB的实现；未运行集群、性能基准或模型”。必须保留全部三副本状态、两次先后读取和20→10反例。数字都为库存件数，非金额。

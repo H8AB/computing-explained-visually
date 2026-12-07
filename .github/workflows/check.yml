@@ -23,4 +23,5 @@ jobs:
       - run: python -m unittest discover -s examples/source-assistant -v
       - run: python scripts/check_examples.py
       - run: node examples/pixel-viewer/test_model.mjs
+      - run: node examples/accessible-workflow/test_model.mjs
       - run: python scripts/build.py --check

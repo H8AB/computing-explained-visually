@@ -1,0 +1,13 @@
+用途precise-object-edit，参考当前1024×1536中文数据库海报，完成底部AI流程的具体查询对齐，其他全保留。
+1 底部AI助手气泡改“列出所有客户，统计订单数和已知金额和”。
+2 “AI生成SQL候选”卡片换成完整七行查询，可只调整此卡字的大小：
+SELECT c.name,
+COUNT(o.id) AS orders,
+SUM(o.amount) AS known_sum
+FROM customers c
+LEFT JOIN orders o
+ON o.customer_id=c.id
+GROUP BY c.id,c.name;
+它实际统计订单编号及已记录金额之和，能对应最终报告。保留检查、用已知数据核对、报告数据覆盖等其他卡片。
+3 顶部两表之间已写“客户id → 订单customer_id”是正确字段关系，请保留这段关系文字与“一位客户可有多笔订单”。只删除它旁边额外向右伸到订单数据行边缘的紫色箭头，让字段关系完全由文字中的箭头表达，不暗示按行匹配。绝不连Cy与订单13。所有表单元格保持。
+全部其他区域原样：输入客户3行/订单4行、LEFT JOIN4行、INNER前三行、WHERE1行/ON3行、主聚合表COUNT(*)/COUNT(o.id)/COUNT(o.amount)/SUM(o.amount)与Ada2/2/1/20、Bo1/1/1/0、Cy1/0/0/NULL，金额人民币整元、20只是已知金额、不完整消费、报表规则、流程顺序、页脚均不得变化。

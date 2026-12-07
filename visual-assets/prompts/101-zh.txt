@@ -1,0 +1,15 @@
+Use case: scientific-educational. Create an original 1024x1536 portrait primary computing-course infographic with white background, navy direct topic title, teal process arrows, orange index pages and a friendly developer/AI assistant. Main content is a concrete illustrated mechanism with concise labels, not prose paragraphs or fake terminals. Use 4–5 readable panels. Reserve a clear footer band and at least24px bottom safe margin; no clipped text, exercises, logos or invented timings/speedups. 全部解释使用自然中文。标题“数据库索引与查询计划”。副标题“结果相同，可以走不同的数据访问路径。”
+顶部：AI购物助手提出“查我最近三笔已付款订单”。可信应用把执行者绑定为alice、状态绑定paid；模型文字不能自行切换别人的身份。准确SQL卡：
+SELECT id, total_minor FROM orders
+WHERE user_id = ? AND status = ?
+ORDER BY created_s DESC, id DESC
+LIMIT 3
+“10条合成订单，其中6条匹配alice＋paid”。时间为虚构相对秒，金额用整数分，100分=1元；虚构本地化教学价格，不涉及换汇。
+中部画复合B树索引页／树示意，名称与列准确：
+idx_order_lookup
+(user_id, status, created_s DESC, id DESC, total_minor)
+用颜色区分用户／状态等值前缀、时间／编号降序、输出金额列。alice／paid叶子范围严格六行，按“id｜created_s｜total_minor”顺序：10｜400｜6000；6｜300｜4000；5｜200｜2500；4｜200｜3000；1｜100｜2000；9｜50｜700。只高亮前3行返回，箭头第三行后停止。“同为200秒，id5排在id4之前”。10行中另4行属于其他用户或状态。
+下部同一固定输入的两条访问路径：建索引前“扫描订单→筛选→临时排序→取3行”；建索引后“定位匹配等值前缀→读取已排序索引项→前3行”。“本地实际计划选中覆盖索引idx_order_lookup”。覆盖指本查询所需筛选、排序和输出数据已在索引里，无需额外回表取金额；不代表所有查询都覆盖。
+大结果卡准确“(10,6000)、(6,4000)、(5,2500)”，金额单位分。“前后结果完全一致”“未计时，也未测量提速”。不能把图当作生产行访问次数或速度跑分。
+末部AI机制连在流程里：“授权参数→查询结果编号→核对后的回答”。“索引提供访问路径，不授予权限、不证明数据新鲜，也不保证AI回答真实”。取舍：额外存储与写入维护；筛选条件、列顺序和输出列改变，都可能影响价值。规划选择依赖数据、统计与版本，SQLite的EQP文字格式可能随版本改变。
+页脚完整保留“实际执行的微型内存SQLite查询；数据为合成。未运行生产工作量、云或模型。”

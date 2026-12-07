@@ -1,0 +1,13 @@
+Create one polished 1024×1536 portrait educational infographic, white background, navy titles, teal/orange accents, crisp readable typography, engaging original human engineer and friendly AI assistant integrated into causal diagrams. Match a serious illustrated computing course, not a text wall. Use connected panels, arrows, tiny scatterplot and train/validation/test boundaries. Substantial mechanism in the visual; do not reduce to decorative icons. All text within canvas, footer with 24px bottom margin. No made-up benchmarks or real training claims. One asset only. 全图简体中文，数学标识符保持不变。准确标题：“模型训练、数据划分与数据泄漏”。副标题：“一次梯度更新可以复算；泛化效果需要独立证据。”
+面板1：画两个合成训练点(1,2)、(2,4)。预测ŷ=wx+b，初始w=0,b=0，预测[0,0]，误差ŷ−y=[−2,−4]。清楚定义MSE=(1/N)Σ(ŷ−y)²，本例没有1/2因子，N=2，MSE=(4+16)/2=10。
+面板2为最大核心：从旧参数的同一组误差分两路算梯度：
+dw=(2/N)Σ(误差·x)=−10
+db=(2/N)Σ误差=−6
+学习率η=0.1
+同时更新w'=0−0.1(−10)=1
+同时更新b'=0−0.1(−6)=0.6
+明确两项均使用旧参数处的梯度，不在中途重算一项。新预测[1.6,2.6]，新误差[−0.4,−1.4]，新MSE=(0.16+1.96)/2=1.06。小坐标图画初始水平线与新直线ŷ=x+0.6，新线在两个目标点下方，不能画成已完美拟合。
+面板3：训练/验证/最终测试三条有边界的泳道。训练：拟合预处理与参数。验证：选择学习率、特征与模型。最终测试：隔离于反复选择。反馈箭头只在训练与验证间，不能由最终测试指向训练。旁注：训练误差下降不证明新数据准确、公平或因果关系。
+面板4：两条具体泄漏路径用红色禁止箭头：预测时间t之后才产生的“退款状态”不可倒流为t时输入；若目标是预测从未见过的新客户，同一客户跨集合会泄漏实体信息。说明：预测已知客户的未来行为时，客户重复不自动等于泄漏，仍需时间边界。预处理只在训练集拟合，再应用于保留数据。此划分图为概念示意，不是真实数据集基准。
+面板5把当代AI情境融入机制：版本化任务与来源→开发集上修改模型/提示词→锁定的独立评估→检查失败与子群体。反复照测试分数调参会使测试集变成开发数据。取舍：覆盖、漂移、标签质量、步长，结论必须写明任务与条件。
+页脚完整两行，底部留24像素边距：已执行：仅微型线性模型的一次梯度更新，使用Python标准库。未训练或评测大模型、真实业务模型。所有数字、负号、损失定义保持准确。

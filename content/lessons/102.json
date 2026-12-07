@@ -1,0 +1,318 @@
+{
+  "unit_id": "T07-L4",
+  "track": "T07",
+  "level": "L4",
+  "original_title_zh": "从数据库走向数据与搜索系统",
+  "original_title_en": "From databases to data and search systems",
+  "id": "102",
+  "slug": "data-pipelines-event-time",
+  "prerequisites": [
+    "34",
+    "35"
+  ],
+  "related_unit_ids": [
+    "T07-L4",
+    "T07-L5"
+  ],
+  "lesson_type": "deep-dive",
+  "season": 9,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-event-time-policy"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Apache Beam — Watermarks and late data",
+      "url": "https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data",
+      "supports": "Event versus processing time, watermark estimates and configurable late-data handling; the custom model is not Beam behavior.",
+      "supports_zh": "核对事件与处理时间、水印估计及可配置迟到处理；自定义模型不冒充Beam行为。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Apache Flink — Timely Stream Processing",
+      "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+      "supports": "Event-time progress, parallel-input watermarks and lateness limitations; no Flink execution is claimed.",
+      "supports_zh": "核对事件时间推进、并行输入水印与迟到局限，不声称实际运行Flink。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Data pipelines, event time and late data",
+    "dek": "Trace seven arrivals through deduplication, a watermark and explicitly closed or open event windows.",
+    "scenario": "Late order events feed an AI summary or feature table. Arrival order alone cannot decide which period they belong to or whether an old result changes.",
+    "sections": [
+      {
+        "heading": "Choose which clock defines the question",
+        "paragraphs": [
+          "An event has a time it describes and a time the pipeline processes it. A delayed order update can belong to yesterday’s business activity even if it arrives now. The teaching model uses relative seconds from one synthetic origin and event-time windows [0,10) and [10,20). The left boundary is included and the right boundary excluded. Values are integer count contributions, not one count per record and not money.",
+          "Seven arrivals are fixed as (id,event_s,processing_s,value): (a,2,2,4), (b,8,9,6), (c,12,12,5), (b,8,13,6), (d,6,14,3), (e,15,15,1), (f,7,16,2). Processing times increase, but event times do not. Grouping by processing time would answer a different question from grouping by event time. A real pipeline must also define timestamp origin, clock-quality checks and which field is authoritative rather than assume every producer clock is trustworthy."
+        ]
+      },
+      {
+        "heading": "Recognize a replay before adding its contribution",
+        "paragraphs": [
+          "The model stores each event ID with its event time and value. The second b arrives later in processing time but repeats the same payload, so it is counted as a duplicate rather than contributing another 6. Arrival time is metadata and is not part of this identity check. Reusing an ID with changed event time or value is rejected, making an ambiguous event identity visible instead of silently overwriting a prior contribution.",
+          "Deduplication precedes the closed-window decision. This matters for a repeated late-side event as well: replaying an already recorded f does not add another late entry. The sample retains seen IDs in memory, with no durable log or eviction protocol. A real bounded dedup store must specify its retention and replay horizon. Forgetting an ID or restarting without its state can permit duplicates again; a dictionary alone is not an exactly-once delivery guarantee."
+        ]
+      },
+      {
+        "heading": "A watermark is a progress rule, not knowledge of the future",
+        "paragraphs": [
+          "The explicit policy uses watermark = max(previous watermark, largest accepted event time − 3). Starting at negative infinity, the observed values after all seven arrivals are −1, 5, 9, 9, 9, 12, 12. A window closes when its exclusive end is at or below the watermark. This is an original sequential policy, not a claim to reproduce Beam or Flink defaults; real sources, parallel inputs, triggers and allowed-lateness settings can establish different behavior.",
+          "Record d arrives at processing time 14 with event time 6, behind watermark 9. Nevertheless, its [0,10) window is still open because 10 > 9, so this policy accepts its contribution of 3. Being out of order, being behind a watermark and arriving for an already closed window are different conditions. The drop-or-update decision must be tied to a stated rule. A guessed three-second lag does not prevent a later record from violating that expectation."
+        ]
+      },
+      {
+        "heading": "Trace closure, side output and the still-open result",
+        "paragraphs": [
+          "When e with event time 15 and value 1 is accepted, the watermark reaches 12. Window [0,10) closes with a:4 + b:6 + d:3 = 13. Window [10,20) currently contains c:5 + e:1 = 6 and remains open. Then f describes event time 7 with value 2, but its window is already closed, so it enters a late-data side output. Under this chosen no-correction policy, the closed total remains 13.",
+          "That number is the policy’s closed output, not proof that every real-world event has been included. Including f in a later correction would produce a different revision, and an application must decide whether to reopen, retract, upsert or preserve a separate correction record. End of input in this sample does not silently advance the watermark to infinity or close the second window. A separate completion/idle-source rule would be required to make that decision."
+        ]
+      },
+      {
+        "heading": "Connect the aggregate to trustworthy AI data",
+        "paragraphs": [
+          "An AI assistant or training-feature pipeline may consume these aggregates. Preserve source identities, event-time ranges, aggregation version, watermark/correction policy and late-side records so a summary can be checked or recomputed. A newer arrival can contain an older fact, and a fluent explanation does not repair missing or double-counted data. An erroneously far-future producer timestamp can advance a simple maximum-based watermark too early, so timestamp validation is part of practical data quality.",
+          "Waiting longer may improve completeness while increasing latency and retained state; finalizing sooner trades responsiveness against later corrections. Writing an aggregate under a stable window/version key can support idempotent output, but it does not alone coordinate source acknowledgements, state checkpoints and an external sink. Current Beam and Flink references explain these time boundaries; neither framework ran here. The sequential local implementation and seven shared data-model tests passed, without durable restart, concurrent exactly-once, cloud streaming or model execution."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Data pipelines, event time and late data",
+      "nodes": [
+        {
+          "label": "Two clocks",
+          "detail": "event_s differs from processing_s"
+        },
+        {
+          "label": "Replay",
+          "detail": "Second b adds no new 6"
+        },
+        {
+          "label": "Progress rule",
+          "detail": "Maximum accepted event time minus 3"
+        },
+        {
+          "label": "Closed",
+          "detail": "[0,10):4+6+3=13"
+        },
+        {
+          "label": "Still open",
+          "detail": "[10,20):5+1=6; f routed aside"
+        }
+      ],
+      "caption": "The explicit sequential policy accepts d despite event 6<watermark 9 because window end 10 is still ahead. e advances watermark to 12; f cannot change the closed sum 13. No end-of-input flush occurs.",
+      "alt": "The explicit sequential policy accepts d despite event 6<watermark 9 because window end 10 is still ahead. e advances watermark to 12; f cannot change the closed sum 13. No end-of-input flush occurs."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix time and identity",
+        "text": "Use the seven stated event/arrival/value records, with 10-second event-time windows."
+      },
+      {
+        "title": "Deduplicate b",
+        "text": "Same event/value under b is ignored before it can add another 6."
+      },
+      {
+        "title": "Accept d under the stated rule",
+        "text": "At watermark 9, its end 10 window remains open, so add 3."
+      },
+      {
+        "title": "Close and route",
+        "text": "e advances to 12, closing first-window 13; f goes to late-side output, second-window 6 stays open."
+      },
+      {
+        "title": "Retain revision evidence",
+        "text": "Persist policy/source/late records in a real system; choose corrections and sink idempotency separately."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An event behind a watermark is always discarded.",
+        "correction": "The application’s window closure and allowed-correction rules decide what happens."
+      },
+      {
+        "claim": "A closed output proves no earlier event will ever arrive.",
+        "correction": "A watermark is a progress estimate; f is a concrete counterexample."
+      }
+    ],
+    "industry": {
+      "title": "Completeness trades against delay and retained state",
+      "body": "Source clocks, partition progress, corrections and sink transactions affect streaming results."
+    },
+    "ai": {
+      "title": "Features and summaries inherit pipeline limits",
+      "body": "Track source identity, aggregate version, late records and the exact output policy."
+    },
+    "takeaways": [
+      "Separate event time from processing time.",
+      "Deduplicate before adding and state window-closure rules.",
+      "Keep watermark estimates distinct from factual completeness."
+    ],
+    "glossary": [
+      {
+        "term": "Event time",
+        "definition": "The timestamp of the event being described."
+      },
+      {
+        "term": "Processing time",
+        "definition": "The clock time at which a pipeline stage handles a record."
+      },
+      {
+        "term": "Watermark",
+        "definition": "A stated signal or estimate of event-time progress."
+      },
+      {
+        "term": "Late side output",
+        "definition": "A separate route retaining events the chosen main-window policy does not incorporate."
+      },
+      {
+        "term": "Tumbling window",
+        "definition": "A non-overlapping interval that assigns each event time to one window."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数据流水线、事件时间与迟到数据",
+    "dek": "让七次到达依次经过去重、水印，以及明确开放或关闭的事件时间窗口口。",
+    "scenario": "迟到订单事件可能进入AI总结或特征表。仅凭到达顺序，无法决定归属时期或旧结果是否应改变。",
+    "sections": [
+      {
+        "heading": "先决定问题使用哪一个时钟",
+        "paragraphs": [
+          "事件包含它描述的发生时间，也包含流水线真正处理它的时间。延迟到达的订单更新，即使现在才处理，也可能属于昨天的业务。教学模型采用同一虚构起点的相对秒，按事件时间分[0,10)与[10,20)窗口，包含左端、不含右端。value表示整数数量贡献，并非每条固定记1，也不是金额。",
+          "七次到达固定为(编号,事件时间（秒）,处理时间（秒）,数量)：(a,2,2,4)、(b,8,9,6)、(c,12,12,5)、(b,8,13,6)、(d,6,14,3)、(e,15,15,1)、(f,7,16,2)。处理时间递增，事件时间却不按序。按处理时间归组与按事件时间归组，回答的是不同问题。真实流程还须说明时间起点、时钟质量与权威字段，不能默认生产者时间永远可信。"
+        ]
+      },
+      {
+        "heading": "累加之前，先识别重放",
+        "paragraphs": [
+          "模型按事件ID保存事件时间与数量。第二次b虽然更晚才被处理，但内容相同，因此标为重复，不再增加6。到达时间是元数据，不参与这次身份比较。若旧ID带来不同事件时间或数量，示例会拒绝，暴露身份歧义，而不是悄悄覆盖先前贡献。",
+          "去重先于已关窗口检查，因此重放已经记录的旁路事件f，也不会再新增一条迟到记录。示例只把ID留在内存，没有持久日志或淘汰规则。真实去重存储必须说明保留期与可重放范围；忘记ID或重启丢失状态后，重复可能再次进入，一个字典不能单独保证恰好一次交付。"
+        ]
+      },
+      {
+        "heading": "水印是进度规则，不是预知未来",
+        "paragraphs": [
+          "明确规则为：水印取旧水印与“已接收最大事件时间减3秒”中的较大者。初始为负无穷，七次到达后的水印依次为−1、5、9、9、9、12、12。窗口右端小于或等于水印就关闭。这是原创顺序教学规则，不复刻Beam或Flink默认行为；真实来源、并行输入、触发器与允许迟到设置可能产生不同结果。",
+          "d在处理时间14秒到达，事件时间为6秒，落后于水印9。但其窗口[0,10)的右端10仍大于9，所以还开放，本规则接收数量3。乱序、事件落后水印、所属窗口已关闭，是不同条件，是否丢弃或更新应依明确规则判断。假定三秒延迟，并不能阻止更晚的记录打破这个预期。"
+        ]
+      },
+      {
+        "heading": "跟完关闭、旁路与仍开放的结果",
+        "paragraphs": [
+          "接收事件时间为15秒、数量为1的e后，水印推进至12，窗口[0,10)以a贡献4、b贡献6、d贡献3，合计13关闭。[10,20)当前有c的5与e的1，共6，仍开放。之后f描述事件时间为7秒、数量为2，但所属窗已关闭，因此进入迟到数据旁路；按本次不更正规则，关闭总数仍为13。",
+          "13只是该规则的关闭输出，不证明所有真实事件都已计入。若之后把f纳入更正，就会产生另一版本；应用应决定重开、撤回旧值、按键更新，还是保留独立更正记录。本例输入结束不会偷偷把水印推到正无穷，也不会自动关闭第二窗；这需要额外的完成或空闲来源规则。"
+        ]
+      },
+      {
+        "heading": "把聚合接入可信的AI数据",
+        "paragraphs": [
+          "AI助手或训练特征流水线可能使用这些聚合。应保留源身份、事件时间范围、聚合版本、水印与更正规则及旁路记录，才能核对或重算。较新的到达可能描述较旧事实，流畅解释也不能修补缺失或重复统计。若生产者错误时间跳到很远未来，简单最大值水印可能过早关窗，因此实际数据质量还包括时间戳校验。",
+          "多等一会可能提高完整度，也增加延迟与状态占用；更早结束则以可能的后续更正换响应速度。按稳定窗口与版本键写入，有助于输出幂等，却不能单独协调源确认、检查点和外部写入。当前Beam与Flink资料说明这些时间边界，本次没有运行框架。顺序本地实现及七项共用数据模型测试通过，未验证持久重启、并发恰好一次、云流处理或模型。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "数据流水线、事件时间与迟到数据",
+      "nodes": [
+        {
+          "label": "两个时钟",
+          "detail": "事件时间与处理时间不同（单位：秒）"
+        },
+        {
+          "label": "重放",
+          "detail": "第二次b不再加6"
+        },
+        {
+          "label": "推进规则",
+          "detail": "max（旧水印，最大已接收事件时间−3秒）"
+        },
+        {
+          "label": "已关闭",
+          "detail": "[0,10)：4＋6＋3＝13"
+        },
+        {
+          "label": "仍开放",
+          "detail": "[10,20)：5＋1＝6；f走旁路"
+        }
+      ],
+      "caption": "顺序规则接收事件时间为6秒的d：当前水印为9秒，尚未达到窗口结束时间10秒。e使水印推进至12秒，f不能改变已关闭总数13；输入结束不自动关闭剩余窗口。",
+      "alt": "顺序规则接收事件时间为6秒的d：当前水印为9秒，尚未达到窗口结束时间10秒。e使水印推进至12秒，f不能改变已关闭总数13；输入结束不自动关闭剩余窗口。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定时间与身份",
+        "text": "按给定七条事件／到达／数量记录，建立10秒事件时间窗口。"
+      },
+      {
+        "title": "去重b",
+        "text": "b的事件与数量内容不变，不再增加6。"
+      },
+      {
+        "title": "按规则接收d",
+        "text": "水印9时，右端10的窗仍开放，所以加3。"
+      },
+      {
+        "title": "关闭与分流",
+        "text": "e使水印到12，第一窗13关闭；f旁路，第二窗6仍开放。"
+      },
+      {
+        "title": "保留修订依据",
+        "text": "真实系统须持久保存规则、来源与旁路；更正和输出幂等另行约定。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "落后水印的事件一定被丢弃。",
+        "correction": "窗口关闭与允许更正规则决定后续处理。"
+      },
+      {
+        "claim": "关闭结果证明以后不会再有旧事件。",
+        "correction": "水印是进度估计，f就是反例。"
+      }
+    ],
+    "industry": {
+      "title": "完整度与延迟、状态占用存在取舍",
+      "body": "来源时钟、分区推进、更正和输出事务都会影响结果。"
+    },
+    "ai": {
+      "title": "特征和总结继承流水线边界",
+      "body": "跟踪源身份、聚合版本、迟到记录和准确输出规则。"
+    },
+    "takeaways": [
+      "分清事件时间与处理时间。",
+      "累加前去重，明确窗口关闭规则。",
+      "水印估计不等于事实完整。"
+    ],
+    "glossary": [
+      {
+        "term": "事件时间",
+        "definition": "记录所描述事件的时间戳。"
+      },
+      {
+        "term": "处理时间",
+        "definition": "流水线阶段实际处理记录时的时钟时间。"
+      },
+      {
+        "term": "水印",
+        "definition": "事件时间进度的明确估计或信号。"
+      },
+      {
+        "term": "迟到旁路",
+        "definition": "保留主窗口规则未纳入事件的独立路径。"
+      },
+      {
+        "term": "不重叠窗口",
+        "definition": "把每个事件时间分到一个互不重叠区间的窗口。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-08"
+}

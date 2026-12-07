@@ -292,6 +292,10 @@ def lesson_page(l,lang):
         example=EXAMPLES[l['id']];folder=ROOT/'examples'/example['folder']
         title='完整示例与实际输出' if lang=='zh' else 'Complete example and actual output'
         body+=f'<section id="code" class="reading-section"><h2>{title}</h2><p>{e(example[lang])}</p><pre><code>{e((folder/"expected-output.txt").read_text())}</code></pre><details><summary>{T[lang]["implementation"]}</summary><pre><code>{e((folder/example["entrypoint"]).read_text())}</code></pre></details><p><a href="{REPO}/tree/main/examples/{example["folder"]}">{("代码、输入和双语说明" if lang=="zh" else "Code, inputs and bilingual notes")}</a></p></section>'
+    if l['id']=='107':
+        label='打开完整操作演示' if lang=='zh' else 'Open the complete action demonstration'
+        note=('使用固定的虚构照片说明，跟随预览、确认、取消、版本检查与撤销；支持键盘与双语切换。' if lang=='zh' else 'A fixed synthetic caption demonstrates preview, confirmation, cancellation, version checks and undo, with keyboard controls and language choice.')
+        body+=f'<section id="code" class="reading-section"><h2>{label}</h2><p>{note}</p><p><a href="{pre}examples/accessible-workflow/index.html?lang={lang}">{label}</a> · <a href="{REPO}/tree/main/examples/accessible-workflow">{T[lang]["source"]}</a></p></section>'
     if l['id']=='32':
         label='打开完整交互示例' if lang=='zh' else 'Open the complete interactive example'
         title='三角形怎样变成像素' if lang=='zh' else 'A triangle becomes pixels'
@@ -330,6 +334,11 @@ def build(out):
     demo=ROOT/'examples/pixel-viewer'
     for name in ['index.html','style.css','app.js','model.mjs']:
         target=out/'examples/pixel-viewer'/name
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(demo/name,target)
+    demo=ROOT/'examples/accessible-workflow'
+    for name in ['index.html','style.css','app.js','model.mjs']:
+        target=out/'examples/accessible-workflow'/name
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(demo/name,target)
     for lang in ['en','zh']:

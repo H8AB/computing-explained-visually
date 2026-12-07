@@ -1,0 +1,39 @@
+{
+  "lesson_id": "100",
+  "language": "en",
+  "path": "visual-assets/en/100.png",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-08",
+  "prompt_path": "visual-assets/prompts/100-en.txt",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "7149185d9654a9f5e6c31c1ba06863c4764db1badbb3094685e454545d0d0c1c",
+  "review_status": "passed",
+  "review_notes": "Directly viewed final selected PNG with view_image, maximum two images per call; checked labels, numeric states, table cells, arrows and limits. Three customers and all four orders, currency CNY integer yuan and NULL/zero meanings checked. Four LEFT JOIN rows, INNER first three, unmatched order13 omitted from this customer-first result. ON matching→outer-row padding→WHERE filtering; positive WHERE1 row versus ON3 rows. All12 aggregate values/NULL checked; known zero counts as non-NULL; SUM without non-NULL inputs is NULL. Ada20 means sum of known amounts, not complete spending; COALESCE is an explicit report rule, not evidence unknown amounts are zero. Final bottom query uses COUNT(o.id) AS orders and SUM(o.amount) AS known_sum; EN expected small table is Ada2/20,Bo1/0,Cy0/NULL, distinct from main COUNT(*) Cy1. AI natural-language request, SQL candidate, keys/grain/permissions/NULL checks, fixture and coverage report align. Targeted corrections: ZH removed three misleading row arrows, then removed the remaining arrow ending on an order data row; field relation text alone remains. Both bottom AI candidates now include complete COUNT(o.id)+SUM query and question requesting orders/known sums. EN expected mini-table changed to orders/known_sum with Cy0/NULL; main COUNT(*) comparison table remains Cy1. No independent human-expert review, learner study or product benchmark is claimed.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/100-en-correction.txt"
+  ],
+  "prior_versions": [
+    {
+      "lesson_id": "100",
+      "language": "en",
+      "path": "visual-assets/en/100.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-08",
+      "prompt_path": "visual-assets/prompts/100-en.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "66390b4fb429ff6e85fb66c7b41b1d2973b09a0d019ecbebd41bb37ace1498e6",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "archived_path": "visual-assets/drafts/100-en-66390b4f.png"
+    }
+  ],
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07-97-100"
+}

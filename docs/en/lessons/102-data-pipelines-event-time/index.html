@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Trace seven arrivals through deduplication, a watermark and explicitly closed or open event windows."><meta name="color-scheme" content="light"><title>Data pipelines, event time and late data · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.9.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/102-data-pipelines-event-time/index.html"><meta property="og:title" content="Data pipelines, event time and late data"><meta property="og:description" content="Trace seven arrivals through deduplication, a watermark and explicitly closed or open event windows."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/102.png"><script defer src="../../../assets/site.js?v=0.9.0"></script></head><body data-lang="en" data-lesson="102"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/102-data-pipelines-event-time/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/102-data-pipelines-event-time/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 09 / 102 · Deep dive · T07-L4 · <a href="../../../posters/en/102.png?v=0.9.0" data-open-poster>Enlarge</a></p><h1>Data pipelines, event time and late data</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/34-from-databases-to-search/index.html">34 · Data processing and search systems</a> · <a href="../../../en/lessons/35-governed-data-for-ai/index.html">35 · Data governance for AI</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/102.png?v=0.9.0" data-open-poster><img src="../../../posters/en/102.png?v=0.9.0" alt="The explicit sequential policy accepts d despite event 6&lt;watermark 9 because window end 10 is still ahead. e advances watermark to 12; f cannot change the closed sum 13. No end-of-input flush occurs." width="1024" height="1536" fetchpriority="high"></a><figcaption>The explicit sequential policy accepts d despite event 6&lt;watermark 9 because window end 10 is still ahead. e advances watermark to 12; f cannot change the closed sum 13. No end-of-input flush occurs.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/102.png?v=0.9.0" download="102-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-07 · Next review 2027-06-08</p><p>Late order events feed an AI summary or feature table. Arrival order alone cannot decide which period they belong to or whether an old result changes.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/34-from-databases-to-search/index.html">Data processing and search systems</a> · <a href="../../../en/lessons/35-governed-data-for-ai/index.html">Data governance for AI</a></p><section class="reading-section" id="section-0"><h2>Choose which clock defines the question</h2><p>An event has a time it describes and a time the pipeline processes it. A delayed order update can belong to yesterday’s business activity even if it arrives now. The teaching model uses relative seconds from one synthetic origin and event-time windows [0,10) and [10,20). The left boundary is included and the right boundary excluded. Values are integer count contributions, not one count per record and not money.</p><p>Seven arrivals are fixed as (id,event_s,processing_s,value): (a,2,2,4), (b,8,9,6), (c,12,12,5), (b,8,13,6), (d,6,14,3), (e,15,15,1), (f,7,16,2). Processing times increase, but event times do not. Grouping by processing time would answer a different question from grouping by event time. A real pipeline must also define timestamp origin, clock-quality checks and which field is authoritative rather than assume every producer clock is trustworthy.</p></section><section class="reading-section" id="section-1"><h2>Recognize a replay before adding its contribution</h2><p>The model stores each event ID with its event time and value. The second b arrives later in processing time but repeats the same payload, so it is counted as a duplicate rather than contributing another 6. Arrival time is metadata and is not part of this identity check. Reusing an ID with changed event time or value is rejected, making an ambiguous event identity visible instead of silently overwriting a prior contribution.</p><p>Deduplication precedes the closed-window decision. This matters for a repeated late-side event as well: replaying an already recorded f does not add another late entry. The sample retains seen IDs in memory, with no durable log or eviction protocol. A real bounded dedup store must specify its retention and replay horizon. Forgetting an ID or restarting without its state can permit duplicates again; a dictionary alone is not an exactly-once delivery guarantee.</p></section><section class="reading-section" id="section-2"><h2>A watermark is a progress rule, not knowledge of the future</h2><p>The explicit policy uses watermark = max(previous watermark, largest accepted event time − 3). Starting at negative infinity, the observed values after all seven arrivals are −1, 5, 9, 9, 9, 12, 12. A window closes when its exclusive end is at or below the watermark. This is an original sequential policy, not a claim to reproduce Beam or Flink defaults; real sources, parallel inputs, triggers and allowed-lateness settings can establish different behavior.</p><p>Record d arrives at processing time 14 with event time 6, behind watermark 9. Nevertheless, its [0,10) window is still open because 10 &gt; 9, so this policy accepts its contribution of 3. Being out of order, being behind a watermark and arriving for an already closed window are different conditions. The drop-or-update decision must be tied to a stated rule. A guessed three-second lag does not prevent a later record from violating that expectation.</p></section><section class="reading-section" id="section-3"><h2>Trace closure, side output and the still-open result</h2><p>When e with event time 15 and value 1 is accepted, the watermark reaches 12. Window [0,10) closes with a:4 + b:6 + d:3 = 13. Window [10,20) currently contains c:5 + e:1 = 6 and remains open. Then f describes event time 7 with value 2, but its window is already closed, so it enters a late-data side output. Under this chosen no-correction policy, the closed total remains 13.</p><p>That number is the policy’s closed output, not proof that every real-world event has been included. Including f in a later correction would produce a different revision, and an application must decide whether to reopen, retract, upsert or preserve a separate correction record. End of input in this sample does not silently advance the watermark to infinity or close the second window. A separate completion/idle-source rule would be required to make that decision.</p></section><section class="reading-section" id="section-4"><h2>Connect the aggregate to trustworthy AI data</h2><p>An AI assistant or training-feature pipeline may consume these aggregates. Preserve source identities, event-time ranges, aggregation version, watermark/correction policy and late-side records so a summary can be checked or recomputed. A newer arrival can contain an older fact, and a fluent explanation does not repair missing or double-counted data. An erroneously far-future producer timestamp can advance a simple maximum-based watermark too early, so timestamp validation is part of practical data quality.</p><p>Waiting longer may improve completeness while increasing latency and retained state; finalizing sooner trades responsiveness against later corrections. Writing an aggregate under a stable window/version key can support idempotent output, but it does not alone coordinate source acknowledgements, state checkpoints and an external sink. Current Beam and Flink references explain these time boundaries; neither framework ran here. The sequential local implementation and seven shared data-model tests passed, without durable restart, concurrent exactly-once, cloud streaming or model execution.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Fix time and identity</h3><p>Use the seven stated event/arrival/value records, with 10-second event-time windows.</p></div><div class="worked-step"><h3>Deduplicate b</h3><p>Same event/value under b is ignored before it can add another 6.</p></div><div class="worked-step"><h3>Accept d under the stated rule</h3><p>At watermark 9, its end 10 window remains open, so add 3.</p></div><div class="worked-step"><h3>Close and route</h3><p>e advances to 12, closing first-window 13; f goes to late-side output, second-window 6 stays open.</p></div><div class="worked-step"><h3>Retain revision evidence</h3><p>Persist policy/source/late records in a real system; choose corrections and sink idempotency separately.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>An event behind a watermark is always discarded.</h3><p>The application’s window closure and allowed-correction rules decide what happens.</p></div><div class="distinction"><h3>A closed output proves no earlier event will ever arrive.</h3><p>A watermark is a progress estimate; f is a concrete counterexample.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Completeness trades against delay and retained state</h2><p>Source clocks, partition progress, corrections and sink transactions affect streaming results.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Features and summaries inherit pipeline limits</h2><p>Track source identity, aggregate version, late records and the exact output policy.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Separate event time from processing time.</li><li>Deduplicate before adding and state window-closure rules.</li><li>Keep watermark estimates distinct from factual completeness.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Event time</dt><dd>The timestamp of the event being described.</dd></div><div><dt>Processing time</dt><dd>The clock time at which a pipeline stage handles a record.</dd></div><div><dt>Watermark</dt><dd>A stated signal or estimate of event-time progress.</dd></div><div><dt>Late side output</dt><dd>A separate route retaining events the chosen main-window policy does not incorporate.</dd></div><div><dt>Tumbling window</dt><dd>A non-overlapping interval that assigns each event time to one window.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data">Apache Beam — Watermarks and late data</a><p>Event versus processing time, watermark estimates and configurable late-data handling; the custom model is not Beam behavior.</p><span>Source checked 2026-12-07</span></li><li><a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/">Apache Flink — Timely Stream Processing</a><p>Event-time progress, parallel-input watermarks and lateness limitations; no Flink execution is claimed.</p><span>Source checked 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Synthetic clocks and replica states accompany actual in-memory SQLite queries and deterministic event processing. This is not a DNS/HTTP/consensus implementation or production benchmark.</p><pre><code>DNS 0 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 30 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 30}
+DNS 60 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 61 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 59}
+HTTP 0 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v1&#x27;, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 30 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 60 {&#x27;source&#x27;: &#x27;origin validation&#x27;, &#x27;status&#x27;: 304, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 100 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 120 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v2&#x27;, &#x27;body&#x27;: &#x27;catalog-v2&#x27;}
+write v1:10 acknowledged: True
+stale read C: (0, 0) read B,C: (1, 10)
+partial v2:20 acknowledged: False
+read B,C then A,B: (2, 20) (1, 10)
+LEFT JOIN: [(1, &#x27;Ada&#x27;, 10, 20), (1, &#x27;Ada&#x27;, 11, None), (2, &#x27;Bo&#x27;, 12, 0), (3, &#x27;Cy&#x27;, None, None)]
+groups name/count*/count-id/count-amount/sum: [(&#x27;Ada&#x27;, 2, 2, 1, 20), (&#x27;Bo&#x27;, 1, 1, 1, 0), (&#x27;Cy&#x27;, 1, 0, 0, None)]
+INNER JOIN rows: 3
+positive WHERE: [(&#x27;Ada&#x27;, 10)]
+positive ON: [(&#x27;Ada&#x27;, 10), (&#x27;Bo&#x27;, None), (&#x27;Cy&#x27;, None)]
+index query result, minor units: [(10, 6000), (6, 4000), (5, 2500)]
+index same rows: True chosen named index: True
+event id/event_s/processing_s: a 2 2 accepted watermark: -1
+event id/event_s/processing_s: b 8 9 accepted watermark: 5
+event id/event_s/processing_s: c 12 12 accepted watermark: 9
+event id/event_s/processing_s: b 8 13 duplicate watermark: 9
+event id/event_s/processing_s: d 6 14 accepted watermark: 9
+event id/event_s/processing_s: e 15 15 accepted watermark: 12
+event id/event_s/processing_s: f 7 16 late side output watermark: 12
+closed [0,10) count: 13 open [10,20) count: 6
+duplicate records: 1 late side IDs: [&#x27;f&#x27;]
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Synthetic cache/replica models plus actual in-memory SQLite queries.&quot;&quot;&quot;
+import sqlite3
+import argparse
+import json
+
+
+class DNSCache:
+    def __init__(self, authoritative, ttl=60):
+        self.authoritative, self.ttl, self.entries = authoritative, ttl, {}
+
+    def resolve(self, name, record_type, now):
+        key = (name, record_type)
+        entry = self.entries.get(key)
+        if entry is not None and now &lt; entry[&#x27;expires&#x27;]:
+            return dict(answer=entry[&#x27;answer&#x27;], cached=True, remaining=entry[&#x27;expires&#x27;]-now)
+        answer = self.authoritative(name, record_type, now)
+        self.entries[key] = dict(answer=answer, expires=now+self.ttl)
+        return dict(answer=answer, cached=False, remaining=self.ttl)
+
+
+class PublicHTTPCache:
+    &quot;&quot;&quot;One public resource, max-age=60, Date=now, initial Age=0; not full HTTP.&quot;&quot;&quot;
+    def __init__(self):
+        self.entry = None
+
+    def get(self, now):
+        if self.entry and now &lt; self.entry[&#x27;expires&#x27;]:
+            return dict(source=&#x27;fresh cache&#x27;, status=None, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        origin_version = 1 if now &lt; 90 else 2
+        etag, body = f&#x27;&quot;v{origin_version}&quot;&#x27;, f&#x27;catalog-v{origin_version}&#x27;
+        if self.entry and self.entry[&#x27;etag&#x27;] == etag:
+            self.entry[&#x27;expires&#x27;] = now+60
+            return dict(source=&#x27;origin validation&#x27;, status=304, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        self.entry = dict(body=body, etag=etag, expires=now+60)
+        return dict(source=&#x27;origin representation&#x27;, status=200, wire_body=body, body=body)
+
+
+def replica_write(replicas, targets, version, value, required=2):
+    &quot;&quot;&quot;Apply to reachable targets, then report ack threshold; failure does not undo writes.&quot;&quot;&quot;
+    if not set(targets) &lt;= set(replicas):
+        raise ValueError(&#x27;Unknown replica&#x27;)
+    for replica in set(targets):
+        replicas[replica] = (version, value)
+    return len(set(targets)) &gt;= required
+
+
+def replica_read(replicas, targets, required=2):
+    if len(set(targets)) &lt; required:
+        raise TimeoutError(&#x27;Read quorum unavailable&#x27;)
+    return max((replicas[target] for target in set(targets)), key=lambda value:value[0])
+
+
+def relational_example():
+    connection = sqlite3.connect(&#x27;:memory:&#x27;)
+    connection.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+    connection.executescript(&#x27;&#x27;&#x27;
+        CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,
+          customer_id INTEGER REFERENCES customers(id), amount INTEGER);
+    &#x27;&#x27;&#x27;)
+    connection.executemany(&#x27;INSERT INTO customers VALUES (?,?)&#x27;, [(1,&#x27;Ada&#x27;),(2,&#x27;Bo&#x27;),(3,&#x27;Cy&#x27;)])
+    connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?)&#x27;, [(10,1,20),(11,1,None),(12,2,0),(13,None,7)])
+    return connection
+
+
+LEFT_JOIN = &#x27;&#x27;&#x27;SELECT c.id,c.name,o.id,o.amount FROM customers c
+    LEFT JOIN orders o ON o.customer_id=c.id ORDER BY c.id,o.id&#x27;&#x27;&#x27;
+GROUPS = &#x27;&#x27;&#x27;SELECT c.name,COUNT(*),COUNT(o.id),COUNT(o.amount),SUM(o.amount)
+    FROM customers c LEFT JOIN orders o ON o.customer_id=c.id
+    GROUP BY c.id,c.name ORDER BY c.id&#x27;&#x27;&#x27;
+
+INDEX_ROWS=[(1,&#x27;alice&#x27;,&#x27;paid&#x27;,100,2000),(2,&#x27;alice&#x27;,&#x27;pending&#x27;,200,1500),
+ (3,&#x27;bob&#x27;,&#x27;paid&#x27;,300,900),(4,&#x27;alice&#x27;,&#x27;paid&#x27;,200,3000),(5,&#x27;alice&#x27;,&#x27;paid&#x27;,200,2500),
+ (6,&#x27;alice&#x27;,&#x27;paid&#x27;,300,4000),(7,&#x27;alice&#x27;,&#x27;cancelled&#x27;,400,1000),(8,&#x27;bob&#x27;,&#x27;paid&#x27;,500,800),
+ (9,&#x27;alice&#x27;,&#x27;paid&#x27;,50,700),(10,&#x27;alice&#x27;,&#x27;paid&#x27;,400,6000)]
+INDEX_QUERY=&#x27;&#x27;&#x27;SELECT id,total_minor FROM orders WHERE user_id=? AND status=?
+ ORDER BY created_s DESC,id DESC LIMIT 3&#x27;&#x27;&#x27;
+
+EVENTS=[dict(id=&#x27;a&#x27;,event_s=2,processing_s=2,value=4),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=9,value=6),dict(id=&#x27;c&#x27;,event_s=12,processing_s=12,value=5),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=13,value=6),dict(id=&#x27;d&#x27;,event_s=6,processing_s=14,value=3),
+ dict(id=&#x27;e&#x27;,event_s=15,processing_s=15,value=1),dict(id=&#x27;f&#x27;,event_s=7,processing_s=16,value=2)]
+
+
+class EventWindows:
+    &quot;&quot;&quot;10-second event windows; close at exclusive end &lt;= watermark, no correction.&quot;&quot;&quot;
+    def __init__(self):
+        self.seen={};self.open={};self.closed={};self.late=[];self.duplicates=0
+        self.max_event=float(&#x27;-inf&#x27;);self.watermark=float(&#x27;-inf&#x27;);self.last_processing=-1
+
+    def ingest(self,event):
+        event_id=event[&#x27;id&#x27;];time=event[&#x27;event_s&#x27;];processing=event[&#x27;processing_s&#x27;];value=event[&#x27;value&#x27;]
+        if not isinstance(event_id,str) or not event_id or any(not isinstance(x,int) or isinstance(x,bool) or x&lt;0 for x in [time,processing,value]):
+            raise ValueError(&#x27;Synthetic events require a nonempty ID and nonnegative integer fields&#x27;)
+        if processing&lt;self.last_processing:raise ValueError(&#x27;Arrivals must be in processing-time order&#x27;)
+        payload=(time,value)  # Arrival time is metadata; retry arrival time can differ.
+        if event_id in self.seen:
+            if self.seen[event_id]!=payload:raise ValueError(&#x27;Same event ID with changed payload&#x27;)
+            self.last_processing=processing;self.duplicates+=1
+            return &#x27;duplicate&#x27;
+        self.last_processing=processing;self.seen[event_id]=payload
+        start=time//10*10;end=start+10
+        if end&lt;=self.watermark:
+            self.late.append(event_id)
+            return &#x27;late side output&#x27;
+        self.open[start]=self.open.get(start,0)+value
+        self.max_event=max(self.max_event,time)
+        self.watermark=max(self.watermark,self.max_event-3)
+        for window in sorted(list(self.open)):
+            if window+10&lt;=self.watermark:self.closed[window]=self.open.pop(window)
+        return &#x27;accepted&#x27;
+
+
+def indexed_order_example(rows=INDEX_ROWS):
+    connection=sqlite3.connect(&#x27;:memory:&#x27;)
+    try:
+        connection.execute(&#x27;&#x27;&#x27;CREATE TABLE orders(id INTEGER PRIMARY KEY,user_id TEXT NOT NULL,
+          status TEXT NOT NULL,created_s INTEGER NOT NULL,total_minor INTEGER NOT NULL)&#x27;&#x27;&#x27;)
+        connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?,?,?)&#x27;,rows)
+        before=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        before_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        connection.execute(&#x27;&#x27;&#x27;CREATE INDEX idx_order_lookup
+          ON orders(user_id,status,created_s DESC,id DESC,total_minor)&#x27;&#x27;&#x27;)
+        after=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        after_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        return dict(rows_before=before,rows_after=after,same_rows=before==after,
+          chosen_named_index=any(&#x27;idx_order_lookup&#x27; in row[3] for row in after_plan),
+          sqlite_version=sqlite3.sqlite_version,before_plan=before_plan,after_plan=after_plan)
+    finally:connection.close()
+
+
+def main(inspect=False):
+    dns = DNSCache(lambda name,kind,now: &#x27;203.0.113.10&#x27; if now &lt; 20 else &#x27;203.0.113.20&#x27;)
+    for now in [0,30,60,61]:
+        print(&#x27;DNS&#x27;, now, dns.resolve(&#x27;api.example.com&#x27;,&#x27;A&#x27;,now))
+    http = PublicHTTPCache()
+    for now in [0,30,60,100,120]:
+        print(&#x27;HTTP&#x27;, now, http.get(now))
+    replicas = {key:(0,0) for key in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]}
+    print(&#x27;write v1:10 acknowledged:&#x27;, replica_write(replicas,[&#x27;A&#x27;,&#x27;B&#x27;],1,10))
+    print(&#x27;stale read C:&#x27;, replicas[&#x27;C&#x27;], &#x27;read B,C:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]))
+    print(&#x27;partial v2:20 acknowledged:&#x27;, replica_write(replicas,[&#x27;C&#x27;],2,20))
+    print(&#x27;read B,C then A,B:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]), replica_read(replicas,[&#x27;A&#x27;,&#x27;B&#x27;]))
+    connection = relational_example()
+    try:
+        print(&#x27;LEFT JOIN:&#x27;, connection.execute(LEFT_JOIN).fetchall())
+        print(&#x27;groups name/count*/count-id/count-amount/sum:&#x27;, connection.execute(GROUPS).fetchall())
+        print(&#x27;INNER JOIN rows:&#x27;, connection.execute(&#x27;SELECT COUNT(*) FROM customers c JOIN orders o ON o.customer_id=c.id&#x27;).fetchone()[0])
+        print(&#x27;positive WHERE:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id WHERE o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+        print(&#x27;positive ON:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id AND o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+    finally:
+        connection.close()
+    indexed=indexed_order_example()
+    print(&#x27;index query result, minor units:&#x27;,indexed[&#x27;rows_after&#x27;])
+    print(&#x27;index same rows:&#x27;,indexed[&#x27;same_rows&#x27;],&#x27;chosen named index:&#x27;,indexed[&#x27;chosen_named_index&#x27;])
+    windows=EventWindows()
+    for event in EVENTS:
+        decision=windows.ingest(event)
+        print(&#x27;event id/event_s/processing_s:&#x27;,event[&#x27;id&#x27;],event[&#x27;event_s&#x27;],event[&#x27;processing_s&#x27;],decision,&#x27;watermark:&#x27;,windows.watermark)
+    print(&#x27;closed [0,10) count:&#x27;,windows.closed[0],&#x27;open [10,20) count:&#x27;,windows.open[10])
+    print(&#x27;duplicate records:&#x27;,windows.duplicates,&#x27;late side IDs:&#x27;,windows.late)
+    if inspect:print(&#x27;Actual SQLite inspection:&#x27;,json.dumps(indexed))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    parser=argparse.ArgumentParser();parser.add_argument(&#x27;--inspect&#x27;,action=&#x27;store_true&#x27;)
+    main(parser.parse_args().inspect)
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/data-system-models">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-07 · Streaming data and AI features</p><h3>A watermark describes progress under a declared policy</h3><p>The checked stream-processing references distinguish event and processing clocks and explain watermark/late-data conditions. The lesson declares its own closed-window and side-output rules rather than presenting framework defaults.</p><p><b>Course interpretation：</b>A feature or assistant summary needs source lineage, aggregation version and a known late-data policy; confident text does not repair omitted events.</p><p class="metadata">Undated moving documentation, observed December 7, not a newly invented streaming mechanism. The sequential in-memory seven-record program ran; no Beam/Flink pipeline, distributed exactly-once system or model ran.</p><a href="https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data">Apache Beam and Apache Flink event-time documentation</a><p class="metadata"><a href="../../../en/lessons/102-data-pipelines-event-time/index.html">102</a> · Source checked 2026-12-08 · Next review 2027-01-08</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/101-database-index-query-plan/index.html"><span>Previous lesson</span><strong>Database indexes and query plans</strong></a><a href="../../../en/lessons/103-model-training-data-leakage/index.html"><span>Next lesson</span><strong>Model training, data splits and data leakage</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/102.png?v=0.9.0" alt="The explicit sequential policy accepts d despite event 6&lt;watermark 9 because window end 10 is still ahead. e advances watermark to 12; f cannot change the closed sum 13. No end-of-input flush occurs."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.9.0 · 2026-12-08</span></footer></body></html>

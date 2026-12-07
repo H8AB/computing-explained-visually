@@ -1,0 +1,21 @@
+Create one original 1024×1536 portrait illustrated computing infographic, crisp readable text, white background, navy headings, teal and orange data-flow arrows, diagrams/matrices/cache strips with restrained friendly AI and engineer characters. Visual mechanism is primary, not a wall of tiny prose. All content within frame, 24px bottom margin. Exact arithmetic and chronological arrows crucial. No real model/tokenizer/GPU benchmark. One language and one asset only. Title "Tokens, attention and KV caching". Subtitle "Follow one causal head, then separate prefill from the next decode pass."
+Panel 1: three position tiles A B C. "Illustrative positions, not an actual tokenizer." Tokenizers map text pieces to IDs; a token is not necessarily a word. This example STARTS from given vectors, one layer and one head:
+Q rows [1,0];[1,0];[0,1].
+K rows [1,0];[0,1];[1,1].
+V rows [2,0];[0,4];[2,4].
+Use clearly labeled compact three-row matrices, no invented numeric IDs.
+Panel 2 largest worked row 2: q₂=[1,0] dot visible k₁,k₂ → raw [1,0] → divide by √2 → [0.7071,0] → softmax [0.6698,0.3302] → weighted V₁,V₂ → output [1.3395,1.3210]. Formula Attention(Q,K,V)=softmax(QKᵀ/√dₖ + mask)V, dₖ=2.
+Small causal visibility 3×3 lower-triangular grid rows queries1,2,3 and cols keys1,2,3: visible 1 in row1;1,2 row2;1,2,3 row3; future masked −∞ BEFORE softmax (not zero).
+A result table row1 [2,0], row2 [1.3395,1.3210], row3 [1.1978,3.2089]. Explain vector outputs, not vocabulary probabilities, truth scores or a whole language model.
+Panel 3 chronological prefill/decode sequence, arrows strictly left-to-right:
+1 "PREFILL prompt A,B" computes their Q,K,V; cache [K₁,K₂] + [V₁,V₂].
+2 "Full model's last prompt output can predict next-token distribution; select C." Put full-model head/sampling OUTSIDE arithmetic example with dashed boundary.
+3 "LATER DECODE: process the now-selected C", compute q₃,k₃,v₃; append K₃,V₃; attend to all three; output row3; full model can predict the FOLLOWING token D.
+Important note do not claim row3 directly selected C; C was selected before processing C. Cache stores K/V, not Q and not verified facts.
+Panel 4 memory ruler:
+raw KV bytes = 2 × B × L × nKV × d × t × bytes/element.
+B=1,L=1,nKV=1,d=2,float32=4 bytes:
+t=2 → 32 bytes; t=3 → 48 bytes.
+Arithmetic uses Python float64; storage budget assumes float32. This excludes weights, activations, metadata and allocator overhead.
+Panel 5 modern assistant serving: valid SAME prefix/positions + authorized content → reuse K/V → compute only new positions; changed prefix/positions → invalidate/recompute. Longer context consumes memory; cache strategies may truncate/evict or preallocate, with tradeoffs. Attention weights are not factual verification. No universal latency improvement is measured.
+Footer: "Executed: scalar Q/K/V attention arithmetic and raw KV-byte calculation. No tokenizer, language model or GPU inference ran."

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 — 2026-12-08
+
+- Add original-plan topic deep dives 97–108: twelve bilingual articles and 24 new built-in GPT teaching posters.
+- Preserve the 72 canonical units, prior content and selected artwork; list additional articles separately and retain their foundation links.
+- Add complete data-system and AI-numerical examples plus a bilingual keyboard-operable action-feedback demonstration. Verify the 99/100 navigation boundary and distinguish synthetic arithmetic from production performance.
+- Include dated primary-source records, next-review dates, original prompts, provenance, image inspection notes and release verification records. Preserve prior content and selected artwork.
+
 ## 0.8.0 — 2026-12-07
 
 - Add original-plan topic deep dives 85–96: twelve bilingual articles and 24 new built-in GPT teaching posters.

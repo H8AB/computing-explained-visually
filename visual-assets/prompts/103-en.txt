@@ -1,0 +1,14 @@
+Create one polished 1024×1536 portrait educational infographic, white background, navy titles, teal/orange accents, crisp readable typography, engaging original human engineer and friendly AI assistant integrated into causal diagrams. Match a serious illustrated computing course, not a text wall. Use connected panels, arrows, tiny scatterplot and train/validation/test boundaries. Substantial mechanism in the visual; do not reduce to decorative icons. All text within canvas, footer with 24px bottom margin. No made-up benchmarks or real training claims. One asset only. Language English. Exact title: "Model training, data splits and data leakage". Subtitle: "One gradient update is arithmetic; generalization needs independent evidence."
+Panel 1: two synthetic training points plotted, (1,2) and (2,4). Formula ŷ = wx + b. Initial w = 0, b = 0, predictions [0,0], errors ŷ−y = [−2,−4]. Clearly define MSE = (1/N)Σ(ŷ−y)² (NO one-half factor); N=2; MSE=(4+16)/2=10.
+Panel 2 largest: trace the gradients, with arrows from OLD errors to BOTH updates:
+dw=(2/N)Σ(error·x)=−10
+db=(2/N)Σ(error)=−6
+learning rate η=0.1
+simultaneous w' = 0−0.1(−10)=1
+simultaneous b' = 0−0.1(−6)=0.6
+Both use the old w,b, not a recalculated gradient mid-update.
+Then predictions [1.6,2.6], errors [−0.4,−1.4], MSE=(0.16+1.96)/2=1.06. Plot initial flat line and updated line ŷ=x+0.6. Do not draw updated line through both target points: it is below both, not the optimal line.
+Panel 3: three distinct locked lanes. TRAIN: fit preprocessing and parameters; VALIDATION: choose learning rate/features/model; FINAL TEST: held out from iterative decisions. Show training feedback loops ONLY within train/validation, no test→fit arrow. A note: lower training loss does not establish unseen-data accuracy, fairness or causality.
+Panel 4: concrete two leakage paths with crossed red arrows: "Future refund status" after prediction time t → forbidden input at t; "same customer across splits" → wrong for evaluating unseen customers. Note: repeated customers are not automatically leakage when the intended task is future prediction for known customers; enforce the appropriate time boundary. Preprocessing must fit TRAIN only, apply unchanged to held-out data. This split diagram is conceptual, not an evaluated dataset.
+Panel 5: modern AI workflow: versioned tasks + provenance → developer changes model/prompt using development set → locked independent assessment → check failures and slices. If you repeatedly tune to a test score, it becomes development data. No automatic universality from a published benchmark. Small callout: tradeoffs: data coverage, drift, label quality, step size; results need declared task/conditions.
+Footer exact meaning: "Executed: one update of a tiny linear model in standard-library Python. No large model or real business model was trained or evaluated." Keep numerical values exact, clear minus signs and labels.

@@ -1,0 +1,334 @@
+{
+  "unit_id": "T09-L1",
+  "track": "T09",
+  "level": "L1",
+  "original_title_zh": "机器“学习”了什么",
+  "original_title_en": "What does a machine learn?",
+  "id": "103",
+  "slug": "model-training-data-leakage",
+  "prerequisites": [
+    "24",
+    "36"
+  ],
+  "related_unit_ids": [
+    "T09-L1",
+    "T09-L3"
+  ],
+  "lesson_type": "deep-dive",
+  "season": 9,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-training-evidence-boundary"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Google Machine Learning Crash Course — Gradient descent",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "supports": "Gradient-based parameter updates and learning-rate role; the exact MSE convention and numerical trace are independently computed here.",
+      "supports_zh": "核对基于梯度调整参数与学习率的作用；本例损失约定和数值轨迹另行实际计算。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "scikit-learn — Common pitfalls: data leakage",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+      "supports": "Prediction-time availability and fitting preprocessing only on training data.",
+      "supports_zh": "核对预测时不可得信息与仅在训练集拟合预处理的边界。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "scikit-learn — Cross-validation",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "supports": "Group and temporal split designs answer different generalization questions.",
+      "supports_zh": "核对按实体分组与按时间划分所回答的不同泛化问题。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "OpenAI API — Evaluation best practices",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "supports": "Current task-specific evaluation design, representative cases and continued failure review; no product benchmark is imported.",
+      "supports_zh": "核对当前按任务设计评估、案例覆盖与持续检查失败的做法，不移用产品基准成绩。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Model training, data splits and data leakage",
+    "dek": "Compute a complete gradient update, then protect the boundary between fitting and evidence.",
+    "scenario": "A team sees a lower loss and wants to claim a better AI system. The arithmetic and the independent assessment answer different questions.",
+    "sections": [
+      {
+        "heading": "Define the model and loss before talking about learning",
+        "paragraphs": [
+          "The teaching model is a scalar line, prediction = wx + b, with two synthetic observations: x=[1,2], y=[2,4]. These numbers carry no business units and are not a sampled population. Start with w=0 and b=0. Both predictions are zero, so prediction-minus-target errors are −2 and −4. Mean squared error is MSE=(1/N)Σ(error²); with N=2 it is (4+16)/2=10. This convention has no one-half factor. Changing that convention changes the gradient and the corresponding step-size interpretation.",
+          "A parameter is adjusted during fitting; a hyperparameter such as the learning rate is chosen around that process. Neither is a stored list of correct answers. The loss compresses particular discrepancies into one number, so a useful objective must match the actual task. Squared error treats a large residual disproportionately strongly. It does not measure factual support, group fairness or causal impact just because a lower value looks better."
+        ]
+      },
+      {
+        "heading": "Trace one simultaneous gradient update",
+        "paragraphs": [
+          "For this MSE, dw=(2/N)Σ(error·x) and db=(2/N)Σ(error). At the initial parameters these are (2/2)[(−2)·1+(−4)·2]=−10 and (2/2)[−2−4]=−6. A gradient points toward local increase, so subtracting a positive learning rate times it takes a local descent step. With η=0.1, compute both new parameters from the same old gradients: w'=0−0.1(−10)=1 and b'=0−0.1(−6)=0.6. Updating w and then recomputing only db would be a different procedure.",
+          "The new predictions are 1.6 and 2.6; residuals are −0.4 and −1.4. Their MSE is (0.16+1.96)/2=1.06. The updated line remains below both targets, so the picture must not imply a perfect fit. The standard-library Python example executes this one update, and a maintainer test checks gradients against numerical finite differences at another parameter point. Rounded decimal displays hide ordinary binary floating-point representation differences. This is one update of a tiny linear model, not training or evaluation of a large model or real business model."
+        ]
+      },
+      {
+        "heading": "Give training, validation and final testing different jobs",
+        "paragraphs": [
+          "Training data is used to fit transformations and model parameters. Validation data supports choices such as features, learning rate and model family. A final test is held away from repeated development decisions to estimate performance under a declared evaluation design. If a team repeatedly changes its system in response to the final score, that set has become part of development; a fresh independent assessment is needed for a comparable final claim.",
+          "A lower training loss is evidence about the fitted examples, not proof of generalization. Too large a learning rate can overshoot or diverge; feature scales affect useful step sizes, and one successful step does not guarantee convergence of arbitrary models. Even a clean held-out score depends on sampling, label quality, uncertainty and the match to deployment conditions. The split diagram here explains roles; no real dataset split or benchmark was executed."
+        ]
+      },
+      {
+        "heading": "Block information that would be unavailable at prediction time",
+        "paragraphs": [
+          "Suppose a service predicts a refund risk at time t. A status created only after the refund outcome cannot be used as if it were known at t. A scaler or feature selector fitted on all records can similarly let held-out observations influence training. Fit such preprocessing on training data only, then apply the fitted transformation to validation and test data. A pipeline can enforce this sequence, but it cannot infer whether a raw feature itself contains future information.",
+          "Entity overlap requires a stated goal. If the goal is performance on entirely unseen customers, randomly scattering the same customer’s records across sets may reveal customer-specific signals. Group separation is appropriate for that question. If the goal is forecasting future behavior of known customers, repeated identity is not automatically leakage; time order and feature availability still matter. Some deployments require both group and temporal controls. No one split method answers all three questions."
+        ]
+      },
+      {
+        "heading": "Connect the evidence to current AI development",
+        "paragraphs": [
+          "Modern AI applications change prompts, retrieval sources, model versions and tool behavior as well as learned parameters. Record the task definition, data provenance, available document versions and evaluation conditions when comparing changes. Include ordinary, difficult and adversarial cases, and examine failure categories and relevant groups. An automated judge needs its own validation; a fluent answer and a benchmark score do not establish correctness for every user or organization.",
+          "The long-lived principle is to protect an evidence boundary while allowing development to continue. Keep reusable development cases, reserve genuinely independent checks for final claims, and monitor new operating conditions after release. Training-data contamination, repeated public-test tuning and deployment drift can each weaken an otherwise impressive score. The current source documents support evaluation design and data hygiene, not a new universal ranking. This lesson runs only the disclosed arithmetic; it does not train, query or compare a contemporary AI service."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Model training, data splits and data leakage",
+      "nodes": [
+        {
+          "label": "Two points",
+          "detail": "x=[1,2], y=[2,4]"
+        },
+        {
+          "label": "Old state",
+          "detail": "w=b=0; MSE=10"
+        },
+        {
+          "label": "Gradients",
+          "detail": "dw=−10, db=−6"
+        },
+        {
+          "label": "One update",
+          "detail": "η=0.1 → w=1, b=0.6"
+        },
+        {
+          "label": "New state",
+          "detail": "MSE=1.06; generalization unproven"
+        }
+      ],
+      "caption": "Two synthetic observations yield one simultaneous gradient update under MSE with no one-half factor. The data-split diagram is conceptual, not an executed dataset benchmark.",
+      "alt": "Two synthetic observations yield one simultaneous gradient update under MSE with no one-half factor. The data-split diagram is conceptual, not an executed dataset benchmark."
+    },
+    "walkthrough": [
+      {
+        "title": "Specify the convention",
+        "text": "Use mean squared prediction-minus-target error, N=2, initial w=b=0."
+      },
+      {
+        "title": "Differentiate the old loss",
+        "text": "Predictions [0,0], errors [−2,−4], MSE 10, gradients dw=−10 and db=−6."
+      },
+      {
+        "title": "Update both parameters together",
+        "text": "At η=0.1, use the same old gradients to obtain w=1 and b=0.6."
+      },
+      {
+        "title": "Recompute the result",
+        "text": "Predictions [1.6,2.6] give MSE 1.06; the line still misses both targets."
+      },
+      {
+        "title": "Keep evidence independent",
+        "text": "Fit preprocessing on training data, choose with validation, and protect final testing from repeated tuning; enforce time/entity conditions."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Lower training loss proves a better deployed system.",
+        "correction": "It establishes a change on the fitted examples; deployment accuracy and safety require independent, task-specific evidence."
+      },
+      {
+        "claim": "A random split always prevents leakage.",
+        "correction": "Future features, fitted preprocessing and overlapping entities can violate the intended evaluation boundary."
+      }
+    ],
+    "industry": {
+      "title": "Predict the information actually available",
+      "body": "Feature timelines, entity groups, preprocessing provenance and deployment drift determine whether an evaluation answers the operational question."
+    },
+    "ai": {
+      "title": "Treat model and prompt changes as testable proposals",
+      "body": "Version tasks and sources, inspect failure groups, and reserve independent evidence while development cases grow."
+    },
+    "takeaways": [
+      "State the loss definition and compute updates from the intended parameter state.",
+      "Choose split boundaries to match time, entities and the deployment question.",
+      "Distinguish fitted loss reduction from independent evidence of useful generalization."
+    ],
+    "glossary": [
+      {
+        "term": "Parameter",
+        "definition": "A fitted value, such as w or b, adjusted by the training procedure."
+      },
+      {
+        "term": "Gradient",
+        "definition": "Local derivatives of loss with respect to the parameters."
+      },
+      {
+        "term": "Learning rate",
+        "definition": "A chosen scale for a gradient update."
+      },
+      {
+        "term": "Data leakage",
+        "definition": "Information outside the intended training or prediction boundary influencing development or assessment."
+      },
+      {
+        "term": "Held-out data",
+        "definition": "Data reserved from specified fitting or repeated selection decisions."
+      }
+    ]
+  },
+  "zh": {
+    "title": "模型训练、数据划分与数据泄漏",
+    "dek": "复算完整梯度更新，再保护拟合过程与独立证据之间的边界。",
+    "scenario": "团队看到损失下降，想据此宣称AI系统更好。计算做对与评估独立，回答的是不同问题。",
+    "sections": [
+      {
+        "heading": "先定义模型与损失，再讨论学习",
+        "paragraphs": [
+          "教学模型是一条标量直线：预测值=wx+b。只有两个合成观测，x=[1,2]、y=[2,4]；数字没有业务单位，也不是抽样得到的人群数据。初始w=0、b=0，两个预测都是0，因此“预测值减目标值”的误差为−2、−4。均方误差MSE=(1/N)Σ(误差²)，N=2时得到(4+16)/2=10。本例定义没有1/2因子；换一种损失约定，梯度与步长的对应关系也会变。",
+          "参数是在拟合中调整的量；学习率这类超参数用于控制拟合过程，需要通过开发时的选择确定。两者都不是一份已存好的正确答案清单。损失把特定差异压缩成一个数，因此目标必须对应实际任务。平方误差会较重地惩罚大残差，但它不会因为变小就自动衡量事实依据、群体公平或因果效果。"
+        ]
+      },
+      {
+        "heading": "完整跟随一次同时更新",
+        "paragraphs": [
+          "按上述MSE定义，dw=(2/N)Σ(误差·x)，db=(2/N)Σ误差。初始位置得到(2/2)[(−2)·1+(−4)·2]=−10，以及(2/2)[−2−4]=−6。梯度指向局部增大的方向，因此用参数减去正学习率乘梯度，尝试向局部下降方向移动。η=0.1时，两项都用旧参数处的同一组梯度：w'=0−0.1(−10)=1，b'=0−0.1(−6)=0.6。先更新w，再单独重算db，会变成另一种过程。",
+          "新预测为1.6、2.6，新误差为−0.4、−1.4，新MSE=(0.16+1.96)/2=1.06。新直线仍低于两个目标点，不能画成已完美拟合。Python标准库示例实际复算了这一次更新；维护测试还在另一个参数位置用数值差分核对梯度。十进制显示经过舍入，不能据此忽略二进制浮点表示误差。这里仅执行微型线性模型的一次梯度更新，未训练或评测大模型、真实业务模型。"
+        ]
+      },
+      {
+        "heading": "让训练、验证与最终测试承担不同职责",
+        "paragraphs": [
+          "训练集用于拟合预处理与模型参数；验证集用于选择特征、学习率或模型类别；最终测试集应隔离于反复的开发选择，在明确的评估设计下提供独立证据。若团队不断照着最终测试分数修改系统，这批数据事实上已经进入开发过程。若还要作同等独立的最终结论，就需要新的保留评估，而不是给原测试集换个名字。",
+          "训练损失下降，只说明对这些拟合样本的误差发生变化，不证明泛化。学习率过大可能越过下降区域甚至发散，特征尺度会影响合适步长，一次成功更新也不保证任意模型最终收敛。即使保留集没有明显泄漏，成绩仍取决于抽样、标签质量、不确定性，以及它与上线条件是否相符。本课划分图说明各集合的职责，没有实际运行真实数据集的划分或基准评测。"
+        ]
+      },
+      {
+        "heading": "阻断预测当时不可能获得的信息",
+        "paragraphs": [
+          "设服务在时间t预测退款风险。只有退款发生后才产生的状态，不能倒过来充当t时已知的输入。若在全部数据上拟合归一化器或特征选择器，也可能让保留样本影响训练。应只用训练集拟合这些变换，再把已拟合的变换应用于验证与测试数据。流水线可以固定这一顺序，但不会自行判断原始特征是否已经夹带未来信息。",
+          "同一实体是否可跨集合，要先明确评估目标。若想预测从未见过的新客户，把同一客户的记录随机散到各集合，可能泄露客户特有信号，此时按客户分组隔离才对应问题。若目标是预测已知客户的未来行为，客户重复不自动等于泄漏，但仍须保证时间顺序与特征可得性。有些场景同时需要实体分组与时间限制，不能把一种划分法当成所有问题的通用答案。"
+        ]
+      },
+      {
+        "heading": "把证据边界接到当代AI开发",
+        "paragraphs": [
+          "当代AI应用除了模型参数，还会改提示词、检索资料、模型版本与工具行为。比较改动时，应记录任务定义、数据来源、当时可用的文档版本与评估条件，纳入常规、困难和对抗案例，并检查失败类型及相关群体。自动评审器也需要验证；语言流畅或某个基准得分较高，并不证明它适合所有用户、组织与业务。",
+          "长期适用的原则是：允许开发持续进行，同时保护结论所依赖的独立证据边界。开发集可反复使用，最终主张另留独立检查，发布后继续观察新环境。训练数据污染、反复针对公开测试调优、部署后的分布漂移，都可能削弱漂亮分数的含义。所引当前资料用于核对评估设计与数据规范，不构成新的普遍模型排名。本课只运行已披露的算术，没有调用或比较当前AI服务。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "模型训练、数据划分与数据泄漏",
+      "nodes": [
+        {
+          "label": "两个点",
+          "detail": "x=[1,2]，y=[2,4]"
+        },
+        {
+          "label": "旧状态",
+          "detail": "w=b=0；MSE=10"
+        },
+        {
+          "label": "梯度",
+          "detail": "dw=−10，db=−6"
+        },
+        {
+          "label": "一次更新",
+          "detail": "η=0.1 → w=1，b=0.6"
+        },
+        {
+          "label": "新状态",
+          "detail": "MSE=1.06；尚未证明泛化"
+        }
+      ],
+      "caption": "两个合成观测，在没有1/2因子的均方误差定义下完成一次同时更新。数据划分图为概念示意，没有执行真实数据集基准。",
+      "alt": "两个合成观测，在没有1/2因子的均方误差定义下完成一次同时更新。数据划分图为概念示意，没有执行真实数据集基准。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定定义",
+        "text": "使用预测值减目标值的均方误差，N=2，初始w=b=0。"
+      },
+      {
+        "title": "计算旧位置梯度",
+        "text": "预测[0,0]，误差[−2,−4]，MSE为10，dw=−10、db=−6。"
+      },
+      {
+        "title": "同时更新",
+        "text": "η=0.1，两项用同一组旧梯度，得到w=1、b=0.6。"
+      },
+      {
+        "title": "重新计算",
+        "text": "预测[1.6,2.6]，MSE变为1.06；直线仍未经过两个目标点。"
+      },
+      {
+        "title": "保留独立证据",
+        "text": "预处理只在训练集拟合，验证集用于选择，最终测试隔离于反复调优，并检查时间与实体边界。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "训练损失更低就证明上线系统更好。",
+        "correction": "它只证明拟合样本上的变化；部署准确性与安全性还需独立、按任务设计的证据。"
+      },
+      {
+        "claim": "随机划分总能防止泄漏。",
+        "correction": "未来特征、预处理拟合和实体重叠，都可能破坏预期评估边界。"
+      }
+    ],
+    "industry": {
+      "title": "预测当时真正可得的信息",
+      "body": "特征时间线、实体分组、预处理来源与环境漂移，决定评估能否回答实际运行问题。"
+    },
+    "ai": {
+      "title": "把模型和提示词改动当作待检验方案",
+      "body": "记录任务和资料版本，检查失败群体；开发案例可增加，最终结论仍需独立证据。"
+    },
+    "takeaways": [
+      "先写清损失定义，并从正确的参数状态计算更新。",
+      "按时间、实体与部署问题确定划分边界。",
+      "区分拟合损失下降与证明泛化有用的独立证据。"
+    ],
+    "glossary": [
+      {
+        "term": "参数",
+        "definition": "由拟合过程调整的量，如w和b。"
+      },
+      {
+        "term": "梯度",
+        "definition": "损失对各参数的局部导数。"
+      },
+      {
+        "term": "学习率",
+        "definition": "控制一次梯度更新幅度的选定系数。"
+      },
+      {
+        "term": "数据泄漏",
+        "definition": "预期训练或预测边界之外的信息影响开发或评估。"
+      },
+      {
+        "term": "保留数据",
+        "definition": "隔离于指定拟合过程或反复选择的数据。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-08"
+}

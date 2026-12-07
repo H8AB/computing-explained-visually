@@ -1,0 +1,40 @@
+{
+  "lesson_id": "102",
+  "language": "en",
+  "path": "visual-assets/en/102.png",
+  "prompt_path": "visual-assets/prompts/102-en.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "revised_at": "2026-12-07",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "cf4a4583763ee55643c7b9bb390c443dcad5c4725c8fc80d68a149336664b448",
+  "review_notes": "Final selected image individually inspected with view_image. All seven id/event_s/processing_s/value rows and watermark trace −1,5,9,9,9,12,12 checked. Dedup precedes window-closed check; d(event 6, processing 14) remains accepted because window end 10 exceeds watermark 9. e advances 12 and closes 4+6+3=13; second window remains 5+1=6; f(value 2) is side output and duplicate count is 1. Changed payload under same ID is rejected; changed processing time alone is not payload change. Window arrows, no automatic end-of-input closure and AI lineage/correction limits checked. Replaced compressed event/value prose and shorthand sums with explicit spaced labels and 4+6+3=13 / 5+1=6. Preserved policy order, all table rows and all counters. Actual seven-record local policy and shared seven data-model maintenance tests; no distributed sources/sinks, durable restart, concurrent exactly-once protocol, Beam/Flink/cloud or model execution. Watermark is not proof that no older record will arrive.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/102-en-correction-1.txt",
+    "visual-assets/prompts/102-en-correction-2.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/102-en-correction-1.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/102-en-correction-2.txt",
+  "previous_sha256": "241dd02d3a6f7199e383ca7379cd6b2a54da1e238e7f257e930f2ce235980437",
+  "generation_history": [
+    {
+      "prompt_path": "visual-assets/prompts/102-en.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "32515cc9089b4aff8e08ddfece85072a24d29bd7a66bd20320e3fc1192fbe778"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/102-en-correction-1.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "241dd02d3a6f7199e383ca7379cd6b2a54da1e238e7f257e930f2ce235980437"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/102-en-correction-2.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "cf4a4583763ee55643c7b9bb390c443dcad5c4725c8fc80d68a149336664b448"
+    }
+  ]
+}

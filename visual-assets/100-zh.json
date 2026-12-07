@@ -1,0 +1,60 @@
+{
+  "lesson_id": "100",
+  "language": "zh",
+  "path": "visual-assets/zh/100.png",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-08",
+  "prompt_path": "visual-assets/prompts/100-zh.txt",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "1c27f944dcf769eb8b06a5405c3a47921aea7d6493fa17347d15e347f6f993ca",
+  "review_status": "passed",
+  "review_notes": "Directly viewed final selected PNG with view_image, maximum two images per call; checked labels, numeric states, table cells, arrows and limits. Three customers and all four orders, currency CNY integer yuan and NULL/zero meanings checked. Four LEFT JOIN rows, INNER first three, unmatched order13 omitted from this customer-first result. ON matching→outer-row padding→WHERE filtering; positive WHERE1 row versus ON3 rows. All12 aggregate values/NULL checked; known zero counts as non-NULL; SUM without non-NULL inputs is NULL. Ada20 means sum of known amounts, not complete spending; COALESCE is an explicit report rule, not evidence unknown amounts are zero. Final bottom query uses COUNT(o.id) AS orders and SUM(o.amount) AS known_sum; EN expected small table is Ada2/20,Bo1/0,Cy0/NULL, distinct from main COUNT(*) Cy1. AI natural-language request, SQL candidate, keys/grain/permissions/NULL checks, fixture and coverage report align. Targeted corrections: ZH removed three misleading row arrows, then removed the remaining arrow ending on an order data row; field relation text alone remains. Both bottom AI candidates now include complete COUNT(o.id)+SUM query and question requesting orders/known sums. EN expected mini-table changed to orders/known_sum with Cy0/NULL; main COUNT(*) comparison table remains Cy1. No independent human-expert review, learner study or product benchmark is claimed.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/100-zh-correction.txt",
+    "visual-assets/prompts/100-zh-correction-2.txt"
+  ],
+  "prior_versions": [
+    {
+      "lesson_id": "100",
+      "language": "zh",
+      "path": "visual-assets/zh/100.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-08",
+      "prompt_path": "visual-assets/prompts/100-zh.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "7979cb1ea6ae21aea7410570bfbbd3d620d678b03cbd3b20bb582283919be1fa",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "archived_path": "visual-assets/drafts/100-zh-7979cb1e.png"
+    },
+    {
+      "lesson_id": "100",
+      "language": "zh",
+      "path": "visual-assets/zh/100.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-08",
+      "prompt_path": "visual-assets/prompts/100-zh.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "1405940887a9c77c824056df136c1c56facd8e8254aa6744d5c59fb6914065c6",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "correction_prompt_paths": [
+        "visual-assets/prompts/100-zh-correction.txt"
+      ],
+      "revised_at": "2026-12-08",
+      "archived_path": "visual-assets/drafts/100-zh-14059408.png"
+    }
+  ],
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07-97-100"
+}

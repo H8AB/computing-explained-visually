@@ -1,0 +1,328 @@
+{
+  "id": "100",
+  "unit_id": "T07-L1",
+  "slug": "relational-joins-null-aggregates",
+  "track": "T07",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T07-L1",
+    "T07-L3"
+  ],
+  "prerequisites": [
+    "19",
+    "21"
+  ],
+  "original_title_zh": "表、关系和查询",
+  "original_title_en": "Tables, relationships, and queries",
+  "season": 9,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-sql-null-contracts"
+  ],
+  "verified_at": "2026-12-08",
+  "minutes": 20,
+  "en": {
+    "title": "Relational databases, joins and null values",
+    "dek": "A missing amount, a known zero and no matching order are different facts.",
+    "scenario": "A colleague asks an AI assistant to include every customer, count their orders and report spending. A syntactically valid query can silently drop a customer or hide an unknown amount.",
+    "sections": [
+      {
+        "heading": "1. State the tables, keys and meaning of each field",
+        "paragraphs": [
+          "Use three fictional customers (id,name): (1,Ada), (2,Bo), (3,Cy). Four orders have fields (id,customer_id,amount): (10,1,20), (11,1,NULL), (12,2,0), (13,NULL,7). Amounts are teaching assumptions in whole CNY yuan in both language editions. NULL amount means no amount was recorded; zero means a known amount of zero. Order 13 has no recorded customer association. These are this lesson’s independent input tables, not observed business data.",
+          "The customer primary key identifies one customer; an order’s customer_id refers to it when a value is present. The SQLite example enables foreign-key enforcement and deliberately permits that reference to be NULL. Joining on customer_id=id therefore creates a one-to-many relationship: Ada can produce two result rows. Duplicated customer names across those rows do not make the orders duplicates. A query must define whether its output unit is a customer, an order or a joined row before counting."
+        ]
+      },
+      {
+        "heading": "2. Follow every output row of the left join",
+        "paragraphs": [
+          "Start from customers c LEFT JOIN orders o ON o.customer_id=c.id. Selecting customer name, order ID and amount yields (Ada,10,20), (Ada,11,NULL), (Bo,12,0), (Cy,NULL,NULL). The first three rows are matched pairs. Cy has no matching order, so the outer join adds one row with NULL in the order columns. An INNER JOIN on the same condition returns only the three matched pairs and does not include Cy. For display, ORDER BY c.id,o.id fixes the row sequence; a query without ordering does not guarantee this sequence.",
+          "A left join preserves unmatched rows of its left input, not every row of both tables. Order 13 still exists in orders, but it has no matching customer and does not appear in this customer-first result. The NULLs also have different explanations: Ada’s order 11 exists with an unrecorded amount, while Cy’s NULL order ID is introduced because no order matched. Keeping order identity in the result makes that distinction visible. An AI summary must not invent an order for Cy or erase Ada’s unknown amount."
+        ]
+      },
+      {
+        "heading": "3. Separate join conditions from later filtering",
+        "paragraphs": [
+          "SQL NULL is not interchangeable with zero or an empty string, and SQL itself does not tell you why a value is missing. Comparisons such as NULL=0, NULL=NULL and NULL>0 evaluate to unknown, not true; use IS NULL when testing for missingness. WHERE keeps only rows whose predicate is true. It removes unknown as well as false, so treating unknown as if it were an ordinary number can change which people or records survive.",
+          "Adding WHERE o.amount>0 after the left join leaves only (Ada,10): Bo’s zero is false, Ada’s missing amount is unknown and Cy’s padded NULL is unknown. Moving that positive-amount condition into ON instead keeps all customers, yielding (Ada,10), (Bo,NULL), (Cy,NULL). Those two queries answer different questions. The difference comes from outer-row creation happening after ON matching and before WHERE filtering, not from a formatting choice in SQL. Neither query establishes that excluded amounts are zero."
+        ]
+      },
+      {
+        "heading": "4. Compare four aggregates on the unfiltered result",
+        "paragraphs": [
+          "Return to the original, unfiltered LEFT JOIN and group by c.id,c.name. In the order COUNT(*), COUNT(o.id), COUNT(o.amount), SUM(o.amount), Ada gives (2,2,1,20), Bo gives (1,1,1,0), and Cy gives (1,0,0,NULL). COUNT(*) counts joined rows, including Cy’s added row. COUNT(o.id) counts actual matched orders here because their IDs are non-NULL. COUNT(o.amount) counts recorded amounts, including the known zero.",
+          "SUM ignores NULL inputs and returns NULL when there are no non-NULL inputs. Ada’s 20 is therefore the sum of known amounts, not established spending across both orders. Bo’s zero is a known numerical result; Cy has no matched orders and no inputs for SUM. Replacing a NULL aggregate with zero can be a deliberate reporting rule, but it must not conceal missing amounts or data coverage. Report order count and known-amount count beside the sum. Grouping by customer ID also avoids merging different customers who happen to share a name."
+        ]
+      },
+      {
+        "heading": "5. Define the business question before accepting AI-written SQL",
+        "paragraphs": [
+          "The current Databricks Genie documentation, updated December 2, 2026 and observed December 8, describes natural-language data questions and agent environments configured with datasets, metrics and business rules. That product direction makes precise definitions more important: “include everyone”, “count orders” and “spending” are not automatically the same as an inner join, COUNT(*) and a complete total. Provider documentation describes capabilities, not independent evidence that an assistant will choose the right query here.",
+          "A trusted application must supply permitted tables, actor permissions, field meanings and reporting scope; bound values do not grant access. Inspect the generated query and result identities, compare them with known cases, and preserve NULL and coverage caveats in the final answer. The standard-library example actually executes these statements in an in-memory SQLite database and checks exact rows and aggregates. No Databricks service, language model, production dataset or performance benchmark ran. SQL execution establishes what this query returned, not whether an unstated business interpretation was correct."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Relational databases, joins and null values",
+      "nodes": [
+        {
+          "label": "Inputs",
+          "detail": "3 customers; 4 orders; whole fictional CNY amounts 20, NULL, 0, 7"
+        },
+        {
+          "label": "LEFT JOIN",
+          "detail": "Ada has 2 rows, Bo 1, Cy one padded row; order 13 is unmatched"
+        },
+        {
+          "label": "WHERE versus ON",
+          "detail": "Positive amount after join →1 row; inside ON →3 customer rows"
+        },
+        {
+          "label": "Count and sum",
+          "detail": "Ada 2/2/1/20; Bo 1/1/1/0; Cy 1/0/0/NULL"
+        }
+      ],
+      "caption": "Aggregate columns are COUNT(*), COUNT(order id), COUNT(amount), SUM(amount) on the unfiltered LEFT JOIN. Ada’s 20 counts only recorded amounts; it is not a complete spending total. Prices are fictional whole CNY yuan.",
+      "alt": "Customer and order input tables lead to all four LEFT JOIN rows, contrasting positive filters, three aggregate rows and an AI reporting boundary that preserves missing data."
+    },
+    "walkthrough": [
+      {
+        "title": "Keep the input meanings",
+        "text": "Distinguish unrecorded amount, known zero and absent customer association in the four orders."
+      },
+      {
+        "title": "Follow all four rows",
+        "text": "LEFT JOIN keeps Cy with a padded row, while INNER JOIN has only the three matched orders."
+      },
+      {
+        "title": "Choose the filter location",
+        "text": "WHERE amount>0 leaves Ada’s order 10; the same condition in ON keeps Ada, Bo and Cy."
+      },
+      {
+        "title": "Name every aggregate",
+        "text": "For Ada, two order IDs but only one recorded amount produce known sum 20, not a complete total."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "LEFT JOIN preserves every order in the right table.",
+        "correction": "It preserves each left-side customer; order 13 with no matching customer is not included."
+      },
+      {
+        "claim": "COUNT(*) is always the number of orders.",
+        "correction": "It counts result rows, including Cy’s padded outer row; COUNT(o.id) is the matched-order count in this schema."
+      },
+      {
+        "claim": "SUM=20 proves Ada’s complete spending is 20 yuan.",
+        "correction": "One of her two orders has an unknown amount; 20 is only the sum of recorded amounts."
+      }
+    ],
+    "industry": {
+      "title": "Keep the reporting unit explicit",
+      "body": "Customer counts, order counts and known amounts differ even when they come from one SQL statement."
+    },
+    "ai": {
+      "title": "Natural-language reporting still needs definitions",
+      "body": "An assistant must preserve row identity, permissions and missing-data meaning; valid SQL is not a verified business answer."
+    },
+    "takeaways": [
+      "Define keys and output units before joining and counting.",
+      "Keep ON, outer-row creation and WHERE filtering distinct.",
+      "Report NULL and known-amount coverage alongside aggregates."
+    ],
+    "glossary": [
+      {
+        "term": "Primary key",
+        "definition": "A field or field combination identifying a row uniquely."
+      },
+      {
+        "term": "LEFT JOIN",
+        "definition": "A join retaining unmatched left rows with NULLs in the right-side columns."
+      },
+      {
+        "term": "NULL",
+        "definition": "An absent SQL value whose business cause requires a separate definition."
+      },
+      {
+        "term": "Aggregate",
+        "definition": "A calculation over a group of rows, with operation-specific NULL behavior."
+      }
+    ]
+  },
+  "zh": {
+    "title": "关系数据库、连接查询与空值",
+    "dek": "金额未记录、明确为零、没有匹配订单，表达的是三种不同事实。",
+    "scenario": "同事请AI助手列出所有客户、订单数和消费金额。SQL即使能运行，也可能悄悄漏掉客户，或把未知金额藏进一个看似完整的总数。",
+    "sections": [
+      {
+        "heading": "1. 先写清表、键与字段含义",
+        "paragraphs": [
+          "虚构客户表为（编号，姓名）：（1，Ada）、（2，Bo）、（3，Cy）。订单表字段为（编号，客户编号，金额），四行为（10，1，20）、（11，1，NULL）、（12，2，0）、（13，NULL，7）。中英文均以人民币整元作教学假设。金额NULL表示未记录，0表示已知为零；订单13没有记录客户关联。这是本课独立输入，不是真实业务数据。",
+          "客户主键唯一标识客户；订单的客户编号在有值时引用它。SQLite示例开启外键检查，并明确允许该关联为NULL。按客户编号连接时，一位客户可以有多笔订单，因此Ada会产生两行结果；姓名重复出现不等于订单重复。统计之前，必须明确一行代表客户、订单，还是连接后的结果行。"
+        ]
+      },
+      {
+        "heading": "2. 完整跟踪左连接的每一行",
+        "paragraphs": [
+          "从customers c LEFT JOIN orders o ON o.customer_id=c.id开始，选择客户名、订单编号和金额，得到（Ada，10，20）、（Ada，11，NULL）、（Bo，12，0）、（Cy，NULL，NULL）。前三行是匹配的记录对。Cy没有订单匹配，外连接因此补一行，把订单列填为NULL；相同条件的INNER JOIN只返回前三行，不包含Cy。 展示时用ORDER BY c.id,o.id固定客户、订单编号顺序；没有排序的查询并不保证这一顺序。",
+          "左连接保留左表中没有匹配的行，不保留两张表的所有行。订单13仍在订单表里，只因没有客户匹配，不出现在这张以客户为起点的报表中。NULL的原因也不相同：Ada的订单11确实存在，只是金额未记录；Cy的空订单编号则来自“没有订单匹配”的补行。保留订单编号有助于区分，AI不能替Cy编出订单，也不能抹掉Ada的未知金额。"
+        ]
+      },
+      {
+        "heading": "3. 连接条件与之后的筛选不能混为一谈",
+        "paragraphs": [
+          "SQL的NULL不等于0或空字符串，SQL本身也不会解释缺失原因。NULL=0、NULL=NULL、NULL>0这类比较结果为“未知”，不是真；判断空值应使用IS NULL。WHERE只留下条件为真的行，假和未知都会被排除。若把未知当成普通数字处理，就可能改变哪些客户或订单被保留。",
+          "在左连接后增加WHERE o.amount>0，只剩（Ada，10）：Bo的0不满足条件，Ada的未知金额与Cy的补行NULL也不为真。若把金额大于0放进ON，结果则为（Ada，10）、（Bo，NULL）、（Cy，NULL），所有客户仍在。这两条查询回答不同问题：外连接在ON匹配之后、WHERE筛选之前补行，差别不是SQL排版，也不能据此把被排除金额认定为0。"
+        ]
+      },
+      {
+        "heading": "4. 在原始未筛选结果上对比四种聚合",
+        "paragraphs": [
+          "回到未增加上述筛选的LEFT JOIN，按c.id、c.name分组。依次计算COUNT(*)、COUNT(o.id)、COUNT(o.amount)、SUM(o.amount)，Ada得到（2，2，1，20），Bo为（1，1，1，0），Cy为（1，0，0，NULL）。COUNT(*)数结果行，连Cy的补行也算；本表订单编号不为空，因此COUNT(o.id)数真正匹配的订单；COUNT(o.amount)数已记录金额，包含已知的0。",
+          "SUM跳过NULL，没有非空输入时返回NULL。Ada的20因此只是已知金额之和，不能当作两笔订单的完整消费额；Bo的0是明确数值，Cy则没有匹配订单，也没有可供SUM累加的金额。把空聚合改为0可以是明确的报表规则，但不能因此掩盖未记录金额或数据覆盖范围。应把订单数、已知金额数与合计一起报告；按客户编号分组，也能避免把同名的不同客户合并。"
+        ]
+      },
+      {
+        "heading": "5. 接受AI生成SQL前，先定义业务问题",
+        "paragraphs": [
+          "2026年12月8日核对的Databricks Genie文档注明12月2日更新，介绍自然语言数据提问，以及用数据集、指标和业务规则配置智能体环境。这类发展让定义更重要：“列出所有客户”“数订单”“消费金额”，不能自动替换成内连接、COUNT(*)和完整总额。厂商资料描述能力方向，不是助手在本例必然选对查询的独立证据。",
+          "可信应用仍要提供允许访问的表、执行者权限、字段含义和统计范围；参数绑定不会授予权限。应检查生成查询与返回记录，和已知案例对照，并在最终回答保留空值与覆盖条件。标准库示例已实际在内存SQLite中执行这些语句，核对全部行与聚合；没有调用Databricks、大模型或生产数据，也未测量性能。SQL执行只能证明这条查询返回了什么，不能替一个未说明的业务定义背书。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "关系数据库、连接查询与空值",
+      "nodes": [
+        {
+          "label": "输入",
+          "detail": "3位客户、4笔订单；虚构整元金额20、NULL、0、7"
+        },
+        {
+          "label": "左连接",
+          "detail": "Ada两行、Bo一行、Cy一补行；订单13不匹配"
+        },
+        {
+          "label": "WHERE与ON",
+          "detail": "连接后筛正金额只剩1行；ON内筛选仍保留3位客户"
+        },
+        {
+          "label": "计数与求和",
+          "detail": "Ada 2/2/1/20；Bo 1/1/1/0；Cy 1/0/0/NULL"
+        }
+      ],
+      "caption": "聚合列依次为COUNT(*)、COUNT(订单编号)、COUNT(金额)、SUM(金额)，基于未筛选LEFT JOIN。Ada的20只是已记录金额之和，不是完整消费额；金额均为虚构人民币整元。",
+      "alt": "客户与订单输入表展示四条左连接输出、正金额条件位置的差别、三组聚合，以及保留未知数据的AI报表流程。"
+    },
+    "walkthrough": [
+      {
+        "title": "保留输入含义",
+        "text": "四笔订单区分金额未记录、已知为零与没有记录客户关联。"
+      },
+      {
+        "title": "跟完四条结果",
+        "text": "左连接给Cy补行，内连接则只有三条匹配订单。"
+      },
+      {
+        "title": "选择筛选位置",
+        "text": "WHERE金额大于0只留Ada10，同条件放ON仍保留Ada、Bo、Cy。"
+      },
+      {
+        "title": "说清聚合名称",
+        "text": "Ada有两笔订单，却只有一笔记录金额；合计20不是完整消费额。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "左连接保留右表中的全部订单。",
+        "correction": "它保留每位左侧客户；没有客户匹配的订单13不在结果里。"
+      },
+      {
+        "claim": "COUNT(*)总等于订单数。",
+        "correction": "它数结果行，包含Cy的补行；本表COUNT(o.id)才是匹配订单数。"
+      },
+      {
+        "claim": "SUM=20就证明Ada完整消费20元。",
+        "correction": "她两笔订单中有一笔金额未知，20只是已记录金额之和。"
+      }
+    ],
+    "industry": {
+      "title": "先明确报表统计的对象",
+      "body": "客户数、订单数和已知金额，即使来自同一条SQL，也不是一回事。"
+    },
+    "ai": {
+      "title": "自然语言报表仍需要定义",
+      "body": "助手须保留记录、权限和缺失含义，SQL合法不等于业务答案已核实。"
+    },
+    "takeaways": [
+      "先明确键与一行代表的对象，再连接和计数。",
+      "分清ON匹配、外连接补行与WHERE筛选。",
+      "聚合旁保留空值和已知金额覆盖情况。"
+    ],
+    "glossary": [
+      {
+        "term": "主键",
+        "definition": "唯一标识一行记录的字段或字段组合。"
+      },
+      {
+        "term": "左连接",
+        "definition": "没有右侧匹配的左表行仍被保留，右侧列填NULL。"
+      },
+      {
+        "term": "NULL",
+        "definition": "SQL中的空值，缺失的业务原因需要另行定义。"
+      },
+      {
+        "term": "聚合",
+        "definition": "对一组结果行进行计算，各函数对NULL的处理有所不同。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "select",
+      "title": "SQLite — SELECT",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "supports": "Checks matched pairs, outer-row padding, ON-before-WHERE semantics and grouping; all example rows were separately executed.",
+      "supports_zh": "核对匹配、外连接补行、ON与WHERE顺序及分组；本例全部输出另行实际执行。",
+      "checked": "2026-12-08",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "id": "aggregates",
+      "title": "SQLite — Built-in aggregate functions",
+      "url": "https://www.sqlite.org/lang_aggfunc.html",
+      "supports": "Checks COUNT and SUM behavior with NULL, including SUM without non-NULL inputs; exact values come from our fixture.",
+      "supports_zh": "核对COUNT、SUM及没有非空输入时的行为；具体数值来自本课数据。",
+      "checked": "2026-12-08",
+      "observed_at": "2026-12-08",
+      "published": null,
+      "document_updated_at": "2025-11-13",
+      "publication_date_status": "documentation update, not initial publication"
+    },
+    {
+      "id": "expressions",
+      "title": "SQLite — SQL language expressions",
+      "url": "https://www.sqlite.org/lang_expr.html",
+      "supports": "Checks unknown comparison results and IS NULL; this lesson does not equate every NULL with the same business cause.",
+      "supports_zh": "核对空值比较与IS NULL，不把所有NULL都解释为同一种业务原因。",
+      "checked": "2026-12-08",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "id": "genie",
+      "title": "Databricks — Genie",
+      "url": "https://docs.databricks.com/aws/en/genie/",
+      "supports": "Current vendor documentation describes natural-language questions plus dataset/metric/business-rule configuration. No service or model was run.",
+      "supports_zh": "核对当前厂商资料中的自然语言提问及数据、指标、业务规则配置，未运行其服务或模型。",
+      "checked": "2026-12-08",
+      "observed_at": "2026-12-08",
+      "published": null,
+      "document_updated_at": "2026-12-02",
+      "publication_date_status": "documentation update, not initial publication"
+    }
+  ],
+  "review_due_at": "2027-06-08"
+}

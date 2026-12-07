@@ -1,0 +1,12 @@
+Use case: precise-object-edit. Only edit the BOTTOM AI workflow panel of referenced English1024×1536 poster; keep all upper inputs, joins, filters, full aggregate table and explanations unchanged.
+1 Natural-language request becomes “Include every customer; count orders and known sums”.
+2 AI-written SQL candidate must be exactly this complete seven-line query, with readable lettering (resize only within this card if needed):
+SELECT c.name,
+COUNT(o.id) AS orders,
+SUM(o.amount) AS known_sum
+FROM customers c
+LEFT JOIN orders o
+ON o.customer_id=c.id
+GROUP BY c.id,c.name;
+3 In the bottom Known fixture card, retain the upper four-row joined table unchanged. Change ONLY its LOWER small aggregate table headers to “Name | orders | known_sum” and exact rows “Ada | 2 | 20”, “Bo | 1 | 0”, “Cy | 0 | NULL”. Its query now counts non-NULL order IDs: Cy has zero orders. The main larger upper table COUNT(*) still correctly has Cy=1, and MUST NOT change.
+Keep the right reporting card, permissions/checklist, SQL truth note, all arrows, units and footer unchanged. All three known sums remain Ada20/Bo0/CyNULL, and20remains known amounts only, not complete spending. Nothing outside this bottom AI workflow panel may change.

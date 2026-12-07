@@ -1,0 +1,14 @@
+Use case scientific-educational. Original illustrated computing-course core poster exactly1024×1536, opaque cream paper, navy text, teal fresh/validated states, amber permitted old data, blue origin/cache devices, friendly AI assistant. Clear direct title and moderate-density diagrams with readable labels, no long paragraphs, logos, exercises, tiny sources or detached news card.
+Exact synthetic request GET /catalog; initial response200,bodycatalog-v1,ETag"v1",Cache-Control:public,max-age=60. Alltimesseconds; Date equals response time, Age0,transferdelayignored. This simplification must be stated.
+Main cache/origin timeline with six events:
+0:origin→cache200+catalog-v1+ETag"v1";fresh until60.
+30:freshhit→reusev1;NOoriginrequest.
+60:stale→cache sends If-None-Match:"v1" toorigin; unchangedorigin→304NotModified;NOnewbody; retaincatalog-v1andupdatefreshness to120.
+90:originchanges tobodycatalog-v2,ETag"v2";nopushinvalidation.
+100:cachev1stillfreshuntil120→reusev1 despiteoriginv2.
+120:cache sendsIf-None-Match:"v1";origin→200+catalog-v2+ETag"v2",freshuntil180.
+Make304visually unique: responseenvelope has metadata only, retainedcachebodyv1 staysINcache; no blank replacementbody, no implied200at60. At120replacebodyv1→v2. ETagopaque,notnecessarilyhash/versioncounter.
+Lower permission/meaning diagram: publiccatalog→sharedHTTPcachepermittedunderotherHTTPconditions. Privateprofilewithprivate,max-age=60→privatebrowsercacheallowed; sharedcachebarred. Separatecards no-cache:maystore,mustvalidatebeforereuse;no-store:donotstore. Privateisnotencyption;Vary/matchingdoesnotgrantauthorization.
+IntegrateAIassistant receivingprivateaccountanswer througha permissiongate,NOTthroughpubliccatalogsharedcache. A separate model-inference chip labelled“Prompt-prefix computation reuse” NOT HTTP304/NOT automaticwhole-answerreuse; use a cleardifferentobjecticon. No pricing/benchmarkdata or modelversionclaims. DNSrecordcache is alsoseparate,sayshortfooter.
+Footer syntheticclockandresponses;notbrowser/proxy/modelimplementation. Keepv1/v2aswholelabelswithnaturalspacesinsurroundingEnglish.
+中文版。主标题“HTTP缓存、有效期与版本验证”，副标题“符合复用规则，也可能落后于源站”。主流程角色“缓存”“源站”；标签“新鲜命中”“条件验证”“304：无新正文，保留v1”“源改v2，不主动使缓存失效”“200：以v2替换正文”。0/30/60/90/100/120及新鲜期60/120/180全部保留。醒目说明“新鲜 ≠ 源站此刻最新”。权限区“公开目录可共享（仍需满足其他条件）”“private：允许私有浏览器缓存，禁止共享缓存”“no-cache：可保存，复用前必须验证”“no-store：不保存”。AI账户答案经权限门，不能走公开目录共享缓存；芯片“提示词前缀计算复用”“不是HTTP304，不自动复用完整答案”。脚注“假设Date等于响应时刻、Age=0、忽略传输时延；合成响应，未运行浏览器、代理或模型；DNS记录缓存另行处理”。

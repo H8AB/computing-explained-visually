@@ -1,0 +1,13 @@
+Use case scientific-educational. Original illustrated computing-course core poster exactly1024×1536 opaque cream, crisp navy text, teal lookup/answers, amber old-cache lifetime, professional friendly drawings of recursive resolver, authoritative server and an AI API client. Direct title, legible modest-density labels, safe margins. No logos, exercises, benchmarks or detached news card.
+The fictional record is A for api.example.com. Define once clearly old .10 =203.0.113.10; new .20=203.0.113.20. These are documentation addresses, NOT a live DNS result. Use short .10/.20 labels later to reduce repetitive digits.
+Top complete cold lookup: client→recursive resolver asks A(api.example.com); resolver→root obtains referral to.com; resolver→.com obtains referral toexample.comauthority; resolver→authoritative receives A.10 TTL60seconds. Referrals point to next name servers, not final answers. The recursive resolver, not the client, asks these servers. Return cached answer toclient. Draw server roles separately, with reciprocal request/response arrow directions, not root→TLD→authority passing the client's query along.
+Large clock trace with rows:
+t=0 miss: store.10,TTL60,expiry60.
+t=20 authority changes to.20,TTL60; existing cache not invalidated.
+t=30 cache hit.10; remaining60−30=30seconds; NO authorityquery.
+t=60 expired: refresh authority→.20,TTL60,newexpiry120.
+t=61 cache hit.20; remaining120−61=59seconds.
+At60assume usable delegation information remains available; no measured network timings. Ordinaryfreshcache policy only; optionalserve-stalewhenrefreshfails is distinct, not used here.
+Integrate AIclient at startingpoint: endpointrotation can leave cachedolderaddress; DNS locates an endpoint, not modelversion/authorization/action outcome. Connect oldaddress fromcache to a separate existingconnection icon labelled“An existing connection may keep using its chosen address”. HTTPbodycache shown as different object, NOT controlled by DNS TTL. Lower concise choices longTTL→fewerrefreshes/longeroldanswerwindow;shortTTL→morerefreshes/notinstantcutover.
+Footer synthetic clock/answers; no live lookup, DNS stack or AI benchmark. Sourceedit≠cacheeviction≠connectionreplacement≠HTTPresponseupdate.
+ENGLISH EDITION. Exact title "DNS resolution and caching". Subtitle "Follow the lookup—and one cached answer’s lifetime". English labels use natural spaces: "Recursive resolver", "Root referral", ".com referral", "Authoritative A answer", "TTL 60 seconds", "Expiry 60", "Remaining 30 seconds", "New expiry 120", "Remaining 59 seconds". AI caption "AI API client: address lookup is not a model or permission guarantee". Keep all5timepoints and two address suffixes correct. Callout "A DNS record is not an HTTP response body".

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessible action feedback / 无障碍操作反馈</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body><a class="skip" href="#main">Skip to content / 跳到正文</a><header><a id="back" href="../../en/lessons/107-accessible-interfaces-ai-feedback/">Lesson 107</a><nav aria-label="Language / 语言"><a data-lang="en" lang="en" href="?lang=en">English</a><a data-lang="zh" lang="zh-CN" href="?lang=zh">中文</a></nav></header>
+<main id="main"><h1 id="heading">Accessible action feedback</h1>
+<p id="intro">Follow a caption through preview, confirmation, completion and undo. This offline demonstration uses a fixed preview.</p>
+<section aria-labelledby="document-heading"><h2 id="document-heading">Current document</h2><p id="version">Version 4</p><p id="document">A tabby cat lying on the grass in the garden.</p></section>
+<form id="controls"><label id="instruction-label" for="instruction">Instruction</label><textarea id="instruction" rows="2">Make the photo caption more concise.</textarea>
+<div class="buttons"><button type="submit" id="generate" disabled>Generate preview</button><button type="button" id="cancel" disabled>Cancel generation</button><button type="button" id="confirm" disabled>Confirm change</button><button type="button" id="undo" disabled>Undo change</button></div></form>
+<p id="status" role="status" aria-live="polite" aria-atomic="true">Ready. The document is unchanged.</p>
+<section id="preview-section" aria-labelledby="preview-heading" hidden><h2 id="preview-heading">Proposed change</h2><p id="preview"></p></section>
+<details><summary id="failure-heading">Follow a stale-version failure</summary><p id="failure-note">Create a preview, simulate another editor, then confirm. The older preview must not overwrite the newer document.</p><button type="button" id="external" disabled>Simulate another editor</button></details>
+<p class="note" id="boundary">In-memory synthetic document; no AI call, image processing, account or server. Cancel stops pending generation; undo is a separate supported action.</p>
+<noscript><p>Static trace: version 4 → preview (unchanged) → explicit confirmation → version 5 → undo creates version 6. Cancellation does not undo a committed action. A stale preview is rejected.</p><p lang="zh-CN">静态过程：版本4→预览（未修改）→明确确认→版本5→撤销生成版本6。取消不等于撤销已提交的操作，旧预览不能覆盖新版本。</p></noscript>
+</main></body></html>

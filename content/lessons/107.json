@@ -1,0 +1,317 @@
+{
+  "id": "107",
+  "unit_id": "T11-L3",
+  "related_unit_ids": [
+    "T11-L3",
+    "T11-L4"
+  ],
+  "lesson_type": "deep-dive",
+  "slug": "accessible-interfaces-ai-feedback",
+  "track": "T11",
+  "level": "L3",
+  "prerequisites": [
+    "32",
+    "59"
+  ],
+  "season": 9,
+  "verified_at": "2026-12-07",
+  "minutes": 24,
+  "original_title_zh": "做一个可用的交互图解",
+  "original_title_en": "Making an accessible interactive explanation",
+  "poster_revision": "0.9.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "supports": "Keyboard access, meaningful focus order, visible focus, name/role/value and whole-page/process conformance scope.",
+      "supports_zh": "核对键盘、焦点顺序、可见焦点、名称角色值及整页和流程的符合性范围。",
+      "checked": "2026-12-07",
+      "published": "2024-12-12",
+      "observed_at": "2026-12-07",
+      "publication_date_status": "selected dated W3C Recommendation; not first publication",
+      "source_version": "WCAG 2.2"
+    },
+    {
+      "id": "s2",
+      "title": "W3C WAI — Understanding SC 4.1.3 Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "supports": "Programmatically available waiting/result/error messages without unnecessary focus movement; informative guidance.",
+      "supports_zh": "核对不必移动焦点的等待、结果和错误消息语义；此资料属于解释性指导。",
+      "checked": "2026-12-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "not stated; observed current documentation"
+    }
+  ],
+  "current_context_ids": [
+    "s9-accessible-ai-action-states"
+  ],
+  "en": {
+    "title": "Accessible interfaces and AI action feedback",
+    "dek": "Make the task, available controls and actual result understandable at every step.",
+    "scenario": "A person uses a keyboard and a screen reader to shorten a photo caption. A spinning animation cannot tell them whether a suggestion is ready, a change has been saved or a failed request left the document untouched.",
+    "sections": [
+      {
+        "heading": "Design the task around usable controls and meaningful state",
+        "paragraphs": [
+          "Accessibility is part of the interaction model, not a layer of decorative labels. People need to identify the task, reach its controls, understand available choices and determine the result. Native text fields and buttons provide expected keyboard behavior and semantics. Give the instruction field an associated label and each control a useful name; expose role, state and value to assistive technology. Do not infer that a green icon or an unlabeled spinner communicates the same information to everyone.",
+          "The caption workflow separates idle, generating, preview, applying, completed, cancelled and failed states. A preview is proposed content, not a committed edit. A visible instruction and status message explain that distinction before confirmation. When AI output is uncertain, give the person access to the source and proposed change rather than presenting fluent text as an already approved fact. The local demonstration uses a fixed synthetic caption, so it illustrates interaction state without claiming language-model quality."
+        ]
+      },
+      {
+        "heading": "Follow keyboard focus and announcement responsibilities",
+        "paragraphs": [
+          "Keyboard navigation needs a meaningful order, a visible focus indicator and a way to leave controls without a trap. In this task, reach the instruction and Generate preview control, then the currently available Cancel, Confirm or Undo action. The precise Tab path also includes navigation and other page controls; it changes when native disabled controls leave the focus sequence. Do not silently move focus whenever a progress message updates or assume a mouse click is the only way to proceed.",
+          "A polite status region can announce waiting, completion or failure without taking focus. Keep the message concise and include what happened to the document; a result list itself is not the same as a status message. In the demonstration, Generate remains focusable with aria-disabled while busy, and the event handler prevents a second start. That attribute communicates a state but does not block activation by itself. Native disabled buttons and hidden previews have different behavior, so the program must keep visible, semantic and operational states aligned."
+        ]
+      },
+      {
+        "heading": "Trace confirmation, a committed version and supported undo",
+        "paragraphs": [
+          "Start with original caption at version 4. Job j1 begins generation with expected version 4; the document remains unchanged. A fixed preview becomes ready, still at version 4. Explicit confirmation enters applying. At commit, the model compares the current version with the expected 4; if they match, it saves the shorter caption as version 5. Only then should the interface announce that the change completed. “Request sent” or “preview ready” would be insufficient evidence for that final message.",
+          "The supported Undo action remembers the prior contents and the applied version 5. If no later edit intervened, undo restores those contents while saving a new version 6. It does not decrease the version counter or erase history. The same idea cannot be promised for every tool: sending an email or publishing externally may have consequences that cannot be recalled. State exactly what can be cancelled, undone or compensated, and make a person’s confirmation bind to a specific proposed action."
+        ]
+      },
+      {
+        "heading": "Show cancellation and concurrency failures honestly",
+        "paragraphs": [
+          "Cancel during generation keeps version 4 unchanged; a late preview for that cancelled job is ignored. Starting another job gives a new identifier, so an older job cannot replace its preview. This controls local results, not an already committed external action. During applying, the demonstration does not offer cancellation. It must not pretend that hiding progress guarantees a remote operation stopped; real services need evidence about completion and failures.",
+          "For the stale-preview branch, another editor changes the document from version 4 to 5 after the preview was created. Confirmation still carries expected version 4, so commit is rejected and the other editor’s contents remain. A later edit also makes an old undo invalid. The local model checks these conditions in memory; a production service needs an authoritative server-side conditional update, concurrent-request handling and durable outcome records. Clear failure feedback should explain a safe next step, such as generating a fresh preview, without overwriting somebody else’s work."
+        ]
+      },
+      {
+        "heading": "Evaluate the complete interaction, not an accessibility badge",
+        "paragraphs": [
+          "The selected WCAG 2.2 Recommendation and its status-message guidance provide concrete requirements for keyboard use, meaningful focus order, visible focus, programmatic names and status feedback. These references are scoped web guidance. Meeting a few illustrated criteria does not establish conformance for an entire page or process, and conformance does not cover every individual need. Current AI interfaces add waiting and uncertain output, making the distinction between proposal, confirmation and completed action particularly important.",
+          "The optional offline implementation contains a bilingual native-control interface and a versioned state model; it performs no model call, image processing, account access or persistent storage. Maintainer checks cover its state transitions, including late output and stale updates. Those checks cannot replace keyboard and browser inspection, assistive-technology testing or research with people who have different access needs. Also examine zoom, narrow layouts, language, error recovery, motion and privacy. The goal is a task a person can understand and control, with evidence appropriate to each claim."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Make the task, available controls and actual result understandable at every step.",
+      "nodes": [
+        {
+          "label": "Start v4",
+          "detail": "Generate j1; expected version 4; original contents unchanged"
+        },
+        {
+          "label": "Preview",
+          "detail": "Review the fixed suggestion; no edit yet"
+        },
+        {
+          "label": "Confirm",
+          "detail": "Applying checks current version equals expected 4"
+        },
+        {
+          "label": "Complete v5",
+          "detail": "Save changed contents, then announce completion"
+        },
+        {
+          "label": "Undo v6",
+          "detail": "Restore previous contents as a new version if no later edit"
+        }
+      ],
+      "caption": "Preview and confirmation are separate states. The main trace is v4→v5→supported undo v6; cancellation and stale-version rejection preserve contents. Native controls and status semantics support access, but the teaching interface is not a WCAG certification.",
+      "alt": "Preview and confirmation are separate states. The main trace is v4→v5→supported undo v6; cancellation and stale-version rejection preserve contents. Native controls and status semantics support access, but the teaching interface is not a WCAG certification."
+    },
+    "walkthrough": [
+      {
+        "title": "Reach the control",
+        "text": "Use a named native field and buttons with a meaningful keyboard order and visible focus."
+      },
+      {
+        "title": "Keep preview distinct",
+        "text": "Job j1 generates a suggestion while document version 4 remains unchanged."
+      },
+      {
+        "title": "Confirm the exact edit",
+        "text": "A matching expected version 4 permits the save to version 5."
+      },
+      {
+        "title": "Recover honestly",
+        "text": "Supported undo saves version 6; stale updates reject, and cancelled late output is ignored."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A spinner tells every user that the operation succeeded.",
+        "correction": "It signals neither accessible status nor a confirmed saved outcome."
+      },
+      {
+        "claim": "aria-disabled automatically prevents a button action.",
+        "correction": "The program must enforce it; native disabled has separate browser behavior."
+      },
+      {
+        "claim": "Cancel, undo and rollback mean the same thing.",
+        "correction": "Stopping pending output differs from restoring a committed change, and external effects may remain."
+      }
+    ],
+    "industry": {
+      "title": "A usable workflow includes failure",
+      "body": "Completion, conflict and recovery need understandable state and controls."
+    },
+    "ai": {
+      "title": "AI feedback must preserve human control",
+      "body": "A fluent preview is still a proposal until the specified change is confirmed and saved."
+    },
+    "takeaways": [
+      "Expose task controls and state through both visible text and semantics.",
+      "Announce the actual document outcome after the relevant check succeeds.",
+      "Make cancellation, concurrency failures and supported undo explicit."
+    ],
+    "glossary": [
+      {
+        "term": "Accessible name",
+        "definition": "The text by which assistive technology identifies a control."
+      },
+      {
+        "term": "Focus",
+        "definition": "The current keyboard interaction target, which needs a visible indication."
+      },
+      {
+        "term": "Status message",
+        "definition": "Information about progress or outcome exposed without taking focus."
+      },
+      {
+        "term": "Stale preview",
+        "definition": "A proposal based on an older document version than the current one."
+      }
+    ]
+  },
+  "zh": {
+    "title": "无障碍界面与AI操作反馈",
+    "dek": "让任务、可用操作和实际结果，在每一步都清楚可知。",
+    "scenario": "有人使用键盘和屏幕阅读器精简照片说明。一个旋转动画不能告诉他：建议是否就绪、修改是否保存，或失败后文档究竟有没有变化。",
+    "sections": [
+      {
+        "heading": "先把任务、控件和状态设计清楚",
+        "paragraphs": [
+          "无障碍属于交互模型，不是最后贴上的装饰标签。使用者需要识别任务、到达控件、理解选项，并确认结果。原生输入框和按钮提供预期的键盘行为与语义；修改要求要有关联标签，每个操作要有清楚名称，并向辅助技术暴露角色、状态和值。不能假设绿色图标或无名称的旋转动画向所有人传达了同样信息。",
+          "照片说明流程区分就绪、生成中、预览、应用中、已完成、已取消和失败。预览是待确认内容，不是已经提交的修改；确认前就应通过可见说明和状态文字讲清这点。AI 输出不确定时，应让人查看依据和拟修改内容，而不是把流畅文字当成已认可事实。离线演示采用固定虚构说明，只展示交互状态，不声称大模型质量。"
+        ]
+      },
+      {
+        "heading": "明确键盘焦点和状态播报的责任",
+        "paragraphs": [
+          "键盘操作需要合理顺序、可见焦点和不被困住的退出路径。本任务中，要能到达修改要求和生成预览，再到达当时可用的取消、确认或撤销。真实 Tab 顺序还包含导航等页面控件，原生禁用按钮也会退出焦点序列。不要每更新一次进度就强行移动焦点，也不要只设计鼠标点击路径。",
+          "礼貌播报的状态区可在不夺走焦点的情况下提示等待、完成或失败。消息应简洁，并说明文档实际发生了什么；结果列表本身不等于状态消息。演示在忙碌时用 aria-disabled 让“生成预览”保持可聚焦，同时由事件处理拒绝重复启动；这个属性本身不会阻止激活。原生 disabled 和隐藏预览的行为不同，程序必须让可见状态、语义状态和实际可执行动作保持一致。"
+        ]
+      },
+      {
+        "heading": "完整追踪确认、保存和受支持的撤销",
+        "paragraphs": [
+          "起点是原说明，版本 4。任务 j1 开始生成，记住预期版本 4，文档不变；固定预览就绪时，仍是版本 4。明确确认后进入应用状态，提交时比较当前版本是否仍为 4；相符才把精简说明保存为版本 5。只有此时，界面才能宣布修改完成。“请求已发出”或“预览已就绪”都不足以证明最终保存成功。",
+          "受支持的撤销记录旧内容和已应用版本 5；没有后续编辑时，恢复旧内容并保存成新版本 6，而不是把版本号减回 4 或抹掉历史。不能把这种能力承诺给所有工具：邮件发出或对外发布后，影响可能无法收回。应明确哪些步骤能取消、撤销或补偿，并让确认绑定具体的拟执行动作。"
+        ]
+      },
+      {
+        "heading": "如实展示取消与并发冲突",
+        "paragraphs": [
+          "生成中取消，版本 4 保持不变，随后迟到的预览会被忽略；新任务使用新标识，旧任务不能替换新预览。这只控制本地结果，不代表已经提交的外部动作被撤回。演示在应用中不提供取消；真实服务也不能把隐藏进度当作远程操作已停止的证据，而须核实完成与失败状态。",
+          "另一分支中，预览之后有其他编辑者把文档从 4 改到 5。确认仍依据预期版本 4，提交因此被拒绝，保留他人的内容。已经发生后续修改时，旧撤销也无效。本地模型在内存中检查这些条件；生产服务还需权威服务器上的条件更新、并发处理和持久结果记录。失败提示应说明安全下一步，例如重新生成预览，而不是覆盖别人的工作。"
+        ]
+      },
+      {
+        "heading": "评估完整交互，不把它当作认证标志",
+        "paragraphs": [
+          "本课选定的 WCAG 2.2 推荐标准及状态消息说明，为键盘操作、焦点顺序、可见焦点、控件名称和状态反馈提供可检查依据。这些是有范围的网页指导；做到图中几项不等于整页或完整流程符合标准，符合标准也不能覆盖每个人的全部需要。AI 界面增加等待与不确定输出，更需要清楚区分建议、确认和完成。",
+          "可选离线实现具有双语原生控件和版本状态模型，不调用模型、不处理照片、不连接账户，也不持久存储。维护检查覆盖迟到结果和过期更新等状态转移，却不能代替键盘与浏览器检查、辅助技术测试，以及不同使用需求的人参与的研究。还应检查缩放、窄屏、语言、错误恢复、动画和隐私。目标是让人理解并控制任务，每种结论都要有对应证据。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "让任务、可用操作和实际结果，在每一步都清楚可知。",
+      "nodes": [
+        {
+          "label": "版本 4 开始",
+          "detail": "生成 j1，记住预期版本 4，原内容不变"
+        },
+        {
+          "label": "查看预览",
+          "detail": "固定建议尚未改变文档"
+        },
+        {
+          "label": "明确确认",
+          "detail": "应用时核对当前版本等于 4"
+        },
+        {
+          "label": "版本 5 完成",
+          "detail": "保存修改后才宣布完成"
+        },
+        {
+          "label": "版本 6 撤销",
+          "detail": "无后续编辑时，以新版本恢复旧内容"
+        }
+      ],
+      "caption": "预览与确认是独立状态；主过程为 4→5→受支持的撤销 6。取消和过期拒绝保留内容。原生控件与状态语义支持使用，不构成无障碍认证。",
+      "alt": "预览与确认是独立状态；主过程为 4→5→受支持的撤销 6。取消和过期拒绝保留内容。原生控件与状态语义支持使用，不构成无障碍认证。"
+    },
+    "walkthrough": [
+      {
+        "title": "到达控件",
+        "text": "使用有名称的原生输入框和按钮，提供合理顺序及可见焦点。"
+      },
+      {
+        "title": "区分预览",
+        "text": "j1 生成建议时，文档仍为版本 4。"
+      },
+      {
+        "title": "确认具体修改",
+        "text": "预期版本 4 匹配，才能保存为 5。"
+      },
+      {
+        "title": "如实恢复",
+        "text": "撤销保存成 6；过期更新拒绝，取消后的迟到结果忽略。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "旋转动画足以告诉每个人操作成功。",
+        "correction": "它既不能替代可感知状态，也不能证明结果已保存。"
+      },
+      {
+        "claim": "aria-disabled 自动阻止按钮动作。",
+        "correction": "程序仍需执行限制；原生 disabled 有另一套浏览器行为。"
+      },
+      {
+        "claim": "取消、撤销和回滚是同一个意思。",
+        "correction": "停止待完成输出与恢复已提交修改不同，外部影响还可能保留。"
+      }
+    ],
+    "industry": {
+      "title": "可用流程也要处理失败",
+      "body": "完成、冲突和恢复都需清楚状态与控件。"
+    },
+    "ai": {
+      "title": "AI 反馈应保留人的控制权",
+      "body": "流畅预览仍是建议，直到指定修改被确认并保存。"
+    },
+    "takeaways": [
+      "用可见文字和控件语义共同表达任务状态。",
+      "相关检查成功后，才宣布真实文档结果。",
+      "明确取消、并发失败与受支持的撤销。"
+    ],
+    "glossary": [
+      {
+        "term": "无障碍名称",
+        "definition": "辅助技术用来识别控件的名称文字。"
+      },
+      {
+        "term": "焦点",
+        "definition": "当前键盘交互目标，需要可见提示。"
+      },
+      {
+        "term": "状态消息",
+        "definition": "不夺走焦点地传达进度或结果的信息。"
+      },
+      {
+        "term": "过期预览",
+        "definition": "基于旧于当前文档版本的建议。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-08"
+}

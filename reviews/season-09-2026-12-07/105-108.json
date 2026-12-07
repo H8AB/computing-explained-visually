@@ -1,0 +1,295 @@
+{
+  "review_id": "season-09-2026-12-07",
+  "started_at": "2026-12-07",
+  "finalized_at": "2026-12-08",
+  "lessons": [
+    {
+      "lesson_id": "105",
+      "title_en": "Model quantization, numerical error and inference memory",
+      "title_zh": "模型量化、数值误差与推理内存",
+      "reviewed_at": "2026-12-08",
+      "worked_trace": "Unsigned4bit q0..15,scale0.5,z8; x[-5,-1.2,0,1.3,5] → raw[-2,6,8,11,18] → q[0,6,8,11,15] → reconstructed[-4,-1,0,1.5,3.5],signed errors[1,.2,0,.2,-1.5].1M FP16 weights2M bytes; packed500000 +15625×3 metadata46875 =546875.",
+      "language_review": "Both language editions, headings, captions, walkthroughs, misconceptions and glossary read. Natural wording, numeric spacing, explicit units and direct contract titles checked. Parent independently reviewed complete bilingual content and all8 final posters; this is a second AI-assisted review, not human expert certification.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Google — LiteRT 8-bit quantization specification",
+          "url": "https://developers.google.com/edge/litert/conversion/tensorflow/quantization/quantization_spec",
+          "supports": "Affine reconstruction, scale/zero-point meaning and operation-specific restrictions; not the custom four-bit layout.",
+          "supports_zh": "核对仿射重建、缩放零点与运算限制，不作为本课自定义4位布局的产品规范。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "documentation update; first publication not identified",
+          "document_updated_at": "2026-05-28"
+        },
+        {
+          "id": "s2",
+          "title": "ONNX Runtime — Quantize ONNX models",
+          "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+          "supports": "Current block-wise four-bit weight quantization support and accuracy/performance evaluation boundaries.",
+          "supports_zh": "核对当前逐块4位权重量化支持与质量、性能评估边界。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/105.png",
+          "sha256": "5e12e00536b81d1fe375210604823a35ce713cc18cf5809f60e961226d394b34",
+          "generated_at": "2026-12-07",
+          "visually_reviewed_at": "2026-12-07",
+          "review_status": "passed",
+          "notes": "Inspected final PNG: complete 16-code grid, all five before/after codes, reconstructed values and signed errors correct; clipping distinct from nearest rounding. Corrected redundant r symbol in trace header without changing numbers. Million-weight budget includes 15,625×3=46,875 metadata, total546,875 bytes; runtime exclusions, no speed promise and complete footer present.",
+          "corrections": [
+            "visual-assets/prompts/105-en-correction.txt",
+            "visual-assets/prompts/105-en-correction-2.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/105.png",
+          "sha256": "56f95a53ddb8a05c1a4a45f0c511c9ed5e9075579e355055450f233ddb68f05c",
+          "generated_at": "2026-12-07",
+          "visually_reviewed_at": "2026-12-07",
+          "review_status": "passed",
+          "notes": "Inspected final PNG: all16 q grid points map −4…3.5; five-row table, maximum1.5 error and546,875-byte calculation correct. Corrected pre-clipping label so it is not saved q; removed inconsistent extra numerical ticks from generic tradeoff sketches and labeled partial grid. Deployment title is direct; exclusions and complete footer visible.",
+          "corrections": [
+            "visual-assets/prompts/105-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Original small models and synthetic prices; no actual AI model, tensor kernel, WebAuthn ceremony, independent screen-reader study or realized ROI. Runtime, permission, recovery, evaluation and cost boundaries are explicit.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "106",
+      "title_en": "Authentication, authorization and passkeys",
+      "title_zh": "身份认证、授权与通行密钥",
+      "reviewed_at": "2026-12-08",
+      "worked_trace": "Trusted registration links account/public key; fresh c7 is a random-byte label. Signature covers authenticatorData||SHA256(clientDataJSON); pending valid attempt completes once, replay after completion rejects. Alice readI15 allow; readI16 Bob deny; customer export all deny.",
+      "language_review": "Both language editions, headings, captions, walkthroughs, misconceptions and glossary read. Natural wording, numeric spacing, explicit units and direct contract titles checked. Parent independently reviewed complete bilingual content and all8 final posters; this is a second AI-assisted review, not human expert certification.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "W3C — Web Authentication Level 3",
+          "url": "https://www.w3.org/TR/2026/REC-webauthn-3-20260825/",
+          "supports": "Credential scope and assertion verification; origin, RP-ID hash and randomized challenges.",
+          "supports_zh": "核对凭证范围、断言验证、来源、RP ID散列与随机挑战值。",
+          "checked": "2026-12-07",
+          "published": "2026-08-25",
+          "observed_at": "2026-12-07",
+          "publication_date_status": "dated W3C Recommendation",
+          "source_version": "WebAuthn Level 3"
+        },
+        {
+          "id": "s2",
+          "title": "FIDO Alliance — Passkeys",
+          "url": "https://fidoalliance.org/passkeys/",
+          "supports": "Passkey account experience, local user verification and synced versus device-bound variants.",
+          "supports_zh": "核对通行密钥使用、本地用户验证以及同步和设备绑定类型。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation"
+        },
+        {
+          "id": "s3",
+          "title": "OWASP — Authorization Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "supports": "Separate authentication and authorization; least privilege, default denial and per-request checks.",
+          "supports_zh": "核对认证与授权区分、最小权限、默认拒绝及逐请求检查。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/106.png",
+          "sha256": "b0568120c2e5d49acc38bc4135a8520538920fdde8de8e92306ce667c65febef",
+          "generated_at": "2026-12-07",
+          "visually_reviewed_at": "2026-12-07",
+          "review_status": "passed",
+          "notes": "Inspected final PNG: origin/RP ID and reserved example names correct, response fields and signature coverage exact. Corrected replay arrow to originate after completed sign-in; pending expiry/mismatch branch remains separate. Public/private-key roles, synced/device-bound boundary, all3 authorization decisions and AI authority barrier clear. Full non-deployment footer visible.",
+          "corrections": [
+            "visual-assets/prompts/106-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/106.png",
+          "sha256": "a3ca5fd9f024d2da6f660a20b989e81a6aae063b2c7f42a24880b6b60543d40e",
+          "generated_at": "2026-12-07",
+          "visually_reviewed_at": "2026-12-07",
+          "review_status": "passed",
+          "notes": "Inspected local final PNG: public/private-key roles and local biometrics clear; origin/RP ID and lookalike example exact; returned fields and signature concatenation correct. Replay arrow starts after completed login, expiry branch starts pending. I15 allow/I16 deny/export deny all match trusted policy; AI text cannot grant roles; no real auth/signature implementation claimed. Full footer visible.",
+          "corrections": []
+        }
+      ],
+      "assumptions_and_limits": "Original small models and synthetic prices; no actual AI model, tensor kernel, WebAuthn ceremony, independent screen-reader study or realized ROI. Runtime, permission, recovery, evaluation and cost boundaries are explicit.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "107",
+      "title_en": "Accessible interfaces and AI action feedback",
+      "title_zh": "无障碍界面与AI操作反馈",
+      "reviewed_at": "2026-12-08",
+      "worked_trace": "Previewv4 unchanged; expected4/current4 confirmation appliesv5; supported undo restores old contents as newv6. Cancelj1 ignores late output; other editv5 causes expected4/current5 rejection preserving other contents. Initial unavailable controls/conditional Tab corrected; both poster languages use cat caption.",
+      "language_review": "Both language editions, headings, captions, walkthroughs, misconceptions and glossary read. Natural wording, numeric spacing, explicit units and direct contract titles checked. Parent independently reviewed complete bilingual content and all8 final posters; this is a second AI-assisted review, not human expert certification.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "W3C — Web Content Accessibility Guidelines 2.2",
+          "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+          "supports": "Keyboard access, meaningful focus order, visible focus, name/role/value and whole-page/process conformance scope.",
+          "supports_zh": "核对键盘、焦点顺序、可见焦点、名称角色值及整页和流程的符合性范围。",
+          "checked": "2026-12-07",
+          "published": "2024-12-12",
+          "observed_at": "2026-12-07",
+          "publication_date_status": "selected dated W3C Recommendation; not first publication",
+          "source_version": "WCAG 2.2"
+        },
+        {
+          "id": "s2",
+          "title": "W3C WAI — Understanding SC 4.1.3 Status Messages",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+          "supports": "Programmatically available waiting/result/error messages without unnecessary focus movement; informative guidance.",
+          "supports_zh": "核对不必移动焦点的等待、结果和错误消息语义；此资料属于解释性指导。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/107.png",
+          "sha256": "affbe97718936dcdd0355a38b7a2c7db5daef18761f468aae99001df677d9d23",
+          "generated_at": "2026-12-07",
+          "visually_reviewed_at": "2026-12-07",
+          "review_status": "passed",
+          "notes": "Inspected final PNG: semantic/focus and aria-disabled explanations match implementation principles; main trace leavesv4 unchanged until checked savev5, undo restores contents asv6. Corrected v6 file-icon label and reversed undo connector to flow from savedv5 into the undo sequence. Cancel/late job and stale expected4/current5 paths correct; cat caption explicitly conceptual rather than a literal app screenshot. Full evidence limits/footer visible.",
+          "corrections": [
+            "visual-assets/prompts/107-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/107.png",
+          "sha256": "210f786f5b13d26da6e14292b3d010670bb96c0b30250815602cd2b5456706c2",
+          "generated_at": "2026-12-07",
+          "visually_reviewed_at": "2026-12-07",
+          "review_status": "passed",
+          "notes": "Inspected final PNG: initial Cancel/Confirm/Undo visually and semantically disabled; conditional keyboard wording no longer implies Tab visits unavailable controls. Cat caption and all4 small images aligned with English/workflow. Version4 preview unchanged, checked save5, supported restoration as new6, late job rejection and stale5 conflict correct. Full WCAG/evidence/no-real-AI footer visible.",
+          "corrections": [
+            "visual-assets/prompts/107-zh-correction.txt",
+            "visual-assets/prompts/107-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Original small models and synthetic prices; no actual AI model, tensor kernel, WebAuthn ceremony, independent screen-reader study or realized ROI. Runtime, permission, recovery, evaluation and cost boundaries are explicit.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "108",
+      "title_en": "AI service costs and verified task outcomes",
+      "title_zh": "AI服务成本与有效任务产出",
+      "reviewed_at": "2026-12-08",
+      "worked_trace": "100 unique tasks,120 calls,100 tools,30×2min reviews:24+5+60+11=100yuan,80 accepted →1.25/success; same-task human180/90=2. Minimum85 rejects80. Holding quality fixed,review1/2/3min gives totals70/100/130 and ratios.875/1.25/1.625;100/50=2;zero undefined.",
+      "language_review": "Both language editions, headings, captions, walkthroughs, misconceptions and glossary read. Natural wording, numeric spacing, explicit units and direct contract titles checked. Parent independently reviewed complete bilingual content and all8 final posters; this is a second AI-assisted review, not human expert certification.",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "FinOps Foundation — Unit Economics",
+          "url": "https://www.finops.org/framework/capabilities/unit-economics/",
+          "supports": "Distinguishes resource and business unit metrics, scoped allocation and outcome-linked technology value.",
+          "supports_zh": "核对资源与业务单位指标、范围分摊及成本与结果价值的关联。",
+          "checked": "2026-12-07",
+          "published": null,
+          "observed_at": "2026-12-07",
+          "publication_date_status": "not stated; observed current documentation"
+        },
+        {
+          "id": "s2",
+          "title": "Anthropic — Demystifying evals for AI agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "supports": "Evaluation traces versus environmental outcomes and tracking quality/cost; vendor methodology, not validation of this example.",
+          "supports_zh": "核对执行记录与环境结果的区别，以及质量和成本跟踪；属于厂商方法，不是本例验证。",
+          "checked": "2026-12-07",
+          "published": "2026-01-09",
+          "observed_at": "2026-12-07",
+          "publication_date_status": "publication"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/108.png",
+          "sha256": "5b886dfabb279537863f40a13c5fd5f0000536d45d88f167dfa1b26514b1de7f",
+          "generated_at": "2026-12-08",
+          "visually_reviewed_at": "2026-12-08",
+          "review_status": "passed",
+          "notes": "Inspected final local PNG: unique tasks100/calls120/tools100/accepted80/unsuccessful20 stay distinct; complete24+5+60+11=100 ledger and100/80=1.25 correct. Same-task baseline180/90=2, mandatory85 gate rejects80; review-time sensitivity0.875/1.25/1.625 and50-success scenario2 verified. Synthetic prices, scope and full footer legible.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/108.png",
+          "sha256": "f7a1c2773622e95489c1ea1a26687c4a78841f1cb48dcc8dd9058f4eca4bb997",
+          "generated_at": "2026-12-08",
+          "visually_reviewed_at": "2026-12-08",
+          "review_status": "passed",
+          "notes": "Inspected final PNG:100 unique tasks/120 calls/100 tools and80 accepted/20 unsuccessful distinct;24+5+60+11=100 and100/80=1.25 correct. Corrected gate wording to state the AI scheme has80 accepted and misses85 minimum, not that80 accepted tasks failed. Baseline180/90=2 and sensitivity totals/ratios correct. Synthetic prices and full scope/footer visible.",
+          "corrections": [
+            "visual-assets/prompts/108-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Original small models and synthetic prices; no actual AI model, tensor kernel, WebAuthn ceremony, independent screen-reader study or realized ROI. Runtime, permission, recovery, evaluation and cost boundaries are explicit.",
+      "independent_human_validation": false
+    }
+  ],
+  "poster_hashes": {
+    "visual-assets/en/105.png": "5e12e00536b81d1fe375210604823a35ce713cc18cf5809f60e961226d394b34",
+    "visual-assets/zh/105.png": "56f95a53ddb8a05c1a4a45f0c511c9ed5e9075579e355055450f233ddb68f05c",
+    "visual-assets/en/106.png": "b0568120c2e5d49acc38bc4135a8520538920fdde8de8e92306ce667c65febef",
+    "visual-assets/zh/106.png": "a3ca5fd9f024d2da6f660a20b989e81a6aae063b2c7f42a24880b6b60543d40e",
+    "visual-assets/en/107.png": "affbe97718936dcdd0355a38b7a2c7db5daef18761f468aae99001df677d9d23",
+    "visual-assets/zh/107.png": "210f786f5b13d26da6e14292b3d010670bb96c0b30250815602cd2b5456706c2",
+    "visual-assets/en/108.png": "5b886dfabb279537863f40a13c5fd5f0000536d45d88f167dfa1b26514b1de7f",
+    "visual-assets/zh/108.png": "f7a1c2773622e95489c1ea1a26687c4a78841f1cb48dcc8dd9058f4eca4bb997"
+  },
+  "fixture_verification": {
+    "checked_at": "2026-12-08",
+    "numerics": {
+      "path": "work/season9-staging/root/examples/ai-numerical-models",
+      "read_files": [
+        "numerics.py",
+        "test_numerics.py",
+        "README.md",
+        "expected-output.txt"
+      ],
+      "checks": "6 Python maintainer tests passed; actual stdout equals expected-output.txt exactly; quantization/storage and cost numbers match lessons105/108"
+    },
+    "workflow": {
+      "path": "work/season9-staging/root/examples/accessible-workflow",
+      "read_files": [
+        "model.mjs",
+        "app.js",
+        "index.html",
+        "README.md",
+        "test_model.mjs"
+      ],
+      "checks": "7 Node maintainer checks passed; caption alignment supplied by parent does not alter state model; browser/assistive-technology work belongs to owner, no independent validation claimed"
+    },
+    "authentication": "Conceptual and trusted-field model boundary only; no real passkey cryptography claimed."
+  },
+  "review_limits": "AI-assisted technical/editorial review only. No independent human expert validation or learner study. No real-model performance/quality benchmark, hardware measurement, vendor price comparison or deployed security guarantee."
+}

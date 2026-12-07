@@ -4,13 +4,13 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 08: Programming, algorithms and computer mechanisms](https://h8ab.github.io/computing-explained-visually/en/seasons/08/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 09: Network, data and AI system mechanisms](https://h8ab.github.io/computing-explained-visually/en/seasons/09/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**8 seasons: 96 image-led lessons, 192 GPT teaching posters, in selectable English and Chinese.**
+**9 seasons: 108 image-led lessons, 216 GPT teaching posters, in selectable English and Chinese.**
 
 **v0.4.1 reviewed the titles and language of all 48 then-published lessons.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
@@ -165,6 +165,23 @@ These twelve articles follow the four complete cases in the original blueprint: 
 
 These twelve articles expand existing original-plan units, retaining the canonical 72-unit map and their background links. Three complete offline examples follow text/number representation, program structures, algorithms and memory models. Mechanisms include full traces, assumptions, counterexamples and dated AI/industry evidence; there are no reader exercises.
 
+## The ninth season · topic deep dives
+
+97. **T06-L1** — DNS resolution and caching
+98. **T06-L2** — HTTP caching, freshness and validators
+99. **T06-L4** — Replication, quorums and stale reads
+100. **T07-L1** — Relational databases, joins and null values
+101. **T07-L2** — Database indexes and query plans
+102. **T07-L4** — Data pipelines, event time and late data
+103. **T09-L1** — Model training, data splits and data leakage
+104. **T09-L2** — Tokens, attention and KV caching
+105. **T04-L4** — Model quantization, numerical error and inference memory
+106. **T10-L1** — Authentication, authorization and passkeys
+107. **T11-L3** — Accessible interfaces and AI action feedback
+108. **T12-L4** — AI service costs and verified task outcomes
+
+These twelve articles expand existing network, database, AI, security, interaction and technology-decision units. Complete offline examples reproduce cache/replica states, SQL results, numerical AI mechanisms and synthetic task costs. An optional bilingual interactive demonstration follows preview, confirmation, cancellation and versioned undo. No model API or production benchmark is implied.
+
 ## Run and maintain
 
 Python 3.9+ and the standard library build the course and run the Python demonstrations. No install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
@@ -190,7 +207,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 192 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 216 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
@@ -198,10 +215,10 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.8.0 (8 seasons, 2026-12-07) was produced with AI assistance and checked for bilingual structure,
+Version 0.9.0 (9 seasons, 2026-12-08) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
-are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Earlier observations remain archived. A verification date is not a claim
+are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Season 09 research and source checks span 2026-12-07–08, with actual dates retained per record. Earlier observations remain archived. A verification date is not a claim
 that the underlying source was published that day.
 
 The long-term map has 12 directions and six depths: notice, name, explain, follow

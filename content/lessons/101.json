@@ -1,0 +1,334 @@
+{
+  "unit_id": "T07-L2",
+  "track": "T07",
+  "level": "L2",
+  "original_title_zh": "为什么查得快，还不能记错账",
+  "original_title_en": "Fast queries, correct records",
+  "id": "101",
+  "slug": "database-index-query-plan",
+  "prerequisites": [
+    "20",
+    "21"
+  ],
+  "related_unit_ids": [
+    "T07-L2",
+    "T07-L3"
+  ],
+  "lesson_type": "deep-dive",
+  "season": 9,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-query-plan-evidence"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SQLite — EXPLAIN QUERY PLAN",
+      "url": "https://sqlite.org/eqp.html",
+      "supports": "High-level SCAN/SEARCH/covering/temporary-sort interpretation and explicit warning that EQP text may change by release.",
+      "supports_zh": "核对SCAN、SEARCH、覆盖索引与临时排序的高层含义，以及EQP文字可能随版本变化的明确提醒。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "SQLite — Query Planning",
+      "url": "https://sqlite.org/queryplanner.html",
+      "supports": "Composite equality prefixes, ordered access, covering indexes and workload-dependent query choices; no speedup is imported into this sample.",
+      "supports_zh": "核对复合等值前缀、顺序访问、覆盖索引与依工作负载而变的选择，不移用文档提速数字。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "SQLite — SQL Language Expressions, Parameters",
+      "url": "https://sqlite.org/lang_expr.html#parameters",
+      "supports": "Bound values are distinct from SQL syntax and identifiers; binding is not authorization.",
+      "supports_zh": "核对值参数与SQL语法、标识符的区别，不把绑定当权限。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s4",
+      "title": "OpenAI API — File search",
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "supports": "Current semantic and keyword retrieval context, explicitly distinct from the actual SQLite example; no hosted retrieval ran.",
+      "supports_zh": "核对当前语义与关键词检索情境，明确区别于实际SQLite样例，未运行托管检索。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Database indexes and query plans",
+    "dek": "Follow one deterministic order query from a scan-and-sort plan to a covering index.",
+    "scenario": "An AI shopping assistant asks for recent paid orders. The application must preserve identity and result correctness while the database chooses how to retrieve rows.",
+    "sections": [
+      {
+        "heading": "State the question and the ordering before choosing an index",
+        "paragraphs": [
+          "The fixed question is: return Alice’s three most recent paid orders. The synthetic table has ten rows with an integer primary-key id, user_id, status, created_s and total_minor. The query selects id and total_minor, filters user_id=? and status=?, orders by created_s DESC, id DESC, and limits the result to three rows. The parameters are alice and paid. created_s is a relative teaching time in seconds, not an observed customer timestamp.",
+          "Six rows match. In descending time/id order they are (10,400,6000), (6,300,4000), (5,200,2500), (4,200,3000), (1,100,2000), (9,50,700), shown as id/time/amount. The result is therefore (10,6000), (6,4000), (5,2500). The id tie-breaker puts 5 before 4 at time 200; without a complete ordering, a top-three result at that boundary need not be stable. English amounts are fictional US cents and Chinese amounts are separately localized 分/元, not exchanged currencies."
+        ]
+      },
+      {
+        "heading": "A composite index makes a particular access path possible",
+        "paragraphs": [
+          "The named index idx_order_lookup contains (user_id, status, created_s DESC, id DESC, total_minor). Its leftmost two columns match equality filters, narrowing the search to one contiguous user/status range. Within that range, the next columns already order entries by descending time and id. A B-tree can seek toward the matching range and walk it in order, stopping once enough qualifying rows have been obtained. The picture illustrates this logical organization, not an inspected physical page layout.",
+          "For this exact query the index is covering: its entries supply the filtering, ordering and selected data, including total_minor, so an additional table lookup is unnecessary to obtain that amount. Covering is a relationship between an index and a query, not a permanent label guaranteeing every request is covered. Selecting an unindexed column, changing predicates or ordering by another expression can require different work. A general index does not make arbitrary substring, semantic-vector or aggregation requests constant time."
+        ]
+      },
+      {
+        "heading": "Use the actual plan as evidence, not as a stopwatch",
+        "paragraphs": [
+          "The local in-memory SQLite 3.51.0 run observed a table scan and a temporary B-tree for ordering before index creation. After creation it selected SEARCH using the covering idx_order_lookup index for the equality conditions. Both runs returned exactly the same rows. Maintainer checks also reverse insertion order and compare a changed input with an independent Python sorting reference, so the evidence includes result correctness rather than merely the appearance of a desired plan word.",
+          "No timing or speedup was measured. Ten rows may fit in very little storage, and an index introduces setup and maintenance work. EXPLAIN QUERY PLAN is a high-level strategy description, not a complete count of pages, comparisons or elapsed time. SQLite explicitly warns that its text format can change across releases. The default example output records stable result/equality/index facts; raw plans and the actual version are kept in optional inspection and the review record."
+        ]
+      },
+      {
+        "heading": "Read the cost and workload conditions behind the choice",
+        "paragraphs": [
+          "Under a simplified B-tree model, locating a range and reading K matches has roughly logarithmic search work plus returned-entry work. Actual cost also depends on page/cache behavior, key width, selectivity and any remaining filtering or sorting. A query returning most of a table can reasonably favor a scan. Optimizer statistics, available indexes, data distribution and software version influence the chosen path; the observed plan is not a promise about every future database.",
+          "Extra indexes occupy storage and must be maintained when rows are inserted, removed or indexed values change. A wide covering index can save reads while increasing write work and cache pressure. Adding an index for every suggested AI query is therefore not automatically beneficial. Review the recurring workload, preserve deterministic results and constraints, and measure representative operations before accepting a performance claim. An index also does not replace transactions, isolation, a backup or a permission check."
+        ]
+      },
+      {
+        "heading": "Keep an AI proposal behind the application’s data boundary",
+        "paragraphs": [
+          "The assistant’s natural-language request is a proposal. A trusted application should determine the actor and allowed query shape, bind values as parameters, and enforce object/row permissions before returning data. Parameter binding separates values from SQL syntax, but does not authorize a chosen user identifier or safely substitute arbitrary table/column names. Letting model text change alice into another customer would defeat the boundary even if the SQL were valid and exceptionally fast.",
+          "Current hosted file-search documentation describes semantic and keyword retrieval, illustrating that an AI knowledge workflow may combine several retrieval mechanisms. Those systems are not this SQLite B-tree and were not executed here. For a structured order lookup, retain query/version context and returned record IDs so the final answer can be checked. A covering index offers an access option; it does not establish freshness, correct authorization or the truth of a generated explanation. The shared local data-model asset passed seven maintainer tests, without a production workload, cloud service or model run."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Database indexes and query plans",
+      "nodes": [
+        {
+          "label": "Question",
+          "detail": "alice + paid, newest time/id, limit 3"
+        },
+        {
+          "label": "Index",
+          "detail": "User/status prefix; descending time/id"
+        },
+        {
+          "label": "Observed change",
+          "detail": "Scan/sort → covering idx_order_lookup"
+        },
+        {
+          "label": "Same answer",
+          "detail": "(10,6000), (6,4000), (5,2500)"
+        },
+        {
+          "label": "Evidence limit",
+          "detail": "Tiny actual query, no timing"
+        }
+      ],
+      "caption": "Ten synthetic orders, six matches. Both plans return the same three rows; id 5 precedes id 4 at equal time 200. Index page structure is illustrative and no speedup was measured.",
+      "alt": "Ten synthetic orders, six matches. Both plans return the same three rows; id 5 precedes id 4 at equal time 200. Index page structure is illustrative and no speedup was measured."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the query",
+        "text": "Bind alice/paid, select id/amount and sort by descending created_s/id before limit 3."
+      },
+      {
+        "title": "Locate the indexed range",
+        "text": "Use equal user/status values, then read the existing descending order."
+      },
+      {
+        "title": "Return the first three",
+        "text": "IDs 10,6,5 with amounts 6000,4000,2500 minor units."
+      },
+      {
+        "title": "Compare actual evidence",
+        "text": "Confirm row equality and the selected named covering index; inspect plan/version separately."
+      },
+      {
+        "title": "Review conditions",
+        "text": "Check storage/write costs, workload, permissions and answer evidence before claiming an improvement."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An index guarantees a faster query.",
+        "correction": "Plan, workload, data and maintenance costs matter; this sample was not timed."
+      },
+      {
+        "claim": "Parameter binding authorizes the selected user.",
+        "correction": "The application must bind the actor and enforce data permissions independently."
+      }
+    ],
+    "industry": {
+      "title": "Indexes are workload-specific investments",
+      "body": "Composite order, coverage, statistics, storage and write maintenance affect their value."
+    },
+    "ai": {
+      "title": "A generated query is a proposal",
+      "body": "Trusted query shape and actor values precede retrieval; record IDs support answer checking."
+    },
+    "takeaways": [
+      "Specify deterministic filtering, ordering and result limits.",
+      "Read the actual plan and verify unchanged results.",
+      "Keep speed evidence, permissions and answer correctness separate."
+    ],
+    "glossary": [
+      {
+        "term": "Composite index",
+        "definition": "An index ordered by several columns in a specified sequence."
+      },
+      {
+        "term": "Equality prefix",
+        "definition": "Leading indexed columns fixed by equality conditions."
+      },
+      {
+        "term": "Covering index",
+        "definition": "An index containing all data a particular query needs."
+      },
+      {
+        "term": "Query plan",
+        "definition": "The database’s chosen strategy for computing a result."
+      },
+      {
+        "term": "Selectivity",
+        "definition": "How narrowly a condition reduces the candidate rows."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数据库索引与查询计划",
+    "dek": "跟踪一条确定的订单查询，从扫描排序走向覆盖索引。",
+    "scenario": "AI购物助手请求最近已付款订单；应用既要守住身份与结果正确性，也要理解数据库怎样取得这些行。",
+    "sections": [
+      {
+        "heading": "先确定问题与排序，再选择索引",
+        "paragraphs": [
+          "固定问题是：返回Alice最近三笔已付款订单。合成表共十行，字段为整数主键id、user_id、status、created_s与total_minor。查询选择id和total_minor，以user_id=?和status=?筛选，按created_s降序、id降序排序，最多取三行；参数为alice与paid。created_s是教学用相对秒，不是真实客户时间戳。",
+          "匹配的六行按编号、时间、金额列出，排序后为(10,400,6000)、(6,300,4000)、(5,200,2500)、(4,200,3000)、(1,100,2000)、(9,50,700)。因此返回(10,6000)、(6,4000)、(5,2500)。同为200秒时，id5排在id4之前；若没有完整排序，边界处的前三行不一定稳定。中文金额为虚构分／元，英文另以美分／美元本地化，不涉及换汇。"
+        ]
+      },
+      {
+        "heading": "复合索引提供一种具体访问路径",
+        "paragraphs": [
+          "idx_order_lookup包含(user_id,status,created_s DESC,id DESC,total_minor)。最左两列匹配等值条件，把候选范围缩小为同一用户与状态的一段连续条目；其内又按时间和编号降序排列。B树可以定位这个范围，再沿已有顺序读取，得到足够符合条件的行就停止。图展示逻辑组织，不是实际检查过的物理页布局。",
+          "对这条查询，索引是覆盖索引：筛选、排序和输出所需数据都在条目中，包括total_minor，因此取金额不必再访问原表。覆盖是索引与具体查询的关系，不表示全部请求都覆盖。若选择未入索引的列、改变条件或改用其他排序表达式，就可能需要额外工作。普通索引也不会让任意子串、语义向量或聚合请求自动成为常数时间。"
+        ]
+      },
+      {
+        "heading": "实际计划是策略证据，不是秒表",
+        "paragraphs": [
+          "本地内存SQLite 3.51.0实际执行中，建索引前观察到扫描表并用临时B树排序；建索引后，计划使用覆盖索引idx_order_lookup搜索等值范围。前后返回完全相同的行。维护检查还反转插入顺序，并把修改后的数据与独立Python排序结果比较，因此证据不仅是计划里出现了预期索引名字，也包括结果是否正确。",
+          "本次没有计时或测量提速。十行可能只占很少存储，索引本身也有建立与维护成本。EXPLAIN QUERY PLAN描述高层策略，不是完整页访问、比较次数或耗时统计。SQLite明确提醒文字格式可能随版本改变，因此默认输出只记录稳定的结果、一致性与命名索引事实，原始计划和实际版本保存在可选检查输出及审校记录。"
+        ]
+      },
+      {
+        "heading": "理解选择背后的成本与工作负载条件",
+        "paragraphs": [
+          "在简化B树模型下，定位范围再读取K个匹配项，大致包含对数级查找与返回条目工作；真实成本还受页与缓存行为、键宽、选择性、残余筛选和排序影响。若要返回大部分表，扫描也可能是合理选择。统计信息、已有索引、数据分布与版本都会影响规划，不能把这次结果承诺为所有未来数据库的固定路径。",
+          "新增索引占存储，插入、删除或修改索引列时也须维护。宽覆盖索引可减少读取，却增加写入与缓存压力，因此不能见到AI建议的查询就随意加索引。应先看经常执行的查询与写入，保持结果确定性与数据约束，再用代表性操作测量性能。索引也不替代事务、隔离、备份或权限检查。"
+        ]
+      },
+      {
+        "heading": "AI建议须留在应用的数据边界之后",
+        "paragraphs": [
+          "助手的自然语言请求只是建议。可信应用应确定执行者与允许的查询结构，以参数绑定值，并在返回前执行行或对象权限。绑定把值与SQL语法分开，却不替某个用户编号授权，也不能用来安全替换任意表名或列名。若允许模型把alice改成另一客户，即使语法合法、查询很快，访问边界仍然失守。",
+          "当前托管文件搜索文档介绍语义与关键词检索，说明AI知识流程可能组合不同检索机制；它们不是本例SQLite B树，本次也没有执行。结构化订单查询应保留查询与版本背景、返回记录编号，让最后回答可核对。覆盖索引只提供访问路径，不证明数据新鲜、权限正确或生成解释真实。共用本地数据模型通过七项维护测试，未运行生产工作负载、云服务或模型。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "数据库索引与查询计划",
+      "nodes": [
+        {
+          "label": "问题",
+          "detail": "alice＋paid，时间／编号降序，最多3行"
+        },
+        {
+          "label": "索引",
+          "detail": "用户／状态前缀，时间／编号降序"
+        },
+        {
+          "label": "实际变化",
+          "detail": "扫描排序→覆盖idx_order_lookup"
+        },
+        {
+          "label": "相同结果",
+          "detail": "(10,6000)、(6,4000)、(5,2500)"
+        },
+        {
+          "label": "边界",
+          "detail": "微型实际查询，没有计时"
+        }
+      ],
+      "caption": "十条合成订单有六条匹配，两种计划均返回同三行；同为200秒时id5在id4之前。索引页为示意，未测量提速。",
+      "alt": "十条合成订单有六条匹配，两种计划均返回同三行；同为200秒时id5在id4之前。索引页为示意，未测量提速。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确查询",
+        "text": "绑定alice／paid，选择编号与金额，先按时间／编号降序，再取3行。"
+      },
+      {
+        "title": "定位索引范围",
+        "text": "用用户／状态等值条件缩小范围，沿已有降序读取。"
+      },
+      {
+        "title": "返回前三行",
+        "text": "编号10、6、5，最小货币单位金额6000、4000、2500。"
+      },
+      {
+        "title": "对照实际证据",
+        "text": "核对结果相同、命名覆盖索引被选中；版本与原始计划另查。"
+      },
+      {
+        "title": "复核条件",
+        "text": "考虑存储、写入、工作负载、权限与回答依据，再判断改进。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "建索引保证更快。",
+        "correction": "计划、数据、工作量与维护成本都会影响结果，本例未计时。"
+      },
+      {
+        "claim": "绑定参数等于有权访问所选用户。",
+        "correction": "应用仍须绑定执行者，独立执行数据权限。"
+      }
+    ],
+    "industry": {
+      "title": "索引是针对工作量的投入",
+      "body": "复合顺序、覆盖、统计、存储与写入维护共同决定价值。"
+    },
+    "ai": {
+      "title": "生成查询只是建议",
+      "body": "先限定查询结构与执行者，返回记录编号供回答核对。"
+    },
+    "takeaways": [
+      "说明确定的筛选、排序与行数限制。",
+      "读实际计划，核对结果没有变化。",
+      "区分速度证据、权限与回答正确性。"
+    ],
+    "glossary": [
+      {
+        "term": "复合索引",
+        "definition": "按指定列顺序组织的多列索引。"
+      },
+      {
+        "term": "等值前缀",
+        "definition": "索引最前若干列被等值条件固定。"
+      },
+      {
+        "term": "覆盖索引",
+        "definition": "包含某条具体查询所需全部数据的索引。"
+      },
+      {
+        "term": "查询计划",
+        "definition": "数据库计算结果所选择的策略。"
+      },
+      {
+        "term": "选择性",
+        "definition": "某条件缩小候选行范围的程度。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-08"
+}

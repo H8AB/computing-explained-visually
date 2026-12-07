@@ -1,0 +1,46 @@
+{
+  "lesson_id": "104",
+  "language": "en",
+  "path": "visual-assets/en/104.png",
+  "prompt_path": "visual-assets/prompts/104-en.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "d1211475d096af0415ee3c9c51ee8fbb0a40a62ddea2aaf8853114798612ecad",
+  "review_notes": "Final selected image individually inspected with view_image. All supplied three-by-two Q/K/V matrices, row2 dots [1,0], scale sqrt(2), rounded weights .6698/.3302, outputs [1.3395,1.3210] and row3 [1.1978,3.2089] checked. Future mask is −infinity before normalization, not zero. Rounded displays are labeled and output uses unrounded weights, with approximate signs where required. Prefill A/B precedes selection C, then later processing C yields row3 for following-token D prediction outside this scalar model. Cache stores K/V only. Equal K/V widths d, layer count L, simple dense float32 budget 32→48 bytes versus Python float64 arithmetic and exclusions checked. Compatible model/config, valid same prefix/positions and content authorization all precede reuse; full footer retained. Added the equal-K/V-width dense-layout condition to the byte formula. Added rounded-display/unrounded-output note and compatible model/config requirement for reuse. Refit vertical spacing to keep the full execution-boundary footer inside the canvas. Executed supplied-vector scalar attention and raw byte calculation with shared six numerical maintenance tests; no tokenizer, language model, Transformers runtime or GPU inference/benchmark. Current cache source is main-branch documentation, not a stable-version guarantee.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/104-en-correction-1.txt",
+    "visual-assets/prompts/104-en-correction-2.txt",
+    "visual-assets/prompts/104-en-correction-3.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/104-en-correction-1.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/104-en-correction-3.txt",
+  "previous_sha256": "798a5365175aef36ffa6c142aa85ba14cf2c05626dcf0b56bbaa37140b42af27",
+  "generation_history": [
+    {
+      "prompt_path": "visual-assets/prompts/104-en.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "03b9a42058a7586ee297e26cd2e403ff2a4276922b9ee93216662bcbbcc70854"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/104-en-correction-1.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "0e880fd157eca0bdb0665039d5e7c966f213ee01070f1a6789662799eb657dfd"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/104-en-correction-2.txt",
+      "generated_at": "2026-12-08",
+      "sha256": "798a5365175aef36ffa6c142aa85ba14cf2c05626dcf0b56bbaa37140b42af27"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/104-en-correction-3.txt",
+      "generated_at": "2026-12-08",
+      "sha256": "d1211475d096af0415ee3c9c51ee8fbb0a40a62ddea2aaf8853114798612ecad"
+    }
+  ]
+}

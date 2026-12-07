@@ -1,0 +1,40 @@
+{
+  "lesson_id": "103",
+  "language": "zh",
+  "path": "visual-assets/zh/103.png",
+  "prompt_path": "visual-assets/prompts/103-zh.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "3999a9c9879370e705dd7f3e2b917fd87ffbc942e08a0ed7defa8931f98a07a8",
+  "review_notes": "Final selected image individually inspected with view_image. Original targets (1,2),(2,4), initial predictions 0/0 and errors −2/−4, MSE=10, dw=−10/db=−6, eta=.1 simultaneous update w=1/b=.6, new predictions 1.6/2.6, errors −.4/−1.4 and MSE=1.06 checked. An unreliable mini-plot was replaced by an exact x=1/2 target/initial/updated comparison, showing both predictions below targets. Feedback stays in training/validation; final test is independent, not automatically unbiased. Future input and entity overlap are conditional on prediction-time/unseen-customer goal, with known-customer caveat. No real-dataset benchmark or large-model training claim. Qualified entity leakage as evaluation of new customers and limited the conclusion to independent evidence under declared samples/conditions. Replaced the inaccurate mini-plot with exact two-input prediction comparison; preserved residuals, gradients and loss. Only one tiny linear-model gradient update was executed in standard-library Python; shared six numerical maintenance tests include finite-difference gradient comparison. No large model or real business model was trained/evaluated, and no real dataset split or benchmark was run.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/103-zh-correction-1.txt",
+    "visual-assets/prompts/103-zh-correction-2.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/103-zh-correction-1.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/103-zh-correction-2.txt",
+  "previous_sha256": "8511536f92e655b73570fbfefe0178f7f3cd4ea38a76f6c7c5ab87ec0899bde4",
+  "generation_history": [
+    {
+      "prompt_path": "visual-assets/prompts/103-zh.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "3842b5658f4416627f55a567d84d2688510cb97749365db447e668ef62341610"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/103-zh-correction-1.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "8511536f92e655b73570fbfefe0178f7f3cd4ea38a76f6c7c5ab87ec0899bde4"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/103-zh-correction-2.txt",
+      "generated_at": "2026-12-08",
+      "sha256": "3999a9c9879370e705dd7f3e2b917fd87ffbc942e08a0ed7defa8931f98a07a8"
+    }
+  ]
+}

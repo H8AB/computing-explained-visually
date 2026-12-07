@@ -1,0 +1,60 @@
+{
+  "lesson_id": "98",
+  "language": "en",
+  "path": "visual-assets/en/98.png",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-08",
+  "prompt_path": "visual-assets/prompts/98-en.txt",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "5ec377aba14a514582b9f1fc6bf7e377085e8320b24c1564ee72cd90999563c3",
+  "review_status": "passed",
+  "review_notes": "Directly viewed final selected PNG with view_image, maximum two images per call; checked labels, numeric states, table cells, arrows and limits. All six clock rows0/30/60/90/100/120 and expiry60/120/180 checked against body, validator and arrows. Freshness boundary is strict: age30 < lifetime60; at60 validation is required by this model. 304 has no new body and retains v1; t120 cache, new response and origin all use catalog-v2 with v2 ETag. private permits only private caching under this unqualified directive; no-cache requires validation, no-store forbids storage; permission is separate. Prompt-prefix computation reuse is neither HTTP304 nor automatic reuse of the complete answer; DNS caching is separate. Targeted corrections: EN first narrow edit failed to remove ≤; retained that draft and exact prompt, then second edit explicitly produced age30 < lifetime60. ZH t60 label changed to 条件验证 and t120 cached body corrected catalog-v1→catalog-v2. No independent human-expert review, learner study or product benchmark is claimed.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/98-en-correction.txt",
+    "visual-assets/prompts/98-en-correction-2.txt"
+  ],
+  "prior_versions": [
+    {
+      "lesson_id": "98",
+      "language": "en",
+      "path": "visual-assets/en/98.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-08",
+      "prompt_path": "visual-assets/prompts/98-en.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "619de0023afe8fabbb146417dc189ce7593f7b6282ebbedda4fd331ce0ef3b21",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "archived_path": "visual-assets/drafts/98-en-619de002.png"
+    },
+    {
+      "lesson_id": "98",
+      "language": "en",
+      "path": "visual-assets/en/98.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-08",
+      "prompt_path": "visual-assets/prompts/98-en.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "4448fc54f39421767fdb3005161032e02f1eb4c2b8b36b67eff69cfdd30f8aab",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "correction_prompt_paths": [
+        "visual-assets/prompts/98-en-correction.txt"
+      ],
+      "revised_at": "2026-12-08",
+      "archived_path": "visual-assets/drafts/98-en-4448fc54.png"
+    }
+  ],
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07-97-100"
+}

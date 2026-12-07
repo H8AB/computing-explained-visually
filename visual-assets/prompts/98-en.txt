@@ -1,0 +1,14 @@
+Use case scientific-educational. Original illustrated computing-course core poster exactly1024×1536, opaque cream paper, navy text, teal fresh/validated states, amber permitted old data, blue origin/cache devices, friendly AI assistant. Clear direct title and moderate-density diagrams with readable labels, no long paragraphs, logos, exercises, tiny sources or detached news card.
+Exact synthetic request GET /catalog; initial response200,bodycatalog-v1,ETag"v1",Cache-Control:public,max-age=60. Alltimesseconds; Date equals response time, Age0,transferdelayignored. This simplification must be stated.
+Main cache/origin timeline with six events:
+0:origin→cache200+catalog-v1+ETag"v1";fresh until60.
+30:freshhit→reusev1;NOoriginrequest.
+60:stale→cache sends If-None-Match:"v1" toorigin; unchangedorigin→304NotModified;NOnewbody; retaincatalog-v1andupdatefreshness to120.
+90:originchanges tobodycatalog-v2,ETag"v2";nopushinvalidation.
+100:cachev1stillfreshuntil120→reusev1 despiteoriginv2.
+120:cache sendsIf-None-Match:"v1";origin→200+catalog-v2+ETag"v2",freshuntil180.
+Make304visually unique: responseenvelope has metadata only, retainedcachebodyv1 staysINcache; no blank replacementbody, no implied200at60. At120replacebodyv1→v2. ETagopaque,notnecessarilyhash/versioncounter.
+Lower permission/meaning diagram: publiccatalog→sharedHTTPcachepermittedunderotherHTTPconditions. Privateprofilewithprivate,max-age=60→privatebrowsercacheallowed; sharedcachebarred. Separatecards no-cache:maystore,mustvalidatebeforereuse;no-store:donotstore. Privateisnotencyption;Vary/matchingdoesnotgrantauthorization.
+IntegrateAIassistant receivingprivateaccountanswer througha permissiongate,NOTthroughpubliccatalogsharedcache. A separate model-inference chip labelled“Prompt-prefix computation reuse” NOT HTTP304/NOT automaticwhole-answerreuse; use a cleardifferentobjecticon. No pricing/benchmarkdata or modelversionclaims. DNSrecordcache is alsoseparate,sayshortfooter.
+Footer syntheticclockandresponses;notbrowser/proxy/modelimplementation. Keepv1/v2aswholelabelswithnaturalspacesinsurroundingEnglish.
+ENGLISH EDITION. Exact title "HTTP caching, freshness and validators". Subtitle "Fresh under the rules can still lag the origin". Main labels "Cache", "Origin", "Fresh hit", "Conditional validation", "304: no new body; keep v1", "Origin changes; no invalidation", "200: replace with v2". Key callout "Fresh ≠ newest at the origin". Privacy labels "Private browser cache", "Not a shared-cache permission", "Authorization is separate". AIcallout "Prompt-prefix work reuse is not an HTTP cached answer". State simplifiedageassumptioninnaturalEnglish, nottinyparagraph.

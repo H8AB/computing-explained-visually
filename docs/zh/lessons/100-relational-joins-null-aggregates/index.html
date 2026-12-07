@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="金额未记录、明确为零、没有匹配订单，表达的是三种不同事实。"><meta name="color-scheme" content="light"><title>关系数据库、连接查询与空值 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.9.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/100-relational-joins-null-aggregates/index.html"><meta property="og:title" content="关系数据库、连接查询与空值"><meta property="og:description" content="金额未记录、明确为零、没有匹配订单，表达的是三种不同事实。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/100.png"><script defer src="../../../assets/site.js?v=0.9.0"></script></head><body data-lang="zh" data-lesson="100"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/100-relational-joins-null-aggregates/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/100-relational-joins-null-aggregates/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 9 期 / 100 · 专题详解 · T07-L1 · <a href="../../../posters/zh/100.png?v=0.9.0" data-open-poster>点图放大</a></p><h1>关系数据库、连接查询与空值</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/19-tables-relationships-and-queries/index.html">19 · 关系数据库与 SQL</a> · <a href="../../../zh/lessons/21-a-small-queryable-world/index.html">21 · SQLite 数据导入与查询</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/100.png?v=0.9.0" data-open-poster><img src="../../../posters/zh/100.png?v=0.9.0" alt="客户与订单输入表展示四条左连接输出、正金额条件位置的差别、三组聚合，以及保留未知数据的AI报表流程。" width="1024" height="1536" fetchpriority="high"></a><figcaption>聚合列依次为COUNT(*)、COUNT(订单编号)、COUNT(金额)、SUM(金额)，基于未筛选LEFT JOIN。Ada的20只是已记录金额之和，不是完整消费额；金额均为虚构人民币整元。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/100.png?v=0.9.0" download="100-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-08 · 下次复核 2027-06-08</p><p>同事请AI助手列出所有客户、订单数和消费金额。SQL即使能运行，也可能悄悄漏掉客户，或把未知金额藏进一个看似完整的总数。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/19-tables-relationships-and-queries/index.html">关系数据库与 SQL</a> · <a href="../../../zh/lessons/21-a-small-queryable-world/index.html">SQLite 数据导入与查询</a></p><section class="reading-section" id="section-0"><h2>1. 先写清表、键与字段含义</h2><p>虚构客户表为（编号，姓名）：（1，Ada）、（2，Bo）、（3，Cy）。订单表字段为（编号，客户编号，金额），四行为（10，1，20）、（11，1，NULL）、（12，2，0）、（13，NULL，7）。中英文均以人民币整元作教学假设。金额NULL表示未记录，0表示已知为零；订单13没有记录客户关联。这是本课独立输入，不是真实业务数据。</p><p>客户主键唯一标识客户；订单的客户编号在有值时引用它。SQLite示例开启外键检查，并明确允许该关联为NULL。按客户编号连接时，一位客户可以有多笔订单，因此Ada会产生两行结果；姓名重复出现不等于订单重复。统计之前，必须明确一行代表客户、订单，还是连接后的结果行。</p></section><section class="reading-section" id="section-1"><h2>2. 完整跟踪左连接的每一行</h2><p>从customers c LEFT JOIN orders o ON o.customer_id=c.id开始，选择客户名、订单编号和金额，得到（Ada，10，20）、（Ada，11，NULL）、（Bo，12，0）、（Cy，NULL，NULL）。前三行是匹配的记录对。Cy没有订单匹配，外连接因此补一行，把订单列填为NULL；相同条件的INNER JOIN只返回前三行，不包含Cy。 展示时用ORDER BY c.id,o.id固定客户、订单编号顺序；没有排序的查询并不保证这一顺序。</p><p>左连接保留左表中没有匹配的行，不保留两张表的所有行。订单13仍在订单表里，只因没有客户匹配，不出现在这张以客户为起点的报表中。NULL的原因也不相同：Ada的订单11确实存在，只是金额未记录；Cy的空订单编号则来自“没有订单匹配”的补行。保留订单编号有助于区分，AI不能替Cy编出订单，也不能抹掉Ada的未知金额。</p></section><section class="reading-section" id="section-2"><h2>3. 连接条件与之后的筛选不能混为一谈</h2><p>SQL的NULL不等于0或空字符串，SQL本身也不会解释缺失原因。NULL=0、NULL=NULL、NULL&gt;0这类比较结果为“未知”，不是真；判断空值应使用IS NULL。WHERE只留下条件为真的行，假和未知都会被排除。若把未知当成普通数字处理，就可能改变哪些客户或订单被保留。</p><p>在左连接后增加WHERE o.amount&gt;0，只剩（Ada，10）：Bo的0不满足条件，Ada的未知金额与Cy的补行NULL也不为真。若把金额大于0放进ON，结果则为（Ada，10）、（Bo，NULL）、（Cy，NULL），所有客户仍在。这两条查询回答不同问题：外连接在ON匹配之后、WHERE筛选之前补行，差别不是SQL排版，也不能据此把被排除金额认定为0。</p></section><section class="reading-section" id="section-3"><h2>4. 在原始未筛选结果上对比四种聚合</h2><p>回到未增加上述筛选的LEFT JOIN，按c.id、c.name分组。依次计算COUNT(*)、COUNT(o.id)、COUNT(o.amount)、SUM(o.amount)，Ada得到（2，2，1，20），Bo为（1，1，1，0），Cy为（1，0，0，NULL）。COUNT(*)数结果行，连Cy的补行也算；本表订单编号不为空，因此COUNT(o.id)数真正匹配的订单；COUNT(o.amount)数已记录金额，包含已知的0。</p><p>SUM跳过NULL，没有非空输入时返回NULL。Ada的20因此只是已知金额之和，不能当作两笔订单的完整消费额；Bo的0是明确数值，Cy则没有匹配订单，也没有可供SUM累加的金额。把空聚合改为0可以是明确的报表规则，但不能因此掩盖未记录金额或数据覆盖范围。应把订单数、已知金额数与合计一起报告；按客户编号分组，也能避免把同名的不同客户合并。</p></section><section class="reading-section" id="section-4"><h2>5. 接受AI生成SQL前，先定义业务问题</h2><p>2026年12月8日核对的Databricks Genie文档注明12月2日更新，介绍自然语言数据提问，以及用数据集、指标和业务规则配置智能体环境。这类发展让定义更重要：“列出所有客户”“数订单”“消费金额”，不能自动替换成内连接、COUNT(*)和完整总额。厂商资料描述能力方向，不是助手在本例必然选对查询的独立证据。</p><p>可信应用仍要提供允许访问的表、执行者权限、字段含义和统计范围；参数绑定不会授予权限。应检查生成查询与返回记录，和已知案例对照，并在最终回答保留空值与覆盖条件。标准库示例已实际在内存SQLite中执行这些语句，核对全部行与聚合；没有调用Databricks、大模型或生产数据，也未测量性能。SQL执行只能证明这条查询返回了什么，不能替一个未说明的业务定义背书。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>保留输入含义</h3><p>四笔订单区分金额未记录、已知为零与没有记录客户关联。</p></div><div class="worked-step"><h3>跟完四条结果</h3><p>左连接给Cy补行，内连接则只有三条匹配订单。</p></div><div class="worked-step"><h3>选择筛选位置</h3><p>WHERE金额大于0只留Ada10，同条件放ON仍保留Ada、Bo、Cy。</p></div><div class="worked-step"><h3>说清聚合名称</h3><p>Ada有两笔订单，却只有一笔记录金额；合计20不是完整消费额。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>左连接保留右表中的全部订单。</h3><p>它保留每位左侧客户；没有客户匹配的订单13不在结果里。</p></div><div class="distinction"><h3>COUNT(*)总等于订单数。</h3><p>它数结果行，包含Cy的补行；本表COUNT(o.id)才是匹配订单数。</p></div><div class="distinction"><h3>SUM=20就证明Ada完整消费20元。</h3><p>她两笔订单中有一笔金额未知，20只是已记录金额之和。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>先明确报表统计的对象</h2><p>客户数、订单数和已知金额，即使来自同一条SQL，也不是一回事。</p></div><div><p class="eyebrow">AI 应用</p><h2>自然语言报表仍需要定义</h2><p>助手须保留记录、权限和缺失含义，SQL合法不等于业务答案已核实。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>先明确键与一行代表的对象，再连接和计数。</li><li>分清ON匹配、外连接补行与WHERE筛选。</li><li>聚合旁保留空值和已知金额覆盖情况。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>主键</dt><dd>唯一标识一行记录的字段或字段组合。</dd></div><div><dt>左连接</dt><dd>没有右侧匹配的左表行仍被保留，右侧列填NULL。</dd></div><div><dt>NULL</dt><dd>SQL中的空值，缺失的业务原因需要另行定义。</dd></div><div><dt>聚合</dt><dd>对一组结果行进行计算，各函数对NULL的处理有所不同。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.sqlite.org/lang_select.html">SQLite — SELECT</a><p>核对匹配、外连接补行、ON与WHERE顺序及分组；本例全部输出另行实际执行。</p><span>来源核对 2026-12-08</span></li><li><a href="https://www.sqlite.org/lang_aggfunc.html">SQLite — Built-in aggregate functions</a><p>核对COUNT、SUM及没有非空输入时的行为；具体数值来自本课数据。</p><span>来源核对 2026-12-08</span></li><li><a href="https://www.sqlite.org/lang_expr.html">SQLite — SQL language expressions</a><p>核对空值比较与IS NULL，不把所有NULL都解释为同一种业务原因。</p><span>来源核对 2026-12-08</span></li><li><a href="https://docs.databricks.com/aws/en/genie/">Databricks — Genie</a><p>核对当前厂商资料中的自然语言提问及数据、指标、业务规则配置，未运行其服务或模型。</p><span>来源核对 2026-12-08</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>合成时钟与副本状态，配合真实内存SQLite查询和确定性事件处理；未实现完整DNS、HTTP或共识协议，也未测量生产系统性能。</p><pre><code>DNS 0 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 30 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 30}
+DNS 60 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 61 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 59}
+HTTP 0 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v1&#x27;, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 30 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 60 {&#x27;source&#x27;: &#x27;origin validation&#x27;, &#x27;status&#x27;: 304, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 100 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 120 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v2&#x27;, &#x27;body&#x27;: &#x27;catalog-v2&#x27;}
+write v1:10 acknowledged: True
+stale read C: (0, 0) read B,C: (1, 10)
+partial v2:20 acknowledged: False
+read B,C then A,B: (2, 20) (1, 10)
+LEFT JOIN: [(1, &#x27;Ada&#x27;, 10, 20), (1, &#x27;Ada&#x27;, 11, None), (2, &#x27;Bo&#x27;, 12, 0), (3, &#x27;Cy&#x27;, None, None)]
+groups name/count*/count-id/count-amount/sum: [(&#x27;Ada&#x27;, 2, 2, 1, 20), (&#x27;Bo&#x27;, 1, 1, 1, 0), (&#x27;Cy&#x27;, 1, 0, 0, None)]
+INNER JOIN rows: 3
+positive WHERE: [(&#x27;Ada&#x27;, 10)]
+positive ON: [(&#x27;Ada&#x27;, 10), (&#x27;Bo&#x27;, None), (&#x27;Cy&#x27;, None)]
+index query result, minor units: [(10, 6000), (6, 4000), (5, 2500)]
+index same rows: True chosen named index: True
+event id/event_s/processing_s: a 2 2 accepted watermark: -1
+event id/event_s/processing_s: b 8 9 accepted watermark: 5
+event id/event_s/processing_s: c 12 12 accepted watermark: 9
+event id/event_s/processing_s: b 8 13 duplicate watermark: 9
+event id/event_s/processing_s: d 6 14 accepted watermark: 9
+event id/event_s/processing_s: e 15 15 accepted watermark: 12
+event id/event_s/processing_s: f 7 16 late side output watermark: 12
+closed [0,10) count: 13 open [10,20) count: 6
+duplicate records: 1 late side IDs: [&#x27;f&#x27;]
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Synthetic cache/replica models plus actual in-memory SQLite queries.&quot;&quot;&quot;
+import sqlite3
+import argparse
+import json
+
+
+class DNSCache:
+    def __init__(self, authoritative, ttl=60):
+        self.authoritative, self.ttl, self.entries = authoritative, ttl, {}
+
+    def resolve(self, name, record_type, now):
+        key = (name, record_type)
+        entry = self.entries.get(key)
+        if entry is not None and now &lt; entry[&#x27;expires&#x27;]:
+            return dict(answer=entry[&#x27;answer&#x27;], cached=True, remaining=entry[&#x27;expires&#x27;]-now)
+        answer = self.authoritative(name, record_type, now)
+        self.entries[key] = dict(answer=answer, expires=now+self.ttl)
+        return dict(answer=answer, cached=False, remaining=self.ttl)
+
+
+class PublicHTTPCache:
+    &quot;&quot;&quot;One public resource, max-age=60, Date=now, initial Age=0; not full HTTP.&quot;&quot;&quot;
+    def __init__(self):
+        self.entry = None
+
+    def get(self, now):
+        if self.entry and now &lt; self.entry[&#x27;expires&#x27;]:
+            return dict(source=&#x27;fresh cache&#x27;, status=None, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        origin_version = 1 if now &lt; 90 else 2
+        etag, body = f&#x27;&quot;v{origin_version}&quot;&#x27;, f&#x27;catalog-v{origin_version}&#x27;
+        if self.entry and self.entry[&#x27;etag&#x27;] == etag:
+            self.entry[&#x27;expires&#x27;] = now+60
+            return dict(source=&#x27;origin validation&#x27;, status=304, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        self.entry = dict(body=body, etag=etag, expires=now+60)
+        return dict(source=&#x27;origin representation&#x27;, status=200, wire_body=body, body=body)
+
+
+def replica_write(replicas, targets, version, value, required=2):
+    &quot;&quot;&quot;Apply to reachable targets, then report ack threshold; failure does not undo writes.&quot;&quot;&quot;
+    if not set(targets) &lt;= set(replicas):
+        raise ValueError(&#x27;Unknown replica&#x27;)
+    for replica in set(targets):
+        replicas[replica] = (version, value)
+    return len(set(targets)) &gt;= required
+
+
+def replica_read(replicas, targets, required=2):
+    if len(set(targets)) &lt; required:
+        raise TimeoutError(&#x27;Read quorum unavailable&#x27;)
+    return max((replicas[target] for target in set(targets)), key=lambda value:value[0])
+
+
+def relational_example():
+    connection = sqlite3.connect(&#x27;:memory:&#x27;)
+    connection.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+    connection.executescript(&#x27;&#x27;&#x27;
+        CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,
+          customer_id INTEGER REFERENCES customers(id), amount INTEGER);
+    &#x27;&#x27;&#x27;)
+    connection.executemany(&#x27;INSERT INTO customers VALUES (?,?)&#x27;, [(1,&#x27;Ada&#x27;),(2,&#x27;Bo&#x27;),(3,&#x27;Cy&#x27;)])
+    connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?)&#x27;, [(10,1,20),(11,1,None),(12,2,0),(13,None,7)])
+    return connection
+
+
+LEFT_JOIN = &#x27;&#x27;&#x27;SELECT c.id,c.name,o.id,o.amount FROM customers c
+    LEFT JOIN orders o ON o.customer_id=c.id ORDER BY c.id,o.id&#x27;&#x27;&#x27;
+GROUPS = &#x27;&#x27;&#x27;SELECT c.name,COUNT(*),COUNT(o.id),COUNT(o.amount),SUM(o.amount)
+    FROM customers c LEFT JOIN orders o ON o.customer_id=c.id
+    GROUP BY c.id,c.name ORDER BY c.id&#x27;&#x27;&#x27;
+
+INDEX_ROWS=[(1,&#x27;alice&#x27;,&#x27;paid&#x27;,100,2000),(2,&#x27;alice&#x27;,&#x27;pending&#x27;,200,1500),
+ (3,&#x27;bob&#x27;,&#x27;paid&#x27;,300,900),(4,&#x27;alice&#x27;,&#x27;paid&#x27;,200,3000),(5,&#x27;alice&#x27;,&#x27;paid&#x27;,200,2500),
+ (6,&#x27;alice&#x27;,&#x27;paid&#x27;,300,4000),(7,&#x27;alice&#x27;,&#x27;cancelled&#x27;,400,1000),(8,&#x27;bob&#x27;,&#x27;paid&#x27;,500,800),
+ (9,&#x27;alice&#x27;,&#x27;paid&#x27;,50,700),(10,&#x27;alice&#x27;,&#x27;paid&#x27;,400,6000)]
+INDEX_QUERY=&#x27;&#x27;&#x27;SELECT id,total_minor FROM orders WHERE user_id=? AND status=?
+ ORDER BY created_s DESC,id DESC LIMIT 3&#x27;&#x27;&#x27;
+
+EVENTS=[dict(id=&#x27;a&#x27;,event_s=2,processing_s=2,value=4),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=9,value=6),dict(id=&#x27;c&#x27;,event_s=12,processing_s=12,value=5),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=13,value=6),dict(id=&#x27;d&#x27;,event_s=6,processing_s=14,value=3),
+ dict(id=&#x27;e&#x27;,event_s=15,processing_s=15,value=1),dict(id=&#x27;f&#x27;,event_s=7,processing_s=16,value=2)]
+
+
+class EventWindows:
+    &quot;&quot;&quot;10-second event windows; close at exclusive end &lt;= watermark, no correction.&quot;&quot;&quot;
+    def __init__(self):
+        self.seen={};self.open={};self.closed={};self.late=[];self.duplicates=0
+        self.max_event=float(&#x27;-inf&#x27;);self.watermark=float(&#x27;-inf&#x27;);self.last_processing=-1
+
+    def ingest(self,event):
+        event_id=event[&#x27;id&#x27;];time=event[&#x27;event_s&#x27;];processing=event[&#x27;processing_s&#x27;];value=event[&#x27;value&#x27;]
+        if not isinstance(event_id,str) or not event_id or any(not isinstance(x,int) or isinstance(x,bool) or x&lt;0 for x in [time,processing,value]):
+            raise ValueError(&#x27;Synthetic events require a nonempty ID and nonnegative integer fields&#x27;)
+        if processing&lt;self.last_processing:raise ValueError(&#x27;Arrivals must be in processing-time order&#x27;)
+        payload=(time,value)  # Arrival time is metadata; retry arrival time can differ.
+        if event_id in self.seen:
+            if self.seen[event_id]!=payload:raise ValueError(&#x27;Same event ID with changed payload&#x27;)
+            self.last_processing=processing;self.duplicates+=1
+            return &#x27;duplicate&#x27;
+        self.last_processing=processing;self.seen[event_id]=payload
+        start=time//10*10;end=start+10
+        if end&lt;=self.watermark:
+            self.late.append(event_id)
+            return &#x27;late side output&#x27;
+        self.open[start]=self.open.get(start,0)+value
+        self.max_event=max(self.max_event,time)
+        self.watermark=max(self.watermark,self.max_event-3)
+        for window in sorted(list(self.open)):
+            if window+10&lt;=self.watermark:self.closed[window]=self.open.pop(window)
+        return &#x27;accepted&#x27;
+
+
+def indexed_order_example(rows=INDEX_ROWS):
+    connection=sqlite3.connect(&#x27;:memory:&#x27;)
+    try:
+        connection.execute(&#x27;&#x27;&#x27;CREATE TABLE orders(id INTEGER PRIMARY KEY,user_id TEXT NOT NULL,
+          status TEXT NOT NULL,created_s INTEGER NOT NULL,total_minor INTEGER NOT NULL)&#x27;&#x27;&#x27;)
+        connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?,?,?)&#x27;,rows)
+        before=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        before_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        connection.execute(&#x27;&#x27;&#x27;CREATE INDEX idx_order_lookup
+          ON orders(user_id,status,created_s DESC,id DESC,total_minor)&#x27;&#x27;&#x27;)
+        after=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        after_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        return dict(rows_before=before,rows_after=after,same_rows=before==after,
+          chosen_named_index=any(&#x27;idx_order_lookup&#x27; in row[3] for row in after_plan),
+          sqlite_version=sqlite3.sqlite_version,before_plan=before_plan,after_plan=after_plan)
+    finally:connection.close()
+
+
+def main(inspect=False):
+    dns = DNSCache(lambda name,kind,now: &#x27;203.0.113.10&#x27; if now &lt; 20 else &#x27;203.0.113.20&#x27;)
+    for now in [0,30,60,61]:
+        print(&#x27;DNS&#x27;, now, dns.resolve(&#x27;api.example.com&#x27;,&#x27;A&#x27;,now))
+    http = PublicHTTPCache()
+    for now in [0,30,60,100,120]:
+        print(&#x27;HTTP&#x27;, now, http.get(now))
+    replicas = {key:(0,0) for key in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]}
+    print(&#x27;write v1:10 acknowledged:&#x27;, replica_write(replicas,[&#x27;A&#x27;,&#x27;B&#x27;],1,10))
+    print(&#x27;stale read C:&#x27;, replicas[&#x27;C&#x27;], &#x27;read B,C:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]))
+    print(&#x27;partial v2:20 acknowledged:&#x27;, replica_write(replicas,[&#x27;C&#x27;],2,20))
+    print(&#x27;read B,C then A,B:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]), replica_read(replicas,[&#x27;A&#x27;,&#x27;B&#x27;]))
+    connection = relational_example()
+    try:
+        print(&#x27;LEFT JOIN:&#x27;, connection.execute(LEFT_JOIN).fetchall())
+        print(&#x27;groups name/count*/count-id/count-amount/sum:&#x27;, connection.execute(GROUPS).fetchall())
+        print(&#x27;INNER JOIN rows:&#x27;, connection.execute(&#x27;SELECT COUNT(*) FROM customers c JOIN orders o ON o.customer_id=c.id&#x27;).fetchone()[0])
+        print(&#x27;positive WHERE:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id WHERE o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+        print(&#x27;positive ON:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id AND o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+    finally:
+        connection.close()
+    indexed=indexed_order_example()
+    print(&#x27;index query result, minor units:&#x27;,indexed[&#x27;rows_after&#x27;])
+    print(&#x27;index same rows:&#x27;,indexed[&#x27;same_rows&#x27;],&#x27;chosen named index:&#x27;,indexed[&#x27;chosen_named_index&#x27;])
+    windows=EventWindows()
+    for event in EVENTS:
+        decision=windows.ingest(event)
+        print(&#x27;event id/event_s/processing_s:&#x27;,event[&#x27;id&#x27;],event[&#x27;event_s&#x27;],event[&#x27;processing_s&#x27;],decision,&#x27;watermark:&#x27;,windows.watermark)
+    print(&#x27;closed [0,10) count:&#x27;,windows.closed[0],&#x27;open [10,20) count:&#x27;,windows.open[10])
+    print(&#x27;duplicate records:&#x27;,windows.duplicates,&#x27;late side IDs:&#x27;,windows.late)
+    if inspect:print(&#x27;Actual SQLite inspection:&#x27;,json.dumps(indexed))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    parser=argparse.ArgumentParser();parser.add_argument(&#x27;--inspect&#x27;,action=&#x27;store_true&#x27;)
+    main(parser.parse_args().inspect)
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/data-system-models">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">文档更新 2026-12-02 · 自然语言分析与SQL</p><h3>生成SQL后，仍须核对行与缺失数据的含义</h3><p>文档介绍自然语言数据提问，以及使用数据集、指标和业务规则配置环境。</p><p><b>课程解读：</b>先用已知数据逐行核对客户与订单层次、连接、空值、权限及已知金额覆盖情况，再形成自然语言报表。</p><p class="metadata">12月2日是文档注明的更新日，12月8日是观察日，首次发布日期未知。未运行Databricks服务、模型评测或生产报表基准。</p><a href="https://docs.databricks.com/aws/en/genie/">Databricks · Genie文档</a><p class="metadata"><a href="../../../zh/lessons/100-relational-joins-null-aggregates/index.html">100</a> · 来源核对 2026-12-08 · 下次复核 2027-01-08</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/99-replication-quorums-stale-reads/index.html"><span>上一课</span><strong>数据复制、读写仲裁与旧数据</strong></a><a href="../../../zh/lessons/101-database-index-query-plan/index.html"><span>下一课</span><strong>数据库索引与查询计划</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/100.png?v=0.9.0" alt="客户与订单输入表展示四条左连接输出、正金额条件位置的差别、三组聚合，以及保留未知数据的AI报表流程。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.9.0 · 2026-12-08</span></footer></body></html>

@@ -1,0 +1,17 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary computing infographic. White background, navy direct title, teal accepted-event flow, orange open state, red duplicate/late routing. Friendly data engineer and AI assistant inspect two clocks, a seven-row state trace and window containers. Main mechanisms in graphics with concise labels, not a prose wall. Keep all event IDs, quantities and boundaries exact. Reserve a clear footer band with24px safe bottom margin. No exercise, fake terminal, logo or production-performance claim. 所有说明用自然中文。标题“数据流水线、事件时间与迟到数据”。副标题“什么时候发生，与什么时候处理，不是一回事。”
+两个时钟区分事件时间与处理／到达时间，均为同一虚构起点的相对秒。清楚画准确7行：
+编号｜事件秒｜处理秒｜数量｜处理结果｜水印
+a｜2｜2｜4｜接收｜-1
+b｜8｜9｜6｜接收｜5
+c｜12｜12｜5｜接收｜9
+b｜8｜13｜6｜重复｜9
+d｜6｜14｜3｜接收｜9
+e｜15｜15｜1｜接收｜12
+f｜7｜16｜2｜迟到旁路｜12
+处理秒13的b为同一内容重放，不是新数量。最终水印12。
+明确“本教学模型的规则”：按事件时间分不重叠窗[0,10)、[10,20)；水印≥窗口右端时关闭，关闭后不重开、不修正。水印=max(旧水印,已接收最大事件秒−3)，初始−∞。水印是进度估计，不保证再无旧事件。
+图形流程“到达→按编号与事件／数量内容去重→检查该窗口是否已关”。重复直接退出不累加；新编号若属于已关窗就进入迟到旁路；否则累加开放窗→推进水印→关闭右端≤水印的窗口。同编号改事件或数量内容须拒绝，重试处理时间不同不算改内容。
+突出d：“d在处理秒14到达，事件秒6，当前水印9；窗口[0,10)仍开放（右端10>9），因此本规则接收3”。不能仅因6<9就拒绝d。
+e的事件秒15、数量1使水印推进至12，第一窗关闭。绿色关闭桶“[0,10)：a4＋b6＋d3＝13”。橙色开放桶“[10,20)：c5＋e1＝6，仍开放”。之后f事件秒7、数量2因窗口已关走旁路，关闭总数13不变。“迟到旁路：f，数量2”“重复记录：1”。输入结束不会自动关闭第二窗。
+底部把AI数据用途接入机制：“事件账本→带规则版本的聚合→模型特征或助手回答”。保留血缘与旁路记录供核对／重算，水印或流畅AI总结都不证明事实完整。取舍：多等一会、延迟与状态占用；更正与按窗口键更新输出是另行规则。
+页脚完整“顺序、内存内教学模型，不是Beam／Flink或生产恰好一次处理。持久去重、重启与输出事务须另设计；未运行模型。”

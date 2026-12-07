@@ -1,0 +1,40 @@
+{
+  "lesson_id": "102",
+  "language": "zh",
+  "path": "visual-assets/zh/102.png",
+  "prompt_path": "visual-assets/prompts/102-zh.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "revised_at": "2026-12-07",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "3d994d9ebf4eca14bd993baf0928adc7a4d1cd204d3fdd144dbe4ac31432881d",
+  "review_notes": "Final selected image individually inspected with view_image. All seven id/event_s/processing_s/value rows and watermark trace −1,5,9,9,9,12,12 checked. Dedup precedes window-closed check; d(event 6, processing 14) remains accepted because window end 10 exceeds watermark 9. e advances 12 and closes 4+6+3=13; second window remains 5+1=6; f(value 2) is side output and duplicate count is 1. Changed payload under same ID is rejected; changed processing time alone is not payload change. Window arrows, no automatic end-of-input closure and AI lineage/correction limits checked. Naturalized event/processing time headers and d's explanation; made changed-payload retry rule explicit. Restored the full monotonic max(old watermark, largest accepted event time−3 seconds) expression; preserved the trace and closed/open results. Actual seven-record local policy and shared seven data-model maintenance tests; no distributed sources/sinks, durable restart, concurrent exactly-once protocol, Beam/Flink/cloud or model execution. Watermark is not proof that no older record will arrive.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/102-zh-correction-1.txt",
+    "visual-assets/prompts/102-zh-correction-2.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/102-zh-correction-1.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/102-zh-correction-2.txt",
+  "previous_sha256": "bdbb986342df8dd3341e5b7776961adedd724a082cb139d6285078350219d9ec",
+  "generation_history": [
+    {
+      "prompt_path": "visual-assets/prompts/102-zh.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "1840d903e94eaeadf04b4fa3a0ac23aa1276d01390b9da161d799e56d7553787"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/102-zh-correction-1.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "bdbb986342df8dd3341e5b7776961adedd724a082cb139d6285078350219d9ec"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/102-zh-correction-2.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "3d994d9ebf4eca14bd993baf0928adc7a4d1cd204d3fdd144dbe4ac31432881d"
+    }
+  ]
+}

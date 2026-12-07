@@ -1,0 +1,358 @@
+{
+  "season": 9,
+  "verified_at": "2026-12-08",
+  "review_due_at": "2027-01-08",
+  "notes": [
+    {
+      "id": "s9-dns-policy",
+      "lesson_ids": [
+        "97"
+      ],
+      "source": "Cloudflare · Time to Live reference",
+      "source_zh": "Cloudflare · TTL参考文档",
+      "url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-07",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-08",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "DNS and changing AI endpoints",
+        "title": "Record updates and cached answers follow different clocks",
+        "body": "The current provider guide relates TTL to how long an earlier answer can remain in caches after a source edit.",
+        "implication": "Trace name resolution before an AI API request and separate it from connection replacement, model version, authorization and application response caching.",
+        "limit": "Observed December7; April16 is a documentation-update date, not first publication. No provider latency, production DNS result or universal resolver-policy claim is adopted."
+      },
+      "zh": {
+        "category": "DNS与变化中的AI端点",
+        "title": "源记录更新与缓存答复，遵循不同时间",
+        "body": "当前提供方指南说明TTL与记录变更后旧答案仍可能留在缓存中的时间有关。",
+        "implication": "沿AI API请求跟踪名称解析，并与连接更换、模型版本、授权和应用响应缓存分别说明。",
+        "limit": "12月7日为资料观察日；4月16日是文档更新日，不是首次发布日。不采用厂商延迟数字，不作真实DNS查询或所有解析器策略相同的主张。"
+      },
+      "document_updated_at": "2026-04-16"
+    },
+    {
+      "id": "s9-http-cache-policy",
+      "lesson_ids": [
+        "98"
+      ],
+      "source": "OpenAI · Prompt caching guide",
+      "source_zh": "OpenAI · 提示词缓存指南",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-07",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-08",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "HTTP caching and AI inference",
+        "title": "Name the cached object before deciding reuse",
+        "body": "The observed provider guide describes work reuse for repeated prompt prefixes, a different cached object from an HTTP response representation.",
+        "implication": "An AI workflow still needs distinct response permissions, validators and data-version rules; prompt-work reuse does not by itself authorize reuse of a private complete answer.",
+        "limit": "December7 is an observation date, not a release date. No prices, speed figures, model calls or universal provider implementation are claimed."
+      },
+      "zh": {
+        "category": "HTTP缓存与AI推理",
+        "title": "先说清缓存了什么，再决定能否复用",
+        "body": "观察到的提供方指南介绍重复提示词前缀的计算复用，它与HTTP响应内容缓存保存的对象不同。",
+        "implication": "AI流程仍须分别约定响应权限、验证标识与数据版本；复用前缀计算不能自动允许复用完整私有答案。",
+        "limit": "12月7日是资料观察日，不是产品首发日。未采用价格或速度数字，未调用模型，不把单一提供方实现推广为通则。"
+      }
+    },
+    {
+      "id": "s9-replication-contracts",
+      "lesson_ids": [
+        "99"
+      ],
+      "source": "Microsoft · Azure Cosmos DB consistency levels",
+      "source_zh": "Microsoft · Azure Cosmos DB一致性级别",
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-08",
+      "verified_at": "2026-12-08",
+      "review_due_at": "2027-01-08",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Replication contracts and AI source data",
+        "title": "Copies need a declared read guarantee",
+        "body": "Current primary documentation distinguishes read-consistency contracts and describes strong consistency with linearizability semantics. The checked Cassandra page separately discusses versioned replication and response thresholds.",
+        "implication": "State which version an assistant observed and the requested consistency scope; overlapping response sets alone do not define a complete atomic-read protocol or reserve stock.",
+        "limit": "December8 is the documentation observation date, not a first release. The fixed A/B/C counterexample is a disclosed incomplete toy, not either product implementation, a cluster test or measured ranking."
+      },
+      "zh": {
+        "category": "复制约定与AI数据来源",
+        "title": "有了副本，还要明确读取保证",
+        "body": "当前一手文档区分读取一致性约定，并用线性一致语义说明强一致；另行核对的Cassandra页面解释带版本复制及响应要求。",
+        "implication": "说明助手实际看到的版本与所请求的保证范围；响应集合重叠本身不是完整原子读取协议，也不会预留库存。",
+        "limit": "12月8日是文档观察日，不是首次发布日期。固定A/B/C反例明确采用不完整教学算法，不冒充产品实现、集群测试或测量排名。"
+      }
+    },
+    {
+      "id": "s9-sql-null-contracts",
+      "lesson_ids": [
+        "100"
+      ],
+      "source": "Databricks · Genie documentation",
+      "source_zh": "Databricks · Genie文档",
+      "url": "https://docs.databricks.com/aws/en/genie/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-08",
+      "verified_at": "2026-12-08",
+      "review_due_at": "2027-01-08",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Natural-language analytics and SQL",
+        "title": "Generated SQL still needs row and missing-data meaning",
+        "body": "The documentation describes natural-language data questions and environments configured with datasets, metrics and business rules.",
+        "implication": "Check customer/order grain, joins, NULL, permissions and known-amount coverage with exact fixture rows before presenting a natural-language report.",
+        "limit": "December2 is the stated document-update date; December8 is the observation date; first publication is unknown. No Databricks service, model evaluation or production reporting benchmark was run."
+      },
+      "zh": {
+        "category": "自然语言分析与SQL",
+        "title": "生成SQL后，仍须核对行与缺失数据的含义",
+        "body": "文档介绍自然语言数据提问，以及使用数据集、指标和业务规则配置环境。",
+        "implication": "先用已知数据逐行核对客户与订单层次、连接、空值、权限及已知金额覆盖情况，再形成自然语言报表。",
+        "limit": "12月2日是文档注明的更新日，12月8日是观察日，首次发布日期未知。未运行Databricks服务、模型评测或生产报表基准。"
+      },
+      "document_updated_at": "2026-12-02"
+    },
+    {
+      "id": "s9-query-plan-evidence",
+      "source": "SQLite and current OpenAI retrieval documentation",
+      "source_zh": "SQLite与本次核对的OpenAI检索文档",
+      "url": "https://sqlite.org/eqp.html",
+      "lesson_ids": [
+        "101"
+      ],
+      "en": {
+        "category": "Database access and AI retrieval",
+        "title": "A useful index needs a query and observable plan",
+        "body": "The checked SQLite reference distinguishes scans, searches, covering indexes and temporary ordering, and warns that plan text can change. Current hosted retrieval documentation also distinguishes semantic and keyword search from this relational example.",
+        "implication": "Keep a generated request behind trusted identity and parameter binding; compare unchanged results and the actual chosen access path before making performance claims.",
+        "limit": "These are moving technical references with no verified first-publication date. December 7 is observation/verification. The ten-row SQLite example actually ran, but no timings, production workload, semantic search or model execution were measured."
+      },
+      "zh": {
+        "category": "数据库访问与AI检索",
+        "title": "索引是否适用，要看查询与实际计划",
+        "body": "核对的SQLite参考区分扫描、搜索、覆盖索引与临时排序，并提醒计划文字会变。当前托管检索文档另行说明语义与关键词检索，不能与本课关系查询混为一谈。",
+        "implication": "生成请求须先经过可信身份与参数绑定；在作性能结论前，比较结果是否一致以及实际选择了哪条访问路径。",
+        "limit": "这是持续更新的技术参考，未核实首次发布日期，12月7日为观察与核验日。十行SQLite样例实际运行，但未计时，未测生产负载、语义检索或模型。"
+      },
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s9-event-time-policy",
+      "source": "Apache Beam and Apache Flink event-time documentation",
+      "source_zh": "Apache Beam与Apache Flink事件时间文档",
+      "url": "https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data",
+      "lesson_ids": [
+        "102"
+      ],
+      "en": {
+        "category": "Streaming data and AI features",
+        "title": "A watermark describes progress under a declared policy",
+        "body": "The checked stream-processing references distinguish event and processing clocks and explain watermark/late-data conditions. The lesson declares its own closed-window and side-output rules rather than presenting framework defaults.",
+        "implication": "A feature or assistant summary needs source lineage, aggregation version and a known late-data policy; confident text does not repair omitted events.",
+        "limit": "Undated moving documentation, observed December 7, not a newly invented streaming mechanism. The sequential in-memory seven-record program ran; no Beam/Flink pipeline, distributed exactly-once system or model ran."
+      },
+      "zh": {
+        "category": "流式数据与AI特征",
+        "title": "水印表示既定规则下的进度",
+        "body": "核对的流处理参考区分事件与处理时间，并说明水印和迟到数据的条件。本课自定关闭窗口与旁路规则，不冒充框架默认配置。",
+        "implication": "模型特征或助手摘要需要资料血缘、聚合版本与明确的迟到处理规则；自信文本不会补回遗漏的事件。",
+        "limit": "持续更新文档未明确首次日期，12月7日为观察日，不把既有机制说成新发明。七条顺序内存程序实际运行，未运行Beam、Flink、分布式恰好一次系统或模型。"
+      },
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s9-training-evidence-boundary",
+      "source": "OpenAI evaluation guide and scikit-learn evaluation references",
+      "source_zh": "OpenAI评估指南与scikit-learn评估参考",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "lesson_ids": [
+        "103"
+      ],
+      "en": {
+        "category": "AI development and independent assessment",
+        "title": "Task-specific evaluation still needs a protected evidence boundary",
+        "body": "The checked current guide emphasizes task objectives, representative cases and continued evaluation. Data-hygiene references separately explain train-only preprocessing and entity/time-aware split designs.",
+        "implication": "Version model, prompt, sources and tasks; use development evidence for iteration while reserving independent checks for final claims and examining failures.",
+        "limit": "No first publication date was verified for these moving references; December 7 is observation/verification. Only one tiny linear-model update was executed; no large model or real business model was trained/evaluated, and the split diagram is conceptual."
+      },
+      "zh": {
+        "category": "AI开发与独立评估",
+        "title": "按任务设计评估，仍须保护证据边界",
+        "body": "核对的当前指南强调任务目标、代表案例与持续评估；数据规范参考另行说明只在训练集拟合预处理，以及按实体、时间确定划分。",
+        "implication": "记录模型、提示词、资料和任务版本；开发证据支持迭代，最终主张保留独立检查，并分析失败。",
+        "limit": "未核实这些持续更新参考的首次发布日期，12月7日为观察与核验日。仅实际执行微型线性模型的一次更新，未训练或评测大模型、真实业务模型，划分图为概念示意。"
+      },
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s9-attention-cache-mechanics",
+      "source": "Hugging Face Transformers main-branch cache documentation",
+      "source_zh": "Hugging Face Transformers main分支缓存文档",
+      "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation",
+      "lesson_ids": [
+        "104"
+      ],
+      "en": {
+        "category": "Attention and AI serving memory",
+        "title": "KV reuse saves repeated computation under context conditions",
+        "body": "The checked main-branch reference describes retaining and appending per-layer keys and values and contrasts growing, static and windowed cache behavior.",
+        "implication": "Separate prefill from later decode, count cache dimensions and precision explicitly, and check prefix/position compatibility and content authorization before reuse.",
+        "limit": "First publication date is unknown; December 7 is observation, not publication. This is main-branch guidance, not a stable-version guarantee. The lesson ran supplied-vector scalar arithmetic and byte estimates, not a tokenizer, language model, Transformers runtime or GPU benchmark."
+      },
+      "zh": {
+        "category": "注意力与AI服务内存",
+        "title": "KV复用在有效上下文条件下减少重复计算",
+        "body": "核对的main分支参考说明逐层保存与追加键值，并区分增长、静态与窗口化缓存行为。",
+        "implication": "分清预填充与后续解码，明确缓存维度和精度，并在复用前检查前缀、位置处理兼容与内容权限。",
+        "limit": "首次发布日期未知，12月7日为观察日，不是发布日期。这是main分支指导，不保证稳定版行为。本课只运行给定向量标量演算与字节估算，没有运行分词器、语言模型、Transformers或GPU基准。"
+      },
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "verified_at": "2026-12-07",
+      "review_due_at": "2027-01-07"
+    },
+    {
+      "id": "s9-quantization-runtime-contracts",
+      "lesson_ids": [
+        "105"
+      ],
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "unknown",
+      "date_kind": "documentation update; first publication not identified",
+      "verified_at": "2026-12-07",
+      "assembled_at": "2026-12-08",
+      "review_due_at": "2027-01-07",
+      "source": "Google — LiteRT 8-bit quantization specification",
+      "url": "https://developers.google.com/edge/litert/conversion/tensorflow/quantization/quantization_spec",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Quantized inference has format and kernel contracts",
+        "body": "LiteRT documents affine reconstruction and operation restrictions; current ONNX documentation describes limited block-wise four-bit weight support.",
+        "implication": "Count group metadata and test quality, peak memory and latency separately.",
+        "limit": "Documentation is not a universal INT4 format or a benchmark; the five-value and million-weight calculations are original teaching assumptions."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "量化推理有格式与内核约定",
+        "body": "LiteRT说明仿射重建与运算限制，当前ONNX文档说明有限运算下的逐块4位权重支持。",
+        "implication": "计入分组元数据，分别验证质量、峰值内存和延迟。",
+        "limit": "文档不是通用INT4格式或跑分；五值与百万权重计算为原创教学假设。"
+      },
+      "document_updated_at": "2026-05-28"
+    },
+    {
+      "id": "s9-passkey-protocol-and-permission",
+      "lesson_ids": [
+        "106"
+      ],
+      "published": "2026-08-25",
+      "observed_at": "2026-12-07",
+      "publication_date_status": "dated W3C Recommendation",
+      "date_kind": "dated W3C Recommendation",
+      "verified_at": "2026-12-07",
+      "assembled_at": "2026-12-08",
+      "review_due_at": "2027-01-07",
+      "source": "W3C — Web Authentication Level 3",
+      "url": "https://www.w3.org/TR/2026/REC-webauthn-3-20260825/",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Current passkey standards still require application authorization",
+        "body": "WebAuthn Level 3 is a W3C Recommendation dated 25 August 2026; credential scope does not grant arbitrary resource permissions.",
+        "implication": "Bind the ceremony correctly and authorize each AI-proposed action outside untrusted text.",
+        "limit": "Top-level origin teaching scope only; no real signature, browser or authenticator verification is implemented by this explanation."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "当前通行密钥标准仍需应用授权",
+        "body": "WebAuthn第3级为2026年8月25日W3C推荐规范，凭证范围不授予任意资源权限。",
+        "implication": "正确绑定认证过程，在不可信文本之外逐次授权AI建议动作。",
+        "limit": "只讲限定的顶层来源情境；本说明未实现真实签名、浏览器或认证器验证。"
+      }
+    },
+    {
+      "id": "s9-accessible-ai-action-states",
+      "lesson_ids": [
+        "107"
+      ],
+      "published": "2024-12-12",
+      "observed_at": "2026-12-07",
+      "publication_date_status": "selected dated W3C Recommendation; not first publication",
+      "date_kind": "selected dated W3C Recommendation; not first publication",
+      "verified_at": "2026-12-07",
+      "assembled_at": "2026-12-08",
+      "review_due_at": "2027-01-07",
+      "source": "W3C — Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "AI action feedback needs accessible state and recovery",
+        "body": "The selected WCAG 2.2 Recommendation dated 12 December 2024 addresses keyboard, focus and programmatic interface information.",
+        "implication": "Make previews, confirmed saves, cancellation and stale failures understandable through visible and semantic feedback.",
+        "limit": "Selected standard version, not first publication or a certificate; state tests do not establish independent assistive-technology or user validation."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "AI操作反馈需要可感知状态与恢复",
+        "body": "选用2024年12月12日的WCAG2.2推荐版，涉及键盘、焦点和程序可识别的界面信息。",
+        "implication": "通过可见与语义反馈，清楚区分预览、确认保存、取消和过期失败。",
+        "limit": "这是选定标准版本，不是首次发布日期或认证；状态测试不构成独立辅助技术测试或用户验证。"
+      }
+    },
+    {
+      "id": "s9-ai-cost-outcome-denominators",
+      "lesson_ids": [
+        "108"
+      ],
+      "published": "2026-01-09",
+      "observed_at": "2026-12-07",
+      "publication_date_status": "publication",
+      "date_kind": "publication",
+      "verified_at": "2026-12-07",
+      "assembled_at": "2026-12-08",
+      "review_due_at": "2027-01-07",
+      "source": "Anthropic — Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "en": {
+        "category": "Current technical evidence",
+        "title": "Measure AI work against the task outcome",
+        "body": "Anthropic’s 9 January 2026 method article distinguishes a transcript from the resulting environment state.",
+        "implication": "Pair counted calls, reviews and cost with separately defined accepted tasks.",
+        "limit": "Vendor evaluation methods, not independent evidence of this synthetic workload or current prices; FinOps unit metrics support the accounting distinction."
+      },
+      "zh": {
+        "category": "当代技术证据",
+        "title": "把AI工作量对应到任务结果",
+        "body": "Anthropic于2026年1月9日的方法文章区分执行记录与环境中的最终状态。",
+        "implication": "把调用、审阅和成本记录与独立定义的合格任务对应。",
+        "limit": "这是厂商方法，不是合成工作量或当前价格的独立证据；FinOps单位指标支持成本区分。"
+      }
+    }
+  ]
+}

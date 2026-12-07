@@ -1,0 +1,34 @@
+{
+  "lesson_id": "101",
+  "language": "zh",
+  "path": "visual-assets/zh/101.png",
+  "prompt_path": "visual-assets/prompts/101-zh.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "revised_at": "2026-12-07",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "7eab0487e5bbb4ebcbfd3b6e60205e1d54eef77abb688db7d11668d795d4507d",
+  "review_notes": "Final selected image individually inspected with view_image. SQL value placeholders, index column order user_id/status/created_s DESC/id DESC/total_minor, all six matching id/time/amount rows, id 5 before id 4 at time 200, first-three results (10,6000),(6,4000),(5,2500), B-tree logical arrows, covering scope and no timing claim checked. Chinese image's four excluded rows were corrected to the actual fixture. Trusted actor binding precedes AI retrieval, and no index grants permission or proves freshness/truth. Corrected the four nonmatching fixture rows: 2/alice/pending/200/1500, 3/bob/paid/300/900, 7/alice/cancelled/400/1000, 8/bob/paid/500/800. Kept all six matching rows and three returned pairs identical to actual SQLite execution. Actual tiny in-memory SQLite query and shared seven data-model maintenance tests; no query timing, production workload, hosted retrieval, cloud or model execution. EXPLAIN text is version-sensitive; default output checks stable structural/result facts.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/101-zh-correction-1.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/101-zh-correction-1.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/101-zh-correction-1.txt",
+  "previous_sha256": "c699b2a052cab389aabc9914a2ce5f2621731593eccce54e5e3f0f8df53fb766",
+  "generation_history": [
+    {
+      "prompt_path": "visual-assets/prompts/101-zh.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "c699b2a052cab389aabc9914a2ce5f2621731593eccce54e5e3f0f8df53fb766"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/101-zh-correction-1.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "7eab0487e5bbb4ebcbfd3b6e60205e1d54eef77abb688db7d11668d795d4507d"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "id": "98",
+  "unit_id": "T06-L2",
+  "slug": "http-cache-validators",
+  "track": "T06",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T06-L2",
+    "T10-L2"
+  ],
+  "prerequisites": [
+    "18",
+    "46"
+  ],
+  "original_title_zh": "一个请求经历了什么",
+  "original_title_en": "The life of a request",
+  "season": 9,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-http-cache-policy"
+  ],
+  "verified_at": "2026-12-07",
+  "minutes": 20,
+  "en": {
+    "title": "HTTP caching, freshness and validators",
+    "dek": "A response can be fresh under its cache contract while its origin has already changed.",
+    "scenario": "A catalog loads instantly from cache. A private account page and an AI answer cannot inherit that catalog’s sharing rules.",
+    "sections": [
+      {
+        "heading": "1. Identify what the cache is allowed to reuse",
+        "paragraphs": [
+          "An HTTP cache stores response representations and associated metadata so a later request can reuse them when the rules permit. A browser cache is private to a user agent; a shared intermediary can serve multiple users. The request method, target URI and selected request headers affect matching. Vary names request fields used to distinguish variants; it is not a substitute for authorization. DNS caching is different: it stores name-service records rather than these response bodies.",
+          "Our synthetic GET /catalog initially returns status 200, body catalog-v1, ETag \"v1\" and Cache-Control: public, max-age=60. The public directive allows shared reuse subject to the other HTTP rules; max-age gives a 60-second freshness lifetime. To isolate the mechanism, assume Date matches each response time, initial Age is 0, and ignore transfer-delay corrections. Real caches calculate current age using additional timing and metadata, so copying this simplified subtraction into a production proxy would be incomplete."
+        ]
+      },
+      {
+        "heading": "2. Follow freshness and a body-free 304 response",
+        "paragraphs": [
+          "At t=0, the cache stores catalog-v1 with a freshness expiry of 60. At t=30, it is still fresh and a matching request can reuse that body without contacting the origin. Fresh means permitted for reuse by the cache contract, not independently proven identical to the origin at this instant. Once its age reaches the lifetime at t=60, this example requires validation before reuse; freshness alone no longer authorizes the old representation.",
+          "The cache sends If-None-Match: \"v1\". The unchanged origin replies 304 Not Modified with updated freshness metadata; it does not send a new representation body. The cache retains catalog-v1, updates applicable stored metadata, and under our stated zero-age timing assumptions renews freshness through t=120. A 304 is not an empty catalog or a reason to overwrite the body with an empty string. Validation only works when a suitable previously stored representation and a matching validator are available."
+        ]
+      },
+      {
+        "heading": "3. A fresh representation can lag a later source change",
+        "paragraphs": [
+          "At t=90, the origin changes the catalog to catalog-v2 with ETag \"v2\". No explicit invalidation is sent. At t=100, the retained v1 representation is still fresh under the lifetime renewed at 60, so this cache returns v1. At t=120, it again sends If-None-Match: \"v1\". The validator now differs; the origin returns 200 with catalog-v2, ETag \"v2\" and max-age=60. The cache stores the new body, fresh through t=180 under our simplified assumptions.",
+          "ETags are opaque validators chosen by the server, not necessarily hashes or numerical version counters. The strings v1 and v2 are just teaching labels. Validation detects a change when a conditional request is made; it does not push every future origin change to caches. If a business needs tighter visibility, it can choose a shorter freshness lifetime, mandatory validation or an explicit invalidation design, while accounting for additional requests, latency and origin load."
+        ]
+      },
+      {
+        "heading": "4. Private data needs a separate storage contract",
+        "paragraphs": [
+          "A profile response with Cache-Control: private, max-age=60 can be stored by a private browser cache, but not by a shared cache under that unqualified private directive. no-cache allows storage but requires validation before reuse; no-store forbids storing the relevant request or response. These instructions do not encrypt content or erase every previously made log, screenshot or copy. Other constraints, including authentication, request directives and matching rules, still apply.",
+          "A common failure is to reuse one user’s personalized representation for another because the application treated the URL as the whole identity boundary. Adding a user-specific key alone is not a complete permission check, and a 304 must not bypass access control. Determine whether the representation may be stored at all, who may reuse it, how variants are matched and how revocation or deletion is handled. A public catalog example cannot justify public caching of account details or private AI conversations."
+        ]
+      },
+      {
+        "heading": "5. Distinguish HTTP bodies from model prompt-work reuse",
+        "paragraphs": [
+          "An AI endpoint can involve more than one cache. A service might privately cache an application answer under its own data/version/permission contract, while an inference provider reuses computation for a repeated prompt prefix. The latter is not an HTTP 304 and does not mean that a completed answer is returned unchanged. Model generation, response permission and retrieval-data freshness remain separate questions. Never infer user-data sharing rules from the mere presence of a cache hit.",
+          "As observed on December 7, 2026, OpenAI’s prompt-caching guide describes reuse of work for shared prompt prefixes. This is a current implementation example, not a benchmark, a universal provider rule or an authorization to cache private responses publicly. RFC 9111 defines HTTP cache behavior and RFC 9110 defines conditional requests and 304 semantics. Our clock trace stipulates source updates, age assumptions and metadata; it does not run a browser, proxy or model. The durable lesson is to label the cached object, matching key, permission and freshness contract at each layer."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "HTTP caching, freshness and validators",
+      "nodes": [
+        {
+          "label": "t=0 /30",
+          "detail": "Store 200 v1 until 60; at 30 fresh hit."
+        },
+        {
+          "label": "t=60",
+          "detail": "Validate v1;304 has no new body; retain v1, fresh until 120."
+        },
+        {
+          "label": "t=90 /100",
+          "detail": "Origin becomes v2; at 100 cache can still reuse fresh v1."
+        },
+        {
+          "label": "t=120",
+          "detail": "Validator differs;200 v2 with body, fresh until 180."
+        }
+      ],
+      "caption": "A 304 updates a retained representation’s metadata; it does not replace its body with emptiness.",
+      "alt": "A cache/origin timeline separates fresh hits, conditional validation, source change and changed-body 200; private AI data takes a separate permission path."
+    },
+    "walkthrough": [
+      {
+        "title": "Store then reuse",
+        "text": "At 0 store 200 v1; at 30 reuse the fresh body without a request."
+      },
+      {
+        "title": "Validate unchanged content",
+        "text": "At 60 If-None-Match:v1 gets 304; retain body and renew lifetime to 120."
+      },
+      {
+        "title": "Observe the permitted lag",
+        "text": "Origin changes at 90; at 100 the cache still serves fresh v1."
+      },
+      {
+        "title": "Replace changed content",
+        "text": "At 120 validation returns v2 with 200 and a new body; private and prompt-work caches use separate contracts."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A 304 means replace the cached body with no content.",
+        "correction": "It validates a retained representation and updates applicable metadata without a new body."
+      },
+      {
+        "claim": "no-cache means do not store anything.",
+        "correction": "It requires validation before reuse; no-store is the separate storage prohibition."
+      }
+    ],
+    "industry": {
+      "title": "Public catalogs versus accounts",
+      "body": "Cacheability and invalidation are part of correctness. A faster public response must not become a cross-user private-data leak."
+    },
+    "ai": {
+      "title": "Name the cached object",
+      "body": "Prompt-prefix computation reuse, application-answer caching and HTTP representation caching have different objects and rules; none grants access to another user’s data."
+    },
+    "takeaways": [
+      "Fresh means reusable under rules, not necessarily newest at the origin.",
+      "Keep the old body when a matching 304 validates it.",
+      "Separate matching, freshness, storage permission and user authorization."
+    ],
+    "glossary": [
+      {
+        "term": "Freshness",
+        "definition": "The period during which a stored response may be reused without validation, subject to other rules."
+      },
+      {
+        "term": "Validator",
+        "definition": "Metadata used to conditionally check whether a selected representation has changed."
+      },
+      {
+        "term": "Shared cache",
+        "definition": "A cache serving responses to more than one user."
+      },
+      {
+        "term": "304 Not Modified",
+        "definition": "A conditional-request response validating retained content without a new representation body."
+      }
+    ]
+  },
+  "zh": {
+    "title": "HTTP缓存、有效期与版本验证",
+    "dek": "响应仍符合缓存复用规则时，源站也可能已经改变。",
+    "scenario": "目录从缓存瞬间加载，私人账户页面和AI答案却不能照搬目录的共享规则。",
+    "sections": [
+      {
+        "heading": "1. 先确定允许复用什么",
+        "paragraphs": [
+          "HTTP缓存保存资源表示（例如网页或接口响应内容）及其元数据，在规则允许时供后续请求复用。浏览器缓存属于私有用户代理，共享中间缓存则可能服务多个用户。匹配不仅涉及目标URI，还涉及请求方法及选定请求头；Vary规定区分变体的字段，不能代替授权。DNS缓存保存的是名称服务记录，不是这里的响应正文。",
+          "虚构GET /catalog最初返回200、正文catalog-v1、ETag \"v1\"和Cache-Control: public, max-age=60。public允许在其他规则满足时共享复用，max-age给60秒新鲜期。为隔离机制，假设Date等于响应时刻、初始Age为0，并忽略传输时延校正。真实缓存还需用额外时间和元数据算当前年龄（响应已过多久），不能直接照抄这段简化减法实现生产代理。"
+        ]
+      },
+      {
+        "heading": "2. 追踪新鲜期与不带新正文的304",
+        "paragraphs": [
+          "t=0保存v1，到60时新鲜期结束；t=30仍有效，匹配请求可直接复用，不访问源站。这里“新鲜”指缓存约定允许复用，不表示刚独立证实与源站此刻完全相同。t=60年龄达到期限，本例必须验证后才能复用，不能仅凭过去曾命中过就继续当新鲜响应。",
+          "缓存发送If-None-Match: \"v1\"，未改变的源站返回304 Not Modified并更新新鲜期元数据，不发送新的响应表示正文。缓存保留catalog-v1，更新适用元数据；按本例零年龄时钟假设，新的有效期到120。304不是空目录，不能把已存正文覆盖成空字符串；这种验证必须依赖合适的既有表示和匹配验证器。"
+        ]
+      },
+      {
+        "heading": "3. 仍新鲜的表示，也可能落后于后来更新",
+        "paragraphs": [
+          "t=90源站改为catalog-v2、ETag \"v2\"，却未发送显式失效通知。t=100时，v1仍处于60时续得的新鲜期内，所以本缓存返回v1。t=120再次发送If-None-Match: \"v1\"，验证器已不同，源站返回200、新正文catalog-v2、ETag \"v2\"和max-age=60；按简化假设，新表示保存至180。",
+          "ETag是服务器选择的不透明验证器，不一定是哈希或数字版本号；v1、v2只是教学标签。验证只在条件请求发生时检查变化，不会主动推送所有后续更新。业务若要求更及时可见，可以缩短新鲜期、要求每次验证或设计显式失效，同时承担额外请求、延迟与源站负载，不能只说“用了缓存所以永远最新”。"
+        ]
+      },
+      {
+        "heading": "4. 私人数据，需要独立存储约定",
+        "paragraphs": [
+          "带Cache-Control: private, max-age=60的账户响应可存入私有浏览器缓存，但不能按这个未限定字段的private指令存入共享缓存。no-cache允许保存，却要求复用前验证；no-store禁止保存相关请求或响应。这些指令不加密内容，也不会自动删除过去已经生成的日志、截图和副本；认证、请求指令和匹配规则等条件仍然有效。",
+          "常见错误是只把URL当作身份边界，把一位用户的个性化表示给另一位。即使添加用户键，也不能代替完整权限检查，304同样不能绕过访问控制。应先决定能否保存、谁可复用、怎样区分变体，以及撤权和删除如何传播。公开目录示例不能证明账户或私人AI对话也适合公开缓存。"
+        ]
+      },
+      {
+        "heading": "5. HTTP正文与模型前缀计算复用要分清",
+        "paragraphs": [
+          "AI端点可能同时涉及多种缓存。应用可按自己的数据版本与权限约定私有缓存答案，推理提供方则可能复用重复提示词前缀的计算。后者不是HTTP304，也不代表直接原样返回已完成答案。模型生成、响应访问权限和检索资料的新鲜度仍是不同问题，不能看到缓存命中就推断用户数据可共享。",
+          "2026年12月7日观察到的OpenAI提示词缓存指南，说明共享前缀的计算复用。这是当前实现例子，不是测评、所有提供方的通用规则，更不是公开缓存私人响应的授权。RFC9111定义HTTP缓存，RFC9110定义条件请求与304。本轨迹只预设时钟、源变化和元数据，没有运行浏览器、代理或模型；应在每一层标明缓存对象、匹配键、权限和有效期约定。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "HTTP缓存、有效期与版本验证",
+      "nodes": [
+        {
+          "label": "t=0／30",
+          "detail": "200存v1至60，30时新鲜命中。"
+        },
+        {
+          "label": "t=60",
+          "detail": "验证v1获304，不带新正文；保留v1至120。"
+        },
+        {
+          "label": "t=90／100",
+          "detail": "源变v2，100时仍可复用新鲜v1。"
+        },
+        {
+          "label": "t=120",
+          "detail": "验证器不同，200带v2正文，新鲜至180。"
+        }
+      ],
+      "caption": "304更新已保留表示的适用元数据，不把正文替换为空。",
+      "alt": "缓存与源站时间线区分直接命中、条件验证、源变化和带新正文的200；私人AI数据走独立权限路径。"
+    },
+    "walkthrough": [
+      {
+        "title": "保存后复用",
+        "text": "0时存200v1，30时直接复用。"
+      },
+      {
+        "title": "验证未变内容",
+        "text": "60时v1条件请求获304，保留正文并续到120。"
+      },
+      {
+        "title": "观察允许的延迟",
+        "text": "90时源改，100时缓存仍服务新鲜v1。"
+      },
+      {
+        "title": "替换改变内容",
+        "text": "120时验证获200与v2正文；私有缓存和前缀计算缓存另有约定。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "304就是用空内容替换缓存。",
+        "correction": "它验证保留的表示并更新适用元数据，不发送新表示正文。"
+      },
+      {
+        "claim": "no-cache表示完全禁止保存。",
+        "correction": "它要求复用前验证；no-store才是另外的存储禁止规则。"
+      }
+    ],
+    "industry": {
+      "title": "公开目录与私人账户",
+      "body": "能否缓存与怎样失效属于正确性要求，更快的公开响应不能演变成跨用户隐私泄漏。"
+    },
+    "ai": {
+      "title": "说清缓存的对象",
+      "body": "前缀计算、应用答案与HTTP响应表示是不同对象，命中都不能授予读取他人数据的权限。"
+    },
+    "takeaways": [
+      "新鲜表示规则允许复用，不保证源站此刻最新。",
+      "匹配304验证后，保留原有正文。",
+      "匹配、有效期、存储许可与用户授权分别处理。"
+    ],
+    "glossary": [
+      {
+        "term": "新鲜期",
+        "definition": "在其他条件满足时，无需验证即可复用响应的期限。"
+      },
+      {
+        "term": "验证器",
+        "definition": "用来条件检查选定响应表示是否改变的元数据。"
+      },
+      {
+        "term": "共享缓存",
+        "definition": "为多个用户服务的缓存。"
+      },
+      {
+        "term": "304 Not Modified",
+        "definition": "验证已有内容、不带新表示正文的条件请求响应。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "http-cache",
+      "title": "RFC9111: HTTP Caching",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "supports": "Checks freshness, age, validation, metadata update, private/no-cache/no-store and shared-cache conditions.",
+      "supports_zh": "核对新鲜期、年龄、验证、元数据更新、private/no-cache/no-store与共享条件。",
+      "checked": "2026-12-07",
+      "published_at": "2022-06"
+    },
+    {
+      "id": "http-semantics",
+      "title": "RFC9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "supports": "Checks ETag, If-None-Match and 304 semantics; toy timing assumptions remain explicit.",
+      "supports_zh": "核对ETag、If-None-Match和304语义，保留教学时钟假设。",
+      "checked": "2026-12-07",
+      "published_at": "2022-06"
+    },
+    {
+      "id": "prompt-cache",
+      "title": "Prompt caching",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "supports": "Current provider guide for prompt-prefix computation reuse, distinct from HTTP response caching; no prices or performance figures adopted.",
+      "supports_zh": "核对当前提供方前缀计算复用指南，与HTTP响应缓存区分，不采用价格或性能数字。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "review_due_at": "2027-06-08"
+}

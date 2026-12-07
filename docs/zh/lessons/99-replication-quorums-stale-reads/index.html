@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="副本可能不同步；读写响应集合重叠，只是一致性协议的一部分。"><meta name="color-scheme" content="light"><title>数据复制、读写仲裁与旧数据 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.9.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/99-replication-quorums-stale-reads/index.html"><meta property="og:title" content="数据复制、读写仲裁与旧数据"><meta property="og:description" content="副本可能不同步；读写响应集合重叠，只是一致性协议的一部分。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/99.png"><script defer src="../../../assets/site.js?v=0.9.0"></script></head><body data-lang="zh" data-lesson="99"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/99-replication-quorums-stale-reads/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/99-replication-quorums-stale-reads/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 9 期 / 99 · 专题详解 · T06-L4 · <a href="../../../posters/zh/99.png?v=0.9.0" data-open-poster>点图放大</a></p><h1>数据复制、读写仲裁与旧数据</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/20-fast-queries-correct-records/index.html">20 · 数据库索引与事务</a> · <a href="../../../zh/lessons/55-how-machines-work-together/index.html">55 · 分布式系统与一致性</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/99.png?v=0.9.0" data-open-poster><img src="../../../posters/zh/99.png?v=0.9.0" alt="三副本状态展示已确认写入、未获确认的部分写入、单副本旧值，以及两次各读两个副本却先20后10的结果。" width="1024" height="1536" fetchpriority="high"></a><figcaption>固定成员、按最大版本返回的教学模型；20→10反例说明集合重叠不等于完整的线性一致协议。库存数量均为虚构件数。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/99.png?v=0.9.0" download="99-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-08 · 下次复核 2027-06-08</p><p>购物助手从不同数据副本读到不同库存。把记录复制三份，并没有自动规定一次读取必须返回什么。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/55-how-machines-work-together/index.html">分布式系统与一致性</a> · <a href="../../../zh/lessons/20-fast-queries-correct-records/index.html">数据库索引与事务</a></p><section class="reading-section" id="section-0"><h2>1. 先定义副本、版本和响应数量</h2><p>复制把数据保存在多个节点上，用于应对故障或分担访问。它不同于独立的历史备份：错误更新也可能传播到所有在线副本。本例只有一个虚构库存字段，固定副本为A、B、C，初始都保存（版本0，数量0）。版本0、1、2是人为约定了先后顺序的教学标签，不是实际时钟，也没有实现冲突解决算法。</p><p>设副本数N=3，写入确认要求W=2，读取要求R=2。写入收到两个不同副本的响应后才确认成功；这不表示真实系统只向两个节点发送，发送目标与完成所需响应数量是两回事。本例读取收集指定两份响应，返回版本较大的记录。程序直接修改合成状态，没有实现网络、持久存储、领导节点、提交协议或读取修复。</p></section><section class="reading-section" id="section-1"><h2>2. 完整跟踪一次已确认写入</h2><p>（版本1，数量10）到达A和B，C仍是（0，0）。两个响应达到W，因此写入获确认。单独看C仍会读到0，但这不是达到R=2要求的读取。读取B、C时，看到版本1和0，按约定返回（1，10）。如何选择响应同样关键；如果随意采用旧响应，只联系两个节点并不能解决问题。</p><p>在同一个固定的N副本集合里，R+W&gt;N时，任意W个与R个成员组成的集合必有重叠。本例2+2&gt;3，所以至少一个读响应来自已确认写入所覆盖的副本。若已确认数据仍保留，且副本不会被旧版本覆盖，读者可看到这次更新或更晚的更新。但集合重叠不能单独证明事务隔离、安全更换成员、冲突处理或未完成写入的行为；它是协议中的条件，不是完整的原子性证明。</p></section><section class="reading-section" id="section-2"><h2>3. 未获确认的写入，也可能留下影响</h2><p>接着，（版本2，数量20）只到达C。只有一个响应，未达到W=2，所以写入没有获确认，但模型不会撤回已经到达C的值。此时A=（1，10）、B=（1，10）、C=（2，20）。没凑齐确认，不等于所有副本都没变化。客户端重试还需要操作标识与明确效果，不能只凭超时决定再执行一次。</p><p>随后第一次R=2读取B、C，返回（2，20）；它完成后，下一次R=2读取A、B，返回（1，10）。两次都达到响应数量要求，观察却从20退回10。本模型不能承诺线性一致的单寄存器行为：完成的操作应能放进一个尊重真实先后关系的原子顺序。这里的“取最大版本”缺少更强协议所需的修复或写回等规则。反例针对这个不完整算法，不表示Cassandra或Cosmos DB按此实现或会出现同一轨迹。</p></section><section class="reading-section" id="section-3"><h2>4. 说清故障范围与代价</h2><p>等待更多副本，可能增加完成时间及受故障影响的范围。若只有一个副本可达，R=2、W=2的本模型都不能按要求完成，但部分写入仍可能已生效。降低要求可能让更多操作继续或更早返回，却会改变可观察结果。取舍取决于响应节点、故障区域和目标保证；本课没有测量延迟或可用率。</p><p>重叠证明还要求读写统计的是同一组成员。成员更换、临时替代节点及多机房都需要明确范围；并发更新则需要识别与协调版本，数字更大的时间戳不自动证明因果上更新。实际系统会按所需保证加入修复、协调提交或共识等机制。数据复制、读到自己的写入、读取不倒退和线性一致分别描述不同性质，不能都用“一致”含混带过。</p></section><section class="reading-section" id="section-4"><h2>5. 把数据库约定接到AI回答</h2><p>本次核对的Cassandra文档解释带版本的数据复制与可配置响应要求；Cosmos DB资料区分多种读取保证，其中强一致采用线性一致语义。2007年的Dynamo资料说明历史设计来源。这些资料帮助比较机制与约定，不是本库存模型的独立验证，不构成当下产品排名，也不表示所有数据库配置都有相同保证。</p><p>AI助手读取副本后，应保留记录编号、实际版本、权限背景与所请求的一致性约定。更新的模型无法凭流畅语气修复旧记录；读取库存也不等于预留库存，下单还须经过可信业务与并发检查。真实流程要先约定可接受的旧数据范围与不明确写入如何恢复，再检查完整协议的故障行为。本课只实际复算顺序状态轨迹，没有运行集群、生产基准或模型。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>固定约定</h3><p>三个副本都从（0，0）开始，要求两个不同响应，按给定版本顺序选择。</p></div><div class="worked-step"><h3>确认v1</h3><p>A、B为（1，10），C仍为（0，0）；读取B、C返回（1，10）。</p></div><div class="worked-step"><h3>保留部分影响</h3><p>只有C收到（2，20），没有达到W，但已经收到的值仍存在。</p></div><div class="worked-step"><h3>暴露协议缺口</h3><p>先读B、C得（2，20），再读A、B得（1，10）；原子行为不能只靠响应数量承诺。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>三份副本总是三个相同的最新答案。</h3><p>副本可能落后、分歧或失败，协议才规定完成与观察行为。</p></div><div class="distinction"><h3>R+W&gt;N单独就能证明线性一致。</h3><p>它只在固定成员条件下证明集合重叠，版本、部分写入和读取完成规则仍需说明。</p></div><div class="distinction"><h3>未获确认就一定什么都没写。</h3><p>部分副本可能已保存更新，恢复与重试必须处理这种不明确状态。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>选择明确的读取保证</h2><p>一致性是有范围和故障条件的运行约定，不能用“有副本”代替。</p></div><div><p class="eyebrow">AI 应用</p><h2>保留实际读取的版本</h2><p>助手应说明读到的版本与权限背景，流畅回答不会让旧来源自动更新。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>写清副本成员、不同响应数量和版本选择规则。</li><li>区分集合重叠与完整原子读写协议。</li><li>把部分写入、重试及AI来源的新鲜度纳入工作流程。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>副本</dt><dd>在一个节点上维护的某项数据的复制。</dd></div><div><dt>仲裁集合</dt><dd>达到协议所规定响应数量的一组副本，也常称quorum。</dd></div><div><dt>线性一致</dt><dd>每个操作像在调用到返回之间的某瞬间生效；若前一操作已返回、后一才发起，顺序也必须如此。</dd></div><div><dt>读取修复</dt><dd>按协议在读取期间或之后更新落后副本；本教学模型没有实现。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html">Apache Cassandra — Dynamo architecture</a><p>核对带版本复制、响应数量与固定集合重叠；观察页面标明5.0，不把教学算法冒充产品实现。</p><span>来源核对 2026-12-08</span></li><li><a href="https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels">Microsoft — Azure Cosmos DB consistency levels</a><p>核对不同一致性约定与强一致的线性一致语义，不采用厂商性能数字。</p><span>来源核对 2026-12-08</span></li><li><a href="https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html">Werner Vogels — Amazon’s Dynamo</a><p>核对复制、版本及可配置取舍的历史来源，不当作当前产品保证。</p><span>来源核对 2026-12-08</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>合成时钟与副本状态，配合真实内存SQLite查询和确定性事件处理；未实现完整DNS、HTTP或共识协议，也未测量生产系统性能。</p><pre><code>DNS 0 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 30 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 30}
+DNS 60 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 61 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 59}
+HTTP 0 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v1&#x27;, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 30 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 60 {&#x27;source&#x27;: &#x27;origin validation&#x27;, &#x27;status&#x27;: 304, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 100 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 120 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v2&#x27;, &#x27;body&#x27;: &#x27;catalog-v2&#x27;}
+write v1:10 acknowledged: True
+stale read C: (0, 0) read B,C: (1, 10)
+partial v2:20 acknowledged: False
+read B,C then A,B: (2, 20) (1, 10)
+LEFT JOIN: [(1, &#x27;Ada&#x27;, 10, 20), (1, &#x27;Ada&#x27;, 11, None), (2, &#x27;Bo&#x27;, 12, 0), (3, &#x27;Cy&#x27;, None, None)]
+groups name/count*/count-id/count-amount/sum: [(&#x27;Ada&#x27;, 2, 2, 1, 20), (&#x27;Bo&#x27;, 1, 1, 1, 0), (&#x27;Cy&#x27;, 1, 0, 0, None)]
+INNER JOIN rows: 3
+positive WHERE: [(&#x27;Ada&#x27;, 10)]
+positive ON: [(&#x27;Ada&#x27;, 10), (&#x27;Bo&#x27;, None), (&#x27;Cy&#x27;, None)]
+index query result, minor units: [(10, 6000), (6, 4000), (5, 2500)]
+index same rows: True chosen named index: True
+event id/event_s/processing_s: a 2 2 accepted watermark: -1
+event id/event_s/processing_s: b 8 9 accepted watermark: 5
+event id/event_s/processing_s: c 12 12 accepted watermark: 9
+event id/event_s/processing_s: b 8 13 duplicate watermark: 9
+event id/event_s/processing_s: d 6 14 accepted watermark: 9
+event id/event_s/processing_s: e 15 15 accepted watermark: 12
+event id/event_s/processing_s: f 7 16 late side output watermark: 12
+closed [0,10) count: 13 open [10,20) count: 6
+duplicate records: 1 late side IDs: [&#x27;f&#x27;]
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Synthetic cache/replica models plus actual in-memory SQLite queries.&quot;&quot;&quot;
+import sqlite3
+import argparse
+import json
+
+
+class DNSCache:
+    def __init__(self, authoritative, ttl=60):
+        self.authoritative, self.ttl, self.entries = authoritative, ttl, {}
+
+    def resolve(self, name, record_type, now):
+        key = (name, record_type)
+        entry = self.entries.get(key)
+        if entry is not None and now &lt; entry[&#x27;expires&#x27;]:
+            return dict(answer=entry[&#x27;answer&#x27;], cached=True, remaining=entry[&#x27;expires&#x27;]-now)
+        answer = self.authoritative(name, record_type, now)
+        self.entries[key] = dict(answer=answer, expires=now+self.ttl)
+        return dict(answer=answer, cached=False, remaining=self.ttl)
+
+
+class PublicHTTPCache:
+    &quot;&quot;&quot;One public resource, max-age=60, Date=now, initial Age=0; not full HTTP.&quot;&quot;&quot;
+    def __init__(self):
+        self.entry = None
+
+    def get(self, now):
+        if self.entry and now &lt; self.entry[&#x27;expires&#x27;]:
+            return dict(source=&#x27;fresh cache&#x27;, status=None, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        origin_version = 1 if now &lt; 90 else 2
+        etag, body = f&#x27;&quot;v{origin_version}&quot;&#x27;, f&#x27;catalog-v{origin_version}&#x27;
+        if self.entry and self.entry[&#x27;etag&#x27;] == etag:
+            self.entry[&#x27;expires&#x27;] = now+60
+            return dict(source=&#x27;origin validation&#x27;, status=304, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        self.entry = dict(body=body, etag=etag, expires=now+60)
+        return dict(source=&#x27;origin representation&#x27;, status=200, wire_body=body, body=body)
+
+
+def replica_write(replicas, targets, version, value, required=2):
+    &quot;&quot;&quot;Apply to reachable targets, then report ack threshold; failure does not undo writes.&quot;&quot;&quot;
+    if not set(targets) &lt;= set(replicas):
+        raise ValueError(&#x27;Unknown replica&#x27;)
+    for replica in set(targets):
+        replicas[replica] = (version, value)
+    return len(set(targets)) &gt;= required
+
+
+def replica_read(replicas, targets, required=2):
+    if len(set(targets)) &lt; required:
+        raise TimeoutError(&#x27;Read quorum unavailable&#x27;)
+    return max((replicas[target] for target in set(targets)), key=lambda value:value[0])
+
+
+def relational_example():
+    connection = sqlite3.connect(&#x27;:memory:&#x27;)
+    connection.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+    connection.executescript(&#x27;&#x27;&#x27;
+        CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,
+          customer_id INTEGER REFERENCES customers(id), amount INTEGER);
+    &#x27;&#x27;&#x27;)
+    connection.executemany(&#x27;INSERT INTO customers VALUES (?,?)&#x27;, [(1,&#x27;Ada&#x27;),(2,&#x27;Bo&#x27;),(3,&#x27;Cy&#x27;)])
+    connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?)&#x27;, [(10,1,20),(11,1,None),(12,2,0),(13,None,7)])
+    return connection
+
+
+LEFT_JOIN = &#x27;&#x27;&#x27;SELECT c.id,c.name,o.id,o.amount FROM customers c
+    LEFT JOIN orders o ON o.customer_id=c.id ORDER BY c.id,o.id&#x27;&#x27;&#x27;
+GROUPS = &#x27;&#x27;&#x27;SELECT c.name,COUNT(*),COUNT(o.id),COUNT(o.amount),SUM(o.amount)
+    FROM customers c LEFT JOIN orders o ON o.customer_id=c.id
+    GROUP BY c.id,c.name ORDER BY c.id&#x27;&#x27;&#x27;
+
+INDEX_ROWS=[(1,&#x27;alice&#x27;,&#x27;paid&#x27;,100,2000),(2,&#x27;alice&#x27;,&#x27;pending&#x27;,200,1500),
+ (3,&#x27;bob&#x27;,&#x27;paid&#x27;,300,900),(4,&#x27;alice&#x27;,&#x27;paid&#x27;,200,3000),(5,&#x27;alice&#x27;,&#x27;paid&#x27;,200,2500),
+ (6,&#x27;alice&#x27;,&#x27;paid&#x27;,300,4000),(7,&#x27;alice&#x27;,&#x27;cancelled&#x27;,400,1000),(8,&#x27;bob&#x27;,&#x27;paid&#x27;,500,800),
+ (9,&#x27;alice&#x27;,&#x27;paid&#x27;,50,700),(10,&#x27;alice&#x27;,&#x27;paid&#x27;,400,6000)]
+INDEX_QUERY=&#x27;&#x27;&#x27;SELECT id,total_minor FROM orders WHERE user_id=? AND status=?
+ ORDER BY created_s DESC,id DESC LIMIT 3&#x27;&#x27;&#x27;
+
+EVENTS=[dict(id=&#x27;a&#x27;,event_s=2,processing_s=2,value=4),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=9,value=6),dict(id=&#x27;c&#x27;,event_s=12,processing_s=12,value=5),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=13,value=6),dict(id=&#x27;d&#x27;,event_s=6,processing_s=14,value=3),
+ dict(id=&#x27;e&#x27;,event_s=15,processing_s=15,value=1),dict(id=&#x27;f&#x27;,event_s=7,processing_s=16,value=2)]
+
+
+class EventWindows:
+    &quot;&quot;&quot;10-second event windows; close at exclusive end &lt;= watermark, no correction.&quot;&quot;&quot;
+    def __init__(self):
+        self.seen={};self.open={};self.closed={};self.late=[];self.duplicates=0
+        self.max_event=float(&#x27;-inf&#x27;);self.watermark=float(&#x27;-inf&#x27;);self.last_processing=-1
+
+    def ingest(self,event):
+        event_id=event[&#x27;id&#x27;];time=event[&#x27;event_s&#x27;];processing=event[&#x27;processing_s&#x27;];value=event[&#x27;value&#x27;]
+        if not isinstance(event_id,str) or not event_id or any(not isinstance(x,int) or isinstance(x,bool) or x&lt;0 for x in [time,processing,value]):
+            raise ValueError(&#x27;Synthetic events require a nonempty ID and nonnegative integer fields&#x27;)
+        if processing&lt;self.last_processing:raise ValueError(&#x27;Arrivals must be in processing-time order&#x27;)
+        payload=(time,value)  # Arrival time is metadata; retry arrival time can differ.
+        if event_id in self.seen:
+            if self.seen[event_id]!=payload:raise ValueError(&#x27;Same event ID with changed payload&#x27;)
+            self.last_processing=processing;self.duplicates+=1
+            return &#x27;duplicate&#x27;
+        self.last_processing=processing;self.seen[event_id]=payload
+        start=time//10*10;end=start+10
+        if end&lt;=self.watermark:
+            self.late.append(event_id)
+            return &#x27;late side output&#x27;
+        self.open[start]=self.open.get(start,0)+value
+        self.max_event=max(self.max_event,time)
+        self.watermark=max(self.watermark,self.max_event-3)
+        for window in sorted(list(self.open)):
+            if window+10&lt;=self.watermark:self.closed[window]=self.open.pop(window)
+        return &#x27;accepted&#x27;
+
+
+def indexed_order_example(rows=INDEX_ROWS):
+    connection=sqlite3.connect(&#x27;:memory:&#x27;)
+    try:
+        connection.execute(&#x27;&#x27;&#x27;CREATE TABLE orders(id INTEGER PRIMARY KEY,user_id TEXT NOT NULL,
+          status TEXT NOT NULL,created_s INTEGER NOT NULL,total_minor INTEGER NOT NULL)&#x27;&#x27;&#x27;)
+        connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?,?,?)&#x27;,rows)
+        before=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        before_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        connection.execute(&#x27;&#x27;&#x27;CREATE INDEX idx_order_lookup
+          ON orders(user_id,status,created_s DESC,id DESC,total_minor)&#x27;&#x27;&#x27;)
+        after=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        after_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        return dict(rows_before=before,rows_after=after,same_rows=before==after,
+          chosen_named_index=any(&#x27;idx_order_lookup&#x27; in row[3] for row in after_plan),
+          sqlite_version=sqlite3.sqlite_version,before_plan=before_plan,after_plan=after_plan)
+    finally:connection.close()
+
+
+def main(inspect=False):
+    dns = DNSCache(lambda name,kind,now: &#x27;203.0.113.10&#x27; if now &lt; 20 else &#x27;203.0.113.20&#x27;)
+    for now in [0,30,60,61]:
+        print(&#x27;DNS&#x27;, now, dns.resolve(&#x27;api.example.com&#x27;,&#x27;A&#x27;,now))
+    http = PublicHTTPCache()
+    for now in [0,30,60,100,120]:
+        print(&#x27;HTTP&#x27;, now, http.get(now))
+    replicas = {key:(0,0) for key in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]}
+    print(&#x27;write v1:10 acknowledged:&#x27;, replica_write(replicas,[&#x27;A&#x27;,&#x27;B&#x27;],1,10))
+    print(&#x27;stale read C:&#x27;, replicas[&#x27;C&#x27;], &#x27;read B,C:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]))
+    print(&#x27;partial v2:20 acknowledged:&#x27;, replica_write(replicas,[&#x27;C&#x27;],2,20))
+    print(&#x27;read B,C then A,B:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]), replica_read(replicas,[&#x27;A&#x27;,&#x27;B&#x27;]))
+    connection = relational_example()
+    try:
+        print(&#x27;LEFT JOIN:&#x27;, connection.execute(LEFT_JOIN).fetchall())
+        print(&#x27;groups name/count*/count-id/count-amount/sum:&#x27;, connection.execute(GROUPS).fetchall())
+        print(&#x27;INNER JOIN rows:&#x27;, connection.execute(&#x27;SELECT COUNT(*) FROM customers c JOIN orders o ON o.customer_id=c.id&#x27;).fetchone()[0])
+        print(&#x27;positive WHERE:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id WHERE o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+        print(&#x27;positive ON:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id AND o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+    finally:
+        connection.close()
+    indexed=indexed_order_example()
+    print(&#x27;index query result, minor units:&#x27;,indexed[&#x27;rows_after&#x27;])
+    print(&#x27;index same rows:&#x27;,indexed[&#x27;same_rows&#x27;],&#x27;chosen named index:&#x27;,indexed[&#x27;chosen_named_index&#x27;])
+    windows=EventWindows()
+    for event in EVENTS:
+        decision=windows.ingest(event)
+        print(&#x27;event id/event_s/processing_s:&#x27;,event[&#x27;id&#x27;],event[&#x27;event_s&#x27;],event[&#x27;processing_s&#x27;],decision,&#x27;watermark:&#x27;,windows.watermark)
+    print(&#x27;closed [0,10) count:&#x27;,windows.closed[0],&#x27;open [10,20) count:&#x27;,windows.open[10])
+    print(&#x27;duplicate records:&#x27;,windows.duplicates,&#x27;late side IDs:&#x27;,windows.late)
+    if inspect:print(&#x27;Actual SQLite inspection:&#x27;,json.dumps(indexed))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    parser=argparse.ArgumentParser();parser.add_argument(&#x27;--inspect&#x27;,action=&#x27;store_true&#x27;)
+    main(parser.parse_args().inspect)
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/data-system-models">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-08 · 复制约定与AI数据来源</p><h3>有了副本，还要明确读取保证</h3><p>当前一手文档区分读取一致性约定，并用线性一致语义说明强一致；另行核对的Cassandra页面解释带版本复制及响应要求。</p><p><b>课程解读：</b>说明助手实际看到的版本与所请求的保证范围；响应集合重叠本身不是完整原子读取协议，也不会预留库存。</p><p class="metadata">12月8日是文档观察日，不是首次发布日期。固定A/B/C反例明确采用不完整教学算法，不冒充产品实现、集群测试或测量排名。</p><a href="https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels">Microsoft · Azure Cosmos DB一致性级别</a><p class="metadata"><a href="../../../zh/lessons/99-replication-quorums-stale-reads/index.html">99</a> · 来源核对 2026-12-08 · 下次复核 2027-01-08</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/98-http-cache-validators/index.html"><span>上一课</span><strong>HTTP缓存、有效期与版本验证</strong></a><a href="../../../zh/lessons/100-relational-joins-null-aggregates/index.html"><span>下一课</span><strong>关系数据库、连接查询与空值</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/99.png?v=0.9.0" alt="三副本状态展示已确认写入、未获确认的部分写入、单副本旧值，以及两次各读两个副本却先20后10的结果。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.9.0 · 2026-12-08</span></footer></body></html>

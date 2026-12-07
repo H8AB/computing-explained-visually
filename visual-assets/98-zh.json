@@ -1,0 +1,39 @@
+{
+  "lesson_id": "98",
+  "language": "zh",
+  "path": "visual-assets/zh/98.png",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-08",
+  "prompt_path": "visual-assets/prompts/98-zh.txt",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "52dd69321c4f23cf201e9094e9cfbd526b61159ed53bc67f14030cb0d52359a5",
+  "review_status": "passed",
+  "review_notes": "Directly viewed final selected PNG with view_image, maximum two images per call; checked labels, numeric states, table cells, arrows and limits. All six clock rows0/30/60/90/100/120 and expiry60/120/180 checked against body, validator and arrows. Freshness boundary is strict: age30 < lifetime60; at60 validation is required by this model. 304 has no new body and retains v1; t120 cache, new response and origin all use catalog-v2 with v2 ETag. private permits only private caching under this unqualified directive; no-cache requires validation, no-store forbids storage; permission is separate. Prompt-prefix computation reuse is neither HTTP304 nor automatic reuse of the complete answer; DNS caching is separate. Targeted corrections: EN first narrow edit failed to remove ≤; retained that draft and exact prompt, then second edit explicitly produced age30 < lifetime60. ZH t60 label changed to 条件验证 and t120 cached body corrected catalog-v1→catalog-v2. No independent human-expert review, learner study or product benchmark is claimed.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/98-zh-correction.txt"
+  ],
+  "prior_versions": [
+    {
+      "lesson_id": "98",
+      "language": "zh",
+      "path": "visual-assets/zh/98.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-08",
+      "prompt_path": "visual-assets/prompts/98-zh.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "1be9585ef062a55f1d903580e85d0308184775aa7e42c477d8cb4eeba44e09b9",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "archived_path": "visual-assets/drafts/98-zh-1be9585e.png"
+    }
+  ],
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07-97-100"
+}

@@ -1,0 +1,21 @@
+Create one original 1024×1536 portrait illustrated computing infographic, crisp readable text, white background, navy headings, teal and orange data-flow arrows, diagrams/matrices/cache strips with restrained friendly AI and engineer characters. Visual mechanism is primary, not a wall of tiny prose. All content within frame, 24px bottom margin. Exact arithmetic and chronological arrows crucial. No real model/tokenizer/GPU benchmark. One language and one asset only. 标题“Token、注意力与KV缓存”。副标题“跟随一个因果注意力头，分清预填充与下一次解码。”
+面板1：三个位置方块A B C，“仅示意位置，未运行真实分词器”。分词器把文本片段映射为编号，token不一定是单词。本例直接给定向量，仅一层、一个头：
+Q三行[1,0];[1,0];[0,1]。
+K三行[1,0];[0,1];[1,1]。
+V三行[2,0];[0,4];[2,4]。
+矩阵标签与行对应必须清楚，不编造token编号。
+面板2为核心，完整演算第2行：q₂=[1,0]与可见k₁,k₂点积→[1,0]→除以√2→[0.7071,0]→softmax权重[0.6698,0.3302]→加权V₁,V₂→输出[1.3395,1.3210]。
+公式Attention(Q,K,V)=softmax(QKᵀ/√dₖ + mask)V，dₖ=2。
+旁边3×3因果可见性格子，查询第1行仅见键1，第2行见键1、2，第3行见键1、2、3，未来位置在softmax前设−∞，不是设0。结果表：第1行[2,0]，第2行[1.3395,1.3210]，第3行[1.1978,3.2089]。说明这些是输出向量，不是词表概率、真实性评分，也不是完整语言模型。
+面板3严格从左至右的时间流程：
+①预填充提示A、B：计算Q/K/V，缓存[K₁,K₂]与[V₁,V₂]。
+②完整模型可由提示末位置输出预测下一token分布，再选出C。把完整模型输出头/采样画在虚线边界外，未在本算术中实现。
+③之后的解码步骤：处理已选出的C，计算q₃/k₃/v₃，追加K₃/V₃，关注三个可见位置，得到第3行；完整模型由此可预测再下一个D。
+强调不能说第3行先生成C再处理C；C已在上一步选出。缓存只保存K/V，不保存Q，也不是已核实的事实。
+面板4内存刻度：
+原始KV字节数=2×B×L×nKV×d×t×每元素字节数。
+B=1,L=1,nKV=1,d=2，float32每元素4字节：
+t=2→32字节，t=3→48字节。
+数值演算用Python float64，存储估算按float32；未计权重、激活、元数据与分配开销。
+面板5将现代AI服务接到机制：相同且有效的前缀/位置＋内容授权→复用K/V→只算新增位置；前缀或位置改变→失效/重算。上下文越长通常占用越多缓存；截断、淘汰、预分配各有取舍。注意力权重不证明事实正确，未测量通用提速。
+底部完整两行留24像素边距：“已执行：给定Q/K/V的标量注意力演算与原始KV字节计算。未运行分词器、语言模型或GPU推理。”

@@ -1,0 +1,904 @@
+{
+  "review_id": "season-09-2026-12-07",
+  "started_at": "2026-12-07",
+  "reviewed_at": "2026-12-08",
+  "completed_at": "2026-12-08",
+  "scope": "Four complete bilingual deep-dive lessons 101–104, eight independent built-in GPT posters, primary-source verification, explicit unknown-publication radar, exact prompt/revision provenance and actual local-code cross-check. Staging only.",
+  "lessons": [
+    {
+      "unit_id": "T07-L2",
+      "original_title_zh": "为什么查得快，还不能记错账",
+      "original_title_en": "Fast queries, correct records",
+      "related_unit_ids": [
+        "T07-L2",
+        "T07-L3"
+      ],
+      "prerequisites": [
+        "20",
+        "21"
+      ],
+      "lesson_id": "101",
+      "scope_coverage": "Deterministic top-three SQL, complete ten-row fixture, composite equality prefix, ordering/tie-break, query-relative covering, observed plan versus measured speed, maintenance costs, parameter values versus authorization, AI retrieval boundaries.",
+      "worked_contract": {
+        "lesson_id": "101",
+        "table": "orders",
+        "schema": "CREATE TABLE orders(id INTEGER PRIMARY KEY,user_id TEXT NOT NULL,status TEXT NOT NULL,created_s INTEGER NOT NULL,total_minor INTEGER NOT NULL)",
+        "rows": [
+          [
+            1,
+            "alice",
+            "paid",
+            100,
+            2000
+          ],
+          [
+            2,
+            "alice",
+            "pending",
+            200,
+            1500
+          ],
+          [
+            3,
+            "bob",
+            "paid",
+            300,
+            900
+          ],
+          [
+            4,
+            "alice",
+            "paid",
+            200,
+            3000
+          ],
+          [
+            5,
+            "alice",
+            "paid",
+            200,
+            2500
+          ],
+          [
+            6,
+            "alice",
+            "paid",
+            300,
+            4000
+          ],
+          [
+            7,
+            "alice",
+            "cancelled",
+            400,
+            1000
+          ],
+          [
+            8,
+            "bob",
+            "paid",
+            500,
+            800
+          ],
+          [
+            9,
+            "alice",
+            "paid",
+            50,
+            700
+          ],
+          [
+            10,
+            "alice",
+            "paid",
+            400,
+            6000
+          ]
+        ],
+        "units": "created_s are synthetic relative seconds from a teaching origin, not real customer timestamps; total_minor uses separately localized cents/USD in English and 分/元 in Chinese.",
+        "query": "SELECT id,total_minor FROM orders WHERE user_id=? AND status=? ORDER BY created_s DESC,id DESC LIMIT 3",
+        "parameters": [
+          "alice",
+          "paid"
+        ],
+        "index_name": "idx_order_lookup",
+        "index_sql": "CREATE INDEX idx_order_lookup ON orders(user_id,status,created_s DESC,id DESC,total_minor)",
+        "expected_rows": [
+          [
+            10,
+            6000
+          ],
+          [
+            6,
+            4000
+          ],
+          [
+            5,
+            2500
+          ]
+        ],
+        "mechanism": "Equality prefix user/status, then descending created_s/id for deterministic order. total_minor makes the example index covering for selected columns. id5 precedes id4 at equal created_s200. Compare rows before/after index, record actual chosen index and temporary-sort facts from EQP; do not promise optimizer choices universally.",
+        "test_contract": "Default expected output should use stable facts and row equality, not SQLite version or complete EQP text. Store raw SQLite version and plans in --inspect or review. If this small dataset's planner choice differs, report actual evidence rather than force a plan silently; discuss an explicit INDEXED BY only as a separately labelled diagnostic, not normal optimizer behavior.",
+        "limits": [
+          "No latency or speedup conclusion from 10 synthetic rows.",
+          "B-tree access is approximate O(log N + K) under usual model, not guaranteed every query; cost, selectivity, writes and extra index storage matter.",
+          "Covering index meaning is query-specific; changing selected columns or ordering can change its utility.",
+          "No actual AI agent, production data or cloud database operation."
+        ]
+      },
+      "assumptions_and_tradeoffs": [
+        "Ten synthetic rows, relative created_s seconds, independent fictional USD-cents and Chinese 分/元 localizations; no exchange conversion.",
+        "B-tree page tree is a logical illustration, not a physical-page trace or visit-count benchmark.",
+        "Covering applies only to this selected/filter/order data; extra columns or predicates can change work.",
+        "Index storage, write maintenance, selectivity, statistics, distribution and SQLite version affect choice."
+      ],
+      "language_review": "Read both complete editions. Naturalized Chinese query structure/workload phrasing and English prose number spacing; preserved source titles, all row values and units.",
+      "content_sha256": "ce8e24ff949e9e2b5b0135868741a2355498589294035a9778b81955e3e357e9",
+      "content_reviewed_at": "2026-12-08",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "SQLite — EXPLAIN QUERY PLAN",
+          "url": "https://sqlite.org/eqp.html",
+          "supports": "High-level SCAN/SEARCH/covering/temporary-sort interpretation and explicit warning that EQP text may change by release.",
+          "supports_zh": "核对SCAN、SEARCH、覆盖索引与临时排序的高层含义，以及EQP文字可能随版本变化的明确提醒。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "SQLite — Query Planning",
+          "url": "https://sqlite.org/queryplanner.html",
+          "supports": "Composite equality prefixes, ordered access, covering indexes and workload-dependent query choices; no speedup is imported into this sample.",
+          "supports_zh": "核对复合等值前缀、顺序访问、覆盖索引与依工作负载而变的选择，不移用文档提速数字。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "SQLite — SQL Language Expressions, Parameters",
+          "url": "https://sqlite.org/lang_expr.html#parameters",
+          "supports": "Bound values are distinct from SQL syntax and identifiers; binding is not authorization.",
+          "supports_zh": "核对值参数与SQL语法、标识符的区别，不把绑定当权限。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s4",
+          "title": "OpenAI API — File search",
+          "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+          "supports": "Current semantic and keyword retrieval context, explicitly distinct from the actual SQLite example; no hosted retrieval ran.",
+          "supports_zh": "核对当前语义与关键词检索情境，明确区别于实际SQLite样例，未运行托管检索。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en_words": 742,
+        "zh_Han_characters": 1086
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/101.png",
+          "sha256": "89e9e23a00fac869c32c3fd8103cc5014a669746b49956a2e00afef5fdbefc2c",
+          "initial_sha256": "539bb65f3c6c9a7e1f947768caa88658f2a9f88928ba233b8fb5d71bcda91940",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/101-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/101-en-correction-1.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/101-en.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "539bb65f3c6c9a7e1f947768caa88658f2a9f88928ba233b8fb5d71bcda91940"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/101-en-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "89e9e23a00fac869c32c3fd8103cc5014a669746b49956a2e00afef5fdbefc2c"
+            }
+          ],
+          "changes": [
+            "Naturalized the id/time tie note while retaining every value and access-path panel."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. SQL value placeholders, index column order user_id/status/created_s DESC/id DESC/total_minor, all six matching id/time/amount rows, id 5 before id 4 at time 200, first-three results (10,6000),(6,4000),(5,2500), B-tree logical arrows, covering scope and no timing claim checked. Chinese image's four excluded rows were corrected to the actual fixture. Trusted actor binding precedes AI retrieval, and no index grants permission or proves freshness/truth. Naturalized the id/time tie note while retaining every value and access-path panel. Actual tiny in-memory SQLite query and shared seven data-model maintenance tests; no query timing, production workload, hosted retrieval, cloud or model execution. EXPLAIN text is version-sensitive; default output checks stable structural/result facts."
+        },
+        "zh": {
+          "path": "visual-assets/zh/101.png",
+          "sha256": "7eab0487e5bbb4ebcbfd3b6e60205e1d54eef77abb688db7d11668d795d4507d",
+          "initial_sha256": "c699b2a052cab389aabc9914a2ce5f2621731593eccce54e5e3f0f8df53fb766",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/101-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/101-zh-correction-1.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/101-zh.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "c699b2a052cab389aabc9914a2ce5f2621731593eccce54e5e3f0f8df53fb766"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/101-zh-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "7eab0487e5bbb4ebcbfd3b6e60205e1d54eef77abb688db7d11668d795d4507d"
+            }
+          ],
+          "changes": [
+            "Corrected the four nonmatching fixture rows: 2/alice/pending/200/1500, 3/bob/paid/300/900, 7/alice/cancelled/400/1000, 8/bob/paid/500/800.",
+            "Kept all six matching rows and three returned pairs identical to actual SQLite execution."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. SQL value placeholders, index column order user_id/status/created_s DESC/id DESC/total_minor, all six matching id/time/amount rows, id 5 before id 4 at time 200, first-three results (10,6000),(6,4000),(5,2500), B-tree logical arrows, covering scope and no timing claim checked. Chinese image's four excluded rows were corrected to the actual fixture. Trusted actor binding precedes AI retrieval, and no index grants permission or proves freshness/truth. Corrected the four nonmatching fixture rows: 2/alice/pending/200/1500, 3/bob/paid/300/900, 7/alice/cancelled/400/1000, 8/bob/paid/500/800. Kept all six matching rows and three returned pairs identical to actual SQLite execution. Actual tiny in-memory SQLite query and shared seven data-model maintenance tests; no query timing, production workload, hosted retrieval, cloud or model execution. EXPLAIN text is version-sensitive; default output checks stable structural/result facts."
+        }
+      },
+      "limits": "Actual tiny in-memory SQLite query and shared seven data-model maintenance tests; no query timing, production workload, hosted retrieval, cloud or model execution. EXPLAIN text is version-sensitive; default output checks stable structural/result facts."
+    },
+    {
+      "unit_id": "T07-L4",
+      "original_title_zh": "从数据库走向数据与搜索系统",
+      "original_title_en": "From databases to data and search systems",
+      "related_unit_ids": [
+        "T07-L4",
+        "T07-L5"
+      ],
+      "prerequisites": [
+        "34",
+        "35"
+      ],
+      "lesson_id": "102",
+      "scope_coverage": "Event versus processing time, relative clock units, tumbling boundaries, ID/payload dedup before closure, monotonic watermark policy, out-of-order versus closed-window distinction, late side output, open windows, idempotency versus durable exactly-once, AI lineage.",
+      "worked_contract": {
+        "lesson_id": "102",
+        "model": "Sequential teaching event-time aggregation, not a real streaming runtime",
+        "units": "event_s and processing_s are relative seconds from one teaching origin; values are synthetic integer counts",
+        "window_rule": "Tumbling event-time windows [0,10),[10,20). A window closes when watermark >= its exclusive end. No correction/reopening after closure in this policy.",
+        "watermark_rule": "Monotone watermark = max(previous watermark, max accepted event time seen - 3). This is an estimate/policy, not a guarantee of future arrival order. Initial watermark = -infinity.",
+        "processing_rule": "Deduplicate event ID plus unchanged payload first; reject a changed payload under the same ID. For a new event, if its window already closed, route to late-side output; otherwise accept, update max event time/watermark, then close windows with end <= watermark.",
+        "events": [
+          {
+            "id": "a",
+            "event_s": 2,
+            "processing_s": 2,
+            "value": 4
+          },
+          {
+            "id": "b",
+            "event_s": 8,
+            "processing_s": 9,
+            "value": 6
+          },
+          {
+            "id": "c",
+            "event_s": 12,
+            "processing_s": 12,
+            "value": 5
+          },
+          {
+            "id": "b",
+            "event_s": 8,
+            "processing_s": 13,
+            "value": 6,
+            "expect": "duplicate ignored"
+          },
+          {
+            "id": "d",
+            "event_s": 6,
+            "processing_s": 14,
+            "value": 3,
+            "expect": "behind watermark9 but [0,10) still open, accept under this explicit policy"
+          },
+          {
+            "id": "e",
+            "event_s": 15,
+            "processing_s": 15,
+            "value": 1,
+            "expect": "watermark12 closes [0,10) with sum13"
+          },
+          {
+            "id": "f",
+            "event_s": 7,
+            "processing_s": 16,
+            "value": 2,
+            "expect": "closed window, late-side output; does not change sum13"
+          }
+        ],
+        "expected": {
+          "closed_window_0_10_sum": 13,
+          "open_window_10_20_sum": 6,
+          "watermark": 12,
+          "duplicate_records": 1,
+          "late_side_ids": [
+            "f"
+          ]
+        },
+        "limits": [
+          "End of input does not implicitly finalize the still-open second window; no idle-source/final watermark unless separately specified.",
+          "Event time and processing time are different columns; out-of-order is not necessarily discarded.",
+          "Durable dedup retention, restarts, output transactions and concurrent exactly-once delivery are not implemented by an in-memory model. Upserting a window result by stable window key is a separate idempotency policy."
+        ]
+      },
+      "assumptions_and_tradeoffs": [
+        "Sequential in-memory custom policy, not Beam/Flink defaults or framework execution.",
+        "Initial watermark −infinity; close when window's exclusive end <= watermark; no reopening/correction in this example.",
+        "ID identity compares event time/value, excludes processing time; seen IDs are in memory with no durability or eviction design.",
+        "Late-side f could support a later revised value, but the shown closed output stays 13; no implicit final flush."
+      ],
+      "language_review": "Read both complete editions. Naturalized Chinese time expressions to 处理时间14秒/事件时间6秒, clarified caption/window-end condition, and corrected English word-number adjacency without changing code identifiers.",
+      "content_sha256": "9fe04cb8e30c3af349d8b32a5bd4dbc55c83ca850599856deeb1e55e288be95d",
+      "content_reviewed_at": "2026-12-08",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Apache Beam — Watermarks and late data",
+          "url": "https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data",
+          "supports": "Event versus processing time, watermark estimates and configurable late-data handling; the custom model is not Beam behavior.",
+          "supports_zh": "核对事件与处理时间、水印估计及可配置迟到处理；自定义模型不冒充Beam行为。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "Apache Flink — Timely Stream Processing",
+          "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+          "supports": "Event-time progress, parallel-input watermarks and lateness limitations; no Flink execution is claimed.",
+          "supports_zh": "核对事件时间推进、并行输入水印与迟到局限，不声称实际运行Flink。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en_words": 710,
+        "zh_Han_characters": 1049
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/102.png",
+          "sha256": "cf4a4583763ee55643c7b9bb390c443dcad5c4725c8fc80d68a149336664b448",
+          "initial_sha256": "32515cc9089b4aff8e08ddfece85072a24d29bd7a66bd20320e3fc1192fbe778",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/102-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/102-en-correction-1.txt",
+            "visual-assets/prompts/102-en-correction-2.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/102-en.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "32515cc9089b4aff8e08ddfece85072a24d29bd7a66bd20320e3fc1192fbe778"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/102-en-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "241dd02d3a6f7199e383ca7379cd6b2a54da1e238e7f257e930f2ce235980437"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/102-en-correction-2.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "cf4a4583763ee55643c7b9bb390c443dcad5c4725c8fc80d68a149336664b448"
+            }
+          ],
+          "changes": [
+            "Replaced compressed event/value prose and shorthand sums with explicit spaced labels and 4+6+3=13 / 5+1=6.",
+            "Preserved policy order, all table rows and all counters."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. All seven id/event_s/processing_s/value rows and watermark trace −1,5,9,9,9,12,12 checked. Dedup precedes window-closed check; d(event 6, processing 14) remains accepted because window end 10 exceeds watermark 9. e advances 12 and closes 4+6+3=13; second window remains 5+1=6; f(value 2) is side output and duplicate count is 1. Changed payload under same ID is rejected; changed processing time alone is not payload change. Window arrows, no automatic end-of-input closure and AI lineage/correction limits checked. Replaced compressed event/value prose and shorthand sums with explicit spaced labels and 4+6+3=13 / 5+1=6. Preserved policy order, all table rows and all counters. Actual seven-record local policy and shared seven data-model maintenance tests; no distributed sources/sinks, durable restart, concurrent exactly-once protocol, Beam/Flink/cloud or model execution. Watermark is not proof that no older record will arrive."
+        },
+        "zh": {
+          "path": "visual-assets/zh/102.png",
+          "sha256": "3d994d9ebf4eca14bd993baf0928adc7a4d1cd204d3fdd144dbe4ac31432881d",
+          "initial_sha256": "1840d903e94eaeadf04b4fa3a0ac23aa1276d01390b9da161d799e56d7553787",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/102-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/102-zh-correction-1.txt",
+            "visual-assets/prompts/102-zh-correction-2.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/102-zh.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "1840d903e94eaeadf04b4fa3a0ac23aa1276d01390b9da161d799e56d7553787"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/102-zh-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "bdbb986342df8dd3341e5b7776961adedd724a082cb139d6285078350219d9ec"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/102-zh-correction-2.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "3d994d9ebf4eca14bd993baf0928adc7a4d1cd204d3fdd144dbe4ac31432881d"
+            }
+          ],
+          "changes": [
+            "Naturalized event/processing time headers and d's explanation; made changed-payload retry rule explicit.",
+            "Restored the full monotonic max(old watermark, largest accepted event time−3 seconds) expression; preserved the trace and closed/open results."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. All seven id/event_s/processing_s/value rows and watermark trace −1,5,9,9,9,12,12 checked. Dedup precedes window-closed check; d(event 6, processing 14) remains accepted because window end 10 exceeds watermark 9. e advances 12 and closes 4+6+3=13; second window remains 5+1=6; f(value 2) is side output and duplicate count is 1. Changed payload under same ID is rejected; changed processing time alone is not payload change. Window arrows, no automatic end-of-input closure and AI lineage/correction limits checked. Naturalized event/processing time headers and d's explanation; made changed-payload retry rule explicit. Restored the full monotonic max(old watermark, largest accepted event time−3 seconds) expression; preserved the trace and closed/open results. Actual seven-record local policy and shared seven data-model maintenance tests; no distributed sources/sinks, durable restart, concurrent exactly-once protocol, Beam/Flink/cloud or model execution. Watermark is not proof that no older record will arrive."
+        }
+      },
+      "limits": "Actual seven-record local policy and shared seven data-model maintenance tests; no distributed sources/sinks, durable restart, concurrent exactly-once protocol, Beam/Flink/cloud or model execution. Watermark is not proof that no older record will arrive."
+    },
+    {
+      "unit_id": "T09-L1",
+      "original_title_zh": "机器“学习”了什么",
+      "original_title_en": "What does a machine learn?",
+      "related_unit_ids": [
+        "T09-L1",
+        "T09-L3"
+      ],
+      "prerequisites": [
+        "24",
+        "36"
+      ],
+      "lesson_id": "103",
+      "scope_coverage": "Scalar model and MSE convention, errors, analytic gradients, simultaneous old-state update, exact recomputation, train/validation/final-test roles, preprocessing leakage, future and entity/time boundaries, task-specific AI evaluation.",
+      "worked_contract": {
+        "lesson_id": "103",
+        "model": "Two-point scalar linear regression, one simultaneous full-batch gradient step; no neural network/LLM",
+        "formula": "prediction = w*x+b; MSE = mean((prediction-y)^2), no 1/2 factor; dw=(2/N)*sum(error*x), db=(2/N)*sum(error)",
+        "inputs": {
+          "xs": [
+            1,
+            2
+          ],
+          "ys": [
+            2,
+            4
+          ],
+          "w": 0,
+          "b": 0,
+          "learning_rate": 0.1
+        },
+        "before": {
+          "predictions": [
+            0,
+            0
+          ],
+          "errors": [
+            -2,
+            -4
+          ],
+          "MSE": 10,
+          "dw": -10,
+          "db": -6
+        },
+        "update": {
+          "w": "0 - 0.1*(-10) = 1",
+          "b": "0 - 0.1*(-6) = 0.6",
+          "simultaneous": true
+        },
+        "after": {
+          "w": 1,
+          "b": 0.6,
+          "predictions": [
+            1.6,
+            2.6
+          ],
+          "errors": [
+            -0.4,
+            -1.4
+          ],
+          "MSE": 1.06
+        },
+        "limits": [
+          "Floating outputs may need rounded teaching display/tolerances; no exact binary-float equality claim.",
+          "Loss fell on these training points; it proves no generalization, fairness, causality or convergence for arbitrary learning rate.",
+          "Train fits preprocessing/model; validation chooses settings; final test is held out from iterative decisions. Entity leakage depends on whether the goal is unseen entities; future unavailable features leak for time-of-decision prediction.",
+          "A separate conceptual data-split diagram is not an implemented dataset benchmark."
+        ]
+      },
+      "assumptions_and_tradeoffs": [
+        "Two synthetic unitless points; MSE mean(error²) without one-half factor or regularizer.",
+        "Both new parameters use gradients at old w=b=0; no mid-update recomputation.",
+        "One successful step does not prove convergence, generalization, fairness or causality; step size and feature scale matter.",
+        "Split diagram is conceptual. Group overlap depends on unseen-entity versus known-entity forecasting objective; temporal availability remains required."
+      ],
+      "language_review": "Read both editions; retained loss convention, finite-difference evidence and all task/time/entity conditions while removing overstrong assessment and conclusion wording.",
+      "content_sha256": "149698337d61d171c4340a1f000289489eae48bbdcef796bfd75ed755bd55ca5",
+      "content_reviewed_at": "2026-12-08",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Google Machine Learning Crash Course — Gradient descent",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+          "supports": "Gradient-based parameter updates and learning-rate role; the exact MSE convention and numerical trace are independently computed here.",
+          "supports_zh": "核对基于梯度调整参数与学习率的作用；本例损失约定和数值轨迹另行实际计算。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "scikit-learn — Common pitfalls: data leakage",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage",
+          "supports": "Prediction-time availability and fitting preprocessing only on training data.",
+          "supports_zh": "核对预测时不可得信息与仅在训练集拟合预处理的边界。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "scikit-learn — Cross-validation",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+          "supports": "Group and temporal split designs answer different generalization questions.",
+          "supports_zh": "核对按实体分组与按时间划分所回答的不同泛化问题。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s4",
+          "title": "OpenAI API — Evaluation best practices",
+          "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+          "supports": "Current task-specific evaluation design, representative cases and continued failure review; no product benchmark is imported.",
+          "supports_zh": "核对当前按任务设计评估、案例覆盖与持续检查失败的做法，不移用产品基准成绩。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en_words": 728,
+        "zh_Han_characters": 1247
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/103.png",
+          "sha256": "0e9b883fbb1d9da2aac2fdf21fdb9b3eb9b74108307b20138ecd2f8723be2093",
+          "initial_sha256": "9ded8839b93d92833a53d153ebd49c7d37accf8682137a86fa8e9a3776d6fb83",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/103-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/103-en-correction-1.txt",
+            "visual-assets/prompts/103-en-correction-2.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/103-en.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "9ded8839b93d92833a53d153ebd49c7d37accf8682137a86fa8e9a3776d6fb83"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/103-en-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "c42d00ed10839747fe4299e48c034806aeb420a024919d465dfc0b28895d5fa1"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/103-en-correction-2.txt",
+              "generated_at": "2026-12-08",
+              "sha256": "0e9b883fbb1d9da2aac2fdf21fdb9b3eb9b74108307b20138ecd2f8723be2093"
+            }
+          ],
+          "changes": [
+            "Changed automatically 'unbiased' final-test wording to 'independent'.",
+            "Replaced inaccurate line positioning with exact target/initial/updated comparison cells; retained the accurate initial training-points plot and all arithmetic."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. Original targets (1,2),(2,4), initial predictions 0/0 and errors −2/−4, MSE=10, dw=−10/db=−6, eta=.1 simultaneous update w=1/b=.6, new predictions 1.6/2.6, errors −.4/−1.4 and MSE=1.06 checked. An unreliable mini-plot was replaced by an exact x=1/2 target/initial/updated comparison, showing both predictions below targets. Feedback stays in training/validation; final test is independent, not automatically unbiased. Future input and entity overlap are conditional on prediction-time/unseen-customer goal, with known-customer caveat. No real-dataset benchmark or large-model training claim. Changed automatically 'unbiased' final-test wording to 'independent'. Replaced inaccurate line positioning with exact target/initial/updated comparison cells; retained the accurate initial training-points plot and all arithmetic. Only one tiny linear-model gradient update was executed in standard-library Python; shared six numerical maintenance tests include finite-difference gradient comparison. No large model or real business model was trained/evaluated, and no real dataset split or benchmark was run."
+        },
+        "zh": {
+          "path": "visual-assets/zh/103.png",
+          "sha256": "3999a9c9879370e705dd7f3e2b917fd87ffbc942e08a0ed7defa8931f98a07a8",
+          "initial_sha256": "3842b5658f4416627f55a567d84d2688510cb97749365db447e668ef62341610",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/103-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/103-zh-correction-1.txt",
+            "visual-assets/prompts/103-zh-correction-2.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/103-zh.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "3842b5658f4416627f55a567d84d2688510cb97749365db447e668ef62341610"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/103-zh-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "8511536f92e655b73570fbfefe0178f7f3cd4ea38a76f6c7c5ab87ec0899bde4"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/103-zh-correction-2.txt",
+              "generated_at": "2026-12-08",
+              "sha256": "3999a9c9879370e705dd7f3e2b917fd87ffbc942e08a0ed7defa8931f98a07a8"
+            }
+          ],
+          "changes": [
+            "Qualified entity leakage as evaluation of new customers and limited the conclusion to independent evidence under declared samples/conditions.",
+            "Replaced the inaccurate mini-plot with exact two-input prediction comparison; preserved residuals, gradients and loss."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. Original targets (1,2),(2,4), initial predictions 0/0 and errors −2/−4, MSE=10, dw=−10/db=−6, eta=.1 simultaneous update w=1/b=.6, new predictions 1.6/2.6, errors −.4/−1.4 and MSE=1.06 checked. An unreliable mini-plot was replaced by an exact x=1/2 target/initial/updated comparison, showing both predictions below targets. Feedback stays in training/validation; final test is independent, not automatically unbiased. Future input and entity overlap are conditional on prediction-time/unseen-customer goal, with known-customer caveat. No real-dataset benchmark or large-model training claim. Qualified entity leakage as evaluation of new customers and limited the conclusion to independent evidence under declared samples/conditions. Replaced the inaccurate mini-plot with exact two-input prediction comparison; preserved residuals, gradients and loss. Only one tiny linear-model gradient update was executed in standard-library Python; shared six numerical maintenance tests include finite-difference gradient comparison. No large model or real business model was trained/evaluated, and no real dataset split or benchmark was run."
+        }
+      },
+      "limits": "Only one tiny linear-model gradient update was executed in standard-library Python; shared six numerical maintenance tests include finite-difference gradient comparison. No large model or real business model was trained/evaluated, and no real dataset split or benchmark was run."
+    },
+    {
+      "unit_id": "T09-L2",
+      "original_title_zh": "从向量到生成模型",
+      "original_title_en": "From vectors to generative models",
+      "related_unit_ids": [
+        "T09-L2",
+        "T04-L4"
+      ],
+      "prerequisites": [
+        "33",
+        "53"
+      ],
+      "lesson_id": "104",
+      "scope_coverage": "Tokenizer boundaries, given Q/K/V, one scaled dot-product head, causal masking before softmax, complete row2 and row3, vector versus vocabulary output, prefill/token-selection/decode order, K/V-only reuse, storage dimensions/precision, context/configuration/authorization validity.",
+      "worked_contract": {
+        "lesson_id": "104",
+        "model": "One-head, one-layer scalar float64 teaching attention arithmetic; no tokenizer or LM; memory budget separately assumes packed float32 KV values",
+        "symbolic_positions": [
+          "A",
+          "B",
+          "C"
+        ],
+        "Q": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "K": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "V": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "d_k": 2,
+        "formula": "softmax(Q*K^T/sqrt(2) + causal mask) * V",
+        "mask": "Positions j>i receive -infinity before softmax. Row1 sees1 only; row2 sees1,2; row3 sees1,2,3.",
+        "row2": {
+          "query": [
+            1,
+            0
+          ],
+          "visible_scaled_logits": [
+            "1/sqrt(2)",
+            0
+          ],
+          "weights_approx": [
+            0.66976155,
+            0.33023845
+          ],
+          "output_approx": [
+            1.3395231,
+            1.3209538
+          ]
+        },
+        "causal_outputs_approx": [
+          [
+            2,
+            0
+          ],
+          [
+            1.3395231,
+            1.3209538
+          ],
+          [
+            1.1977758146404283,
+            3.2088967414382874
+          ]
+        ],
+        "prefill_decode": "Prefill positions A/B computes their Q/K/V and outputs, storing K/V for both. A full model can use its last prompt position to produce a next-token distribution. Once token C is selected, a later decode step computes C's Q/K/V, appends K_C/V_C and attends to all three to help predict the following token. No sampled tokens or output vocabulary head are implemented in this matrix toy.",
+        "KV_budget": {
+          "B": 1,
+          "layers": 1,
+          "n_KV_heads": 1,
+          "head_dimension": 2,
+          "bytes_per_element": 4,
+          "prefix_tokens": 2,
+          "prefix_raw_bytes": 32,
+          "after_tokens": 3,
+          "after_raw_bytes": 48,
+          "formula": "2 * B * layers * n_KV_heads * head_dimension * token_count * bytes_per_element"
+        },
+        "limits": [
+          "Illustrative A/B/C positions are not a claim about real tokenizer segmentation or vocabulary.",
+          "KV cache stores previous keys/values per layer/head, not previous queries or a database of validated facts. Positional conventions/prefix validity still matter.",
+          "Raw32/48 bytes omit weights, activations, allocator/metadata and all other state; arithmetic dtype need not equal storage-estimate dtype.",
+          "Attention weights are not truth or a complete causal explanation. Toy vectors omit embeddings/projections/positions/multihead/residual/norm/MLP/vocabulary sampling."
+        ]
+      },
+      "assumptions_and_tradeoffs": [
+        "A/B/C are illustrative position labels, not actual tokenizer segmentation; Q/K/V are supplied values, not model activations.",
+        "One layer/head; scalar output is not a whole language model, vocabulary probabilities, verified facts or a full causal explanation.",
+        "For simple dense storage, equal K/V widths d; byte formula excludes weights, activations, metadata, alignment and allocator overhead.",
+        "Numerical arithmetic uses Python floats (binary64); memory estimate assumes float32, 4 bytes per element.",
+        "Compatible model/config, prefix, positions and attention policy are needed for reuse, separately from content authorization; no universal latency claim."
+      ],
+      "language_review": "Read both editions; clarified equal head widths, Chinese 最后一个位置 and 层数, rounded arithmetic, and explicit reuse prerequisites without reducing numeric precision.",
+      "content_sha256": "e401d74ce86447fb77d5ee45cadd187928fdbd80efd121cac8fbae91762746dc",
+      "content_reviewed_at": "2026-12-08",
+      "sources_verified": [
+        {
+          "id": "s1",
+          "title": "Vaswani et al. — Attention Is All You Need",
+          "url": "https://arxiv.org/html/1706.03762v7",
+          "supports": "Scaled QK dot products, softmax-weighted values and future-position masking; the selected matrices and arithmetic are our teaching example.",
+          "supports_zh": "核对缩放QK点积、softmax加权值与未来位置屏蔽；所给矩阵与数值是本课教学示例。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s2",
+          "title": "Hugging Face Transformers main — How caching works",
+          "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation",
+          "supports": "Per-layer K/V reuse and append order, cache dimensions and current implementation strategies; main branch was checked, no library execution or benchmark.",
+          "supports_zh": "核对逐层K/V复用与追加顺序、缓存维度和当前实现策略；核对main分支，未运行库或性能基准。",
+          "checked": "2026-12-07"
+        },
+        {
+          "id": "s3",
+          "title": "Hugging Face Transformers main — Tokenization algorithms",
+          "url": "https://huggingface.co/docs/transformers/main/en/tokenizer_summary",
+          "supports": "Token pieces depend on the tokenizer vocabulary and algorithm; no actual tokenizer was executed or segmentation asserted.",
+          "supports_zh": "核对token片段取决于分词算法与词表，不声称已运行分词器或得到真实切分结果。",
+          "checked": "2026-12-07"
+        }
+      ],
+      "body_counts": {
+        "en_words": 736,
+        "zh_Han_characters": 1117
+      },
+      "posters": {
+        "en": {
+          "path": "visual-assets/en/104.png",
+          "sha256": "d1211475d096af0415ee3c9c51ee8fbb0a40a62ddea2aaf8853114798612ecad",
+          "initial_sha256": "03b9a42058a7586ee297e26cd2e403ff2a4276922b9ee93216662bcbbcc70854",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/104-en.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/104-en-correction-1.txt",
+            "visual-assets/prompts/104-en-correction-2.txt",
+            "visual-assets/prompts/104-en-correction-3.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/104-en.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "03b9a42058a7586ee297e26cd2e403ff2a4276922b9ee93216662bcbbcc70854"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/104-en-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "0e880fd157eca0bdb0665039d5e7c966f213ee01070f1a6789662799eb657dfd"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/104-en-correction-2.txt",
+              "generated_at": "2026-12-08",
+              "sha256": "798a5365175aef36ffa6c142aa85ba14cf2c05626dcf0b56bbaa37140b42af27"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/104-en-correction-3.txt",
+              "generated_at": "2026-12-08",
+              "sha256": "d1211475d096af0415ee3c9c51ee8fbb0a40a62ddea2aaf8853114798612ecad"
+            }
+          ],
+          "changes": [
+            "Added the equal-K/V-width dense-layout condition to the byte formula.",
+            "Added rounded-display/unrounded-output note and compatible model/config requirement for reuse.",
+            "Refit vertical spacing to keep the full execution-boundary footer inside the canvas."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. All supplied three-by-two Q/K/V matrices, row2 dots [1,0], scale sqrt(2), rounded weights .6698/.3302, outputs [1.3395,1.3210] and row3 [1.1978,3.2089] checked. Future mask is −infinity before normalization, not zero. Rounded displays are labeled and output uses unrounded weights, with approximate signs where required. Prefill A/B precedes selection C, then later processing C yields row3 for following-token D prediction outside this scalar model. Cache stores K/V only. Equal K/V widths d, layer count L, simple dense float32 budget 32→48 bytes versus Python float64 arithmetic and exclusions checked. Compatible model/config, valid same prefix/positions and content authorization all precede reuse; full footer retained. Added the equal-K/V-width dense-layout condition to the byte formula. Added rounded-display/unrounded-output note and compatible model/config requirement for reuse. Refit vertical spacing to keep the full execution-boundary footer inside the canvas. Executed supplied-vector scalar attention and raw byte calculation with shared six numerical maintenance tests; no tokenizer, language model, Transformers runtime or GPU inference/benchmark. Current cache source is main-branch documentation, not a stable-version guarantee."
+        },
+        "zh": {
+          "path": "visual-assets/zh/104.png",
+          "sha256": "c1730c6de552353dd6b0fac36d98d5261ec504db2d7c9915ad681a41d0f43400",
+          "initial_sha256": "eebbc1fe18e46acf0ae3512f9089314cf02ed1242f56d265e4e3dab1a04080be",
+          "dimensions": [
+            1024,
+            1536
+          ],
+          "final_inspected": true,
+          "review_status": "passed",
+          "decision": "revised",
+          "prompt_path": "visual-assets/prompts/104-zh.txt",
+          "correction_prompt_paths": [
+            "visual-assets/prompts/104-zh-correction-1.txt",
+            "visual-assets/prompts/104-zh-correction-2.txt",
+            "visual-assets/prompts/104-zh-correction-3.txt",
+            "visual-assets/prompts/104-zh-correction-4.txt"
+          ],
+          "generation_history": [
+            {
+              "prompt_path": "visual-assets/prompts/104-zh.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "eebbc1fe18e46acf0ae3512f9089314cf02ed1242f56d265e4e3dab1a04080be"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/104-zh-correction-1.txt",
+              "generated_at": "2026-12-07",
+              "sha256": "69d296e5aab76b9cf0a171527379a64474c7ee0dd8ee6a6493369840f8894162"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/104-zh-correction-2.txt",
+              "generated_at": "2026-12-08",
+              "sha256": "fcca5f83d86fdf1f7115a2c5256ead29f57c539ed39cd791e35ea96480931f3d"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/104-zh-correction-3.txt",
+              "generated_at": "2026-12-08",
+              "sha256": "ffcbf1743f8cd88ce013f59c196a88c414f7dfdb20aa5cb37ecaf10755315f38"
+            },
+            {
+              "prompt_path": "visual-assets/prompts/104-zh-correction-4.txt",
+              "generated_at": "2026-12-08",
+              "sha256": "c1730c6de552353dd6b0fac36d98d5261ec504db2d7c9915ad681a41d0f43400"
+            }
+          ],
+          "changes": [
+            "Corrected L from an invented sequence-length label to 层数 and added equal-key/value-width condition.",
+            "Marked rounded arithmetic approximately, explained unrounded output calculation, and added compatible model/config to prefix/position/authorization reuse conditions.",
+            "Kept all Q/K/V entries, row3, 32/48 bytes and token chronology unchanged.",
+            "Replaced corrupted speech-bubble terminology with four short statements: vector output, not vocabulary probability, no factual proof, not a complete language model."
+          ],
+          "inspection_notes": "Final selected image individually inspected with view_image. All supplied three-by-two Q/K/V matrices, row2 dots [1,0], scale sqrt(2), rounded weights .6698/.3302, outputs [1.3395,1.3210] and row3 [1.1978,3.2089] checked. Future mask is −infinity before normalization, not zero. Rounded displays are labeled and output uses unrounded weights, with approximate signs where required. Prefill A/B precedes selection C, then later processing C yields row3 for following-token D prediction outside this scalar model. Cache stores K/V only. Equal K/V widths d, layer count L, simple dense float32 budget 32→48 bytes versus Python float64 arithmetic and exclusions checked. Compatible model/config, valid same prefix/positions and content authorization all precede reuse; full footer retained. Corrected L from an invented sequence-length label to 层数 and added equal-key/value-width condition. Marked rounded arithmetic approximately, explained unrounded output calculation, and added compatible model/config to prefix/position/authorization reuse conditions. Kept all Q/K/V entries, row3, 32/48 bytes and token chronology unchanged. Replaced corrupted speech-bubble terminology with four short statements: vector output, not vocabulary probability, no factual proof, not a complete language model. Executed supplied-vector scalar attention and raw byte calculation with shared six numerical maintenance tests; no tokenizer, language model, Transformers runtime or GPU inference/benchmark. Current cache source is main-branch documentation, not a stable-version guarantee."
+        }
+      },
+      "limits": "Executed supplied-vector scalar attention and raw byte calculation with shared six numerical maintenance tests; no tokenizer, language model, Transformers runtime or GPU inference/benchmark. Current cache source is main-branch documentation, not a stable-version guarantee."
+    }
+  ],
+  "validation_limits": "Agent visual/language/source review and disclosed local maintenance tests only. No external expert or learner validation, production benchmark, real dataset assessment or large-model execution is claimed."
+}

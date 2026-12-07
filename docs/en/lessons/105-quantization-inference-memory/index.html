@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Reduce numerical precision while keeping the error and memory budget visible."><meta name="color-scheme" content="light"><title>Model quantization, numerical error and inference memory · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.9.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/105-quantization-inference-memory/index.html"><meta property="og:title" content="Model quantization, numerical error and inference memory"><meta property="og:description" content="Reduce numerical precision while keeping the error and memory budget visible."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/105.png"><script defer src="../../../assets/site.js?v=0.9.0"></script></head><body data-lang="en" data-lesson="105"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/105-quantization-inference-memory/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/105-quantization-inference-memory/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 09 / 105 · Deep dive · T04-L4 · <a href="../../../posters/en/105.png?v=0.9.0" data-open-poster>Enlarge</a></p><h1>Model quantization, numerical error and inference memory</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/33-from-vectors-to-generative-models/index.html">33 · Neural networks and generative models</a> · <a href="../../../en/lessons/53-compute-is-not-application-speed/index.html">53 · Compute performance and hardware bottlenecks</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/105.png?v=0.9.0" data-open-poster><img src="../../../posters/en/105.png?v=0.9.0" alt="The five-value trace separates rounding from clipping. The independent million-weight layout includes group metadata and excludes runtime allocations; it is not a measured model or a universal INT4 format." width="1024" height="1536" fetchpriority="high"></a><figcaption>The five-value trace separates rounding from clipping. The independent million-weight layout includes group metadata and excludes runtime allocations; it is not a measured model or a universal INT4 format.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/105.png?v=0.9.0" download="105-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-07 · Next review 2027-06-08</p><p>A team wants a photo assistant to fit on a smaller device. Storing each weight in fewer bits can help, but neither the model’s behavior nor the full service memory shrinks in the same simple ratio.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/53-compute-is-not-application-speed/index.html">Compute performance and hardware bottlenecks</a> · <a href="../../../en/lessons/33-from-vectors-to-generative-models/index.html">Neural networks and generative models</a></p><section class="reading-section" id="section-0"><h2>Represent a value with a scale and a zero point</h2><p>Quantization represents a value using one of a finite set of numbers. In an affine scheme, the stored integer q is interpreted through a positive scale s and an integer zero point z: reconstructed value x̂=s(q−z). To encode x, divide by s, round under an agreed rule, add z, then clip to the allowed integer range. The zero point makes the real value zero exactly representable when z is in range; the scale sets the gap between adjacent reconstructed values.</p><p>Our deliberately small unsigned four-bit model uses q from 0 through 15, s=0.5 and z=8. It represents the grid −4, −3.5, …, 3.5. This is an original teaching format, not a claim that every INT4 runtime uses unsigned affine values or these parameters. Signed ranges, symmetric zero points, per-channel or per-group scales, supported operations and packing conventions differ. A stored bit count alone does not specify a compatible model format.</p></section><section class="reading-section" id="section-1"><h2>Follow rounding and clipping all the way back to error</h2><p>Take x=[−5,−1.2,0,1.3,5]. After division, rounding and adding 8, the integers before clipping are [−2,6,8,11,18]. Clipping to 0…15 produces [0,6,8,11,15]. Reconstruction gives [−4,−1,0,1.5,3.5]. Define signed error as reconstructed minus original: [+1,+0.2,0,+0.2,−1.5]. The largest absolute error is 1.5. The examples avoid exact halfway rounding cases, so nearest-even versus another tie rule does not change these five results.</p><p>Two errors have different causes. Inside the representable range, rounding moves a value toward a grid point; nearest rounding has at most half a step of error before other effects. Outside the range, clipping can cause a much larger error. A wider range at the same bit count increases the grid spacing; a tighter range reduces typical rounding error but can clip outliers. Representative calibration data helps choose this compromise, yet a changed workload can move important values outside the chosen range.</p></section><section class="reading-section" id="section-2"><h2>Count metadata as well as packed weights</h2><p>Assume exactly 1,000,000 weights stored originally as FP16, two bytes per weight: 2,000,000 bytes. Packed four-bit weights need 500,000 bytes if two weights truly share each byte. Now assume one group per 64 weights, with a two-byte FP16 scale and a one-byte unsigned zero point for each group. There are 15,625 groups, so metadata adds 15,625×3=46,875 bytes. Weight data plus this metadata totals 546,875 bytes, not 500,000.</p><p>This is a layout calculation, not a measured process-memory result. It excludes alignment, padding, tensors left in higher precision, unpacking or dequantization buffers, activations, attention key/value state, runtime workspace, allocator reserves and the rest of the application. Decimal megabytes and binary mebibytes also differ. The assumptions say exactly what was counted; a real deployment needs peak-memory measurement for its batch size, context length, runtime and hardware.</p></section><section class="reading-section" id="section-3"><h2>Separate smaller storage, numerical quality and execution speed</h2><p>Post-training quantization converts an already trained model, often using representative samples for activation ranges or other parameters. Quantization-aware training instead includes simulated quantization effects while learning, allowing parameters to adapt. Weight-only approaches leave other tensors at different precision; full integer paths need supported kernels and correct scales across operations. These are alternative engineering choices, not quality levels guaranteed by the word quantized.</p><p>Fewer transferred bytes can help a memory-bound workload, while conversion overhead or missing optimized kernels can erase that benefit. Arithmetic may accumulate in a wider type; repeated local rounding errors can change later decisions in ways that maximum weight error alone does not predict. Compare the original and converted models on the same held-out tasks, including uncommon inputs, latency distribution and peak memory. A smaller file is evidence about storage, not proof of equal answers or a fourfold speedup.</p></section><section class="reading-section" id="section-4"><h2>Apply current tooling contracts to a real product decision</h2><p>Current LiteRT specifications express scale and zero-point reconstruction and operation-specific restrictions; ONNX Runtime documentation describes limited operator support for block-wise four-bit weight quantization. Those details matter when a team exports a model for a laptop, server or phone. The five-value grid and grouped-memory budget here isolate durable arithmetic rather than reproducing either product’s binary format or claiming cross-runtime compatibility.</p><p>For the photo assistant, first choose acceptable task errors and the device budget. Record the source model, conversion settings and the use cases covered by calibration data; validate the converted artifact, then test the complete workflow under realistic load. Preserve a higher-precision fallback where the product requires it and account for its costs. This lesson’s numerical model performs no training, model conversion, inference kernel execution or hardware benchmark. It makes the calculation inspectable before those expensive measurements are interpreted.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Set the range</h3><p>Four unsigned bits give 16 codes, reconstructing −4 through 3.5 under this scale.</p></div><div class="worked-step"><h3>Trace all five values</h3><p>−5,−1.2,0,1.3,5 reconstruct as −4,−1,0,1.5,3.5.</p></div><div class="worked-step"><h3>Budget the metadata</h3><p>Metadata adds 15,625 × 3 = 46,875 bytes to the 500,000 packed bytes.</p></div><div class="worked-step"><h3>Test what matters</h3><p>Keep task acceptance, storage, peak memory and latency as distinct outcomes.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>Four-bit weights mean the entire service uses one quarter of the memory.</h3><p>Only the specified weight representation shrinks that way before metadata; many other allocations remain.</p></div><div class="distinction"><h3>Clipping error is always bounded by half the scale.</h3><p>That rounding bound applies within the representable grid under nearest rounding, not to out-of-range clipping.</p></div><div class="distinction"><h3>The same INT4 label guarantees the same runtime behavior.</h3><p>Ranges, scales, packing, kernels and supported operators also form part of the contract.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>A deployment format is a contract</h2><p>Artifact layout, operator support and runtime kernels must agree.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Smaller AI models still need evaluation</h2><p>Storage arithmetic cannot establish downstream answer quality or real hardware performance.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>State the integer range, scale, zero point and rounding rule.</li><li>Reconstruct the value to see the actual numerical error.</li><li>Count full memory and validate task quality before promising speed.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Scale</dt><dd>The distance between neighboring reconstructed values in this affine format.</dd></div><div><dt>Zero point</dt><dd>The integer code corresponding to the real value zero.</dd></div><div><dt>Clipping</dt><dd>Restricting an encoded value to the permitted integer range.</dd></div><div><dt>Calibration</dt><dd>Using representative data to choose quantization parameters or ranges.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://developers.google.com/edge/litert/conversion/tensorflow/quantization/quantization_spec">Google — LiteRT 8-bit quantization specification</a><p>Affine reconstruction, scale/zero-point meaning and operation-specific restrictions; not the custom four-bit layout.</p><span>Source checked 2026-12-07</span></li><li><a href="https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html">ONNX Runtime — Quantize ONNX models</a><p>Current block-wise four-bit weight quantization support and accuracy/performance evaluation boundaries.</p><span>Source checked 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Reproduce small training/attention calculations, quantization and explicit synthetic cost accounting. No AI API, tensor kernel or model-quality benchmark runs.</p><pre><code>training MSE/dw/db, rounded display: 10.0 -10.0 -6.0
+simultaneous update w/b/MSE, rounded display: 1.0 0.6 1.06
+attention row2 weights, rounded8: [0.66976155, 0.33023845]
+causal attention outputs, rounded8: [[2.0, 0.0], [1.3395231, 1.3209538], [1.19777581, 3.20889674]]
+raw float32 KV bytes for 2/3 positions: 32 48
+quantize x/raw/q/reconstructed/error: -5 -2 0 -4 1
+quantize x/raw/q/reconstructed/error: -1.2 6 6 -1 0.2
+quantize x/raw/q/reconstructed/error: 0 8 8 0 0
+quantize x/raw/q/reconstructed/error: 1.3 11 11 1.5 0.2
+quantize x/raw/q/reconstructed/error: 5 18 15 3.5 -1.5
+max absolute error: 1.5 mean absolute error: 0.58
+1M weight bytes, 4bit + metadata: {&#x27;packed_weights&#x27;: 500000, &#x27;groups&#x27;: 15625, &#x27;metadata&#x27;: 46875, &#x27;total&#x27;: 546875}
+FP16 payload bytes: 2000000
+CNY batch review minutes / verified tasks: 2 80 {&#x27;model&#x27;: &#x27;24&#x27;, &#x27;tools&#x27;: &#x27;5&#x27;, &#x27;review&#x27;: &#x27;60&#x27;, &#x27;total&#x27;: &#x27;100&#x27;, &#x27;per_verified&#x27;: &#x27;1.25&#x27;, &#x27;meets_85_task_requirement&#x27;: False}
+CNY batch review minutes / verified tasks: 1 80 {&#x27;model&#x27;: &#x27;24&#x27;, &#x27;tools&#x27;: &#x27;5&#x27;, &#x27;review&#x27;: &#x27;30&#x27;, &#x27;total&#x27;: &#x27;70&#x27;, &#x27;per_verified&#x27;: &#x27;0.875&#x27;, &#x27;meets_85_task_requirement&#x27;: False}
+CNY batch review minutes / verified tasks: 3 80 {&#x27;model&#x27;: &#x27;24&#x27;, &#x27;tools&#x27;: &#x27;5&#x27;, &#x27;review&#x27;: &#x27;90&#x27;, &#x27;total&#x27;: &#x27;130&#x27;, &#x27;per_verified&#x27;: &#x27;1.625&#x27;, &#x27;meets_85_task_requirement&#x27;: False}
+CNY batch review minutes / verified tasks: 2 50 {&#x27;model&#x27;: &#x27;24&#x27;, &#x27;tools&#x27;: &#x27;5&#x27;, &#x27;review&#x27;: &#x27;60&#x27;, &#x27;total&#x27;: &#x27;100&#x27;, &#x27;per_verified&#x27;: &#x27;2&#x27;, &#x27;meets_85_task_requirement&#x27;: False}
+CNY batch review minutes / verified tasks: 2 0 {&#x27;model&#x27;: &#x27;24&#x27;, &#x27;tools&#x27;: &#x27;5&#x27;, &#x27;review&#x27;: &#x27;60&#x27;, &#x27;total&#x27;: &#x27;100&#x27;, &#x27;per_verified&#x27;: None, &#x27;meets_85_task_requirement&#x27;: False}
+manual baseline CNY per verified task: 2 verified tasks: 90
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Explicit numerical/accounting models; no AI API, tensor kernel or benchmark.&quot;&quot;&quot;
+from decimal import Decimal, ROUND_HALF_EVEN
+import math
+
+
+def linear_loss_gradient(xs, ys, weight=0.0, bias=0.0):
+    &quot;&quot;&quot;Mean squared error and gradients for y_hat=weight*x+bias, no regularizer.&quot;&quot;&quot;
+    if not xs or len(xs)!=len(ys):raise ValueError(&#x27;Nonempty aligned training values required&#x27;)
+    residuals=[weight*x+bias-y for x,y in zip(xs,ys)]
+    size=len(xs)
+    return (sum(r*r for r in residuals)/size,
+            2*sum(r*x for r,x in zip(residuals,xs))/size,
+            2*sum(residuals)/size)
+
+
+def attention(query, keys, values):
+    &quot;&quot;&quot;One scaled-dot-product head; caller supplies only the visible causal prefix.&quot;&quot;&quot;
+    if not query or not keys or len(keys)!=len(values):raise ValueError(&#x27;Empty or misaligned attention inputs&#x27;)
+    if any(len(k)!=len(query) for k in keys) or any(len(v)!=len(values[0]) for v in values):
+        raise ValueError(&#x27;Inconsistent attention dimensions&#x27;)
+    scores=[sum(q*k for q,k in zip(query,key))/math.sqrt(len(query)) for key in keys]
+    shift=max(scores);exps=[math.exp(score-shift) for score in scores]
+    weights=[value/sum(exps) for value in exps]
+    output=[sum(weight*value[j] for weight,value in zip(weights,values)) for j in range(len(values[0]))]
+    return scores,weights,output
+
+
+def causal_outputs(queries, keys, values):
+    if not len(queries)==len(keys)==len(values):raise ValueError(&#x27;Aligned token positions required&#x27;)
+    return [attention(q,keys[:i+1],values[:i+1])[2] for i,q in enumerate(queries)]
+
+
+def kv_storage(batch,layers,kv_heads,head_dim,tokens,element_bytes):
+    dimensions=(batch,layers,kv_heads,head_dim,tokens,element_bytes)
+    if any(not isinstance(x,int) or isinstance(x,bool) or x &lt; 0 for x in dimensions):
+        raise ValueError(&#x27;Nonnegative integer dimensions required&#x27;)
+    return 2*batch*layers*kv_heads*head_dim*tokens*element_bytes
+
+
+def quantize(values, scale=Decimal(&#x27;0.5&#x27;), zero=8, bits=4):
+    &quot;&quot;&quot;Unsigned affine teaching format with nearest/ties-even rounding and clipping.&quot;&quot;&quot;
+    if scale &lt;= 0 or bits &lt; 1 or not 0 &lt;= zero &lt; (1 &lt;&lt; bits):
+        raise ValueError(&#x27;Invalid quantization format&#x27;)
+    result=[]
+    for value in values:
+        value=Decimal(str(value))
+        raw=int((value/scale).to_integral_value(rounding=ROUND_HALF_EVEN))+zero
+        q=min((1 &lt;&lt; bits)-1,max(0,raw))
+        reconstructed=scale*(q-zero)
+        result.append(dict(value=value,raw=raw,q=q,reconstructed=reconstructed,error=reconstructed-value))
+    return result
+
+
+def weight_storage(parameters, bits=4, group_size=64, metadata_per_group=3):
+    if any(not isinstance(x,int) or isinstance(x,bool) or x &lt;= 0 for x in (parameters,bits,group_size,metadata_per_group)):
+        raise ValueError(&#x27;Positive integer dimensions are required&#x27;)
+    weights=(parameters*bits+7)//8
+    groups=(parameters+group_size-1)//group_size
+    metadata=groups*metadata_per_group
+    return dict(packed_weights=weights,groups=groups,metadata=metadata,total=weights+metadata)
+
+
+def task_cost(review_minutes=2, verified_success=80):
+    &quot;&quot;&quot;One synthetic batch: 120 model calls, 100 tool calls, 30 reviews, 11 CNY overhead.&quot;&quot;&quot;
+    minutes=Decimal(str(review_minutes))
+    if minutes &lt; 0 or not isinstance(verified_success,int) or not 0 &lt;= verified_success &lt;= 100:
+        raise ValueError(&#x27;Invalid minutes or task count&#x27;)
+    model=120*Decimal(&#x27;0.2&#x27;);tools=100*Decimal(&#x27;0.05&#x27;);review=30*minutes*Decimal(&#x27;1&#x27;)
+    total=model+tools+review+Decimal(&#x27;11&#x27;)
+    return dict(model=model,tools=tools,review=review,total=total,
+                per_verified=total/verified_success if verified_success else None,
+                meets_85_task_requirement=verified_success &gt;= 85)
+
+
+def fmt(value):
+    return format(value.normalize(),&#x27;f&#x27;) if isinstance(value,Decimal) else str(value)
+
+
+def main():
+    loss,dw,db=linear_loss_gradient([1,2],[2,4])
+    weight,bias=0-.1*dw,0-.1*db
+    print(&#x27;training MSE/dw/db, rounded display:&#x27;,*[round(value,8) for value in [loss,dw,db]])
+    print(&#x27;simultaneous update w/b/MSE, rounded display:&#x27;,*[round(value,8) for value in [weight,bias,linear_loss_gradient([1,2],[2,4],weight,bias)[0]]])
+    queries=[[1,0],[1,0],[0,1]];keys=[[1,0],[0,1],[1,1]];values=[[2,0],[0,4],[2,4]]
+    scores,weights,output=attention(queries[1],keys[:2],values[:2])
+    print(&#x27;attention row2 weights, rounded8:&#x27;,[round(value,8) for value in weights])
+    print(&#x27;causal attention outputs, rounded8:&#x27;,[[round(value,8) for value in row] for row in causal_outputs(queries,keys,values)])
+    print(&#x27;raw float32 KV bytes for 2/3 positions:&#x27;,kv_storage(1,1,1,2,2,4),kv_storage(1,1,1,2,3,4))
+    rows=quantize([-5,-1.2,0,1.3,5])
+    for row in rows:
+        print(&#x27;quantize x/raw/q/reconstructed/error:&#x27;,*[fmt(row[key]) for key in [&#x27;value&#x27;,&#x27;raw&#x27;,&#x27;q&#x27;,&#x27;reconstructed&#x27;,&#x27;error&#x27;]])
+    errors=[abs(row[&#x27;error&#x27;]) for row in rows]
+    print(&#x27;max absolute error:&#x27;,fmt(max(errors)),&#x27;mean absolute error:&#x27;,fmt(sum(errors)/len(errors)))
+    print(&#x27;1M weight bytes, 4bit + metadata:&#x27;,weight_storage(1000000))
+    print(&#x27;FP16 payload bytes:&#x27;,1000000*2)
+    for minutes,success in [(2,80),(1,80),(3,80),(2,50),(2,0)]:
+        result=task_cost(minutes,success)
+        print(&#x27;CNY batch review minutes / verified tasks:&#x27;,minutes,success,
+              {key:fmt(value) if isinstance(value,Decimal) else value for key,value in result.items()})
+    print(&#x27;manual baseline CNY per verified task:&#x27;,fmt(Decimal(180)/90),&#x27;verified tasks:&#x27;,90)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/ai-numerical-models">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Document updated 2026-05-28 · Current technical evidence</p><h3>Quantized inference has format and kernel contracts</h3><p>LiteRT documents affine reconstruction and operation restrictions; current ONNX documentation describes limited block-wise four-bit weight support.</p><p><b>Course interpretation：</b>Count group metadata and test quality, peak memory and latency separately.</p><p class="metadata">Documentation is not a universal INT4 format or a benchmark; the five-value and million-weight calculations are original teaching assumptions.</p><a href="https://developers.google.com/edge/litert/conversion/tensorflow/quantization/quantization_spec">Google — LiteRT 8-bit quantization specification</a><p class="metadata"><a href="../../../en/lessons/105-quantization-inference-memory/index.html">105</a> · Source checked 2026-12-08 · Next review 2027-01-08</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/104-tokens-attention-kv-cache/index.html"><span>Previous lesson</span><strong>Tokens, attention and KV caching</strong></a><a href="../../../en/lessons/106-authentication-authorization-passkeys/index.html"><span>Next lesson</span><strong>Authentication, authorization and passkeys</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/105.png?v=0.9.0" alt="The five-value trace separates rounding from clipping. The independent million-weight layout includes group metadata and excludes runtime allocations; it is not a measured model or a universal INT4 format."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.9.0 · 2026-12-08</span></footer></body></html>

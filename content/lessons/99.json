@@ -1,0 +1,314 @@
+{
+  "id": "99",
+  "unit_id": "T06-L4",
+  "slug": "replication-quorums-stale-reads",
+  "track": "T06",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T06-L4",
+    "T07-L2"
+  ],
+  "prerequisites": [
+    "20",
+    "55"
+  ],
+  "original_title_zh": "多台机器怎样协作",
+  "original_title_en": "How multiple machines coordinate",
+  "season": 9,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-replication-contracts"
+  ],
+  "verified_at": "2026-12-08",
+  "minutes": 20,
+  "en": {
+    "title": "Replication, quorums and stale reads",
+    "dek": "Copies can disagree; overlapping response sets are only part of a consistency protocol.",
+    "scenario": "A shopping assistant sees different inventory counts from different data replicas. Copying the record three times has not, by itself, defined which answer a completed read must return.",
+    "sections": [
+      {
+        "heading": "1. Define the replicas, versions and response thresholds",
+        "paragraphs": [
+          "Replication keeps copies of data on multiple nodes to support service through failures or distribute work. It is different from an independent historical backup: an incorrect update can propagate to every live copy. Use one fictional stock-count field on a fixed replica set A, B and C. Each initially stores (version 0, count 0). Versions 0, 1 and 2 are agreed teaching labels with a total order, not wall-clock timestamps or an implemented conflict-resolution algorithm.",
+          "Let N=3, write threshold W=2 and read threshold R=2. A write is acknowledged after two distinct replicas have received it. This does not mean a real system sends only two copies; configured targets and the responses needed for completion are different concepts. Our read gathers the stated two replies and returns the pair with the larger version. The program directly changes synthetic replica states; it provides no transport, durable storage, leader, commit protocol or read repair."
+        ]
+      },
+      {
+        "heading": "2. Trace a completed write and the overlap argument",
+        "paragraphs": [
+          "A write of (version 1, count 10) reaches A and B, while C remains at (0,0). Two responses meet W, so the write is acknowledged. Looking at C alone still shows count 0; it is not a completed R=2 read. A read from B and C sees versions 1 and 0 and returns (1,10). The chosen return rule matters: merely contacting two nodes would not help if the client arbitrarily used the older reply.",
+          "For the same fixed set of N replicas, any W-member and R-member sets intersect when R+W>N. Here 2+2>3, so at least one reply overlaps the completed write. If acknowledged data is retained and replicas do not move back to older versions, the reader can observe that update or a later one. This set-intersection result does not establish transaction isolation, safe membership replacement, conflict resolution or the behavior of incomplete writes. It is a useful condition inside a protocol, not a complete proof of atomic behavior."
+        ]
+      },
+      {
+        "heading": "3. Follow an unacknowledged write through two reads",
+        "paragraphs": [
+          "Now a write of (version 2, count 20) reaches only C. One response is less than W=2, so the attempt is not acknowledged. The model does not roll that received update back: states are A=(1,10), B=(1,10), C=(2,20). Failure to obtain the required acknowledgements therefore does not mean that no replica changed. A client retry also needs an operation identity and defined effects; a timeout alone cannot supply that meaning.",
+          "A subsequent R=2 read of B,C returns (2,20). After that read completes, a second R=2 read of A,B returns (1,10). Both reads met the response count, yet the observed count moved from 20 back to 10. This toy cannot promise a linearizable single-register history, which would respect the real-time order of completed operations. Its highest-version read lacks repair or write-back rules needed by stronger protocols. This is a counterexample to an incomplete algorithm, not a claim that Cassandra or Cosmos DB implements this toy or exhibits this trace."
+        ]
+      },
+      {
+        "heading": "4. State the failure and cost conditions",
+        "paragraphs": [
+          "Waiting for more responses can expose a wider failure or latency tail. With only one reachable replica this R=2/W=2 model cannot complete either operation at its required threshold, although a partial write can still have effects. A lower threshold may permit more operations or earlier replies, while allowing different observations. The result depends on which nodes respond, their failure domains and the chosen guarantee; no latency or availability percentages are measured here.",
+          "The intersection proof assumes the read and write count members of the same replica set. Reconfiguration, substitutions and multiple datacenters require an explicit membership and scope rule. Concurrent updates also need a way to recognize and reconcile versions; a numerically larger timestamp does not automatically prove causal recency. Real systems add mechanisms such as repair, coordinated commits or consensus for particular guarantees. Replication, read-your-writes, monotonic reads and linearizability describe different properties and must not be collapsed into the word consistent."
+        ]
+      },
+      {
+        "heading": "5. Connect current database choices to AI-generated answers",
+        "paragraphs": [
+          "The checked Cassandra documentation describes versioned replication and configurable response thresholds; the checked Cosmos DB guidance distinguishes several read-consistency guarantees, including linearizable strong reads. Dynamo’s 2007 account explains the historical design lineage. These sources help compare mechanisms and contracts; they do not validate this stock model, establish a current product ranking or make the same guarantee apply to every database configuration.",
+          "An AI assistant reading a replica should retain the record identity, observed version, permission context and requested consistency contract. A newer model cannot repair an older source record by sounding confident. Reading inventory also does not reserve it: committing a purchase requires its own trusted business and concurrency checks. For a real workflow, define acceptable staleness and ambiguous-write recovery, then evaluate the full protocol under failures. This lesson executes only the disclosed sequential state trace, with no cluster, production benchmark or model call."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Replication, quorums and stale reads",
+      "nodes": [
+        {
+          "label": "Initial",
+          "detail": "A=B=C=(0,0); N=3, W=R=2"
+        },
+        {
+          "label": "Acknowledged write",
+          "detail": "v1:10 reaches A,B; C alone is still 0"
+        },
+        {
+          "label": "Partial write",
+          "detail": "v2:20 reaches C only; no W acknowledgement, no rollback"
+        },
+        {
+          "label": "Two quorum reads",
+          "detail": "B,C →20; then A,B →10 without repair"
+        }
+      ],
+      "caption": "A fixed-membership, highest-version teaching model. The 20→10 counterexample shows why overlap alone is not a linearizability protocol. Stock counts are fictional item quantities.",
+      "alt": "Three replica states show an acknowledged write, an unacknowledged partial write, a stale single-copy observation and two two-replica reads that return 20 then 10."
+    },
+    "walkthrough": [
+      {
+        "title": "Set the contract",
+        "text": "Start all three replicas at (0,0); require two distinct responses and use the stated version ordering."
+      },
+      {
+        "title": "Acknowledge v1",
+        "text": "A and B hold (1,10); C holds (0,0). A read from B and C returns (1,10)."
+      },
+      {
+        "title": "Keep the partial effect",
+        "text": "Only C receives (2,20); W is unmet but the received update remains."
+      },
+      {
+        "title": "Expose the missing protocol",
+        "text": "Read B,C →(2,20), then A,B →(1,10). A completed read needs more than a response count to promise atomic behavior."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Three copies are always three identical current answers.",
+        "correction": "Copies can lag, disagree or fail; the protocol defines completion and observations."
+      },
+      {
+        "claim": "R+W>N proves linearizability by itself.",
+        "correction": "It proves response-set overlap under fixed membership; version, incomplete-write and read-completion rules still matter."
+      },
+      {
+        "claim": "An unacknowledged write changed nothing.",
+        "correction": "Some replicas may already hold the update; recovery and retry rules must account for that ambiguity."
+      }
+    ],
+    "industry": {
+      "title": "Choose a read contract",
+      "body": "Database consistency is a declared operational guarantee with scope and failure conditions, not a synonym for having replicas."
+    },
+    "ai": {
+      "title": "Preserve the source version",
+      "body": "An assistant should expose the version and permission context it actually read; a fluent answer cannot make a stale source current."
+    },
+    "takeaways": [
+      "State replica membership, distinct-response thresholds and version selection.",
+      "Separate quorum intersection from a complete atomic-read/write protocol.",
+      "Treat partial writes, retries and AI source freshness as explicit workflow conditions."
+    ],
+    "glossary": [
+      {
+        "term": "Replica",
+        "definition": "One copy of a data item maintained on a node."
+      },
+      {
+        "term": "Quorum",
+        "definition": "A response set large enough for a declared protocol threshold."
+      },
+      {
+        "term": "Linearizability",
+        "definition": "Operations appear atomic between invocation and response; if one completes before another begins, that order is preserved."
+      },
+      {
+        "term": "Read repair",
+        "definition": "Updating lagging copies during or after a read under a defined protocol; absent from this toy."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数据复制、读写仲裁与旧数据",
+    "dek": "副本可能不同步；读写响应集合重叠，只是一致性协议的一部分。",
+    "scenario": "购物助手从不同数据副本读到不同库存。把记录复制三份，并没有自动规定一次读取必须返回什么。",
+    "sections": [
+      {
+        "heading": "1. 先定义副本、版本和响应数量",
+        "paragraphs": [
+          "复制把数据保存在多个节点上，用于应对故障或分担访问。它不同于独立的历史备份：错误更新也可能传播到所有在线副本。本例只有一个虚构库存字段，固定副本为A、B、C，初始都保存（版本0，数量0）。版本0、1、2是人为约定了先后顺序的教学标签，不是实际时钟，也没有实现冲突解决算法。",
+          "设副本数N=3，写入确认要求W=2，读取要求R=2。写入收到两个不同副本的响应后才确认成功；这不表示真实系统只向两个节点发送，发送目标与完成所需响应数量是两回事。本例读取收集指定两份响应，返回版本较大的记录。程序直接修改合成状态，没有实现网络、持久存储、领导节点、提交协议或读取修复。"
+        ]
+      },
+      {
+        "heading": "2. 完整跟踪一次已确认写入",
+        "paragraphs": [
+          "（版本1，数量10）到达A和B，C仍是（0，0）。两个响应达到W，因此写入获确认。单独看C仍会读到0，但这不是达到R=2要求的读取。读取B、C时，看到版本1和0，按约定返回（1，10）。如何选择响应同样关键；如果随意采用旧响应，只联系两个节点并不能解决问题。",
+          "在同一个固定的N副本集合里，R+W>N时，任意W个与R个成员组成的集合必有重叠。本例2+2>3，所以至少一个读响应来自已确认写入所覆盖的副本。若已确认数据仍保留，且副本不会被旧版本覆盖，读者可看到这次更新或更晚的更新。但集合重叠不能单独证明事务隔离、安全更换成员、冲突处理或未完成写入的行为；它是协议中的条件，不是完整的原子性证明。"
+        ]
+      },
+      {
+        "heading": "3. 未获确认的写入，也可能留下影响",
+        "paragraphs": [
+          "接着，（版本2，数量20）只到达C。只有一个响应，未达到W=2，所以写入没有获确认，但模型不会撤回已经到达C的值。此时A=（1，10）、B=（1，10）、C=（2，20）。没凑齐确认，不等于所有副本都没变化。客户端重试还需要操作标识与明确效果，不能只凭超时决定再执行一次。",
+          "随后第一次R=2读取B、C，返回（2，20）；它完成后，下一次R=2读取A、B，返回（1，10）。两次都达到响应数量要求，观察却从20退回10。本模型不能承诺线性一致的单寄存器行为：完成的操作应能放进一个尊重真实先后关系的原子顺序。这里的“取最大版本”缺少更强协议所需的修复或写回等规则。反例针对这个不完整算法，不表示Cassandra或Cosmos DB按此实现或会出现同一轨迹。"
+        ]
+      },
+      {
+        "heading": "4. 说清故障范围与代价",
+        "paragraphs": [
+          "等待更多副本，可能增加完成时间及受故障影响的范围。若只有一个副本可达，R=2、W=2的本模型都不能按要求完成，但部分写入仍可能已生效。降低要求可能让更多操作继续或更早返回，却会改变可观察结果。取舍取决于响应节点、故障区域和目标保证；本课没有测量延迟或可用率。",
+          "重叠证明还要求读写统计的是同一组成员。成员更换、临时替代节点及多机房都需要明确范围；并发更新则需要识别与协调版本，数字更大的时间戳不自动证明因果上更新。实际系统会按所需保证加入修复、协调提交或共识等机制。数据复制、读到自己的写入、读取不倒退和线性一致分别描述不同性质，不能都用“一致”含混带过。"
+        ]
+      },
+      {
+        "heading": "5. 把数据库约定接到AI回答",
+        "paragraphs": [
+          "本次核对的Cassandra文档解释带版本的数据复制与可配置响应要求；Cosmos DB资料区分多种读取保证，其中强一致采用线性一致语义。2007年的Dynamo资料说明历史设计来源。这些资料帮助比较机制与约定，不是本库存模型的独立验证，不构成当下产品排名，也不表示所有数据库配置都有相同保证。",
+          "AI助手读取副本后，应保留记录编号、实际版本、权限背景与所请求的一致性约定。更新的模型无法凭流畅语气修复旧记录；读取库存也不等于预留库存，下单还须经过可信业务与并发检查。真实流程要先约定可接受的旧数据范围与不明确写入如何恢复，再检查完整协议的故障行为。本课只实际复算顺序状态轨迹，没有运行集群、生产基准或模型。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "数据复制、读写仲裁与旧数据",
+      "nodes": [
+        {
+          "label": "初始",
+          "detail": "A=B=C=（0，0）；N=3，W=R=2"
+        },
+        {
+          "label": "确认写入",
+          "detail": "v1数量10到达A、B；单看C仍为0"
+        },
+        {
+          "label": "部分写入",
+          "detail": "v2数量20只到C，未达到W，已经到达的值不撤回"
+        },
+        {
+          "label": "两次仲裁读取",
+          "detail": "B、C返回20；随后A、B返回10，本例没有读取修复"
+        }
+      ],
+      "caption": "固定成员、按最大版本返回的教学模型；20→10反例说明集合重叠不等于完整的线性一致协议。库存数量均为虚构件数。",
+      "alt": "三副本状态展示已确认写入、未获确认的部分写入、单副本旧值，以及两次各读两个副本却先20后10的结果。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定约定",
+        "text": "三个副本都从（0，0）开始，要求两个不同响应，按给定版本顺序选择。"
+      },
+      {
+        "title": "确认v1",
+        "text": "A、B为（1，10），C仍为（0，0）；读取B、C返回（1，10）。"
+      },
+      {
+        "title": "保留部分影响",
+        "text": "只有C收到（2，20），没有达到W，但已经收到的值仍存在。"
+      },
+      {
+        "title": "暴露协议缺口",
+        "text": "先读B、C得（2，20），再读A、B得（1，10）；原子行为不能只靠响应数量承诺。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "三份副本总是三个相同的最新答案。",
+        "correction": "副本可能落后、分歧或失败，协议才规定完成与观察行为。"
+      },
+      {
+        "claim": "R+W>N单独就能证明线性一致。",
+        "correction": "它只在固定成员条件下证明集合重叠，版本、部分写入和读取完成规则仍需说明。"
+      },
+      {
+        "claim": "未获确认就一定什么都没写。",
+        "correction": "部分副本可能已保存更新，恢复与重试必须处理这种不明确状态。"
+      }
+    ],
+    "industry": {
+      "title": "选择明确的读取保证",
+      "body": "一致性是有范围和故障条件的运行约定，不能用“有副本”代替。"
+    },
+    "ai": {
+      "title": "保留实际读取的版本",
+      "body": "助手应说明读到的版本与权限背景，流畅回答不会让旧来源自动更新。"
+    },
+    "takeaways": [
+      "写清副本成员、不同响应数量和版本选择规则。",
+      "区分集合重叠与完整原子读写协议。",
+      "把部分写入、重试及AI来源的新鲜度纳入工作流程。"
+    ],
+    "glossary": [
+      {
+        "term": "副本",
+        "definition": "在一个节点上维护的某项数据的复制。"
+      },
+      {
+        "term": "仲裁集合",
+        "definition": "达到协议所规定响应数量的一组副本，也常称quorum。"
+      },
+      {
+        "term": "线性一致",
+        "definition": "每个操作像在调用到返回之间的某瞬间生效；若前一操作已返回、后一才发起，顺序也必须如此。"
+      },
+      {
+        "term": "读取修复",
+        "definition": "按协议在读取期间或之后更新落后副本；本教学模型没有实现。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cassandra",
+      "title": "Apache Cassandra — Dynamo architecture",
+      "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "supports": "Checked versioned replication, response thresholds and fixed-set overlap. The observed page labels version 5.0; this is not an implementation claim for our toy.",
+      "supports_zh": "核对带版本复制、响应数量与固定集合重叠；观察页面标明5.0，不把教学算法冒充产品实现。",
+      "checked": "2026-12-08",
+      "observed_at": "2026-12-08",
+      "source_version": "Page identifies Cassandra 5.0"
+    },
+    {
+      "id": "cosmos",
+      "title": "Microsoft — Azure Cosmos DB consistency levels",
+      "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+      "supports": "Checks distinct consistency contracts and the linearizability meaning of strong consistency; no vendor performance figures are adopted.",
+      "supports_zh": "核对不同一致性约定与强一致的线性一致语义，不采用厂商性能数字。",
+      "checked": "2026-12-08",
+      "observed_at": "2026-12-08"
+    },
+    {
+      "id": "dynamo",
+      "title": "Werner Vogels — Amazon’s Dynamo",
+      "url": "https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html",
+      "supports": "Historical primary account linking replication, versioning and configurable availability/consistency tradeoffs; not a current product guarantee.",
+      "supports_zh": "核对复制、版本及可配置取舍的历史来源，不当作当前产品保证。",
+      "checked": "2026-12-08",
+      "published": "2007-10-02"
+    }
+  ],
+  "review_due_at": "2027-06-08"
+}

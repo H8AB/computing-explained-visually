@@ -1,0 +1,17 @@
+Use case: scientific-educational. Original 1024x1536 portrait primary computing infographic. White background, navy direct title, teal accepted-event flow, orange open state, red duplicate/late routing. Friendly data engineer and AI assistant inspect two clocks, a seven-row state trace and window containers. Main mechanisms in graphics with concise labels, not a prose wall. Keep all event IDs, quantities and boundaries exact. Reserve a clear footer band with24px safe bottom margin. No exercise, fake terminal, logo or production-performance claim. All prose English. Title "Data pipelines, event time and late data". Subtitle "When it happened differs from when we processed it."
+Two clocks define event time versus processing/arrival time; both relative seconds from one synthetic origin. Show the exact7-row trace, readable:
+id | event_s | processing_s | value | decision | watermark
+a | 2 | 2 | 4 | accepted | -1
+b | 8 | 9 | 6 | accepted | 5
+c | 12 | 12 | 5 | accepted | 9
+b | 8 | 13 | 6 | duplicate | 9
+d | 6 | 14 | 3 | accepted | 9
+e | 15 | 15 | 1 | accepted | 12
+f | 7 | 16 | 2 | late side output | 12
+Mark b at processing13 as a SAME-payload replay, not a new contribution. Final watermark12.
+Define THIS toy policy clearly: event-time tumbling windows [0,10),[10,20); close when watermark≥exclusive window end; no reopening/correction after close. Watermark=max(previous watermark,largest accepted event time−3 seconds), initially−∞. It is a progress estimate, not a guarantee that older events cannot arrive.
+Illustrated flow: receive → deduplicate ID plus event/value payload → check if its window already closed. Duplicate exits without adding. New event for closed window goes to late-side output. Otherwise accumulate in open window → advance watermark → close windows whose end≤watermark. A changed event/value under an old ID is rejected; processing time is metadata and may differ on retry.
+Large d callout: "d arrives at processing14 with event6 while watermark9. Its [0,10) window is STILL OPEN (end10>9), so this stated policy accepts3." Do not reject d merely because6<9.
+When e(event15,value1) advances watermark to12, close first window. Green closed bucket "[0,10): a4 + b6 + d3 =13". Orange OPEN bucket "[10,20): c5 + e1 =6". Later f(event7,value2) is routed aside because its window is closed; closed sum13 remains unchanged. A final side bucket "late: f, value2"; counter "duplicate records:1". No implicit end-of-input flush of the second window.
+Bottom practical AI-data path: event ledger → policy/versioned aggregate → model feature or assistant answer. Keep provenance and late-side records for audit/reprocessing; a watermark or confident AI summary does not prove complete facts. Note tradeoff wait longer vs state/latency, and correction/upsert output policies differ.
+Footer "Sequential in-memory teaching model, not Beam/Flink or exactly-once production processing. Durable dedup/restart/output transactions require separate design; no model ran."

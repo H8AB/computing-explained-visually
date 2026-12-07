@@ -1,0 +1,334 @@
+{
+  "unit_id": "T09-L2",
+  "track": "T09",
+  "level": "L2",
+  "original_title_zh": "从向量到生成模型",
+  "original_title_en": "From vectors to generative models",
+  "id": "104",
+  "slug": "tokens-attention-kv-cache",
+  "prerequisites": [
+    "33",
+    "53"
+  ],
+  "related_unit_ids": [
+    "T09-L2",
+    "T04-L4"
+  ],
+  "lesson_type": "deep-dive",
+  "season": 9,
+  "verified_at": "2026-12-07",
+  "minutes": 22,
+  "poster_revision": "0.9.0",
+  "current_context_ids": [
+    "s9-attention-cache-mechanics"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Vaswani et al. — Attention Is All You Need",
+      "url": "https://arxiv.org/html/1706.03762v7",
+      "supports": "Scaled QK dot products, softmax-weighted values and future-position masking; the selected matrices and arithmetic are our teaching example.",
+      "supports_zh": "核对缩放QK点积、softmax加权值与未来位置屏蔽；所给矩阵与数值是本课教学示例。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s2",
+      "title": "Hugging Face Transformers main — How caching works",
+      "url": "https://huggingface.co/docs/transformers/main/en/cache_explanation",
+      "supports": "Per-layer K/V reuse and append order, cache dimensions and current implementation strategies; main branch was checked, no library execution or benchmark.",
+      "supports_zh": "核对逐层K/V复用与追加顺序、缓存维度和当前实现策略；核对main分支，未运行库或性能基准。",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "s3",
+      "title": "Hugging Face Transformers main — Tokenization algorithms",
+      "url": "https://huggingface.co/docs/transformers/main/en/tokenizer_summary",
+      "supports": "Token pieces depend on the tokenizer vocabulary and algorithm; no actual tokenizer was executed or segmentation asserted.",
+      "supports_zh": "核对token片段取决于分词算法与词表，不声称已运行分词器或得到真实切分结果。",
+      "checked": "2026-12-07"
+    }
+  ],
+  "en": {
+    "title": "Tokens, attention and KV caching",
+    "dek": "Follow three given Q/K/V positions, a causal mask and the exact point where cached keys and values grow.",
+    "scenario": "An AI assistant streams a response. Reusing valid prefix computation helps serving, but it neither verifies facts nor removes memory limits.",
+    "sections": [
+      {
+        "heading": "Distinguish a token, a vector and an output probability",
+        "paragraphs": [
+          "A tokenizer maps pieces of input into vocabulary identifiers according to a particular algorithm and vocabulary. A token need not equal a word, a character or a fixed number of bytes. This lesson uses A, B and C only as position labels; it runs no tokenizer and claims no segmentation of an actual sentence. It begins after representation and projection, with supplied vectors for one head of one layer. Real language models add embeddings, position handling, multiple heads, feed-forward layers and an output head.",
+          "The three query rows are Q=[(1,0),(1,0),(0,1)], keys K=[(1,0),(0,1),(1,1)], and values V=[(2,0),(0,4),(2,4)]. A query controls which visible keys receive weight; that weight mixes their values. These are chosen teaching numbers, not extracted model activations. An attention output is a vector representation. Turning a full model’s final representation into next-token probabilities requires an output head and further processing not implemented by this arithmetic."
+        ]
+      },
+      {
+        "heading": "Calculate one scaled dot-product attention row",
+        "paragraphs": [
+          "For the second position, q₂=(1,0) can see k₁=(1,0) and k₂=(0,1). Dot products are [1,0]. Divide by √dₖ with dₖ=2 to obtain approximately [0.70710678,0]. Softmax exponentiates and normalizes these scores, giving weights [0.66976155,0.33023845]. The output is 0.66976155(2,0)+0.33023845(0,4), approximately [1.33952310,1.32095380]. The weights sum to one; individual vector components need not sum to one or resemble probabilities.",
+          "In compact form the operation is softmax(QKᵀ/√dₖ + mask)V. Causal masking sets future-position scores to −∞ before normalization, so their exponential contribution is zero. Setting a masked score to zero would generally leave positive probability and leak future positions. The first row sees only v₁ and outputs [2,0]. The third row sees all three positions; its scaled scores are [0,0.70710678,0.70710678] and output is approximately [1.19777581,3.20889674]. A maintainer check also compares causal-prefix calculations."
+        ]
+      },
+      {
+        "heading": "Place prefill, token selection and decode in the right order",
+        "paragraphs": [
+          "Imagine A and B are the prompt. Prefill processes their positions and obtains the keys and values that later positions can reuse. In a complete language model, the last prompt representation can produce a distribution for the next token. Suppose that separate selection chooses C. Only after C has been selected can a later decode pass process its input, compute q₃,k₃,v₃, append the new key/value and calculate the third attention output. That representation can help a complete model predict the following token, D.",
+          "This sequence prevents a common circular picture: row three does not first generate C and simultaneously consume an already-known C. Our scalar program supplies C’s vectors directly and calculates outputs, while vocabulary logits and sampling remain outside its scope. A KV cache retains previous keys and values to avoid recomputing them at each compatible step. It does not require retaining all previous queries for this operation, and it is neither a fact database nor a guarantee that generated statements are true."
+        ]
+      },
+      {
+        "heading": "Budget cache storage with explicit dimensions and precision",
+        "paragraphs": [
+          "For a simple dense layout with equal key and value head widths d, raw KV payload bytes are 2×B×L×nKV×d×t×bytes_per_element: two arrays for keys and values, batch size B, layers L, KV heads nKV, head width d and cached positions t. With B=L=nKV=1, d=2 and float32 storage of four bytes per element, two positions require 2×1×1×1×2×2×4=32 bytes. Appending a third position raises that payload to 48 bytes. These tiny dimensions describe the example, not the capacity of a deployed model.",
+          "The numeric program uses Python float values, ordinarily binary64, while this storage estimate explicitly assumes float32. It omits model weights, temporary activations, metadata, alignment and allocator overhead. Real architectures may have fewer KV heads than query heads, mixed precision, sliding windows or other storage rules, so dimensions must come from the actual model and serving configuration. Larger caches can reduce repeated computation while consuming memory; this example measures neither latency nor throughput."
+        ]
+      },
+      {
+        "heading": "Connect reuse to valid context and current serving choices",
+        "paragraphs": [
+          "Reuse requires compatible model state, the intended prefix, position treatment and attention policy. A changed earlier input cannot simply inherit unrelated cached keys and values. Services also need to keep authorized content and request isolation intact; a valid numerical cache is not evidence that a user may read the underlying material. Treat prefix reuse as an implementation decision with explicit identity, validity and lifecycle conditions rather than a general memory of a person or document.",
+          "Current serving libraries offer growing, preallocated and windowed cache strategies with different memory, compilation and context tradeoffs. Source details can change, so the checked main-branch documentation is identified as such and no universal speed claim is made. Attention weights do not by themselves establish factual support or a complete causal explanation of an answer. The executed artifact is standard-library scalar attention and byte arithmetic: no tokenizer, language model, Transformers runtime or GPU inference was run."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Tokens, attention and KV caching",
+      "nodes": [
+        {
+          "label": "Given vectors",
+          "detail": "Three positions; one layer/head"
+        },
+        {
+          "label": "Causal row 2",
+          "detail": "dot [1,0] → scale → softmax"
+        },
+        {
+          "label": "Mix values",
+          "detail": "output [1.3395,1.3210]"
+        },
+        {
+          "label": "Order the passes",
+          "detail": "Prefill A,B → select C → later process C"
+        },
+        {
+          "label": "Cache growth",
+          "detail": "K/V payload: 32 → 48 bytes"
+        }
+      ],
+      "caption": "Given Q/K/V arithmetic, not a complete language model. Row 3 outputs [1.1978,3.2089]; processing C follows its earlier selection and can help a full model predict D. Raw storage assumes float32.",
+      "alt": "Given Q/K/V arithmetic, not a complete language model. Row 3 outputs [1.1978,3.2089]; processing C follows its earlier selection and can help a full model predict D. Raw storage assumes float32."
+    },
+    "walkthrough": [
+      {
+        "title": "Declare the inputs",
+        "text": "Use the three stated Q/K/V rows with dₖ=2; A/B/C are illustrative positions, not tokenizer output."
+      },
+      {
+        "title": "Mask before normalization",
+        "text": "At row 2, expose keys 1 and 2; future scores become −∞ before softmax."
+      },
+      {
+        "title": "Compute the mixture",
+        "text": "Dots [1,0] divided by √2 yield weights about [0.6698,0.3302], then output [1.3395,1.3210]."
+      },
+      {
+        "title": "Keep token selection chronological",
+        "text": "Prefill A/B precedes selecting C; a later pass processes C, appends K₃/V₃ and produces row 3 for a following-token prediction."
+      },
+      {
+        "title": "Count raw storage",
+        "text": "Two arrays × B=1 × L=1 × nKV=1 × d=2 × t × 4 bytes gives 32 bytes at t=2 and 48 at t=3; other memory is excluded."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Masking a future score with zero hides it.",
+        "correction": "Softmax generally gives a zero score positive weight; use the intended exclusion mask before normalization."
+      },
+      {
+        "claim": "A KV cache stores trusted facts about the user.",
+        "correction": "It retains compatible key/value representations; permissions, context validity and factual checking remain separate."
+      },
+      {
+        "claim": "The attention output is the next-token probability.",
+        "correction": "It is a vector; a complete model needs additional layers/output processing and a token selection procedure."
+      }
+    ],
+    "industry": {
+      "title": "Memory and reuse are separate capacity decisions",
+      "body": "Cache dimensions, precision and lifecycle affect memory; actual throughput also depends on the full serving workload and hardware."
+    },
+    "ai": {
+      "title": "Reusable computation needs a valid prefix",
+      "body": "Preserve model/context/position compatibility and authorization. Growing, static and windowed strategies trade memory and context behavior."
+    },
+    "takeaways": [
+      "Compute dot products, scaling, masking and value mixing in the intended order.",
+      "Select the next token before processing it in a later decode pass.",
+      "Budget K/V storage explicitly and keep cache validity separate from truth and permission."
+    ],
+    "glossary": [
+      {
+        "term": "Token",
+        "definition": "A vocabulary unit produced according to a particular tokenizer and vocabulary."
+      },
+      {
+        "term": "Query/key/value",
+        "definition": "Vectors used to assign attention weights and mix visible information."
+      },
+      {
+        "term": "Causal mask",
+        "definition": "An exclusion of future positions before attention normalization."
+      },
+      {
+        "term": "Prefill",
+        "definition": "Processing prompt positions before subsequent generated-token passes."
+      },
+      {
+        "term": "KV cache",
+        "definition": "Retained prior keys and values for compatible later attention steps."
+      }
+    ]
+  },
+  "zh": {
+    "title": "Token、注意力与KV缓存",
+    "dek": "跟随三组给定Q/K/V、因果mask，以及缓存键值增加的确切时点。",
+    "scenario": "AI助手逐步输出回答。复用有效前缀计算有助于服务，但不会核实事实，也不会消除内存限制。",
+    "sections": [
+      {
+        "heading": "区分token、向量与输出概率",
+        "paragraphs": [
+          "分词器按照特定算法和词表，把输入片段映射为词表编号。一个token不一定等于一个单词、一个汉字，也不一定占固定字节数。本课只用A、B、C标记位置，没有运行分词器，也不声称某个真实句子就应这样切分。演算从已给定的向量开始，只涉及一层中的一个注意力头。真实语言模型还包含嵌入、位置处理、多个头、前馈层与输出头等组件。",
+          "三行查询Q=[(1,0),(1,0),(0,1)]，键K=[(1,0),(0,1),(1,1)]，值V=[(2,0),(0,4),(2,4)]。查询决定可见键获得的权重，再用权重混合对应的值。这些是人为选择的教学数字，不是从模型提取的激活。注意力输出是一个表示向量；要把完整模型的最后一个位置表示变成下一token概率，还需输出头等步骤，本算术没有实现这些部分。"
+        ]
+      },
+      {
+        "heading": "完整计算一行缩放点积注意力",
+        "paragraphs": [
+          "第2个位置的q₂=(1,0)只能看到k₁=(1,0)和k₂=(0,1)，点积得到[1,0]。键宽dₖ=2，除以√2后约为[0.70710678,0]。softmax先取指数再归一化，权重约为[0.66976155,0.33023845]。输出=0.66976155(2,0)+0.33023845(0,4)，约为[1.33952310,1.32095380]。权重之和为1，但输出向量各分量不必加起来等于1，也不是词表概率。",
+          "整体可写成softmax(QKᵀ/√dₖ + mask)V。因果mask在归一化前把未来位置分数设为−∞，使指数贡献为0。若只把分数设0，通常仍会分到正权重，从而引入未来信息。第1行只见v₁，输出[2,0]；第3行见全部三个位置，缩放分数约为[0,0.70710678,0.70710678]，输出约为[1.19777581,3.20889674]。维护测试还对照了因果前缀逐步计算的结果。"
+        ]
+      },
+      {
+        "heading": "按顺序区分预填充、选token与解码",
+        "paragraphs": [
+          "设A、B是提示。预填充处理这些位置，获得后续可复用的键和值。完整语言模型可以由提示最后一个位置表示产生下一token分布。假设另一个选择步骤选出C，只有在C已经选出之后，后续解码步骤才能把C作为输入，计算q₃、k₃、v₃，追加键值并得到第3行注意力输出。完整模型再由这一表示预测更后面的D。",
+          "因此不能画成第3行先生成C，同时又读取一个预先知道的C。本例程序直接给定C的向量并计算输出，词表logits与采样位于演算范围之外。KV缓存保留此前的键和值，避免在兼容的后续步骤反复计算它们。本操作不要求保留所有历史查询，也不把缓存当作事实数据库；保存过上下文，不等于生成陈述已被核实。"
+        ]
+      },
+      {
+        "heading": "用维度与精度明确估算存储",
+        "paragraphs": [
+          "假设键和值的头宽相同，均为d，在简单稠密布局下，仅键值数组的存储字节数为2×B×L×nKV×d×t×每元素字节数。2对应键、值两份数组，B为批量，L为层数，nKV为KV头数，d为头宽，t为已缓存位置数。本例B=L=nKV=1、d=2，按float32每元素4字节，两个位置为2×1×1×1×2×2×4=32字节，追加第三个位置后为48字节。这些微型维度不代表线上模型容量。",
+          "数值演算使用Python浮点数，通常为binary64；存储估算则明确假设float32。估算没有包含模型权重、临时激活、元数据、对齐与内存分配开销。实际架构的KV头数可能少于查询头数，也可能采用混合精度、滑动窗口或其他存储方式，因此必须查明具体模型和服务配置。更大缓存可以减少重复计算，同时占用内存；本例没有测量延迟或吞吐量。"
+        ]
+      },
+      {
+        "heading": "让复用服从有效上下文与当代服务条件",
+        "paragraphs": [
+          "复用需要兼容的模型状态、正确的前缀、位置处理和注意力规则。较早输入已经改变时，不能继续借用无关前缀的键值。服务还必须保持内容权限与请求隔离；数值上有效的缓存，并不证明用户有权查看相关资料。应把前缀复用视为带身份、有效性与生命周期条件的实现选择，而不是对某个人或文档的通用记忆。",
+          "当前服务库提供随长度增长、预分配、窗口化等缓存策略，在内存、编译和上下文范围上各有取舍。实现细节会变，本课明确所核对的是main分支文档，不据此宣称普遍提速。注意力权重本身也不能证明事实有依据，或完整解释答案的因果来源。实际运行仅为Python标准库的标量注意力与字节计算，没有运行分词器、语言模型、Transformers或GPU推理。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Token、注意力与KV缓存",
+      "nodes": [
+        {
+          "label": "给定向量",
+          "detail": "三个位置，一层一个头"
+        },
+        {
+          "label": "因果第2行",
+          "detail": "点积[1,0]→缩放→softmax"
+        },
+        {
+          "label": "混合值",
+          "detail": "输出[1.3395,1.3210]"
+        },
+        {
+          "label": "步骤顺序",
+          "detail": "预填充A/B→选C→后续处理C"
+        },
+        {
+          "label": "缓存增长",
+          "detail": "原始K/V数据32→48字节"
+        }
+      ],
+      "caption": "只演算给定Q/K/V，不是完整语言模型。第3行输出[1.1978,3.2089]；C已被选出后才作为后续步骤的输入，可帮助完整模型预测D。原始存储估算假设float32。",
+      "alt": "只演算给定Q/K/V，不是完整语言模型。第3行输出[1.1978,3.2089]；C已被选出后才作为后续步骤的输入，可帮助完整模型预测D。原始存储估算假设float32。"
+    },
+    "walkthrough": [
+      {
+        "title": "说明输入",
+        "text": "使用正文三行Q/K/V，dₖ=2；A/B/C只标记位置，不是真实分词器结果。"
+      },
+      {
+        "title": "先屏蔽再归一化",
+        "text": "第2行只见键1、2，未来分数在softmax前设−∞。"
+      },
+      {
+        "title": "计算混合",
+        "text": "点积[1,0]除以√2，权重约[0.6698,0.3302]，输出约[1.3395,1.3210]。"
+      },
+      {
+        "title": "保持时间顺序",
+        "text": "先预填充A/B，再选C；后续步骤处理C、追加K₃/V₃，第3行用于再下一个位置的预测。"
+      },
+      {
+        "title": "计算原始存储",
+        "text": "键值两份×B=1×L=1×nKV=1×d=2×t×4字节，t=2为32字节，t=3为48字节；不含其他内存。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "把未来分数设0就能隐藏它。",
+        "correction": "softmax通常仍会给0分正权重；应在归一化前按规则排除未来位置。"
+      },
+      {
+        "claim": "KV缓存保存用户的可信事实。",
+        "correction": "它保留兼容上下文中的键值表示；权限、有效性与事实核查仍需另行处理。"
+      },
+      {
+        "claim": "注意力输出就是下一token概率。",
+        "correction": "它只是向量，完整模型还需其他层、输出处理与token选择过程。"
+      }
+    ],
+    "industry": {
+      "title": "分别考虑内存与复用",
+      "body": "缓存维度、精度和生命周期影响内存；真实吞吐量还取决于完整服务负载与硬件。"
+    },
+    "ai": {
+      "title": "复用计算需要有效前缀",
+      "body": "保持模型、上下文、位置处理兼容并检查权限。增长、静态、窗口化缓存各自影响内存与上下文范围。"
+    },
+    "takeaways": [
+      "按顺序完成点积、缩放、屏蔽与值混合。",
+      "先选出下一token，再在后续解码步骤中处理它。",
+      "明确计算K/V存储，并把缓存有效性与事实、权限分开。"
+    ],
+    "glossary": [
+      {
+        "term": "Token",
+        "definition": "按特定分词算法与词表产生的词表单位。"
+      },
+      {
+        "term": "查询/键/值",
+        "definition": "用于分配注意力权重并混合可见信息的向量。"
+      },
+      {
+        "term": "因果mask",
+        "definition": "在注意力归一化之前排除未来位置。"
+      },
+      {
+        "term": "预填充",
+        "definition": "在后续生成token步骤之前处理提示各位置。"
+      },
+      {
+        "term": "KV缓存",
+        "definition": "为兼容的后续注意力步骤保留此前键和值。"
+      }
+    ]
+  },
+  "review_due_at": "2027-06-08"
+}

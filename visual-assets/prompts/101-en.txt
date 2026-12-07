@@ -1,0 +1,15 @@
+Use case: scientific-educational. Create an original 1024x1536 portrait primary computing-course infographic with white background, navy direct topic title, teal process arrows, orange index pages and a friendly developer/AI assistant. Main content is a concrete illustrated mechanism with concise labels, not prose paragraphs or fake terminals. Use 4–5 readable panels. Reserve a clear footer band and at least24px bottom safe margin; no clipped text, exercises, logos or invented timings/speedups. All prose English. Title "Database indexes and query plans". Subtitle "The same answer can follow a different access path."
+Top: AI shopping assistant proposes "My three most recent paid orders". Trusted application binds actor "alice" and status "paid"; model text cannot choose another user's identity. Show exact SQL card:
+SELECT id, total_minor FROM orders
+WHERE user_id = ? AND status = ?
+ORDER BY created_s DESC, id DESC
+LIMIT 3
+"10 synthetic orders; 6 match alice + paid". Time is synthetic relative seconds; money uses integer US cents, fictional localized prices, not FX conversion.
+Center show a composite B-tree index page/tree sketch with exact name/columns:
+idx_order_lookup
+(user_id, status, created_s DESC, id DESC, total_minor)
+Color-code equality prefix user_id/status, descending order created_s/id, and output payload total_minor. A leaf range for alice/paid has exactly six rows in this order (id | created_s | total_minor):10|400|6000;6|300|4000;5|200|2500;4|200|3000;1|100|2000;9|50|700. Highlight ONLY the first3 as returned. Arrow stops after third; "id5 precedes id4 at equal created_s200". Others4 rows in the10-row sample have another user or status.
+Below: two access-path illustrations on the SAME fixed input. Before index: scan orders → filter → temporary ordering → limit3. After index: seek matching equality prefix → read already ordered index entries → first3. "Observed local plan selected covering index idx_order_lookup". Covering means this query's selected/search/order data is available in the index, avoiding extra table lookups; not every query is covered.
+Large result card EXACT rows "(10,6000), (6,4000), (5,2500)" with units cents. "Rows identical before and after". "No timing or speedup was measured." The query result is not a tree/row-visit count benchmark.
+Bottom integrate AI response: authorized parameters → query result IDs → checked answer. Explain "An index improves an access option; it does not grant permission, prove freshness or make an AI answer true". Index costs include extra storage and write maintenance; different predicates, column order or output columns can change usefulness. Planner choices depend on data/statistics/version; EQP text may change across SQLite versions.
+Footer "Actual tiny in-memory SQLite query; synthetic data. No production workload, cloud or model ran."

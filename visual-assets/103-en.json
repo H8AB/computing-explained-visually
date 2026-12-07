@@ -1,0 +1,40 @@
+{
+  "lesson_id": "103",
+  "language": "en",
+  "path": "visual-assets/en/103.png",
+  "prompt_path": "visual-assets/prompts/103-en.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "0e9b883fbb1d9da2aac2fdf21fdb9b3eb9b74108307b20138ecd2f8723be2093",
+  "review_notes": "Final selected image individually inspected with view_image. Original targets (1,2),(2,4), initial predictions 0/0 and errors −2/−4, MSE=10, dw=−10/db=−6, eta=.1 simultaneous update w=1/b=.6, new predictions 1.6/2.6, errors −.4/−1.4 and MSE=1.06 checked. An unreliable mini-plot was replaced by an exact x=1/2 target/initial/updated comparison, showing both predictions below targets. Feedback stays in training/validation; final test is independent, not automatically unbiased. Future input and entity overlap are conditional on prediction-time/unseen-customer goal, with known-customer caveat. No real-dataset benchmark or large-model training claim. Changed automatically 'unbiased' final-test wording to 'independent'. Replaced inaccurate line positioning with exact target/initial/updated comparison cells; retained the accurate initial training-points plot and all arithmetic. Only one tiny linear-model gradient update was executed in standard-library Python; shared six numerical maintenance tests include finite-difference gradient comparison. No large model or real business model was trained/evaluated, and no real dataset split or benchmark was run.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/103-en-correction-1.txt",
+    "visual-assets/prompts/103-en-correction-2.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/103-en-correction-1.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/103-en-correction-2.txt",
+  "previous_sha256": "c42d00ed10839747fe4299e48c034806aeb420a024919d465dfc0b28895d5fa1",
+  "generation_history": [
+    {
+      "prompt_path": "visual-assets/prompts/103-en.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "9ded8839b93d92833a53d153ebd49c7d37accf8682137a86fa8e9a3776d6fb83"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/103-en-correction-1.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "c42d00ed10839747fe4299e48c034806aeb420a024919d465dfc0b28895d5fa1"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/103-en-correction-2.txt",
+      "generated_at": "2026-12-08",
+      "sha256": "0e9b883fbb1d9da2aac2fdf21fdb9b3eb9b74108307b20138ecd2f8723be2093"
+    }
+  ]
+}

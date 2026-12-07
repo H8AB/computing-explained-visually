@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Follow one deterministic order query from a scan-and-sort plan to a covering index."><meta name="color-scheme" content="light"><title>Database indexes and query plans · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.9.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/101-database-index-query-plan/index.html"><meta property="og:title" content="Database indexes and query plans"><meta property="og:description" content="Follow one deterministic order query from a scan-and-sort plan to a covering index."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/101.png"><script defer src="../../../assets/site.js?v=0.9.0"></script></head><body data-lang="en" data-lesson="101"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/101-database-index-query-plan/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/101-database-index-query-plan/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 09 / 101 · Deep dive · T07-L2 · <a href="../../../posters/en/101.png?v=0.9.0" data-open-poster>Enlarge</a></p><h1>Database indexes and query plans</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/20-fast-queries-correct-records/index.html">20 · Database indexes and transactions</a> · <a href="../../../en/lessons/21-a-small-queryable-world/index.html">21 · Importing and querying data with SQLite</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/101.png?v=0.9.0" data-open-poster><img src="../../../posters/en/101.png?v=0.9.0" alt="Ten synthetic orders, six matches. Both plans return the same three rows; id 5 precedes id 4 at equal time 200. Index page structure is illustrative and no speedup was measured." width="1024" height="1536" fetchpriority="high"></a><figcaption>Ten synthetic orders, six matches. Both plans return the same three rows; id 5 precedes id 4 at equal time 200. Index page structure is illustrative and no speedup was measured.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/101.png?v=0.9.0" download="101-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-07 · Next review 2027-06-08</p><p>An AI shopping assistant asks for recent paid orders. The application must preserve identity and result correctness while the database chooses how to retrieve rows.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/20-fast-queries-correct-records/index.html">Database indexes and transactions</a> · <a href="../../../en/lessons/21-a-small-queryable-world/index.html">Importing and querying data with SQLite</a></p><section class="reading-section" id="section-0"><h2>State the question and the ordering before choosing an index</h2><p>The fixed question is: return Alice’s three most recent paid orders. The synthetic table has ten rows with an integer primary-key id, user_id, status, created_s and total_minor. The query selects id and total_minor, filters user_id=? and status=?, orders by created_s DESC, id DESC, and limits the result to three rows. The parameters are alice and paid. created_s is a relative teaching time in seconds, not an observed customer timestamp.</p><p>Six rows match. In descending time/id order they are (10,400,6000), (6,300,4000), (5,200,2500), (4,200,3000), (1,100,2000), (9,50,700), shown as id/time/amount. The result is therefore (10,6000), (6,4000), (5,2500). The id tie-breaker puts 5 before 4 at time 200; without a complete ordering, a top-three result at that boundary need not be stable. English amounts are fictional US cents and Chinese amounts are separately localized 分/元, not exchanged currencies.</p></section><section class="reading-section" id="section-1"><h2>A composite index makes a particular access path possible</h2><p>The named index idx_order_lookup contains (user_id, status, created_s DESC, id DESC, total_minor). Its leftmost two columns match equality filters, narrowing the search to one contiguous user/status range. Within that range, the next columns already order entries by descending time and id. A B-tree can seek toward the matching range and walk it in order, stopping once enough qualifying rows have been obtained. The picture illustrates this logical organization, not an inspected physical page layout.</p><p>For this exact query the index is covering: its entries supply the filtering, ordering and selected data, including total_minor, so an additional table lookup is unnecessary to obtain that amount. Covering is a relationship between an index and a query, not a permanent label guaranteeing every request is covered. Selecting an unindexed column, changing predicates or ordering by another expression can require different work. A general index does not make arbitrary substring, semantic-vector or aggregation requests constant time.</p></section><section class="reading-section" id="section-2"><h2>Use the actual plan as evidence, not as a stopwatch</h2><p>The local in-memory SQLite 3.51.0 run observed a table scan and a temporary B-tree for ordering before index creation. After creation it selected SEARCH using the covering idx_order_lookup index for the equality conditions. Both runs returned exactly the same rows. Maintainer checks also reverse insertion order and compare a changed input with an independent Python sorting reference, so the evidence includes result correctness rather than merely the appearance of a desired plan word.</p><p>No timing or speedup was measured. Ten rows may fit in very little storage, and an index introduces setup and maintenance work. EXPLAIN QUERY PLAN is a high-level strategy description, not a complete count of pages, comparisons or elapsed time. SQLite explicitly warns that its text format can change across releases. The default example output records stable result/equality/index facts; raw plans and the actual version are kept in optional inspection and the review record.</p></section><section class="reading-section" id="section-3"><h2>Read the cost and workload conditions behind the choice</h2><p>Under a simplified B-tree model, locating a range and reading K matches has roughly logarithmic search work plus returned-entry work. Actual cost also depends on page/cache behavior, key width, selectivity and any remaining filtering or sorting. A query returning most of a table can reasonably favor a scan. Optimizer statistics, available indexes, data distribution and software version influence the chosen path; the observed plan is not a promise about every future database.</p><p>Extra indexes occupy storage and must be maintained when rows are inserted, removed or indexed values change. A wide covering index can save reads while increasing write work and cache pressure. Adding an index for every suggested AI query is therefore not automatically beneficial. Review the recurring workload, preserve deterministic results and constraints, and measure representative operations before accepting a performance claim. An index also does not replace transactions, isolation, a backup or a permission check.</p></section><section class="reading-section" id="section-4"><h2>Keep an AI proposal behind the application’s data boundary</h2><p>The assistant’s natural-language request is a proposal. A trusted application should determine the actor and allowed query shape, bind values as parameters, and enforce object/row permissions before returning data. Parameter binding separates values from SQL syntax, but does not authorize a chosen user identifier or safely substitute arbitrary table/column names. Letting model text change alice into another customer would defeat the boundary even if the SQL were valid and exceptionally fast.</p><p>Current hosted file-search documentation describes semantic and keyword retrieval, illustrating that an AI knowledge workflow may combine several retrieval mechanisms. Those systems are not this SQLite B-tree and were not executed here. For a structured order lookup, retain query/version context and returned record IDs so the final answer can be checked. A covering index offers an access option; it does not establish freshness, correct authorization or the truth of a generated explanation. The shared local data-model asset passed seven maintainer tests, without a production workload, cloud service or model run.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Define the query</h3><p>Bind alice/paid, select id/amount and sort by descending created_s/id before limit 3.</p></div><div class="worked-step"><h3>Locate the indexed range</h3><p>Use equal user/status values, then read the existing descending order.</p></div><div class="worked-step"><h3>Return the first three</h3><p>IDs 10,6,5 with amounts 6000,4000,2500 minor units.</p></div><div class="worked-step"><h3>Compare actual evidence</h3><p>Confirm row equality and the selected named covering index; inspect plan/version separately.</p></div><div class="worked-step"><h3>Review conditions</h3><p>Check storage/write costs, workload, permissions and answer evidence before claiming an improvement.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>An index guarantees a faster query.</h3><p>Plan, workload, data and maintenance costs matter; this sample was not timed.</p></div><div class="distinction"><h3>Parameter binding authorizes the selected user.</h3><p>The application must bind the actor and enforce data permissions independently.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Indexes are workload-specific investments</h2><p>Composite order, coverage, statistics, storage and write maintenance affect their value.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>A generated query is a proposal</h2><p>Trusted query shape and actor values precede retrieval; record IDs support answer checking.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Specify deterministic filtering, ordering and result limits.</li><li>Read the actual plan and verify unchanged results.</li><li>Keep speed evidence, permissions and answer correctness separate.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Composite index</dt><dd>An index ordered by several columns in a specified sequence.</dd></div><div><dt>Equality prefix</dt><dd>Leading indexed columns fixed by equality conditions.</dd></div><div><dt>Covering index</dt><dd>An index containing all data a particular query needs.</dd></div><div><dt>Query plan</dt><dd>The database’s chosen strategy for computing a result.</dd></div><div><dt>Selectivity</dt><dd>How narrowly a condition reduces the candidate rows.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://sqlite.org/eqp.html">SQLite — EXPLAIN QUERY PLAN</a><p>High-level SCAN/SEARCH/covering/temporary-sort interpretation and explicit warning that EQP text may change by release.</p><span>Source checked 2026-12-07</span></li><li><a href="https://sqlite.org/queryplanner.html">SQLite — Query Planning</a><p>Composite equality prefixes, ordered access, covering indexes and workload-dependent query choices; no speedup is imported into this sample.</p><span>Source checked 2026-12-07</span></li><li><a href="https://sqlite.org/lang_expr.html#parameters">SQLite — SQL Language Expressions, Parameters</a><p>Bound values are distinct from SQL syntax and identifiers; binding is not authorization.</p><span>Source checked 2026-12-07</span></li><li><a href="https://developers.openai.com/api/docs/guides/tools-file-search">OpenAI API — File search</a><p>Current semantic and keyword retrieval context, explicitly distinct from the actual SQLite example; no hosted retrieval ran.</p><span>Source checked 2026-12-07</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Synthetic clocks and replica states accompany actual in-memory SQLite queries and deterministic event processing. This is not a DNS/HTTP/consensus implementation or production benchmark.</p><pre><code>DNS 0 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 30 {&#x27;answer&#x27;: &#x27;203.0.113.10&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 30}
+DNS 60 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: False, &#x27;remaining&#x27;: 60}
+DNS 61 {&#x27;answer&#x27;: &#x27;203.0.113.20&#x27;, &#x27;cached&#x27;: True, &#x27;remaining&#x27;: 59}
+HTTP 0 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v1&#x27;, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 30 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 60 {&#x27;source&#x27;: &#x27;origin validation&#x27;, &#x27;status&#x27;: 304, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 100 {&#x27;source&#x27;: &#x27;fresh cache&#x27;, &#x27;status&#x27;: None, &#x27;wire_body&#x27;: None, &#x27;body&#x27;: &#x27;catalog-v1&#x27;}
+HTTP 120 {&#x27;source&#x27;: &#x27;origin representation&#x27;, &#x27;status&#x27;: 200, &#x27;wire_body&#x27;: &#x27;catalog-v2&#x27;, &#x27;body&#x27;: &#x27;catalog-v2&#x27;}
+write v1:10 acknowledged: True
+stale read C: (0, 0) read B,C: (1, 10)
+partial v2:20 acknowledged: False
+read B,C then A,B: (2, 20) (1, 10)
+LEFT JOIN: [(1, &#x27;Ada&#x27;, 10, 20), (1, &#x27;Ada&#x27;, 11, None), (2, &#x27;Bo&#x27;, 12, 0), (3, &#x27;Cy&#x27;, None, None)]
+groups name/count*/count-id/count-amount/sum: [(&#x27;Ada&#x27;, 2, 2, 1, 20), (&#x27;Bo&#x27;, 1, 1, 1, 0), (&#x27;Cy&#x27;, 1, 0, 0, None)]
+INNER JOIN rows: 3
+positive WHERE: [(&#x27;Ada&#x27;, 10)]
+positive ON: [(&#x27;Ada&#x27;, 10), (&#x27;Bo&#x27;, None), (&#x27;Cy&#x27;, None)]
+index query result, minor units: [(10, 6000), (6, 4000), (5, 2500)]
+index same rows: True chosen named index: True
+event id/event_s/processing_s: a 2 2 accepted watermark: -1
+event id/event_s/processing_s: b 8 9 accepted watermark: 5
+event id/event_s/processing_s: c 12 12 accepted watermark: 9
+event id/event_s/processing_s: b 8 13 duplicate watermark: 9
+event id/event_s/processing_s: d 6 14 accepted watermark: 9
+event id/event_s/processing_s: e 15 15 accepted watermark: 12
+event id/event_s/processing_s: f 7 16 late side output watermark: 12
+closed [0,10) count: 13 open [10,20) count: 6
+duplicate records: 1 late side IDs: [&#x27;f&#x27;]
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Synthetic cache/replica models plus actual in-memory SQLite queries.&quot;&quot;&quot;
+import sqlite3
+import argparse
+import json
+
+
+class DNSCache:
+    def __init__(self, authoritative, ttl=60):
+        self.authoritative, self.ttl, self.entries = authoritative, ttl, {}
+
+    def resolve(self, name, record_type, now):
+        key = (name, record_type)
+        entry = self.entries.get(key)
+        if entry is not None and now &lt; entry[&#x27;expires&#x27;]:
+            return dict(answer=entry[&#x27;answer&#x27;], cached=True, remaining=entry[&#x27;expires&#x27;]-now)
+        answer = self.authoritative(name, record_type, now)
+        self.entries[key] = dict(answer=answer, expires=now+self.ttl)
+        return dict(answer=answer, cached=False, remaining=self.ttl)
+
+
+class PublicHTTPCache:
+    &quot;&quot;&quot;One public resource, max-age=60, Date=now, initial Age=0; not full HTTP.&quot;&quot;&quot;
+    def __init__(self):
+        self.entry = None
+
+    def get(self, now):
+        if self.entry and now &lt; self.entry[&#x27;expires&#x27;]:
+            return dict(source=&#x27;fresh cache&#x27;, status=None, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        origin_version = 1 if now &lt; 90 else 2
+        etag, body = f&#x27;&quot;v{origin_version}&quot;&#x27;, f&#x27;catalog-v{origin_version}&#x27;
+        if self.entry and self.entry[&#x27;etag&#x27;] == etag:
+            self.entry[&#x27;expires&#x27;] = now+60
+            return dict(source=&#x27;origin validation&#x27;, status=304, wire_body=None, body=self.entry[&#x27;body&#x27;])
+        self.entry = dict(body=body, etag=etag, expires=now+60)
+        return dict(source=&#x27;origin representation&#x27;, status=200, wire_body=body, body=body)
+
+
+def replica_write(replicas, targets, version, value, required=2):
+    &quot;&quot;&quot;Apply to reachable targets, then report ack threshold; failure does not undo writes.&quot;&quot;&quot;
+    if not set(targets) &lt;= set(replicas):
+        raise ValueError(&#x27;Unknown replica&#x27;)
+    for replica in set(targets):
+        replicas[replica] = (version, value)
+    return len(set(targets)) &gt;= required
+
+
+def replica_read(replicas, targets, required=2):
+    if len(set(targets)) &lt; required:
+        raise TimeoutError(&#x27;Read quorum unavailable&#x27;)
+    return max((replicas[target] for target in set(targets)), key=lambda value:value[0])
+
+
+def relational_example():
+    connection = sqlite3.connect(&#x27;:memory:&#x27;)
+    connection.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+    connection.executescript(&#x27;&#x27;&#x27;
+        CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,
+          customer_id INTEGER REFERENCES customers(id), amount INTEGER);
+    &#x27;&#x27;&#x27;)
+    connection.executemany(&#x27;INSERT INTO customers VALUES (?,?)&#x27;, [(1,&#x27;Ada&#x27;),(2,&#x27;Bo&#x27;),(3,&#x27;Cy&#x27;)])
+    connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?)&#x27;, [(10,1,20),(11,1,None),(12,2,0),(13,None,7)])
+    return connection
+
+
+LEFT_JOIN = &#x27;&#x27;&#x27;SELECT c.id,c.name,o.id,o.amount FROM customers c
+    LEFT JOIN orders o ON o.customer_id=c.id ORDER BY c.id,o.id&#x27;&#x27;&#x27;
+GROUPS = &#x27;&#x27;&#x27;SELECT c.name,COUNT(*),COUNT(o.id),COUNT(o.amount),SUM(o.amount)
+    FROM customers c LEFT JOIN orders o ON o.customer_id=c.id
+    GROUP BY c.id,c.name ORDER BY c.id&#x27;&#x27;&#x27;
+
+INDEX_ROWS=[(1,&#x27;alice&#x27;,&#x27;paid&#x27;,100,2000),(2,&#x27;alice&#x27;,&#x27;pending&#x27;,200,1500),
+ (3,&#x27;bob&#x27;,&#x27;paid&#x27;,300,900),(4,&#x27;alice&#x27;,&#x27;paid&#x27;,200,3000),(5,&#x27;alice&#x27;,&#x27;paid&#x27;,200,2500),
+ (6,&#x27;alice&#x27;,&#x27;paid&#x27;,300,4000),(7,&#x27;alice&#x27;,&#x27;cancelled&#x27;,400,1000),(8,&#x27;bob&#x27;,&#x27;paid&#x27;,500,800),
+ (9,&#x27;alice&#x27;,&#x27;paid&#x27;,50,700),(10,&#x27;alice&#x27;,&#x27;paid&#x27;,400,6000)]
+INDEX_QUERY=&#x27;&#x27;&#x27;SELECT id,total_minor FROM orders WHERE user_id=? AND status=?
+ ORDER BY created_s DESC,id DESC LIMIT 3&#x27;&#x27;&#x27;
+
+EVENTS=[dict(id=&#x27;a&#x27;,event_s=2,processing_s=2,value=4),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=9,value=6),dict(id=&#x27;c&#x27;,event_s=12,processing_s=12,value=5),
+ dict(id=&#x27;b&#x27;,event_s=8,processing_s=13,value=6),dict(id=&#x27;d&#x27;,event_s=6,processing_s=14,value=3),
+ dict(id=&#x27;e&#x27;,event_s=15,processing_s=15,value=1),dict(id=&#x27;f&#x27;,event_s=7,processing_s=16,value=2)]
+
+
+class EventWindows:
+    &quot;&quot;&quot;10-second event windows; close at exclusive end &lt;= watermark, no correction.&quot;&quot;&quot;
+    def __init__(self):
+        self.seen={};self.open={};self.closed={};self.late=[];self.duplicates=0
+        self.max_event=float(&#x27;-inf&#x27;);self.watermark=float(&#x27;-inf&#x27;);self.last_processing=-1
+
+    def ingest(self,event):
+        event_id=event[&#x27;id&#x27;];time=event[&#x27;event_s&#x27;];processing=event[&#x27;processing_s&#x27;];value=event[&#x27;value&#x27;]
+        if not isinstance(event_id,str) or not event_id or any(not isinstance(x,int) or isinstance(x,bool) or x&lt;0 for x in [time,processing,value]):
+            raise ValueError(&#x27;Synthetic events require a nonempty ID and nonnegative integer fields&#x27;)
+        if processing&lt;self.last_processing:raise ValueError(&#x27;Arrivals must be in processing-time order&#x27;)
+        payload=(time,value)  # Arrival time is metadata; retry arrival time can differ.
+        if event_id in self.seen:
+            if self.seen[event_id]!=payload:raise ValueError(&#x27;Same event ID with changed payload&#x27;)
+            self.last_processing=processing;self.duplicates+=1
+            return &#x27;duplicate&#x27;
+        self.last_processing=processing;self.seen[event_id]=payload
+        start=time//10*10;end=start+10
+        if end&lt;=self.watermark:
+            self.late.append(event_id)
+            return &#x27;late side output&#x27;
+        self.open[start]=self.open.get(start,0)+value
+        self.max_event=max(self.max_event,time)
+        self.watermark=max(self.watermark,self.max_event-3)
+        for window in sorted(list(self.open)):
+            if window+10&lt;=self.watermark:self.closed[window]=self.open.pop(window)
+        return &#x27;accepted&#x27;
+
+
+def indexed_order_example(rows=INDEX_ROWS):
+    connection=sqlite3.connect(&#x27;:memory:&#x27;)
+    try:
+        connection.execute(&#x27;&#x27;&#x27;CREATE TABLE orders(id INTEGER PRIMARY KEY,user_id TEXT NOT NULL,
+          status TEXT NOT NULL,created_s INTEGER NOT NULL,total_minor INTEGER NOT NULL)&#x27;&#x27;&#x27;)
+        connection.executemany(&#x27;INSERT INTO orders VALUES (?,?,?,?,?)&#x27;,rows)
+        before=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        before_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        connection.execute(&#x27;&#x27;&#x27;CREATE INDEX idx_order_lookup
+          ON orders(user_id,status,created_s DESC,id DESC,total_minor)&#x27;&#x27;&#x27;)
+        after=connection.execute(INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        after_plan=connection.execute(&#x27;EXPLAIN QUERY PLAN &#x27;+INDEX_QUERY,(&#x27;alice&#x27;,&#x27;paid&#x27;)).fetchall()
+        return dict(rows_before=before,rows_after=after,same_rows=before==after,
+          chosen_named_index=any(&#x27;idx_order_lookup&#x27; in row[3] for row in after_plan),
+          sqlite_version=sqlite3.sqlite_version,before_plan=before_plan,after_plan=after_plan)
+    finally:connection.close()
+
+
+def main(inspect=False):
+    dns = DNSCache(lambda name,kind,now: &#x27;203.0.113.10&#x27; if now &lt; 20 else &#x27;203.0.113.20&#x27;)
+    for now in [0,30,60,61]:
+        print(&#x27;DNS&#x27;, now, dns.resolve(&#x27;api.example.com&#x27;,&#x27;A&#x27;,now))
+    http = PublicHTTPCache()
+    for now in [0,30,60,100,120]:
+        print(&#x27;HTTP&#x27;, now, http.get(now))
+    replicas = {key:(0,0) for key in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]}
+    print(&#x27;write v1:10 acknowledged:&#x27;, replica_write(replicas,[&#x27;A&#x27;,&#x27;B&#x27;],1,10))
+    print(&#x27;stale read C:&#x27;, replicas[&#x27;C&#x27;], &#x27;read B,C:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]))
+    print(&#x27;partial v2:20 acknowledged:&#x27;, replica_write(replicas,[&#x27;C&#x27;],2,20))
+    print(&#x27;read B,C then A,B:&#x27;, replica_read(replicas,[&#x27;B&#x27;,&#x27;C&#x27;]), replica_read(replicas,[&#x27;A&#x27;,&#x27;B&#x27;]))
+    connection = relational_example()
+    try:
+        print(&#x27;LEFT JOIN:&#x27;, connection.execute(LEFT_JOIN).fetchall())
+        print(&#x27;groups name/count*/count-id/count-amount/sum:&#x27;, connection.execute(GROUPS).fetchall())
+        print(&#x27;INNER JOIN rows:&#x27;, connection.execute(&#x27;SELECT COUNT(*) FROM customers c JOIN orders o ON o.customer_id=c.id&#x27;).fetchone()[0])
+        print(&#x27;positive WHERE:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id WHERE o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+        print(&#x27;positive ON:&#x27;, connection.execute(&#x27;&#x27;&#x27;SELECT c.name,o.id FROM customers c
+            LEFT JOIN orders o ON o.customer_id=c.id AND o.amount&gt;0 ORDER BY c.id&#x27;&#x27;&#x27;).fetchall())
+    finally:
+        connection.close()
+    indexed=indexed_order_example()
+    print(&#x27;index query result, minor units:&#x27;,indexed[&#x27;rows_after&#x27;])
+    print(&#x27;index same rows:&#x27;,indexed[&#x27;same_rows&#x27;],&#x27;chosen named index:&#x27;,indexed[&#x27;chosen_named_index&#x27;])
+    windows=EventWindows()
+    for event in EVENTS:
+        decision=windows.ingest(event)
+        print(&#x27;event id/event_s/processing_s:&#x27;,event[&#x27;id&#x27;],event[&#x27;event_s&#x27;],event[&#x27;processing_s&#x27;],decision,&#x27;watermark:&#x27;,windows.watermark)
+    print(&#x27;closed [0,10) count:&#x27;,windows.closed[0],&#x27;open [10,20) count:&#x27;,windows.open[10])
+    print(&#x27;duplicate records:&#x27;,windows.duplicates,&#x27;late side IDs:&#x27;,windows.late)
+    if inspect:print(&#x27;Actual SQLite inspection:&#x27;,json.dumps(indexed))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    parser=argparse.ArgumentParser();parser.add_argument(&#x27;--inspect&#x27;,action=&#x27;store_true&#x27;)
+    main(parser.parse_args().inspect)
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/data-system-models">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-07 · Database access and AI retrieval</p><h3>A useful index needs a query and observable plan</h3><p>The checked SQLite reference distinguishes scans, searches, covering indexes and temporary ordering, and warns that plan text can change. Current hosted retrieval documentation also distinguishes semantic and keyword search from this relational example.</p><p><b>Course interpretation：</b>Keep a generated request behind trusted identity and parameter binding; compare unchanged results and the actual chosen access path before making performance claims.</p><p class="metadata">These are moving technical references with no verified first-publication date. December 7 is observation/verification. The ten-row SQLite example actually ran, but no timings, production workload, semantic search or model execution were measured.</p><a href="https://sqlite.org/eqp.html">SQLite and current OpenAI retrieval documentation</a><p class="metadata"><a href="../../../en/lessons/101-database-index-query-plan/index.html">101</a> · Source checked 2026-12-08 · Next review 2027-01-08</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/100-relational-joins-null-aggregates/index.html"><span>Previous lesson</span><strong>Relational databases, joins and null values</strong></a><a href="../../../en/lessons/102-data-pipelines-event-time/index.html"><span>Next lesson</span><strong>Data pipelines, event time and late data</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/101.png?v=0.9.0" alt="Ten synthetic orders, six matches. Both plans return the same three rows; id 5 precedes id 4 at equal time 200. Index page structure is illustrative and no speedup was measured."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.9.0 · 2026-12-08</span></footer></body></html>

@@ -43,3 +43,5 @@ Season 06 (0.6.0) source checks: 2026-12-07. Dated current evidence is retained 
 Season 07 (0.7.0) source checks: 2026-12-07. Dated current evidence is retained in `radar/2026-12-07-season7.json` with next review 2027-01-07. New durable explanations are due for foundation review by 2027-06-07, or earlier after a known error. Release review scope is recorded under `reviews/season-07-2026-12-07/`.
 
 Season 08 (0.8.0) source checks: 2026-12-07. Dated current evidence is retained in `radar/2026-12-07-season8.json` with next review 2027-01-07. New durable explanations are due for foundation review by 2027-06-07, or earlier after a known error. Release review scope is recorded under `reviews/season-08-2026-12-07/`.
+
+Season 09 (0.9.0) source checks: 2026-12-08. Dated current evidence is retained in `radar/2026-12-08-season9.json` with next review 2027-01-08. New durable explanations are due for foundation review by 2027-06-08, or earlier after a known error. Release review scope is recorded under `reviews/season-09-2026-12-08/`.

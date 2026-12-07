@@ -1,0 +1,29 @@
+DNS 0 {'answer': '203.0.113.10', 'cached': False, 'remaining': 60}
+DNS 30 {'answer': '203.0.113.10', 'cached': True, 'remaining': 30}
+DNS 60 {'answer': '203.0.113.20', 'cached': False, 'remaining': 60}
+DNS 61 {'answer': '203.0.113.20', 'cached': True, 'remaining': 59}
+HTTP 0 {'source': 'origin representation', 'status': 200, 'wire_body': 'catalog-v1', 'body': 'catalog-v1'}
+HTTP 30 {'source': 'fresh cache', 'status': None, 'wire_body': None, 'body': 'catalog-v1'}
+HTTP 60 {'source': 'origin validation', 'status': 304, 'wire_body': None, 'body': 'catalog-v1'}
+HTTP 100 {'source': 'fresh cache', 'status': None, 'wire_body': None, 'body': 'catalog-v1'}
+HTTP 120 {'source': 'origin representation', 'status': 200, 'wire_body': 'catalog-v2', 'body': 'catalog-v2'}
+write v1:10 acknowledged: True
+stale read C: (0, 0) read B,C: (1, 10)
+partial v2:20 acknowledged: False
+read B,C then A,B: (2, 20) (1, 10)
+LEFT JOIN: [(1, 'Ada', 10, 20), (1, 'Ada', 11, None), (2, 'Bo', 12, 0), (3, 'Cy', None, None)]
+groups name/count*/count-id/count-amount/sum: [('Ada', 2, 2, 1, 20), ('Bo', 1, 1, 1, 0), ('Cy', 1, 0, 0, None)]
+INNER JOIN rows: 3
+positive WHERE: [('Ada', 10)]
+positive ON: [('Ada', 10), ('Bo', None), ('Cy', None)]
+index query result, minor units: [(10, 6000), (6, 4000), (5, 2500)]
+index same rows: True chosen named index: True
+event id/event_s/processing_s: a 2 2 accepted watermark: -1
+event id/event_s/processing_s: b 8 9 accepted watermark: 5
+event id/event_s/processing_s: c 12 12 accepted watermark: 9
+event id/event_s/processing_s: b 8 13 duplicate watermark: 9
+event id/event_s/processing_s: d 6 14 accepted watermark: 9
+event id/event_s/processing_s: e 15 15 accepted watermark: 12
+event id/event_s/processing_s: f 7 16 late side output watermark: 12
+closed [0,10) count: 13 open [10,20) count: 6
+duplicate records: 1 late side IDs: ['f']

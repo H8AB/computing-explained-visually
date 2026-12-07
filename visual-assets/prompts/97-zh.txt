@@ -1,0 +1,13 @@
+Use case scientific-educational. Original illustrated computing-course core poster exactly1024×1536 opaque cream, crisp navy text, teal lookup/answers, amber old-cache lifetime, professional friendly drawings of recursive resolver, authoritative server and an AI API client. Direct title, legible modest-density labels, safe margins. No logos, exercises, benchmarks or detached news card.
+The fictional record is A for api.example.com. Define once clearly old .10 =203.0.113.10; new .20=203.0.113.20. These are documentation addresses, NOT a live DNS result. Use short .10/.20 labels later to reduce repetitive digits.
+Top complete cold lookup: client→recursive resolver asks A(api.example.com); resolver→root obtains referral to.com; resolver→.com obtains referral toexample.comauthority; resolver→authoritative receives A.10 TTL60seconds. Referrals point to next name servers, not final answers. The recursive resolver, not the client, asks these servers. Return cached answer toclient. Draw server roles separately, with reciprocal request/response arrow directions, not root→TLD→authority passing the client's query along.
+Large clock trace with rows:
+t=0 miss: store.10,TTL60,expiry60.
+t=20 authority changes to.20,TTL60; existing cache not invalidated.
+t=30 cache hit.10; remaining60−30=30seconds; NO authorityquery.
+t=60 expired: refresh authority→.20,TTL60,newexpiry120.
+t=61 cache hit.20; remaining120−61=59seconds.
+At60assume usable delegation information remains available; no measured network timings. Ordinaryfreshcache policy only; optionalserve-stalewhenrefreshfails is distinct, not used here.
+Integrate AIclient at startingpoint: endpointrotation can leave cachedolderaddress; DNS locates an endpoint, not modelversion/authorization/action outcome. Connect oldaddress fromcache to a separate existingconnection icon labelled“An existing connection may keep using its chosen address”. HTTPbodycache shown as different object, NOT controlled by DNS TTL. Lower concise choices longTTL→fewerrefreshes/longeroldanswerwindow;shortTTL→morerefreshes/notinstantcutover.
+Footer synthetic clock/answers; no live lookup, DNS stack or AI benchmark. Sourceedit≠cacheeviction≠connectionreplacement≠HTTPresponseupdate.
+中文版。主标题“DNS解析与缓存”，副标题“跟随查询路径，算清一条答案的剩余寿命”。角色“客户端”“递归解析器”“根服务器”“ .com服务器”“example.com权威服务器”。转介只是告诉解析器下一步去哪里问；请求都由递归解析器发出，不能画成客户端逐个问或服务器互相转发。时间标签“0秒：未命中，存.10，到期60”“20秒：权威改.20，不主动使已有缓存失效”“30秒：命中.10，剩30秒，无权威查询”“60秒：到期刷新.20，新到期120”“61秒：命中.20，剩59秒”。AI端点说明“DNS只定位端点，不保证模型版本、权限或动作结果”。已有连接“可能继续使用已选地址”，另示“HTTP缓存保存响应内容，与DNS缓存分开”。取舍“长TTL减少刷新，也延长旧答案窗口”“短TTL增加刷新，不保证立即切换”。页脚“合成时钟与虚构答案；未做真实查询、未实现DNS协议栈或测评AI”。

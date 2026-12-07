@@ -1,0 +1,39 @@
+{
+  "lesson_id": "99",
+  "language": "en",
+  "path": "visual-assets/en/99.png",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-08",
+  "prompt_path": "visual-assets/prompts/99-en.txt",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "1ebea36a641a4efa30ca689115d3c0479e100fcd66d28748907de53ee81452ef",
+  "review_status": "passed",
+  "review_notes": "Directly viewed final selected PNG with view_image, maximum two images per call; checked labels, numeric states, table cells, arrows and limits. N3/R2/W2, version/count meaning and item quantity unit explicit; all A/B/C state cells checked. Write set{A,B}, read set{B,C}, intersection B; EN Venn exclusive regions now A and C. Incomplete write has one reply, leaves C updated; two reads explicitly non-overlapping and ordered20→10. R+W>N proves set intersection under fixed membership, not a full linearizability protocol; no read repair/write-back. Only one reachable replica cannot satisfy either threshold; reading stock does not reserve it. AI workflow retains record identity, observed version, permissions and trusted reservation checks; no product implementation/benchmark claim. Targeted corrections: EN Venn changed exclusive region set labels to actual single elements A/C while intersection remains B. ZH original retained after direct inspection and parent cross-check. No independent human-expert review, learner study or product benchmark is claimed.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/99-en-correction.txt"
+  ],
+  "prior_versions": [
+    {
+      "lesson_id": "99",
+      "language": "en",
+      "path": "visual-assets/en/99.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-08",
+      "prompt_path": "visual-assets/prompts/99-en.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "3f9c516d4e70de2df61623853709f2e95e934cc9521787934d9f7e22ea467eaf",
+      "review_status": "awaiting-final-view",
+      "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed.",
+      "archived_path": "visual-assets/drafts/99-en-3f9c516d.png"
+    }
+  ],
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07-97-100"
+}

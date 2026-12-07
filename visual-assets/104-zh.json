@@ -1,0 +1,52 @@
+{
+  "lesson_id": "104",
+  "language": "zh",
+  "path": "visual-assets/zh/104.png",
+  "prompt_path": "visual-assets/prompts/104-zh.txt",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-07",
+  "revised_at": "2026-12-08",
+  "reviewed_at": "2026-12-08",
+  "review_id": "season-09-2026-12-07",
+  "review_status": "passed",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "c1730c6de552353dd6b0fac36d98d5261ec504db2d7c9915ad681a41d0f43400",
+  "review_notes": "Final selected image individually inspected with view_image. All supplied three-by-two Q/K/V matrices, row2 dots [1,0], scale sqrt(2), rounded weights .6698/.3302, outputs [1.3395,1.3210] and row3 [1.1978,3.2089] checked. Future mask is −infinity before normalization, not zero. Rounded displays are labeled and output uses unrounded weights, with approximate signs where required. Prefill A/B precedes selection C, then later processing C yields row3 for following-token D prediction outside this scalar model. Cache stores K/V only. Equal K/V widths d, layer count L, simple dense float32 budget 32→48 bytes versus Python float64 arithmetic and exclusions checked. Compatible model/config, valid same prefix/positions and content authorization all precede reuse; full footer retained. Corrected L from an invented sequence-length label to 层数 and added equal-key/value-width condition. Marked rounded arithmetic approximately, explained unrounded output calculation, and added compatible model/config to prefix/position/authorization reuse conditions. Kept all Q/K/V entries, row3, 32/48 bytes and token chronology unchanged. Replaced corrupted speech-bubble terminology with four short statements: vector output, not vocabulary probability, no factual proof, not a complete language model. Executed supplied-vector scalar attention and raw byte calculation with shared six numerical maintenance tests; no tokenizer, language model, Transformers runtime or GPU inference/benchmark. Current cache source is main-branch documentation, not a stable-version guarantee.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/104-zh-correction-1.txt",
+    "visual-assets/prompts/104-zh-correction-2.txt",
+    "visual-assets/prompts/104-zh-correction-3.txt",
+    "visual-assets/prompts/104-zh-correction-4.txt"
+  ],
+  "correction_prompt_path": "visual-assets/prompts/104-zh-correction-1.txt",
+  "final_correction_prompt_path": "visual-assets/prompts/104-zh-correction-4.txt",
+  "previous_sha256": "ffcbf1743f8cd88ce013f59c196a88c414f7dfdb20aa5cb37ecaf10755315f38",
+  "generation_history": [
+    {
+      "prompt_path": "visual-assets/prompts/104-zh.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "eebbc1fe18e46acf0ae3512f9089314cf02ed1242f56d265e4e3dab1a04080be"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/104-zh-correction-1.txt",
+      "generated_at": "2026-12-07",
+      "sha256": "69d296e5aab76b9cf0a171527379a64474c7ee0dd8ee6a6493369840f8894162"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/104-zh-correction-2.txt",
+      "generated_at": "2026-12-08",
+      "sha256": "fcca5f83d86fdf1f7115a2c5256ead29f57c539ed39cd791e35ea96480931f3d"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/104-zh-correction-3.txt",
+      "generated_at": "2026-12-08",
+      "sha256": "ffcbf1743f8cd88ce013f59c196a88c414f7dfdb20aa5cb37ecaf10755315f38"
+    },
+    {
+      "prompt_path": "visual-assets/prompts/104-zh-correction-4.txt",
+      "generated_at": "2026-12-08",
+      "sha256": "c1730c6de552353dd6b0fac36d98d5261ec504db2d7c9915ad681a41d0f43400"
+    }
+  ]
+}

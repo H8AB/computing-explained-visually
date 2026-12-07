@@ -1,0 +1,318 @@
+{
+  "id": "105",
+  "unit_id": "T04-L4",
+  "related_unit_ids": [
+    "T04-L4",
+    "T09-L2"
+  ],
+  "lesson_type": "deep-dive",
+  "slug": "quantization-inference-memory",
+  "track": "T04",
+  "level": "L4",
+  "prerequisites": [
+    "33",
+    "53"
+  ],
+  "season": 9,
+  "verified_at": "2026-12-07",
+  "minutes": 24,
+  "original_title_zh": "算力为什么不等于实际速度",
+  "original_title_en": "Why peak compute is not actual speed",
+  "poster_revision": "0.9.0",
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Google — LiteRT 8-bit quantization specification",
+      "url": "https://developers.google.com/edge/litert/conversion/tensorflow/quantization/quantization_spec",
+      "supports": "Affine reconstruction, scale/zero-point meaning and operation-specific restrictions; not the custom four-bit layout.",
+      "supports_zh": "核对仿射重建、缩放零点与运算限制，不作为本课自定义4位布局的产品规范。",
+      "checked": "2026-12-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "documentation update; first publication not identified",
+      "document_updated_at": "2026-05-28"
+    },
+    {
+      "id": "s2",
+      "title": "ONNX Runtime — Quantize ONNX models",
+      "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+      "supports": "Current block-wise four-bit weight quantization support and accuracy/performance evaluation boundaries.",
+      "supports_zh": "核对当前逐块4位权重量化支持与质量、性能评估边界。",
+      "checked": "2026-12-07",
+      "published": null,
+      "observed_at": "2026-12-07",
+      "publication_date_status": "not stated; observed current documentation"
+    }
+  ],
+  "current_context_ids": [
+    "s9-quantization-runtime-contracts"
+  ],
+  "en": {
+    "title": "Model quantization, numerical error and inference memory",
+    "dek": "Reduce numerical precision while keeping the error and memory budget visible.",
+    "scenario": "A team wants a photo assistant to fit on a smaller device. Storing each weight in fewer bits can help, but neither the model’s behavior nor the full service memory shrinks in the same simple ratio.",
+    "sections": [
+      {
+        "heading": "Represent a value with a scale and a zero point",
+        "paragraphs": [
+          "Quantization represents a value using one of a finite set of numbers. In an affine scheme, the stored integer q is interpreted through a positive scale s and an integer zero point z: reconstructed value x̂=s(q−z). To encode x, divide by s, round under an agreed rule, add z, then clip to the allowed integer range. The zero point makes the real value zero exactly representable when z is in range; the scale sets the gap between adjacent reconstructed values.",
+          "Our deliberately small unsigned four-bit model uses q from 0 through 15, s=0.5 and z=8. It represents the grid −4, −3.5, …, 3.5. This is an original teaching format, not a claim that every INT4 runtime uses unsigned affine values or these parameters. Signed ranges, symmetric zero points, per-channel or per-group scales, supported operations and packing conventions differ. A stored bit count alone does not specify a compatible model format."
+        ]
+      },
+      {
+        "heading": "Follow rounding and clipping all the way back to error",
+        "paragraphs": [
+          "Take x=[−5,−1.2,0,1.3,5]. After division, rounding and adding 8, the integers before clipping are [−2,6,8,11,18]. Clipping to 0…15 produces [0,6,8,11,15]. Reconstruction gives [−4,−1,0,1.5,3.5]. Define signed error as reconstructed minus original: [+1,+0.2,0,+0.2,−1.5]. The largest absolute error is 1.5. The examples avoid exact halfway rounding cases, so nearest-even versus another tie rule does not change these five results.",
+          "Two errors have different causes. Inside the representable range, rounding moves a value toward a grid point; nearest rounding has at most half a step of error before other effects. Outside the range, clipping can cause a much larger error. A wider range at the same bit count increases the grid spacing; a tighter range reduces typical rounding error but can clip outliers. Representative calibration data helps choose this compromise, yet a changed workload can move important values outside the chosen range."
+        ]
+      },
+      {
+        "heading": "Count metadata as well as packed weights",
+        "paragraphs": [
+          "Assume exactly 1,000,000 weights stored originally as FP16, two bytes per weight: 2,000,000 bytes. Packed four-bit weights need 500,000 bytes if two weights truly share each byte. Now assume one group per 64 weights, with a two-byte FP16 scale and a one-byte unsigned zero point for each group. There are 15,625 groups, so metadata adds 15,625×3=46,875 bytes. Weight data plus this metadata totals 546,875 bytes, not 500,000.",
+          "This is a layout calculation, not a measured process-memory result. It excludes alignment, padding, tensors left in higher precision, unpacking or dequantization buffers, activations, attention key/value state, runtime workspace, allocator reserves and the rest of the application. Decimal megabytes and binary mebibytes also differ. The assumptions say exactly what was counted; a real deployment needs peak-memory measurement for its batch size, context length, runtime and hardware."
+        ]
+      },
+      {
+        "heading": "Separate smaller storage, numerical quality and execution speed",
+        "paragraphs": [
+          "Post-training quantization converts an already trained model, often using representative samples for activation ranges or other parameters. Quantization-aware training instead includes simulated quantization effects while learning, allowing parameters to adapt. Weight-only approaches leave other tensors at different precision; full integer paths need supported kernels and correct scales across operations. These are alternative engineering choices, not quality levels guaranteed by the word quantized.",
+          "Fewer transferred bytes can help a memory-bound workload, while conversion overhead or missing optimized kernels can erase that benefit. Arithmetic may accumulate in a wider type; repeated local rounding errors can change later decisions in ways that maximum weight error alone does not predict. Compare the original and converted models on the same held-out tasks, including uncommon inputs, latency distribution and peak memory. A smaller file is evidence about storage, not proof of equal answers or a fourfold speedup."
+        ]
+      },
+      {
+        "heading": "Apply current tooling contracts to a real product decision",
+        "paragraphs": [
+          "Current LiteRT specifications express scale and zero-point reconstruction and operation-specific restrictions; ONNX Runtime documentation describes limited operator support for block-wise four-bit weight quantization. Those details matter when a team exports a model for a laptop, server or phone. The five-value grid and grouped-memory budget here isolate durable arithmetic rather than reproducing either product’s binary format or claiming cross-runtime compatibility.",
+          "For the photo assistant, first choose acceptable task errors and the device budget. Record the source model, conversion settings and the use cases covered by calibration data; validate the converted artifact, then test the complete workflow under realistic load. Preserve a higher-precision fallback where the product requires it and account for its costs. This lesson’s numerical model performs no training, model conversion, inference kernel execution or hardware benchmark. It makes the calculation inspectable before those expensive measurements are interpreted."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "Reduce numerical precision while keeping the error and memory budget visible.",
+      "nodes": [
+        {
+          "label": "Choose format",
+          "detail": "Unsigned q=0…15, scale 0.5, zero point 8"
+        },
+        {
+          "label": "Encode",
+          "detail": "round(x/0.5)+8, then clip to 0…15"
+        },
+        {
+          "label": "Reconstruct",
+          "detail": "x̂=0.5(q−8); report signed error x̂−x"
+        },
+        {
+          "label": "Count storage",
+          "detail": "500,000 packed bytes +46,875 metadata bytes"
+        },
+        {
+          "label": "Validate workflow",
+          "detail": "Task quality, peak memory and speed require separate evidence"
+        }
+      ],
+      "caption": "The five-value trace separates rounding from clipping. The independent million-weight layout includes group metadata and excludes runtime allocations; it is not a measured model or a universal INT4 format.",
+      "alt": "The five-value trace separates rounding from clipping. The independent million-weight layout includes group metadata and excludes runtime allocations; it is not a measured model or a universal INT4 format."
+    },
+    "walkthrough": [
+      {
+        "title": "Set the range",
+        "text": "Four unsigned bits give 16 codes, reconstructing −4 through 3.5 under this scale."
+      },
+      {
+        "title": "Trace all five values",
+        "text": "−5,−1.2,0,1.3,5 reconstruct as −4,−1,0,1.5,3.5."
+      },
+      {
+        "title": "Budget the metadata",
+        "text": "Metadata adds 15,625 × 3 = 46,875 bytes to the 500,000 packed bytes."
+      },
+      {
+        "title": "Test what matters",
+        "text": "Keep task acceptance, storage, peak memory and latency as distinct outcomes."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Four-bit weights mean the entire service uses one quarter of the memory.",
+        "correction": "Only the specified weight representation shrinks that way before metadata; many other allocations remain."
+      },
+      {
+        "claim": "Clipping error is always bounded by half the scale.",
+        "correction": "That rounding bound applies within the representable grid under nearest rounding, not to out-of-range clipping."
+      },
+      {
+        "claim": "The same INT4 label guarantees the same runtime behavior.",
+        "correction": "Ranges, scales, packing, kernels and supported operators also form part of the contract."
+      }
+    ],
+    "industry": {
+      "title": "A deployment format is a contract",
+      "body": "Artifact layout, operator support and runtime kernels must agree."
+    },
+    "ai": {
+      "title": "Smaller AI models still need evaluation",
+      "body": "Storage arithmetic cannot establish downstream answer quality or real hardware performance."
+    },
+    "takeaways": [
+      "State the integer range, scale, zero point and rounding rule.",
+      "Reconstruct the value to see the actual numerical error.",
+      "Count full memory and validate task quality before promising speed."
+    ],
+    "glossary": [
+      {
+        "term": "Scale",
+        "definition": "The distance between neighboring reconstructed values in this affine format."
+      },
+      {
+        "term": "Zero point",
+        "definition": "The integer code corresponding to the real value zero."
+      },
+      {
+        "term": "Clipping",
+        "definition": "Restricting an encoded value to the permitted integer range."
+      },
+      {
+        "term": "Calibration",
+        "definition": "Using representative data to choose quantization parameters or ranges."
+      }
+    ]
+  },
+  "zh": {
+    "title": "模型量化、数值误差与推理内存",
+    "dek": "减少数值精度时，把误差和内存开销一起算清楚。",
+    "scenario": "团队想把照片助手放进内存更小的设备。每个权重少用几位可能有帮助，但模型行为和完整服务的内存不会自动按同一比例缩小。",
+    "sections": [
+      {
+        "heading": "用缩放因子和零点解释一个整数",
+        "paragraphs": [
+          "量化用有限个数值近似原来的数。在仿射量化中，保存的整数 q 通过正的缩放因子 s 和整数零点 z 解释：重建值 x̂=s(q−z)。编码时先除以 s，按约定取整，加上 z，再把结果截到允许的整数范围。零点在范围内时，实数 0 可以被精确表示；缩放因子决定相邻重建值之间的间隔。",
+          "微型模型采用无符号 4 位整数，q 可取 0 到 15，s=0.5，z=8，因此重建网格为−4、−3.5……3.5。这是原创教学格式，不表示所有 INT4 运行时都采用无符号仿射量化或这些参数。实际格式可能用有符号范围、对称零点、逐通道或逐组缩放，支持的运算和打包方式也不同；只有位数，尚不能定义兼容的模型格式。"
+        ]
+      },
+      {
+        "heading": "从取整、截断一直追踪到重建误差",
+        "paragraphs": [
+          "输入 x=[−5,−1.2,0,1.3,5]。除以 0.5、取整并加 8 后，截断前整数为[−2,6,8,11,18]；限制到 0…15，得到[0,6,8,11,15]；重建为[−4,−1,0,1.5,3.5]。把有符号误差定义为重建值减原值，结果是[+1,+0.2,0,+0.2,−1.5]，最大绝对误差 1.5。五个数避开了恰好位于中点的情况，因此不同的中点取整规则不会改变本例。",
+          "这里有两种不同原因：范围内的数被移向邻近网格点；按最近值取整时，单次误差不超过半个间隔。超出范围的数则被截到端点，误差可能大得多。同样位数下，扩大范围会拉大间隔；收紧范围能减少常见数值的取整误差，却可能截掉离群值。代表性校准数据帮助选择取舍，但负载改变后，重要数值仍可能落到范围外。"
+        ]
+      },
+      {
+        "heading": "不只算权重，还要算元数据",
+        "paragraphs": [
+          "假设恰好有 1,000,000 个权重，原来采用 FP16，每个 2 字节，共 2,000,000 字节。若两个 4 位权重确实打包进同一字节，权重数据占 500,000 字节。再假设每 64 个权重一组，每组保存 2 字节 FP16 缩放因子和 1 字节无符号零点。共有 15,625 组，元数据为 15,625×3=46,875 字节，合计 546,875 字节，而不是 500,000 字节。",
+          "这只是布局计算，并非实测进程内存。它没有包含对齐、填充、仍保留高精度的张量、解包或反量化缓冲、激活值、注意力键值状态、运行时工作区、分配器预留和应用其他部分。十进制 MB 与二进制 MiB 也不同。应先说明数了什么，再用实际批量、上下文长度、运行时和硬件测量峰值内存。"
+        ]
+      },
+      {
+        "heading": "存储更小、质量可用和执行更快要分别验证",
+        "paragraphs": [
+          "训练后量化转换已经训练好的模型，常用代表性样本估计激活范围或其他参数；量化感知训练在学习过程中模拟量化影响，让参数有机会适应。只量化权重时，其他张量可能仍为不同精度；完整整数路径还要求内核支持，并正确衔接各运算的缩放。这些是不同工程选择，不能只凭“已量化”判断质量。",
+          "若瓶颈是内存传输，更少字节可能有利；转换开销或缺少优化内核也可能抵消收益。计算可能在更宽类型中累加，多层局部误差还会改变后续决策，不能只看权重最大误差就预测任务结果。应在同一批未参与调参的任务上比较原模型和转换模型，覆盖少见输入、延迟分布及峰值内存。文件变小是存储证据，不是答案等价或速度提升四倍的证明。"
+        ]
+      },
+      {
+        "heading": "把当前工具约定落到产品决策",
+        "paragraphs": [
+          "当前 LiteRT 规范说明缩放和零点重建及运算限制；ONNX Runtime 文档介绍有限运算支持下的逐块 4 位权重量化。模型要迁移到手机、笔记本或服务器，这些细节都会影响可运行性。本课的五值网格和分组预算用于看清底层算术，没有复刻任一产品的二进制格式，也不承诺跨运行时兼容。",
+          "照片助手应先约定可接受的任务错误和设备预算，记录源模型、转换设置与校准样本所覆盖的使用场景；验证转换产物后，再在真实负载下检查整个流程。产品如需高精度回退，也须计入其成本。本课数值模型未执行训练、模型转换、推理内核或硬件跑分，而是把测量前必须理解的计算过程展开。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "pipeline",
+      "title": "减少数值精度时，把误差和内存开销一起算清楚。",
+      "nodes": [
+        {
+          "label": "约定格式",
+          "detail": "q=0…15，缩放 0.5，零点 8"
+        },
+        {
+          "label": "编码",
+          "detail": "round(x/0.5)+8，再限制范围"
+        },
+        {
+          "label": "重建",
+          "detail": "x̂=0.5(q−8)，误差=x̂−x"
+        },
+        {
+          "label": "算存储",
+          "detail": "500,000 字节权重+46,875 字节元数据"
+        },
+        {
+          "label": "验证应用",
+          "detail": "任务质量、峰值内存与速度分别取证"
+        }
+      ],
+      "caption": "五值轨迹区分取整与范围截断；独立的百万权重布局计入分组元数据，但不包含运行时分配。它不是实测模型，也不是通用 INT4 格式。",
+      "alt": "五值轨迹区分取整与范围截断；独立的百万权重布局计入分组元数据，但不包含运行时分配。它不是实测模型，也不是通用 INT4 格式。"
+    },
+    "walkthrough": [
+      {
+        "title": "先定范围",
+        "text": "无符号 4 位有 16 个编码，本例重建−4 到 3.5。"
+      },
+      {
+        "title": "追踪五个数",
+        "text": "−5、−1.2、0、1.3、5 重建为−4、−1、0、1.5、3.5。"
+      },
+      {
+        "title": "加入元数据",
+        "text": "15,625 组×3 字节，比打包权重多 46,875 字节。"
+      },
+      {
+        "title": "按用途验证",
+        "text": "任务验收、文件存储、峰值内存和延迟分别报告。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "4 位权重意味着完整服务内存只有原来的四分之一。",
+        "correction": "比例只针对指定权重表示，尚未计元数据；其他分配仍存在。"
+      },
+      {
+        "claim": "截断误差总不超过半个缩放间隔。",
+        "correction": "这个最近取整界限适用于范围内网格，不约束超出范围的截断误差。"
+      },
+      {
+        "claim": "都叫 INT4，运行时行为就相同。",
+        "correction": "数值范围、缩放、打包、内核和支持运算也属于格式约定。"
+      }
+    ],
+    "industry": {
+      "title": "部署格式需要共同约定",
+      "body": "产物布局、支持运算和运行时内核必须匹配。"
+    },
+    "ai": {
+      "title": "AI 模型变小后仍需评估",
+      "body": "存储算式不能证明答案质量，也不能证明真实硬件性能。"
+    },
+    "takeaways": [
+      "说明整数范围、缩放、零点和取整规则。",
+      "重建数值，才能看清实际误差。",
+      "算完整内存，并验证任务质量后再判断速度。"
+    ],
+    "glossary": [
+      {
+        "term": "缩放因子",
+        "definition": "此仿射格式中相邻重建值之间的间隔。"
+      },
+      {
+        "term": "零点",
+        "definition": "与实数 0 对应的整数编码。"
+      },
+      {
+        "term": "范围截断",
+        "definition": "把编码限制在允许的整数范围内。"
+      },
+      {
+        "term": "校准",
+        "definition": "用代表性数据选择量化参数或范围。"
+      }
+    ]
+  },
+  "revised_at": "2026-12-08",
+  "review_due_at": "2027-06-08"
+}
