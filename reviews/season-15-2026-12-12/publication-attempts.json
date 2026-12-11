@@ -1,0 +1,49 @@
+{
+  "recorded_on": "2026-12-12",
+  "content_commit": "4c2ad2d0033a5ddedf3738b33051d480715c8ea4",
+  "course_ci": {
+    "run": 48824956738,
+    "conclusion": "success"
+  },
+  "pages_attempts": [
+    {
+      "run": 48824953120,
+      "attempt": 1,
+      "outcome": "Build succeeded; deployment timed out while syncing_files after10minutes."
+    },
+    {
+      "run": 48824953120,
+      "attempt": 2,
+      "outcome": "Same-version deployment immediately reported cancelled."
+    },
+    {
+      "run": 48831966136,
+      "outcome": "Fresh build succeeded; deployment again timed out while syncing_files."
+    }
+  ],
+  "payload": {
+    "uncompressed_selected_poster_bytes": 755626193,
+    "docs_size_kib": 747500
+  },
+  "recovery": {
+    "action": "Reset Pages build type to workflow and restore original legacy source; publish this audit record to trigger a new deployment version.",
+    "settings_verification": {
+      "before": {
+        "build_type": "legacy",
+        "source": {
+          "branch": "main",
+          "path": "/docs"
+        }
+      },
+      "after": {
+        "build_type": "legacy",
+        "source": {
+          "branch": "main",
+          "path": "/docs"
+        }
+      },
+      "domain_and_https_preserved": true
+    }
+  },
+  "boundaries": "Course sources, all selected PNGs and built HTML are unchanged by this recovery record. Deployment success must still be verified."
+}
