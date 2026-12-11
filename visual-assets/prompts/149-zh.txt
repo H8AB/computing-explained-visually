@@ -1,0 +1,12 @@
+Use case: scientific-educational. Create a final 1024×1536 portrait computer-science infographic, rich in meaningful original diagrams integrated with readable concise text. Style: warm ivory, navy direct topic titles, orange emphasis and teal states, editorial teaching illustrations, spacious gutters and safe margins. No clipping, no exercises, no decorative prose article. Every numeric example must remain exact. Contemporary AI application is part of the visual mechanism, not a detached news card. Use only requested language except formulas, IDs and standard product/license names. No invented benchmark numbers or new example data.
+主标题：3D图形：投影、栅格化与深度
+副标题：同一图像轮廓，可能来自不同深度。
+1. 相机模型：位于原点，朝+z看，x向右、y向上，焦距1。公式u=x/z、v=y/z。示意相机射线、z=2的近处小三角形、z=4尺寸加倍的远三角形，投到同一轮廓。注明“关系示意，非比例图”；这是声明的教学约定，不是WebGL默认坐标。
+2. 精确坐标表，列为近处(x,y,z)／远处(x,y,z)／共同投影(u,v)：
+(-1,-1,2)／(-2,-2,4)／(-0.5,-0.5)
+(1,-1,2)／(2,-2,4)／(0.5,-0.5)
+(0,1,2)／(0,2,4)／(0,0.5)
+3. 栅格采样。3×3视口，屏幕原点在左上。screen_x=1.5(u+1)，screen_y=1.5(1−v)。屏幕顶点(0.75,2.25)、(2.25,2.25)、(1.5,0.75)。画一致的三角形，标出中心采样(1.5,1.5)，重心权重(0.25,0.25,0.5)，和为1、均为正→位于内部；本点不涉及共边归属。
+4. 同一采样点深度比较：近处2、远处4→保留近处2。教学缓冲直接保存相机z，较小值通过；先近后远、先远后近，结果都近。真实接口一般采用投影深度及可配置比较，透明表面还需其他处理。投影、覆盖、可见性与着色是不同阶段。
+5. AI图形流程：场景与资产→相机和几何→覆盖与深度→图像帧→比较参考视图与实际捕获。当前AI辅助图形工具可以检查捕获；生成画面看似合理，不证明几何和遮挡正确。
+页脚：明确+z相机，不透明、恒定深度三角形。仅计算一个采样点，不是完整栅格器、神经渲染器、游戏基准或现实测量。

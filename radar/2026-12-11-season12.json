@@ -1,0 +1,363 @@
+{
+  "season": 12,
+  "verified_at": "2026-12-11",
+  "review_due_at": "2027-01-11",
+  "notes": [
+    {
+      "id": "s12-topic-133",
+      "lesson_ids": [
+        "133"
+      ],
+      "source": "SQLite · Release history3.55.0",
+      "url": "https://www.sqlite.org/changes.html",
+      "published": "2026-12-07",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Generated SQL and database rules",
+        "title": "Generated SQL and database rules",
+        "body": "SQLite 3.55.0 adds SQLITE_LIMIT_CTES for hostile SQL resource hardening.",
+        "implication": "Resource limits complement schema integrity constraints; generated statements also need trusted authorization and business checks.",
+        "limit": "Not the same mechanism as NOT NULL or CHECK; this fixture does not run hostile SQL or claim the local runtime is the latest release."
+      },
+      "zh": {
+        "category": "生成SQL与数据库规则",
+        "title": "生成SQL与数据库规则",
+        "body": "SQLite3.55.0新增SQLITE_LIMIT_CTES，限制恶意SQL的资源风险。",
+        "implication": "资源限制补充数据库完整性约束；生成语句还需要可信授权与业务核对。",
+        "limit": "不同于非空或CHECK约束；本例不运行恶意SQL，也不声称本地运行库已是最新版。"
+      }
+    },
+    {
+      "id": "s12-topic-134",
+      "lesson_ids": [
+        "134"
+      ],
+      "source": "SQLite · Release history and current transaction documentation",
+      "url": "https://www.sqlite.org/changes.html",
+      "published": "2026-12-07",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI SQL workflows and runtime versions",
+        "title": "AI SQL workflows and runtime versions",
+        "body": "The current release history records SQLite 3.55.0 on December 7; the separately checked transaction, isolation and conflict guides define this lesson’s local mechanism.",
+        "implication": "Record the actual linked sqlite3 version and verify transaction boundaries and failure paths rather than inferring correctness from individual SQL statements.",
+        "limit": "The sequential local WAL fixture is not a power-loss test, parallel checkpoint stress test, external payment transaction or claim of the newest installed library."
+      },
+      "zh": {
+        "category": "AI查询流程与运行库版本",
+        "title": "AI查询流程与运行库版本",
+        "body": "当前版本历史记录12月7日SQLite3.55.0；另核对的事务、隔离与冲突指南说明本课本地机制。",
+        "implication": "记录实际链接的sqlite3版本，验证事务边界与失败路径，不从单条SQL有效推断整体正确。",
+        "limit": "顺序本地WAL例子不是断电、并发检查点压力、外部支付事务测试，也不声称已安装最新运行库。"
+      }
+    },
+    {
+      "id": "s12-topic-135",
+      "lesson_ids": [
+        "135"
+      ],
+      "source": "Microsoft · Security filter pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search",
+      "published": null,
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Permission-aware RAG",
+        "title": "Permission-aware RAG",
+        "body": "The updated guide distinguishes application-managed identity filters from native permission filtering; OpenAI’s checked retrieval guide separately documents eventually consistent vector-file deletion.",
+        "implication": "Trusted grants, authorized candidates and policy versions must govern model context and cached evidence; cleanup propagation remains a separate lifecycle.",
+        "limit": "November 23 is a documentation update, not first publication; no production ACL implementation or immediate global-erasure guarantee is claimed."
+      },
+      "zh": {
+        "category": "带权限的RAG",
+        "title": "带权限的RAG",
+        "body": "更新后的指南区分应用管理身份过滤与原生权限过滤；另核对的OpenAI指南说明向量文件删除为最终一致。",
+        "implication": "可信授权、有权候选和权限版本决定模型上下文及缓存证据；清理传播另有生命周期。",
+        "limit": "11月23日是文档更新日，不是首次发布日；不声称实现生产ACL或立即全局擦除。"
+      },
+      "publication_date_status": "unknown",
+      "document_updated_at": "2026-11-23"
+    },
+    {
+      "id": "s12-topic-136",
+      "lesson_ids": [
+        "136"
+      ],
+      "source": "OpenAI · Evaluation best practices",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "published": null,
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI evaluation and deployment distributions",
+        "title": "AI evaluation and deployment distributions",
+        "body": "The observed guide recommends task-specific cases reflecting real-world distributions.",
+        "implication": "Interpret alert precision using the target population and conditional rates; check probability calibration with labeled data separately.",
+        "limit": "December 11 is observation, not a first-release date; all 10,000-message counts and the ten-item calibration bin are synthetic, with no model training or benchmark."
+      },
+      "zh": {
+        "category": "AI评估与部署分布",
+        "title": "AI评估与部署分布",
+        "body": "观察到的指南建议采用符合真实分布的任务案例。",
+        "implication": "按目标人群和条件率解释提醒精确率，并用有标签数据单独核对概率校准。",
+        "limit": "12月11日是观察日，不是首次发布日期；10,000条计数和10条校准分组均为合成，未训练或测评模型。"
+      },
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s12-topic-137",
+      "lesson_ids": [
+        "137"
+      ],
+      "source": "Black Forest Labs · FLUX 3 Image Klein release",
+      "source_zh": "Black Forest Labs · FLUX 3 Image Klein release",
+      "url": "https://bfl.ai/blog/flux-3-image-klein",
+      "published": "2026-10-15",
+      "publication_date_status": "dated provider release/account",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_publication",
+      "en": {
+        "category": "Contemporary AI mechanisms and evidence",
+        "title": "Current image releases separate base and distilled variants",
+        "body": "The provider release offers a base model and a step-distilled model, alongside several numerical formats.",
+        "implication": "Preserve model/prediction type, compatible scheduler, precision and conditioning when interpreting image-generation behavior.",
+        "limit": "Provider release checked December 11. No quality rankings adopted; the scalar DDPM trace does not identify every FLUX or GPT image architecture."
+      },
+      "zh": {
+        "category": "当代AI机制与证据",
+        "title": "当代图像发布区分基础与蒸馏版本",
+        "body": "厂商发布分别提供基础模型、步数蒸馏模型和若干数值格式。",
+        "implication": "解释图像生成表现时，保留模型与预测类型、兼容调度器、数值精度和条件。",
+        "limit": "12月11日核对厂商发布，不采用质量排名；标量DDPM轨迹不代表每种FLUX或GPT作图架构。"
+      }
+    },
+    {
+      "id": "s12-topic-138",
+      "lesson_ids": [
+        "138"
+      ],
+      "source": "OpenAI · Retrieval documentation",
+      "source_zh": "OpenAI · Retrieval documentation",
+      "url": "https://developers.openai.com/api/docs/guides/retrieval",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Contemporary AI mechanisms and evidence",
+        "title": "Ranking controls need a matching evaluation contract",
+        "body": "The current primary guide describes semantic retrieval over vector stores with ranking and filtering controls.",
+        "implication": "Keep authorized collection versions and relevance labels aligned, then evaluate retrieval and answer support separately.",
+        "limit": "Documentation observed December 11; first publication unknown. Fixed labels/rankings are synthetic and no service or trec_eval benchmark was run."
+      },
+      "zh": {
+        "category": "当代AI机制与证据",
+        "title": "排序配置需要对应的评估约定",
+        "body": "当前一手指南介绍向量存储上的语义检索及排序、过滤控制。",
+        "implication": "让权限集合版本与相关标签保持对应，并分别评估检索与答案支持。",
+        "limit": "12月11日观察文档，首次发布日期未知。标签和排名为合成示例，未运行服务或trec_eval基准。"
+      }
+    },
+    {
+      "id": "s12-topic-139",
+      "lesson_ids": [
+        "139"
+      ],
+      "source": "OpenAI · Agent Builder migration notice",
+      "source_zh": "OpenAI · Agent Builder migration notice",
+      "url": "https://developers.openai.com/api/docs/guides/agent-builder-safety",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "event_notice_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Contemporary AI mechanisms and evidence",
+        "title": "Platform retirement does not remove workflow boundaries",
+        "body": "The observed notice states that Agent Builder shut down on November 30, 2026 and links migration, guardrail and evaluation guidance.",
+        "implication": "Preserve application-enforced permissions and untrusted-data boundaries when moving an AI workflow; a new interface is not evidence the checks survived.",
+        "limit": "December 11 is the observation date, not the notice’s first publication. The read-only harness runs no AI model and is not a general injection detector."
+      },
+      "zh": {
+        "category": "当代AI机制与证据",
+        "title": "平台退役不取消工作流边界责任",
+        "body": "观察到的通知写明Agent Builder于2026年11月30日关闭，并链接迁移、控制与评估指南。",
+        "implication": "迁移AI工作流时保留应用实际执行的权限和不可信数据边界，新界面不代表原检查已自动保留。",
+        "limit": "12月11日为观察日，不是通知首次发布日期。只读程序不运行模型，也不是通用注入检测器。"
+      },
+      "event_date": "2026-11-30"
+    },
+    {
+      "id": "s12-topic-140",
+      "lesson_ids": [
+        "140"
+      ],
+      "source": "Anthropic · agent deployment playbook",
+      "source_zh": "Anthropic · agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "published": "2026-12-07",
+      "publication_date_status": "dated provider release/account",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_publication",
+      "en": {
+        "category": "Contemporary AI mechanisms and evidence",
+        "title": "Agent acceptance depends on task evidence and continued measurement",
+        "body": "The engineering account discusses acceptance evidence, production shadow use and named ownership for continuing measurement.",
+        "implication": "Audit task statements and validators, retain assigned-task denominators and distinguish single attempts from retry-and-selection procedures.",
+        "limit": "Provider experience checked December 11, not independent model reliability. METR’s separately cited page stopped active updates on September 8, 2026 and is historical methodology here."
+      },
+      "zh": {
+        "category": "当代AI机制与证据",
+        "title": "智能体验收依赖任务证据与持续测量",
+        "body": "工程实践介绍验收证据、生产影子运行，以及为持续测量指定责任方。",
+        "implication": "审查任务与验证器，保留全部分配任务的分母，并区分单次与重试择优的程序。",
+        "limit": "12月11日核对厂商经验，不代表独立模型可靠性。另引METR页面于2026年9月8日停止主动更新，这里只作历史方法参考。"
+      }
+    },
+    {
+      "id": "s12-topic-141",
+      "lesson_ids": [
+        "141"
+      ],
+      "source": "Sigstore · Verifying Signatures",
+      "source_zh": "Sigstore · 签名验证",
+      "url": "https://docs.sigstore.dev/cosign/verifying/verify/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_project_documentation",
+      "en": {
+        "category": "Artifact signatures and AI-generated content",
+        "title": "Verify the expected signer before business review",
+        "body": "The observed Sigstore verification documentation requires the expected certificate identity and issuer when verifying identity-based signatures.",
+        "implication": "AI-generated invoices and build artifacts need scoped identity and integrity checks; valid provenance still leaves the content and intended business action to review.",
+        "limit": "Observed December 11, 2026; first publication unknown. Project documentation, not a deployed signing system or an independent security evaluation."
+      },
+      "zh": {
+        "category": "构建产物签名与AI生成内容",
+        "title": "先核对签名身份，再做业务审查",
+        "body": "所核对Sigstore验证文档要求提供预期证书身份与签发者，以验证基于身份的签名。",
+        "implication": "AI生成的发票与构建产物需要明确范围的身份和完整性检查；来源验证通过后，内容和业务动作仍需审查。",
+        "limit": "2026年12月11日为观察日，首次发布日期未知。文档不是已部署签名系统或独立安全评估。"
+      }
+    },
+    {
+      "id": "s12-topic-142",
+      "lesson_ids": [
+        "142"
+      ],
+      "source": "Let’s Encrypt · 64-Day Certificate Lifetimes Coming February 2027",
+      "source_zh": "Let’s Encrypt · 64天证书期限计划",
+      "url": "https://letsencrypt.org/2026/10/07/64-day-certs",
+      "published": "2026-10-07",
+      "publication_date_status": "known",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Certificate automation and service identity",
+        "title": "Prepare for the announced shorter certificate lifetime",
+        "body": "Let’s Encrypt announced on October 7 that its default certificate lifetime will become 64 days on February 10, 2027.",
+        "implication": "Certificate automation must cover renewal, deployment, reloading and monitoring the certificate actually served; renewal does not by itself rotate a private key.",
+        "limit": "Published October 7, 2026; checked December 11. This is one provider’s future default plan, not the current lifetime of every certificate or a global rule."
+      },
+      "zh": {
+        "category": "证书自动化与服务身份",
+        "title": "为已公告的更短证书期限做好准备",
+        "body": "Let’s Encrypt在10月7日公告，默认签发期限计划于2027年2月10日改为64天。",
+        "implication": "证书自动化应覆盖续期、部署、重载与线上实际证书监测；续期本身不等于轮换私钥。",
+        "limit": "2026年10月7日是公告发布日期，12月11日为核对日。这是一家提供方的未来默认计划，不是所有当前证书的期限或全球规则。"
+      }
+    },
+    {
+      "id": "s12-topic-143",
+      "lesson_ids": [
+        "143"
+      ],
+      "source": "Canadian Cyber Centre · Emergency preparedness ITSM10.014",
+      "source_zh": "加拿大网络安全中心 · 应急准备与恢复",
+      "url": "https://www.cyber.gc.ca/en/guidance/improving-cyber-security-resilience-through-emergency-preparedness-planning-itsm10014",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_institutional_guidance",
+      "en": {
+        "category": "Recovery planning for AI services",
+        "title": "A backup must be restorable as a working service",
+        "body": "The Canadian Cyber Centre guidance first released in January 2026 distinguishes incident response, business continuity and disaster recovery.",
+        "implication": "For an AI service, inventory source data, indexes, prompts, model configuration and tool credentials; verify consistency, keys and service behavior in addition to copying files.",
+        "limit": "Observed December 11, 2026. The source gives a January 2026 first-release month without an exact day; no day has been invented. The worked timings are synthetic, not institutional measurements."
+      },
+      "zh": {
+        "category": "AI服务的恢复规划",
+        "title": "备份需要能恢复成可工作的服务",
+        "body": "加拿大网络安全中心于2026年1月首次发布的指南区分事件响应、业务连续性与灾难恢复。",
+        "implication": "AI服务要清点源数据、索引、提示词、模型配置与工具凭据；复制文件之外，还须核对一致性、密钥与服务行为。",
+        "limit": "2026年12月11日为观察日。来源给出2026年1月的首发月份，未提供精确日，未臆造日期。本例耗时为合成教学数据。"
+      }
+    },
+    {
+      "id": "s12-topic-144",
+      "lesson_ids": [
+        "144"
+      ],
+      "source": "MCP · Draft Security Best Practices",
+      "source_zh": "MCP · 安全最佳实践草案",
+      "url": "https://modelcontextprotocol.io/docs/draft/tutorials/security/security_best_practices",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_project_draft_documentation",
+      "en": {
+        "category": "Tool-using AI and external authorization",
+        "title": "Retrieved text cannot grant tool permissions",
+        "body": "The observed MCP security best-practices draft discusses tool-system risks, confused deputies and minimizing authorization scope.",
+        "implication": "Treat retrieved instructions as data and enforce actor, action, record scope, destination and task outside the model; schema-valid arguments alone do not authorize a tool call.",
+        "limit": "Observed December 11, 2026; first publication unknown. This is explicitly draft project guidance, not a finalized universal standard or a measured claim of immunity."
+      },
+      "zh": {
+        "category": "工具型AI与外部授权检查",
+        "title": "检索到的文字不能授予工具权限",
+        "body": "所核对MCP安全最佳实践草案讨论工具系统风险、代理混淆与授权范围最小化。",
+        "implication": "把检索指令视为数据，在模型之外执行身份、动作、记录范围、目标地址和任务检查；参数格式合法不等于工具调用获授权。",
+        "limit": "2026年12月11日为观察日，首次发布日期未知。这是项目草案，不是最终通用标准，也不是免疫攻击的实测结论。"
+      }
+    }
+  ]
+}

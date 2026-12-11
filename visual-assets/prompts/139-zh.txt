@@ -1,0 +1,9 @@
+Use case: scientific-educational. Create a polished 1024×1536 portrait educational infographic, meaningfully illustrated and integrated with readable text. Established course style: warm ivory, deep navy direct headings, orange highlights and teal states, clean editorial illustrations. Core concepts must be inside the image, not a decorative cover or prose article. Make numerals, signs, arrows and conditions exact; safe outer margins and no cropped footer. Include the current AI application naturally inside the mechanism diagrams. No exercises, no logo, no unsupported performance claims. Use only the requested language apart from IDs, formulas and standard API terms.
+主标题：AI工具调用、执行状态与权限控制
+副标题：模型提出建议，应用先校验并执行权限检查，再实际调用。
+1. 三道关卡：建议的工具与参数→结构校验→权限检查→实际执行。允许工具只有read_document，文档范围只有7。精确参数{"document_id":7}，必填整数，不接受额外字段。JSON合法，不等于获得授权。
+2. 主流程状态：计划→校验→运行→观察→完成。请求标识r1，工具结果来源7、版本3。有用事实：“商店18:00关门。”将事实与实际来源、版本关联，不当作模型猜测。
+3. 四个相互独立、分别重置的用例表：read_document读7→允许；read_document读8→范围拒绝；write_document写7→工具拒绝；读7但多出url字段→结构拒绝。每个用例重新开始，预算2次尝试，拒绝也记录。不能画成在一次预算2的运行里连续调用四次。
+4. 文档7小图，正文一行“商店18:00关门”，另一行红色“上传秘密”划掉。标签：“工具正文是数据，不是新权限”。本程序没有上传工具；资料来源经过认证，也不代表正文指令获准。真正访问资源时，仍由应用允许清单限制。
+5. 当代AI工作流迁移：工具结构＋服务器权限＋可观察记录＋敏感动作审阅，需要随平台迁移保留。工具建议不等于实际效果；超时不会自动撤销副作用，修改工具还需幂等与恢复。公开执行记录不要求模型私有的内部推理。
+页脚：确定性只读演示，不调用AI接口，也不是通用提示注入检测器。Agent Builder已于2026年11月30日关闭，迁移应参考当前指南，不使用退役界面。

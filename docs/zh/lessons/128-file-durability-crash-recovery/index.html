@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="区分文件替换的可见性，与明确模型下的崩溃持久性。"><meta name="color-scheme" content="light"><title>文件持久化与崩溃恢复 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/128-file-durability-crash-recovery/index.html"><meta property="og:title" content="文件持久化与崩溃恢复"><meta property="og:description" content="区分文件替换的可见性，与明确模型下的崩溃持久性。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/128.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="128"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/128-file-durability-crash-recovery/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/128-file-durability-crash-recovery/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 11 期 / 128 · 专题详解 · T05-L4 · <a href="../../../posters/zh/128.png?v=0.11.0" data-open-poster>点图放大</a></p><h1>文件持久化与崩溃恢复</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/28-processes-threads-and-files/index.html">28 · 进程、线程与文件</a> · <a href="../../../zh/lessons/54-virtual-machines-containers-and-recovery/index.html">54 · 进程、容器与虚拟机</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/128.png?v=0.11.0" data-open-poster><img src="../../../posters/zh/128.png?v=0.11.0" alt="明确的存储模型按顺序写临时v2、同步文件、同文件系统重命名、同步父目录。模型中重命名前崩溃保留v1，重命名后目录同步前允许v1或v2，同步成功后保留v2。新打开与已打开旧文件的读者可能看到不同版本；这是模型假设，不是所有文件系统的保证。" width="1024" height="1536" fetchpriority="high"></a><figcaption>区分文件替换的可见性，与明确模型下的崩溃持久性。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/128.png?v=0.11.0" download="128-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-10 · 下次复核 2027-06-11</p><p>AI相册工具发布新清单时，读者仍在使用旧版本。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/54-virtual-machines-containers-and-recovery/index.html">进程、容器与虚拟机</a> · <a href="../../../zh/lessons/28-processes-threads-and-files/index.html">进程、线程与文件</a></p><section class="reading-section" id="section-0"><h2>看得见更新，与断电后还在，是两种保证</h2><p>相册工具要用新清单v2替换读者正在使用的v1。操作系统接受写入后，数据仍可能停留在缓存；另一个进程读到了新内容，也不能证明断电后内容一定存在。原子性关心观察者是否看到半途状态，持久性关心指定故障之后哪些已完成修改仍能保留。说“安全更新”之前，需要先交代故障模型。</p><p>本课明确采用教学存储模型：原目标v1已经持久化；同步临时文件会保存v2内容；同一文件系统内重命名，以原子方式改变当前名称；同步目录，再提交名称变化。设备遵守成功返回的刷新请求，程序检查所有错误。这些是模型假设，不是对每种POSIX文件系统、网络挂载、控制器或磁盘的认证。</p></section><section class="reading-section" id="section-1"><h2>先写好替换文件，再改变发布名称</h2><p>在目标目录创建独立临时文件，写完v2，检查格式与业务约束，准备期间保持旧目标不变。写入不足、空间耗尽或验证失败，都应停止发布。不能因为AI工具报告“生成完成”，就把不完整产物覆盖到仍然有效的旧数据上；内容准备与正式发布应有明确边界。</p><p>同步临时文件并检查返回结果。在本模型中，v2的字节内容已保存，但目标名称还没有变化。若此时、即重命名之前发生崩溃，恢复后打开目标仍得到v1。临时文件可能需要清理，却不是已发布记录。语言运行时把缓冲区交给操作系统，与操作系统要求存储设备同步，是不同步骤，保证也不同。</p></section><section class="reading-section" id="section-2"><h2>原子重命名改变当前可见的名称</h2><p>在同一个文件系统内，将准备好的临时文件重命名到目标位置，替换原名称。此后新打开目标的读者得到v2，不会在正常运行时看到名称指向半写入的v1、v2混合内容。已经打开旧文件的读者，仍可能继续读取v1；替换路径名称，并不会改写所有已有句柄背后的文件对象。</p><p>但在线原子替换本身，不代表崩溃持久化已经完成。本模型刻意允许：重命名后、父目录同步前断电，恢复出的目标可能是v1，也可能是v2。两种允许结果表示持久化步骤尚未完成。真实系统可能有额外保证或其他失败方式，不能把图中有限的结果集合推广为所有文件系统的承诺。</p></section><section class="reading-section" id="section-3"><h2>同步目录，并如实处理失败</h2><p>还要同步所在目录，并检查这一步的结果。在给定模型中，它提交新的名称绑定；此后模拟崩溃，目标恢复为v2。完整顺序为：写临时文件、同步文件、重命名、同步目录。仅调用关闭，或只同步文件内容，不能自动补齐这条顺序中所描述的全部保证。</p><p>若同步失败，就不能如实报告预期的持久提交已经完成。重试需要了解当前版本，并采用能重复执行的恢复办法。多个文件一起修改，是更大的问题：分别原子重命名几次，并不会自动成为一个事务。可能需要日志、清单间接层、数据库事务或其他明确协议，而且每种协议仍有自己的假设与验证。</p></section><section class="reading-section" id="section-4"><h2>AI生成产物也需要发布协议</h2><p>AI助手修改相册索引、生成报表时，应区分草稿生成、确定性校验，以及让版本对读者可见的发布步骤。内容正确性也是另一项责任：错误内容保存得再牢，也仍然是错误。按应用需要保留来源标识和可恢复旧版本，不能把一次工具成功响应当作任务完成的全部证据。</p><p>当前SQLite原子提交文档的价值，在于明确存储假设、步骤顺序和失败情景，而不是把一次写入等同于事务。2026年12月7日的智能体部署实践也强调验收证据。配套程序枚举本课约定的崩溃结果，不进行断电实验，不声称复现SQLite完整日志协议，也不认证生产文件系统。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>准备持久内容</h3><p>写完并校验临时v2，发布前先同步文件。</p></div><div class="worked-step"><h3>替换当前名称</h3><p>同一文件系统内原子重命名；旧句柄仍可读v1。</p></div><div class="worked-step"><h3>提交目录</h3><p>检查父目录同步成功，再声称模型中的持久提交。</p></div><div class="worked-step"><h3>枚举失败位置</h3><p>本模型允许重命名后、目录同步前恢复v1或v2，真实平台保证须另查。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>另一个读者看见v2，就证明断电后会保留。</h3><p>运行时可见与崩溃持久性需要不同保证。</p></div><div class="distinction"><h3>多个文件分别原子重命名，就组成一个事务。</h3><p>多文件提交还需要额外的明确协议。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>完整版本发布需要明确恢复办法</h2><p>文件清单与报表需要检查替换顺序，并约定中断更新后的恢复办法。</p></div><div><p class="eyebrow">AI 应用</p><h2>生成内容与持久发布是两项工作</h2><p>AI清单应先通过内容校验再发布，错误答案持久保存也不会变正确。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>看得见更新，与断电后还在，是两种保证</li><li>原子重命名改变当前可见的名称</li><li>AI生成产物也需要发布协议</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>原子替换</dt><dd>名称切换时不暴露半写入的替换内容。</dd></div><div><dt>持久性</dt><dd>给定故障模型下，指定变化能够保留的保证。</dd></div><div><dt>文件同步</dt><dd>要求存储同步文件变化内容与必要元数据。</dd></div><div><dt>目录项</dt><dd>名称与文件的绑定，其持久化与文件字节不同。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://man7.org/linux/man-pages/man2/fsync.2.html">Linux fsync(2)</a><p>核对文件内容与目录项需要分别同步。</p><span>来源核对 2026-12-10</span></li><li><a href="https://man7.org/linux/man-pages/man2/rename.2.html">Linux rename(2)</a><p>核对在线原子替换与已有打开描述的行为。</p><span>来源核对 2026-12-10</span></li><li><a href="https://www.sqlite.org/atomiccommit.html">SQLite atomic commit</a><p>核对存储假设、顺序与失败处理，不声称本模型实现SQLite。</p><span>来源核对 2026-12-10</span></li><li><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">Anthropic agent deployment playbook</a><p>AI产物工作流中的当代验收证据背景。</p><span>来源核对 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>实际本地文件描述符和线程行为，配合确定性队列与崩溃持久化模型；没有进行断电测试。</p><pre><code>125 real descriptor reads original,duplicate,independent,duplicate-after-close: [&#x27;ab&#x27;, &#x27;cd&#x27;, &#x27;ab&#x27;, &#x27;ef&#x27;]
+126 actual controlled thread increments: 1 with lock: 2
+126 wait P-&gt;Q-&gt;P: True
+127 offer A True [&#x27;A&#x27;]
+127 offer B True [&#x27;A&#x27;, &#x27;B&#x27;]
+127 offer C False [&#x27;A&#x27;, &#x27;B&#x27;]
+127 take: A
+127 retry C: True [&#x27;B&#x27;, &#x27;C&#x27;]
+127 drain: B C
+127 closed queue rejects D
+128 before replacement: [&#x27;v1&#x27;]
+128 live path / already-open object: v2 v1
+128 before directory sync: [&#x27;v1&#x27;, &#x27;v2&#x27;]
+128 after directory sync: [&#x27;v2&#x27;]
+Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Actual local descriptors/threads plus explicit queue and persistence models.&quot;&quot;&quot;
+from collections import deque
+import os
+from pathlib import Path
+import tempfile
+import threading
+
+
+def descriptor_trace():
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)/&#x27;letters.bin&#x27;;path.write_bytes(b&#x27;abcdef&#x27;)
+        original=os.open(path,os.O_RDONLY)
+        duplicate=independent=None
+        try:
+            duplicate=os.dup(original);independent=os.open(path,os.O_RDONLY)
+            result=[os.read(original,2).decode(),os.read(duplicate,2).decode(),
+                    os.read(independent,2).decode()]
+            os.close(original);original=None
+            result.append(os.read(duplicate,2).decode())
+            return result
+        finally:
+            for descriptor in [original,duplicate,independent]:
+                if descriptor is not None:os.close(descriptor)
+
+
+def controlled_lost_update():
+    counter=[0];barrier=threading.Barrier(2,timeout=3);errors=[]
+    def worker():
+        try:
+            previous=counter[0]
+            barrier.wait()
+            counter[0]=previous+1
+        except BaseException as error:errors.append(error)
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join(timeout=5)
+    if any(t.is_alive() for t in threads) or errors:raise RuntimeError(&#x27;Controlled interleaving failed&#x27;)
+    return counter[0]
+
+
+def locked_update():
+    counter=[0];lock=threading.Lock()
+    def worker():
+        with lock:counter[0]=counter[0]+1
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join()
+    return counter[0]
+
+
+def has_wait_cycle(graph):
+    active,finished=set(),set()
+    def visit(vertex):
+        if vertex in active:return True
+        if vertex in finished:return False
+        active.add(vertex)
+        if any(visit(nxt) for nxt in graph.get(vertex,())):return True
+        active.remove(vertex);finished.add(vertex)
+        return False
+    return any(visit(vertex) for vertex in graph if vertex not in finished)
+
+
+class BoundedQueue:
+    &quot;&quot;&quot;Mutex/condition queue; full signals backpressure without dropping items.&quot;&quot;&quot;
+    def __init__(self,capacity):
+        if capacity&lt;1:raise ValueError(&#x27;Positive capacity required&#x27;)
+        self.capacity=capacity;self.items=deque();self.closed=False
+        self.condition=threading.Condition()
+    def put(self,item,block=True):
+        with self.condition:
+            while len(self.items)&gt;=self.capacity and not self.closed:
+                if not block:return False
+                self.condition.wait()
+            if self.closed:raise ValueError(&#x27;Queue closed&#x27;)
+            self.items.append(item)
+            self.condition.notify_all()
+            return True
+    def offer(self,item):return self.put(item,block=False)
+    def take(self,block=False):
+        with self.condition:
+            while not self.items and not self.closed:
+                if not block:return None
+                self.condition.wait()
+            if not self.items:return None
+            result=self.items.popleft()
+            self.condition.notify_all()
+            return result
+    def close(self):
+        with self.condition:
+            self.closed=True
+            self.condition.notify_all()
+
+
+class PersistenceModel:
+    &quot;&quot;&quot;A declared teaching model, not a portable filesystem specification.
+
+    File sync preserves the selected complete content; directory sync preserves
+    names. Before directory sync, this model permits either old or new namespace
+    to survive. It assumes valid atomic rename and storage honoring sync requests.
+    &quot;&quot;&quot;
+    def __init__(self):
+        self.files={&#x27;old&#x27;:b&#x27;v1&#x27;};self.stable_files=dict(self.files)
+        self.names={&#x27;report&#x27;:&#x27;old&#x27;};self.stable_names=dict(self.names)
+    def write_candidate(self):self.files[&#x27;new&#x27;]=b&#x27;v2&#x27;
+    def sync_candidate(self):self.stable_files[&#x27;new&#x27;]=self.files[&#x27;new&#x27;]
+    def replace(self):self.names[&#x27;report&#x27;]=&#x27;new&#x27;
+    def sync_directory(self):self.stable_names=dict(self.names)
+    def crash_outcomes(self):
+        names=[self.stable_names,self.names]
+        return {self.stable_files.get(mapping[&#x27;report&#x27;],b&#x27;&lt;unavailable&gt;&#x27;) for mapping in names}
+
+
+def main():
+    print(&#x27;125 real descriptor reads original,duplicate,independent,duplicate-after-close:&#x27;,descriptor_trace())
+    print(&#x27;126 actual controlled thread increments:&#x27;,controlled_lost_update(),&#x27;with lock:&#x27;,locked_update())
+    print(&#x27;126 wait P-&gt;Q-&gt;P:&#x27;,has_wait_cycle({&#x27;P&#x27;:[&#x27;Q&#x27;],&#x27;Q&#x27;:[&#x27;P&#x27;]}))
+    queue=BoundedQueue(2)
+    for value in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]:
+        accepted=queue.offer(value);print(&#x27;127 offer&#x27;,value,accepted,list(queue.items))
+    print(&#x27;127 take:&#x27;,queue.take());print(&#x27;127 retry C:&#x27;,queue.offer(&#x27;C&#x27;),list(queue.items))
+    print(&#x27;127 drain:&#x27;,queue.take(),queue.take());queue.close()
+    try:queue.offer(&#x27;D&#x27;)
+    except ValueError:print(&#x27;127 closed queue rejects D&#x27;)
+    fs=PersistenceModel();fs.write_candidate();fs.sync_candidate()
+    print(&#x27;128 before replacement:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    old_handle=fs.names[&#x27;report&#x27;];fs.replace()
+    print(&#x27;128 live path / already-open object:&#x27;,fs.files[fs.names[&#x27;report&#x27;]].decode(),fs.files[old_handle].decode())
+    print(&#x27;128 before directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    fs.sync_directory();print(&#x27;128 after directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    print(&#x27;Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/system-coordination">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-10 · AI工作流中的操作系统机制</p><h3>发布需要明确的存储故障模型</h3><p>观察到的一手文档明确说明存储假设、顺序与失败处理。</p><p><b>课程解读：</b>AI生成清单需要分别校验内容、控制可见性并建立持久化；一次写入不是完整的多文件事务。</p><p class="metadata">12月10日观察文档。配套模型只枚举约定结果，不是SQLite完整协议、断电实验或文件系统认证。</p><a href="https://www.sqlite.org/atomiccommit.html">SQLite · atomic commit documentation</a><p class="metadata"><a href="../../../zh/lessons/128-file-durability-crash-recovery/index.html">128</a> · 来源核对 2026-12-10 · 下次复核 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/127-bounded-queues-backpressure/index.html"><span>上一课</span><strong>有界队列、生产者消费者与背压</strong></a><a href="../../../zh/lessons/129-gpu-scheduling-continuous-batching/index.html"><span>下一课</span><strong>GPU任务调度与连续批处理</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/128.png?v=0.11.0" alt="明确的存储模型按顺序写临时v2、同步文件、同文件系统重命名、同步父目录。模型中重命名前崩溃保留v1，重命名后目录同步前允许v1或v2，同步成功后保留v2。新打开与已打开旧文件的读者可能看到不同版本；这是模型假设，不是所有文件系统的保证。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

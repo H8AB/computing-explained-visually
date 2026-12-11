@@ -1,0 +1,294 @@
+{
+  "id": "135",
+  "unit_id": "T07-L5",
+  "slug": "rag-permissions-deletion",
+  "track": "T07",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T07-L5",
+    "T10-L2"
+  ],
+  "prerequisites": [
+    "35",
+    "46"
+  ],
+  "original_title_zh": "AI 为什么需要持续治理的数据",
+  "original_title_en": "Why AI needs continuously governed data",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-135"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "RAG permissions, versions and deletion propagation",
+    "dek": "Decide who may see which version before selecting evidence.",
+    "scenario": "A knowledge assistant finds a highly similar document from the wrong tenant.",
+    "sections": [
+      {
+        "heading": "Retrieval relevance does not grant access",
+        "paragraphs": [
+          "A knowledge assistant should retrieve evidence the requesting person is allowed to use, not merely the text with the largest similarity score. Tenant identity, group membership and grants must come from trusted application state. A document containing the words “role=support” cannot grant itself permission, and a model-generated filter is not an authoritative access decision.",
+          "Our request belongs to tenant A with role support, policy epoch 7 and index version 2. Three indexed records have fixed scores: A2 belongs to A, is active and current version 2, score 0.80; B5 belongs to tenant B, score 0.99; A1 belongs to A but is inactive old version 1, score 0.98. These are synthetic scores, not computed embeddings."
+        ]
+      },
+      {
+        "heading": "Filter the authorized candidate set before ranking",
+        "paragraphs": [
+          "Apply all selected conditions: matching tenant, trusted role grant, active record and current approved version. Only A2 survives. Ranking this authorized set with k=1 returns A2 even though two excluded records have larger scores. The result is less globally similar but is the permitted current evidence under the stated policy.",
+          "By contrast, take global top 1 first: B5 wins, then a later access filter removes it and leaves no result. That ordering loses the valid A2 candidate. Worse, sending B5 to the model before filtering the final answer already exposes unauthorized content. Removing the citation or hiding a paragraph afterward cannot undo data the model or another service received."
+        ]
+      },
+      {
+        "heading": "Deletion changes authority before every copy is cleaned up",
+        "paragraphs": [
+          "Now the authoritative source marks A2 inactive and advances the policy epoch to 8. In this ordered teaching model, the next authoritative gate rejects A2 even if the vector index still contains its stale record. The permitted result becomes empty, so the assistant must report that no accessible evidence is available rather than answer from the removed passage.",
+          "Current OpenAI retrieval documentation explicitly describes vector-store file deletion as eventually consistent. Separate cleanup must propagate to indexed chunks, result caches, generated-answer caches and relevant retention systems. Immediate exclusion at an authoritative gate is different from immediate erasure everywhere. A previously displayed answer cannot be made unseen by deleting its source later."
+        ]
+      },
+      {
+        "heading": "Version cached work and define the authorization boundary",
+        "paragraphs": [
+          "A cache key should include the authorized scope, query, policy epoch and relevant data/index versions. A cached A2 result from epoch 7 is not reusable after the authoritative epoch becomes 8. Recheck authorization before providing model context and at the selected response boundary; those checks cover different opportunities for an update to intervene.",
+          "A check still has a time-of-check/time-of-use boundary. Strict revocation guarantees require an explicit synchronization or consistency contract, not just more informal rechecks. This fixture orders changes between checks and does not simulate a concurrent revocation. In production, stale indexes, cache invalidation and policy availability each need a declared behavior when the authoritative decision cannot be obtained."
+        ]
+      },
+      {
+        "heading": "Current AI search separates filters from trusted grants",
+        "paragraphs": [
+          "Microsoft’s security-filter guide, updated November 23,2026, distinguishes application-managed identity filters from native permission filtering. The checked guide explains that a principal field is only a string unless the application authenticates the requester, obtains trusted grants, applies every filter and prevents bypass. That distinction directly informs the metadata paths in this diagram.",
+          "The offline reproduction filters fixed records and compares candidate ordering and policy versions. It does not call an embedding service or model, implement a production identity provider, prove a vendor’s complete ACL enforcement or erase backups. A useful RAG design traces both which text was relevant and why that requester could receive that version at the chosen boundary."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "RAG permissions, versions and deletion propagation",
+      "nodes": [
+        {
+          "label": "Trusted request",
+          "detail": "tenant A, role support, policy 7, index 2"
+        },
+        {
+          "label": "Candidate filter",
+          "detail": "A2 allowed; B5 wrong tenant; A1 inactive"
+        },
+        {
+          "label": "Rank allowed set",
+          "detail": "k=1 returns A2, not higher-score B5"
+        },
+        {
+          "label": "Delete and recheck",
+          "detail": "epoch 8 excludes A2; old epoch 7 cache rejected"
+        }
+      ],
+      "caption": "Fixed metadata/scores, no model API; authoritative changes ordered between checks, not a concurrent revocation proof.",
+      "alt": "A trusted tenant A/support request filters A2, active current version 2 with score 0.80; B5, tenant B with score 0.99; and A1, inactive old version 1 with score 0.98. Filter before top 1 returns A2; global top 1 then filter returns empty. Authoritative A2 deletion at policy epoch 8 rejects its stale cache while index cleanup can lag."
+    },
+    "walkthrough": [
+      {
+        "title": "Define authority",
+        "text": "Tenant and grants come from trusted application state, not document text."
+      },
+      {
+        "title": "Filter then rank",
+        "text": "Only active, current, authorized A2 remains and wins top 1."
+      },
+      {
+        "title": "Compare unsafe order",
+        "text": "Global top 1 selects B5; later filtering loses accessible A2, and post-model filtering cannot undo exposure."
+      },
+      {
+        "title": "Propagate deletion",
+        "text": "Mark A2 inactive/epoch 8, refuse old cache and clean index/caches separately."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Relevant text is authorized evidence.",
+        "correction": "Similarity says nothing about a requester’s access grant."
+      },
+      {
+        "claim": "Deleting an indexed source instantly erases every copy.",
+        "correction": "Index cleanup, cached answers, retention and earlier disclosures have distinct lifecycles."
+      }
+    ],
+    "industry": {
+      "title": "Permission-aware search",
+      "body": "Trusted grants and correct candidate ordering protect both access and useful retrieval."
+    },
+    "ai": {
+      "title": "Current retrieval docs",
+      "body": "Observed guides distinguish permission filters, attribute filtering and eventually consistent vector-file deletion."
+    },
+    "takeaways": [
+      "Filter using trusted authorization before ranking.",
+      "Track active document and policy versions.",
+      "Define the check/use boundary and deletion propagation."
+    ],
+    "glossary": [
+      {
+        "term": "RAG",
+        "definition": "Retrieval-augmented generation supplies selected evidence to a model."
+      },
+      {
+        "term": "ACL",
+        "definition": "Access-control list describing who has permitted access."
+      },
+      {
+        "term": "Tombstone",
+        "definition": "A deletion marker that can block use while physical cleanup continues."
+      }
+    ]
+  },
+  "zh": {
+    "title": "RAG权限过滤、版本与删除传播",
+    "dek": "先确定谁能读哪个版本，再选择回答证据。",
+    "scenario": "知识助手找到很相似的文档，却属于另一个租户。",
+    "sections": [
+      {
+        "heading": "检索相关，不等于有权读取",
+        "paragraphs": [
+          "知识助手应检索请求者获准使用的证据，而不只是相似度最高的文本。租户身份、用户组和授权必须来自可信应用状态。文档写着“role=support”，不能让自己获得权限；模型生成了一条过滤条件，也不等于已经作出具有权威依据的访问决定。相关性和授权是不同的问题。",
+          "固定请求属于租户A，角色support，权限版本7、索引版本2。索引中三条记录采用合成分数：A2属于A，处于有效状态且为当前版本2，得分0.80；B5属于租户B，得分0.99；A1属于A但已失效，是旧版本1，得分0.98。示例没有计算向量，也没有使用真实客户资料。"
+        ]
+      },
+      {
+        "heading": "先确定有权候选，再进行排序",
+        "paragraphs": [
+          "同时应用选定条件：租户匹配、可信角色授权、记录有效，以及经过批准的当前版本。只有A2留下；对这个候选集取k=1，得到A2。尽管两个被排除记录分数更高，A2才是当前权限约定下允许使用的证据；不能把降低全局相似度看成安全过滤失效。",
+          "反过来，先从全部记录取第一名，会选到B5，再做权限过滤便只剩空结果，同时丢失本来有权读取的A2。更严重的是，如果先把B5交给模型，最后才过滤答案，未经授权的内容已经传给模型或其他服务。之后删除引用、隐藏段落，都不能撤销已经发生的数据暴露。"
+        ]
+      },
+      {
+        "heading": "删除先改变使用资格，清理所有副本需要传播",
+        "paragraphs": [
+          "现在权威来源把A2标为无效，并将权限版本提升为8。本教学模型按明确顺序执行，下一次权威检查立即拒绝A2，即使向量索引还保留旧记录。允许使用的结果变为空，助手应说明没有可访问证据，不能继续根据已删除段落编写回答。",
+          "当前OpenAI检索文档明确说明，向量存储文件的删除具有最终一致性。后续还要分别清理索引片段、检索缓存、生成答案缓存，以及相关保留系统。权威检查立即阻止使用，不等于所有位置立即彻底擦除；已经展示给用户的回答，也不能通过后来删除来源让对方“没有看过”。"
+        ]
+      },
+      {
+        "heading": "缓存带上版本，明确授权生效边界",
+        "paragraphs": [
+          "缓存键应包含有权范围、查询、权限版本，以及相关数据和索引版本。权限已经从7变为8，旧的A2缓存结果就不能直接复用。在把内容交给模型之前，以及选定的响应发布边界，再核对授权；两次检查分别对应更新可能介入的不同阶段。",
+          "检查仍有“检查时刻与使用时刻不同”的边界。严格撤权保证需要明确的同步或一致性约定，不能靠随意增加几次检查来代替。本例把变化安排在检查之间，没有模拟并发撤权；真实系统还须规定索引过期、缓存失效或暂时无法取得权威权限决定时，应如何处理请求。"
+        ]
+      },
+      {
+        "heading": "当前AI搜索区分过滤条件与可信授权",
+        "paragraphs": [
+          "Microsoft于2026年11月23日更新的安全过滤指南，区分应用管理的身份过滤与原生权限过滤。核对的文档说明，身份字段本身只是字符串；应用必须认证请求者、取得可信授权、每次应用过滤并防止绕过。这直接对应本图中权限来源和候选过滤两条路径，而不是让文档内容自行决定权限。",
+          "本地复算只过滤固定记录，比较候选顺序和权限版本；不调用嵌入服务或模型，不实现生产身份系统，也不能证明某厂商完整权限功能或备份删除。一个清楚的RAG设计应同时追踪：哪些文本相关，以及为什么这位请求者在选定边界有权获得这个版本。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "RAG权限过滤、版本与删除传播",
+      "nodes": [
+        {
+          "label": "可信请求",
+          "detail": "租户A、support角色、权限7、索引2"
+        },
+        {
+          "label": "过滤候选",
+          "detail": "A2允许；B5租户不符；A1已失效"
+        },
+        {
+          "label": "排序有权集合",
+          "detail": "取第一名得到A2，不取高分B5"
+        },
+        {
+          "label": "删除与再检查",
+          "detail": "权限8排除A2，拒绝旧权限7缓存"
+        }
+      ],
+      "caption": "只复算固定元数据和分数，不调用模型；权威变化安排在检查之间，不证明并发撤权。",
+      "alt": "租户A的support请求面对A2有效当前版本2得分0.80、B5其他租户0.99、A1失效旧版本0.98。先过滤再排序得A2；全局先取第一再过滤为空。A2权威删除并提升权限8后，即使索引清理滞后，也拒绝旧A2缓存。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确权威来源",
+        "text": "租户与授权来自可信应用状态，不来自文档正文。"
+      },
+      {
+        "title": "先过滤再排序",
+        "text": "仅有效、当前且有权的A2保留，并成为第一名。"
+      },
+      {
+        "title": "对比错误顺序",
+        "text": "全局第一名B5被移除后丢失A2；模型读过再过滤不能撤销暴露。"
+      },
+      {
+        "title": "传播删除",
+        "text": "将A2标为无效、权限升至8，拒绝旧缓存，分别清理索引和缓存。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "相关文本就是有权使用的证据。",
+        "correction": "相似度无法证明请求者拥有访问授权。"
+      },
+      {
+        "claim": "删除来源会瞬间擦除所有副本。",
+        "correction": "索引、缓存、保留系统和历史暴露有不同生命周期。"
+      }
+    ],
+    "industry": {
+      "title": "带权限的检索",
+      "body": "可信授权与正确候选顺序，同时保护访问边界与检索效果。"
+    },
+    "ai": {
+      "title": "当前检索文档",
+      "body": "已核对指南区分权限过滤、属性过滤和向量文件删除的最终一致性。"
+    },
+    "takeaways": [
+      "用可信授权先过滤，再排序。",
+      "跟踪文档有效状态和权限版本。",
+      "明确检查使用边界及删除传播。"
+    ],
+    "glossary": [
+      {
+        "term": "RAG",
+        "definition": "检索增强生成，把选定证据交给模型生成回答。"
+      },
+      {
+        "term": "ACL",
+        "definition": "访问控制列表，描述谁被允许访问。"
+      },
+      {
+        "term": "删除标记",
+        "definition": "先阻止继续使用，再进行物理清理的状态记录。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ms-filter",
+      "title": "Microsoft security filter pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search",
+      "supports": "November 23,2026 document update distinguishes application-managed filters from trusted/native access control.",
+      "supports_zh": "2026年11月23日文档更新区分应用过滤与可信、原生访问控制。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "openai-retrieval",
+      "title": "OpenAI retrieval guide",
+      "url": "https://developers.openai.com/api/docs/guides/retrieval",
+      "supports": "Attribute filters apply before semantic search; vector-file removal eventually consistent.",
+      "supports_zh": "属性条件可在语义搜索前过滤；向量文件删除为最终一致。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "openai-file-search",
+      "title": "OpenAI file search",
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "supports": "Hosted keyword/semantic retrieval scope; the offline fixture does not invoke this service.",
+      "supports_zh": "托管关键词、语义检索范围；离线例子未调用服务。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE finished original illustrated teaching poster, portrait exactly1024x1536 pixels. Cream paper, navy typography, small orange/teal accents, crisp ample margins, elegant editorial diagramming. Text and explanatory illustrations are integrated; substantial mechanisms, not a decorative cover or wall of prose. Large direct topic title at top,4 readable panels with meaningful arrows. Fit all content comfortably inside edges. No logos, watermark, source URL, exercises or invented price units. Render text verbatim, correct arithmetic and clear causal links. All assumptions and limits visible. 标题：变量、引用与数据修改
+副标题：浅复制不会复制嵌套列表。
+第1区“修改前”：代码a=[[10],[20]]；b=a；c=a.copy()；d=deepcopy(a)。对象关系图：a和b两个箭头指向同一个外层列表O1；c指向新的外层列表O2；O1和O2都指向同一组内层列表[10]和[20]；d单独指向独立的嵌套列表[[10],[20]]。蓝色对象框、橙色引用箭头，不能把共享内层画成独立对象。
+第2区“修改内层对象”：a[0].append(11)。结果卡：a、b、c：[[10,11],[20]]；d：[[10],[20]]。说明“内层对象仍共享，只有d保持独立。”
+第3区“改变变量指向”：b=[99]。结果b：[99]；a、c：[[10,11],[20]]。画出b离开原外层、指向新[99]的箭头，a保持原指向。
+第4区“AI代码审查”：用共享配置图表现“先核对修改能到达哪些对象。” “沙箱限制执行范围，不会修复共享状态错误。”
+页脚：“采用Python列表；d在修改前深复制。数字均为商品编号。复制外层≠深复制。”

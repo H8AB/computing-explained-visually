@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="计算一轮延迟，并在记录打断后丢弃迟到音频。"><meta name="color-scheme" content="light"><title>实时语音AI：轮次、打断与延迟 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/151-realtime-voice-turn-taking/index.html"><meta property="og:title" content="实时语音AI：轮次、打断与延迟"><meta property="og:description" content="计算一轮延迟，并在记录打断后丢弃迟到音频。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/151.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="151"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/151-realtime-voice-turn-taking/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/151-realtime-voice-turn-taking/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 13 期 / 151 · 专题详解 · T11-L5 · <a href="../../../posters/zh/151.png?v=0.13.0" data-open-poster>点图放大</a></p><h1>实时语音AI：轮次、打断与延迟</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/65-realtime-ai-and-global-deployment/index.html">65 · 实时AI与全球服务部署</a> · <a href="../../../zh/lessons/69-generative-voice-spatial-interfaces/index.html">69 · 生成式、语音与空间交互</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/151.png?v=0.13.0" data-open-poster><img src="../../../posters/zh/151.png?v=0.13.0" alt="合成时间线在1000毫秒说完、1300毫秒结束检测、1600毫秒首次播放，总延迟600毫秒。2200毫秒开始打断，2250检测，2260停止，实际已播660毫秒。2300毫秒迟到的R1音频被丢弃，历史按音频项A1的相对已播时长处理。" width="1024" height="1536" fetchpriority="high"></a><figcaption>计算一轮延迟，并在记录打断后丢弃迟到音频。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/151.png?v=0.13.0" download="151-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>语音相册助手在用户修改请求时，需要停止过时回复。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/69-generative-voice-spatial-interfaces/index.html">生成式、语音与空间交互</a> · <a href="../../../zh/lessons/65-realtime-ai-and-global-deployment/index.html">实时AI与全球服务部署</a></p><section class="reading-section" id="section-0"><h2>语音活动、理解与轮次控制，需要分开</h2><p>语音助手需要采集声音、判断何时可以结束一轮、生成回复，再实际播放。基于静音的语音活动检测器识别说话与停顿，不能证明转写正确，也不保证已经理解完整意图。结束等待短，可能显得响应快，却容易打断句中停顿；等待长，可以保留说话轮次，但会拖慢回复。</p><p>其他结束判断还可使用语义线索，按住说话则是另一种交互约定。评估时应说明采用哪一种。当前厂商VAD指南区分静音模式与语义模式，不是为所有对话规定一个静音阈值。本课故意采用固定的静音判断，让时间分解能在没有麦克风、语音模型或真实网络的情况下核对。</p></section><section class="reading-section" id="section-1"><h2>沿明确的串行路径计算延迟</h2><p>用户在1000毫秒说完；等待300毫秒静音后，检测器在1300毫秒宣布这一轮结束。教学串行路径再花网络100毫秒、模型150毫秒、音频准备50毫秒，第一段声音在1600毫秒播放。从说完到首次播放为1600−1000=600毫秒，其中结束等待300，后续处理300。所有数值都是说明测量边界的假设。</p><p>真实流式阶段可能重叠，系统负载、音频缓冲和网络波动也会改变路径。不能把不相关阶段的平均耗时相加，就声称测出了端到端延迟。第一个字节到达，与第一声真正播放、完整任务结束，也不是同一个指标。生产测量应说明时钟起点、播放边界与分布，不能只给一个没有条件的快慢数字。</p></section><section class="reading-section" id="section-2"><h2>停止生成，与停止播放，是不同动作</h2><p>响应R1从1600毫秒开始播放。用户在2200毫秒再次说话，2250毫秒被检测到，应用在2260毫秒停止播放。模型中真正播出的音频时长为2260−1600=660毫秒。仅停止生成，清不掉客户端已经排队的声音；应停止播放、清空相关音频队列，并取消过时生成或观察其取消结果。</p><p>2300毫秒又到来一个R1音频块，控制器因为该响应不再活动而丢弃，不能只因收到新块就重新播放。身份检查应放在音频消费位置，而不只是取消按钮旁边。本模型假设记录的停止之后没有额外设备缓冲延迟；真实实现应按音频系统测量实际可听边界，不能把合成时间当作硬件保证。</p></section><section class="reading-section" id="section-3"><h2>对话历史应对应真正听过的输出</h2><p>将响应R1映射到音频项A1，并保存实际播放时长。客户端管理播放时，历史截断使用的是相对该音频项开始的660毫秒，不是整段时间轴上的停止时刻2260毫秒。没有听到的输出，不应继续留在历史里假装用户已经听过。删除未播放音频或相关转写，也不等于提供听到部分逐词精确对齐的文字稿。</p><p>观察到的Realtime对话指南区分由服务器管理声音的WebRTC、SIP，以及客户端管理的WebSocket播放；不同传输，责任与控制消息不同，不能把同一代码片段套到所有平台。语音打断也不会撤销已经执行完的外部动作；如果说话触发重要操作，权限、执行状态与恢复仍须另有约定。</p></section><section class="reading-section" id="section-4"><h2>当代语音进展，不能替整个流程作保证</h2><p>OpenAI在2026年11月19日的更新日志发布GPT-Live-1.1语音改进，以及适用会话的待机行为。这些是当前厂商发布信息，不能证明本例检测恰好等300毫秒、所有传输行为相同，或智能体可靠完成任务。发音、转写质量、轮次延迟与正确执行工具，是不同维度，应分别评估。</p><p>AI相册助手的打断，应允许用户修改请求，同时保留真正听到什么、实际发生什么的准确记录。按产品约定核对停顿、背景人声、取消、迟到音频块和后台失败。配套控制器只使用合成时间戳与响应身份，不录音、不调用模型，也不报告厂商实际性能；它解释的是可核对的状态与因果关系。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>选择结束规则</h3><p>合成检测器在说完后等待300毫秒。</p></div><div class="worked-step"><h3>计算首次播放延迟</h3><p>结束等待300加串行后续处理300，合计600毫秒。</p></div><div class="worked-step"><h3>停止两条过时路径</h3><p>取消或确认生成取消，并停止播放、清空队列。</p></div><div class="worked-step"><h3>保持历史与身份对应</h3><p>记录音频项A1已听660毫秒，丢弃迟到R1音频。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>取消生成就会立刻清空排队声音。</h3><p>客户端管理声音时，需要单独控制播放和队列。</p></div><div class="distinction"><h3>截断位置应该使用时间轴上的停止时刻。</h3><p>按相关传输协议使用音频项已播放时长，本例为660毫秒。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>测量真正可听的边界</h2><p>首字节、首次播放和完整任务完成，是不同延迟指标。</p></div><div><p class="eyebrow">AI 应用</p><h2>语音新功能仍需核对控制流程</h2><p>发音改进不证明取消、转写支持或任务授权执行都已可靠。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>语音活动、理解与轮次控制，需要分开</li><li>停止生成，与停止播放，是不同动作</li><li>当代语音进展，不能替整个流程作保证</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>语音活动检测</dt><dd>按所选方法检测说话活动或轮次边界。</dd></div><div><dt>轮次结束判断</dt><dd>判断何时已有足够输入，可结束当前轮次。</dd></div><div><dt>播放缓冲</dt><dd>等待送到扬声器的排队音频。</dd></div><div><dt>已播放时长</dt><dd>相对音频项起点，已经真正播放的长度。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://developers.openai.com/api/docs/guides/realtime-conversations">OpenAI — Realtime conversations</a><p>观察到按传输区分打断与已播音频截断，不把一个流程推广到所有Live或Realtime传输。</p><span>来源核对 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/realtime-vad">OpenAI — Voice activity detection</a><p>核对静音与语义轮次检测、时间控制及限制。</p><span>来源核对 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/changelog">OpenAI API changelog — November 19, 2026</a><p>GPT-Live-1.1与待机功能发布背景，不采用性能测量结论。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>精确复算投影与采样点、绑定版本的照片撤销和语音打断控制模型；不运行渲染器、音频采集或AI服务。</p><pre><code>149 equal projected outlines: True
+149 normalized vertices: [[-0.5, -0.5], [0.5, -0.5], [0.0, 0.5]]
+149 screen vertices: [[0.75, 2.25], [2.25, 2.25], [1.5, 0.75]]
+149 center barycentric: [0.25, 0.25, 0.5] strictly inside: True
+149 constant camera-z winner: near
+150 stale revision4: False live: ABC revision: 5
+150 confirmed revision5: True trash: ABC revision: 6
+150 undo op9: True live: ABC revision: 7
+151 first audio after speech end ms: 600 = VAD300 + transport100 + model150 + setup50
+151 interruption reaction ms: 60 = detect50 + playback-stop10
+151 controls: {&#x27;cancel_response&#x27;: &#x27;R1&#x27;, &#x27;stop_playback&#x27;: True, &#x27;truncate_item&#x27;: &#x27;A1&#x27;, &#x27;audio_end_ms&#x27;: 660}
+151 late R1 audio at2300 accepted: False
+Scope: fixed geometry, versioned photo state and synthetic timestamps; no GPU renderer, user study, audio capture or model/service measurement
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Exact camera coordinates and fixed photo/voice controller traces, without APIs.&quot;&quot;&quot;
+from fractions import Fraction as F
+
+
+def project(vertices):
+    if any(z &lt;= 0 for x, y, z in vertices):
+        raise ValueError(&#x27;This toy only accepts vertices in front of its +z camera&#x27;)
+    return [(F(x, z), F(y, z)) for x, y, z in vertices]
+
+
+def screen(points):
+    return [(F(3, 2)*(u+1), F(3, 2)*(1-v)) for u, v in points]
+
+
+def barycentric(vertices, point):
+    (x0,y0),(x1,y1),(x2,y2)=vertices; x,y=point
+    denominator=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+    if not denominator:raise ValueError(&#x27;Degenerate triangle&#x27;)
+    a=((y1-y2)*(x-x2)+(x2-x1)*(y-y2))/denominator
+    b=((y2-y0)*(x-x2)+(x0-x2)*(y-y2))/denominator
+    return a,b,1-a-b
+
+
+class Photos:
+    def __init__(self):
+        self.revision=4; self.live=set(&#x27;ABC&#x27;); self.trash=set(); self.operations={}
+
+    def move(self, expected, ids, op):
+        ids=set(ids)
+        if expected!=self.revision or not ids or not ids&lt;=self.live or op in self.operations:return False
+        self.live-=ids; self.trash|=ids; self.revision+=1
+        self.operations[op]=dict(ids=ids,after=self.revision,undone=False)
+        return True
+
+    def undo(self, op):
+        record=self.operations.get(op)
+        if not record or record[&#x27;undone&#x27;] or record[&#x27;after&#x27;]!=self.revision:return False
+        ids=record[&#x27;ids&#x27;]
+        if not ids&lt;=self.trash or ids &amp; self.live:return False
+        self.trash-=ids; self.live|=ids; self.revision+=1; record[&#x27;undone&#x27;]=True
+        return True
+
+
+class Voice:
+    def __init__(self):
+        self.response=&#x27;R1&#x27;;self.item=&#x27;A1&#x27;;self.started=1600;self.stopped=None
+        self.active=True;self.accepted=[]
+
+    def audio(self, response, item, at):
+        if not self.active or response!=self.response or item!=self.item:return False
+        if at&lt;self.started:return False
+        self.accepted.append(at);return True
+
+    def interrupt(self, at=2260):
+        if at&lt;self.started:raise ValueError(&#x27;Stop precedes playback&#x27;)
+        self.active=False;self.stopped=at
+        return dict(cancel_response=self.response,stop_playback=True,
+                    truncate_item=self.item,audio_end_ms=at-self.started)
+
+
+def main():
+    near=[(-1,-1,2),(1,-1,2),(0,1,2)];far=[(-2,-2,4),(2,-2,4),(0,2,4)]
+    uv=project(near);pixels=screen(uv);weights=barycentric(pixels,(F(3,2),F(3,2)))
+    print(&#x27;149 equal projected outlines:&#x27;,uv==project(far))
+    print(&#x27;149 normalized vertices:&#x27;,[[float(x),float(y)] for x,y in uv])
+    print(&#x27;149 screen vertices:&#x27;,[[float(x),float(y)] for x,y in pixels])
+    print(&#x27;149 center barycentric:&#x27;,[float(w) for w in weights],&#x27;strictly inside:&#x27;,all(w&gt;0 for w in weights))
+    print(&#x27;149 constant camera-z winner:&#x27;,min([(&#x27;far&#x27;,4),(&#x27;near&#x27;,2)],key=lambda item:item[1])[0])
+    photos=Photos();photos.revision=5
+    print(&#x27;150 stale revision4:&#x27;,photos.move(4,&#x27;ABC&#x27;,&#x27;op9&#x27;),&#x27;live:&#x27;,&#x27;&#x27;.join(sorted(photos.live)),&#x27;revision:&#x27;,photos.revision)
+    print(&#x27;150 confirmed revision5:&#x27;,photos.move(5,&#x27;ABC&#x27;,&#x27;op9&#x27;),&#x27;trash:&#x27;,&#x27;&#x27;.join(sorted(photos.trash)),&#x27;revision:&#x27;,photos.revision)
+    print(&#x27;150 undo op9:&#x27;,photos.undo(&#x27;op9&#x27;),&#x27;live:&#x27;,&#x27;&#x27;.join(sorted(photos.live)),&#x27;revision:&#x27;,photos.revision)
+    voice=Voice();voice.audio(&#x27;R1&#x27;,&#x27;A1&#x27;,1600);control=voice.interrupt()
+    print(&#x27;151 first audio after speech end ms:&#x27;,1600-1000,&#x27;= VAD300 + transport100 + model150 + setup50&#x27;)
+    print(&#x27;151 interruption reaction ms:&#x27;,2260-2200,&#x27;= detect50 + playback-stop10&#x27;)
+    print(&#x27;151 controls:&#x27;,control)
+    print(&#x27;151 late R1 audio at2300 accepted:&#x27;,voice.audio(&#x27;R1&#x27;,&#x27;A1&#x27;,2300))
+    print(&#x27;Scope: fixed geometry, versioned photo state and synthetic timestamps; no GPU renderer, user study, audio capture or model/service measurement&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/graphics-interaction">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-11-19 · 实时语音AI</p><h3>语音更新仍需要单独管理轮次和取消</h3><p>11月19日更新记录发布GPT-Live-1.1与待机功能，并给出厂商对发音和转写变化的描述。</p><p><b>课程解读：</b>分别检查语音质量、转写、轮次时间与获准工具任务，并按响应身份管理已播历史和迟到片段。</p><p class="metadata">12月11日观察发布条目，未独立复现其效果。600毫秒延迟与660毫秒已播时长来自固定合成时间戳，不是服务实测；不同传输的管理责任也不同。</p><a href="https://developers.openai.com/api/docs/changelog">OpenAI API changelog — November 19, 2026</a><p class="metadata"><a href="../../../zh/lessons/151-realtime-voice-turn-taking/index.html">151</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/150-ai-confirmation-undo-reliance/index.html"><span>上一课</span><strong>AI界面的确认、撤销与过度依赖</strong></a><a href="../../../zh/lessons/152-open-source-licenses-operating-costs/index.html"><span>下一课</span><strong>开源许可、模型开放程度与运营成本</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/151.png?v=0.13.0" alt="合成时间线在1000毫秒说完、1300毫秒结束检测、1600毫秒首次播放，总延迟600毫秒。2200毫秒开始打断，2250检测，2260停止，实际已播660毫秒。2300毫秒迟到的R1音频被丢弃，历史按音频项A1的相对已播时长处理。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

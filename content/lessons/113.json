@@ -1,0 +1,319 @@
+{
+  "id": "113",
+  "unit_id": "T03-L1",
+  "slug": "heaps-priority-queues",
+  "track": "T03",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T03-L1",
+    "T03-L2"
+  ],
+  "prerequisites": [
+    "14",
+    "39"
+  ],
+  "original_title_zh": "数据要放在哪一种容器里",
+  "original_title_en": "Which container should hold the data?",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-113"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Heaps and priority queues",
+    "dek": "Trace a stable job order through a binary min-heap.",
+    "scenario": "An AI photo service must choose the next waiting job while new jobs keep arriving.",
+    "sections": [
+      {
+        "heading": "Order the next task, not the whole collection",
+        "paragraphs": [
+          "A priority queue answers which waiting item should run next. Its ordering rule is part of the application: in this lesson, a smaller integer means higher urgency, and an increasing arrival number breaks ties. The key is the pair (priority, arrival). A heap implements this abstract behavior; it does not decide whether the rule is fair, whether a user is authorized, or whether a running task may be interrupted.",
+          "Consider three independent photo-processing jobs arriving in order: A has priority 4, B has priority 2 and C has priority 2. Their complete keys are (4,0), (2,1), (2,2). Comparing only the priority leaves the order of B and C unspecified. Including arrival makes B precede C without comparing job objects. The waiting set can change between removals, so sorting once at startup does not solve the continuing problem."
+        ]
+      },
+      {
+        "heading": "A complete tree lives inside an array",
+        "paragraphs": [
+          "Use zero-based array positions. The children of index i are 2i+1 and 2i+2 when those positions exist; a non-root parent is floor((i−1)/2). The min-heap invariant requires every parent key to be no greater than its children. Following parent links therefore shows why the root is a minimum. Siblings need not be ordered, and reading the array left to right is not a sorted traversal.",
+          "Starting empty, insert A to obtain [A]. Append B: [A,B], then compare B with parent A and exchange them, producing [B,A]. Append C to obtain [B,A,C]. Because (2,1) is smaller than (2,2), C stays under B. These are array layouts as well as level-order tree drawings; every illustrated edge must connect the same indices."
+        ]
+      },
+      {
+        "heading": "Insertion repairs one upward path",
+        "paragraphs": [
+          "Insert D with key (1,3). Append it at index 3, giving [B,A,C,D]. Its parent is index 1, so exchange D with A: [B,D,C,A]. D now has parent index 0; exchange it with B: [D,B,C,A]. Every other parent-child relation remains valid, because only the new leaf and its ancestors could violate the invariant.",
+          "The tree height grows logarithmically with the number of entries. Finding a parent, comparing keys and exchanging two slots take constant time under this model, so a sift-up uses O(log n) work. An array resize can additionally copy entries; ordinary dynamic-array implementations account for that through amortized bounds. Key-comparison cost and unusually large payload copying should not be silently treated as free."
+        ]
+      },
+      {
+        "heading": "Removal repairs one downward path",
+        "paragraphs": [
+          "Remove root D and return that job. Move the last entry A into the root and shorten the array: [A,B,C]. Compare the children B and C; B has the smaller complete key. Swap A with B to obtain [B,A,C]. The remaining removal order is B, C, A. Choosing a child merely because it is on the left would fail on heaps whose right child is smaller.",
+          "Peek is O(1), insertion and removal are O(log n) under the fixed comparison model, and bottom-up heap construction is O(n). A binary heap is useful when insertions and removals interleave; a sorted array may suit mostly-read workloads better. Changing an entry’s key in place can break the heap. Use a supported update operation or insert a new version and discard obsolete versions when popped."
+        ]
+      },
+      {
+        "heading": "Priority is a scheduling policy with limits",
+        "paragraphs": [
+          "Urgent work can repeatedly arrive ahead of a low-priority photo job, causing starvation. Aging, separate service classes and explicit capacity limits address different parts of this problem. An ordinary heap also provides no locking: concurrent producers and consumers need synchronization or a thread-safe queue. Cancellation needs an identifier and a defined policy for obsolete entries, rather than an unexplained disappearance.",
+          "Current Python documentation includes explicit max-heap operations added in Python 3.14; minimum and maximum conventions must not be mixed. Current Ray Serve configuration separately documents limits on queued and ongoing requests. For an AI image service, key ordering, admission limits, authorization and GPU batching are distinct decisions. The companion trace uses synthetic keys and does not implement Ray scheduling or measure an inference service."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Heaps and priority queues",
+      "nodes": [
+        {
+          "label": "Stable keys",
+          "detail": "A(4,0), B(2,1), C(2,2), D(1,3); smaller pair first"
+        },
+        {
+          "label": "Insert D",
+          "detail": "[B,A,C,D] → [B,D,C,A] → [D,B,C,A]"
+        },
+        {
+          "label": "Remove D",
+          "detail": "[A,B,C] → [B,A,C]"
+        },
+        {
+          "label": "All removals",
+          "detail": "D → B → C → A"
+        }
+      ],
+      "caption": "Trace a stable job order through a binary min-heap.",
+      "alt": "A min-heap stores complete keys (priority,arrival). Its array [D,B,C,A] matches a tree with D above B and C, and A under B. Inserting D swaps it upward past A then B. Removing D replaces it with A and swaps A with smaller child B. Stable removal order is D,B,C,A."
+    },
+    "walkthrough": [
+      {
+        "title": "Define the order",
+        "text": "Smaller priority wins; arrival sequence makes B precede C."
+      },
+      {
+        "title": "Append D",
+        "text": "[B,A,C,D] places D at index 3 under A."
+      },
+      {
+        "title": "Sift up",
+        "text": "Swap D with A, then B, producing [D,B,C,A]."
+      },
+      {
+        "title": "Remove and repair",
+        "text": "Return D, move A to root, swap with B; remaining heap is [B,A,C]."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A heap array is fully sorted.",
+        "correction": "Only parent-child keys are constrained; siblings and arbitrary positions need not be sorted."
+      },
+      {
+        "claim": "Changing a queued priority is just editing a field.",
+        "correction": "An in-place key change can violate heap order; update the structure or insert a version and skip stale entries."
+      }
+    ],
+    "industry": {
+      "title": "Queue order and capacity are separate",
+      "body": "An image-processing service must combine a waiting order with bounded admission, concurrency and a policy for low-priority jobs."
+    },
+    "ai": {
+      "title": "An AI worker needs more than a heap",
+      "body": "Selecting an urgent photo job does not authorize the task, interrupt running inference or choose an efficient GPU batch. Current serving configuration separately exposes capacity limits."
+    },
+    "takeaways": [
+      "Order the next task, not the whole collection",
+      "Insertion repairs one upward path",
+      "Priority is a scheduling policy with limits"
+    ],
+    "glossary": [
+      {
+        "term": "Priority queue",
+        "definition": "An interface for inserting entries and selecting the next entry by a declared ordering key."
+      },
+      {
+        "term": "Min-heap",
+        "definition": "A complete binary tree whose parent keys are no greater than child keys."
+      },
+      {
+        "term": "Arrival tie-break",
+        "definition": "An increasing sequence included in the key to preserve arrival order among equal priorities."
+      },
+      {
+        "term": "Sift",
+        "definition": "Move one entry along a parent-child path to restore heap order."
+      },
+      {
+        "term": "Starvation",
+        "definition": "A waiting task repeatedly loses selection and may never run."
+      }
+    ]
+  },
+  "zh": {
+    "title": "堆与优先队列",
+    "dek": "沿二叉最小堆跟踪任务顺序，并明确优先级的边界。",
+    "scenario": "AI相册服务不断收到新任务，需要决定等待队列中的下一项。",
+    "sections": [
+      {
+        "heading": "决定下一项任务，不必先排好全部数据",
+        "paragraphs": [
+          "优先队列回答的是：等待中的任务，下一项该取哪一个？排序规则由应用规定。本例数字越小越紧急，再用不断递增的到达序号打破平局，完整键为“优先级、到达序号”。堆是实现这种行为的数据结构，它不会替系统决定公平规则、用户权限，也不会自动打断正在执行的任务。",
+          "三项相册处理任务依次到达：A的优先级是4，B和C都是2。完整键分别为(4,0)、(2,1)、(2,2)。只比较优先级，无法约定B、C谁先执行；加入到达序号后，B先于C，也不必比较任务对象本身。等待集合不断变化，所以不能只在启动时排序一次就结束。"
+        ]
+      },
+      {
+        "heading": "用数组表示一棵完全二叉树",
+        "paragraphs": [
+          "数组下标从0开始。位置i的孩子位于2i+1和2i+2，前提是该位置存在；非根节点的父位置是floor((i−1)/2)。最小堆要求每个父节点的键都不大于孩子。沿父链向上比较，便能说明根节点为什么最小。兄弟之间没有排序要求，数组从左到右也不等于从小到大的顺序。",
+          "从空堆开始，插入A得到[A]。追加B得到[A,B]，B小于父节点A，交换后成为[B,A]。再追加C，得到[B,A,C]。因为(2,1)小于(2,2)，C留在B下面。这些序列既是数组的实际布局，也对应树的逐层排列；图里的父子连线必须与同一组下标一致。"
+        ]
+      },
+      {
+        "heading": "插入时，沿一条路径向上修复",
+        "paragraphs": [
+          "插入键为(1,3)的任务D，先追加到下标3，得到[B,A,C,D]。D的父位置是1，与A交换后得到[B,D,C,A]；继续与位置0的B交换，成为[D,B,C,A]。除了新叶子到根的这条路径，其余父子关系没有变化，所以不必重新排序所有元素。",
+          "树高随元素数量按对数增长。在比较键和交换槽位都视为常数成本的模型里，向上调整需要O(log n)的工作。动态数组扩容还可能复制已有槽位，常见实现用摊还分析计入这部分代价。若键比较很昂贵，或者交换要复制大对象，就不能把实际成本直接当成一个固定的小常数。"
+        ]
+      },
+      {
+        "heading": "取出最小值后，沿一条路径向下修复",
+        "paragraphs": [
+          "取出根节点D并返回这项任务，把末尾A移到根，再缩短数组，得到[A,B,C]。先比较两个孩子，B的完整键小于C，因此与B交换，得到[B,A,C]。后续取出顺序是B、C、A。不能永远只选左孩子：如果右孩子更小，随意交换会留下新的父子顺序错误。",
+          "查看堆顶为O(1)，插入和取出为O(log n)，自底向上建堆为O(n)，这些结论都依赖明确的比较成本模型。插入与取出交替发生时，堆很合适；主要读取、很少修改时，也可考虑有序数组。直接修改堆内键会破坏约束，应使用支持更新的实现，或插入新版本并在取出时跳过旧版本。"
+        ]
+      },
+      {
+        "heading": "优先级不等于完整的调度方案",
+        "paragraphs": [
+          "紧急任务持续到来，低优先级的相册任务可能一直等待，称为饥饿。逐渐提升等待任务优先级、划分服务等级、限制接入量，分别处理不同问题。普通堆也不提供并发互斥；多个生产者、消费者同时操作时，需要同步机制或线程安全队列。取消还需要任务标识和旧条目处理约定。",
+          "当前Python文档记录了Python 3.14加入的最大堆接口，使用时应明确最大与最小的方向。当前Ray Serve配置文档还分别限制排队请求和处理中请求。AI图像服务因此需要同时设计排序、接入限制、权限与GPU批处理，不能把它们都交给一个堆。本例只复算合成键值，不实现Ray调度，也不测量推理服务性能。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "堆与优先队列",
+      "nodes": [
+        {
+          "label": "完整键",
+          "detail": "A(4,0)、B(2,1)、C(2,2)、D(1,3)，键小的先取"
+        },
+        {
+          "label": "插入D",
+          "detail": "[B,A,C,D] → [B,D,C,A] → [D,B,C,A]"
+        },
+        {
+          "label": "取出D",
+          "detail": "[A,B,C] → [B,A,C]"
+        },
+        {
+          "label": "全部取出",
+          "detail": "D → B → C → A"
+        }
+      ],
+      "caption": "沿二叉最小堆跟踪任务顺序，并明确优先级的边界。",
+      "alt": "最小堆比较优先级与到达序号。数组[D,B,C,A]对应D为根、B和C为孩子、A在B下面的树。插入D时依次与A、B交换上移；取出D后A移到根，再与较小的孩子B交换。完整取出顺序为D、B、C、A。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定顺序",
+        "text": "优先级数字小的先处理；到达序号使B先于C。"
+      },
+      {
+        "title": "追加D",
+        "text": "[B,A,C,D]中，D位于下标3，父节点是A。"
+      },
+      {
+        "title": "向上修复",
+        "text": "D先与A交换，再与B交换，得到[D,B,C,A]。"
+      },
+      {
+        "title": "取出并修复",
+        "text": "返回D，把A移到根，再与B交换，剩余堆为[B,A,C]。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "堆的数组就是完整排序后的数组。",
+        "correction": "堆只限制父子键的关系，不要求兄弟或任意位置有序。"
+      },
+      {
+        "claim": "修改排队任务的优先级，只改一个字段即可。",
+        "correction": "直接改键可能破坏堆约束，应更新结构，或插入新版本并跳过过时记录。"
+      }
+    ],
+    "industry": {
+      "title": "排序与容量分开设计",
+      "body": "相册处理服务需要同时约定等待顺序、接入上限、并发量，以及低优先级任务的处理办法。"
+    },
+    "ai": {
+      "title": "AI工作进程还需要其他约束",
+      "body": "选中紧急相册任务，不会自动赋予权限、打断正在进行的推理，或选出高效的GPU批次；当前服务配置还会单独暴露容量限制。"
+    },
+    "takeaways": [
+      "决定下一项任务，不必先排好全部数据",
+      "插入时，沿一条路径向上修复",
+      "优先级不等于完整的调度方案"
+    ],
+    "glossary": [
+      {
+        "term": "优先队列",
+        "definition": "支持插入条目，并按明确的排序键选择下一项的接口。"
+      },
+      {
+        "term": "最小堆",
+        "definition": "父节点的键不大于孩子的完全二叉树。"
+      },
+      {
+        "term": "到达序号",
+        "definition": "加入完整键的递增编号，使同优先级任务按到达顺序处理。"
+      },
+      {
+        "term": "上浮与下沉",
+        "definition": "沿父子路径移动一个元素，恢复堆约束。"
+      },
+      {
+        "term": "饥饿",
+        "definition": "某项任务反复失去被选机会，可能一直无法执行。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python heapq reference",
+      "url": "https://docs.python.org/3/library/heapq.html",
+      "supports": "Heap invariant, zero-based representation and supported operations.",
+      "supports_zh": "核对堆约束、从0开始的表示与接口。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "Princeton Algorithms — Priority Queues",
+      "url": "https://algs4.cs.princeton.edu/24pq/",
+      "supports": "Binary-heap mechanism and implementation tradeoffs.",
+      "supports_zh": "核对二叉堆机制和实现取舍。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Ray Serve configuration",
+      "url": "https://docs.ray.io/en/latest/serve/configure-serve-deployment.html",
+      "supports": "Current queue and ongoing-request limits are separate configuration concerns.",
+      "supports_zh": "当前排队与处理中请求限制属于不同配置。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

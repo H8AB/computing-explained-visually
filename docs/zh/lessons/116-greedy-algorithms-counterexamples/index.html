@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="用区间安排说明贪心何时成立，以及目标改变后的反例。"><meta name="color-scheme" content="light"><title>贪心算法：选择规则与失败反例 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/116-greedy-algorithms-counterexamples/index.html"><meta property="og:title" content="贪心算法：选择规则与失败反例"><meta property="og:description" content="用区间安排说明贪心何时成立，以及目标改变后的反例。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/116.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="116"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/116-greedy-algorithms-counterexamples/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/116-greedy-algorithms-counterexamples/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 10 期 / 116 · 专题详解 · T03-L4 · <a href="../../../posters/zh/116.png?v=0.10.0" data-open-poster>点图放大</a></p><h1>贪心算法：选择规则与失败反例</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/37-trusting-a-procedure/index.html">37 · 程序正确性证明</a> · <a href="../../../zh/lessons/52-optimal-good-enough-and-feasible/index.html">52 · 贪心算法与动态规划</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/116.png?v=0.10.0" data-open-poster><img src="../../../posters/zh/116.png?v=0.10.0" alt="四个半开区间为A从0到6、B从1到2、C从2到3、D从3到4。开始最早规则只选A，结束最早规则选B、C、D，使数量达到3。若A值10，其余各值2，相同规则总值6却不如10。面额1、3、4找零6时，最大优先需要3枚，3+3只需2枚。" width="1024" height="1536" fetchpriority="high"></a><figcaption>用区间安排说明贪心何时成立，以及目标改变后的反例。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/116.png?v=0.10.0" download="116-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-10 · 下次复核 2027-06-11</p><p>AI预约助手在选择快速规则前，需要明确优化的究竟是什么。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/52-optimal-good-enough-and-feasible/index.html">贪心算法与动态规划</a> · <a href="../../../zh/lessons/37-trusting-a-procedure/index.html">程序正确性证明</a></p><section class="reading-section" id="section-0"><h2>局部选择，需要整体成立的理由</h2><p>贪心算法在每一步选择当前看起来最合适的可行选项，并通常不撤回先前决定。它简单、快速，但“贪心”两个字不代表一定最优。要先定义目标、允许的选择，以及能否修改早先决定。本例先讨论同一资源上的预约安排，每项预约价值相同，目标是接受尽量多项互不重叠的预约。</p><p>区间采用半开形式[start,finish)，一项在2结束，另一项在2开始，可以兼容。四个教学预约为A=[0,6)、B=[1,2)、C=[2,3)、D=[3,4)。按开始最早选择，会先取A，只能完成1项；按结束最早选择，会取B、C、D，完成3项。同一输入已经足以证明，有些直观的局部规则会失败。</p></section><section class="reading-section" id="section-1"><h2>逐项跟踪选择规则与保持的条件</h2><p>先按结束时间排序，再依次扫描；只有开始时间不早于上一项已选预约的结束时间，才接受当前预约。固定数据的扫描顺序是B、C、D、A。取B，边界变为2；取C，边界变为3；取D，边界变为4；最后A的开始时间0小于4，因此拒绝。每一步都可核对输入、判断与更新。</p><p>整个过程中，已选区间始终互不重叠，接受数量也有明确记录。比较排序需要O(n log n)，之后扫描为O(n)。若预约在线到达、未来尚不可知，就不能直接套用离线最优结论；允许中断、多个资源、预约间路程或准备时间，也都会改变可行条件，需要重新分析。</p></section><section class="reading-section" id="section-2"><h2>交换论证说明这次为什么能最优</h2><p>设g是结束最早的区间，任取一个非空最优安排，令它的第一项为o。因为g的结束时间不晚于o，用g替换o后，后续预约仍然都能安排。因此至少存在一个以g开头的最优解。接受g后，剩下的问题仍是同一种形式，只需考虑开始时间不早于g结束时间的预约。</p><p>不断重复这个替换理由，才能把第一步的安全性推广到整个算法。这比多试几组数据更强：它说明在准确假设下，当前选择为何能与某个最优解共存。但它没有证明所有贪心规则，也没有证明改变目标或限制之后仍成立。反例的价值，就是指出哪条改变让原有理由不再有效。</p></section><section class="reading-section" id="section-3"><h2>目标一变，相同规则就可能失败</h2><p>为同一组区间赋值：B、C、D各值2，A值10。结束最早规则得到B+C+D，总值6；只接受A却能得到10。最大预约数量与最大总价值不是同一个问题。带权区间安排可比较“选当前项”与“不选当前项”两种状态，并利用最近兼容的前驱做动态规划，而不是沿用原规则。</p><p>找零也有简洁反例。面额集合{1,3,4}，目标金额6；每次选不超过剩余金额的最大面额，会得到4+1+1，共3枚，最优解却是3+3，共2枚。熟悉的日常币制不能证明任意面额集合都适用。这里是组合问题的教学模型，不代表真实货币制度，也不是价格建议。</p></section><section class="reading-section" id="section-4"><h2>现实优化应如实标明启发式与保证</h2><p>物流系统可能更愿意快速得到一条可行路线，而不是花很久寻找最优解。OR-Tools文档分别说明初始解策略、局部搜索和停止上限；先选便宜的一条边，并不构成全局最优证明。应分别报告是否可行、目标值、计算预算，以及真正成立的界限，不能在产品总结里把启发式自动改称最优。</p><p>AI算法搜索进一步强调了这个区别。当前AlphaEvolve资料介绍生成并评估候选代码；某个候选通过了评估，仍需相应证明或有限范围穷举，才能支持普遍结论。AI预约助手应先说明究竟优化数量、价值、公平性还是用户约束，再为这个明确目标选择方法，并验证适用条件。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>说明目标</h3><p>单资源上选择尽量多项兼容预约，允许结束与开始端点相接。</p></div><div class="worked-step"><h3>按结束时间选择</h3><p>依次扫描B、C、D、A，接受前三项，拒绝A。</p></div><div class="worked-step"><h3>说明安全选择</h3><p>将最优解的第一项替换为更早结束的项，不阻挡后续预约。</p></div><div class="worked-step"><h3>改变条件再核对</h3><p>赋值10与2，或面额1、3、4，都能揭示不适用的贪心结论。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>只要规则直观，就能解决区间安排。</h3><p>固定输入中开始最早只选1项，结束最早在数量目标下可选3项。</p></div><div class="distinction"><h3>最大数量的证明，也能保证最大价值。</h3><p>A值10，其余各值2时，数量最优的组合总值6，低于只选A。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>快速可行方案也有实际价值</h2><p>路线产品可先用启发式得到初始解，再在时间预算内改进；应分别报告可行性、目标值与真正证明的最优性界限。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI调度需要保持用户目标</h2><p>生成快速规则，不代表它同时优化数量、价值与公平；应按用户明确的目标评估，并提供应用实际需要的保证。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>局部选择，需要整体成立的理由</li><li>交换论证说明这次为什么能最优</li><li>现实优化应如实标明启发式与保证</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>贪心选择</dt><dd>按明确规则直接采用当前局部偏好的可行选项。</dd></div><div><dt>交换论证</dt><dd>将某个最优解的一部分替换而不变差，用以证明选择安全。</dd></div><div><dt>半开区间</dt><dd>包含开始、不包含结束，允许预约首尾相接。</dd></div><div><dt>启发式</dt><dd>实用的搜索或选择方法，不自动具有所声称的普遍最优保证。</dd></div><div><dt>优化目标</dt><dd>在给定约束下，明确要最小化或最大化的量。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.cs.princeton.edu/courses/archive/spring18/cos423/lectures/04GreedyAlgorithmsI-2x2.pdf">Princeton — Greedy Algorithms</a><p>核对最早结束的区间安排与交换论证。</p><span>来源核对 2026-12-10</span></li><li><a href="https://developers.google.com/optimization/routing/routing_options">Google OR-Tools routing options</a><p>核对初始解、局部搜索与有限计算预算的区别。</p><span>来源核对 2026-12-10</span></li><li><a href="https://deepmind.google/blog/alphaevolve-impact/">Google DeepMind — AlphaEvolve impact</a><p>2026年5月7日厂商介绍算法搜索，不据此证明任意贪心规则。</p><span>来源核对 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>实际复算Python对象、CSV文件发布与算法轨迹，采用独立预期；操作计数不是耗时测量。</p><pre><code>109 aliases: {&quot;a&quot;:[[10,11],[20]],&quot;b&quot;:[99],&quot;c&quot;:[[10,11],[20]],&quot;d&quot;:[[10],[20]]}
+110 success: 2000 total_cents=2000
+110 invalid input: total_cents=1900
+110 injected failure: total_cents=1900
+111 pure: [1600, 1600]
+111 mutation: [1600, 1700]
+112 shipping: [0, 5499, 5000]
+112 rejected: -1, True
+113 heap: [&#x27;D&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;A&#x27;]
+114 BFS: [&#x27;S&#x27;, &#x27;B&#x27;, &#x27;T&#x27;]
+114 Dijkstra: (3, [&#x27;S&#x27;, &#x27;A&#x27;, &#x27;C&#x27;, &#x27;T&#x27;])
+115 linear probes: [1, 8, 8, 5] 22
+115 binary probes: [4, 3, 3, 1] 11
+115 synthetic four groups: 88 84
+116 intervals: [&#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;]
+116 coins: [4, 1, 1] optimum count 2
+118 wrong sorting candidate rejected: True
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Reproduce selected fixed inputs from Season10, using no AI or network.&quot;&quot;&quot;
+import json
+from pathlib import Path
+import tempfile
+from models import (priority_order, breadth_first, shortest_path,
+                    greedy_change, minimum_coins, binary_search_count,
+                    linear_search_count, earliest_finish, valid_sort)
+from workflow import aliases, pure_total, mutated_total, shipping, publish_bill
+
+
+def main():
+    print(&#x27;109 aliases:&#x27;, json.dumps(aliases(), separators=(&#x27;,&#x27;, &#x27;:&#x27;)))
+    with tempfile.TemporaryDirectory() as directory:
+        source, target = Path(directory)/&#x27;input.csv&#x27;, Path(directory)/&#x27;report.txt&#x27;
+        target.write_text(&#x27;total_cents=1900\n&#x27;)
+        source.write_text(&#x27;id,amount_cents\nA,1200\nB,800\n&#x27;)
+        print(&#x27;110 success:&#x27;, publish_bill(source, target), target.read_text().strip())
+        target.write_text(&#x27;total_cents=1900\n&#x27;)
+        source.write_text(&#x27;id,amount_cents\nA,1200\nB,eight\n&#x27;)
+        try:
+            publish_bill(source, target)
+        except ValueError:
+            print(&#x27;110 invalid input:&#x27;, target.read_text().strip())
+        source.write_text(&#x27;id,amount_cents\nA,1200\nB,800\n&#x27;)
+        def fail():
+            raise RuntimeError(&#x27;Injected before replacement&#x27;)
+        try:
+            publish_bill(source, target, fail)
+        except RuntimeError:
+            print(&#x27;110 injected failure:&#x27;, target.read_text().strip())
+    shared = [1000, 500]
+    print(&#x27;111 pure:&#x27;, [pure_total((1000, 500), 100) for _ in range(2)])
+    print(&#x27;111 mutation:&#x27;, [mutated_total(shared, 100) for _ in range(2)])
+    print(&#x27;112 shipping:&#x27;, [shipping(x) for x in [0, 4999, 5000]])
+    rejected = []
+    for value in [-1, True]:
+        try:
+            shipping(value)
+        except ValueError:
+            rejected.append(repr(value))
+    print(&#x27;112 rejected:&#x27;, &#x27;, &#x27;.join(rejected))
+    print(&#x27;113 heap:&#x27;, priority_order([(4,&#x27;A&#x27;),(2,&#x27;B&#x27;),(2,&#x27;C&#x27;),(1,&#x27;D&#x27;)]))
+    graph = {&#x27;S&#x27;:[(&#x27;A&#x27;,1),(&#x27;B&#x27;,4)],&#x27;A&#x27;:[(&#x27;C&#x27;,1)],&#x27;B&#x27;:[(&#x27;T&#x27;,1)],
+             &#x27;C&#x27;:[(&#x27;T&#x27;,1)],&#x27;T&#x27;:[]}
+    print(&#x27;114 BFS:&#x27;, breadth_first(graph,&#x27;S&#x27;,&#x27;T&#x27;))
+    print(&#x27;114 Dijkstra:&#x27;, shortest_path(graph,&#x27;S&#x27;,&#x27;T&#x27;))
+    keys, queries = [1,3,5,7,9,11,13,15], [1,15,8,9]
+    linear = [linear_search_count(keys,q) for q in queries]
+    binary = [binary_search_count(keys,q) for q in queries]
+    print(&#x27;115 linear probes:&#x27;, [n for _,n in linear], sum(n for _,n in linear))
+    print(&#x27;115 binary probes:&#x27;, [n for _,n in binary], sum(n for _,n in binary))
+    print(&#x27;115 synthetic four groups:&#x27;, 4*22, 40+4*11)
+    intervals = [(&#x27;A&#x27;,0,6),(&#x27;B&#x27;,1,2),(&#x27;C&#x27;,2,3),(&#x27;D&#x27;,3,4)]
+    print(&#x27;116 intervals:&#x27;, earliest_finish(intervals))
+    print(&#x27;116 coins:&#x27;, greedy_change([1,3,4],6), &#x27;optimum count&#x27;, minimum_coins([1,3,4],6))
+    print(&#x27;118 wrong sorting candidate rejected:&#x27;, not valid_sort([3,2,1],[1,2,3]))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/software-mechanisms">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-05-07 · 当代AI系统中的算法</p><h3>候选通过评估，不等于普遍保证</h3><p>厂商资料介绍在若干应用中生成并评估算法候选。</p><p><b>课程解读：</b>为AI调度生成启发式候选，仍须明确目标、可行条件与相应正确性依据。</p><p class="metadata">12月10日核对；未独立复现厂商案例，也不据此证明任意贪心规则。</p><a href="https://deepmind.google/blog/alphaevolve-impact/">Google DeepMind · AlphaEvolve impact</a><p class="metadata"><a href="../../../zh/lessons/116-greedy-algorithms-counterexamples/index.html">116</a> · 来源核对 2026-12-10 · 下次复核 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/115-algorithm-benchmark-methods/index.html"><span>上一课</span><strong>算法性能测量：输入、计时与比较条件</strong></a><a href="../../../zh/lessons/117-git-commits-merges-conflicts/index.html"><span>下一课</span><strong>Git提交、合并与冲突</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/116.png?v=0.10.0" alt="四个半开区间为A从0到6、B从1到2、C从2到3、D从3到4。开始最早规则只选A，结束最早规则选B、C、D，使数量达到3。若A值10，其余各值2，相同规则总值6却不如10。面额1、3、4找零6时，最大优先需要3枚，3+3只需2枚。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

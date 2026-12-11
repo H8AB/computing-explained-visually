@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0 — 2026-12-11
+
+- Publish seasons 10–13 together: 48 bilingual topic articles (109–156) and 96 new built-in GPT teaching posters.
+- Expand programming/verification, hardware/systems/networks, databases/AI/security, and computing limits/interfaces/industry evidence inside the original 72-unit map. Retain the original 1–3 primary-article limit per unit.
+- Add complete offline examples with explicit fixtures, recorded actual output, meaningful maintainer checks and stated boundaries. No reader exercises or AI API requirement.
+- Keep growing season navigation in a native expandable chooser; verify keyboard, 390px layouts and navigation without JavaScript.
+- Retain current primary-source observations, distinguish publication/update/data dates, and archive exact image prompts, provenance, corrections and selected-image reviews.
+- Preserve all previous bilingual lesson sources, selected artwork and URLs, the original blueprint and canonical plan.
+
+
 ## 0.9.0 — 2026-12-08
 
 - Add original-plan topic deep dives 97–108: twelve bilingual articles and 24 new built-in GPT teaching posters.

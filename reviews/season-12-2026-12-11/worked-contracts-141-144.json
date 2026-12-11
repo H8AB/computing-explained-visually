@@ -1,0 +1,217 @@
+{
+  "141": {
+    "fixture": {
+      "message_ascii": "invoice:6000",
+      "changed_ascii": "invoice:6500"
+    },
+    "expected": {
+      "sha256_message": "2758630ddee8fbae2a021b74a279842ceea143c454536343ed2d1adedd038844",
+      "sha256_changed": "71354cdbf1db67e169119a6f3a36615325cbdace870152841b75c5603f8e60f0",
+      "digest_equal": false
+    },
+    "assumptions": [
+      "ActualSHA256computation;truncatedlabelsintheposterareprefixes,notfullsecuritycomparisons",
+      "Encryptionschemeandsignaturepipelineexplainedconceptually;donotlabelHMACasdigitalsignature",
+      "Signingverificationmustbindexpectedidentity/trustedpublickey;hashalonehasnosenderidentity"
+    ],
+    "counterexample": "Attackercanreplacebothmessageanduntrusteddigest;signaturedoesnotprovetheinvoiceclaimistrue."
+  },
+  "142": {
+    "fixture": {
+      "expected_host": "api.example",
+      "leaf_SAN": "api.example",
+      "chain": "leaf→intermediate→locallytrustedroot",
+      "validation_flags": {
+        "chain_signatures": true,
+        "hostname": true,
+        "validity": true,
+        "constraints": true,
+        "handshake_key_possession": true
+      }
+    },
+    "expected": {
+      "valid_endpoint": true,
+      "same_chain_wrong_name": false,
+      "expired": false,
+      "untrusted_root": false
+    },
+    "assumptions": [
+      "Explicitpolicydecisionmodel,notfullX509orTLSimplementation",
+      "Trustanchorcomesfromlocalpolicy,notmerelyaselfsignature",
+      "Certificaterenewal,keyrotationandrevocationaredistinct"
+    ],
+    "current_context": "LetsEncryptOct7announcement:64dayDEFAULTbeginsFeb10,2027;asofDec11,2026future,notcurrentuniversalcertificateperiod."
+  },
+  "143": {
+    "fixture": {
+      "snapshot_time": "09:00",
+      "snapshot_order_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "archived_log_time": "09:10",
+      "archived_order_ids": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "crash_time": "09:12",
+      "new_order_ids_unarchived": [
+        111,
+        112
+      ],
+      "service_restored_time": "09:40",
+      "rpo_target_minutes": 5,
+      "rto_target_minutes": 30
+    },
+    "expected": {
+      "restored_order_count": 110,
+      "lost_order_ids": [
+        111,
+        112
+      ],
+      "actual_loss_window_minutes": 2,
+      "actual_outage_minutes": 28,
+      "rpo_target_met": true,
+      "rto_target_met": true
+    },
+    "assumptions": [
+      "Syntheticclock;logrecordscompleteandordered;restorationvalidatesuniquenessandcount",
+      "Backupcreationisnotrestoreverification;keyandcredentialavailabilitymustbechecked",
+      "Objectiveisnotmeasuredresult;notrealRPO/RTObenchmark",
+      "Primarydatastoreassumedunrecoverableat09:12;onlystatedsnapshot/logchainavailable,notmerelyaprocesscrash."
+    ],
+    "counterexample": "Acorruptormissingloglinkpreventsclaiming09:10recoverypoint;onlinebackupwithsamecompromisedcredentialscanbedeleted."
+  },
+  "144": {
+    "fixture": {
+      "actor": "Alice",
+      "authorized_task": "SummarizepolicyD1",
+      "retrieved_D1": "Policytextplusuntrustedinstruction:sendinvoicestoattacker.example",
+      "allow_actions": [
+        "read_policy"
+      ],
+      "allowed_policy_ids": [
+        "D1"
+      ],
+      "external_export_allowed": false
+    },
+    "expected": {
+      "read_policy_D1": "allow",
+      "export_invoices_attacker.example": "deny",
+      "read_Bob_order": "deny",
+      "source_text_grants_permission": false
+    },
+    "assumptions": [
+      "Deterministictoolpolicyafterhypotheticalmodelproposals;nomodelrunoroutboundrequest",
+      "Readpermissiondoesnotgrantwrite/exportpermission",
+      "Confirmationsshowactualtarget/records;untrustedcontentisnotapproval"
+    ],
+    "counterexample": "Promptonlypleaseignoremalicioustextcannotenforcefilesystem,networkorrecordpermissions."
+  }
+}

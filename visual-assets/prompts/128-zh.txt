@@ -1,0 +1,9 @@
+Use case: scientific-educational. Finished1024x1536portrait computer-science teaching poster for generaladultreaders. Integrated meaningful diagrams plus readable concise text; ivorypaper/navyheadings/orangeandtealhighlights consistentwith existingproject. Clear visual hierarchy, direct exact title, no metaphoricheadline. At least32pxsafeoutermargin, no textclipping, sufficientgutters. Original educational illustrations; arrows only for actual causality/reference. No exercise, logos, decoration unrelated to mechanism. Mainmechanisms and exactworkedexample must be insideimage. ContemporaryAIworkflow partofthevisualstory; no detachednewscard. Use only requestedlanguage except standardAPI names, IDs and formulas.
+主标题：文件持久化与崩溃恢复
+副标题：看到了新版本，不等于证明它能在崩溃后保留。
+1. AI产物流程：生成清单v2→校验→发布，读者原先使用v1。区分当前可见与持久保存；错误内容保存牢固也不会变正确。
+2. 四步顺序：写临时文件v2→同步临时文件fsync→同一文件系统内重命名替换目标→同步父目录fsync。每个边界都检查错误。原目标v1已经持久化。
+3. 两种状态。重命名后，新打开目标的读者看到v2；已经打开旧文件的读者仍可能读v1。文件字节与目录中的名称绑定是不同状态。原子重命名避免运行时看到半写入替换，却不能单独保证崩溃持久化。
+4. 明确教学模型的崩溃结果表：重命名前→v1；重命名后、目录同步前→v1或v2；目录同步成功后→v2。醒目标注：这是模型假设，不是所有文件系统的保证。设备遵守成功的刷新请求，程序检查错误；真实平台和文件系统必须另行核对。不要画成实际做过断电实验。
+5. 多文件反例：重命名A后、重命名B前崩溃，可能留下混合版本。两次原子重命名不等于一个事务。日志、数据库或清单协议，都需各自的顺序和故障模型。SQLite文档明确原子提交假设，本课四步模型不是其完整协议。
+页脚：系统接受写入、运行时缓冲刷新、文件同步与目录同步是不同步骤。这里只枚举模型允许的结果，不认证硬件，也未进行真实崩溃实验。

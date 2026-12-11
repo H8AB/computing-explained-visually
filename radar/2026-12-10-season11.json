@@ -1,0 +1,360 @@
+{
+  "season": 11,
+  "verified_at": "2026-12-10",
+  "review_due_at": "2027-01-10",
+  "notes": [
+    {
+      "id": "s11-topic-121",
+      "lesson_ids": [
+        "121"
+      ],
+      "source": "NVIDIA · Memory co-design",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "published": "2026-11-05",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_vendor_technical_report",
+      "en": {
+        "category": "Low-bit AI number formats",
+        "title": "Low-bit AI number formats",
+        "body": "The dated vendor article describes scaled NVFP4 values.",
+        "implication": "A four-bit width alone cannot identify the format: this lesson’s two’s-complement integer adder does not implement floating NVFP4.",
+        "limit": "Vendor technical account; no accuracy, speed or energy multiplier adopted, and no AI tensor kernel run."
+      },
+      "zh": {
+        "category": "AI低比特数值格式",
+        "title": "AI低比特数值格式",
+        "body": "有日期的厂商文章介绍带缩放的NVFP4数值。",
+        "implication": "四位宽度不足以识别格式；本课补码整数加法器并不实现NVFP4浮点。",
+        "limit": "厂商技术说明；不采用准确率、速度或能耗倍数，未运行AI张量内核。"
+      }
+    },
+    {
+      "id": "s11-topic-122",
+      "lesson_ids": [
+        "122"
+      ],
+      "source": "NVIDIA · Rubin architecture",
+      "url": "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/",
+      "published": "2026-07-21",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_vendor_technical_report",
+      "en": {
+        "category": "Data dependencies and AI hardware",
+        "title": "Data dependencies and AI hardware",
+        "body": "The primary architecture account connects execution, data movement and agent workloads.",
+        "implication": "Ask when a value becomes available and what consumes it, while keeping the five-stage teaching model separate from the accelerator.",
+        "limit": "Dated vendor report, not a benchmark reproduced here; the toy schedule cannot verify platform throughput or latency."
+      },
+      "zh": {
+        "category": "数据依赖与AI硬件",
+        "title": "数据依赖与AI硬件",
+        "body": "一手架构资料把执行、数据移动和智能体负载共同讨论。",
+        "implication": "追踪数据何时可用及何时被消费，同时区分五级教学模型与真实加速器。",
+        "limit": "有日期的厂商报告，并非本项目复现的基准；教学时间表不能验证平台吞吐或延迟。"
+      }
+    },
+    {
+      "id": "s11-topic-123",
+      "lesson_ids": [
+        "123"
+      ],
+      "source": "NVIDIA · Memory co-design",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "published": "2026-11-05",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_vendor_technical_report",
+      "en": {
+        "category": "AI performance measurement",
+        "title": "AI performance measurement",
+        "body": "The account discusses hardware and serving software together.",
+        "implication": "Preserve the work and correctness target before interpreting changed counters or a faster generated implementation.",
+        "limit": "No provider throughput figure adopted; fixed assigned cycles are not hardware timings or measured AI performance."
+      },
+      "zh": {
+        "category": "AI性能测量",
+        "title": "AI性能测量",
+        "body": "文章把硬件和推理服务软件一起讨论。",
+        "implication": "解释计数变化或生成代码提速前，先保证任务和正确性目标保持一致。",
+        "limit": "不采用厂商吞吐数字；固定指定周期不是真实硬件耗时或AI性能测量。"
+      }
+    },
+    {
+      "id": "s11-topic-124",
+      "lesson_ids": [
+        "124"
+      ],
+      "source": "NVIDIA · Memory co-design",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "published": "2026-11-05",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_vendor_technical_report",
+      "en": {
+        "category": "HBM and AI-chip system design",
+        "title": "HBM and AI-chip system design",
+        "body": "The vendor article treats memory tiers, reuse and serving software as a co-design problem; the separately checked Micron March 16 release distinguishes production from higher-stack sampling.",
+        "implication": "Separate memory capacity, bytes per second, packaging and interconnect; calculate bottlenecks using a named workload.",
+        "limit": "No vendor benchmark multiplier, production availability ranking or two-millisecond real AI response claim; all four numerical fixture parameters are synthetic."
+      },
+      "zh": {
+        "category": "HBM与AI芯片系统设计",
+        "title": "HBM与AI芯片系统设计",
+        "body": "厂商文章把内存层次、复用和服务软件视为协同设计问题；另核对的Micron3月16日资料区分量产与更高堆叠样品。",
+        "implication": "分别说明内存容量、每秒字节数、封装与互连，并按明确负载计算瓶颈。",
+        "limit": "不采用厂商基准倍数、供应排名，也不声称真实AI两毫秒回答；数值例子的四项参数均为合成。"
+      }
+    },
+    {
+      "id": "s11-topic-125",
+      "lesson_ids": [
+        "125"
+      ],
+      "source": "Anthropic · agent deployment playbook",
+      "source_zh": "Anthropic · agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "published": "2026-12-07",
+      "publication_date_status": "dated provider publication",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_account",
+      "en": {
+        "category": "Operating systems in AI workflows",
+        "title": "Agent system access includes ordinary OS resources",
+        "body": "The dated engineering account discusses connecting agents to systems and establishing acceptance evidence.",
+        "implication": "Trace process handles, shared offsets, inheritance and cleanup explicitly in an AI photo workflow.",
+        "limit": "Provider deployment experience; descriptor semantics are independently sourced to Linux manuals. No service or safety benchmark was run."
+      },
+      "zh": {
+        "category": "AI工作流中的操作系统机制",
+        "title": "智能体访问系统，也包含普通操作系统资源",
+        "body": "这篇有日期的工程实践讨论连接系统与建立验收证据。",
+        "implication": "在AI相册流程中明确跟踪句柄、共享位置、继承与清理责任。",
+        "limit": "这是厂商部署经验；描述符语义另由Linux手册核对。未运行服务或安全基准。"
+      }
+    },
+    {
+      "id": "s11-topic-126",
+      "lesson_ids": [
+        "126"
+      ],
+      "source": "Anthropic · agent deployment playbook",
+      "source_zh": "Anthropic · agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "published": "2026-12-07",
+      "publication_date_status": "dated provider publication",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_account",
+      "en": {
+        "category": "Operating systems in AI workflows",
+        "title": "Shared-resource ownership belongs in the execution contract",
+        "body": "The current account motivates explicit design and evidence before agent deployment.",
+        "implication": "Parallel workers need an actual shared-update protocol; model explanations do not enforce mutual exclusion or prevent circular waits.",
+        "limit": "The concurrency fixture is this project’s inference and deterministic demonstration, not a reported provider failure rate."
+      },
+      "zh": {
+        "category": "AI工作流中的操作系统机制",
+        "title": "共享资源归属属于执行约定",
+        "body": "当前实践资料强调部署前的明确设计与证据。",
+        "implication": "并行工作进程需要真正的共享更新协议；模型解释不会执行互斥，也不会阻止循环等待。",
+        "limit": "并发例子是本项目推导与确定演示，不是厂商报告的故障发生率。"
+      }
+    },
+    {
+      "id": "s11-topic-127",
+      "lesson_ids": [
+        "127"
+      ],
+      "source": "Ray Serve · deployment configuration",
+      "source_zh": "Ray Serve · deployment configuration",
+      "url": "https://docs.ray.io/en/latest/serve/configure-serve-deployment.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Operating systems in AI workflows",
+        "title": "Waiting and active AI work have different capacity limits",
+        "body": "The observed Ray2.61.0 documentation distinguishes queued requests at callers and ongoing requests sent to replicas.",
+        "implication": "Use the bounded-queue mechanism to reason about admission and backpressure without treating item count as a total memory bound.",
+        "limit": "Rolling documentation observed December10; not a first-publication date. The two-slot model does not implement or benchmark Ray."
+      },
+      "zh": {
+        "category": "AI工作流中的操作系统机制",
+        "title": "等待与主动处理的AI任务有不同容量限制",
+        "body": "观察到的Ray2.61.0文档区分调用方排队请求与发给副本的处理中请求。",
+        "implication": "用有界队列理解接入与背压，但不能把项目数当作整个系统的内存上限。",
+        "limit": "12月10日观察滚动文档，不是首次发布日期。两格模型不实现或测量Ray。"
+      }
+    },
+    {
+      "id": "s11-topic-128",
+      "lesson_ids": [
+        "128"
+      ],
+      "source": "SQLite · atomic commit documentation",
+      "source_zh": "SQLite · atomic commit documentation",
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Operating systems in AI workflows",
+        "title": "Publication needs a stated storage failure model",
+        "body": "The observed primary documentation makes storage assumptions, ordering and failure handling explicit.",
+        "implication": "AI-generated manifests need separate validation, visibility and durability steps; a successful write is not a full multi-file transaction.",
+        "limit": "Documentation observed December10. The companion model enumerates stated outcomes; it is not SQLite’s full protocol, a power-cut experiment or filesystem certification."
+      },
+      "zh": {
+        "category": "AI工作流中的操作系统机制",
+        "title": "发布需要明确的存储故障模型",
+        "body": "观察到的一手文档明确说明存储假设、顺序与失败处理。",
+        "implication": "AI生成清单需要分别校验内容、控制可见性并建立持久化；一次写入不是完整的多文件事务。",
+        "limit": "12月10日观察文档。配套模型只枚举约定结果，不是SQLite完整协议、断电实验或文件系统认证。"
+      }
+    },
+    {
+      "id": "s11-topic-129",
+      "lesson_ids": [
+        "129"
+      ],
+      "source": "vLLM · run-batch reference",
+      "source_zh": "vLLM · 调度与批处理参考",
+      "url": "https://docs.vllm.ai/en/latest/cli/run-batch/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_project_documentation",
+      "en": {
+        "category": "GPU scheduling and current serving controls",
+        "title": "Free slots do not remove memory constraints",
+        "body": "The observed vLLM run-batch reference exposes scheduler,KV-capacity and output-streaming choices.",
+        "implication": "Compare admission,latency,throughput and fairness with explicit workload assumptions rather than attaching one speed claim to continuous batching.",
+        "limit": "Observed December10,2026;first publication unknown. Tool reference,not an installed-version test or a reproduced paper benchmark."
+      },
+      "zh": {
+        "category": "GPU调度与当前推理选项",
+        "title": "位置空了，仍要核对内存",
+        "body": "所核对vLLM run-batch参考提供调度器、KV容量与输出间隔等选项。",
+        "implication": "在明确负载条件下比较准入、延迟、吞吐与公平，不能给连续批处理贴一个通用加速数字。",
+        "limit": "2026年12月10日为观察日，首次发布日期未知。文档不是安装版本测试或论文基准复现。"
+      }
+    },
+    {
+      "id": "s11-topic-130",
+      "lesson_ids": [
+        "130"
+      ],
+      "source": "Cloudflare · HTTP/3",
+      "source_zh": "Cloudflare · HTTP/3文档",
+      "url": "https://developers.cloudflare.com/speed/optimization/protocol/http3/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "HTTP/3 deployment and AI request paths",
+        "title": "Check transport one hop at a time",
+        "body": "The Cloudflare page updated December6 describes the visitor-to-edge HTTP/3 setting and distinguishes origin scope.",
+        "implication": "A browser-to-edge protocol does not identify every later AI-service hop;separate transport delivery from authorization and committed business effects.",
+        "limit": "Documentation updateDecember6;observedDecember10,2026;first publication unknown. No enabled account setting or production transport measurement is claimed."
+      },
+      "zh": {
+        "category": "HTTP/3部署与AI请求路径",
+        "title": "逐跳核对传输协议",
+        "body": "Cloudflare页面注明12月6日更新，说明访问者到边缘的HTTP/3设置，并区分源站范围。",
+        "implication": "浏览器到边缘的协议不能代表AI服务后续每一跳；传输交付、授权和业务提交仍应分开判断。",
+        "limit": "2026年12月6日是文档更新日，12月10日是观察日，首次发布日期未知。未启用账户设置或测量生产网络。"
+      },
+      "document_updated_at": "2026-12-06"
+    },
+    {
+      "id": "s11-topic-131",
+      "lesson_ids": [
+        "131"
+      ],
+      "source": "OpenAI · Rate-limit troubleshooting",
+      "source_zh": "OpenAI · 限流与错误排查",
+      "url": "https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "API errors and bounded retries",
+        "title": "Classify the failure before retrying",
+        "body": "The observed OpenAI guide distinguishes temporary throttling from balance and spending limits,and discusses SDK retries and unsuccessful-request usage.",
+        "implication": "Use an end-to-end deadline and account for retries at every layer;repeated calls cannot resolve every reported429.",
+        "limit": "Observed December10,2026;first publication unknown. Relative update labels were not converted into an invented release date;no API request or billing action was made."
+      },
+      "zh": {
+        "category": "接口错误与有界重试",
+        "title": "重试前先区分失败原因",
+        "body": "所核对OpenAI指南区分临时节流与余额、支出限制，并讨论SDK重试和失败请求计量。",
+        "implication": "使用端到端截止时间，统一核算各层重试；重复调用不能解决所有429。",
+        "limit": "2026年12月10日为观察日，首次发布日期未知。相对更新时间未被改写成猜测的首发日；未调用接口或操作账单。"
+      }
+    },
+    {
+      "id": "s11-topic-132",
+      "lesson_ids": [
+        "132"
+      ],
+      "source": "Claude Platform · Streaming messages",
+      "source_zh": "Claude Platform · 流式消息文档",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "AI streaming events and local cancellation",
+        "title": "Incremental data still needs explicit state",
+        "body": "The observed Claude streaming reference describes incremental message events rather than a complete answer delivered in one item.",
+        "implication": "Decode recognized events before state updates,retain generation identity and distinguish completion,cancellation and failure;partial tool arguments are not authorized actions.",
+        "limit": "Observed December10,2026;first publication unknown. Provider event format is distinct from network chunks,model tokens and WHATWG queue semantics;no model was run."
+      },
+      "zh": {
+        "category": "AI流式事件与本地取消",
+        "title": "增量数据仍需要明确状态",
+        "body": "所核对Claude流式文档介绍增量消息事件，不是一次就得到完整回答。",
+        "implication": "先解析完整事件再更新状态，保留生成身份并区分完成、取消和失败；部分工具参数不是已授权操作。",
+        "limit": "2026年12月10日为观察日，首次发布日期未知。提供方事件、网络块、模型Token与WHATWG队列属于不同层次，未运行模型。"
+      }
+    }
+  ]
+}

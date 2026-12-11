@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="登记密码用途与长期资产，再检查明确的迁移规则。"><meta name="color-scheme" content="light"><title>后量子密码迁移：资产清单与互操作 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/156-post-quantum-migration-inventory/index.html"><meta property="og:title" content="后量子密码迁移：资产清单与互操作"><meta property="og:description" content="登记密码用途与长期资产，再检查明确的迁移规则。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/156.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="156"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/156-post-quantum-migration-inventory/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/156-post-quantum-migration-inventory/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 13 期 / 156 · 专题详解 · T10-L5 · <a href="../../../posters/zh/156.png?v=0.13.0" data-open-poster>点图放大</a></p><h1>后量子密码迁移：资产清单与互操作</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/46-why-one-lock-is-not-enough/index.html">46 · TLS、会话与访问控制</a> · <a href="../../../zh/lessons/68-security-governance-and-post-quantum-migration/index.html">68 · 安全治理与后量子密码迁移</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/156.png?v=0.13.0" data-open-poster><img src="../../../posters/zh/156.png?v=0.13.0" alt="清单区分密钥封装与签名；15年保密加5年迁移超过假想10年风险时间；强制H矩阵仅新配新接受；12月声明保留各自范围。" width="1024" height="1536" fetchpriority="high"></a><figcaption>假设年数与符号配置H，不是量子时间预测或密码实现。证据核对于2026年12月11日，机构适用范围不同。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/156.png?v=0.13.0" download="156-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>AI辅助密码研究的新消息出现后，哪些系统需要迁移，证据究竟改变了什么？</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/68-security-governance-and-post-quantum-migration/index.html">安全治理与后量子密码迁移</a> · <a href="../../../zh/lessons/46-why-one-lock-is-not-enough/index.html">TLS、会话与访问控制</a></p><section class="reading-section" id="section-0"><h2>先登记用途，再谈替换算法</h2><p>后量子密码PQC使用在相应安全假设下，旨在抵抗经典计算与足够强量子攻击的算法，使用它不需要运行量子计算机。资产清单应登记密钥建立、签名、对称加密或哈希分别用在哪里，同时记录负责人、协议、库、硬件依赖与升级路径。不同用途不能用一个算法名字统一替换。</p><p>ML-KEM用于建立共享秘密，ML-DSA和SLH-DSA是签名方案。签名不是密钥封装，KEM本身也不是通用文件加密系统。NIST在2024年制定了具体算法和参数；部署仍需正确协议集成、密钥管理、实现验证和互操作。一个标准标签不能构成完整安全论证。</p></section><section class="reading-section" id="section-1"><h2>长期秘密让决策需要提前</h2><p>攻击者可能现在收集加密通信，等相关保护出现弱点后再解密。作为规划示例，假设信息需要保密15年，迁移需5年，并设一个假想量子风险时间为10年。15+5=20，大于10，因此这一情景支持在那种机器出现前就启动迁移，而不是等到风险已经到来。</p><p>10年只是教学规划输入，不是量子计算出现时间预测，也不是任何机构发布的期限。不同资产还要分别分析：固件签名关注未来伪造和可信升级路径，不能简单套用存储通信以后解密的逻辑。应优先处理长寿命和关键资产，再依据证据更新情景，不要等待一个貌似精确的统一日期。</p></section><section class="reading-section" id="section-2"><h2>互操作与降级必须明确检查</h2><p>离线兼容例子用符号H表示一个已经具体规定、经过适当审查的混合协议配置，不是在这里发明密码组合。旧客户端、旧服务端只支持legacy，新版本支持legacy和H。本例规则强制H，因此只有新客户端配新服务端具备所需共同配置，其他三种组合都应拒绝。</p><p>如果连接偷偷退回legacy，即使能够连通，也违背强制H规则。真实上线还要记录协商算法、证书与签名兼容、消息大小、中间设备行为和恢复办法。本例集合匹配模型只检查兼容规则判断，不做密码握手，也不认证任何真实混合实现安全。</p></section><section class="reading-section" id="section-3"><h2>准确阅读2026年12月的新证据</h2><p>NIST在2026年12月3日声明中表示，仍对其PQC标准安全性有信心，要求优先加快迁移，并称将发布更积极的新停用时间表。12月11日核对时，这份声明本身不是最终修订时间表。10月27日NISTIR8547公告仍是有日期的较早迁移参考，发布与更新历史应分开记录。</p><p>新加坡CSA在12月4日公告中指出，所述近期研究当前并不对标准ML-KEM和ML-DSA构成实用威胁，其自身迁移建议与时间安排不变。两机构声明的适用范围不同。AI辅助密码研究可能影响迁移紧迫性，却不等于所有现有加密或PQC标准已经被实际攻破。</p></section><section class="reading-section" id="section-4"><h2>密码敏捷性是一种运营能力</h2><p>密码敏捷性指以受控、经过检查的方式更换算法与参数，同时保持所需安全和服务行为。它包括配置、清单、依赖更新、密钥证书生命周期、可观测性和负责人。回退不能偷偷恢复已经禁止的弱模式；失败与例外处理仍必须遵守实际安全规则。</p><p>组织应采用适用于自身地区和系统的指南，不能把一篇文章当成统一合规日程。本例15+5与H兼容矩阵均为合成模型，没有量子或密码攻击实验。长期原则是把算法用途、长期资产、迁移准备时间和可验证部署行为连起来，同时让最新研究主张保持在证据所能支持的范围内。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>登记用途</h3><p>列出资产、负责人、协议与更新依赖。</p></div><div class="worked-step"><h3>评估寿命</h3><p>15+5=20&gt;假想10年，这不是预测。</p></div><div class="worked-step"><h3>检查兼容</h3><p>强制H只接受新配新，拒绝静默退回legacy。</p></div><div class="worked-step"><h3>追踪证据</h3><p>区分NIST12月3日待发布新表与CSA12月4日自身建议不变。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>使用PQC需要量子计算机。</h3><p>它通常在经典系统上运行，算法针对相应威胁设计。</p></div><div class="distinction"><h3>近期AI研究证明标准PQC已被实际攻破。</h3><p>已核对NIST和CSA声明不支持这一结论。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>迁移的是系统生态，不是一个开关</h2><p>库、协议、证书、硬件与组织责任共同决定迁移可行性。</p></div><div><p class="eyebrow">AI 应用</p><h2>研究紧迫性不等于全面攻破</h2><p>2026年12月一手声明要求谨慎加快规划，同时保留对标准的信心和适用范围区别。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>按密码用途选择替代算法。</li><li>结合资产寿命、准备时间与明确情景规划。</li><li>核对协商规则，区分待发布指南与最终要求。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>密钥封装机制</dt><dd>通过公开通道建立共享秘密的机制。</dd></div><div><dt>密码敏捷性</dt><dd>受控更换密码机制，并保持所需行为的能力。</dd></div><div><dt>安全降级</dt><dd>协商或回退到更弱或规则不允许的安全模式。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved">NIST · PQC FIPS approval</a><p>2024年8月13日批准的密钥建立与数字签名标准分别负责不同用途。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography">NIST · NIST IR 8547 transition announcement</a><p>较早迁移框架：2026年10月27日发布，11月2日更新。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST · Implications of Recent Research on Cryptographic Security</a><p>12月3日声明保留对PQC标准信心、要求加快迁移，并表示修订时间表待发布。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">Singapore CSA · AD2026-020</a><p>12月4日公告称所述研究当前不构成标准ML-KEM/ML-DSA的实用威胁，自身迁移建议不变。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>保留权限范围的数据迁移，精确复算成本、成对计数和能源单位，并检查必须满足的符号化安全配置；全部使用明确的教学输入。</p><pre><code>152 fictional USD/day: self-host 18 managed 12
+152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate
+153 exported IDs: [&#x27;D1&#x27;, &#x27;D3&#x27;] live: [&#x27;D1&#x27;] tombstones: [&#x27;D3&#x27;]
+153 D1 acctA/Bob: policy 2 None
+153 D3 deleted content: None
+154 paired summary: {&#x27;n&#x27;: 20, &#x27;baseline&#x27;: 15, &#x27;candidate&#x27;: 18, &#x27;difference_pp&#x27;: 15.0, &#x27;relative_percent&#x27;: 20.0}
+154 conditional Wilson for candidate fraction: [0.698962, 0.972134] not a paired-difference interval
+155 synthetic average facility MW: 72.0
+155 IT/facility MWh: 525600 630720 facility GWh: 630.72
+155 half-year GWh: 315.36
+156 hypothetical lifetime + migration: 20 years; exceeds hypothetical10: True
+156 new/new =&gt; H
+156 old/new =&gt; reject
+156 new/old =&gt; reject
+156 old/old =&gt; reject
+Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Scoped metadata migration, paired statistics, energy units and policy models.&quot;&quot;&quot;
+from fractions import Fraction
+import json
+import math
+
+
+SOURCE=[dict(id=&#x27;D1&#x27;,version=2,text=&#x27;policy 2&#x27;,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=False),
+        dict(id=&#x27;D2&#x27;,version=1,text=&#x27;private Bob&#x27;,owner=&#x27;Bob&#x27;,allowed=[&#x27;Bob&#x27;],deleted=False),
+        dict(id=&#x27;D3&#x27;,version=3,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=True)]
+
+
+def export_owned(records,actor):
+    required={&#x27;id&#x27;,&#x27;version&#x27;,&#x27;owner&#x27;,&#x27;allowed&#x27;,&#x27;deleted&#x27;}
+    result=[]
+    for record in records:
+        if not required&lt;=set(record):raise ValueError(&#x27;Required identity/version/permission/deletion metadata missing&#x27;)
+        if record[&#x27;owner&#x27;]!=actor:continue
+        if type(record[&#x27;deleted&#x27;]) is not bool or type(record[&#x27;version&#x27;]) is not int or record[&#x27;version&#x27;]&lt;1:raise ValueError(&#x27;Invalid typed metadata&#x27;)
+        if actor not in record[&#x27;allowed&#x27;]:raise ValueError(&#x27;Actor outside the declared export policy&#x27;)
+        if not record[&#x27;deleted&#x27;] and &#x27;text&#x27; not in record:raise ValueError(&#x27;Live content missing&#x27;)
+        result.append(dict(record,allowed=list(record[&#x27;allowed&#x27;])))
+    return json.dumps(result,sort_keys=True,ensure_ascii=False)
+
+
+def import_mapped(payload,identities):
+    records=json.loads(payload);result=[]
+    for source in records:
+        if source[&#x27;owner&#x27;] not in identities or any(a not in identities for a in source[&#x27;allowed&#x27;]):
+            raise ValueError(&#x27;Explicit mapping required; do not silently drop or broaden permissions&#x27;)
+        record=dict(source,owner=identities[source[&#x27;owner&#x27;]],allowed=[identities[a] for a in source[&#x27;allowed&#x27;]])
+        result.append(record)
+    return result
+
+
+def read_record(records,identifier,actor):
+    for record in records:
+        if record[&#x27;id&#x27;]==identifier and not record[&#x27;deleted&#x27;] and actor in record[&#x27;allowed&#x27;]:return record[&#x27;text&#x27;]
+    return None
+
+
+def paired_summary(both=14,baseline_only=1,candidate_only=4,neither=1):
+    cells=(both,baseline_only,candidate_only,neither)
+    if any(type(x) is not int or x&lt;0 for x in cells) or sum(cells)==0:raise ValueError(&#x27;Nonnegative paired counts required&#x27;)
+    n=sum(cells);baseline=both+baseline_only;candidate=both+candidate_only
+    delta=Fraction(candidate-baseline,n)
+    return dict(n=n,baseline=baseline,candidate=candidate,
+                difference_pp=float(delta*100),
+                relative_percent=float(Fraction(candidate-baseline,baseline)*100) if baseline else None)
+
+
+def wilson(successes,n,z=1.96):
+    if n&lt;1 or not 0&lt;=successes&lt;=n:raise ValueError(&#x27;Valid successes and sample size required&#x27;)
+    p=successes/n;denominator=1+z*z/n
+    center=(p+z*z/(2*n))/denominator
+    half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/denominator
+    return max(0,center-half),min(1,center+half)
+
+
+def facility_energy(average_it_mw=60,pue=Fraction(6,5),hours=8760):
+    &quot;&quot;&quot;PUE is the matched-period facility/IT energy ratio, not an average of ratios.&quot;&quot;&quot;
+    if average_it_mw&lt;0 or pue&lt;1 or hours&lt;0:raise ValueError(&#x27;Invalid selected energy parameters&#x27;)
+    it_mwh=average_it_mw*hours;facility_mwh=it_mwh*pue
+    return dict(average_facility_mw=average_it_mw*pue,it_mwh=it_mwh,
+                facility_mwh=facility_mwh,facility_gwh=facility_mwh/1000)
+
+
+def profile_allowed(client,server,required=&#x27;H&#x27;):
+    return required if required in client and required in server else None
+
+
+def main():
+    self_host=dict(setup_amortized=1,compute=12,storage=3,review=2)
+    managed=dict(service=10,review=2)
+    print(&#x27;152 fictional USD/day: self-host&#x27;,sum(self_host.values()),&#x27;managed&#x27;,sum(managed.values()))
+    print(&#x27;152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate&#x27;)
+    payload=export_owned(SOURCE,&#x27;Alice&#x27;);target=import_mapped(payload,{&#x27;Alice&#x27;:&#x27;acctA&#x27;})
+    print(&#x27;153 exported IDs:&#x27;,[d[&#x27;id&#x27;] for d in target],&#x27;live:&#x27;,[d[&#x27;id&#x27;] for d in target if not d[&#x27;deleted&#x27;]],&#x27;tombstones:&#x27;,[d[&#x27;id&#x27;] for d in target if d[&#x27;deleted&#x27;]])
+    print(&#x27;153 D1 acctA/Bob:&#x27;,read_record(target,&#x27;D1&#x27;,&#x27;acctA&#x27;),read_record(target,&#x27;D1&#x27;,&#x27;Bob&#x27;))
+    print(&#x27;153 D3 deleted content:&#x27;,read_record(target,&#x27;D3&#x27;,&#x27;acctA&#x27;))
+    print(&#x27;154 paired summary:&#x27;,paired_summary())
+    lower,upper=wilson(18,20)
+    print(&#x27;154 conditional Wilson for candidate fraction:&#x27;,f&#x27;[{lower:.6f}, {upper:.6f}]&#x27;,&#x27;not a paired-difference interval&#x27;)
+    values=facility_energy()
+    print(&#x27;155 synthetic average facility MW:&#x27;,float(values[&#x27;average_facility_mw&#x27;]))
+    print(&#x27;155 IT/facility MWh:&#x27;,values[&#x27;it_mwh&#x27;],int(values[&#x27;facility_mwh&#x27;]),&#x27;facility GWh:&#x27;,f&#x27;{float(values[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;155 half-year GWh:&#x27;,f&#x27;{float(facility_energy(hours=4380)[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;156 hypothetical lifetime + migration:&#x27;,15+5,&#x27;years; exceeds hypothetical10:&#x27;,15+5&gt;10)
+    old,new={&#x27;legacy&#x27;},{&#x27;legacy&#x27;,&#x27;H&#x27;}
+    for label,client,server in [(&#x27;new/new&#x27;,new,new),(&#x27;old/new&#x27;,old,new),(&#x27;new/old&#x27;,new,old),(&#x27;old/old&#x27;,old,old)]:
+        print(&#x27;156&#x27;,label,&#x27;=&gt;&#x27;,profile_allowed(client,server) or &#x27;reject&#x27;)
+    print(&#x27;Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/evidence-decisions">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-12-03 · 后量子迁移与12月机构指引</p><h3>按适用指引加快迁移，不臆造期限</h3><p>NIST于12月3日保留对PQC标准的信心，并表示更严格的停用时间表将另行发布。新加坡CSA于12月4日称所述研究当前不构成标准ML-KEM或ML-DSA的实用威胁，自身建议不变。</p><p><b>课程解读：</b>清点密码用途与依赖，再按适用机构政策测试获审查的部署配置；保留修订待发布和辖区差异，不能拼成全球统一期限。</p><p class="metadata">NIST声明2026年12月3日发布，CSA公告12月4日发布，12月11日核对。有关AI研究不意味着全部密码已被攻破，也不证明已有实用量子攻击。</p><a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST · 最新密码研究影响声明</a><p class="metadata"><a href="../../../zh/lessons/156-post-quantum-migration-inventory/index.html">156</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/155-ai-energy-industry-evidence/index.html"><span>上一课</span><strong>AI产业与能源数据：口径和证据</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/156.png?v=0.13.0" alt="清单区分密钥封装与签名；15年保密加5年迁移超过假想10年风险时间；强制H矩阵仅新配新接受；12月声明保留各自范围。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

@@ -1,0 +1,322 @@
+{
+  "id": "128",
+  "unit_id": "T05-L4",
+  "slug": "file-durability-crash-recovery",
+  "track": "T05",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L4",
+    "T05-L1"
+  ],
+  "prerequisites": [
+    "28",
+    "54"
+  ],
+  "original_title_zh": "虚拟机、容器与系统可靠性",
+  "original_title_en": "Virtual machines, containers and reliability",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-128"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "File durability and crash recovery",
+    "dek": "Separate visible file replacement from a declared crash-survival guarantee.",
+    "scenario": "An AI photo tool publishes a new manifest while readers still use the previous version.",
+    "sections": [
+      {
+        "heading": "Visibility and survival are separate guarantees",
+        "paragraphs": [
+          "A photo tool generates a replacement manifest called v2 while readers use v1. A write accepted by the operating system may still be buffered; another process seeing the new bytes does not prove those bytes will survive power loss. Atomicity describes whether observers see a partial transition, while durability concerns which completed changes survive a specified failure. State the failure model before calling an update safe.",
+          "This lesson uses an explicit teaching storage model: the original destination v1 is already durable; file synchronization makes the temporary v2 contents durable; same-filesystem rename atomically changes the live name; directory synchronization commits that name change. The device honors successful flushes and reported errors are checked. These are model assumptions, not a certification of every POSIX filesystem, network mount, controller or storage device."
+        ]
+      },
+      {
+        "heading": "Write the replacement before changing the name",
+        "paragraphs": [
+          "Create a distinct temporary file in the destination directory, write the complete v2 content, and validate its format and business constraints before publication. Keep the old destination intact during preparation. A short write, out-of-space error or failed validation stops the update; a success path must not accidentally replace good data with an incomplete generated artifact.",
+          "Synchronize the temporary file and check the result. In our model this establishes durable v2 bytes without yet changing the destination name. If a crash occurs before rename, opening the destination after recovery still gives v1. The temporary file may need cleanup, but it is not the published record. Buffer flushing in a language runtime and storage synchronization are distinct steps with different guarantees."
+        ]
+      },
+      {
+        "heading": "Atomic rename changes the live namespace",
+        "paragraphs": [
+          "Rename the prepared temporary file over the destination on the same filesystem. A new open of the destination now sees v2, with no live interval where that destination name refers to a half-written mixture of v1 and v2. A reader that already held an open description of the old file can continue reading v1; path replacement does not rewrite the object behind every existing handle.",
+          "This online atomic replacement does not, alone, establish crash durability. Our model deliberately permits either v1 or v2 to be the recovered destination if power fails after rename but before the parent directory is synchronized. The two allowed outcomes express an incomplete persistence step. Actual systems may have additional guarantees or failure modes, so the diagram’s finite set must not be promoted into a universal filesystem promise."
+        ]
+      },
+      {
+        "heading": "Synchronize the directory and handle failure honestly",
+        "paragraphs": [
+          "Synchronize the containing directory and check that operation too. Under our declared model, this commits the new name binding; a subsequent modeled crash leaves destination v2. The sequence is therefore write temporary, synchronize file, rename, synchronize directory. Merely calling close, or synchronizing only file bytes, does not supply every guarantee described by this sequence.",
+          "If synchronization fails, the caller cannot honestly report the intended durable commit. Retrying needs knowledge of the current version and an idempotent recovery procedure. A crash during a multi-file change is a larger problem: several individually atomic renames do not become one transaction. Journals, a manifest indirection, a database transaction or another explicit protocol may be required, with its own tested assumptions."
+        ]
+      },
+      {
+        "heading": "AI-generated artifacts need a publication protocol",
+        "paragraphs": [
+          "An AI assistant editing a photo index or producing a report should separate draft generation, deterministic validation and the step that makes a version visible to readers. Content correctness is another obligation: durable nonsense is still nonsense. Keep source identifiers and a recoverable prior version when the application requires them, rather than treating a successful tool response as the entire evidence of completion.",
+          "Current SQLite atomic-commit documentation is useful precisely because it spells out storage assumptions, ordering and failures, rather than equating a write with a transaction. The December 7, 2026 agent-deployment playbook similarly motivates explicit acceptance evidence. Our companion program enumerates the declared crash outcomes; it performs no power-cut experiment and does not claim to reproduce SQLite’s full journal protocol or a production filesystem."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "File durability and crash recovery",
+      "nodes": [
+        {
+          "label": "Prepare",
+          "detail": "write temporary v2; validate; fsync temporary"
+        },
+        {
+          "label": "Publish live name",
+          "detail": "same-filesystem rename: new opens see v2"
+        },
+        {
+          "label": "Commit name",
+          "detail": "fsync parent directory under declared model"
+        },
+        {
+          "label": "Crash outcomes",
+          "detail": "before rename: v1; before directory sync: v1 or v2; after sync: v2"
+        }
+      ],
+      "caption": "Separate visible file replacement from a declared crash-survival guarantee.",
+      "alt": "The explicit storage model orders write temporary v2, file fsync, same-filesystem rename and parent-directory fsync. A modeled crash before rename leaves v1; between rename and directory sync it permits v1 or v2; after successful directory sync it leaves v2. New opens and already-open old readers may see different versions; these are model assumptions, not universal filesystem guarantees."
+    },
+    "walkthrough": [
+      {
+        "title": "Prepare durable bytes",
+        "text": "Write and validate temporary v2; synchronize the file before publication."
+      },
+      {
+        "title": "Replace the live name",
+        "text": "Rename atomically on one filesystem; an existing old handle can still read v1."
+      },
+      {
+        "title": "Commit the directory",
+        "text": "Check parent-directory synchronization before claiming the modeled durable commit."
+      },
+      {
+        "title": "Enumerate failure points",
+        "text": "Our model permits v1 or v2 after rename and before directory sync; actual platform guarantees must be checked."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "If another reader sees v2, it must survive power loss.",
+        "correction": "Live visibility and crash durability require different guarantees."
+      },
+      {
+        "claim": "Several atomic file renames form one transaction.",
+        "correction": "A multi-file commit needs an explicit additional protocol."
+      }
+    ],
+    "industry": {
+      "title": "Publish complete versions with explicit recovery",
+      "body": "File-based manifests and reports need a checked replacement sequence and a recovery policy for interrupted updates."
+    },
+    "ai": {
+      "title": "Generated content and durable publication are separate",
+      "body": "An AI-written manifest must pass content checks before publication; a durable wrong answer remains wrong."
+    },
+    "takeaways": [
+      "Visibility and survival are separate guarantees",
+      "Atomic rename changes the live namespace",
+      "AI-generated artifacts need a publication protocol"
+    ],
+    "glossary": [
+      {
+        "term": "Atomic replacement",
+        "definition": "A live name transition that does not expose a partially written replacement."
+      },
+      {
+        "term": "Durability",
+        "definition": "Survival of specified changes under a declared failure model."
+      },
+      {
+        "term": "File synchronization",
+        "definition": "Request storage synchronization for a file’s changed content and required metadata."
+      },
+      {
+        "term": "Directory entry",
+        "definition": "The name-to-file binding whose persistence is separate from file bytes."
+      }
+    ]
+  },
+  "zh": {
+    "title": "文件持久化与崩溃恢复",
+    "dek": "区分文件替换的可见性，与明确模型下的崩溃持久性。",
+    "scenario": "AI相册工具发布新清单时，读者仍在使用旧版本。",
+    "sections": [
+      {
+        "heading": "看得见更新，与断电后还在，是两种保证",
+        "paragraphs": [
+          "相册工具要用新清单v2替换读者正在使用的v1。操作系统接受写入后，数据仍可能停留在缓存；另一个进程读到了新内容，也不能证明断电后内容一定存在。原子性关心观察者是否看到半途状态，持久性关心指定故障之后哪些已完成修改仍能保留。说“安全更新”之前，需要先交代故障模型。",
+          "本课明确采用教学存储模型：原目标v1已经持久化；同步临时文件会保存v2内容；同一文件系统内重命名，以原子方式改变当前名称；同步目录，再提交名称变化。设备遵守成功返回的刷新请求，程序检查所有错误。这些是模型假设，不是对每种POSIX文件系统、网络挂载、控制器或磁盘的认证。"
+        ]
+      },
+      {
+        "heading": "先写好替换文件，再改变发布名称",
+        "paragraphs": [
+          "在目标目录创建独立临时文件，写完v2，检查格式与业务约束，准备期间保持旧目标不变。写入不足、空间耗尽或验证失败，都应停止发布。不能因为AI工具报告“生成完成”，就把不完整产物覆盖到仍然有效的旧数据上；内容准备与正式发布应有明确边界。",
+          "同步临时文件并检查返回结果。在本模型中，v2的字节内容已保存，但目标名称还没有变化。若此时、即重命名之前发生崩溃，恢复后打开目标仍得到v1。临时文件可能需要清理，却不是已发布记录。语言运行时把缓冲区交给操作系统，与操作系统要求存储设备同步，是不同步骤，保证也不同。"
+        ]
+      },
+      {
+        "heading": "原子重命名改变当前可见的名称",
+        "paragraphs": [
+          "在同一个文件系统内，将准备好的临时文件重命名到目标位置，替换原名称。此后新打开目标的读者得到v2，不会在正常运行时看到名称指向半写入的v1、v2混合内容。已经打开旧文件的读者，仍可能继续读取v1；替换路径名称，并不会改写所有已有句柄背后的文件对象。",
+          "但在线原子替换本身，不代表崩溃持久化已经完成。本模型刻意允许：重命名后、父目录同步前断电，恢复出的目标可能是v1，也可能是v2。两种允许结果表示持久化步骤尚未完成。真实系统可能有额外保证或其他失败方式，不能把图中有限的结果集合推广为所有文件系统的承诺。"
+        ]
+      },
+      {
+        "heading": "同步目录，并如实处理失败",
+        "paragraphs": [
+          "还要同步所在目录，并检查这一步的结果。在给定模型中，它提交新的名称绑定；此后模拟崩溃，目标恢复为v2。完整顺序为：写临时文件、同步文件、重命名、同步目录。仅调用关闭，或只同步文件内容，不能自动补齐这条顺序中所描述的全部保证。",
+          "若同步失败，就不能如实报告预期的持久提交已经完成。重试需要了解当前版本，并采用能重复执行的恢复办法。多个文件一起修改，是更大的问题：分别原子重命名几次，并不会自动成为一个事务。可能需要日志、清单间接层、数据库事务或其他明确协议，而且每种协议仍有自己的假设与验证。"
+        ]
+      },
+      {
+        "heading": "AI生成产物也需要发布协议",
+        "paragraphs": [
+          "AI助手修改相册索引、生成报表时，应区分草稿生成、确定性校验，以及让版本对读者可见的发布步骤。内容正确性也是另一项责任：错误内容保存得再牢，也仍然是错误。按应用需要保留来源标识和可恢复旧版本，不能把一次工具成功响应当作任务完成的全部证据。",
+          "当前SQLite原子提交文档的价值，在于明确存储假设、步骤顺序和失败情景，而不是把一次写入等同于事务。2026年12月7日的智能体部署实践也强调验收证据。配套程序枚举本课约定的崩溃结果，不进行断电实验，不声称复现SQLite完整日志协议，也不认证生产文件系统。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "文件持久化与崩溃恢复",
+      "nodes": [
+        {
+          "label": "准备",
+          "detail": "写临时v2、校验、同步临时文件"
+        },
+        {
+          "label": "改变当前名称",
+          "detail": "同文件系统重命名：新打开看到v2"
+        },
+        {
+          "label": "提交名称",
+          "detail": "在给定模型中同步父目录"
+        },
+        {
+          "label": "崩溃结果",
+          "detail": "重命名前v1；目录同步前v1或v2；同步后v2"
+        }
+      ],
+      "caption": "区分文件替换的可见性，与明确模型下的崩溃持久性。",
+      "alt": "明确的存储模型按顺序写临时v2、同步文件、同文件系统重命名、同步父目录。模型中重命名前崩溃保留v1，重命名后目录同步前允许v1或v2，同步成功后保留v2。新打开与已打开旧文件的读者可能看到不同版本；这是模型假设，不是所有文件系统的保证。"
+    },
+    "walkthrough": [
+      {
+        "title": "准备持久内容",
+        "text": "写完并校验临时v2，发布前先同步文件。"
+      },
+      {
+        "title": "替换当前名称",
+        "text": "同一文件系统内原子重命名；旧句柄仍可读v1。"
+      },
+      {
+        "title": "提交目录",
+        "text": "检查父目录同步成功，再声称模型中的持久提交。"
+      },
+      {
+        "title": "枚举失败位置",
+        "text": "本模型允许重命名后、目录同步前恢复v1或v2，真实平台保证须另查。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "另一个读者看见v2，就证明断电后会保留。",
+        "correction": "运行时可见与崩溃持久性需要不同保证。"
+      },
+      {
+        "claim": "多个文件分别原子重命名，就组成一个事务。",
+        "correction": "多文件提交还需要额外的明确协议。"
+      }
+    ],
+    "industry": {
+      "title": "完整版本发布需要明确恢复办法",
+      "body": "文件清单与报表需要检查替换顺序，并约定中断更新后的恢复办法。"
+    },
+    "ai": {
+      "title": "生成内容与持久发布是两项工作",
+      "body": "AI清单应先通过内容校验再发布，错误答案持久保存也不会变正确。"
+    },
+    "takeaways": [
+      "看得见更新，与断电后还在，是两种保证",
+      "原子重命名改变当前可见的名称",
+      "AI生成产物也需要发布协议"
+    ],
+    "glossary": [
+      {
+        "term": "原子替换",
+        "definition": "名称切换时不暴露半写入的替换内容。"
+      },
+      {
+        "term": "持久性",
+        "definition": "给定故障模型下，指定变化能够保留的保证。"
+      },
+      {
+        "term": "文件同步",
+        "definition": "要求存储同步文件变化内容与必要元数据。"
+      },
+      {
+        "term": "目录项",
+        "definition": "名称与文件的绑定，其持久化与文件字节不同。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Linux fsync(2)",
+      "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+      "supports": "File-content and directory-entry synchronization are distinct.",
+      "supports_zh": "核对文件内容与目录项需要分别同步。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "Linux rename(2)",
+      "url": "https://man7.org/linux/man-pages/man2/rename.2.html",
+      "supports": "Online atomic replacement and existing open descriptions.",
+      "supports_zh": "核对在线原子替换与已有打开描述的行为。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "SQLite atomic commit",
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "supports": "Storage assumptions, ordering and failure handling; not used as a claim our toy implements SQLite.",
+      "supports_zh": "核对存储假设、顺序与失败处理，不声称本模型实现SQLite。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s4",
+      "title": "Anthropic agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "supports": "Current acceptance-evidence context for an AI artifact workflow.",
+      "supports_zh": "AI产物工作流中的当代验收证据背景。",
+      "checked": "2026-12-10",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-10",
+      "publication_date_status": "dated provider publication"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

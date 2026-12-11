@@ -67,3 +67,20 @@ changing the original report totals or the default lost-response demonstration.
 两者均是完整示例，不是练习。交互图解需要浏览器 JavaScript；关闭时保留静态图和
 完整文字状态。离线助手没有生成模型，检索可能漏掉相关资料，少量固定案例通过
 不代表通用准确率或生产安全保证。具体实现和边界见各目录说明。
+
+## Seasons 10–13 / 第十至十三期
+
+The optional versioned-delivery example needs Git 2.28+. The database-policy-models example needs SQLite 3.37+ linked into Python for STRICT tables. No Python package installation or AI account is needed.
+
+可选的版本交付示例需要 Git 2.28 及以上；数据库约束示例需要 Python 所链接的 SQLite 3.37 及以上。不需要安装第三方 Python 包或注册 AI 账户。
+
+- Season 10: [software-mechanisms](software-mechanisms/README.md) — Actual Python object, CSV/file-publication and algorithm traces with independent expected results; operation counts are not timings. / 实际复算Python对象、CSV文件发布与算法轨迹，采用独立预期；操作计数不是耗时测量。
+- Season 10: [versioned-delivery](versioned-delivery/README.md) — Actual isolated local Git merge, boundary regression and explicit synthetic release gates; requires Git 2.28+ and does not run an AI agent or deploy a service. / 真实独立本地Git合并、边界回归与明确的合成发布门槛；需要Git 2.28+，不运行AI智能体或上线服务。
+- Season 11: [hardware-traces](hardware-traces/README.md) — Exact four-bit adder, fully specified pipeline and instruction models, plus decimal-unit resource bounds; no real hardware timing. / 四位加法、明确条件的流水线与指令模型，以及十进制单位的资源下界；不测量真实硬件耗时。
+- Season 11: [system-coordination](system-coordination/README.md) — Actual local descriptor/thread behavior with deterministic queue and crash-persistence models; not a power-cut test. / 实际本地文件描述符和线程行为，配合确定性队列与崩溃持久化模型；没有进行断电测试。
+- Season 11: [serving-transport](serving-transport/README.md) — Synthetic batch admission, stream ordering, retry deadlines and cancellation identities; no provider, GPU or network measurements. / 合成批处理接入、流内顺序、重试截止时间与取消标识；不测量厂商服务、GPU或真实网络。
+- Season 12: [database-policy-models](database-policy-models/README.md) — Actual SQLite constraints, transactions and snapshot reads with fixed permission and calibration models; requires SQLite 3.37+. / 实际SQLite约束、事务与快照读取，配合明确的权限和校准模型；需要SQLite 3.37+。
+- Season 12: [ai-evaluation-mechanisms](ai-evaluation-mechanisms/README.md) — Exact noise arithmetic, retrieval metrics, constrained fixed tool proposals and scorecard denominators; no AI model or benchmark run. / 精确复算噪声关系、检索指标、固定工具提案的权限检查与评估分母；不运行AI模型或基准评测。
+- Season 12: [security-evidence](security-evidence/README.md) — Actual SHA-256 and SQLite recovery replay, with explicit TLS and tool-policy models; no encryption implementation, physical recovery or AI execution. / 实际SHA-256与SQLite恢复重放，配合明确的TLS条件和工具授权模型；不实现加密、不进行物理恢复或AI运行。
+- Season 13: [graphics-interaction](graphics-interaction/README.md) — Exact projection and sample coordinates, version-bound photo undo and a synthetic voice-interruption controller; no renderer, audio capture or AI service. / 精确复算投影与采样点、绑定版本的照片撤销和语音打断控制模型；不运行渲染器、音频采集或AI服务。
+- Season 13: [evidence-decisions](evidence-decisions/README.md) — Scoped metadata migration and exact cost, paired-count and energy calculations, with symbolic required security profiles; supplied teaching inputs only. / 保留权限范围的数据迁移，精确复算成本、成对计数和能源单位，并检查必须满足的符号化安全配置；全部使用明确的教学输入。

@@ -1,0 +1,336 @@
+{
+  "113": {
+    "kind": "stable-min-heap",
+    "jobs": [
+      [
+        4,
+        0,
+        "A"
+      ],
+      [
+        2,
+        1,
+        "B"
+      ],
+      [
+        2,
+        2,
+        "C"
+      ],
+      [
+        1,
+        3,
+        "D"
+      ]
+    ],
+    "key": "(priority,arrival), smaller first",
+    "insert_D_states": [
+      [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      [
+        "B",
+        "D",
+        "C",
+        "A"
+      ],
+      [
+        "D",
+        "B",
+        "C",
+        "A"
+      ]
+    ],
+    "pop_D_states": [
+      [
+        "A",
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "A",
+        "C"
+      ]
+    ],
+    "pop_order": [
+      "D",
+      "B",
+      "C",
+      "A"
+    ],
+    "assumptions": [
+      "0-based array",
+      "children2i+1,2i+2",
+      "ordinary heap does not synchronize",
+      "key not mutated in place"
+    ]
+  },
+  "114": {
+    "kind": "directed-shortest-path",
+    "vertices": [
+      "S",
+      "A",
+      "B",
+      "C",
+      "T"
+    ],
+    "edges": [
+      [
+        "S",
+        "A",
+        1
+      ],
+      [
+        "S",
+        "B",
+        4
+      ],
+      [
+        "A",
+        "C",
+        1
+      ],
+      [
+        "C",
+        "T",
+        1
+      ],
+      [
+        "B",
+        "T",
+        1
+      ]
+    ],
+    "bfs_adjacency_order": {
+      "S": [
+        "A",
+        "B"
+      ],
+      "A": [
+        "C"
+      ],
+      "B": [
+        "T"
+      ],
+      "C": [
+        "T"
+      ],
+      "T": []
+    },
+    "bfs_path": [
+      "S",
+      "B",
+      "T"
+    ],
+    "bfs_edges": 2,
+    "bfs_weight": 5,
+    "bfs_queue_states": [
+      [
+        "S"
+      ],
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "T"
+      ],
+      [
+        "T"
+      ],
+      []
+    ],
+    "dijkstra_target_path": [
+      "S",
+      "A",
+      "C",
+      "T"
+    ],
+    "dijkstra_weight": 3,
+    "dijkstra_settled_until_target": [
+      [
+        "S",
+        0
+      ],
+      [
+        "A",
+        1
+      ],
+      [
+        "C",
+        2
+      ],
+      [
+        "T",
+        3
+      ]
+    ],
+    "counterexample_negative_edges": [
+      [
+        "S",
+        "A",
+        2
+      ],
+      [
+        "S",
+        "B",
+        5
+      ],
+      [
+        "B",
+        "A",
+        -4
+      ]
+    ],
+    "negative_best_A": 1,
+    "assumptions": [
+      "main graph weights nonnegative",
+      "do not stop at first discovery",
+      "lazy duplicates skip stale key",
+      "finite static graph"
+    ]
+  },
+  "115": {
+    "kind": "probe-count-and-synthetic-cost",
+    "keys": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+    ],
+    "queries": [
+      1,
+      15,
+      8,
+      9
+    ],
+    "linear_probe_counts": [
+      1,
+      8,
+      8,
+      5
+    ],
+    "linear_total": 22,
+    "binary_probe_counts": [
+      4,
+      3,
+      3,
+      1
+    ],
+    "binary_total": 11,
+    "binary_indices": [
+      [
+        4,
+        2,
+        1,
+        0
+      ],
+      [
+        4,
+        6,
+        7
+      ],
+      [
+        4,
+        2,
+        3
+      ],
+      [
+        4
+      ]
+    ],
+    "results": [
+      0,
+      7,
+      null,
+      4
+    ],
+    "synthetic_sort_cost": 40,
+    "linear_four_groups": 88,
+    "binary_four_groups": 84,
+    "break_even_strict_integer_groups": 4,
+    "assumptions": [
+      "linear scans to equality or end; no sorted early stop",
+      "binary halfopen lohi midpointfloor",
+      "one probed element counts once",
+      "work units synthetic, not timings"
+    ]
+  },
+  "116": {
+    "kind": "greedy-interval-and-counterexample",
+    "intervals": [
+      [
+        "A",
+        0,
+        6
+      ],
+      [
+        "B",
+        1,
+        2
+      ],
+      [
+        "C",
+        2,
+        3
+      ],
+      [
+        "D",
+        3,
+        4
+      ]
+    ],
+    "half_open": true,
+    "earliest_start_selected": [
+      "A"
+    ],
+    "earliest_finish_selected": [
+      "B",
+      "C",
+      "D"
+    ],
+    "max_count": 3,
+    "values": {
+      "A": 10,
+      "B": 2,
+      "C": 2,
+      "D": 2
+    },
+    "weighted_greedy_value": 6,
+    "weighted_optimum": 10,
+    "coin_denominations": [
+      1,
+      3,
+      4
+    ],
+    "amount": 6,
+    "greedy_coins": [
+      4,
+      1,
+      1
+    ],
+    "optimal_coins": [
+      3,
+      3
+    ],
+    "assumptions": [
+      "single resource",
+      "offline known intervals",
+      "equal-value count objective needed for exchange proof",
+      "weighted objective differs"
+    ]
+  }
+}

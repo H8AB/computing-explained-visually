@@ -1,0 +1,294 @@
+{
+  "id": "143",
+  "unit_id": "T10-L3",
+  "slug": "backup-restore-rpo-rto",
+  "track": "T10",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T10-L3",
+    "T05-L4"
+  ],
+  "prerequisites": [
+    "47",
+    "54"
+  ],
+  "original_title_zh": "在封闭样例中检查安全设计",
+  "original_title_en": "Checking a design in a closed teaching environment",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-143"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "dek": "A snapshot-and-log example separates how much data is lost from how long a service is unavailable.",
+    "scenario": "The shopping database has backups, but can the team show which orders return and when checkout becomes usable?",
+    "walkthrough": [
+      {
+        "title": "Set targets",
+        "text": "RPO≤5 minutes; RTO≤30 minutes for the defined service."
+      },
+      {
+        "title": "Restore the chain",
+        "text": "Snapshot orders 1–100 plus complete logs 101–110 yield 110 orders."
+      },
+      {
+        "title": "Check the loss",
+        "text": "09:12 minus 09:10 is 2 minutes; orders 111 and 112 are absent."
+      },
+      {
+        "title": "Check availability",
+        "text": "09:40−09:12=28 minutes; verify the restored service before claiming success."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A successful backup job proves recovery.",
+        "correction": "A usable recovery needs valid data, keys, configuration and service checks."
+      },
+      {
+        "claim": "RPO and RTO are the same clock.",
+        "correction": "RPO concerns lost recent data; RTO concerns service interruption."
+      }
+    ],
+    "industry": {
+      "title": "Restore the business capability",
+      "body": "Recovery includes data, identity, keys, configuration and dependencies, with named owners and tested procedures."
+    },
+    "ai": {
+      "title": "Inventory AI state separately",
+      "body": "Source records, indexes, prompts, model settings and tool credentials have different rebuild and retention requirements."
+    },
+    "takeaways": [
+      "State recovery objectives separately from actual observations.",
+      "Verify a consistent snapshot-and-log chain.",
+      "Measure data loss and service outage with their own clocks."
+    ],
+    "glossary": [
+      {
+        "term": "RPO",
+        "definition": "The target maximum acceptable loss of recent updates."
+      },
+      {
+        "term": "RTO",
+        "definition": "The target maximum duration for restoring a defined service."
+      },
+      {
+        "term": "Recovery point",
+        "definition": "The data state actually available after restoration."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Objectives and observed recovery are different",
+        "paragraphs": [
+          "A recovery point objective, RPO, expresses how much recent data loss the organization is willing to tolerate, commonly as a time window. A recovery time objective, RTO, sets the target duration for restoring a defined service after disruption. Both require a service boundary and assumptions about failure. Neither objective becomes an achieved result merely because a backup job ran successfully.",
+          "The shopping example targets at most 5 minutes of lost updates and 30 minutes of outage. The actual recovery must establish which data point was restored and when the service was usable again. Restoring a database file without its keys, permissions, application configuration or dependencies may not restore the service. Record objectives before an incident and compare them with observed evidence afterward."
+        ]
+      },
+      {
+        "heading": "A snapshot and logs form a recovery chain",
+        "paragraphs": [
+          "At 09:00, the snapshot contains order IDs 1 through 100. Archived logs through 09:10 contain committed orders 101 through 110. A consistent recovery begins from the snapshot, checks the log sequence and replays complete committed records under the stated format. Missing or corrupted links can invalidate the claimed recovery point even when individual backup files exist.",
+          "Integrity checks should be paired with semantic checks such as unique order identifiers, expected counts and application invariants. A copied file can have a matching hash yet be an inconsistent snapshot taken across several changing files. Use the database’s supported backup and recovery mechanisms in real systems; this lesson’s ordered record model deliberately isolates the arithmetic and verification structure."
+        ]
+      },
+      {
+        "heading": "Compute the actual loss and outage",
+        "paragraphs": [
+          "Assume the primary data store is lost and unrecoverable at 09:12, after unarchived orders 111 and 112 were committed. Replaying the available snapshot and logs yields 110 orders and loses those last two under this model. The recovered data point is 09:10, so the actual lost-update window is 09:12 minus 09:10, or 2 minutes. That meets the 5-minute RPO target for this fixture, not for every possible incident.",
+          "The defined shopping service becomes usable again at 09:40. Outage is 09:40 minus 09:12, or 28 minutes, which meets the 30-minute RTO target. These are synthetic timestamps and supplied recovery events, not measured infrastructure performance. Two lost orders and a two-minute loss window are different quantities; the relationship depends on the workload rather than a universal conversion from time to records."
+        ]
+      },
+      {
+        "heading": "Isolation and key recovery matter",
+        "paragraphs": [
+          "An online backup controlled by the same compromised credentials as production can be deleted or encrypted by an attacker. Separate privileges, protected retention and offline or appropriately immutable copies reduce particular failure paths. They do not guarantee that stored data is clean or that every destructive scenario is covered. Recovery should use a trusted environment and verify both the data and the service behavior.",
+          "Encrypted backups also require available authorized decryption keys. Losing the only key can make a perfectly preserved backup unusable; keeping an unrestricted key beside every backup can defeat the intended isolation. Retention, privacy deletion and access auditing must be designed together. Restoring older data may reintroduce records that were later deleted, so deletion obligations require an explicit reconciliation process."
+        ]
+      },
+      {
+        "heading": "AI operations increase the recovery surface",
+        "paragraphs": [
+          "The Canadian Cyber Centre’s January 2026 emergency-preparedness guidance distinguishes incident response, business continuity and disaster recovery. Current government and engineering guidance continues to emphasize verified recovery rather than backup existence. An AI assistant adds prompts, source documents, indexes, model configurations and tool credentials to the inventory, with different authoritative sources and rebuild costs.",
+          "An index may be reproducible from authorized source records, while a committed order or required audit trail may be irreplaceable. Give an AI maintenance tool only the permissions its recovery task needs; automatic cleanup must not erase the only usable copy. Our fixed record replay sends no private data and simulates no ransomware. It demonstrates a checkable recovery calculation, not a complete operational continuity plan."
+        ]
+      }
+    ],
+    "title": "Backups, recovery points and recovery time",
+    "diagram": {
+      "kind": "grid",
+      "title": "Backups, recovery points and recovery time",
+      "nodes": [
+        {
+          "label": "Snapshot at 09:00",
+          "detail": "Orders 1–100"
+        },
+        {
+          "label": "Archived through 09:10",
+          "detail": "Replay orders 101–110; total 110"
+        },
+        {
+          "label": "Primary lost at 09:12",
+          "detail": "Orders 111 and 112 are unarchived"
+        },
+        {
+          "label": "Service at 09:40",
+          "detail": "2-minute loss window; 28-minute outage"
+        }
+      ],
+      "caption": "Synthetic timestamps and record replay. Targets are RPO 5 minutes and RTO 30 minutes; achieved loss 2 minutes and outage 28 minutes apply only to this fixture. The primary store is assumed unrecoverable; reconstruction uses only the stated backup chain.",
+      "alt": "The 09:00 snapshot contains 100 orders, and logs through 09:10 add 10. Unrecoverable loss of the primary datastore at 09:12 leaves orders 111 and 112 unavailable from the stated backup chain. Service returns at 09:40, giving a 2-minute loss window and a 28-minute outage."
+    }
+  },
+  "zh": {
+    "dek": "用快照与日志区分：丢失多少近期数据，以及服务停了多久。",
+    "scenario": "购物数据库虽然有备份，但团队能说明恢复哪些订单、结账何时重新可用吗？",
+    "walkthrough": [
+      {
+        "title": "确定目标",
+        "text": "约定服务RPO≤5分钟，RTO≤30分钟。"
+      },
+      {
+        "title": "恢复记录链",
+        "text": "快照1—100加完整日志101—110，恢复110条。"
+      },
+      {
+        "title": "检查丢失",
+        "text": "09:12−09:10=2分钟，缺少111、112。"
+      },
+      {
+        "title": "检查可用性",
+        "text": "09:40−09:12=28分钟，核对服务后再声称恢复成功。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "备份任务成功就证明能恢复。",
+        "correction": "有效恢复还需要数据、密钥、配置和服务检查。"
+      },
+      {
+        "claim": "RPO与RTO量的是同一段时间。",
+        "correction": "RPO关注近期数据丢失，RTO关注服务中断。"
+      }
+    ],
+    "industry": {
+      "title": "恢复业务能力",
+      "body": "恢复包括数据、身份、密钥、配置和依赖，需要负责人和经过验证的流程。"
+    },
+    "ai": {
+      "title": "分别登记AI状态",
+      "body": "源记录、索引、提示词、模型设置与工具凭据，有不同的重建和保留要求。"
+    },
+    "takeaways": [
+      "把恢复目标与实际观察分开。",
+      "验证一致的快照和日志链。",
+      "分别计算数据丢失窗口与服务中断时间。"
+    ],
+    "glossary": [
+      {
+        "term": "RPO",
+        "definition": "可以接受的近期更新丢失窗口目标。"
+      },
+      {
+        "term": "RTO",
+        "definition": "恢复约定服务所允许的中断时长目标。"
+      },
+      {
+        "term": "恢复点",
+        "definition": "恢复完成后实际可用的数据状态。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "恢复目标与实际结果不同",
+        "paragraphs": [
+          "恢复点目标RPO说明组织可以容忍丢失多少近期数据，常用时间窗口表达；恢复时间目标RTO规定某项服务中断后应在多久内恢复。两者都要说明服务边界和失败假设。备份任务显示成功，并不意味着恢复目标已经实现，更不能直接当成恢复能力的实测结果。",
+          "购物例子允许最多丢失5分钟更新，最多中断30分钟。实际恢复需要确认回到了哪个数据时点，以及服务何时重新可用。只恢复数据库文件，如果密钥、权限、应用配置或依赖没恢复，服务仍可能不可用。应事先记录目标，事后再与观察证据比较。"
+        ]
+      },
+      {
+        "heading": "快照与日志组成恢复链",
+        "paragraphs": [
+          "09:00的快照保存订单编号1到100；归档到09:10的日志保存已提交订单101到110。一致恢复应从快照开始，核对日志顺序，再按约定格式重放完整提交记录。即使文件都在，只要中间缺了一段或被破坏，就可能无法声称恢复到了预期时点。",
+          "完整性检查还要结合业务检查，例如订单编号唯一、记录数正确和应用不变量。复制文件即使哈希相符，也可能是跨多个变化文件获得的不一致快照。真实数据库应使用自身支持的备份恢复机制；本课采用顺序记录模型，只突出恢复链、算术和验证结构。"
+        ]
+      },
+      {
+        "heading": "复算实际丢失窗口与中断时间",
+        "paragraphs": [
+          "假设09:12主存储损毁且不可恢复；此前订单111、112已经提交，但尚未归档。本模型重放已有快照和日志后恢复110条订单，丢失这最后两条。恢复数据点为09:10，实际丢失窗口为09:12减09:10，即2分钟；在这组固定条件下满足5分钟RPO目标，不代表所有事故都能满足。",
+          "约定的购物服务在09:40重新可用，因此中断时间为09:40减09:12，即28分钟，满足30分钟RTO目标。这些是合成时间戳和给定恢复事件，不是基础设施耗时实测。丢两条订单与丢两分钟更新是不同数量；两者关系取决于负载，不能把时间普遍换算成固定记录数。"
+        ]
+      },
+      {
+        "heading": "隔离与密钥恢复同样重要",
+        "paragraphs": [
+          "如果在线备份与生产使用同一组已经失陷的凭据，攻击者也可能删除或加密备份。分离权限、保护保留期，以及离线或适当不可变副本，可以降低特定故障路径，却不能保证数据一定干净，也不能覆盖所有破坏情形。恢复应在可信环境里，同时核对数据和服务行为。",
+          "加密备份还需要可用且获得授权的解密密钥。唯一密钥丢失，保存完好的备份也可能无法使用；若每份备份旁都放着不受限制的密钥，又会破坏隔离目的。保留、隐私删除和访问审计要一起设计，因为恢复旧数据可能重新带回后来删除的记录，需要明确核对处理。"
+        ]
+      },
+      {
+        "heading": "AI运维扩大了恢复对象范围",
+        "paragraphs": [
+          "加拿大网络安全中心2026年1月应急准备指南区分事件响应、业务连续性与灾难恢复。当前政府和工程资料仍强调验证恢复，而不只是确认备份存在。AI助手还增加了提示词、源文档、索引、模型配置和工具凭据，它们的权威来源与重建成本各不相同。",
+          "索引可能可以从已授权源记录重建，已提交订单或必须保留的审计记录却未必能再造。AI维护工具只应拥有恢复任务需要的权限，自动清理不能抹掉唯一可用副本。本例固定记录重放不发送私人数据，也不模拟勒索软件；它展示可核对的恢复计算，不是一份完整业务连续性方案。"
+        ]
+      }
+    ],
+    "title": "备份恢复、数据丢失窗口与恢复时间",
+    "diagram": {
+      "kind": "grid",
+      "title": "备份恢复、数据丢失窗口与恢复时间",
+      "nodes": [
+        {
+          "label": "09:00快照",
+          "detail": "订单1—100"
+        },
+        {
+          "label": "归档到09:10",
+          "detail": "重放101—110，共110条"
+        },
+        {
+          "label": "09:12主存储损毁",
+          "detail": "111、112尚未归档"
+        },
+        {
+          "label": "09:40服务恢复",
+          "detail": "丢失窗口2分钟；中断28分钟"
+        }
+      ],
+      "caption": "合成时间戳与记录重放。目标RPO为5分钟、RTO为30分钟；实际2分钟丢失窗口与28分钟中断只适用于本例。假设主存储不可恢复，只用所列备份链重建。",
+      "alt": "09:00快照有100条订单，归档到09:10的日志增加10条；09:12主存储损毁且不可恢复，所列备份缺少两条未归档订单，09:40服务恢复，得到2分钟丢失窗口与28分钟中断。"
+    }
+  },
+  "sources": [
+    {
+      "id": "canada-continuity",
+      "title": "Canadian Cyber Centre · Emergency preparedness ITSM10.014",
+      "url": "https://www.cyber.gc.ca/en/guidance/improving-cyber-security-resilience-through-emergency-preparedness-planning-itsm10014",
+      "supports": "January 2026 guidance distinguishes incident response, business continuity and disaster recovery.",
+      "supports_zh": "2026年1月指南区分事件响应、业务连续性与灾难恢复。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "irs-rpo-rto",
+      "title": "IRS · Continuity Planning",
+      "url": "https://www.irs.gov/irm/part10/irm_10-006-001",
+      "supports": "Definitions and service-scoped planning context for RPO and RTO.",
+      "supports_zh": "RPO、RTO定义及服务范围下的规划背景。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-consistent-backup",
+      "title": "SQLite · Online Backup API",
+      "url": "https://www.sqlite.org/backup.html",
+      "supports": "Database-supported consistent snapshot creation, distinct from arbitrary file copying; the lesson fixture is not a SQLite backup implementation.",
+      "supports_zh": "数据库支持的一致快照创建，与任意文件复制不同；教学模型不实现SQLite备份。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

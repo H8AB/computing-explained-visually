@@ -1,0 +1,303 @@
+{
+  "id": "153",
+  "unit_id": "T12-L2",
+  "slug": "data-export-interoperability",
+  "track": "T12",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L2",
+    "T07-L5"
+  ],
+  "prerequisites": [
+    "35",
+    "60"
+  ],
+  "original_title_zh": "技术系统怎样塑造社会结果",
+  "original_title_en": "How systems shape social outcomes",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-153"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "dek": "Move a knowledge assistant’s records without losing identity, versions, permissions or deletion state.",
+    "scenario": "A platform offers a data export. Will the imported assistant preserve what each user may read?",
+    "walkthrough": [
+      {
+        "title": "Select scope",
+        "text": "Export Alice’s D1 and D3; exclude Bob’s D2."
+      },
+      {
+        "title": "Map identity",
+        "text": "Translate Alice to acctA explicitly."
+      },
+      {
+        "title": "Import semantics",
+        "text": "Keep D1 version 2, text policy 2 and mapped access; keep D3 deleted."
+      },
+      {
+        "title": "Verify behavior",
+        "text": "One live document and one tombstone; acctA can read D1, Bob cannot."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Valid JSON means a correct migration.",
+        "correction": "The target must preserve defined meaning and authority."
+      },
+      {
+        "claim": "A shared tool protocol exports the whole application.",
+        "correction": "Protocol scope and full application state are different."
+      }
+    ],
+    "industry": {
+      "title": "Count the actual exit work",
+      "body": "Identity mapping, source preservation, index rebuilds, workflow changes and recovery contribute to platform migration effort."
+    },
+    "ai": {
+      "title": "Context exchange is not full portability",
+      "body": "Observed MCP draft architecture has a defined scope; source data, model-dependent indexes and application behavior still need separate migration contracts."
+    },
+    "takeaways": [
+      "Define the exchange contract before choosing a format.",
+      "Preserve versions, permissions and deletion state.",
+      "Verify target behavior, not only file counts."
+    ],
+    "glossary": [
+      {
+        "term": "Interoperability",
+        "definition": "Systems exchange information while preserving agreed meaning and behavior."
+      },
+      {
+        "term": "Tombstone",
+        "definition": "A marker retaining the fact and version of a deletion."
+      },
+      {
+        "term": "Identity map",
+        "definition": "An explicit correspondence between source and target principals."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "A file format is only one layer of interoperability",
+        "paragraphs": [
+          "Exporting data means producing bytes that another system can read. Interoperability also requires preserving what the records mean and how they may be used. A JSON file can be syntactically valid while losing units, versions, relationships or access rules. An AI assistant migrated to a new platform can therefore appear to have all its documents while returning different or unauthorized answers.",
+          "Describe the exchange contract before moving data: identifiers, encoding, field meanings, versions, relationships, allowed readers and deletion state. Some application behavior depends on proprietary features that a format does not represent. A portable data file is valuable, but it is not a complete copy of an application, its permission system or the organization’s operating procedures."
+        ]
+      },
+      {
+        "heading": "Trace a scoped knowledge migration",
+        "paragraphs": [
+          "The synthetic source contains D1 version 2, whose text is policy 2 and whose owner and allowed reader are Alice. D2 belongs to Bob and is outside this migration’s authorized scope. D3 is Alice’s version 3 deletion marker, with no retained document text. The authorized export selects D1 and D3, rather than every record that happens to exist in the source.",
+          "The target identity map explicitly translates Alice to acctA. Import D1 with its identifier, version, text and mapped allowed reader; import D3 as a tombstone, not a live document. The expected target has one readable live document, D1, and one deletion marker, D3. Bob still cannot read D1. These expectations specify behavior, not merely a count of transferred files."
+        ]
+      },
+      {
+        "heading": "Check both bytes and semantics",
+        "paragraphs": [
+          "A digest can confirm exact exported bytes when the reference digest and transfer are trusted. If the target uses a different serialization, define a canonical representation or compare specified semantic fields instead of expecting arbitrary JSON formatting to match byte for byte. Duplicate identifiers, missing references or silently converted numeric values can still change meaning even when a parser accepts the file.",
+          "A CSV containing only D1’s text loses its access list, version and D3’s deletion marker. Importing that text as public or resurrecting D3 would violate the exchange contract. Reject an unmapped identity or unresolved required field rather than silently granting broad access. Record any intentional transformation so that the migration result can be reviewed and reversed where appropriate."
+        ]
+      },
+      {
+        "heading": "Migration includes dependencies and exit costs",
+        "paragraphs": [
+          "Embeddings, indexes, tool configuration and evaluation fixtures may depend on a model, tokenizer or provider interface. Keeping source text is often more portable than keeping only an opaque index, but rebuilding can cost time and computation. A target’s search ranking may change even with identical documents. Preserve the source of truth and define which outcomes must remain stable versus which will be re-evaluated.",
+          "Export capability does not automatically include a license to redistribute every third-party document or permission to move private data to another destination. Review the actual authorized scope and relevant agreements. Operational exit costs also include identity remapping, workflow changes, monitoring and rollback. These are concrete engineering and organizational tasks rather than a reason to treat every open format as sufficient interoperability."
+        ]
+      },
+      {
+        "heading": "Current AI protocols have a narrower scope",
+        "paragraphs": [
+          "The MCP architecture overview observed on December 11, 2026 explicitly focuses on context exchange rather than dictating how an AI application uses models or manages context. This current draft documentation illustrates why a shared tool protocol is not a universal application-export format. W3C data best practices and DCAT 3 separately emphasize metadata and access-rights description; descriptions do not themselves enforce permissions.",
+          "The complete fixture here serializes selected records and verifies identities, versions, content and tombstones. It contacts no platform and claims no compatibility certification. A friendly migration explanation should tell users what was transferred, what changed and what still needs checking. The durable lesson is to test the meaning and authority of migrated data, not only the fact that a download completed."
+        ]
+      }
+    ],
+    "title": "Data export, interoperability and platform migration",
+    "diagram": {
+      "kind": "grid",
+      "title": "Data export, interoperability and platform migration",
+      "nodes": [
+        {
+          "label": "Authorized source",
+          "detail": "D1:v2 live; D3:v3 tombstone; exclude Bob’s D2"
+        },
+        {
+          "label": "Identity mapping",
+          "detail": "Alice → acctA"
+        },
+        {
+          "label": "Preserve meaning",
+          "detail": "Identifier, version, text, access and deletion"
+        },
+        {
+          "label": "Target checks",
+          "detail": "acctA reads D1; D3 stays deleted; Bob is denied"
+        }
+      ],
+      "caption": "Synthetic scoped migration, no platform connection. Metadata description is not permission enforcement; explicit target checks are required.",
+      "alt": "Alice’s export contains live D1 and deleted D3, excluding Bob’s D2. Mapping Alice to acctA preserves D1 access and D3’s tombstone, with Bob still denied."
+    }
+  },
+  "zh": {
+    "dek": "迁移知识助手记录时，保留身份、版本、权限和删除状态。",
+    "scenario": "平台提供数据导出，导入后的助手能否保留每个人原本的阅读范围？",
+    "walkthrough": [
+      {
+        "title": "选择范围",
+        "text": "导出Alice的D1、D3，排除Bob的D2。"
+      },
+      {
+        "title": "映射身份",
+        "text": "明确把Alice转换为acctA。"
+      },
+      {
+        "title": "保留含义",
+        "text": "D1保持版本2、正文policy 2和映射权限；D3保持删除。"
+      },
+      {
+        "title": "验证行为",
+        "text": "一篇未删除文档、一个删除标记；acctA可读D1，Bob不能。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "JSON合法就说明迁移正确。",
+        "correction": "还要保留约定的含义与授权。"
+      },
+      {
+        "claim": "共享工具协议能导出整个应用。",
+        "correction": "协议范围与完整应用状态不同。"
+      }
+    ],
+    "industry": {
+      "title": "计算真正的退出工作",
+      "body": "身份映射、保留源数据、重建索引、流程调整与恢复，都影响平台迁移成本。"
+    },
+    "ai": {
+      "title": "上下文交换不等于完整可迁移性",
+      "body": "所核对MCP架构草案有明确范围；源数据、模型相关索引与应用行为仍需独立迁移约定。"
+    },
+    "takeaways": [
+      "选择格式前，先确定交换约定。",
+      "保留版本、权限和删除状态。",
+      "检查目标行为，不只数文件。"
+    ],
+    "glossary": [
+      {
+        "term": "互操作",
+        "definition": "系统交换信息时，保留约定的含义和行为。"
+      },
+      {
+        "term": "删除标记",
+        "definition": "保留删除事实及其版本的标记。"
+      },
+      {
+        "term": "身份映射",
+        "definition": "明确对应源系统与目标系统中的主体。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "文件格式只是互操作的一层",
+        "paragraphs": [
+          "导出数据是产生另一套系统能读取的字节；互操作还要求保留记录的含义与使用规则。JSON文件即使语法正确，也可能丢失单位、版本、关联或权限。知识助手搬到新平台后，表面上文档都在，却可能给出不同答案，甚至向不该看到的人返回内容。",
+          "迁移前应说明交换约定：标识符、编码、字段含义、版本、关系、允许读者和删除状态。有些应用行为依赖文件格式无法表达的专有功能。因此，可携带数据文件很有价值，但它不是应用、权限系统和组织流程的完整副本，也不能只凭文件能打开就宣布迁移成功。"
+        ]
+      },
+      {
+        "heading": "完整跟踪一次有范围的知识迁移",
+        "paragraphs": [
+          "合成源数据中，D1为版本2，正文是policy 2，所有者和允许读者都是Alice；D2属于Bob，不在本次授权迁移范围内；D3是Alice的版本3删除标记，已经没有正文。已授权导出应选择D1和D3，而不是把源系统里碰巧存在的所有记录全部搬走。",
+          "目标身份映射明确把Alice对应为acctA。导入D1时保留标识符、版本、正文和映射后的允许读者；D3应导入为删除标记，不能重新变成未删除文档。目标预期是一篇可读文档D1和一个删除标记D3，Bob仍不能读取D1。这些要求检查的是行为，而不只是传了几个文件。"
+        ]
+      },
+      {
+        "heading": "同时核对字节与含义",
+        "paragraphs": [
+          "在参考摘要和传输可信的条件下，摘要可以核对导出字节是否改变。如果目标使用另一种序列化，应规定规范化表示，或逐项比较指定语义字段，不能要求任意JSON排版都逐字节相同。标识符重复、关联缺失、数值被静默转换，即使解析成功，也可能改变含义。",
+          "只保留D1正文的CSV会丢掉访问列表、版本和D3删除标记。若导入后把正文设成公开，或把D3重新变成文档，就违背交换约定。身份无法映射或必要字段无法解释时，应拒绝，而不是默认扩大权限。有意转换也要记录，才能审查，并在适当情况下回退。"
+        ]
+      },
+      {
+        "heading": "迁移还包括依赖与退出成本",
+        "paragraphs": [
+          "嵌入、索引、工具配置和评测数据，可能依赖模型、分词器或提供方接口。保留源文档通常比只保留不透明索引更容易迁移，但重建仍要时间和计算成本；即使文档相同，目标检索排序也可能改变。应保留权威源，并说明哪些结果必须保持、哪些需要重新评估。",
+          "系统支持导出，不会自动赋予重新分发第三方文档的许可，也不会授权把私有数据移动到任意目标。需要核对真正授权范围和适用约定。退出成本还包括身份映射、流程调整、监测和回退。这些是实际工程与组织工作，不能因为采用了开放格式就视为已经完成。"
+        ]
+      },
+      {
+        "heading": "当前AI协议也有自己的范围",
+        "paragraphs": [
+          "2026年12月11日核对的MCP架构草案，明确聚焦上下文交换，不规定应用怎样使用模型或管理上下文。共享工具协议因此不等于通用应用导出格式。W3C数据最佳实践和DCAT 3另外强调元数据与访问权描述；描述这些信息，也不等于自动执行权限。",
+          "本例序列化选定记录，再检查身份、版本、正文和删除标记，不连接真实平台，也不声称通过兼容性认证。用户友好的迁移说明应讲清搬了什么、改了什么、还有什么要检查。长期原则是核对迁移后的含义与授权，不只确认下载已经完成。"
+        ]
+      }
+    ],
+    "title": "数据导出、互操作与平台迁移",
+    "diagram": {
+      "kind": "grid",
+      "title": "数据导出、互操作与平台迁移",
+      "nodes": [
+        {
+          "label": "授权来源",
+          "detail": "D1版本2未删除；D3版本3已删；排除Bob的D2"
+        },
+        {
+          "label": "身份映射",
+          "detail": "Alice→acctA"
+        },
+        {
+          "label": "保留含义",
+          "detail": "编号、版本、正文、权限和删除"
+        },
+        {
+          "label": "目标检查",
+          "detail": "acctA可读D1；D3仍删除；Bob被拒"
+        }
+      ],
+      "caption": "有范围的合成迁移，不连接平台；元数据描述不等于权限执行，仍需检查目标行为。",
+      "alt": "Alice范围内导出未删除文档D1和删除标记D3，不含Bob的D2；Alice映射acctA后，保留D1访问与D3删除，Bob仍不能读。"
+    }
+  },
+  "sources": [
+    {
+      "id": "w3c-data-practices",
+      "title": "W3C · Data on the Web Best Practices",
+      "url": "https://www.w3.org/TR/dwbp/",
+      "supports": "Metadata, provenance, versioning and understandable reuse.",
+      "supports_zh": "元数据、来源、版本与可理解复用。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "dcat3",
+      "title": "W3C · DCAT 3",
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "supports": "Dataset metadata, versions and access-rights description, not enforcement.",
+      "supports_zh": "数据集元数据、版本与访问权描述，不等于执行权限。",
+      "checked": "2026-12-11",
+      "published_at": "2024-08-22"
+    },
+    {
+      "id": "json-format",
+      "title": "IETF · RFC8259 JSON",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "supports": "Data-interchange syntax is distinct from application semantics.",
+      "supports_zh": "数据交换语法与应用语义不同。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "mcp-architecture",
+      "title": "MCP · Draft Architecture Overview",
+      "url": "https://modelcontextprotocol.io/docs/draft/learn/architecture",
+      "supports": "Observed draft scope focuses on context exchange, not complete AI application state management.",
+      "supports_zh": "所观察草案聚焦上下文交换，不是完整AI应用状态管理。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

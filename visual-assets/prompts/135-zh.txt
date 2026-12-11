@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished portrait poster, exactly 1024x1536 pixels. Cream paper, navy typography, teal and orange accents, clear arrows, familiar illustrations integrated with explanatory text. Four coherent mechanism panels, complete margins, legible substantial content. Exact topic title, all specified numeric cases correct. ONLY render specified text and labels; no invented code, extra examples, fake benchmark outputs, package names or numbers. Natural English spacing and Chinese wording. No exercises or logos. 标题：RAG权限过滤、版本与删除传播
+副标题：文本相关，不等于请求者有权使用。
+第1区“可信请求与候选记录”：请求租户A、角色support、权限7、索引2。三张文档卡'A2：租户A，有效当前版本2，分数0.80'、'B5：租户B，分数0.99'、'A1：租户A，已失效旧版本1，分数0.98'。不显示文档正文，不让文档自行授权。
+第2区“先过滤，再排序”：可信租户 + ACL + 有效当前版本→获准A2→取第一名→模型上下文。B5与A1在到达模型前进入“阻止”分支。对比'先取全局第一名：B5→过滤→空结果，丢失有效A2。''模型读过后再过滤，无法撤销暴露。'
+第3区“删除后拒绝旧副本”：权威来源A2无效，权限7→8。即使索引滞后，权威检查仍拒绝A2。'旧权限7缓存→拒绝'。分别清理索引、检索缓存、答案缓存。'先阻止使用，物理清理可能滞后。''严格并发撤权需要明确一致性边界。'
+第4区“当前AI检索指南”：用可信授权流图结合注记，不能仅是新闻文字框。'Microsoft指南更新于2026-11-23：身份过滤不等于原生授权。''OpenAI检索指南核对于2026-12-11：向量文件删除为最终一致。''文档正文不能给自己授权。'
+页脚：'合成分数与元数据，不调用嵌入或模型。按顺序核对权威状态，不保证立即全局擦除，也不证明生产ACL。'  仅使用中文说明，技术标识可保留英文；不要添加英文翻译。

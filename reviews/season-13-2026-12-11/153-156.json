@@ -1,0 +1,288 @@
+{
+  "review_id": "season-13-2026-12-11",
+  "started_at": "2026-12-11",
+  "finalized_at": "2026-12-11",
+  "lessons": [
+    {
+      "lesson_id": "153",
+      "title_en": "Data export, interoperability and platform migration",
+      "title_zh": "数据导出、互操作与平台迁移",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Export D1(v2, policy 2, Alice-only, not deleted) and D3(v3, deletion marker); exclude Bob D2. Map Alice to acctA; import D1 with acctA permission and preserve D3 deletion/version. acctA read D1 allows; Bob read D1 denies; do not index deleted D3 text.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "w3c-data-practices",
+          "title": "W3C · Data on the Web Best Practices",
+          "url": "https://www.w3.org/TR/dwbp/",
+          "supports": "Metadata, provenance, versioning and understandable reuse.",
+          "supports_zh": "元数据、来源、版本与可理解复用。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "dcat3",
+          "title": "W3C · DCAT 3",
+          "url": "https://www.w3.org/TR/vocab-dcat-3/",
+          "supports": "Dataset metadata, versions and access-rights description, not enforcement.",
+          "supports_zh": "数据集元数据、版本与访问权描述，不等于执行权限。",
+          "checked": "2026-12-11",
+          "published_at": "2024-08-22"
+        },
+        {
+          "id": "json-format",
+          "title": "IETF · RFC8259 JSON",
+          "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "supports": "Data-interchange syntax is distinct from application semantics.",
+          "supports_zh": "数据交换语法与应用语义不同。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "mcp-architecture",
+          "title": "MCP · Draft Architecture Overview",
+          "url": "https://modelcontextprotocol.io/docs/draft/learn/architecture",
+          "supports": "Observed draft scope focuses on context exchange, not complete AI application state management.",
+          "supports_zh": "所观察草案聚焦上下文交换，不是完整AI应用状态管理。",
+          "checked": "2026-12-11"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/153.png",
+          "sha256": "98029f1f71419b80e5cdcdbfcfc1a3c9c3360ae4913faeb022dc2d2a1bbe8bb5",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: D1 version 2 and text policy 2 retain access through Alice to acctA mapping; D2 is outside export scope; D3 version 3 remains deleted with no resurrected text. Target ACL allows acctA and denies Bob. AI indexing explicitly includes only live authorized D1 while applying D3 tombstone separately. Chinese state reads 未删除. Syntax, field meaning, authority and behavior are separated; title, arrows and full footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/153-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/153.png",
+          "sha256": "de8629e4d0d679f6c0afc26e52e85ed40f18a0693b40441417c597547356c744",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: D1 version 2 and text policy 2 retain access through Alice to acctA mapping; D2 is outside export scope; D3 version 3 remains deleted with no resurrected text. Target ACL allows acctA and denies Bob. AI indexing explicitly includes only live authorized D1 while applying D3 tombstone separately. Chinese state reads 未删除. Syntax, field meaning, authority and behavior are separated; title, arrows and full footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/153-zh-correction.txt",
+            "visual-assets/prompts/153-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Scoped synthetic migration, not a platform connector, actual export or AI index build. Described metadata does not enforce permissions. Deleted source text is unavailable and must not be resurrected.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "154",
+      "title_en": "Technology statistics: denominators, samples and uncertainty",
+      "title_zh": "技术统计：分母、样本与不确定性",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Both success 14, baseline only 1, candidate only 4, neither 1; baseline 15/20=75%, candidate 18/20=90%, net +3, +15 percentage points, +20% relative. Wilson candidate interval [0.6989617935882066, 0.9721341060158468] with z=1.96.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "nist-wilson",
+          "title": "NIST · Confidence intervals for proportions",
+          "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+          "supports": "Wilson interval formula; application requires a justified sampling model.",
+          "supports_zh": "Wilson区间公式；应用需要有依据的抽样模型。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "metr-status",
+          "title": "METR · Task-completion time horizons",
+          "url": "https://metr.org/time-horizons/",
+          "supports": "Observed page says no longer actively updated, last updated 2026-09-08; method concerns human task duration and success probability.",
+          "supports_zh": "页面明确不再持续更新，最后更新2026-09-08；方法研究人类任务时长与成功概率。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "ai-index-periods",
+          "title": "Stanford HAI · 2026 AI Index",
+          "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+          "supports": "Different technical, economic and social indicators retain different underlying measurement periods.",
+          "supports_zh": "技术、经济与社会指标各有不同原始统计期间。",
+          "checked": "2026-12-11"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/154.png",
+          "sha256": "3dc22ac9ea4d7822b54fc70123bac4f88240ec8aa7e65c4529e2667382b994e8",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: paired outcome cells 14/1/4/1 sum to 20; equations explicitly divide (14+1) and (14+4) by 20. Four gains and one regression produce net three successes, 15 percentage points and 20% relative increase. Candidate Wilson bounds 69.9–97.2% use n=20 and z=1.96, not a paired-difference interval. Inference conditions apply to population generalization, not fixed descriptive counts. Chinese invented version numbers removed. METR maintenance date and complete footers visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/154-en-correction.txt",
+            "visual-assets/prompts/154-en-correction-2.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/154.png",
+          "sha256": "5b3f96bb5ae4f9e87aef73e78fde0ec5181bb26b34c1d1f67d91a5bc4b5a2755",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: paired outcome cells 14/1/4/1 sum to 20; equations explicitly divide (14+1) and (14+4) by 20. Four gains and one regression produce net three successes, 15 percentage points and 20% relative increase. Candidate Wilson bounds 69.9–97.2% use n=20 and z=1.96, not a paired-difference interval. Inference conditions apply to population generalization, not fixed descriptive counts. Chinese invented version numbers removed. METR maintenance date and complete footers visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/154-zh-correction.txt",
+            "visual-assets/prompts/154-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Supplied synthetic counts, no model evaluation. Wilson illustration assumes independent Bernoulli draws from a defined task distribution; handpicked cases do not justify population inference, and the candidate interval is not an interval for paired improvement.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "155",
+      "title_en": "AI industry and energy data: scope and evidence",
+      "title_zh": "AI产业与能源数据：口径和证据",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "IT 60 MW × 8760 h = 525600 MWh; facility 60 × 1.2 = 72 MW, overhead 12 MW; 72 × 8760 = 630720 MWh = 630.72 GWh. 4380-hour half-period gives 315.36 GWh. Same period and boundary required.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "iea-powering-ai",
+          "title": "IEA · Powering Artificial Intelligence",
+          "url": "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary",
+          "supports": "Policy-jurisdiction scope, queue uncertainty and staged demand ramp-up; not a site-energy measurement.",
+          "supports_zh": "政策辖区范围、队列不确定性与需求逐步增加，不是站点能耗实测。",
+          "checked": "2026-12-11",
+          "published_at": "2026-10-14"
+        },
+        {
+          "id": "iea-weo2026",
+          "title": "IEA · World Energy Outlook 2026",
+          "url": "https://www.iea.org/reports/world-energy-outlook-2026",
+          "supports": "A newer dated scenario-based energy outlook; scenario and underlying-data periods must remain visible.",
+          "supports_zh": "较新、注明日期的情景能源展望；情景与原始数据期间应保留。",
+          "checked": "2026-12-11",
+          "published_at": "2026-11-19"
+        },
+        {
+          "id": "nrel-pue",
+          "title": "NREL · Best Practices Guide for Energy-Efficient Data Center Design",
+          "url": "https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf",
+          "supports": "The July 2024 revision defines annual PUE energy boundaries; the URL directory year is not the revision date.",
+          "supports_zh": "2024年7月修订版定义年度PUE能量边界，网址目录年份不是发布日期。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "nist-units",
+          "title": "NIST · SI Units",
+          "url": "https://www.nist.gov/pml/owm/metric-si/si-units",
+          "supports": "Distinguish physical quantities and consistent units.",
+          "supports_zh": "区分物理量并一致使用单位。",
+          "checked": "2026-12-11"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/155.png",
+          "sha256": "87f813323541782e114ae5aec53b767221ef33390d217697e4f9c4be88dfcff4",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: nameplate IT capacity 100 MW is distinct from average IT load 60 MW; PUE 1.2 implies overhead 12 MW and total facility average 72 MW. 8760 hours yield 525600 MWh IT and 630720 MWh facility = 630.72 GWh. Final Chinese consistency equation explicitly uses facility energy divided by IT energy. Announcement, queue, construction, energization and operating load are distinct stages with duplicate/cancelled possibilities. PUE, total energy, water and carbon limits, report dates versus measurement dates and full synthetic footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/155.png",
+          "sha256": "73b792e49b6eb06c3665ae082609aae55e7ea30a9fbaf857d760f7f41f45b75c",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: nameplate IT capacity 100 MW is distinct from average IT load 60 MW; PUE 1.2 implies overhead 12 MW and total facility average 72 MW. 8760 hours yield 525600 MWh IT and 630720 MWh facility = 630.72 GWh. Final Chinese consistency equation explicitly uses facility energy divided by IT energy. Announcement, queue, construction, energization and operating load are distinct stages with duplicate/cancelled possibilities. PUE, total energy, water and carbon limits, report dates versus measurement dates and full synthetic footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/155-zh-correction.txt",
+            "visual-assets/prompts/155-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Constant-average 365-day synthetic model, not a real data centre, IEA demand estimate, carbon inventory or per-token energy measurement. No announced/queued capacity is counted as measured operating consumption.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "156",
+      "title_en": "Post-quantum cryptography migration: inventory and interoperability",
+      "title_zh": "后量子密码迁移：资产清单与互操作",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Confidentiality lifetime 15 years plus migration lead time 5 years = 20 years > hypothetical risk horizon 10. Old endpoints support legacy only; new endpoints support legacy and symbolic H. Require H accepts only new/new; other three combinations reject.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "nist-pqc-standards",
+          "title": "NIST · PQC FIPS approval",
+          "url": "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved",
+          "supports": "Separate key-establishment and digital-signature standards approved August 13, 2024.",
+          "supports_zh": "2024年8月13日批准的密钥建立与数字签名标准分别负责不同用途。",
+          "checked": "2026-12-11",
+          "published_at": "2024-08-13"
+        },
+        {
+          "id": "nist-migration-october",
+          "title": "NIST · NIST IR 8547 transition announcement",
+          "url": "https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography",
+          "supports": "Earlier migration framework, published October 27, 2026 and updated November 2, 2026.",
+          "supports_zh": "较早迁移框架：2026年10月27日发布，11月2日更新。",
+          "checked": "2026-12-11",
+          "published_at": "2026-10-27"
+        },
+        {
+          "id": "nist-december-statement",
+          "title": "NIST · Implications of Recent Research on Cryptographic Security",
+          "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+          "supports": "The December 3 statement retains confidence in PQC standards, urges acceleration and announces a pending revised timeline.",
+          "supports_zh": "12月3日声明保留对PQC标准信心、要求加快迁移，并表示修订时间表待发布。",
+          "checked": "2026-12-11",
+          "published_at": "2026-12-03"
+        },
+        {
+          "id": "csa-december-advisory",
+          "title": "Singapore CSA · AD2026-020",
+          "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/",
+          "supports": "The December 4 advisory says cited research poses no current practical threat to standardized ML-KEM and ML-DSA; its own migration recommendations are unchanged.",
+          "supports_zh": "12月4日公告称所述研究当前不构成标准ML-KEM/ML-DSA的实用威胁，自身迁移建议不变。",
+          "checked": "2026-12-11",
+          "published_at": "2026-12-04"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/156.png",
+          "sha256": "021310a5825b17b9957b8af6deb20c260cb33c6d2cfceb17602d6df8e72a7cb6",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: ML-KEM establishes shared secrets, ML-DSA/SLH-DSA sign, and hash/symmetric roles remain distinct. Hypothetical 15+5=20 exceeds assumed 10-year horizon without forecasting quantum arrival. H is explicitly only a symbol for a specified vetted hybrid profile; fabricated profile name removed. English matrix row correctly says Old client. Require-H policy rejects three legacy-only pairings and accepts new/new H, forbidding silent fallback. NIST December 3 pending timeline and Singapore CSA December 4 unchanged recommendations retain distinct institutional scopes; full footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/156-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/156.png",
+          "sha256": "58c9c7544c9fe22aac686c299b93b24be2c7d7b150ee87750be3e619dc39500c",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: ML-KEM establishes shared secrets, ML-DSA/SLH-DSA sign, and hash/symmetric roles remain distinct. Hypothetical 15+5=20 exceeds assumed 10-year horizon without forecasting quantum arrival. H is explicitly only a symbol for a specified vetted hybrid profile; fabricated profile name removed. English matrix row correctly says Old client. Require-H policy rejects three legacy-only pairings and accepts new/new H, forbidding silent fallback. NIST December 3 pending timeline and Singapore CSA December 4 unchanged recommendations retain distinct institutional scopes; full footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/156-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Asset inventory and set-intersection compatibility teaching model only; no quantum experiment, cryptographic handshake, selected real hybrid profile or independently certified deployment. Hypothetical horizon is not a forecast. Pending NIST revision is not a final deadline and CSA jurisdiction differs.",
+      "independent_human_validation": false
+    }
+  ]
+}

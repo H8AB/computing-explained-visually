@@ -1,0 +1,295 @@
+{
+  "id": "118",
+  "unit_id": "T08-L2",
+  "slug": "software-tests-properties-oracles",
+  "track": "T08",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L2",
+    "T02-L4"
+  ],
+  "prerequisites": [
+    "44",
+    "50"
+  ],
+  "original_title_zh": "软件怎样稳定地被修改",
+  "original_title_en": "Changing software reliably",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-118"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "dek": "Check a free-shipping boundary, then see why a plausible property can still be wrong.",
+    "scenario": "An AI-generated calculator passes its own tests, but charges shipping at the exact free-shipping threshold on a nonempty order.",
+    "walkthrough": [
+      {
+        "title": "Specify",
+        "text": "Reject booleans, nonintegers and negatives; subtotal 0 returns 0; positive subtotals below 6000 pay 500 shipping."
+      },
+      {
+        "title": "Compute",
+        "text": "5999→6499;6000→6000;6001→6001."
+      },
+      {
+        "title": "Challenge",
+        "text": "The mutant using> fails at 6000 with 6500."
+      },
+      {
+        "title": "Check the checker",
+        "text": "Do not require monotonic total:6499 decreases to 6000 across the shipping boundary."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "100% coverage proves correctness.",
+        "correction": "Execution coverage does not establish that assertions express the right rule."
+      },
+      {
+        "claim": "Any plausible property is safe.",
+        "correction": "The free-shipping boundary disproves monotonic total."
+      }
+    ],
+    "industry": {
+      "title": "Separate failure evidence from check counts",
+      "body": "Order teams need meaningful oracles and boundary cases, not a quota of tests."
+    },
+    "ai": {
+      "title": "Review the grader too",
+      "body": "AI-written tests can share an assumption with AI-written code. Keep independently derived examples and exact execution records."
+    },
+    "takeaways": [
+      "Derive expected results from an explicit requirement.",
+      "Use boundary cases and justified properties together.",
+      "A passing check supports only the behavior and conditions it actually tests."
+    ],
+    "glossary": [
+      {
+        "term": "Test oracle",
+        "definition": "A justified basis for deciding the expected result."
+      },
+      {
+        "term": "Property",
+        "definition": "A condition required over a specified family of inputs."
+      },
+      {
+        "term": "Mutation",
+        "definition": "A deliberate code change used to see whether checks detect a selected fault."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Tests need a rule outside the implementation",
+        "paragraphs": [
+          "A test oracle is the basis for deciding whether an observed result is right. For the shopping calculator, the requirement says: a nonnegative integer subtotal is measured in cents; add 500 cents shipping for positive subtotals below 6000, and add zero at 6000 or above. An empty order (subtotal 0) returns 0. Boolean values are rejected even in languages where they behave like integers. The expected results come from this stated rule, rather than calling the same function twice under different names.",
+          "An implementation and its tests can share an error. If an AI writes both using “strictly greater than 6000”, they may agree while violating the inclusive threshold. Review the requirement and the selected examples independently. Distinguish a passing assertion, the behavior it checks, and the larger claim that users need the product to satisfy."
+        ]
+      },
+      {
+        "heading": "Choose values that separate alternatives",
+        "paragraphs": [
+          "For subtotal 5999, the oracle is 5999+500=6499. At 6000, it is 6000+0=6000. At 6001, it is 6001+0=6001. The incorrect condition subtotal>6000 instead returns 6500 at 6000. Values on both sides of a boundary and exactly on it distinguish plausible implementations that a distant example, such as subtotal 10000, would not separate.",
+          "Input contracts matter too. A negative subtotal, a fractional cent or text such as “6000” must have an explicit policy: reject, parse elsewhere, or support a specified conversion. In this example they are rejected at the calculator boundary. Tests for rejected values should check the intended error, while keeping rounding and currency conversion outside this function’s stated responsibility."
+        ]
+      },
+      {
+        "heading": "Properties cover families, not every possible truth",
+        "paragraphs": [
+          "A useful property for positive valid subtotals is that the shipping component is always either 0 or 500, and it equals 0 exactly when subtotal>=6000. Total minus subtotal therefore exposes the shipping decision. A property-based tool can generate many inputs and shrink a failing case into a simpler counterexample, but the property itself still needs a justified connection to the requirement.",
+          "“Total never decreases when subtotal increases” sounds sensible but is false for this rule: total 6499 at subtotal 5999 falls to 6000 at subtotal 6000 when shipping disappears. Do not impose this monotonicity property. Even a true round-trip property can be weak: an encoder and decoder that both ignore a field may round-trip their own restricted output without preserving the user’s original information."
+        ]
+      },
+      {
+        "heading": "Layer checks around the failure being prevented",
+        "paragraphs": [
+          "A small unit check can isolate shipping arithmetic. An integration check can verify that a parsed order reaches the calculator with integer cents and that the receipt preserves the same amount. A service check can verify the user-visible result and error response. Each layer has different setup cost and diagnostic value; duplicating every assertion at every layer makes maintenance harder without necessarily adding distinct evidence.",
+          "Code coverage records which code a run reached, not whether the assertions distinguish good and bad behavior. A mutation such as changing >= to > should make the threshold check fail; this is useful evidence that the check is sensitive to that fault. It does not prove resistance to every mutation, every requirement mistake or every production configuration."
+        ]
+      },
+      {
+        "heading": "AI-generated checks require their own review",
+        "paragraphs": [
+          "The current Hypothesis quickstart observed on December 10, 2026 explains generated inputs; it is tooling documentation, not a guarantee of complete testing. Anthropic’s January 9 agent-evaluation article separates tasks, grading and execution outcomes. These current AI workflows reinforce an old lesson: a grader with the wrong rule can reward the wrong system.",
+          "For a real change, retain a failing regression case, the exact revision, fixture and command, then show that the corrected implementation passes without weakening the acceptance rule. Use additional checks when the risk and failure mechanism justify them. The example here performs deterministic arithmetic; it does not run a model, estimate production defect rates or claim that automatically written tests are independent reviewers."
+        ]
+      }
+    ],
+    "title": "Software testing: boundaries, properties and test oracles",
+    "diagram": {
+      "kind": "grid",
+      "title": "Software testing: boundaries, properties and test oracles",
+      "nodes": [
+        {
+          "label": "Independent rule",
+          "detail": "below 6000:+500; otherwise+0"
+        },
+        {
+          "label": "Boundary oracle",
+          "detail": "5999→6499 /6000→6000 /6001→6001"
+        },
+        {
+          "label": "Fault exposed",
+          "detail": ">6000 produces 6500 at 6000"
+        },
+        {
+          "label": "False property",
+          "detail": "total 6499→6000 can decrease"
+        }
+      ],
+      "caption": "All amounts are fictional integer cents. Generated inputs extend coverage of a stated property; they do not justify the property. Empty subtotal 0 returns 0; the shipping rule shown applies to positive subtotals. Booleans are rejected.",
+      "alt": "Inclusive shipping rule leads to three hand-calculated boundary results. A strict inequality bug fails at 6000. Monotonic total is disproved by 5999 and 6000."
+    }
+  },
+  "zh": {
+    "dek": "核对包邮门槛，再看一条貌似合理的性质为什么会错。",
+    "scenario": "AI生成的购物计算器通过了自己写的测试，却在恰好达到包邮门槛时多收运费。",
+    "walkthrough": [
+      {
+        "title": "明确规则",
+        "text": "拒绝布尔值、非整数和负数；小计0返回0；商品小计为正且低于6000分时收500分运费。"
+      },
+      {
+        "title": "推算预期",
+        "text": "5999→6499；6000→6000；6001→6001。"
+      },
+      {
+        "title": "挑战实现",
+        "text": "把>=改成>，6000分时得到错误的6500分。"
+      },
+      {
+        "title": "检查判断依据",
+        "text": "跨过包邮门槛，总付款会从6499降到6000，不能要求始终递增。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "覆盖率100%就证明程序正确。",
+        "correction": "覆盖率只说明代码被运行，不证明断言表达了正确需求。"
+      },
+      {
+        "claim": "看起来合理的性质都能用。",
+        "correction": "包邮规则本身就反驳了总付款单调递增。"
+      }
+    ],
+    "industry": {
+      "title": "关心失败证据，而不是测试数量",
+      "body": "订单团队需要可靠的预期值和有区分力的边界输入，测试条数本身不能代替这些工作。"
+    },
+    "ai": {
+      "title": "评分规则也要审查",
+      "body": "AI写的代码与AI写的测试可能共享同一个误解，应保留独立推算的例子和准确执行记录。"
+    },
+    "takeaways": [
+      "从明确需求推导预期结果。",
+      "把边界案例与有依据的性质结合。",
+      "测试通过只支持它实际检查的行为与条件。"
+    ],
+    "glossary": [
+      {
+        "term": "测试判据",
+        "definition": "判断预期结果的可靠依据。"
+      },
+      {
+        "term": "性质",
+        "definition": "对明确的一类输入应成立的条件。"
+      },
+      {
+        "term": "变异检查",
+        "definition": "故意改变代码，观察检查能否发现某类错误。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "测试需要独立于实现的判断依据",
+        "paragraphs": [
+          "测试判据指判断结果是否正确的依据，通俗地说，就是“预期结果从哪里来”。购物规则在这里明确规定：商品小计是非负整数，单位为分；商品小计为正且低于6000分时加500分运费，达到6000分则包邮。空订单（小计0）直接返回0；布尔值即使在某些语言里属于整数，也要拒绝。预期值应从这条已确认规则推算，而不是把同一个函数换个名字再调用一遍。",
+          "实现和测试可能犯同一种错误。若AI写代码和写测试时，都把“达到6000”误解成“超过6000”，两者就可能互相认同，却同时违背需求。需要独立核对规则和代表性输入，并区分“某条断言通过”“它覆盖了哪项行为”与“产品满足用户全部需要”这几个不同层次。"
+        ]
+      },
+      {
+        "heading": "选择能区分不同实现的输入",
+        "paragraphs": [
+          "小计5999分时，预期为5999+500=6499分；小计6000分时，为6000+0=6000分；小计6001分时，为6001+0=6001分。错误条件“subtotal>6000”会在6000分时算出6500分。只测试10000分这样的远处输入，可能无法发现包含边界与不包含边界的差别。",
+          "输入约定也必须明确。负数、半分这样的非整数，以及字符串“6000”，究竟要拒绝、由上游解析，还是按另一条规则转换？本例在计算器边界直接拒绝它们。测试应检查约定的错误类型，把货币换算和四舍五入放在各自负责的层次，不能让测试暗中替产品增加未经说明的功能。"
+        ]
+      },
+      {
+        "heading": "性质覆盖一类输入，但性质本身也要正确",
+        "paragraphs": [
+          "对小计为正的有效输入，一项有用性质是：运费只能为0或500分，而且当且仅当小计不少于6000分时为0。用“总计减小计”可以直接观察运费决策。性质测试工具可以生成许多输入，并把失败输入缩减为较简单的反例，但工具不能代替团队证明所写性质确实来自需求。",
+          "“商品小计越大，总付款一定不下降”听起来合理，在这条规则下却是假的：5999分商品需付6499分，而6000分商品只需付6000分。因此不能把付款单调递增当作正确性条件。类似地，两个都忽略同一字段的编码、解码函数，也可能通过较弱的往返检查，仍丢失用户信息。"
+        ]
+      },
+      {
+        "heading": "围绕要防止的失败安排检查层次",
+        "paragraphs": [
+          "单元检查可以隔离运费计算；集成检查可以确认订单解析后传入的是整数分，并且收据保留同一金额；服务检查可以验证用户实际看到的结果和错误响应。不同层次的准备成本、定位能力和覆盖边界不同。把每条断言在所有层次机械重复，只会增加维护负担，未必增加新的证据。",
+          "代码覆盖率记录运行触及了哪些代码，不说明断言能否区分正确和错误行为。把“>=”故意变成“>”后，门槛检查应当失败，这可以说明该检查对这类故障敏感。但它不能证明所有变异、所有需求误解和所有生产配置都已经被排除，覆盖率也不应被宣传成正确性百分比。"
+        ]
+      },
+      {
+        "heading": "AI生成的检查本身也需要审查",
+        "paragraphs": [
+          "2026年12月10日核对的Hypothesis快速入门介绍了输入生成能力，这属于工具文档，不是穷尽测试保证。Anthropic于1月9日发表的智能体评测文章区分任务、评分和执行结果。AI开发流程让一个长期原则更突出：评分规则若写错，就可能奖励错误的系统，而不是帮助发现错误。",
+          "实际修改应保留能复现缺陷的输入、准确提交、数据和运行命令，再说明修正后为何通过，同时没有削弱验收要求。是否增加检查，应由真实风险和失败机制决定。本例只复算确定性的金额，不调用模型、不估计生产缺陷率，也不把自动生成测试等同于独立审查者。"
+        ]
+      }
+    ],
+    "title": "软件测试：边界、性质与预期结果",
+    "diagram": {
+      "kind": "grid",
+      "title": "软件测试：边界、性质与预期结果",
+      "nodes": [
+        {
+          "label": "独立规则",
+          "detail": "低于6000加500；否则加0"
+        },
+        {
+          "label": "边界预期",
+          "detail": "5999→6499；6000→6000；6001→6001"
+        },
+        {
+          "label": "暴露错误",
+          "detail": "错误的>在6000算出6500"
+        },
+        {
+          "label": "错误性质",
+          "detail": "付款6499→6000确实会下降"
+        }
+      ],
+      "caption": "金额均为教学假设，单位为整数分。生成更多输入不能证明性质本身正确。空订单小计0返回0；图示运费规则适用于商品小计为正的订单，布尔值被拒绝。",
+      "alt": "包含门槛的包邮规则给出三个手算结果；严格大于号的错误在6000分被发现；5999与6000构成总付款单调递增的反例。"
+    }
+  },
+  "sources": [
+    {
+      "id": "python-unittest",
+      "title": "Python · unittest",
+      "url": "https://docs.python.org/3/library/unittest.html",
+      "supports": "Fixtures, test cases and assertions.",
+      "supports_zh": "测试数据准备、测试用例与断言。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "hypothesis-properties",
+      "title": "Hypothesis · Quickstart",
+      "url": "https://hypothesis.readthedocs.io/en/latest/quickstart.html",
+      "supports": "Input generation for property-based tests; observed documentation, not completeness proof.",
+      "supports_zh": "性质测试的输入生成；文档观察不构成完整性证明。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "agent-eval-graders",
+      "title": "Anthropic · Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "supports": "Tasks, graders and evaluation limits for agent workflows.",
+      "supports_zh": "智能体工作流中的任务、评分器与评测边界。",
+      "checked": "2026-12-10",
+      "published_at": "2026-01-09"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

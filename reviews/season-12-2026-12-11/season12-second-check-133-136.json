@@ -1,0 +1,370 @@
+{
+  "review_type": "Second AI factual and visual cross-check",
+  "reviewer": "AI agent /root/seasons10_13_b, separate from author of133–136",
+  "reviewed_at": "2026-12-11T04:37:44.809653+08:00",
+  "status": "passed_after_owner_corrections",
+  "scope": {
+    "lesson_ids": [
+      "133",
+      "134",
+      "135",
+      "136"
+    ],
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "selected_posters": 8,
+    "examples": "work/season12-staging/root/examples/database-policy-models"
+  },
+  "limits": [
+    "This is a second AI check, not independent human expert review or a learner study.",
+    "No production validation, external service/model call, parallel checkpoint stress or crash-durability test was performed.",
+    "Permission/ranking and classifier examples are fixed synthetic models; actual SQLite operations run only in memory or disposable local files.",
+    "Only this independent review record was written; no other agent content or repository files were modified."
+  ],
+  "lesson_checks": {
+    "133": "Read both language editions and inspected both selected posters. Required customer/amount/reference, enabled foreign keys before transaction, CNY cents, valid order10/customer1/1200/A, five independent invalid INSERT causes, CHECK-only NULL acceptance and repeated nullable UNIQUE NULL are coherent. STRICT is not presented as forbidding lossless conversion; supplementary text correctly qualifies coercion.",
+    "134": "Read both editions and inspected both posters. Initial2/0, successful1/1 and explicit-rollback2/0 agree. WAL first SELECT establishes snapshot2, other writer commits1, same reader remains2 and new reader sees1. Single writer, no shared cache, sequential local file, busy/retry and durability scope are stated. Statement ABORT versus whole ROLLBACK is correct. Initial claimed two-autocommit coverage was missing and reported; owner added the actual counterexample during this review.",
+    "135": "Read both editions and inspected both posters. Trusted tenantA/support/policy7/index2, A2 score.80 active/current2, B5 other tenant.99, A1 inactive old1 score.98, filter-before-rank gives A2, global-top1-first gives empty. After authoritative deletion/policy8, stale index/cache is refused under the ordered model; later physical cleanup differs from access refusal. Explicit TOCTOU/consistency limitation prevents a concurrent-revocation guarantee.",
+    "136": "Read both editions and inspected both posters including all ten calibration dots. At1% prevalence among10000, TP90/FN10/FP495/TN9405 and585 alerts give2/13≈15.38%; at10%, TP900/FN100/FP450/TN8550 gives2/3≈66.67%. TPR.90/FPR.05 are explicitly hypothetical constants. Separate p.8 bin has8 positives/2 negatives and binary mean-square Brier.16. Both posters show8 orange/2 gray.585×10sec=5850sec=97.5min. No full/subgroup calibration or real classifier validation is claimed."
+  },
+  "findings": [
+    {
+      "id": "coverage-autocommit",
+      "severity": "correction",
+      "path": "work/season12-staging/133-136/content/lessons/134.json",
+      "fields": [
+        "en.sections[1].paragraphs[1]",
+        "zh.sections[1].paragraphs[1]"
+      ],
+      "issue": "Initial text claimed a separately executed two-autocommit counterexample absent from initial demo/tests.",
+      "recommendation": "Add a real isolated two-autocommit UPDATE then failing INSERT demonstration, or remove the execution claim.",
+      "owner_action": "Root added a real isolated autocommit UPDATE and failing INSERT counterexample; actual output(1,0), golden output exact match and all6 maintainer checks passed.",
+      "status": "resolved_and_reproduced"
+    },
+    {
+      "id": "quantity-column",
+      "severity": "minor_consistency",
+      "path": "work/season12-staging/133-136/content/lessons/134.json",
+      "fields": [
+        "en.sections[0].paragraphs[1]",
+        "zh.sections[0].paragraphs[1]",
+        "worked-contracts.json:134.fixture.success_steps"
+      ],
+      "issue": "Illustrative predicate says quantity>=1 while actual SQL column is qty.",
+      "recommendation": "Use qty>=1 consistently or describe quantity in ordinary words.",
+      "status": "resolved_by_root_and_rechecked",
+      "final_text_predicate": "Open an explicit transaction with BEGIN IMMEDIATE, conditionally decrement stock only where qty>=1, check that exactly one row changed, insert the order, and COMMIT. A zero-row update is a business failure rather than evidence a purchase succeeded. On an injected exception after decrement but before insertion, the application explicitly runs ROLLBACK.",
+      "resolution": "Final English/Chinese predicate and worked contract use qty>=1, matching actual SQL."
+    },
+    {
+      "id": "brier-decomposition",
+      "severity": "optional_clarification",
+      "path": "work/season12-staging/133-136/content/lessons/136.json",
+      "fields": [
+        "en.sections[3]",
+        "zh.sections[3]"
+      ],
+      "issue": "Current wording does not falsely claim Brier is pure calibration; adding its discrimination component would further prevent misreading a score as a calibration certificate.",
+      "recommendation": "Optional sentence: Brier measures probability error and is affected by both calibration and discrimination.",
+      "status": "clarification_added_and_rechecked",
+      "final_text": "Consider a separate small group of 10 messages, each assigned probability 0.8, with8 actual positives and 2 actual negatives. The observed fraction 8/10=0.8 matches that one score bin. Its binary Brier score, defined here as mean((p−y)^2), is[8×0.04+2×0.64]/10=0.16. This checks probability values rather than choosing a yes/no threshold. The Brier score measures probability-prediction error and combines calibration, resolution and outcome uncertainty; a lower value alone does not establish calibration.",
+      "resolution": "Both final editions explicitly state Brier probability error also involves calibration, resolution and outcome uncertainty, and lower loss alone does not establish calibration."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sqlite.org/changes.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "publication",
+      "source_date": "2026-12-07",
+      "evidence": "Release header 2026-12-07, version3.55.0; first listed addition SQLITE_LIMIT_CTES hardens hostile SQL resource handling."
+    },
+    {
+      "url": "https://www.sqlite.org/stricttables.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "historical_version",
+      "source_date": "2021-11-27",
+      "evidence": "STRICT introduced3.37.0 on2021-11-27; non-ANY columns allow NULL unless constrained and attempt lossless affinity conversion."
+    },
+    {
+      "url": "https://www.sqlite.org/lang_createtable.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "CHECK accepts NULL/nonzero, UNIQUE treats NULL values as distinct; NOT NULL separately enforces presence."
+    },
+    {
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "Enable foreign keys per connection; changing enforcement inside an active multistatement transaction has no effect."
+    },
+    {
+      "url": "https://www.sqlite.org/lang_conflict.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "Default ABORT reverses failing statement but preserves earlier successful statements and leaves transaction active; ROLLBACK is distinct."
+    },
+    {
+      "url": "https://www.sqlite.org/isolation.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "WAL reader snapshot persists until read transaction ends; new transaction sees other committed writes; one writer at a time."
+    },
+    {
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "BEGIN DEFERRED defers access; first SELECT establishes read transaction; IMMEDIATE begins a writer and may return BUSY."
+    },
+    {
+      "url": "https://www.sqlite.org/wal.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "document_update",
+      "source_date": "2026-08-25",
+      "evidence": "Local-host/WAL/checkpoint scope supported; WAL-reset race fixed3.51.3, earlier runtime test is not evidence of production race safety. Page update2026-08-25."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search",
+      "checked_at": "2026-12-11",
+      "date_kind": "document_update",
+      "source_date": "2026-11-23",
+      "evidence": "Last updated2026-11-23, not first publication. Principal-string filters simulate authorization; application must authenticate, obtain trusted grants and prevent bypass."
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/retrieval",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "Attribute filtering before semantic search; vector-file removal eventually consistent and results may temporarily retain removed content."
+    },
+    {
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "checked_at": "2026-12-11",
+      "date_kind": "document_update",
+      "source_date": "2026-01-12",
+      "evidence": "TPR=TP/(TP+FN), FPR=FP/(FP+TN), precision=TP/(TP+FP); threshold and class distribution matter. Page update2026-01-12."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "observed_version",
+      "source_date": null,
+      "evidence": "Observed1.10.0 docs: reliability bins compare mean probabilities and observed fractions; Brier also includes discrimination/uncertainty, not pure calibration."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html",
+      "checked_at": "2026-12-11",
+      "date_kind": "observed_version",
+      "source_date": null,
+      "evidence": "Binary customary loss mean((p-y)^2) matches. scale_by_half auto keeps binary range0..1; full multiclass sum differs."
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "Task-specific evaluation cases should reflect real-world distributions; current observation is not first-publication date."
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "checked_at": "2026-12-11",
+      "date_kind": "observation",
+      "source_date": null,
+      "evidence": "Current primary guide describes hosted semantic and keyword search over uploaded knowledge-base files. The offline fixture invokes no hosted search service."
+    }
+  ],
+  "artifacts": [
+    {
+      "lesson_id": "133",
+      "language": "en",
+      "path": "work/season12-staging/133-136/visual-assets/en/133.png",
+      "sha256": "29dd866a7454d8f87c43b55a4b7d239517c01c920175fa7a53562546ef410d65",
+      "metadata_sha256": "e51c376c3762c9b5b0ac0e4247b8cee1e03e35e64718156a56a838119ba8e161",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    },
+    {
+      "lesson_id": "133",
+      "language": "zh",
+      "path": "work/season12-staging/133-136/visual-assets/zh/133.png",
+      "sha256": "e977f4494848cf54a5f538f075844cf1e28011b7bde8dab1bfd7af176be2cf4a",
+      "metadata_sha256": "4fac616129a11d7d023600093fe0023e02b32f4c1760b2f8357c9d46e3991767",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    },
+    {
+      "lesson_id": "134",
+      "language": "en",
+      "path": "work/season12-staging/133-136/visual-assets/en/134.png",
+      "sha256": "0f79e81bafc9e29c93c675115297f979d6c89ce2951f562bfaad9e8a4e5c1b61",
+      "metadata_sha256": "49da468af3e7365477a3aabb1ea02e3444ea2a748c3fa6f61ad27934624464a8",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    },
+    {
+      "lesson_id": "134",
+      "language": "zh",
+      "path": "work/season12-staging/133-136/visual-assets/zh/134.png",
+      "sha256": "4f09f113f01cf8dafd2a55bf61aa8230356412d300021426bb312e80c41de8d8",
+      "metadata_sha256": "5e3993af1dfdee9b5518f423fcdea93ddb14df9749ba4f1f14f6c3b99023a1aa",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    },
+    {
+      "lesson_id": "135",
+      "language": "en",
+      "path": "work/season12-staging/133-136/visual-assets/en/135.png",
+      "sha256": "4f30646ab5b113c0ac68fb7237d99974091c163749e73abd188108b3a2a749d7",
+      "metadata_sha256": "9041d4419344fde3bf1a66c28a1338c98bed208c5a31234caf489552bebe5e0a",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    },
+    {
+      "lesson_id": "135",
+      "language": "zh",
+      "path": "work/season12-staging/133-136/visual-assets/zh/135.png",
+      "sha256": "900e668e593212bd4b0967427a6898aa7753ea3f611de0acda1880788903fa9b",
+      "metadata_sha256": "4325ddb9167b6e64bef9ef73804679cf2b967c7e4749acf2103c0cde65aa1d7d",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    },
+    {
+      "lesson_id": "136",
+      "language": "en",
+      "path": "work/season12-staging/133-136/visual-assets/en/136.png",
+      "sha256": "e20d372ed5ebe1baa1915b13114e0e1bf8d79fddc0041fd555a661f2a5044fdf",
+      "metadata_sha256": "1cfe8ef4c05746ed067c85991104c0753c76ba1e47f951e8afbdd21287a71e65",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    },
+    {
+      "lesson_id": "136",
+      "language": "zh",
+      "path": "work/season12-staging/133-136/visual-assets/zh/136.png",
+      "sha256": "3862a88428d17eb8209d4238241aacdf4a8252229cdc25b090df8fcafef52a4a",
+      "metadata_sha256": "6112efcac270b7d8eb2a45c5076ad2848458476bc24ce77a1206f3898d6b5ce4",
+      "inspection": "Final selected local PNG displayed with view_image and inspected for text, numbers, arrows, conditions and footer; metadata SHA matched.",
+      "final_freeze_check": "Same selected-file SHA as the local PNG actually inspected during this second AI review; no redraw since inspection."
+    }
+  ],
+  "lesson_file_sha256": {
+    "133": "11d472d8786fe263f4d1ac9176c7f5e53bc22aa34d2679412a1d28ba830572a4",
+    "134": "18c49c9bb43654d2abfa21c9af66b0d3853139c883b3205bd03f4bb1f4e23f74",
+    "135": "b0ff3fd3aaba02c4b2f4b4292924374badcf5c8e7e544bae91f3b6cf28d1ac2e",
+    "136": "724598fe176648208d849fd0469ec5105cad3ede4cb6b091febfa0b1514e2b50"
+  },
+  "example_file_sha256": {
+    "demo.py": "d905d8ef8cca886c049b2bd95b8d71ec852cbf118120a732063ca2f6eabe2fe0",
+    "test_database_models.py": "2ce9e940b3c681f4c4c68f9f03480916962cef6d51af1c5a1814ecb403c08867",
+    "README.md": "8a0e48d788c9404f088d57500c62d208c249efeed91e5c56f5c086e4cc69f070",
+    "expected-output.txt": "a1255cb4ee5b584320641adf7f6c2ce9202fbf925d7c1b1e8eb022621bcaf04e"
+  },
+  "local_verification": {
+    "python": "3.9.6",
+    "sqlite": "3.51.0",
+    "demo_exit": 0,
+    "demo_stdout": "133 constraints: {'null': 'rejected', 'negative': 'rejected', 'foreign key': 'rejected', 'duplicate ref': 'rejected', 'fractional': 'rejected'} orders: 1 sum cents: 1200\n133 weak CHECK accepts NULL: True nullable UNIQUE NULL rows: 2\n133 STRICT permits lossless 12.0 coercion: (12, 'integer')\n134 failure rollback stock/orders: (2, 0) success: (1, 1)\n134 two-autocommit counterexample stock/orders: (1, 0)\n134 established snapshot, same transaction after commit, new transaction: (2, 2, 1)\n135 filter before ranking: ['A2'] global top1 then filter: []\n135 authoritative deletion excludes stale index: []\n135 epoch7 cache with epoch8 policy: False\n136 base positives: 100 counts: {'TP': 90, 'FN': 10, 'FP': 495, 'TN': 9405} precision: 2/13 15.38%\n136 base positives: 1000 counts: {'TP': 900, 'FN': 100, 'FP': 450, 'TN': 8550} precision: 2/3 66.67%\n136 separate p=.8 bin: 8/10 positives; Brier: 0.16\n136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes\nScope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark\n",
+    "exact_expected_output_match": true,
+    "tests_exit": 0,
+    "tests_output": "test_base_rate_counts_and_separate_bin_oracles (test_database_models.DatabasePolicyChecks) ... ok\ntest_integrity_and_sql_null_rules_on_actual_engine (test_database_models.DatabasePolicyChecks) ... ok\ntest_permissions_apply_before_ranking_and_before_cache_reuse (test_database_models.DatabasePolicyChecks) ... ok\ntest_statement_abort_does_not_undo_prior_statement (test_database_models.DatabasePolicyChecks) ... ok\ntest_transaction_guard_prevents_third_order_after_two_units (test_database_models.DatabasePolicyChecks) ... ok\ntest_wal_snapshot_and_explicit_rollback_results (test_database_models.DatabasePolicyChecks) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK\n",
+    "extra_strict_coercion_probe": [
+      {
+        "input_repr": "12",
+        "accepted": true,
+        "stored": 12,
+        "storage_class": "integer"
+      },
+      {
+        "input_repr": "12.0",
+        "accepted": true,
+        "stored": 12,
+        "storage_class": "integer"
+      },
+      {
+        "input_repr": "'12'",
+        "accepted": true,
+        "stored": 12,
+        "storage_class": "integer"
+      },
+      {
+        "input_repr": "'12.0'",
+        "accepted": true,
+        "stored": 12,
+        "storage_class": "integer"
+      },
+      {
+        "input_repr": "12.5",
+        "accepted": false
+      },
+      {
+        "input_repr": "'12.5'",
+        "accepted": false
+      },
+      {
+        "input_repr": "None",
+        "accepted": true,
+        "stored": null,
+        "storage_class": "null"
+      }
+    ],
+    "tests_count": 6,
+    "final_run_note": "Final frozen example rerun after expected-output synchronization. Python bytecode writing disabled; SQLite uses in-memory or disposable temporary files."
+  },
+  "contract_file_sha256": "48f549a46ee8c0ab2ce0a8abebb53c2f2d4cad1d5859f1eebf2b92a97194d0ae",
+  "finalized_at": "2026-12-11T06:03:32.272864+08:00",
+  "review_attribution": "Second AI agent /root/seasons10_13_b read the bilingual content, supporting fields, primary-source claims and example code, and inspected every selected local poster. This record does not claim root read each sentence or each image, nor any human expert review.",
+  "lesson_fingerprints": {
+    "133": {
+      "path": "work/season12-staging/133-136/content/lessons/133.json",
+      "file_sha256": "11d472d8786fe263f4d1ac9176c7f5e53bc22aa34d2679412a1d28ba830572a4",
+      "semantic_sha256": "ee4dc1c6f27b072c5451d18f239968601ece29b272edba60b7ebf15614e3f969"
+    },
+    "134": {
+      "path": "work/season12-staging/133-136/content/lessons/134.json",
+      "file_sha256": "18c49c9bb43654d2abfa21c9af66b0d3853139c883b3205bd03f4bb1f4e23f74",
+      "semantic_sha256": "84dbd581f85bc4ea10f09de0b97d1a05d7b33b2ece0fcafcea57a8c3f2152b99"
+    },
+    "135": {
+      "path": "work/season12-staging/133-136/content/lessons/135.json",
+      "file_sha256": "b0ff3fd3aaba02c4b2f4b4292924374badcf5c8e7e544bae91f3b6cf28d1ac2e",
+      "semantic_sha256": "5bdf6c8b3dc841758a549a3245628f4754eb30a59bc2617000199d952a8aee93"
+    },
+    "136": {
+      "path": "work/season12-staging/133-136/content/lessons/136.json",
+      "file_sha256": "724598fe176648208d849fd0469ec5105cad3ede4cb6b091febfa0b1514e2b50",
+      "semantic_sha256": "4df1346a1e73e3ca813944d8477af4ef0e5248142dbf634227e63a20225a2118"
+    }
+  },
+  "lesson_semantic_sha256": {
+    "133": "ee4dc1c6f27b072c5451d18f239968601ece29b272edba60b7ebf15614e3f969",
+    "134": "84dbd581f85bc4ea10f09de0b97d1a05d7b33b2ece0fcafcea57a8c3f2152b99",
+    "135": "5bdf6c8b3dc841758a549a3245628f4754eb30a59bc2617000199d952a8aee93",
+    "136": "4df1346a1e73e3ca813944d8477af4ef0e5248142dbf634227e63a20225a2118"
+  },
+  "semantic_hash_contract": {
+    "fields": [
+      "id",
+      "unit_id",
+      "slug",
+      "prerequisites",
+      "en",
+      "zh",
+      "sources"
+    ],
+    "serialization": "json.dumps({k:lesson[k] for k in fields}, sort_keys=True, ensure_ascii=False).encode() with Python default separators and UTF-8; no trailing newline"
+  },
+  "final_adjustments_checked": [
+    "133 reference A, nullable UNIQUE and 3.37+ STRICT spacing",
+    "134 qty predicate and executed two-autocommit coverage",
+    "136 with 8 / is [ / a 10% spacing and bilingual Brier interpretation",
+    "All8 selected PNGs unchanged from actual second-AI local image inspections",
+    "Demo output byte-for-byte equals synchronized expected-output.txt; all6 tests pass"
+  ]
+}

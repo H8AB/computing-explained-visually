@@ -1,0 +1,313 @@
+{
+  "id": "137",
+  "unit_id": "T09-L2",
+  "slug": "diffusion-noise-denoising",
+  "track": "T09",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T09-L2",
+    "T11-L1"
+  ],
+  "prerequisites": [
+    "30",
+    "33"
+  ],
+  "original_title_zh": "从向量到生成模型",
+  "original_title_en": "From vectors to generative models",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-137"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Diffusion models: noise, denoising and image generation",
+    "dek": "Follow one noisy coordinate, then separate prediction from the sampling schedule.",
+    "scenario": "AI image generation and editing need a documented model, conditioning and schedule.",
+    "sections": [
+      {
+        "heading": "A known corruption process creates training pairs",
+        "paragraphs": [
+          "A denoising diffusion model learns to generate data by learning a reverse process related to a specified forward noising process. Begin with a clean training example x0. At noise level t, combine a scaled signal with Gaussian noise. The model receives the noisy value and the level, rather than being handed an instruction saying exactly which pixels to erase. Text or image conditioning can supply additional information.",
+          "For the DDPM parameterization used here, let ᾱt be the cumulative retained-signal factor. Write xt=√ᾱt·x0+√(1−ᾱt)·ε, where ε is standard Gaussian noise in the probabilistic model. A full image has many coupled coordinates; our numerical fixture follows one scalar coordinate with a deliberately fixed noise value. This is an explanation of the relation, not a realistic image generator."
+        ]
+      },
+      {
+        "heading": "Calculate one complete noising example",
+        "paragraphs": [
+          "Choose x0=2, ᾱt=0.64 and the fixed ε=−1. The two scale factors are 0.8 and 0.6, so xt=0.8×2+0.6×(−1)=1.0. The noise is added to a weakened signal, not simply placed on top of an unchanged original. The units here are normalized model coordinates, not a claim that a pixel’s displayed brightness must take the value 2.",
+          "At training time we know both the clean sample and the noise we chose, which supplies a target for a noise-prediction network. The timestep matters: the same observed value can correspond to different signal-to-noise ratios. Training samples different examples, noise and timesteps, then adjusts parameters using a loss. It does not store a private copy of every later generated image’s original corruption history."
+        ]
+      },
+      {
+        "heading": "Prediction error changes the reconstructed estimate",
+        "paragraphs": [
+          "Given an estimate ε̂, the algebraic clean-sample estimate is x̂0=(xt−√(1−ᾱt)·ε̂)/√ᾱt. If an oracle supplies ε̂=−1 in our fixture, x̂0=(1−0.6×(−1))/0.8=2. If the estimate is instead 0, x̂0=1/0.8=1.25. Exact recovery in the first calculation uses privileged knowledge that a real generator does not possess.",
+          "This estimate is not, by itself, a complete sampling algorithm. A scheduler determines how to move from one noise level to the next, using the model output, configured timestep sequence and any required stochastic term. Some formulations predict noise, a clean sample or a different quantity; blindly pairing a model with an incompatible scheduler can produce wrong updates even if every tensor has the expected shape."
+        ]
+      },
+      {
+        "heading": "Training and generation run different information paths",
+        "paragraphs": [
+          "During generation, start from a sampled noisy state and repeatedly use the learned model and a compatible scheduler to form a data-like sample. There is no known original photograph whose exact added noise is being removed. Conditioning guides the distribution of possible outputs; a fixed prompt does not specify one uniquely correct pixel array. A random seed can help reproduce a configured run but is not a universal cross-hardware equality guarantee.",
+          "Latent image pipelines additionally encode images into a smaller representation and decode generated latents into pixels. Conditioning encoders, guidance, model precision, scheduler and step count affect quality, speed and memory in different ways. More steps are not an unconditional improvement, especially for a distilled model trained for a particular process. Describe which component changed before attributing a result to diffusion in general."
+        ]
+      },
+      {
+        "heading": "Current image products require versioned pipeline evidence",
+        "paragraphs": [
+          "The current Diffusers guide distinguishes the pipeline, predictive model and scheduler. Black Forest Labs’ October 15, 2026 FLUX 3 Image Klein release separately offers base and step-distilled variants. That is a useful contemporary reason to preserve model/configuration information; our scalar DDPM example does not identify the architecture of every FLUX or GPT image product, nor reproduce its output quality.",
+          "An AI photo-editing workflow should record the source image, prompt, model and configuration, inspect generated text and geometry, and retain provenance for consequential edits. Plausible detail can be fabricated during synthesis. The companion calculation verifies only the fixed noising relation and reconstruction sensitivity. It trains no model, generates no benchmark images and makes no claim that an edited picture documents an event."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Diffusion models: noise, denoising and image generation",
+      "nodes": [
+        {
+          "label": "Noising",
+          "detail": "x0=2, ᾱ=0.64, ε=−1; xt=0.8×2+0.6×(−1)=1"
+        },
+        {
+          "label": "Oracle estimate",
+          "detail": "ε̂=−1 gives x̂0=2"
+        },
+        {
+          "label": "Prediction error",
+          "detail": "ε̂=0 gives x̂0=1.25"
+        },
+        {
+          "label": "Pipeline",
+          "detail": "condition + predictor + compatible scheduler + decoder"
+        }
+      ],
+      "caption": "Follow one noisy coordinate, then separate prediction from the sampling schedule.",
+      "alt": "A scalar DDPM example combines clean value 2, retained-signal factor 0.64 and fixed noise −1 to produce noisy value 1. The clean estimate is 2 with supplied correct noise and 1.25 if noise is estimated as 0. A predictor and scheduler diagram explains why this algebra is not a complete image sampler."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the noising relation",
+        "text": "Use the declared DDPM parameterization and one scalar coordinate."
+      },
+      {
+        "title": "Calculate the observation",
+        "text": "0.8×2+0.6×(−1)=1.0."
+      },
+      {
+        "title": "Compare estimates",
+        "text": "Correct supplied noise reconstructs 2; an estimate of 0 reconstructs 1.25."
+      },
+      {
+        "title": "State the limit",
+        "text": "A scalar reconstruction is not a full reverse sampler or a model-quality evaluation."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Generation erases the known noise from a hidden original photograph.",
+        "correction": "Generation starts without that original and uses a learned distribution and configured updates."
+      },
+      {
+        "claim": "More steps always improve every image model.",
+        "correction": "Distillation and scheduler compatibility change the supported process and tradeoffs."
+      }
+    ],
+    "industry": {
+      "title": "A pipeline version explains reproducibility",
+      "body": "Preserve model, prediction type, scheduler, precision and conditioning when comparing image workflows."
+    },
+    "ai": {
+      "title": "Generated detail still needs inspection",
+      "body": "Model output can fabricate plausible text or geometry; provenance and visual checking remain necessary."
+    },
+    "takeaways": [
+      "A known corruption process creates training pairs",
+      "Prediction error changes the reconstructed estimate",
+      "Current image products require versioned pipeline evidence"
+    ],
+    "glossary": [
+      {
+        "term": "Noise schedule",
+        "definition": "The specified change of signal and noise strength across levels."
+      },
+      {
+        "term": "Denoiser",
+        "definition": "A learned predictor conditioned on a noisy input and its level."
+      },
+      {
+        "term": "Scheduler",
+        "definition": "The update rule moving samples between selected noise levels."
+      },
+      {
+        "term": "Latent representation",
+        "definition": "A learned intermediate representation decoded into output pixels."
+      }
+    ]
+  },
+  "zh": {
+    "title": "扩散模型：加噪、去噪与图像生成",
+    "dek": "跟踪一个带噪坐标，再区分模型预测与采样调度。",
+    "scenario": "AI作图与修图，需要明确模型、条件与采样安排。",
+    "sections": [
+      {
+        "heading": "已知加噪过程，提供可学习的训练样本",
+        "paragraphs": [
+          "去噪扩散模型通过学习与指定加噪过程相对应的反向过程，来生成数据。从干净训练样本x0开始，在噪声水平t，将缩放后的信号与高斯噪声混合。模型接收带噪数据和噪声水平，不是收到一张说明“该擦掉哪些像素”的答案纸；文本或图像条件还可以提供额外信息。",
+          "本课采用DDPM的一种参数化方式，ᾱt表示累积保留信号的系数，关系为xt=√ᾱt·x0+√(1−ᾱt)·ε，概率模型中的ε为标准高斯噪声。整张图片有许多相互关联的坐标；数值例子只跟踪一个标量，并固定一个噪声值，便于复算。它解释关系，不是一套真实图像生成器。"
+        ]
+      },
+      {
+        "heading": "完整计算一次加噪",
+        "paragraphs": [
+          "取x0=2、ᾱt=0.64，并固定ε=−1。两个缩放系数为0.8和0.6，所以xt=0.8×2+0.6×(−1)=1.0。这里是在减弱的信号上叠加噪声，不是在保持原信号完全不变的情况下随意加一点东西。数值单位是归一化模型坐标，不是在声称屏幕像素亮度一定可以直接取2。",
+          "训练时，我们知道干净样本，也知道自己选取的噪声，因此能为预测噪声的网络提供目标。时间步很重要：同一个观察值，可能来自不同的信噪比。训练会不断抽取样本、噪声和时间步，根据损失调整参数；它不会为以后每张生成图片保存一份“原图以及当时加噪记录”的私有答案。"
+        ]
+      },
+      {
+        "heading": "预测误差会改变还原出的估计",
+        "paragraphs": [
+          "若得到噪声估计ε̂，可以代数计算干净样本估计：x̂0=(xt−√(1−ᾱt)·ε̂)/√ᾱt。若本例由已知答案提供ε̂=−1，则x̂0=(1−0.6×(−1))/0.8=2；若误估为0，则x̂0=1/0.8=1.25。第一次精确还原，利用了真实生成任务并不掌握的噪声答案。",
+          "这个估计式还不是完整采样算法。调度器需要根据模型输出、时间步序列以及必要的随机项，决定如何移动到下一个噪声水平。不同方式可能预测噪声、干净样本或其他量。模型与调度器不兼容时，即使张量形状正确，更新也可能错误，不能只检查接口维度就认为整个过程成立。"
+        ]
+      },
+      {
+        "heading": "训练与生成，拥有的信息不同",
+        "paragraphs": [
+          "生成时，从采样的噪声状态开始，反复调用学习后的模型和兼容调度器，逐渐得到类似训练分布的数据。这时没有一张已知原照片，让系统逐项擦掉它当年加上的确切噪声。条件引导的是输出分布；固定提示词不规定唯一正确的像素数组。随机种子可帮助复现配置好的运行，也不保证跨所有硬件逐字节相同。",
+          "潜空间图像流程还会先把图片编码成较小表示，再将生成表示解码为像素。条件编码器、引导强度、数值精度、调度器与步数，分别影响质量、速度和内存。更多步不保证更好，特别是为特定过程训练的蒸馏模型。比较结果时应说明改了哪个组件，不把全部差异笼统归给“扩散”。"
+        ]
+      },
+      {
+        "heading": "当代图像产品需要可追溯的流程版本",
+        "paragraphs": [
+          "当前Diffusers指南区分流水线、预测模型与调度器；Black Forest Labs在2026年10月15日发布FLUX 3 Image Klein时，也分别提供基础与步数蒸馏版本。这说明记录模型和配置十分实际。本课标量DDPM例子，不是在断言每种FLUX或GPT作图产品都采用同一架构，也不复现厂商图像质量。",
+          "AI修图流程应记录源图、提示词、模型与配置，检查生成文字和几何关系，并为重要修改保留来源。合成过程中可以产生看似真实却不存在的细节。配套计算只核对固定加噪关系与估计误差，不训练模型、不生成图像基准，也不声称一张编辑后的图片能证明现实事件发生过。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "扩散模型：加噪、去噪与图像生成",
+      "nodes": [
+        {
+          "label": "加噪",
+          "detail": "x0=2，ᾱ=0.64，ε=−1；xt=0.8×2+0.6×(−1)=1"
+        },
+        {
+          "label": "已知答案的估计",
+          "detail": "ε̂=−1，得到x̂0=2"
+        },
+        {
+          "label": "预测误差",
+          "detail": "ε̂=0，得到x̂0=1.25"
+        },
+        {
+          "label": "完整流程",
+          "detail": "条件＋预测模型＋兼容调度器＋解码器"
+        }
+      ],
+      "caption": "跟踪一个带噪坐标，再区分模型预测与采样调度。",
+      "alt": "一个标量DDPM例子，将干净值2、信号系数0.64和固定噪声−1组合，得到带噪值1。提供正确噪声答案时估计值为2，误估噪声为0时得到1.25。另图区分预测模型与调度器，说明代数还原不等于完整图像采样。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确加噪关系",
+        "text": "采用明确的DDPM参数化，只跟踪一个标量坐标。"
+      },
+      {
+        "title": "计算观察值",
+        "text": "0.8×2+0.6×(−1)=1.0。"
+      },
+      {
+        "title": "比较估计",
+        "text": "提供正确噪声答案可还原2，误估为0则得到1.25。"
+      },
+      {
+        "title": "说明边界",
+        "text": "标量还原不等于完整反向采样，也不是模型质量评估。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "生成就是擦掉某张隐藏原照片上已知的噪声。",
+        "correction": "生成时没有那张已知原图，而是依赖学习分布与配置好的更新。"
+      },
+      {
+        "claim": "所有图像模型都是步数越多越好。",
+        "correction": "蒸馏与调度器兼容性会改变适用过程及取舍。"
+      }
+    ],
+    "industry": {
+      "title": "流程版本解释可复现条件",
+      "body": "比较图像流程时保留模型、预测类型、调度器、精度与条件。"
+    },
+    "ai": {
+      "title": "生成细节仍需检查",
+      "body": "模型可能生成貌似合理的文字或几何细节，仍需来源与视觉核对。"
+    },
+    "takeaways": [
+      "已知加噪过程，提供可学习的训练样本",
+      "预测误差会改变还原出的估计",
+      "当代图像产品需要可追溯的流程版本"
+    ],
+    "glossary": [
+      {
+        "term": "噪声安排",
+        "definition": "各水平信号与噪声强度的变化约定。"
+      },
+      {
+        "term": "去噪预测模型",
+        "definition": "根据带噪输入及水平给出预测的学习模型。"
+      },
+      {
+        "term": "采样调度器",
+        "definition": "将样本在所选噪声水平之间更新的规则。"
+      },
+      {
+        "term": "潜空间表示",
+        "definition": "经解码得到像素的学习中间表示。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Ho et al. — Denoising Diffusion Probabilistic Models",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "supports": "Forward relation and learned reverse-process parameterization; v2 dated 2020-12-16.",
+      "supports_zh": "核对前向关系与学习反向过程参数化，v2日期为2020年12月16日。",
+      "checked": "2026-12-11",
+      "published": "2020-06-19",
+      "observed_at": "2026-12-11",
+      "publication_date_status": "dated preprint and revision",
+      "document_updated_at": "2020-12-16",
+      "source_version": "arXiv v2"
+    },
+    {
+      "id": "s2",
+      "title": "Diffusers — pipelines, models and schedulers",
+      "url": "https://huggingface.co/docs/diffusers/using-diffusers/write_own_pipeline",
+      "supports": "Current component roles and compatible prediction/scheduler updates.",
+      "supports_zh": "核对当前组件分工与兼容的预测、调度更新。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Black Forest Labs — FLUX 3 Image Klein release",
+      "url": "https://bfl.ai/blog/flux-3-image-klein",
+      "supports": "2026-10-15 release offers base and step-distilled variants; no quality or universal architecture claim adopted.",
+      "supports_zh": "2026年10月15日发布提供基础与步数蒸馏版本，不采用质量宣传或通用架构结论。",
+      "checked": "2026-12-11",
+      "published": "2026-10-15",
+      "observed_at": "2026-12-11",
+      "publication_date_status": "dated provider release"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

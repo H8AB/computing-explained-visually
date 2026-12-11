@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="跟踪两格队列，再说明等待、唤醒与关闭。"><meta name="color-scheme" content="light"><title>有界队列、生产者消费者与背压 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/127-bounded-queues-backpressure/index.html"><meta property="og:title" content="有界队列、生产者消费者与背压"><meta property="og:description" content="跟踪两格队列，再说明等待、唤醒与关闭。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/127.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="127"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/127-bounded-queues-backpressure/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/127-bounded-queues-backpressure/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 11 期 / 127 · 专题详解 · T05-L3 · <a href="../../../posters/zh/127.png?v=0.11.0" data-open-poster>点图放大</a></p><h1>有界队列、生产者消费者与背压</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/14-choosing-data-containers/index.html">14 · 常用数据结构</a> · <a href="../../../zh/lessons/43-observing-scheduling-and-concurrency/index.html">43 · CPU 调度与线程通信</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/127.png?v=0.11.0" data-open-poster><img src="../../../posters/zh/127.png?v=0.11.0" alt="A、B占满容量为2的先进先出队列，C在外等待。取出A后，生产者重查条件并接入C，再依次消费B、C。共接入和消费三项；关闭后拒绝新放入、允许取完，任何唤醒都需要重查共享条件。" width="1024" height="1536" fetchpriority="high"></a><figcaption>跟踪两格队列，再说明等待、唤醒与关闭。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/127.png?v=0.11.0" download="127-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-10 · 下次复核 2027-06-11</p><p>图片解码可能快于AI标注，上游需要明确知道容量限制。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/43-observing-scheduling-and-concurrency/index.html">CPU 调度与线程通信</a> · <a href="../../../zh/lessons/14-choosing-data-containers/index.html">常用数据结构</a></p><section class="reading-section" id="section-0"><h2>队列连接处理速率，不只是存放对象</h2><p>相册流水线一边解码图片，一边由AI工作进程生成标签。先进先出队列按到达顺序保存两者之间的待处理任务。若生产长期快于消费，无界队列会持续增长，直到内存不足或等待时间不可接受。有界队列让容量成为明确选择，但达到上限后，生产者究竟等待、拒绝还是丢弃，也必须有约定。</p><p>本模型最多保存两个等待项，不包括消费者已经取走、正在处理的任务。图片大小不同，限制项目数也不等于限制总字节数。背压是把下游的处理限制传回上游，让生产减速或减少接入。静默丢弃属于另一种策略，不能把它说成无损等待，更不能只画一个队列就隐去这一差别。</p></section><section class="reading-section" id="section-1"><h2>逐项跟踪接入与取出</h2><p>空队列放入A，变成[A]；再放入B，成为[A,B]。此时尝试放入C，因为已满，C尚未被接受，队列仍为[A,B]。消费者取出A，剩下[B]；生产者重新检查有空位后再放C，得到[B,C]。之后依次取出B、C，队列先为[C]，最后为空。每一步都能核对项目是否真正进入。</p><p>成功接入恰好三项，消费也恰好三项。各稳定状态都满足队列长度在0到2之间；在这个简单模型中，已接入数减去已消费数，等于等待项数。尝试次数要另算，第一次放C失败并没有生成第二个C。接入确认需要明确含义，否则结果未知后重试，可能把同一任务重复送入。</p></section><section class="reading-section" id="section-2"><h2>检查与等待必须属于同一同步协议</h2><p>并发有界队列通常用一把互斥锁保护数据和关闭状态，再设置“非空”“未满”两个条件。生产者持锁检查未满条件；等待时，以原子方式释放锁并挂起；醒来后重新取得锁，再用循环检查条件，确认满足才修改队列。不能把检查与修改拆到互不保护的两个时刻。</p><p>通知只表示可以重新检查条件，不等于替某个等待者预留了位置。它恢复运行之前，另一个生产者可能先填满空位；部分接口还允许没有对应状态改变的唤醒。当前Python队列文档明确提醒：观察到大小、空或满，并不能保证下一步操作不会阻塞。应用应使用队列本身的同步操作，而不是靠一次快照猜测。</p></section><section class="reading-section" id="section-3"><h2>关闭、失败与任务归属需要明确状态</h2><p>本课约定关闭之后拒绝所有新放入，但允许已经接入的项目继续被取完。关闭且为空，表示不会再有后续项目，与暂时为空不同。取消操作还应唤醒相关等待者，并说明正在进行的任务是已接入、已完成还是被放弃。仅从队列取走，不等于已经形成持久的完成记录。</p><p>AI标注进程可能在取出任务后失败，生产系统还需另行设计确认、重试标识与可靠的来源记录。增大队列可以吸收短暂突发，却会增加内存和等待，无法修复长期过载。丢弃旧预览、拒绝新请求、让上游等待，都可能合理，但对用户承诺的行为不同，不能混为一谈。</p></section><section class="reading-section" id="section-4"><h2>当代推理服务存在多层容量边界</h2><p>当前Ray Serve配置文档区分调用方排队请求，以及已经发给副本的处理中请求。这些属于真实AI请求路径的不同阶段，因此不能把一个两格队列当成整个推理系统。文档提供现实应用背景，本课的两格轨迹则刻意保持确定，便于逐项核对机制与条件。</p><p>评估AI相册流程时，应分开记录排队等待、主动处理耗时和端到端截止时间。用户取消后，应停止不必要的上游工作，并说明等待任务与正在执行任务如何处理。配套模型核对顺序、容量、接入数量和关闭状态，不运行Ray、不测量推理，不提供持久投递，也不声称所有运行时采用完全相同的条件变量。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>接入两项</h3><p>A、B占满两个等待位置。</p></div><div class="worked-step"><h3>等待而不重复接入</h3><p>队列满时C尚未进入。</p></div><div class="worked-step"><h3>醒来后重新检查</h3><p>取走A后，生产者重新检查再接入C。</p></div><div class="worked-step"><h3>按约定关闭并取完</h3><p>依次消费B、C，关闭后拒绝新任务。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>通知就替被唤醒者预留了一个位置。</h3><p>应重新持锁检查，另一个生产者可能先进入。</p></div><div class="distinction"><h3>两个等待位置就限制了整个AI服务的内存。</h3><p>项目字节数、运行任务、缓存和下游队列都是不同资源。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>请求链路存在多层容量</h2><p>当前服务配置分别限制等待与处理中请求，应测量相应阶段。</p></div><div><p class="eyebrow">AI 应用</p><h2>取消后停止不必要的上游工作</h2><p>用户取消标注时，需要分别处理等待、运行和已完成任务。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>队列连接处理速率，不只是存放对象</li><li>检查与等待必须属于同一同步协议</li><li>当代推理服务存在多层容量边界</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>先进先出</dt><dd>按已接入项目的到达顺序取出。</dd></div><div><dt>背压</dt><dd>将下游限制传给上游，控制生产或接入。</dd></div><div><dt>条件变量</dt><dd>配合互斥锁等待并重新检查共享条件的机制。</dd></div><div><dt>接入</dt><dd>队列按约定真正接受项目的时刻。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://docs.python.org/3/library/queue.html">Python queue reference</a><p>核对同步有界队列与大小快照不能保证后续操作。</p><span>来源核对 2026-12-10</span></li><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf">OSTEP — Condition Variables</a><p>核对等待后重查与生产者消费者协调。</p><span>来源核对 2026-12-10</span></li><li><a href="https://docs.ray.io/en/latest/serve/configure-serve-deployment.html">Ray Serve configuration</a><p>观察到Ray2.61.0页面分别约定排队与处理中请求。</p><span>来源核对 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>实际本地文件描述符和线程行为，配合确定性队列与崩溃持久化模型；没有进行断电测试。</p><pre><code>125 real descriptor reads original,duplicate,independent,duplicate-after-close: [&#x27;ab&#x27;, &#x27;cd&#x27;, &#x27;ab&#x27;, &#x27;ef&#x27;]
+126 actual controlled thread increments: 1 with lock: 2
+126 wait P-&gt;Q-&gt;P: True
+127 offer A True [&#x27;A&#x27;]
+127 offer B True [&#x27;A&#x27;, &#x27;B&#x27;]
+127 offer C False [&#x27;A&#x27;, &#x27;B&#x27;]
+127 take: A
+127 retry C: True [&#x27;B&#x27;, &#x27;C&#x27;]
+127 drain: B C
+127 closed queue rejects D
+128 before replacement: [&#x27;v1&#x27;]
+128 live path / already-open object: v2 v1
+128 before directory sync: [&#x27;v1&#x27;, &#x27;v2&#x27;]
+128 after directory sync: [&#x27;v2&#x27;]
+Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Actual local descriptors/threads plus explicit queue and persistence models.&quot;&quot;&quot;
+from collections import deque
+import os
+from pathlib import Path
+import tempfile
+import threading
+
+
+def descriptor_trace():
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)/&#x27;letters.bin&#x27;;path.write_bytes(b&#x27;abcdef&#x27;)
+        original=os.open(path,os.O_RDONLY)
+        duplicate=independent=None
+        try:
+            duplicate=os.dup(original);independent=os.open(path,os.O_RDONLY)
+            result=[os.read(original,2).decode(),os.read(duplicate,2).decode(),
+                    os.read(independent,2).decode()]
+            os.close(original);original=None
+            result.append(os.read(duplicate,2).decode())
+            return result
+        finally:
+            for descriptor in [original,duplicate,independent]:
+                if descriptor is not None:os.close(descriptor)
+
+
+def controlled_lost_update():
+    counter=[0];barrier=threading.Barrier(2,timeout=3);errors=[]
+    def worker():
+        try:
+            previous=counter[0]
+            barrier.wait()
+            counter[0]=previous+1
+        except BaseException as error:errors.append(error)
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join(timeout=5)
+    if any(t.is_alive() for t in threads) or errors:raise RuntimeError(&#x27;Controlled interleaving failed&#x27;)
+    return counter[0]
+
+
+def locked_update():
+    counter=[0];lock=threading.Lock()
+    def worker():
+        with lock:counter[0]=counter[0]+1
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join()
+    return counter[0]
+
+
+def has_wait_cycle(graph):
+    active,finished=set(),set()
+    def visit(vertex):
+        if vertex in active:return True
+        if vertex in finished:return False
+        active.add(vertex)
+        if any(visit(nxt) for nxt in graph.get(vertex,())):return True
+        active.remove(vertex);finished.add(vertex)
+        return False
+    return any(visit(vertex) for vertex in graph if vertex not in finished)
+
+
+class BoundedQueue:
+    &quot;&quot;&quot;Mutex/condition queue; full signals backpressure without dropping items.&quot;&quot;&quot;
+    def __init__(self,capacity):
+        if capacity&lt;1:raise ValueError(&#x27;Positive capacity required&#x27;)
+        self.capacity=capacity;self.items=deque();self.closed=False
+        self.condition=threading.Condition()
+    def put(self,item,block=True):
+        with self.condition:
+            while len(self.items)&gt;=self.capacity and not self.closed:
+                if not block:return False
+                self.condition.wait()
+            if self.closed:raise ValueError(&#x27;Queue closed&#x27;)
+            self.items.append(item)
+            self.condition.notify_all()
+            return True
+    def offer(self,item):return self.put(item,block=False)
+    def take(self,block=False):
+        with self.condition:
+            while not self.items and not self.closed:
+                if not block:return None
+                self.condition.wait()
+            if not self.items:return None
+            result=self.items.popleft()
+            self.condition.notify_all()
+            return result
+    def close(self):
+        with self.condition:
+            self.closed=True
+            self.condition.notify_all()
+
+
+class PersistenceModel:
+    &quot;&quot;&quot;A declared teaching model, not a portable filesystem specification.
+
+    File sync preserves the selected complete content; directory sync preserves
+    names. Before directory sync, this model permits either old or new namespace
+    to survive. It assumes valid atomic rename and storage honoring sync requests.
+    &quot;&quot;&quot;
+    def __init__(self):
+        self.files={&#x27;old&#x27;:b&#x27;v1&#x27;};self.stable_files=dict(self.files)
+        self.names={&#x27;report&#x27;:&#x27;old&#x27;};self.stable_names=dict(self.names)
+    def write_candidate(self):self.files[&#x27;new&#x27;]=b&#x27;v2&#x27;
+    def sync_candidate(self):self.stable_files[&#x27;new&#x27;]=self.files[&#x27;new&#x27;]
+    def replace(self):self.names[&#x27;report&#x27;]=&#x27;new&#x27;
+    def sync_directory(self):self.stable_names=dict(self.names)
+    def crash_outcomes(self):
+        names=[self.stable_names,self.names]
+        return {self.stable_files.get(mapping[&#x27;report&#x27;],b&#x27;&lt;unavailable&gt;&#x27;) for mapping in names}
+
+
+def main():
+    print(&#x27;125 real descriptor reads original,duplicate,independent,duplicate-after-close:&#x27;,descriptor_trace())
+    print(&#x27;126 actual controlled thread increments:&#x27;,controlled_lost_update(),&#x27;with lock:&#x27;,locked_update())
+    print(&#x27;126 wait P-&gt;Q-&gt;P:&#x27;,has_wait_cycle({&#x27;P&#x27;:[&#x27;Q&#x27;],&#x27;Q&#x27;:[&#x27;P&#x27;]}))
+    queue=BoundedQueue(2)
+    for value in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]:
+        accepted=queue.offer(value);print(&#x27;127 offer&#x27;,value,accepted,list(queue.items))
+    print(&#x27;127 take:&#x27;,queue.take());print(&#x27;127 retry C:&#x27;,queue.offer(&#x27;C&#x27;),list(queue.items))
+    print(&#x27;127 drain:&#x27;,queue.take(),queue.take());queue.close()
+    try:queue.offer(&#x27;D&#x27;)
+    except ValueError:print(&#x27;127 closed queue rejects D&#x27;)
+    fs=PersistenceModel();fs.write_candidate();fs.sync_candidate()
+    print(&#x27;128 before replacement:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    old_handle=fs.names[&#x27;report&#x27;];fs.replace()
+    print(&#x27;128 live path / already-open object:&#x27;,fs.files[fs.names[&#x27;report&#x27;]].decode(),fs.files[old_handle].decode())
+    print(&#x27;128 before directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    fs.sync_directory();print(&#x27;128 after directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    print(&#x27;Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/system-coordination">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-10 · AI工作流中的操作系统机制</p><h3>等待与主动处理的AI任务有不同容量限制</h3><p>观察到的Ray2.61.0文档区分调用方排队请求与发给副本的处理中请求。</p><p><b>课程解读：</b>用有界队列理解接入与背压，但不能把项目数当作整个系统的内存上限。</p><p class="metadata">12月10日观察滚动文档，不是首次发布日期。两格模型不实现或测量Ray。</p><a href="https://docs.ray.io/en/latest/serve/configure-serve-deployment.html">Ray Serve · deployment configuration</a><p class="metadata"><a href="../../../zh/lessons/127-bounded-queues-backpressure/index.html">127</a> · 来源核对 2026-12-10 · 下次复核 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/126-race-conditions-deadlocks/index.html"><span>上一课</span><strong>竞态条件、互斥锁与死锁</strong></a><a href="../../../zh/lessons/128-file-durability-crash-recovery/index.html"><span>下一课</span><strong>文件持久化与崩溃恢复</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/127.png?v=0.11.0" alt="A、B占满容量为2的先进先出队列，C在外等待。取出A后，生产者重查条件并接入C，再依次消费B、C。共接入和消费三项；关闭后拒绝新放入、允许取完，任何唤醒都需要重查共享条件。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A missing byte range explains why separate QUIC streams can make progress independently."><meta name="color-scheme" content="light"><title>TCP, QUIC and reliable transport · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/130-tcp-quic-reliable-transport/index.html"><meta property="og:title" content="TCP, QUIC and reliable transport"><meta property="og:description" content="A missing byte range explains why separate QUIC streams can make progress independently."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/130.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="130"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/130-tcp-quic-reliable-transport/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/130-tcp-quic-reliable-transport/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 11 / 130 · Deep dive · T06-L1 · <a href="../../../posters/en/130.png?v=0.11.0" data-open-poster>Enlarge</a></p><h1>TCP, QUIC and reliable transport</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/17-internet-addresses-and-rules/index.html">17 · Internet addresses and protocols</a> · <a href="../../../en/lessons/46-why-one-lock-is-not-enough/index.html">46 · TLS, sessions and access control</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/130.png?v=0.11.0" data-open-poster><img src="../../../posters/en/130.png?v=0.11.0" alt="TCP buffers B while earlier A is missing. Separate QUIC streams permit B on stream 2 to be delivered while A on stream 1 waits; same-stream later B still waits." width="1024" height="1536" fetchpriority="high"></a><figcaption>Conceptual stream names, not QUIC numeric wire IDs. A deterministic loss illustration, not packet timing or a production measurement.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/130.png?v=0.11.0" download="130-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-10 · Next review 2027-06-11</p><p>An AI page receives several responses over one connection. Does one lost packet stop every response?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/17-internet-addresses-and-rules/index.html">Internet addresses and protocols</a> · <a href="../../../en/lessons/46-why-one-lock-is-not-enough/index.html">TLS, sessions and access control</a></p><section class="reading-section" id="section-0"><h2>Reliable transport has a specific boundary</h2><p>TCP presents a reliable ordered byte stream to an application. The network can lose, duplicate or reorder packets; TCP tracks sequence space and retransmits as needed so the receiver can reconstruct the stream. A successful transport delivery says that bytes reached the receiving stack under the protocol, not that a shopping order was valid or committed in a database.</p><p>QUIC is a secure transport built over UDP with multiple streams. Reliability and ordering are provided by QUIC, not by UDP itself. Streams have independent byte offsets, so missing data in one stream need not block delivery of already received data on another. A stream’s own missing earlier bytes still matter, and connection-level congestion and flow-control limits can couple its streams.</p></section><section class="reading-section" id="section-1"><h2>Trace a missing TCP segment</h2><p>In the teaching trace, bytes A occupy offsets 0–99 and bytes B occupy 100–199 in one TCP stream. A is lost; B arrives first. The receiver can retain B, but cannot deliver these later bytes as though the stream started at 100. It waits for the missing prefix so that the application sees the promised ordering.</p><p>When retransmitted A arrives, the receiver can deliver A followed by B. This is head-of-line blocking at the transport stream. If several application requests are multiplexed onto that same ordered byte stream, a missing segment can delay bytes belonging to otherwise unrelated requests. Actual loss detection and timing involve additional protocol state that the three-event illustration deliberately leaves out.</p></section><section class="reading-section" id="section-2"><h2>Separate QUIC streams change the dependency</h2><p>Now place A at offset 0 on conceptual QUIC stream 1 and B at offset 0 on conceptual stream 2. If A is lost while B arrives, stream 2 can deliver its own contiguous B without waiting for stream 1’s A. The labels here are names, not the wire-encoded numeric stream identifiers defined by QUIC. The important change is the separate ordering domain.</p><p>As a counterexample, put A at offset 0 and B at offset 100 on the same QUIC stream. B must then wait for the missing A, just as an ordered stream requires. QUIC removes this particular cross-stream ordering dependency; it does not remove all latency, congestion, application dependencies or head-of-line effects introduced at other layers such as header compression or a shared service queue.</p></section><section class="reading-section" id="section-3"><h2>Security and application semantics remain separate</h2><p>QUIC integrates TLS-based key negotiation and packet protection. TCP commonly carries TLS above its stream. Encryption protects channel confidentiality and integrity under the negotiated protocol, while certificate validation binds a server identity within a trust model. Neither transport encryption nor delivery ordering decides whether an AI tool call may access a private order or whether a repeated purchase should be charged twice.</p><p>An early-data mode can introduce replay considerations, so application operations with side effects need a suitable policy. Idempotency keys, authorization and transaction identifiers live above basic transport reliability. A client that times out may not know whether the server committed its operation; reconnecting through a different transport does not resolve that uncertainty by itself.</p></section><section class="reading-section" id="section-4"><h2>Current deployment claims need endpoint scope</h2><p>Cloudflare’s HTTP/3 page, updated December 6, 2026 and observed December 10, describes the visitor-to-edge setting and explicitly separates origin support. This is a useful current example for AI web applications: a browser’s transport to an edge does not identify the transport on every later hop to a model service. Inspect the actual path rather than projecting one enabled setting across the entire system.</p><p>The TCP and QUIC RFCs define the durable mechanisms; the provider page describes one deployment surface. Our loss trace sends no real packets and measures no latency. When selecting protocols for streaming answers, test loss, mobile path changes, proxy support and application recovery under stated conditions. A “QUIC enabled” badge is not a complete reliability or performance result.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Lose A</h3><p>TCP offsets 0–99 are missing; 100–199 arrive.</p></div><div class="worked-step"><h3>Preserve order</h3><p>Buffer B until A arrives, then deliver A followed by B.</p></div><div class="worked-step"><h3>Separate streams</h3><p>A separate QUIC stream can deliver B while the stream containing A still waits.</p></div><div class="worked-step"><h3>Keep boundaries</h3><p>Same-stream ordering, shared congestion and business checks still apply.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>UDP alone makes QUIC reliable.</h3><p>QUIC implements reliability on top of UDP.</p></div><div class="distinction"><h3>QUIC removes every kind of waiting.</h3><p>Per-stream order, shared resources and application dependencies remain.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Check each hop</h2><p>Edge and origin transports can differ, and mobile clients, proxies and service queues affect the end-to-end result.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Streaming needs application recovery</h2><p>An encrypted delivered stream does not authorize AI tools or establish whether a timed-out action committed.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>TCP orders one byte stream.</li><li>QUIC gives streams separate ordering domains.</li><li>Transport delivery, security and business completion are different claims.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Byte offset</dt><dd>A position in an ordered stream.</dd></div><div><dt>Head-of-line blocking</dt><dd>Later received content waits behind an earlier missing dependency.</dd></div><div><dt>Congestion control</dt><dd>Adjusting sending behavior to available network capacity.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.rfc-editor.org/rfc/rfc9293.html">IETF · RFC9293</a><p>TCP reliable ordered byte-stream semantics.</p><span>Source checked 2026-12-10</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc9000.html">IETF · RFC9000</a><p>QUIC stream ordering, offsets and shared connection constraints.</p><span>Source checked 2026-12-10</span></li><li><a href="https://developers.cloudflare.com/speed/optimization/protocol/http3/">Cloudflare · HTTP/3</a><p>Observed deployment documentation distinguishes visitor-to-edge from origin scope; updated 2026-12-06.</p><span>Source checked 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Synthetic batch admission, stream ordering, retry deadlines and cancellation identities; no provider, GPU or network measurements.</p><pre><code>129 continuous steps: [(1, [&#x27;A1&#x27;, &#x27;B1 done&#x27;]), (2, [&#x27;A2&#x27;, &#x27;C1&#x27;]), (3, [&#x27;A3 done&#x27;, &#x27;C2 done&#x27;])] finish: {&#x27;B&#x27;: 1, &#x27;A&#x27;: 3, &#x27;C&#x27;: 3} makespan: 3
+129 static steps: [(1, [&#x27;A1&#x27;, &#x27;B1 done&#x27;]), (2, [&#x27;A2&#x27;]), (3, [&#x27;A3 done&#x27;]), (4, [&#x27;C1&#x27;]), (5, [&#x27;C2 done&#x27;])] finish: {&#x27;B&#x27;: 1, &#x27;A&#x27;: 3, &#x27;C&#x27;: 5} makespan: 5
+130 TCP B before A: []
+130 TCP after A: [&#x27;A&#x27;, &#x27;B&#x27;]
+130 QUIC B on separate stream: [&#x27;B&#x27;]
+130 QUIC later offset on same stream: []
+131 attempts, next planned start, extra retries spent: ([(0, 100), (140, 240)], 320, 1)
+131 zero retry budget: ([(0, 100)], None, 0)
+132 cancelled text/state/late chunk accepted: AB cancelled False
+132 bounded buffer states: [[&#x27;A&#x27;], [&#x27;A&#x27;, &#x27;B&#x27;], [&#x27;A&#x27;, &#x27;B&#x27;], [&#x27;B&#x27;], [&#x27;B&#x27;, &#x27;C&#x27;]]
+Scope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Synthetic clocks, queues and stream identities; no inference or network runs.&quot;&quot;&quot;
+from collections import deque
+
+
+def decode_schedule(requests,slots=2,continuous=True):
+    if slots&lt;1 or len({r[&#x27;id&#x27;] for r in requests})!=len(requests):raise ValueError(&#x27;Positive capacity and unique IDs required&#x27;)
+    if any(r[&#x27;arrival&#x27;]&lt;0 or r[&#x27;decode_steps&#x27;]&lt;1 for r in requests):raise ValueError(&#x27;Nonnegative arrivals and positive work required&#x27;)
+    waiting=deque();future=deque(sorted(enumerate(requests),key=lambda pair:(pair[1][&#x27;arrival&#x27;],pair[0])))
+    active=[];time=0;rows=[];finished={}
+    while future or waiting or active:
+        while future and future[0][1][&#x27;arrival&#x27;]&lt;=time:
+            _,r=future.popleft();waiting.append(dict(r,emitted=0))
+        if continuous or not active:
+            while waiting and len(active)&lt;slots:active.append(waiting.popleft())
+        if not active:
+            if future:time=future[0][1][&#x27;arrival&#x27;];continue
+            break
+        time+=1;row=[];remaining=[]
+        for request in active:
+            request[&#x27;emitted&#x27;]+=1
+            done=request[&#x27;emitted&#x27;]==request[&#x27;decode_steps&#x27;]
+            row.append(request[&#x27;id&#x27;]+str(request[&#x27;emitted&#x27;])+(&#x27; done&#x27; if done else &#x27;&#x27;))
+            if done:finished[request[&#x27;id&#x27;]]=time
+            else:remaining.append(request)
+        rows.append((time,row));active=remaining
+    return rows,finished,time
+
+
+class OrderedBytes:
+    &quot;&quot;&quot;An illustrative reassembly model for selected nonoverlapping chunks.&quot;&quot;&quot;
+    def __init__(self):self.expected=0;self.pending={}
+    def receive(self,offset,size,label):
+        if offset&lt;self.expected or size&lt;=0:return []
+        self.pending[offset]=(size,label);delivered=[]
+        while self.expected in self.pending:
+            size,label=self.pending.pop(self.expected)
+            self.expected+=size;delivered.append(label)
+        return delivered
+
+
+def retry_plan(deadline=300,timeout=100,max_extra=2,jitter=(40,80),caps=(100,200)):
+    if deadline&lt;=0 or timeout&lt;=0 or max_extra&lt;0:raise ValueError(&#x27;Invalid retry contract&#x27;)
+    attempts=[];start=0;next_planned=None
+    for index in range(max_extra+1):
+        if start&gt;=deadline:break
+        end=min(start+timeout,deadline);attempts.append((start,end))
+        if index==max_extra or end&gt;=deadline:break
+        delay=jitter[index]
+        if not 0&lt;=delay&lt;=caps[index]:raise ValueError(&#x27;Selected jitter outside its cap&#x27;)
+        next_planned=end+delay
+        if next_planned&gt;=deadline:break
+        start=next_planned
+    return attempts,next_planned,len(attempts)-1
+
+
+class Generation:
+    def __init__(self,identifier):
+        self.identifier=identifier;self.state=&#x27;streaming&#x27;;self.next_sequence=0;self.text=&#x27;&#x27;
+    def receive(self,identifier,sequence,text):
+        if self.state!=&#x27;streaming&#x27; or identifier!=self.identifier or sequence!=self.next_sequence:return False
+        self.text+=text;self.next_sequence+=1;return True
+    def cancel(self):
+        if self.state==&#x27;streaming&#x27;:self.state=&#x27;cancelled&#x27;
+
+
+class ChunkBuffer:
+    def __init__(self,capacity=2):self.capacity=capacity;self.items=deque()
+    def offer(self,text):
+        if len(self.items)&gt;=self.capacity:return False
+        self.items.append(text);return True
+    def consume(self):return self.items.popleft()
+
+
+def main():
+    requests=[{&#x27;id&#x27;:&#x27;A&#x27;,&#x27;arrival&#x27;:0,&#x27;decode_steps&#x27;:3},{&#x27;id&#x27;:&#x27;B&#x27;,&#x27;arrival&#x27;:0,&#x27;decode_steps&#x27;:1},{&#x27;id&#x27;:&#x27;C&#x27;,&#x27;arrival&#x27;:1,&#x27;decode_steps&#x27;:2}]
+    for continuous in [True,False]:
+        rows,finished,time=decode_schedule(requests,continuous=continuous)
+        label=&#x27;continuous&#x27; if continuous else &#x27;static&#x27;
+        print(&#x27;129&#x27;,label,&#x27;steps:&#x27;,rows,&#x27;finish:&#x27;,finished,&#x27;makespan:&#x27;,time)
+    tcp=OrderedBytes()
+    print(&#x27;130 TCP B before A:&#x27;,tcp.receive(100,100,&#x27;B&#x27;))
+    print(&#x27;130 TCP after A:&#x27;,tcp.receive(0,100,&#x27;A&#x27;))
+    first,second=OrderedBytes(),OrderedBytes()
+    print(&#x27;130 QUIC B on separate stream:&#x27;,second.receive(0,100,&#x27;B&#x27;))
+    print(&#x27;130 QUIC later offset on same stream:&#x27;,first.receive(100,100,&#x27;B&#x27;))
+    print(&#x27;131 attempts, next planned start, extra retries spent:&#x27;,retry_plan())
+    print(&#x27;131 zero retry budget:&#x27;,retry_plan(max_extra=0))
+    generation=Generation(&#x27;g7&#x27;);generation.receive(&#x27;g7&#x27;,0,&#x27;A&#x27;);generation.receive(&#x27;g7&#x27;,1,&#x27;B&#x27;);generation.cancel()
+    accepted=generation.receive(&#x27;g7&#x27;,2,&#x27;C&#x27;)
+    print(&#x27;132 cancelled text/state/late chunk accepted:&#x27;,generation.text,generation.state,accepted)
+    buffer=ChunkBuffer();states=[]
+    for text in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]:buffer.offer(text);states.append(list(buffer.items))
+    buffer.consume();states.append(list(buffer.items));buffer.offer(&#x27;C&#x27;);states.append(list(buffer.items))
+    print(&#x27;132 bounded buffer states:&#x27;,states)
+    print(&#x27;Scope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/serving-transport">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Document updated 2026-12-06 · HTTP/3 deployment and AI request paths</p><h3>Check transport one hop at a time</h3><p>The Cloudflare page updated December6 describes the visitor-to-edge HTTP/3 setting and distinguishes origin scope.</p><p><b>Course interpretation：</b>A browser-to-edge protocol does not identify every later AI-service hop;separate transport delivery from authorization and committed business effects.</p><p class="metadata">Documentation updateDecember6;observedDecember10,2026;first publication unknown. No enabled account setting or production transport measurement is claimed.</p><a href="https://developers.cloudflare.com/speed/optimization/protocol/http3/">Cloudflare · HTTP/3</a><p class="metadata"><a href="../../../en/lessons/130-tcp-quic-reliable-transport/index.html">130</a> · Source checked 2026-12-10 · Next review 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/129-gpu-scheduling-continuous-batching/index.html"><span>Previous lesson</span><strong>GPU scheduling and continuous batching</strong></a><a href="../../../en/lessons/131-retry-budgets-backoff/index.html"><span>Next lesson</span><strong>Network retries: backoff, deadlines and retry budgets</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/130.png?v=0.11.0" alt="TCP buffers B while earlier A is missing. Separate QUIC streams permit B on stream 2 to be delivered while A on stream 1 waits; same-stream later B still waits."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

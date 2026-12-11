@@ -1,0 +1,304 @@
+{
+  "id": "155",
+  "unit_id": "T12-L5",
+  "slug": "ai-energy-industry-evidence",
+  "track": "T12",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L5",
+    "T04-L5"
+  ],
+  "prerequisites": [
+    "63",
+    "72"
+  ],
+  "original_title_zh": "怎样阅读产业变化而不追风口",
+  "original_title_en": "Reading industry change without chasing hype",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-155"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "dek": "Convert a stated computing load into energy, and separate operating demand from announced capacity.",
+    "scenario": "A headline announces a 100 MW AI data centre. How much electricity does that tell us it actually used?",
+    "walkthrough": [
+      {
+        "title": "Define the boundary",
+        "text": "100 MW IT capacity; assumed 60 MW average IT load."
+      },
+      {
+        "title": "Apply matched PUE",
+        "text": "Facility average 60×1.2=72 MW."
+      },
+      {
+        "title": "Integrate over time",
+        "text": "72 MW×8760 h=630720 MWh=630.72 GWh."
+      },
+      {
+        "title": "Check the claim",
+        "text": "Keep region, period, project stage and measured-versus-projected status with industry figures."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "MW and MWh are interchangeable.",
+        "correction": "Power is a rate; energy accumulates over time."
+      },
+      {
+        "claim": "Lower PUE guarantees lower total energy or emissions.",
+        "correction": "IT load and other boundaries can change independently."
+      }
+    ],
+    "industry": {
+      "title": "Project queues are not meter readings",
+      "body": "Current IEA reports distinguish uncertain project pipelines, operating loads and scenarios; local effects depend on place and timing."
+    },
+    "ai": {
+      "title": "Useful work changes energy accounting",
+      "body": "Model, hardware, output, retries and accepted outcomes affect AI energy use; one universal per-token figure is insufficient."
+    },
+    "takeaways": [
+      "Separate capacity, power and energy.",
+      "Use PUE only with matched period and scope.",
+      "Preserve project stage, region, dates and evidence type in industry claims."
+    ],
+    "glossary": [
+      {
+        "term": "MW",
+        "definition": "Megawatt, a unit of power."
+      },
+      {
+        "term": "MWh",
+        "definition": "Megawatt-hour, a unit of energy."
+      },
+      {
+        "term": "PUE",
+        "definition": "Total facility energy divided by IT equipment energy over a matching period."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Capacity, power and energy are different quantities",
+        "paragraphs": [
+          "A data centre announcement may report a nameplate capacity in megawatts, MW. Power is the rate of energy use; energy over a period is measured in units such as megawatt-hours, MWh. A planned 100 MW site does not necessarily draw 100 MW continuously, and a grid-connection request is not an operating facility. Separate the lifecycle stage and the meter boundary before comparing industry numbers.",
+          "The teaching site has 100 MW of IT nameplate capacity but an assumed average IT load of 60 MW over the selected year. This is a synthetic workload assumption, not an observed utilization rate. IT load includes the defined computing equipment; the facility boundary also includes overhead such as cooling and power distribution. State which boundary a quoted number actually describes."
+        ]
+      },
+      {
+        "heading": "PUE connects matched energy boundaries",
+        "paragraphs": [
+          "Power Usage Effectiveness, PUE, is total facility energy divided by IT equipment energy over the same period and consistent boundary. Assume PUE=1.2 for this year. Average facility load is then 60×1.2=72 MW under the stated averages. The overhead is 12 MW on average. PUE is a ratio, not a percentage of useful AI work and not a measure of model accuracy.",
+          "A lower PUE can accompany growing total electricity use if the IT load increases enough. It also does not by itself describe water use, grid emissions, hardware manufacturing or the usefulness of the computation. Compare energy, workload and other relevant impacts separately rather than interpreting a single infrastructure-efficiency metric as a complete sustainability score."
+        ]
+      },
+      {
+        "heading": "Calculate the complete annual example",
+        "paragraphs": [
+          "Use a 365-day year with 8760 hours and the same average load throughout that period. IT energy is 60 MW×8760 h=525600 MWh. Facility energy is 72 MW×8760 h=630720 MWh, or 630.72 GWh. These numbers also satisfy 630720/525600=1.2. The arithmetic traces the assumptions into a result without treating nameplate capacity as annual consumption.",
+          "For an illustrative half-length period of 4380 hours at the same average load, the facility uses 315.36 GWh. A real site with ramp-up, outages, seasonal cooling or varying workload needs time-resolved measurements or justified average estimates. State the actual period; “annualized” energy is not the same as energy already consumed during a partial operating year."
+        ]
+      },
+      {
+        "heading": "Industry evidence has a project stage and a period",
+        "paragraphs": [
+          "IEA’s Powering Artificial Intelligence, published October 14, 2026, surveys more than 34 policy jurisdictions covering about 90% of global data-centre capacity. Its discussion warns that connection queues can contain duplicate or speculative projects and that demand ramps as facilities and workloads come online. Queue totals therefore cannot simply be counted as current electricity consumption or certain future construction.",
+          "The newer World Energy Outlook 2026, published November 19, uses data and scenarios to explore possible pathways. A report’s publication year is not the measurement year of every chart, and a scenario is not an observation. For any claim, retain the region, period, data-centre versus AI scope, units and whether it is measured, estimated, announced or projected. Do not splice unmatched figures into an apparently precise trend."
+        ]
+      },
+      {
+        "heading": "Connect computing choices to local consequences",
+        "paragraphs": [
+          "AI inference demand depends on model size, hardware, utilization, requested output, retries and the amount of accepted useful work. A per-token energy claim cannot be transplanted across these conditions without evidence. Local grid capacity and community impacts also depend on when and where electricity is used, not only an annual global total. Infrastructure decisions involve engineers, operators, utilities and public institutions.",
+          "The NREL design guide’s July 2024 revision explains annual PUE boundaries; the 2025 directory in its URL is not the revision date. Our 630.72 GWh is a synthetic calculation, not an IEA estimate for a real region or a measured AI footprint. The durable skill is to follow units, boundaries, assumptions and dates so current industry claims remain understandable as both technology and demand change."
+        ]
+      }
+    ],
+    "title": "AI industry and energy data: scope and evidence",
+    "diagram": {
+      "kind": "grid",
+      "title": "AI industry and energy data: scope and evidence",
+      "nodes": [
+        {
+          "label": "Capacity and load",
+          "detail": "100 MW IT nameplate; 60 MW average IT load"
+        },
+        {
+          "label": "Matched PUE",
+          "detail": "1.2 implies 72 MW average facility load"
+        },
+        {
+          "label": "Annual energy",
+          "detail": "72×8760=630720 MWh=630.72 GWh"
+        },
+        {
+          "label": "Project stages",
+          "detail": "Announced→queued→built→energized→utilized"
+        }
+      ],
+      "caption": "Synthetic 365-day calculation, not measured AI demand. PUE matches the same period and boundary; announced or queued capacity is not operating energy.",
+      "alt": "A hypothetical site with 100 MW IT capacity averages 60 MW IT load. PUE 1.2 implies 72 MW facility average, or 630.72 GWh over 8760 hours. A separate pipeline distinguishes announcement from operation."
+    }
+  },
+  "zh": {
+    "dek": "把明确的计算负载换算为能耗，再区分实际运行与公告容量。",
+    "scenario": "新闻宣布一个100MW的AI数据中心，这能说明它实际用了多少电吗？",
+    "walkthrough": [
+      {
+        "title": "定义边界",
+        "text": "IT容量100MW，假设平均IT负载60MW。"
+      },
+      {
+        "title": "应用同口径PUE",
+        "text": "设施平均60×1.2=72MW。"
+      },
+      {
+        "title": "按时间累计",
+        "text": "72MW×8760h=630720MWh=630.72GWh。"
+      },
+      {
+        "title": "核对产业主张",
+        "text": "保留地区、期间、项目阶段，以及实测还是预测。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "MW与MWh可以混用。",
+        "correction": "功率是速率，能量随时间累计。"
+      },
+      {
+        "claim": "PUE下降保证总用电或排放下降。",
+        "correction": "IT负载和其他统计边界可能独立改变。"
+      }
+    ],
+    "industry": {
+      "title": "项目队列不是电表读数",
+      "body": "当前IEA报告区分不确定项目、实际负载和情景，当地影响取决于地点与时间。"
+    },
+    "ai": {
+      "title": "有效工作影响能耗计算",
+      "body": "模型、硬件、输出、重试和验收结果都影响AI用电，单一通用每Token数字不足以说明。"
+    },
+    "takeaways": [
+      "区分容量、功率和能量。",
+      "PUE必须配合同期间、同范围数据。",
+      "产业主张保留阶段、地区、日期和证据类型。"
+    ],
+    "glossary": [
+      {
+        "term": "MW",
+        "definition": "兆瓦，功率单位。"
+      },
+      {
+        "term": "MWh",
+        "definition": "兆瓦时，能量单位。"
+      },
+      {
+        "term": "PUE",
+        "definition": "同期间设施总能耗与IT设备能耗之比。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "容量、功率与用电量不同",
+        "paragraphs": [
+          "数据中心公告可能用兆瓦MW报告额定容量。功率是消耗能量的速率，一段时间累计用电则用兆瓦时MWh等单位表示。规划100MW的站点不一定持续消耗100MW，申请电网接入也不等于已经运行。比较产业数字前，要先区分项目阶段和电表统计边界。",
+          "本教学站点IT额定容量为100MW，假设选定一年平均IT负载60MW。这是合成负载条件，不是实际利用率。IT负载包含所定义的计算设备，设施总边界还包括冷却、供配电等额外消耗。引用数字时必须说明究竟对应哪一层，不能把不同边界直接相除。"
+        ]
+      },
+      {
+        "heading": "PUE连接的是同期间、同边界的能量",
+        "paragraphs": [
+          "PUE即电能使用效率，是同一期间、在一致边界下的设施总能耗除以IT设备能耗。假设这一年PUE为1.2，则按给定平均值，设施平均负载为60×1.2=72MW，额外平均负载为12MW。PUE是比值，不是有效AI工作的百分比，也不是模型准确率。",
+          "即使PUE下降，IT负载增长足够多时，总用电仍可能增加。它也不能单独描述用水、电网排放、硬件制造和计算结果是否有用。应分别比较能量、工作量与其他影响，不能把一项设施效率指标当成完整的可持续性评分。"
+        ]
+      },
+      {
+        "heading": "完整计算一年的例子",
+        "paragraphs": [
+          "采用365天、8760小时，并假设该期间平均负载保持所述值。IT用电为60MW×8760h=525600MWh；设施用电为72MW×8760h=630720MWh，即630.72GWh。两者之比630720/525600=1.2，符合设定PUE。这里从假设逐步推出结果，没有把额定容量直接当作全年用电量。",
+          "若采用恰好一半长度的4380小时，并保持相同平均负载，则设施用电为315.36GWh。真实站点可能逐步投产、有停机、季节性冷却变化和负载波动，应使用分时测量或有依据的平均估计。还要注明实际期间：折算成年值，并不等于在尚未运行满一年时已经消耗了那些电。"
+        ]
+      },
+      {
+        "heading": "产业证据有项目阶段与统计期间",
+        "paragraphs": [
+          "IEA于2026年10月14日发布的Powering Artificial Intelligence调查超过34个政策辖区，约覆盖全球90%数据中心容量。报告讨论接入队列里可能存在重复或投机项目，实际需求会随设施和负载上线逐步增加。因此不能把队列总额直接当作当前用电，或确定会建成的未来容量。",
+          "更新的World Energy Outlook2026于11月19日发布，用数据和情景讨论可能路径。报告年份不是每张图的测量年份，情景也不是已经发生的事实。引用应保留地区、期间、数据中心与AI范围、单位，以及实测、估计、公告还是预测的性质，不能拼接口径不同的数字制造精确趋势。"
+        ]
+      },
+      {
+        "heading": "把计算选择连到实际影响",
+        "paragraphs": [
+          "AI推理需求取决于模型规模、硬件、利用率、输出长度、重试和真正验收的有效工作。某条件下每Token能耗，不能未经证据就移植到另一条件。当地电网容量与社区影响还取决于何时、何地用电，不只取决于全年全球总量；工程师、运营方、电力机构和公共部门都参与这些选择。",
+          "NREL设计指南注明2024年7月修订，网址目录里的2025并不是修订日期。本课630.72GWh是合成计算，不是IEA对某地区的估计，也不是AI足迹实测。长期能力是沿单位、边界、假设和日期追踪，让技术与需求变化时，产业主张仍可理解和核对。"
+        ]
+      }
+    ],
+    "title": "AI产业与能源数据：口径和证据",
+    "diagram": {
+      "kind": "grid",
+      "title": "AI产业与能源数据：口径和证据",
+      "nodes": [
+        {
+          "label": "容量与负载",
+          "detail": "IT额定100MW；平均IT60MW"
+        },
+        {
+          "label": "同口径PUE",
+          "detail": "1.2→设施平均72MW"
+        },
+        {
+          "label": "全年用电",
+          "detail": "72×8760=630720MWh=630.72GWh"
+        },
+        {
+          "label": "项目阶段",
+          "detail": "公告→排队→建成→通电→负载运行"
+        }
+      ],
+      "caption": "365天合成计算，不是AI需求实测。PUE使用相同期间和边界；公告或排队容量不是实际用电。",
+      "alt": "假设IT容量100MW、平均IT负载60MW，PUE为1.2，则设施平均72MW，8760小时用电630.72GWh；另区分公告到运行的项目阶段。"
+    }
+  },
+  "sources": [
+    {
+      "id": "iea-powering-ai",
+      "title": "IEA · Powering Artificial Intelligence",
+      "url": "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary",
+      "supports": "Policy-jurisdiction scope, queue uncertainty and staged demand ramp-up; not a site-energy measurement.",
+      "supports_zh": "政策辖区范围、队列不确定性与需求逐步增加，不是站点能耗实测。",
+      "checked": "2026-12-11",
+      "published_at": "2026-10-14"
+    },
+    {
+      "id": "iea-weo2026",
+      "title": "IEA · World Energy Outlook 2026",
+      "url": "https://www.iea.org/reports/world-energy-outlook-2026",
+      "supports": "A newer dated scenario-based energy outlook; scenario and underlying-data periods must remain visible.",
+      "supports_zh": "较新、注明日期的情景能源展望；情景与原始数据期间应保留。",
+      "checked": "2026-12-11",
+      "published_at": "2026-11-19"
+    },
+    {
+      "id": "nrel-pue",
+      "title": "NREL · Best Practices Guide for Energy-Efficient Data Center Design",
+      "url": "https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf",
+      "supports": "The July 2024 revision defines annual PUE energy boundaries; the URL directory year is not the revision date.",
+      "supports_zh": "2024年7月修订版定义年度PUE能量边界，网址目录年份不是发布日期。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "nist-units",
+      "title": "NIST · SI Units",
+      "url": "https://www.nist.gov/pml/owm/metric-si/si-units",
+      "supports": "Distinguish physical quantities and consistent units.",
+      "supports_zh": "区分物理量并一致使用单位。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

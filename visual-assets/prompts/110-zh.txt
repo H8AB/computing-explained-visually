@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE finished original illustrated teaching poster, portrait exactly1024x1536 pixels. Cream paper, navy typography, small orange/teal accents, crisp ample margins, elegant editorial diagramming. Text and explanatory illustrations are integrated; substantial mechanisms, not a decorative cover or wall of prose. Large direct topic title at top,4 readable panels with meaningful arrows. Fit all content comfortably inside edges. No logos, watermark, source URL, exercises or invented price units. Render text verbatim, correct arithmetic and clear causal links. All assumptions and limits visible. 标题：文件自动化：校验、原子替换与失败恢复
+副标题：候选报告准备好之前，保留已发布版本。
+第1区“读取并校验”：CSV小表id | amount_cents，A |1200，B |800。1200+800=2000分。旁边独立画旧报告“1900分”。“完整解析；核对列名、编号与整数金额。”
+第2区“生成完整候选”：有效输入→目标目录中的新临时文件“total_cents=2000”。旧报告1900单独保留，不被写入箭头覆盖。“写入并成功关闭，再准备发布。”
+第3区“一次替换确定发布边界”：os.replace(candidate, report)。时间线：完整旧报告1900→原子替换→完整新报告2000。替换前画失败分支“B=eight或写入失败→旧报告1900保留”。错误输入不能进入替换。
+第4区“AI自动化也须遵守约定”：智能体→获准写入路径→校验、暂存、替换。“允许写入不等于行为正确。”“多人写入仍须协调。”
+页脚：“人民币整数分，仅为教学假设。限同一文件系统。原子可见性≠断电持久性；持久保存还需按平台处理。”

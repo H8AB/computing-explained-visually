@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE finished original illustrated teaching poster, portrait exactly1024x1536 pixels. Cream paper, navy typography, small orange/teal accents, crisp ample margins, elegant editorial diagramming. Text and explanatory illustrations are integrated; substantial mechanisms, not a decorative cover or wall of prose. Large direct topic title at top,4 readable panels with meaningful arrows. Fit all content comfortably inside edges. No logos, watermark, source URL, exercises or invented price units. Render text verbatim, correct arithmetic and clear causal links. All assumptions and limits visible. 标题：纯函数、共享状态与副作用
+副标题：为什么重试一次，同一笔费用又加了一遍？
+第1区“明确输入”：prices=(1000,500)；fee=100分。不可变输入元组→sum(prices)+fee→1600。标注“人民币整数分，价格仅为教学假设”。
+第2区“纯计算”：同一个不变元组分出两次调用，每次结果都是1600。“输入值相同→结果相同；不修改外部状态。”
+第3区“隐藏修改”：初始shared=[1000,500]。第一次追加100→[1000,500,100]→1600。第二次追加100→[1000,500,100,100]→1700。顺序箭头清楚，重复的第二个100用橙色突出。“上一次调用改变了下一次的输入。”
+第4区“AI重构：决定与执行分开”：校验→纯计算→授权后写入或支付。“缓存键须包含规则与数据版本。”“计算稳定，不等于重复支付只执行一次。”
+页脚：“外层冻结，内层对象仍可能可变。明确状态边界，才能审查修改。”

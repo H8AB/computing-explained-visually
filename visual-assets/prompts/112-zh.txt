@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE finished original illustrated teaching poster, portrait exactly1024x1536 pixels. Cream paper, navy typography, small orange/teal accents, crisp ample margins, elegant editorial diagramming. Text and explanatory illustrations are integrated; substantial mechanisms, not a decorative cover or wall of prose. Large direct topic title at top,4 readable panels with meaningful arrows. Fit all content comfortably inside edges. No logos, watermark, source URL, exercises or invented price units. Render text verbatim, correct arithmetic and clear causal links. All assumptions and limits visible. 标题：AI代码审查：需求、依赖与验证证据
+副标题：看似合理的运费函数，也要独立核对边界。
+第1区“写清规则”：x为人民币非负整数分，拒绝布尔值。0→0；0<x<5000→x+500；x≥5000→x。标注“运费规则仅为教学假设”。
+第2区“独立推导结果”：三张输入输出卡0→0；4999→5499；5000→5000。错误卡-1→拒绝；True→拒绝。“门槛包含5000。”“总额并非全程单调增加。”
+第3区“审查依赖”：生成的import→是否必要？→选定版本、文件哈希、许可。划去一个不必要的未知软件包。“哈希识别字节，不证明安全。”“本规则只需标准库中的整数运算。”
+第4区“留下实际证据”：需求→最终差异→实际检查输出→一致的发布文件。融入动态注记“2026-12-07：Anthropic部署方法强调验收条件、评估和上线确认。”小字“厂商实践，不是普遍正确性证明。”
+页脚：“沙箱权限、依赖来源与行为测试各有范围。未测评模型，未进行标准认证。”

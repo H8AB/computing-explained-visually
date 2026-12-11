@@ -1,0 +1,311 @@
+{
+  "id": "112",
+  "unit_id": "T02-L5",
+  "slug": "ai-code-contracts-dependencies",
+  "track": "T02",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T02-L5",
+    "T08-L2"
+  ],
+  "prerequisites": [
+    "44",
+    "51"
+  ],
+  "original_title_zh": "AI 写代码后，人还负责什么",
+  "original_title_en": "Human responsibilities when AI writes code",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-112"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "AI code review: requirements, dependencies and evidence",
+    "dek": "Review the contract, selected bytes and actual evidence.",
+    "scenario": "An AI-generated shipping function looks plausible but mishandles a threshold.",
+    "sections": [
+      {
+        "heading": "Turn a request into a precise behavior contract",
+        "paragraphs": [
+          "“Add shipping to the shopping bill” leaves critical decisions unanswered. Our selected contract accepts a nonnegative integer subtotal in CNY cents, explicitly rejects booleans, returns zero for an empty subtotal of zero, adds 500 cents below 5000, and adds no shipping at or above 5000. These prices and rules are fictional teaching assumptions.",
+          "The integer boundary is intentional: Python considers bool a subclass of int, so a broad isinstance(x, int) check alone admits True. Type hints do not enforce inputs at runtime. Decide how missing values, negative numbers, decimal strings and unusually large amounts are handled before reviewing a generated function or its tests."
+        ]
+      },
+      {
+        "heading": "Use independent expected results",
+        "paragraphs": [
+          "Derive expectations directly from the written rule. For subtotal 0, total is 0; for 4999, total is 4999 + 500 = 5499; for 5000, total remains 5000. Both -1 and True must be rejected. The threshold test distinguishes >= from >, while the zero test distinguishes an empty bill from a small nonempty one.",
+          "A generated test that simply repeats the implementation formula can repeat its mistake. Prefer independently calculated examples and properties appropriate to the contract. In this rule the total is not globally monotonic: crossing the free-shipping threshold reduces 5499 to 5000. A plausible monotonicity assertion would therefore be a faulty test, not evidence that the specified program is wrong."
+        ]
+      },
+      {
+        "heading": "Review dependencies as part of the change",
+        "paragraphs": [
+          "The rule needs only integer arithmetic and validation, so a generated import of a previously unknown package is unnecessary in this example. Do not install it merely because the code refers to it. Inspect its identity, release, license, transitive dependencies and whether an allowed standard-library solution meets the same need.",
+          "Where dependencies are justified, select reproducible versions and trusted local artifact hashes through the project’s review process. pip’s current secure-install guide describes all-requirements hash checking. A matching hash identifies the selected bytes; it does not show that those bytes are harmless, correct or authorized. Build provenance similarly provides evidence about origin and process rather than a blanket quality certificate."
+        ]
+      },
+      {
+        "heading": "Connect each claim to an actual check",
+        "paragraphs": [
+          "A useful review bundle contains the requested behavior, final diff, environment, dependency changes, exact commands, actual outputs and unresolved risks. “Tests passed” should refer to commands that really ran on the reviewed change. A successful syntax check cannot establish the shipping rule, and one fixture cannot establish every input or integration behavior.",
+          "If a tool cannot run a required check, preserve that gap instead of inventing a result. Executing code also needs an appropriate permission boundary, especially around source files, network access and external actions. Permission to run a test is different from authorization to install arbitrary packages or publish a new artifact."
+        ]
+      },
+      {
+        "heading": "Treat AI assistance as a reviewable engineering workflow",
+        "paragraphs": [
+          "Anthropic’s December 7, 2026 enterprise deployment playbook calls for defined acceptance criteria, evaluation and go-live sign-off. It is a vendor account of practice, not a measured guarantee of code quality. Alongside the current SLSA v1.2 source/build tracks, it motivates reviewing behavior, dependencies and the exact published artifact.",
+          "No single vendor report or benchmark establishes that generated code is generally safe. The tiny shipping example demonstrates why human-readable requirements, independent expectations and traceable dependencies remain useful as coding tools improve. The offline reproduction does not call a model, install a package, test an agent or certify supply-chain compliance."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI code review: requirements, dependencies and evidence",
+      "nodes": [
+        {
+          "label": "Contract",
+          "detail": "0 → 0; 0<x<5000 → x+500; x≥5000 → x"
+        },
+        {
+          "label": "Boundary checks",
+          "detail": "4999 → 5499; 5000 → 5000"
+        },
+        {
+          "label": "Reject",
+          "detail": "-1 and True are invalid inputs"
+        },
+        {
+          "label": "Evidence",
+          "detail": "Final diff + dependency identity + actual test output"
+        }
+      ],
+      "caption": "Fictional CNY cents; no package installation, model evaluation or compliance certification.",
+      "alt": "Fictional total rule: 0->0, positive subtotal below 5000 adds 500, at least 5000 adds none. Independent checks 4999->5499 and 5000->5000 show the threshold and nonmonotonic total; -1 and True rejected. Review dependency identity and actual check evidence separately."
+    },
+    "walkthrough": [
+      {
+        "title": "Specify",
+        "text": "Choose units, zero behavior, the inclusive threshold and input validation."
+      },
+      {
+        "title": "Calculate",
+        "text": "Independent expected totals: 0, 5499, 5000 for inputs 0, 4999, 5000."
+      },
+      {
+        "title": "Challenge",
+        "text": "Reject -1 and True; do not assert globally monotonic totals."
+      },
+      {
+        "title": "Review",
+        "text": "Inspect imports, selected artifacts and real check output before publication."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Matching hashes prove a dependency safe.",
+        "correction": "They identify chosen bytes, not correctness or trustworthiness."
+      },
+      {
+        "claim": "Generated tests are independent verification.",
+        "correction": "They may reproduce the implementation’s assumptions and mistakes."
+      }
+    ],
+    "industry": {
+      "title": "Software supply chain",
+      "body": "SLSA provenance describes origins and process, with a defined scope."
+    },
+    "ai": {
+      "title": "AI code review",
+      "body": "Sandbox controls and behavior evidence answer different questions."
+    },
+    "takeaways": [
+      "Specify boundaries before generating code.",
+      "Calculate expected results independently.",
+      "Review dependencies and actual executed checks."
+    ],
+    "glossary": [
+      {
+        "term": "Contract",
+        "definition": "Explicit accepted inputs and required behavior."
+      },
+      {
+        "term": "Test oracle",
+        "definition": "An independent basis for deciding whether an output is correct."
+      },
+      {
+        "term": "Provenance",
+        "definition": "Evidence of the origin and production process of an artifact."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI代码审查：需求、依赖与验证证据",
+    "dek": "同时审查需求、依赖来源与真实验证结果。",
+    "scenario": "AI生成的运费函数看似合理，却可能把免运费门槛写错。",
+    "sections": [
+      {
+        "heading": "把需求写成可以核对的行为",
+        "paragraphs": [
+          "“给购物账单加运费”还留下很多未决定的问题。本课明确约定：输入为人民币非负整数分，布尔值必须拒绝；商品小计为0时总额为0；大于0且小于5000分时加500分；达到或超过5000分时免运费。金额与规则均为教学假设，不代表任何商家的真实政策。",
+          "整数边界也需要说清。Python中bool是int的子类，仅用isinstance(x, int)会接受True；类型标注本身不会在运行时检查输入。审查生成函数和测试前，应先决定缺失值、负数、小数字符串，以及过大金额如何处理，避免实现者和使用者对“整数金额”的理解不同。"
+        ]
+      },
+      {
+        "heading": "独立推导预期结果",
+        "paragraphs": [
+          "直接根据文字规则推导：小计0，总额0；小计4999，总额4999 + 500 = 5499；小计5000，总额5000；-1和True都应拒绝。门槛上的5000能区分>=与>，而0能区分空账单与金额很小但确实有商品的账单。这些输入各自检验了不同条件。",
+          "如果生成的测试只是照抄实现公式，测试可能把同一个错误再写一次。应采用独立手算的例子，以及确实符合业务约定的性质。本规则的总额并不全程单调：跨过免运费门槛时，总额从5499降为5000。因此看似合理的“总额只能增加”断言，在这里是测试本身写错了。"
+        ]
+      },
+      {
+        "heading": "依赖也是改动的一部分",
+        "paragraphs": [
+          "本规则只需要整数计算和校验，因此生成代码如果引入一个此前没见过的第三方包，在这个例子中没有必要。不能仅因为代码里写了import就立即安装。应核对包的身份、版本、许可、间接依赖，并判断现有标准库能否在相同条件下完成任务。",
+          "确实需要依赖时，应通过项目的审查流程选择可复现版本和可信的本地文件哈希。当前pip安全安装指南说明对全部依赖进行哈希核对的方式。但哈希相符只表明文件字节与所选版本一致，不能证明代码无害、正确或已获授权；构建来源记录也不是覆盖所有质量问题的合格证。"
+        ]
+      },
+      {
+        "heading": "每项结论对应实际检查",
+        "paragraphs": [
+          "有用的审查记录应包含需求、最终差异、环境、依赖变化、实际命令、真实输出，以及尚未消除的限制。“测试通过”要能对应到在这份改动上真正执行过的检查。语法检查成功不能证明运费规则正确，一个固定例子也不能覆盖所有输入或系统集成行为。",
+          "工具无法运行某项检查时，应保留这个缺口，不能编造通过结果。执行代码本身还需要适当的权限边界，尤其是源文件、联网和外部动作。允许运行测试，并不自动等于允许安装任意软件包，或把尚未审查的构建产物发布给其他用户。"
+        ]
+      },
+      {
+        "heading": "把AI辅助开发组织成可审查流程",
+        "paragraphs": [
+          "Anthropic于2026年12月7日发布的企业智能体部署方法，强调验收条件、评估与上线确认。这是厂商对实践的总结，不是代码质量的测量保证。结合当前SLSA v1.2对源代码与构建环节的区分，应同时审查行为、依赖，以及最后真正发布的文件。",
+          "厂商报告或单一基准不能证明生成代码普遍安全。这个小型运费例子说明，随着编程工具进步，清楚的需求、独立的预期结果和可追溯依赖仍然有用。本地复算不会调用模型、安装软件包、测评编程智能体，也不能作为供应链标准认证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI代码审查：需求、依赖与验证证据",
+      "nodes": [
+        {
+          "label": "需求",
+          "detail": "0→0；0<x<5000→x+500；x≥5000→x"
+        },
+        {
+          "label": "边界结果",
+          "detail": "4999→5499；5000→5000"
+        },
+        {
+          "label": "拒绝输入",
+          "detail": "-1和True均无效"
+        },
+        {
+          "label": "验证证据",
+          "detail": "最终差异、依赖身份与实际测试输出"
+        }
+      ],
+      "caption": "金额为人民币教学假设；未安装依赖、测评模型或进行标准认证。",
+      "alt": "教学总额规则：0到0；商品小计为正且低于5000分时加500分，达到5000不加运费。独立核对4999到5499与5000到5000，展示门槛及总额非单调；-1、True拒绝。分别审查依赖身份与实际检查证据。"
+    },
+    "walkthrough": [
+      {
+        "title": "写清需求",
+        "text": "明确单位、零金额、包含门槛的比较，以及输入校验。"
+      },
+      {
+        "title": "独立手算",
+        "text": "输入0、4999、5000，预期总额依次为0、5499、5000。"
+      },
+      {
+        "title": "寻找反例",
+        "text": "拒绝-1和True；不能要求总额在所有输入下单调增加。"
+      },
+      {
+        "title": "审查证据",
+        "text": "发布前核对导入依赖、选定文件和真正运行的检查输出。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "哈希相符就证明依赖安全。",
+        "correction": "哈希识别选定字节，不能证明代码正确或可信。"
+      },
+      {
+        "claim": "生成的测试天然是独立验证。",
+        "correction": "它可能重复实现中的假设与错误。"
+      }
+    ],
+    "industry": {
+      "title": "软件供应链",
+      "body": "SLSA来源记录在明确范围内说明文件来源与构建过程。"
+    },
+    "ai": {
+      "title": "AI代码审查",
+      "body": "沙箱控制与程序行为证据回答不同问题。"
+    },
+    "takeaways": [
+      "生成代码前先明确边界条件。",
+      "独立计算预期结果。",
+      "核对依赖及实际执行过的检查。"
+    ],
+    "glossary": [
+      {
+        "term": "行为约定",
+        "definition": "明确接受哪些输入，以及必须产生什么行为。"
+      },
+      {
+        "term": "测试判定依据",
+        "definition": "独立判断输出是否正确的依据。"
+      },
+      {
+        "term": "来源记录",
+        "definition": "说明构建产物来自哪里、经过何种生产过程的证据。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "python-types",
+      "title": "Python typing",
+      "url": "https://docs.python.org/3/library/typing.html",
+      "supports": "Annotations are not enforced by the Python runtime.",
+      "supports_zh": "Python运行时不自动强制类型标注。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "pip-secure",
+      "title": "pip secure installs",
+      "url": "https://pip.pypa.io/en/stable/topics/secure-installs/",
+      "supports": "Pinned requirements and all-dependency hash checking; identity is not safety.",
+      "supports_zh": "固定依赖与全部依赖哈希核对，文件身份不等于安全。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "slsa12",
+      "title": "SLSA v1.2",
+      "url": "https://slsa.dev/spec/v1.2/",
+      "supports": "Approved specification with source/build tracks and provenance scope.",
+      "supports_zh": "正式规范中的源代码、构建环节与来源证据范围。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "agent-security",
+      "title": "Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "supports": "Observed current sandbox, approval and network-control distinctions.",
+      "supports_zh": "观察到的当前沙箱、审批与网络控制区分。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "anthropic-playbook",
+      "title": "How Anthropic engineers turn ideas into AI agents",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "supports": "December 7, 2026 vendor deployment practice describes acceptance criteria, evaluation and go-live sign-off; no universal agent quality inference.",
+      "supports_zh": "2026年12月7日厂商部署实践介绍验收条件、评估和上线确认，不推断智能体普遍质量。",
+      "published_at": "2026-12-07",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

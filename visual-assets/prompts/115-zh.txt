@@ -1,0 +1,9 @@
+Use case: scientific-educational. Create a finished 1024×1536 portrait computer-science teaching infographic, primarily meaningful diagrams integrated with crisp readable type, not a text article. Established project style: warm ivory paper, deep navy headings, orange highlights, teal secondary traces, clean editorial illustrations and spacious gutters. Accurate original drawings, arrows only for actual relationships. Every text below must be legible, with natural line wrapping and at least40px outer margins. Separate panels show the complete fixed example and causal mechanism. No brand logos, no exercise, no decorative filler. Modern AI connection must be inside the diagram story, not a detached news card. Use only requested language except identifiers, formulas and conventional computing terms. All titles explicitly identify topic. Keep entire footer safely inside image.
+主标题：算法性能测量：输入、计时与比较条件
+副标题：先保证答案相同，再计算工作量并划定计时范围。
+1. 固定输入。数组[1,3,5,7,9,11,13,15]，下标0到7。查询[1,15,8,9]，结果[0,7,未找到,4]。每检查一个元素，记一次探查。
+2. 精确次数对比表，禁止用看似真实的计时图。查询1、15、8、9；线性探查次数1、8、8、5，合计22；二分次数4、3、3、1，合计11。二分采用[lo,hi)和向下取整中点；查1的下标轨迹4→2→1→0。线性从头扫到相等或结尾，不按有序性提前停。探查更少≠实测更快。
+3. 准备成本。画一次排序→多组查询。教学假设：排序40个工作单位。一组：线性22，二分51；四组：线性88，二分84。40+11r<22r，整数r至少为4。明确标注：这些是虚构工作单位，不是耗时测量。
+4. 计时边界图：解析输入｜准备与排序｜重复查询｜校验答案。明确哪些阶段计入；多次运行，记录冷启动或预热、解释器、硬件与波动。缓存中的小片段，不等于整个服务的尾部延迟。
+5. AI优化循环：候选代码→独立正确性参照→公平计时→审查。候选可能跳过工作或记住样例；另留测试输入，保持输出含义一致，并匹配资源预算。AlphaEvolve是当代算法搜索实例，不能证明本样例的真实速度。
+页脚：精确次数依赖给定实现和输入。O(log n)与O(n)描述增长，不代表普遍速度倍数。未声称厂商服务或硬件基准结果。

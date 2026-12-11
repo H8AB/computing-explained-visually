@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="让清楚的预览绑定版本，再撤销仍保留原件的具体操作。"><meta name="color-scheme" content="light"><title>AI界面的确认、撤销与过度依赖 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/150-ai-confirmation-undo-reliance/index.html"><meta property="og:title" content="AI界面的确认、撤销与过度依赖"><meta property="og:description" content="让清楚的预览绑定版本，再撤销仍保留原件的具体操作。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/150.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="150"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/150-ai-confirmation-undo-reliance/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/150-ai-confirmation-undo-reliance/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 13 期 / 150 · 专题详解 · T11-L4 · <a href="../../../posters/zh/150.png?v=0.13.0" data-open-poster>点图放大</a></p><h1>AI界面的确认、撤销与过度依赖</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/32-a-usable-interactive-explainer/index.html">32 · 交互图形与无障碍设计</a> · <a href="../../../zh/lessons/59-evaluating-human-ai-collaboration/index.html">59 · AI 产品的可用性评估</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/150.png?v=0.13.0" data-open-poster><img src="../../../posters/zh/150.png?v=0.13.0" alt="版本4预览选择A、B、C；当前变为5后，旧确认被拒绝，不移动照片。重新预览确认后，op9把三项移入保留原件的回收站，形成版本6；通过冲突检查的撤销恢复三项，形成版本7。永久清除和外部后果不包含在这项可逆承诺里。" width="1024" height="1536" fetchpriority="high"></a><figcaption>让清楚的预览绑定版本，再撤销仍保留原件的具体操作。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/150.png?v=0.13.0" download="150-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>AI相册助手建议把三张照片移到回收站，用户需要查看与恢复的机会。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/59-evaluating-human-ai-collaboration/index.html">AI 产品的可用性评估</a> · <a href="../../../zh/lessons/32-a-usable-interactive-explainer/index.html">交互图形与无障碍设计</a></p><section class="reading-section" id="section-0"><h2>确认前，应让人看清具体动作</h2><p>AI相册助手建议把A、B、C三张照片移到回收站。有效预览应展示准确对象、当前版本、去向与后果，不能只问“确定吗”。需要说明这是保留原件期间可恢复的移动，不是永久销毁。用户应能直接查看并修改选择，不必阅读内部操作日志，才能理解接下来会发生什么。</p><p>确认、权限与后台校验是不同控制。点击清楚的按钮，表达的是在当前展示条件下的意图，不会授予无关权限，也不能让过时操作继续有效。打断程度应与后果相称。对同一授权已覆盖的低影响步骤反复提问，可能让用户机械点击，浪费本应用于重要变化的注意力。</p></section><section class="reading-section" id="section-1"><h2>让确认绑定它所描述的状态</h2><p>固定预览使用集合版本4，选择A、B、C。执行前另一次更新把集合推进到版本5。本模型保守地要求整个集合版本一致，因此拒绝旧确认，照片一张也不移动。重新预览使用版本5；用户查看当前依据后，再为这个版本确认相同的三项标识。这里变化的是确认依据，不是模型想多问一次。</p><p>版本检查要在服务器真正修改的位置执行，不能只在预览界面检查。身份标识不变，不代表所有相关属性都没变。按对象采用更细粒度版本，可以减少无关更新导致的冲突，但仍应覆盖用户作决定所依赖的条件。不能由本例推导出“每次AI调用都要重新问人”，而应明确什么变化会使原确认失效。</p></section><section class="reading-section" id="section-2"><h2>先记录实际影响，再显示成功</h2><p>操作op9针对已确认的版本5执行，把A、B、C移动到保留原件的回收站，提交版本6。界面根据操作记录报告真实结果，不只是说助手已经打算删除。需要区分等待、失败、取消与完成；若真实操作允许部分成功，也应展示部分结果。本例把三张照片的移动约定为一次原子应用操作。</p><p>用户在清理之前、冲突检查仍满足时撤销，恢复A、B、C，并形成版本7。逆操作关联到具体操作及保留的原件，不应盲目覆盖后来发生的无关修改。明确的操作身份与结果版本，让用户看到的反馈能够对应后台真正做过的事情，而不是只靠一段流畅说明。</p></section><section class="reading-section" id="section-3"><h2>撤销依赖保存条件，也有后果边界</h2><p>回收站式撤销能成立，是因为原件与恢复信息还在。原件永久清除以后，按钮改个名称也不能把它们重新造出来。对外发送消息、披露私密资料、让他人采取行动，也可能留下应用逆操作无法抹去的后果。应如实说明可以恢复的部分，不能把所有动作都包装成随时可撤销。</p><p>W3C错误预防说明，在适用的重要提交中，可逆、检查、确认是不同可选保护，不是要求所有动作都同时具备三项。本例组合预览、版本检查与可恢复存储，是为了分别处理不同失败。键盘操作、状态理解与恢复路径还需另外核对；引用一条准则，不等于本课程或示例产品通过符合性认证。</p></section><section class="reading-section" id="section-4"><h2>降低过度依赖，应让核对真正可做</h2><p>AI解释写得漂亮，可能让错误选择显得更有权威。应展示实际照片与选择依据，允许查看不确定性，并方便修改建议。自信措辞不能代替证据。设计要服务于用户安全完成相册整理的目标，而不是展示助手能自主执行多少动作；适当自动化与必要的用户控制，需要按场景权衡。</p><p>Microsoft人机AI交互指南提供长期设计背景；当前智能体控制文档另行说明工具附近的验证与审阅。这些来源不能证明本例界面已经防止过度依赖。配套状态模型只在固定假设下核对过时确认、移入回收站与撤销，没有参与者试验、读屏器研究，也没有测量用户行为改进。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>查看建议</h3><p>展示准确对象、去向、后果与版本。</p></div><div class="worked-step"><h3>拒绝过时确认</h3><p>本例约定版本4确认不能作用于当前版本5。</p></div><div class="worked-step"><h3>执行已审阅版本</h3><p>op9移入三张照片并记录版本6。</p></div><div class="worked-step"><h3>在真实边界内恢复</h3><p>撤销使用保留原件，核对冲突后形成版本7。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>通用确认框证明用户理解了具体影响。</h3><p>范围与后果应具体可见，并保持当前有效。</p></div><div class="distinction"><h3>撤销能逆转所有外部后果。</h3><p>保留条件、冲突、信息披露和已完成外部动作都会限制恢复。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>用户控制应珍惜注意力</h2><p>按后果决定打断程度，同一有效授权覆盖的步骤不反复提问。</p></div><div><p class="eyebrow">AI 应用</p><h2>证据比自信措辞更有用</h2><p>展示真实照片和修改路径，单靠界面措辞不能证明用户不再过度依赖。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>确认前，应让人看清具体动作</li><li>先记录实际影响，再显示成功</li><li>降低过度依赖，应让核对真正可做</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>确认依据</dt><dd>用户同意动作时看到的范围、版本与后果。</dd></div><div><dt>软删除</dt><dd>从正常视图移除，同时保留可恢复内容。</dd></div><div><dt>撤销记录</dt><dd>把逆操作关联到具体先前影响的信息。</dd></div><div><dt>过度依赖</dt><dd>对辅助系统的信任超过证据与表现支持的程度。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/">Microsoft Research — Guidelines for Human-AI Interaction</a><p>2019年5月交互设计框架，不是对本例的验证。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html">W3C — Understanding WCAG 2.2 SC 3.3.4</a><p>适用重要提交中的可逆、校验或确认，不作符合性认证主张。</p><span>来源核对 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals">OpenAI — Guardrails and human review</a><p>当前工具附近的校验、审阅与可恢复控制状态。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>精确复算投影与采样点、绑定版本的照片撤销和语音打断控制模型；不运行渲染器、音频采集或AI服务。</p><pre><code>149 equal projected outlines: True
+149 normalized vertices: [[-0.5, -0.5], [0.5, -0.5], [0.0, 0.5]]
+149 screen vertices: [[0.75, 2.25], [2.25, 2.25], [1.5, 0.75]]
+149 center barycentric: [0.25, 0.25, 0.5] strictly inside: True
+149 constant camera-z winner: near
+150 stale revision4: False live: ABC revision: 5
+150 confirmed revision5: True trash: ABC revision: 6
+150 undo op9: True live: ABC revision: 7
+151 first audio after speech end ms: 600 = VAD300 + transport100 + model150 + setup50
+151 interruption reaction ms: 60 = detect50 + playback-stop10
+151 controls: {&#x27;cancel_response&#x27;: &#x27;R1&#x27;, &#x27;stop_playback&#x27;: True, &#x27;truncate_item&#x27;: &#x27;A1&#x27;, &#x27;audio_end_ms&#x27;: 660}
+151 late R1 audio at2300 accepted: False
+Scope: fixed geometry, versioned photo state and synthetic timestamps; no GPU renderer, user study, audio capture or model/service measurement
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Exact camera coordinates and fixed photo/voice controller traces, without APIs.&quot;&quot;&quot;
+from fractions import Fraction as F
+
+
+def project(vertices):
+    if any(z &lt;= 0 for x, y, z in vertices):
+        raise ValueError(&#x27;This toy only accepts vertices in front of its +z camera&#x27;)
+    return [(F(x, z), F(y, z)) for x, y, z in vertices]
+
+
+def screen(points):
+    return [(F(3, 2)*(u+1), F(3, 2)*(1-v)) for u, v in points]
+
+
+def barycentric(vertices, point):
+    (x0,y0),(x1,y1),(x2,y2)=vertices; x,y=point
+    denominator=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+    if not denominator:raise ValueError(&#x27;Degenerate triangle&#x27;)
+    a=((y1-y2)*(x-x2)+(x2-x1)*(y-y2))/denominator
+    b=((y2-y0)*(x-x2)+(x0-x2)*(y-y2))/denominator
+    return a,b,1-a-b
+
+
+class Photos:
+    def __init__(self):
+        self.revision=4; self.live=set(&#x27;ABC&#x27;); self.trash=set(); self.operations={}
+
+    def move(self, expected, ids, op):
+        ids=set(ids)
+        if expected!=self.revision or not ids or not ids&lt;=self.live or op in self.operations:return False
+        self.live-=ids; self.trash|=ids; self.revision+=1
+        self.operations[op]=dict(ids=ids,after=self.revision,undone=False)
+        return True
+
+    def undo(self, op):
+        record=self.operations.get(op)
+        if not record or record[&#x27;undone&#x27;] or record[&#x27;after&#x27;]!=self.revision:return False
+        ids=record[&#x27;ids&#x27;]
+        if not ids&lt;=self.trash or ids &amp; self.live:return False
+        self.trash-=ids; self.live|=ids; self.revision+=1; record[&#x27;undone&#x27;]=True
+        return True
+
+
+class Voice:
+    def __init__(self):
+        self.response=&#x27;R1&#x27;;self.item=&#x27;A1&#x27;;self.started=1600;self.stopped=None
+        self.active=True;self.accepted=[]
+
+    def audio(self, response, item, at):
+        if not self.active or response!=self.response or item!=self.item:return False
+        if at&lt;self.started:return False
+        self.accepted.append(at);return True
+
+    def interrupt(self, at=2260):
+        if at&lt;self.started:raise ValueError(&#x27;Stop precedes playback&#x27;)
+        self.active=False;self.stopped=at
+        return dict(cancel_response=self.response,stop_playback=True,
+                    truncate_item=self.item,audio_end_ms=at-self.started)
+
+
+def main():
+    near=[(-1,-1,2),(1,-1,2),(0,1,2)];far=[(-2,-2,4),(2,-2,4),(0,2,4)]
+    uv=project(near);pixels=screen(uv);weights=barycentric(pixels,(F(3,2),F(3,2)))
+    print(&#x27;149 equal projected outlines:&#x27;,uv==project(far))
+    print(&#x27;149 normalized vertices:&#x27;,[[float(x),float(y)] for x,y in uv])
+    print(&#x27;149 screen vertices:&#x27;,[[float(x),float(y)] for x,y in pixels])
+    print(&#x27;149 center barycentric:&#x27;,[float(w) for w in weights],&#x27;strictly inside:&#x27;,all(w&gt;0 for w in weights))
+    print(&#x27;149 constant camera-z winner:&#x27;,min([(&#x27;far&#x27;,4),(&#x27;near&#x27;,2)],key=lambda item:item[1])[0])
+    photos=Photos();photos.revision=5
+    print(&#x27;150 stale revision4:&#x27;,photos.move(4,&#x27;ABC&#x27;,&#x27;op9&#x27;),&#x27;live:&#x27;,&#x27;&#x27;.join(sorted(photos.live)),&#x27;revision:&#x27;,photos.revision)
+    print(&#x27;150 confirmed revision5:&#x27;,photos.move(5,&#x27;ABC&#x27;,&#x27;op9&#x27;),&#x27;trash:&#x27;,&#x27;&#x27;.join(sorted(photos.trash)),&#x27;revision:&#x27;,photos.revision)
+    print(&#x27;150 undo op9:&#x27;,photos.undo(&#x27;op9&#x27;),&#x27;live:&#x27;,&#x27;&#x27;.join(sorted(photos.live)),&#x27;revision:&#x27;,photos.revision)
+    voice=Voice();voice.audio(&#x27;R1&#x27;,&#x27;A1&#x27;,1600);control=voice.interrupt()
+    print(&#x27;151 first audio after speech end ms:&#x27;,1600-1000,&#x27;= VAD300 + transport100 + model150 + setup50&#x27;)
+    print(&#x27;151 interruption reaction ms:&#x27;,2260-2200,&#x27;= detect50 + playback-stop10&#x27;)
+    print(&#x27;151 controls:&#x27;,control)
+    print(&#x27;151 late R1 audio at2300 accepted:&#x27;,voice.audio(&#x27;R1&#x27;,&#x27;A1&#x27;,2300))
+    print(&#x27;Scope: fixed geometry, versioned photo state and synthetic timestamps; no GPU renderer, user study, audio capture or model/service measurement&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/graphics-interaction">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-11 · AI界面中的用户控制</p><h3>审阅应与真正执行的动作对应</h3><p>当前一手指南讨论工具附近的校验、人工审阅与可恢复的控制状态。</p><p><b>课程解读：</b>展示实际范围和后果，在执行时重新核对状态，并保留撤销所需的原件和冲突检查。</p><p class="metadata">12月11日观察文档，首次发布日期未知。照片版本模型为合成示例，未做参与者研究、行为效果测量或WCAG符合性验证。</p><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals">OpenAI — Guardrails and human review</a><p class="metadata"><a href="../../../zh/lessons/150-ai-confirmation-undo-reliance/index.html">150</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/149-projection-rasterization-depth/index.html"><span>上一课</span><strong>3D图形：投影、栅格化与深度</strong></a><a href="../../../zh/lessons/151-realtime-voice-turn-taking/index.html"><span>下一课</span><strong>实时语音AI：轮次、打断与延迟</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/150.png?v=0.13.0" alt="版本4预览选择A、B、C；当前变为5后，旧确认被拒绝，不移动照片。重新预览确认后，op9把三项移入保留原件的回收站，形成版本6；通过冲突检查的撤销恢复三项，形成版本7。永久清除和外部后果不包含在这项可逆承诺里。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

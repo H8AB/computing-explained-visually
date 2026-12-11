@@ -1,0 +1,319 @@
+{
+  "id": "116",
+  "unit_id": "T03-L4",
+  "slug": "greedy-algorithms-counterexamples",
+  "track": "T03",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T03-L4",
+    "T01-L2"
+  ],
+  "prerequisites": [
+    "37",
+    "52"
+  ],
+  "original_title_zh": "最优解、够好解与算得动",
+  "original_title_en": "Optimal, good enough and feasible",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-116"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Greedy algorithms: choice rules and counterexamples",
+    "dek": "Prove an interval rule, then change the objective and watch it fail.",
+    "scenario": "An AI appointment assistant needs an explicit objective before choosing a quick rule.",
+    "sections": [
+      {
+        "heading": "A local rule needs a global argument",
+        "paragraphs": [
+          "A greedy algorithm repeatedly commits to a locally preferred feasible choice. Speed and simplicity make this attractive, but the word greedy does not imply optimality. Define the objective, allowed choices and whether earlier choices can be revised. We begin with selecting the maximum number of non-overlapping appointments on one resource, where each accepted appointment has equal value.",
+          "Intervals are half-open [start,finish): one appointment ending at time 2 is compatible with another starting at 2. Use four synthetic jobs A=[0,6), B=[1,2), C=[2,3), D=[3,4). Earliest-start-first takes A and rejects the others, producing one job. Earliest-finish-first takes B,C,D, producing three jobs. A plausible local rule can fail on the very same input."
+        ]
+      },
+      {
+        "heading": "Trace the rule and its invariant",
+        "paragraphs": [
+          "Sort jobs by finishing time, then scan in that order, accepting a job when its start is at least the finish of the last accepted job. For our fixture the order is B,C,D,A. Accept B and set the boundary to 2; accept C and advance it to 3; accept D and advance it to 4; reject A because its start 0 is before 4.",
+          "At each step, accepted intervals are compatible and their count is explicit. Sorting costs O(n log n) in the comparison model, followed by a linear scan. If jobs arrive online, a future interval is unknown, so the offline optimality statement does not automatically apply. Preemption, multiple resources, travel between appointments or setup times create different feasibility constraints."
+        ]
+      },
+      {
+        "heading": "An exchange argument explains this success",
+        "paragraphs": [
+          "Let g be an interval with the earliest finishing time. Take any optimal nonempty schedule and call its first interval o. Since g finishes no later than o, replacing o by g leaves every later interval feasible. There is therefore an optimal schedule beginning with g. After accepting g, the remaining task has the same form restricted to jobs starting at or after its finish.",
+          "Apply that replacement argument repeatedly to justify the whole algorithm. It is stronger than testing many examples: the proof states why the chosen first interval can coexist with an optimum under the exact assumptions. It still does not prove every greedy rule, every scheduling objective or every constraint variation. A counterexample pinpoints which changed assumption invalidates the argument."
+        ]
+      },
+      {
+        "heading": "Change the objective and the same rule fails",
+        "paragraphs": [
+          "Now assign values B=2,C=2,D=2,A=10 to the same four intervals. Earliest-finish-first earns 6, but accepting A alone earns 10. Maximizing the count and maximizing total value are different optimization problems. Weighted interval scheduling can use a recurrence comparing the value of taking a job with the value of skipping it, while accounting for the latest compatible predecessor.",
+          "Coin change supplies another small counterexample. For denominations {1,3,4} and amount 6, repeatedly taking the largest possible denomination chooses 4+1+1, three coins. The optimum is 3+3, two coins. A coin system familiar from daily life is not a proof for all denomination sets. The counterexample is a combinatorial model, not a claim about an actual currency or a pricing recommendation."
+        ]
+      },
+      {
+        "heading": "Use heuristics honestly in current systems",
+        "paragraphs": [
+          "A logistics service may prefer a quick feasible route to an expensive search for an optimum. OR-Tools documents distinct initial-solution strategies, local search and stopping limits; an initial cheapest-arc choice is not itself a certificate of global optimality. Report feasibility, objective value, compute budget and any valid bound separately. Do not replace the word heuristic with optimal in a product summary.",
+          "AI algorithm-search systems make the same distinction important. Current AlphaEvolve materials describe generating and evaluating code candidates; a successful evaluated candidate still needs the required correctness argument or exhaustive finite-domain check before a universal claim. For an AI appointment assistant, first state whether it optimizes count, value, fairness or user constraints, then choose and verify the method for that contract."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Greedy algorithms: choice rules and counterexamples",
+      "nodes": [
+        {
+          "label": "Half-open intervals",
+          "detail": "A[0,6),B[1,2),C[2,3),D[3,4)"
+        },
+        {
+          "label": "Maximum count",
+          "detail": "earliest-start A:1; earliest-finish B,C,D:3"
+        },
+        {
+          "label": "Changed objective",
+          "detail": "A value 10; B,C,D value 2 each; greedy 6<10"
+        },
+        {
+          "label": "Coin counterexample",
+          "detail": "denominations{1,3,4}, amount 6; greedy 4+1+1, optimum 3+3"
+        }
+      ],
+      "caption": "Prove an interval rule, then change the objective and watch it fail.",
+      "alt": "Four half-open intervals are A0–6,B1–2,C2–3,D3–4. Earliest-start chooses A only; earliest-finish chooses B,C,D and maximizes count. Giving A value 10 and the others 2 makes that same greedy rule lose 6 to10. For coins 1,3,4 and amount 6, largest-first needs 3 coins while 3+3 needs 2."
+    },
+    "walkthrough": [
+      {
+        "title": "Declare the objective",
+        "text": "Choose the maximum count of compatible jobs on one resource; touching endpoints are allowed."
+      },
+      {
+        "title": "Apply earliest finish",
+        "text": "Scan B,C,D,A; accept B,C,D and reject A."
+      },
+      {
+        "title": "Justify the first choice",
+        "text": "Replacing an optimum’s first job with an earlier-finishing one keeps later jobs feasible."
+      },
+      {
+        "title": "Change and check",
+        "text": "Weights 10 versus 2 or coins 1,3,4 expose where an unsupported greedy claim fails."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Any reasonable greedy rule solves interval scheduling.",
+        "correction": "Earliest-start gives one job on the fixed fixture; earliest-finish gives three under the count objective."
+      },
+      {
+        "claim": "The count proof also maximizes total value.",
+        "correction": "With A worth 10 and B,C,D worth 2 each , the count-optimal selection earns 6, below A alone."
+      }
+    ],
+    "industry": {
+      "title": "Fast feasible routes have a distinct value",
+      "body": "Routing products can choose an initial heuristic and improve it within a time budget. Feasibility, objective value and a proven optimality bound should be reported separately."
+    },
+    "ai": {
+      "title": "An AI scheduler must preserve the requested goal",
+      "body": "Generating a fast rule does not establish that it optimizes count, value or fairness. Evaluate the declared objective and provide the guarantee the application actually needs."
+    },
+    "takeaways": [
+      "A local rule needs a global argument",
+      "An exchange argument explains this success",
+      "Use heuristics honestly in current systems"
+    ],
+    "glossary": [
+      {
+        "term": "Greedy choice",
+        "definition": "Commit to a locally preferred feasible option using a stated rule."
+      },
+      {
+        "term": "Exchange argument",
+        "definition": "Replace part of an optimum without worsening it, to justify a safe choice."
+      },
+      {
+        "term": "Half-open interval",
+        "definition": "Include the start and exclude the finish, allowing back-to-back jobs."
+      },
+      {
+        "term": "Heuristic",
+        "definition": "A practical search or selection method without the claimed general optimality guarantee."
+      },
+      {
+        "term": "Objective",
+        "definition": "The explicit quantity to minimize or maximize under the constraints."
+      }
+    ]
+  },
+  "zh": {
+    "title": "贪心算法：选择规则与失败反例",
+    "dek": "用区间安排说明贪心何时成立，以及目标改变后的反例。",
+    "scenario": "AI预约助手在选择快速规则前，需要明确优化的究竟是什么。",
+    "sections": [
+      {
+        "heading": "局部选择，需要整体成立的理由",
+        "paragraphs": [
+          "贪心算法在每一步选择当前看起来最合适的可行选项，并通常不撤回先前决定。它简单、快速，但“贪心”两个字不代表一定最优。要先定义目标、允许的选择，以及能否修改早先决定。本例先讨论同一资源上的预约安排，每项预约价值相同，目标是接受尽量多项互不重叠的预约。",
+          "区间采用半开形式[start,finish)，一项在2结束，另一项在2开始，可以兼容。四个教学预约为A=[0,6)、B=[1,2)、C=[2,3)、D=[3,4)。按开始最早选择，会先取A，只能完成1项；按结束最早选择，会取B、C、D，完成3项。同一输入已经足以证明，有些直观的局部规则会失败。"
+        ]
+      },
+      {
+        "heading": "逐项跟踪选择规则与保持的条件",
+        "paragraphs": [
+          "先按结束时间排序，再依次扫描；只有开始时间不早于上一项已选预约的结束时间，才接受当前预约。固定数据的扫描顺序是B、C、D、A。取B，边界变为2；取C，边界变为3；取D，边界变为4；最后A的开始时间0小于4，因此拒绝。每一步都可核对输入、判断与更新。",
+          "整个过程中，已选区间始终互不重叠，接受数量也有明确记录。比较排序需要O(n log n)，之后扫描为O(n)。若预约在线到达、未来尚不可知，就不能直接套用离线最优结论；允许中断、多个资源、预约间路程或准备时间，也都会改变可行条件，需要重新分析。"
+        ]
+      },
+      {
+        "heading": "交换论证说明这次为什么能最优",
+        "paragraphs": [
+          "设g是结束最早的区间，任取一个非空最优安排，令它的第一项为o。因为g的结束时间不晚于o，用g替换o后，后续预约仍然都能安排。因此至少存在一个以g开头的最优解。接受g后，剩下的问题仍是同一种形式，只需考虑开始时间不早于g结束时间的预约。",
+          "不断重复这个替换理由，才能把第一步的安全性推广到整个算法。这比多试几组数据更强：它说明在准确假设下，当前选择为何能与某个最优解共存。但它没有证明所有贪心规则，也没有证明改变目标或限制之后仍成立。反例的价值，就是指出哪条改变让原有理由不再有效。"
+        ]
+      },
+      {
+        "heading": "目标一变，相同规则就可能失败",
+        "paragraphs": [
+          "为同一组区间赋值：B、C、D各值2，A值10。结束最早规则得到B+C+D，总值6；只接受A却能得到10。最大预约数量与最大总价值不是同一个问题。带权区间安排可比较“选当前项”与“不选当前项”两种状态，并利用最近兼容的前驱做动态规划，而不是沿用原规则。",
+          "找零也有简洁反例。面额集合{1,3,4}，目标金额6；每次选不超过剩余金额的最大面额，会得到4+1+1，共3枚，最优解却是3+3，共2枚。熟悉的日常币制不能证明任意面额集合都适用。这里是组合问题的教学模型，不代表真实货币制度，也不是价格建议。"
+        ]
+      },
+      {
+        "heading": "现实优化应如实标明启发式与保证",
+        "paragraphs": [
+          "物流系统可能更愿意快速得到一条可行路线，而不是花很久寻找最优解。OR-Tools文档分别说明初始解策略、局部搜索和停止上限；先选便宜的一条边，并不构成全局最优证明。应分别报告是否可行、目标值、计算预算，以及真正成立的界限，不能在产品总结里把启发式自动改称最优。",
+          "AI算法搜索进一步强调了这个区别。当前AlphaEvolve资料介绍生成并评估候选代码；某个候选通过了评估，仍需相应证明或有限范围穷举，才能支持普遍结论。AI预约助手应先说明究竟优化数量、价值、公平性还是用户约束，再为这个明确目标选择方法，并验证适用条件。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "贪心算法：选择规则与失败反例",
+      "nodes": [
+        {
+          "label": "半开区间",
+          "detail": "A[0,6)、B[1,2)、C[2,3)、D[3,4)"
+        },
+        {
+          "label": "数量最多",
+          "detail": "开始最早选A，共1项；结束最早选B、C、D，共3项"
+        },
+        {
+          "label": "改变目标",
+          "detail": "A值10；B、C、D各值2；贪心总值6小于10"
+        },
+        {
+          "label": "找零反例",
+          "detail": "面额{1,3,4}、金额6；贪心4+1+1，最优3+3"
+        }
+      ],
+      "caption": "用区间安排说明贪心何时成立，以及目标改变后的反例。",
+      "alt": "四个半开区间为A从0到6、B从1到2、C从2到3、D从3到4。开始最早规则只选A，结束最早规则选B、C、D，使数量达到3。若A值10，其余各值2，相同规则总值6却不如10。面额1、3、4找零6时，最大优先需要3枚，3+3只需2枚。"
+    },
+    "walkthrough": [
+      {
+        "title": "说明目标",
+        "text": "单资源上选择尽量多项兼容预约，允许结束与开始端点相接。"
+      },
+      {
+        "title": "按结束时间选择",
+        "text": "依次扫描B、C、D、A，接受前三项，拒绝A。"
+      },
+      {
+        "title": "说明安全选择",
+        "text": "将最优解的第一项替换为更早结束的项，不阻挡后续预约。"
+      },
+      {
+        "title": "改变条件再核对",
+        "text": "赋值10与2，或面额1、3、4，都能揭示不适用的贪心结论。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "只要规则直观，就能解决区间安排。",
+        "correction": "固定输入中开始最早只选1项，结束最早在数量目标下可选3项。"
+      },
+      {
+        "claim": "最大数量的证明，也能保证最大价值。",
+        "correction": "A值10，其余各值2时，数量最优的组合总值6，低于只选A。"
+      }
+    ],
+    "industry": {
+      "title": "快速可行方案也有实际价值",
+      "body": "路线产品可先用启发式得到初始解，再在时间预算内改进；应分别报告可行性、目标值与真正证明的最优性界限。"
+    },
+    "ai": {
+      "title": "AI调度需要保持用户目标",
+      "body": "生成快速规则，不代表它同时优化数量、价值与公平；应按用户明确的目标评估，并提供应用实际需要的保证。"
+    },
+    "takeaways": [
+      "局部选择，需要整体成立的理由",
+      "交换论证说明这次为什么能最优",
+      "现实优化应如实标明启发式与保证"
+    ],
+    "glossary": [
+      {
+        "term": "贪心选择",
+        "definition": "按明确规则直接采用当前局部偏好的可行选项。"
+      },
+      {
+        "term": "交换论证",
+        "definition": "将某个最优解的一部分替换而不变差，用以证明选择安全。"
+      },
+      {
+        "term": "半开区间",
+        "definition": "包含开始、不包含结束，允许预约首尾相接。"
+      },
+      {
+        "term": "启发式",
+        "definition": "实用的搜索或选择方法，不自动具有所声称的普遍最优保证。"
+      },
+      {
+        "term": "优化目标",
+        "definition": "在给定约束下，明确要最小化或最大化的量。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Princeton — Greedy Algorithms",
+      "url": "https://www.cs.princeton.edu/courses/archive/spring18/cos423/lectures/04GreedyAlgorithmsI-2x2.pdf",
+      "supports": "Earliest-finish interval scheduling and exchange argument.",
+      "supports_zh": "核对最早结束的区间安排与交换论证。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "Google OR-Tools routing options",
+      "url": "https://developers.google.com/optimization/routing/routing_options",
+      "supports": "Initial solutions, local search and bounded search are distinct.",
+      "supports_zh": "核对初始解、局部搜索与有限计算预算的区别。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Google DeepMind — AlphaEvolve impact",
+      "url": "https://deepmind.google/blog/alphaevolve-impact/",
+      "supports": "2026-05-07 provider account of evaluated algorithm search, not a proof of arbitrary greedy policies.",
+      "supports_zh": "2026年5月7日厂商介绍算法搜索，不据此证明任意贪心规则。",
+      "checked": "2026-12-10",
+      "published": "2026-05-07",
+      "observed_at": "2026-12-10",
+      "publication_date_status": "dated provider account"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

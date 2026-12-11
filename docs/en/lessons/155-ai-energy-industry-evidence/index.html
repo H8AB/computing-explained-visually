@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Convert a stated computing load into energy, and separate operating demand from announced capacity."><meta name="color-scheme" content="light"><title>AI industry and energy data: scope and evidence · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/155-ai-energy-industry-evidence/index.html"><meta property="og:title" content="AI industry and energy data: scope and evidence"><meta property="og:description" content="Convert a stated computing load into energy, and separate operating demand from announced capacity."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/155.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="155"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/155-ai-energy-industry-evidence/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/155-ai-energy-industry-evidence/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 13 / 155 · Deep dive · T12-L5 · <a href="../../../posters/en/155.png?v=0.13.0" data-open-poster>Enlarge</a></p><h1>AI industry and energy data: scope and evidence</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/63-the-ai-chip-supply-chain/index.html">63 · The AI chip supply chain</a> · <a href="../../../en/lessons/72-computing-industry-trends/index.html">72 · Analyzing computing and AI industry trends</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/155.png?v=0.13.0" data-open-poster><img src="../../../posters/en/155.png?v=0.13.0" alt="A hypothetical site with 100 MW IT capacity averages 60 MW IT load. PUE 1.2 implies 72 MW facility average, or 630.72 GWh over 8760 hours. A separate pipeline distinguishes announcement from operation." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic 365-day calculation, not measured AI demand. PUE matches the same period and boundary; announced or queued capacity is not operating energy.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/155.png?v=0.13.0" download="155-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-11 · Next review 2027-06-11</p><p>A headline announces a 100 MW AI data centre. How much electricity does that tell us it actually used?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/72-computing-industry-trends/index.html">Analyzing computing and AI industry trends</a> · <a href="../../../en/lessons/63-the-ai-chip-supply-chain/index.html">The AI chip supply chain</a></p><section class="reading-section" id="section-0"><h2>Capacity, power and energy are different quantities</h2><p>A data centre announcement may report a nameplate capacity in megawatts, MW. Power is the rate of energy use; energy over a period is measured in units such as megawatt-hours, MWh. A planned 100 MW site does not necessarily draw 100 MW continuously, and a grid-connection request is not an operating facility. Separate the lifecycle stage and the meter boundary before comparing industry numbers.</p><p>The teaching site has 100 MW of IT nameplate capacity but an assumed average IT load of 60 MW over the selected year. This is a synthetic workload assumption, not an observed utilization rate. IT load includes the defined computing equipment; the facility boundary also includes overhead such as cooling and power distribution. State which boundary a quoted number actually describes.</p></section><section class="reading-section" id="section-1"><h2>PUE connects matched energy boundaries</h2><p>Power Usage Effectiveness, PUE, is total facility energy divided by IT equipment energy over the same period and consistent boundary. Assume PUE=1.2 for this year. Average facility load is then 60×1.2=72 MW under the stated averages. The overhead is 12 MW on average. PUE is a ratio, not a percentage of useful AI work and not a measure of model accuracy.</p><p>A lower PUE can accompany growing total electricity use if the IT load increases enough. It also does not by itself describe water use, grid emissions, hardware manufacturing or the usefulness of the computation. Compare energy, workload and other relevant impacts separately rather than interpreting a single infrastructure-efficiency metric as a complete sustainability score.</p></section><section class="reading-section" id="section-2"><h2>Calculate the complete annual example</h2><p>Use a 365-day year with 8760 hours and the same average load throughout that period. IT energy is 60 MW×8760 h=525600 MWh. Facility energy is 72 MW×8760 h=630720 MWh, or 630.72 GWh. These numbers also satisfy 630720/525600=1.2. The arithmetic traces the assumptions into a result without treating nameplate capacity as annual consumption.</p><p>For an illustrative half-length period of 4380 hours at the same average load, the facility uses 315.36 GWh. A real site with ramp-up, outages, seasonal cooling or varying workload needs time-resolved measurements or justified average estimates. State the actual period; “annualized” energy is not the same as energy already consumed during a partial operating year.</p></section><section class="reading-section" id="section-3"><h2>Industry evidence has a project stage and a period</h2><p>IEA’s Powering Artificial Intelligence, published October 14, 2026, surveys more than 34 policy jurisdictions covering about 90% of global data-centre capacity. Its discussion warns that connection queues can contain duplicate or speculative projects and that demand ramps as facilities and workloads come online. Queue totals therefore cannot simply be counted as current electricity consumption or certain future construction.</p><p>The newer World Energy Outlook 2026, published November 19, uses data and scenarios to explore possible pathways. A report’s publication year is not the measurement year of every chart, and a scenario is not an observation. For any claim, retain the region, period, data-centre versus AI scope, units and whether it is measured, estimated, announced or projected. Do not splice unmatched figures into an apparently precise trend.</p></section><section class="reading-section" id="section-4"><h2>Connect computing choices to local consequences</h2><p>AI inference demand depends on model size, hardware, utilization, requested output, retries and the amount of accepted useful work. A per-token energy claim cannot be transplanted across these conditions without evidence. Local grid capacity and community impacts also depend on when and where electricity is used, not only an annual global total. Infrastructure decisions involve engineers, operators, utilities and public institutions.</p><p>The NREL design guide’s July 2024 revision explains annual PUE boundaries; the 2025 directory in its URL is not the revision date. Our 630.72 GWh is a synthetic calculation, not an IEA estimate for a real region or a measured AI footprint. The durable skill is to follow units, boundaries, assumptions and dates so current industry claims remain understandable as both technology and demand change.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Define the boundary</h3><p>100 MW IT capacity; assumed 60 MW average IT load.</p></div><div class="worked-step"><h3>Apply matched PUE</h3><p>Facility average 60×1.2=72 MW.</p></div><div class="worked-step"><h3>Integrate over time</h3><p>72 MW×8760 h=630720 MWh=630.72 GWh.</p></div><div class="worked-step"><h3>Check the claim</h3><p>Keep region, period, project stage and measured-versus-projected status with industry figures.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>MW and MWh are interchangeable.</h3><p>Power is a rate; energy accumulates over time.</p></div><div class="distinction"><h3>Lower PUE guarantees lower total energy or emissions.</h3><p>IT load and other boundaries can change independently.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Project queues are not meter readings</h2><p>Current IEA reports distinguish uncertain project pipelines, operating loads and scenarios; local effects depend on place and timing.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Useful work changes energy accounting</h2><p>Model, hardware, output, retries and accepted outcomes affect AI energy use; one universal per-token figure is insufficient.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Separate capacity, power and energy.</li><li>Use PUE only with matched period and scope.</li><li>Preserve project stage, region, dates and evidence type in industry claims.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>MW</dt><dd>Megawatt, a unit of power.</dd></div><div><dt>MWh</dt><dd>Megawatt-hour, a unit of energy.</dd></div><div><dt>PUE</dt><dd>Total facility energy divided by IT equipment energy over a matching period.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">IEA · Powering Artificial Intelligence</a><p>Policy-jurisdiction scope, queue uncertainty and staged demand ramp-up; not a site-energy measurement.</p><span>Source checked 2026-12-11</span></li><li><a href="https://www.iea.org/reports/world-energy-outlook-2026">IEA · World Energy Outlook 2026</a><p>A newer dated scenario-based energy outlook; scenario and underlying-data periods must remain visible.</p><span>Source checked 2026-12-11</span></li><li><a href="https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf">NREL · Best Practices Guide for Energy-Efficient Data Center Design</a><p>The July 2024 revision defines annual PUE energy boundaries; the URL directory year is not the revision date.</p><span>Source checked 2026-12-11</span></li><li><a href="https://www.nist.gov/pml/owm/metric-si/si-units">NIST · SI Units</a><p>Distinguish physical quantities and consistent units.</p><span>Source checked 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Scoped metadata migration and exact cost, paired-count and energy calculations, with symbolic required security profiles; supplied teaching inputs only.</p><pre><code>152 fictional USD/day: self-host 18 managed 12
+152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate
+153 exported IDs: [&#x27;D1&#x27;, &#x27;D3&#x27;] live: [&#x27;D1&#x27;] tombstones: [&#x27;D3&#x27;]
+153 D1 acctA/Bob: policy 2 None
+153 D3 deleted content: None
+154 paired summary: {&#x27;n&#x27;: 20, &#x27;baseline&#x27;: 15, &#x27;candidate&#x27;: 18, &#x27;difference_pp&#x27;: 15.0, &#x27;relative_percent&#x27;: 20.0}
+154 conditional Wilson for candidate fraction: [0.698962, 0.972134] not a paired-difference interval
+155 synthetic average facility MW: 72.0
+155 IT/facility MWh: 525600 630720 facility GWh: 630.72
+155 half-year GWh: 315.36
+156 hypothetical lifetime + migration: 20 years; exceeds hypothetical10: True
+156 new/new =&gt; H
+156 old/new =&gt; reject
+156 new/old =&gt; reject
+156 old/old =&gt; reject
+Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Scoped metadata migration, paired statistics, energy units and policy models.&quot;&quot;&quot;
+from fractions import Fraction
+import json
+import math
+
+
+SOURCE=[dict(id=&#x27;D1&#x27;,version=2,text=&#x27;policy 2&#x27;,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=False),
+        dict(id=&#x27;D2&#x27;,version=1,text=&#x27;private Bob&#x27;,owner=&#x27;Bob&#x27;,allowed=[&#x27;Bob&#x27;],deleted=False),
+        dict(id=&#x27;D3&#x27;,version=3,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=True)]
+
+
+def export_owned(records,actor):
+    required={&#x27;id&#x27;,&#x27;version&#x27;,&#x27;owner&#x27;,&#x27;allowed&#x27;,&#x27;deleted&#x27;}
+    result=[]
+    for record in records:
+        if not required&lt;=set(record):raise ValueError(&#x27;Required identity/version/permission/deletion metadata missing&#x27;)
+        if record[&#x27;owner&#x27;]!=actor:continue
+        if type(record[&#x27;deleted&#x27;]) is not bool or type(record[&#x27;version&#x27;]) is not int or record[&#x27;version&#x27;]&lt;1:raise ValueError(&#x27;Invalid typed metadata&#x27;)
+        if actor not in record[&#x27;allowed&#x27;]:raise ValueError(&#x27;Actor outside the declared export policy&#x27;)
+        if not record[&#x27;deleted&#x27;] and &#x27;text&#x27; not in record:raise ValueError(&#x27;Live content missing&#x27;)
+        result.append(dict(record,allowed=list(record[&#x27;allowed&#x27;])))
+    return json.dumps(result,sort_keys=True,ensure_ascii=False)
+
+
+def import_mapped(payload,identities):
+    records=json.loads(payload);result=[]
+    for source in records:
+        if source[&#x27;owner&#x27;] not in identities or any(a not in identities for a in source[&#x27;allowed&#x27;]):
+            raise ValueError(&#x27;Explicit mapping required; do not silently drop or broaden permissions&#x27;)
+        record=dict(source,owner=identities[source[&#x27;owner&#x27;]],allowed=[identities[a] for a in source[&#x27;allowed&#x27;]])
+        result.append(record)
+    return result
+
+
+def read_record(records,identifier,actor):
+    for record in records:
+        if record[&#x27;id&#x27;]==identifier and not record[&#x27;deleted&#x27;] and actor in record[&#x27;allowed&#x27;]:return record[&#x27;text&#x27;]
+    return None
+
+
+def paired_summary(both=14,baseline_only=1,candidate_only=4,neither=1):
+    cells=(both,baseline_only,candidate_only,neither)
+    if any(type(x) is not int or x&lt;0 for x in cells) or sum(cells)==0:raise ValueError(&#x27;Nonnegative paired counts required&#x27;)
+    n=sum(cells);baseline=both+baseline_only;candidate=both+candidate_only
+    delta=Fraction(candidate-baseline,n)
+    return dict(n=n,baseline=baseline,candidate=candidate,
+                difference_pp=float(delta*100),
+                relative_percent=float(Fraction(candidate-baseline,baseline)*100) if baseline else None)
+
+
+def wilson(successes,n,z=1.96):
+    if n&lt;1 or not 0&lt;=successes&lt;=n:raise ValueError(&#x27;Valid successes and sample size required&#x27;)
+    p=successes/n;denominator=1+z*z/n
+    center=(p+z*z/(2*n))/denominator
+    half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/denominator
+    return max(0,center-half),min(1,center+half)
+
+
+def facility_energy(average_it_mw=60,pue=Fraction(6,5),hours=8760):
+    &quot;&quot;&quot;PUE is the matched-period facility/IT energy ratio, not an average of ratios.&quot;&quot;&quot;
+    if average_it_mw&lt;0 or pue&lt;1 or hours&lt;0:raise ValueError(&#x27;Invalid selected energy parameters&#x27;)
+    it_mwh=average_it_mw*hours;facility_mwh=it_mwh*pue
+    return dict(average_facility_mw=average_it_mw*pue,it_mwh=it_mwh,
+                facility_mwh=facility_mwh,facility_gwh=facility_mwh/1000)
+
+
+def profile_allowed(client,server,required=&#x27;H&#x27;):
+    return required if required in client and required in server else None
+
+
+def main():
+    self_host=dict(setup_amortized=1,compute=12,storage=3,review=2)
+    managed=dict(service=10,review=2)
+    print(&#x27;152 fictional USD/day: self-host&#x27;,sum(self_host.values()),&#x27;managed&#x27;,sum(managed.values()))
+    print(&#x27;152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate&#x27;)
+    payload=export_owned(SOURCE,&#x27;Alice&#x27;);target=import_mapped(payload,{&#x27;Alice&#x27;:&#x27;acctA&#x27;})
+    print(&#x27;153 exported IDs:&#x27;,[d[&#x27;id&#x27;] for d in target],&#x27;live:&#x27;,[d[&#x27;id&#x27;] for d in target if not d[&#x27;deleted&#x27;]],&#x27;tombstones:&#x27;,[d[&#x27;id&#x27;] for d in target if d[&#x27;deleted&#x27;]])
+    print(&#x27;153 D1 acctA/Bob:&#x27;,read_record(target,&#x27;D1&#x27;,&#x27;acctA&#x27;),read_record(target,&#x27;D1&#x27;,&#x27;Bob&#x27;))
+    print(&#x27;153 D3 deleted content:&#x27;,read_record(target,&#x27;D3&#x27;,&#x27;acctA&#x27;))
+    print(&#x27;154 paired summary:&#x27;,paired_summary())
+    lower,upper=wilson(18,20)
+    print(&#x27;154 conditional Wilson for candidate fraction:&#x27;,f&#x27;[{lower:.6f}, {upper:.6f}]&#x27;,&#x27;not a paired-difference interval&#x27;)
+    values=facility_energy()
+    print(&#x27;155 synthetic average facility MW:&#x27;,float(values[&#x27;average_facility_mw&#x27;]))
+    print(&#x27;155 IT/facility MWh:&#x27;,values[&#x27;it_mwh&#x27;],int(values[&#x27;facility_mwh&#x27;]),&#x27;facility GWh:&#x27;,f&#x27;{float(values[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;155 half-year GWh:&#x27;,f&#x27;{float(facility_energy(hours=4380)[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;156 hypothetical lifetime + migration:&#x27;,15+5,&#x27;years; exceeds hypothetical10:&#x27;,15+5&gt;10)
+    old,new={&#x27;legacy&#x27;},{&#x27;legacy&#x27;,&#x27;H&#x27;}
+    for label,client,server in [(&#x27;new/new&#x27;,new,new),(&#x27;old/new&#x27;,old,new),(&#x27;new/old&#x27;,new,old),(&#x27;old/old&#x27;,old,old)]:
+        print(&#x27;156&#x27;,label,&#x27;=&gt;&#x27;,profile_allowed(client,server) or &#x27;reject&#x27;)
+    print(&#x27;Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/evidence-decisions">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Published 2026-10-14 · AI electricity demand and project evidence</p><h3>A connection queue is not operating electricity use</h3><p>IEA’s October 14 Powering Artificial Intelligence report discusses more than 34 policy jurisdictions representing roughly 90% of installed capacity, gradual demand ramp-up and connection queues that can include speculative or duplicate projects.</p><p><b>Course interpretation：</b>Read stage, region, period, IT/facility boundary and evidence type before converting capacity into energy. The newer November 19 World Energy Outlook is scenario-based, not a new measurement of every underlying period.</p><p class="metadata">Published October 14, 2026; checked December 11. Report publication dates differ from underlying measurement years; no global forecast or measured site load is adopted as this lesson’s synthetic fixture.</p><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">IEA · Powering Artificial Intelligence</a><p class="metadata"><a href="../../../en/lessons/155-ai-energy-industry-evidence/index.html">155</a> · Source checked 2026-12-11 · Next review 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/154-technology-statistics-uncertainty/index.html"><span>Previous lesson</span><strong>Technology statistics: denominators, samples and uncertainty</strong></a><a href="../../../en/lessons/156-post-quantum-migration-inventory/index.html"><span>Next lesson</span><strong>Post-quantum cryptography migration: inventory and interoperability</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/155.png?v=0.13.0" alt="A hypothetical site with 100 MW IT capacity averages 60 MW IT load. PUE 1.2 implies 72 MW facility average, or 630.72 GWh over 8760 hours. A separate pipeline distinguishes announcement from operation."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

@@ -1,0 +1,296 @@
+{
+  "id": "124",
+  "unit_id": "T04-L5",
+  "slug": "ai-chip-memory-interconnect",
+  "track": "T04",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T04-L5",
+    "T04-L4"
+  ],
+  "prerequisites": [
+    "53",
+    "63"
+  ],
+  "original_title_zh": "一颗 AI 芯片背后的产业链",
+  "original_title_en": "The industry chain behind an AI chip",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-124"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "HBM, packaging and interconnects for AI chips",
+    "dek": "More arithmetic capacity cannot remove every data-movement limit.",
+    "scenario": "A synthetic AI request fits in memory but waits for its weight data.",
+    "sections": [
+      {
+        "heading": "Capacity, bandwidth and connectivity are different resources",
+        "paragraphs": [
+          "HBM places stacked memory close to a processor through a wide interface and advanced packaging. Capacity measures how many bytes can be resident; bandwidth measures how many bytes can move per second. Interconnects between processors carry a different set of transfers, and packaging, power and cooling constrain the system that can actually be built.",
+          "A model may fit in memory yet still wait for data movement. Conversely, a fast memory interface is unhelpful if the required state does not fit and must be moved across a slower tier. Distinguish weights, activations, KV cache and software overhead rather than treating the advertised HBM capacity as space available entirely to weights."
+        ]
+      },
+      {
+        "heading": "Compute two optimistic resource bounds",
+        "paragraphs": [
+          "Choose a synthetic request that reads 2 GB of weights once and performs 4 billion defined arithmetic operations. Available memory bandwidth is 1 TB/s and compute rate is 100 trillion operations/s. All prefixes are decimal:GB=10^9 bytes,TB=10^12 bytes. One operation means one operation in this stated count, not an unspecified multiply-add convention.",
+          "The data movement lower bound is2×10^9/10^12=0.002 seconds=2 milliseconds. The compute lower bound is 4×10^9/10^14=0.00004 seconds=0.04 milliseconds. Even with ideal overlap, completion cannot beat the larger bound,2 milliseconds. It may take longer because the calculation omits many real costs; adding the two bounds would assume a different overlap model."
+        ]
+      },
+      {
+        "heading": "Upgrade the resource that binds this model",
+        "paragraphs": [
+          "Doubling only compute rate changes its bound to0.02 milliseconds but leaves the memory bound at 2 milliseconds. The combined lower bound therefore stays 2 milliseconds. Doubling bandwidth instead changes the memory bound to 1 millisecond, while the compute bound stays 0.04 milliseconds; the combined lower bound becomes 1 millisecond.",
+          "Arithmetic intensity is operations per byte moved:4 billion/2 billion=2 operations/byte. The compute-to-bandwidth ratio is 100 operations/byte, so this fixture lies well below the model’s crossover. Batching or reusing weights can increase intensity, but may add waiting time and memory demand. A throughput improvement does not automatically improve each user’s latency."
+        ]
+      },
+      {
+        "heading": "Packaging and supply chains shape feasible systems",
+        "paragraphs": [
+          "HBM stacks, logic dies, package substrates, interposers and fast links must be co-designed and manufactured at acceptable yield. Adding compute units alone does not supply memory channels, communication capacity or electrical and cooling headroom. A whole-system comparison should also name the workload, number format, service target and power boundary.",
+          "Micron’s March 16,2026 release describes HBM4 production and higher-stack sampling as distinct activities. NVIDIA’s November 5 co-design account discusses memory tiers and serving software alongside silicon. These primary vendor reports document their stated activities and designs; they do not independently establish general cost, availability or performance superiority."
+        ]
+      },
+      {
+        "heading": "Keep dates and workload limits attached to AI-chip claims",
+        "paragraphs": [
+          "AI accelerator specifications and software change during a product cycle. A dated architecture description, a current shipping configuration and a measured service result are different evidence objects. Our four synthetic numbers are deliberately not attributed to a commercial product, so the calculation remains reproducible without claiming a particular chip reaches its advertised limits.",
+          "The lower bound omits KV-cache traffic, activations, communication, scheduling, repeated reads, memory inefficiency and energy. Real service performance also depends on context length, batching and user demand. Use the result to identify which measurements matter next, not to quote a two-millisecond AI response time or project vendor revenue from peak arithmetic rates."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "HBM, packaging and interconnects for AI chips",
+      "nodes": [
+        {
+          "label": "Resources",
+          "detail": "HBM capacity ≠ bandwidth ≠ chip interconnect"
+        },
+        {
+          "label": "Memory bound",
+          "detail": "2 GB ÷1 TB/s=2 ms"
+        },
+        {
+          "label": "Compute bound",
+          "detail": "4 G operations ÷100 T operations/s=0.04 ms"
+        },
+        {
+          "label": "Choose the limit",
+          "detail": "max(2,0.04)=2 ms; twice compute still 2 ms"
+        }
+      ],
+      "caption": "Synthetic decimal units and optimistic lower bounds; not a commercial-chip benchmark or full AI response time.",
+      "alt": "Synthetic request reads 2 GB once and performs 4 G operations. At 1 TB/s and 100 T operations/s, memory bound 2 ms exceeds compute 0.04 ms. Ideal overlapped lower bound 2 ms; double compute stays 2 ms, double bandwidth lowers it to 1 ms. HBM capacity, packaging and interconnect constrain different resources."
+    },
+    "walkthrough": [
+      {
+        "title": "State parameters",
+        "text": "2 GB once,4 G operations,1 TB/s,100 T operations/s; decimal units."
+      },
+      {
+        "title": "Calculate bounds",
+        "text": "Memory 2 ms; compute 0.04 ms; ideal overlapped bound is max=2 ms."
+      },
+      {
+        "title": "Compare upgrades",
+        "text": "Compute×2 still 2 ms; bandwidth×2 changes bound to 1 ms."
+      },
+      {
+        "title": "Name omissions",
+        "text": "KV cache,activations,communication,scheduling and inefficiency can increase real time."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "More HBM capacity always gives more bandwidth.",
+        "correction": "Capacity and bytes-per-second are distinct specifications."
+      },
+      {
+        "claim": "A lower bound is a measured service latency.",
+        "correction": "It omits real costs and is only an optimistic limit."
+      }
+    ],
+    "industry": {
+      "title": "AI-chip supply chain",
+      "body": "Memory stacks, packaging, interconnect, power and software jointly constrain systems."
+    },
+    "ai": {
+      "title": "Current HBM4 reports",
+      "body": "Micron production and NVIDIA co-design accounts are dated vendor evidence, not independent rankings."
+    },
+    "takeaways": [
+      "Keep capacity, bandwidth and connectivity separate.",
+      "Compute both data and arithmetic lower bounds.",
+      "Attach workload, units and dates to chip claims."
+    ],
+    "glossary": [
+      {
+        "term": "HBM",
+        "definition": "Stacked high-bandwidth memory placed close to processing logic."
+      },
+      {
+        "term": "Arithmetic intensity",
+        "definition": "Specified operations divided by bytes moved."
+      },
+      {
+        "term": "Lower bound",
+        "definition": "An optimistic minimum under stated assumptions, not an observed completion time."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI芯片的HBM、封装与互连",
+    "dek": "增加峰值计算能力，不能消除所有数据搬运限制。",
+    "scenario": "一个合成AI请求虽然放得下权重，仍须等待数据移动。",
+    "sections": [
+      {
+        "heading": "容量、带宽与互连是不同资源",
+        "paragraphs": [
+          "HBM通过宽接口和先进封装，让堆叠内存靠近处理器。容量表示能够驻留多少字节，带宽表示每秒可以移动多少字节；处理器之间的互连负责另一类数据传输。封装工艺、功耗和散热还会约束一台系统能否真正制造并稳定运行，不能把这些限制都合并成一个“算力”数字。",
+          "模型虽然能放进内存，仍可能在等待数据搬运。反过来，如果所需状态放不下，必须经过更慢的存储层搬入搬出，再快的内存接口也不足以解决容量问题。应分别核对权重、激活值、KV缓存与软件开销，不能把标称HBM容量全部当成可用权重空间。"
+        ]
+      },
+      {
+        "heading": "先计算两个理想资源下界",
+        "paragraphs": [
+          "固定一个合成请求：只读取一次共2GB权重，执行40亿次明确计数的算术操作；内存带宽为1TB/s，计算速率为每秒100万亿次。全部采用十进制前缀，GB为10^9字节，TB为10^12字节。“一次操作”按本课给定计数，不含未说明的乘加合并口径。",
+          "搬运下界为2×10^9/10^12=0.002秒，即2毫秒；计算下界为4×10^9/10^14=0.00004秒，即0.04毫秒。即使二者完美重叠，总时间也不能小于较大者2毫秒。实际可能更长，因为还省略很多成本；把两个下界直接相加，则采用了不同的重叠假设。"
+        ]
+      },
+      {
+        "heading": "升级真正限制这个模型的资源",
+        "paragraphs": [
+          "仅将计算速率翻倍，计算下界缩短为0.02毫秒，但搬运下界仍为2毫秒，因此总下界不变。若只把带宽翻倍，搬运下界缩短为1毫秒，计算仍为0.04毫秒，总下界则变为1毫秒。这只是在明确参数下判断瓶颈，不是说所有AI负载都会因带宽翻倍而提速一倍。",
+          "算术强度为移动每字节执行的操作数，本例是40亿/20亿=2次操作/字节；计算速率除以带宽为100次操作/字节，因此本例远低于模型交界。批处理和权重复用可能提高强度，却也可能增加排队时间和内存需求；吞吐量提高不等于每个用户的响应都会更快。"
+        ]
+      },
+      {
+        "heading": "封装与产业链决定可实现的系统",
+        "paragraphs": [
+          "HBM堆叠、逻辑芯片、封装基板、中介层与高速连接需要协同设计，并在良率允许的条件下制造。仅增加计算单元，不会自动增加内存通道、通信能力、电力或冷却余量。比较整个系统时，还应明确工作负载、数值格式、服务目标，以及功耗统计究竟覆盖芯片还是整台设备。",
+          "Micron于2026年3月16日发布的资料，把HBM4量产和更高堆叠样品交付分别说明；NVIDIA于11月5日的协同设计文章，则把内存层次和推理服务软件与芯片共同讨论。这些一手厂商报告能够说明其公开描述的活动与设计，不能独立证明普遍成本、供应数量或性能优势。"
+        ]
+      },
+      {
+        "heading": "AI芯片主张要保留日期与负载条件",
+        "paragraphs": [
+          "AI加速器的规格和软件会在产品周期中变化。某日期的架构介绍、当前交付配置、真实测得的服务结果，是不同的证据对象。本课四项参数特意不归属于任何商业产品，读者可以直接复算，而不必假定某芯片一定达到宣传峰值，也不用随着一张产品规格表变动而改写算术结论。",
+          "下界省略了KV缓存流量、激活值、通信、调度、重复读取、带宽利用率与能耗。真实服务还受上下文长度、批量大小和用户请求分布影响。这个结果用于判断下一步应测什么，不应被当成“AI只需2毫秒回答”的结论，更不能从峰值运算速度直接推出厂商收入或市场回报。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI芯片的HBM、封装与互连",
+      "nodes": [
+        {
+          "label": "分清资源",
+          "detail": "HBM容量≠内存带宽≠芯片互连"
+        },
+        {
+          "label": "搬运下界",
+          "detail": "2GB ÷1TB/s=2毫秒"
+        },
+        {
+          "label": "计算下界",
+          "detail": "40亿次÷每秒100万亿次=0.04毫秒"
+        },
+        {
+          "label": "选择瓶颈",
+          "detail": "max(2,0.04)=2毫秒；计算翻倍仍为2毫秒"
+        }
+      ],
+      "caption": "采用十进制单位与合成参数，结果为理想下界，不是商业芯片实测或完整AI响应时间。",
+      "alt": "合成请求只读一次2GB数据、执行40亿次操作。1TB/s带宽下搬运至少2毫秒，每秒100万亿次下计算至少0.04毫秒。理想重叠总下界为2毫秒；计算翻倍仍为2毫秒，带宽翻倍则为1毫秒。HBM容量、封装与互连分别约束不同资源。"
+    },
+    "walkthrough": [
+      {
+        "title": "说明参数",
+        "text": "只读一次2GB，40亿次操作，带宽1TB/s，每秒100万亿次；均为十进制单位。"
+      },
+      {
+        "title": "计算下界",
+        "text": "搬运2毫秒，计算0.04毫秒，理想重叠取较大者2毫秒。"
+      },
+      {
+        "title": "比较升级",
+        "text": "计算翻倍仍为2毫秒；带宽翻倍使下界变为1毫秒。"
+      },
+      {
+        "title": "列出省略",
+        "text": "KV缓存、激活值、通信、调度和利用率不足都会增加真实时间。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "HBM容量更大，带宽一定更高。",
+        "correction": "容量与每秒移动字节数是不同规格。"
+      },
+      {
+        "claim": "下界就是实测服务延迟。",
+        "correction": "下界省略实际成本，只是乐观极限。"
+      }
+    ],
+    "industry": {
+      "title": "AI芯片产业链",
+      "body": "内存堆叠、封装、互连、电力与软件共同约束系统。"
+    },
+    "ai": {
+      "title": "当前HBM4资料",
+      "body": "Micron量产和NVIDIA协同设计文章是有日期的厂商证据，不是独立排名。"
+    },
+    "takeaways": [
+      "分别核对容量、带宽与连接能力。",
+      "同时计算数据搬运和算术下界。",
+      "芯片主张需要负载、单位与日期。"
+    ],
+    "glossary": [
+      {
+        "term": "HBM",
+        "definition": "靠近处理逻辑、具有宽接口的堆叠高带宽内存。"
+      },
+      {
+        "term": "算术强度",
+        "definition": "明确计数的操作数除以移动字节数。"
+      },
+      {
+        "term": "下界",
+        "definition": "指定假设下的乐观最小值，并非观测完成时间。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "roofline",
+      "title": "Roofline technical report",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html",
+      "supports": "Bandwidth/compute bottleneck and arithmetic-intensity reasoning; numerical fixture original.",
+      "supports_zh": "带宽计算瓶颈与算术强度推理，数值例子原创。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "micron-hbm4",
+      "title": "Micron HBM4 production release",
+      "url": "https://micron.gcs-web.com/news-releases/news-release-details/micron-high-volume-production-hbm4-designed-nvidia-vera-rubin",
+      "supports": "March16,2026 vendor account distinguishes HBM4 volume production and higher-stack samples; no availability or speed ranking adopted.",
+      "supports_zh": "2026年3月16日厂商资料区分HBM4量产和更高堆叠样品；不采用供应或速度排名。",
+      "checked": "2026-12-10",
+      "published_at": "2026-03-16"
+    },
+    {
+      "id": "nv-bytes",
+      "title": "NVIDIA memory co-design",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "supports": "November5,2026 vendor discussion links HBM tiers, software reuse and system design; no benchmark multiplier adopted.",
+      "supports_zh": "2026年11月5日厂商文章连接HBM层次、软件复用与系统设计；不采用基准倍数。",
+      "checked": "2026-12-10",
+      "published_at": "2026-11-05"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

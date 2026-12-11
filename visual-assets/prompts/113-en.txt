@@ -1,0 +1,10 @@
+Use case: scientific-educational. Create a finished 1024×1536 portrait computer-science teaching infographic, primarily meaningful diagrams integrated with crisp readable type, not a text article. Established project style: warm ivory paper, deep navy headings, orange highlights, teal secondary traces, clean editorial illustrations and spacious gutters. Accurate original drawings, arrows only for actual relationships. Every text below must be legible, with natural line wrapping and at least40px outer margins. Separate panels show the complete fixed example and causal mechanism. No brand logos, no exercise, no decorative filler. Modern AI connection must be inside the diagram story, not a detached news card. Use only requested language except identifiers, formulas and conventional computing terms. All titles explicitly identify topic. Keep entire footer safely inside image.
+TITLE: Heaps and priority queues
+SUBTITLE: Choose the next waiting AI photo job without sorting everything.
+1. Small key runs first. Stable key = (priority, arrival).
+Job badges: A(4,0), B(2,1), C(2,2), D(1,3). B precedes C because arrival1<2.
+2. Min-heap as array AND matching complete binary tree. Draw final tree D root; B left child,C right child; A left child ofB. Label array indices0,1,2,3 under [D,B,C,A]. Rule parent≤children; children ofi:2i+1,2i+2. A heap is not a sorted array.
+3. Insert D: [B,A,C,D] → [B,D,C,A] → [D,B,C,A]. HighlightD movingup throughparentA thenB.
+4. PopD: move lastA to root [A,B,C]; choose smaller childB; swap → [B,A,C]. Complete pop order D→B→C→A.
+5. AI photo queue: incoming jobs→heap→worker. A running job is not automatically interrupted. Queue limits and fairness need separate policies; urgent arrivals can starve other work.
+Footer: Peek O(1) • push/pop O(log n) • build heap O(n). Constant-cost key comparisons; resizing adds amortized cost. Ordinary heap provides no concurrent locking. Synthetic priorities.

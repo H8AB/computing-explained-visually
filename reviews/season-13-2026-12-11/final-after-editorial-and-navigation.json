@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-11",
+  "scope": "Final colon spacing and native collapsed season picker after the complete178-test release run; examples and algorithms unchanged.",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/check_content.py"
+      ],
+      "exit_code": 0,
+      "output": "156 lessons × 2 languages: complete, aligned, ordered, sourced; worked examples verified.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Generated site matches all source files.\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "browser_reports": [
+    "season13-qa.json",
+    "season13-navigation-qa.json"
+  ]
+}

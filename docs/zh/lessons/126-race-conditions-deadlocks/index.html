@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="跟踪丢失更新、正确临界区与循环等待。"><meta name="color-scheme" content="light"><title>竞态条件、互斥锁与死锁 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/126-race-conditions-deadlocks/index.html"><meta property="og:title" content="竞态条件、互斥锁与死锁"><meta property="og:description" content="跟踪丢失更新、正确临界区与循环等待。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/126.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="126"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/126-race-conditions-deadlocks/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/126-race-conditions-deadlocks/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 11 期 / 126 · 专题详解 · T05-L2 · <a href="../../../posters/zh/126.png?v=0.11.0" data-open-poster>点图放大</a></p><h1>竞态条件、互斥锁与死锁</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/11-how-code-runs/index.html">11 · 程序执行机制</a> · <a href="../../../zh/lessons/42-scheduling-and-protecting-resources/index.html">42 · 操作系统的资源管理</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/126.png?v=0.11.0" data-open-poster><img src="../../../posters/zh/126.png?v=0.11.0" alt="T1、T2都先读0再写1，导致丢失一次更新。用同一互斥锁保护各自完整读改写，结果为2。另一等待图中，P持有A等B，Q持有B等A；统一先A后B的获取顺序，可以排除图中循环。" width="1024" height="1536" fetchpriority="high"></a><figcaption>跟踪丢失更新、正确临界区与循环等待。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/126.png?v=0.11.0" download="126-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-10 · 下次复核 2027-06-11</p><p>并行相册或AI工作进程共享计数器与两项受保护资源。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/42-scheduling-and-protecting-resources/index.html">操作系统的资源管理</a> · <a href="../../../zh/lessons/11-how-code-runs/index.html">程序执行机制</a></p><section class="reading-section" id="section-0"><h2>一次共享更新，往往包含多个操作</h2><p>两个相册工作线程分别把“已完成任务数”加一。counter=counter+1可能包含读取旧值、计算新值、写回三个动作。若没有合适的原子操作或同步机制，另一个线程可以插入这些动作之间。当正确性依赖没有控制的并发顺序时，就会出现竞态条件；不是写了一行代码，就自动成为不可分割的一步。</p><p>固定教学调度从0开始：T1读0，T2也读0，T1写1，T2再写1。明明完成两项任务，最终记录却是1。每次整数写入都可以完整无损，错误仍然存在，因为两个完整的“读取—修改—写入”没有形成安全的合并历史。这称为丢失更新，不是声称处理器会随机损坏整数。</p></section><section class="reading-section" id="section-1"><h2>锁要保护整个临界区</h2><p>所有参与计数协议的访问使用同一把互斥锁。T1先加锁，读0、写1、解锁；T2再加锁，读1、写2、解锁，最终得到2。如果两个线程各用自己的锁，就保护不了同一共享状态；若只锁写入，两个读取仍可能同时得到旧值，问题依然没有解决。</p><p>临界区是必须一起保护、才能保持共享状态约束的一段操作。它的边界应由不变量决定，不能只按代码行数图方便。可安全分离的慢工作应尽量放在外面，而受保护的检查与对应修改要连在一起。内存可见性的具体保证取决于语言和锁接口，不能靠图上一个锁图标替代全部说明。</p></section><section class="reading-section" id="section-2"><h2>互斥正确，也可能发生死锁</h2><p>P已经持有锁A，继续请求B；Q已经持有B，继续请求A。P必须等Q释放B，Q又必须等P释放A。等待关系图出现P→Q、Q→P的环。在这个每把锁只有一个实例的固定情景中，不改变协议，两者都无法前进。这与计数值算错是不同种类的失败，需要分别分析。</p><p>锁提供独占访问，不等于保证任务一定完成。经典死锁条件包括资源互斥、持有资源时继续等待、不能强制取走资源，以及循环等待。资源模型不同，判断方式也会不同；有多个可替换实例时，图中有环未必就足以判定死锁。解释图之前，必须说明节点、箭头与资源实例分别表示什么。</p></section><section class="reading-section" id="section-3"><h2>统一获取顺序，破坏循环等待</h2><p>规定所有参与者都先取A、再取B。遵守规则的线程不能拿着B再回头请求A。如果P已经取得A，Q就在取得A之前等待，因此不会同时持有B，让P等待B。只要所有路径，包括清理与回调，都遵守同一全局顺序，就能排除图中这类循环等待。</p><p>也可减少同时持锁、通过队列传递数据，或获取失败后释放并重试，但这些方案有不同的延迟、公平与失败代价。超时只能让调用者不再等待，还必须安全清理已经完成的一部分操作；遗留锁、或在不可逆副作用之后直接重试，又可能制造新问题。互斥和保证前进，是两个设计责任。</p></section><section class="reading-section" id="section-4"><h2>并行AI工作仍需明确共享状态规则</h2><p>多个AI工作进程修改同一清单、更新订单或共享缓存时，也会出现相同的丢失更新结构。模型写出自信的解释，不会产生同步。应尽可能隔离各自的工作产物，为共享修改指定明确归属，并在发布前核对最终版本。工具权限和业务授权，也不是线程互斥锁所能代替的。</p><p>Anthropic在2026年12月7日的部署实践中强调明确设计，以及上线前的证据。本课将这一思路用于执行约定中的共享资源归属和失败恢复。配套程序在两个真实线程中用屏障固定交错顺序，与加锁更新对比，并建立等待图模型。确定结果不代表生产竞态发生概率，不评估AI模型，也不认证运行环境。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>展开交错顺序</h3><p>两次读0再两次写1，丢失一次更新。</p></div><div class="worked-step"><h3>保护整个操作</h3><p>同一锁保护完整的读改写，最终为2。</p></div><div class="worked-step"><h3>画出等待关系</h3><p>两者各持有对方需要的锁，互相等待。</p></div><div class="worked-step"><h3>破坏循环顺序</h3><p>所有路径统一先A后B；超时仍须安全清理。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>只锁写入即可避免丢失更新。</h3><p>两个读取仍可能都看到0，需要保护完整读改写。</p></div><div class="distinction"><h3>用了锁就能保证任务前进。</h3><p>相反的获取顺序会形成循环等待。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>共享状态归属仍须设计</h2><p>隔离工作产物或指定单一更新方，有助于减少写入冲突。</p></div><div><p class="eyebrow">AI 应用</p><h2>并行智能体需要合并与更新协议</h2><p>模型推理不能替代共享清单的实际同步与版本核对。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>一次共享更新，往往包含多个操作</li><li>互斥正确，也可能发生死锁</li><li>并行AI工作仍需明确共享状态规则</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>竞态条件</dt><dd>正确性依赖未受控制的并发动作顺序。</dd></div><div><dt>临界区</dt><dd>作为一个协议步骤保护的共享状态操作序列。</dd></div><div><dt>互斥锁</dt><dd>同一时刻只允许一个持有者的同步对象。</dd></div><div><dt>等待关系图</dt><dd>任务指向占有其所需资源的任务的关系图。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf">OSTEP — Locks</a><p>核对临界区锁与共享状态原子性。</p><span>来源核对 2026-12-10</span></li><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf">OSTEP — Common Concurrency Problems</a><p>核对原子性错误、死锁条件与获取顺序。</p><span>来源核对 2026-12-10</span></li><li><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">Anthropic agent deployment playbook</a><p>当前生产设计背景；共享资源例子为本项目推导，不冒充厂商并发结果。</p><span>来源核对 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>实际本地文件描述符和线程行为，配合确定性队列与崩溃持久化模型；没有进行断电测试。</p><pre><code>125 real descriptor reads original,duplicate,independent,duplicate-after-close: [&#x27;ab&#x27;, &#x27;cd&#x27;, &#x27;ab&#x27;, &#x27;ef&#x27;]
+126 actual controlled thread increments: 1 with lock: 2
+126 wait P-&gt;Q-&gt;P: True
+127 offer A True [&#x27;A&#x27;]
+127 offer B True [&#x27;A&#x27;, &#x27;B&#x27;]
+127 offer C False [&#x27;A&#x27;, &#x27;B&#x27;]
+127 take: A
+127 retry C: True [&#x27;B&#x27;, &#x27;C&#x27;]
+127 drain: B C
+127 closed queue rejects D
+128 before replacement: [&#x27;v1&#x27;]
+128 live path / already-open object: v2 v1
+128 before directory sync: [&#x27;v1&#x27;, &#x27;v2&#x27;]
+128 after directory sync: [&#x27;v2&#x27;]
+Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Actual local descriptors/threads plus explicit queue and persistence models.&quot;&quot;&quot;
+from collections import deque
+import os
+from pathlib import Path
+import tempfile
+import threading
+
+
+def descriptor_trace():
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)/&#x27;letters.bin&#x27;;path.write_bytes(b&#x27;abcdef&#x27;)
+        original=os.open(path,os.O_RDONLY)
+        duplicate=independent=None
+        try:
+            duplicate=os.dup(original);independent=os.open(path,os.O_RDONLY)
+            result=[os.read(original,2).decode(),os.read(duplicate,2).decode(),
+                    os.read(independent,2).decode()]
+            os.close(original);original=None
+            result.append(os.read(duplicate,2).decode())
+            return result
+        finally:
+            for descriptor in [original,duplicate,independent]:
+                if descriptor is not None:os.close(descriptor)
+
+
+def controlled_lost_update():
+    counter=[0];barrier=threading.Barrier(2,timeout=3);errors=[]
+    def worker():
+        try:
+            previous=counter[0]
+            barrier.wait()
+            counter[0]=previous+1
+        except BaseException as error:errors.append(error)
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join(timeout=5)
+    if any(t.is_alive() for t in threads) or errors:raise RuntimeError(&#x27;Controlled interleaving failed&#x27;)
+    return counter[0]
+
+
+def locked_update():
+    counter=[0];lock=threading.Lock()
+    def worker():
+        with lock:counter[0]=counter[0]+1
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join()
+    return counter[0]
+
+
+def has_wait_cycle(graph):
+    active,finished=set(),set()
+    def visit(vertex):
+        if vertex in active:return True
+        if vertex in finished:return False
+        active.add(vertex)
+        if any(visit(nxt) for nxt in graph.get(vertex,())):return True
+        active.remove(vertex);finished.add(vertex)
+        return False
+    return any(visit(vertex) for vertex in graph if vertex not in finished)
+
+
+class BoundedQueue:
+    &quot;&quot;&quot;Mutex/condition queue; full signals backpressure without dropping items.&quot;&quot;&quot;
+    def __init__(self,capacity):
+        if capacity&lt;1:raise ValueError(&#x27;Positive capacity required&#x27;)
+        self.capacity=capacity;self.items=deque();self.closed=False
+        self.condition=threading.Condition()
+    def put(self,item,block=True):
+        with self.condition:
+            while len(self.items)&gt;=self.capacity and not self.closed:
+                if not block:return False
+                self.condition.wait()
+            if self.closed:raise ValueError(&#x27;Queue closed&#x27;)
+            self.items.append(item)
+            self.condition.notify_all()
+            return True
+    def offer(self,item):return self.put(item,block=False)
+    def take(self,block=False):
+        with self.condition:
+            while not self.items and not self.closed:
+                if not block:return None
+                self.condition.wait()
+            if not self.items:return None
+            result=self.items.popleft()
+            self.condition.notify_all()
+            return result
+    def close(self):
+        with self.condition:
+            self.closed=True
+            self.condition.notify_all()
+
+
+class PersistenceModel:
+    &quot;&quot;&quot;A declared teaching model, not a portable filesystem specification.
+
+    File sync preserves the selected complete content; directory sync preserves
+    names. Before directory sync, this model permits either old or new namespace
+    to survive. It assumes valid atomic rename and storage honoring sync requests.
+    &quot;&quot;&quot;
+    def __init__(self):
+        self.files={&#x27;old&#x27;:b&#x27;v1&#x27;};self.stable_files=dict(self.files)
+        self.names={&#x27;report&#x27;:&#x27;old&#x27;};self.stable_names=dict(self.names)
+    def write_candidate(self):self.files[&#x27;new&#x27;]=b&#x27;v2&#x27;
+    def sync_candidate(self):self.stable_files[&#x27;new&#x27;]=self.files[&#x27;new&#x27;]
+    def replace(self):self.names[&#x27;report&#x27;]=&#x27;new&#x27;
+    def sync_directory(self):self.stable_names=dict(self.names)
+    def crash_outcomes(self):
+        names=[self.stable_names,self.names]
+        return {self.stable_files.get(mapping[&#x27;report&#x27;],b&#x27;&lt;unavailable&gt;&#x27;) for mapping in names}
+
+
+def main():
+    print(&#x27;125 real descriptor reads original,duplicate,independent,duplicate-after-close:&#x27;,descriptor_trace())
+    print(&#x27;126 actual controlled thread increments:&#x27;,controlled_lost_update(),&#x27;with lock:&#x27;,locked_update())
+    print(&#x27;126 wait P-&gt;Q-&gt;P:&#x27;,has_wait_cycle({&#x27;P&#x27;:[&#x27;Q&#x27;],&#x27;Q&#x27;:[&#x27;P&#x27;]}))
+    queue=BoundedQueue(2)
+    for value in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]:
+        accepted=queue.offer(value);print(&#x27;127 offer&#x27;,value,accepted,list(queue.items))
+    print(&#x27;127 take:&#x27;,queue.take());print(&#x27;127 retry C:&#x27;,queue.offer(&#x27;C&#x27;),list(queue.items))
+    print(&#x27;127 drain:&#x27;,queue.take(),queue.take());queue.close()
+    try:queue.offer(&#x27;D&#x27;)
+    except ValueError:print(&#x27;127 closed queue rejects D&#x27;)
+    fs=PersistenceModel();fs.write_candidate();fs.sync_candidate()
+    print(&#x27;128 before replacement:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    old_handle=fs.names[&#x27;report&#x27;];fs.replace()
+    print(&#x27;128 live path / already-open object:&#x27;,fs.files[fs.names[&#x27;report&#x27;]].decode(),fs.files[old_handle].decode())
+    print(&#x27;128 before directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    fs.sync_directory();print(&#x27;128 after directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    print(&#x27;Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/system-coordination">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-12-07 · AI工作流中的操作系统机制</p><h3>共享资源归属属于执行约定</h3><p>当前实践资料强调部署前的明确设计与证据。</p><p><b>课程解读：</b>并行工作进程需要真正的共享更新协议；模型解释不会执行互斥，也不会阻止循环等待。</p><p class="metadata">并发例子是本项目推导与确定演示，不是厂商报告的故障发生率。</p><a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">Anthropic · agent deployment playbook</a><p class="metadata"><a href="../../../zh/lessons/126-race-conditions-deadlocks/index.html">126</a> · 来源核对 2026-12-10 · 下次复核 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/125-system-calls-file-descriptors/index.html"><span>上一课</span><strong>系统调用、文件描述符与进程资源</strong></a><a href="../../../zh/lessons/127-bounded-queues-backpressure/index.html"><span>下一课</span><strong>有界队列、生产者消费者与背压</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/126.png?v=0.11.0" alt="T1、T2都先读0再写1，导致丢失一次更新。用同一互斥锁保护各自完整读改写，结果为2。另一等待图中，P持有A等B，Q持有B等A；统一先A后B的获取顺序，可以排除图中循环。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

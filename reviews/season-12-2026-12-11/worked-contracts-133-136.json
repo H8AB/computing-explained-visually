@@ -1,0 +1,187 @@
+{
+  "133": {
+    "fixture": {
+      "foreign_keys": true,
+      "strict": true,
+      "customers": [
+        1
+      ],
+      "valid_order": {
+        "id": 10,
+        "customer_id": 1,
+        "amount_cents": 1200,
+        "external_ref": "A"
+      },
+      "invalid_trials": [
+        "NULLamount",
+        "negativeamount-1",
+        "customer9",
+        "duplicateexternal_refA",
+        "fractionalamount12.5"
+      ]
+    },
+    "expected": {
+      "valid_orders": 1,
+      "valid_sum_cents": 1200,
+      "null_rejected": true,
+      "negative_rejected": true,
+      "foreign_key_rejected": true,
+      "unique_rejected": true,
+      "fractional_rejected": true,
+      "weak_check_accepts_null": true,
+      "nullable_unique_accepts_two_nulls": true
+    },
+    "schema": "PRAGMA foreign_keys=ON beforetransaction; customers(id INTEGER PRIMARY KEY); orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),amount_cents INTEGER NOT NULL CHECK(amount_cents>=0),external_ref TEXT NOT NULL UNIQUE) STRICT",
+    "assumptions": [
+      "SQLite3.37+STRICT; isolatedfailingINSERTtrialswithdistinctids and noimplicitfulltransactionrollback assumption",
+      "CHECKonly rejects0,notNULL;UNIQUEallowsmultipleNULLs;STRICTmaylosslesslycoercevalues not prohibitallcoercion",
+      "FictionalCNYintegercents"
+    ],
+    "counterexample": "CHECK(amount>=0) alone acceptsNULL;UNIQUE alone doesnotmakeexternal_refrequired."
+  },
+  "134": {
+    "fixture": {
+      "mode": "WAL",
+      "connections": 2,
+      "shared_cache": false,
+      "read_uncommitted": false,
+      "initial_stock": 2,
+      "initial_orders": 0,
+      "success_steps": [
+        "BEGIN IMMEDIATE",
+        "UPDATE stock SET qty=qty-1 WHERE qty>=1",
+        "INSERT order",
+        "COMMIT"
+      ],
+      "failure_stage": "afterdecrementbeforeINSERT"
+    },
+    "expected": {
+      "successful_stock": 1,
+      "successful_orders": 1,
+      "failed_transaction_stock": 2,
+      "failed_transaction_orders": 0,
+      "reader_snapshot_before": 2,
+      "reader_snapshot_after_other_commit_same_transaction": 2,
+      "new_reader_transaction": 1
+    },
+    "assumptions": [
+      "Localtemporarydatabaseononehost;readerBEGINandSELECTestablishsnapshotbeforewritercommit",
+      "FailurehandlerexplicitROLLBACK;notallSQLiteerrorsautomaticallyroll backentiretransaction",
+      "WALdoesnotallowmultipleconcurrentwriters;newreadtransactionrequiredtoseenewcommit",
+      "Noexternalpaymentcommit,powerlossorbackupguarantee"
+    ],
+    "counterexample": "Twoautocommitstatements canpersiststockdecrementwithoutorder;atomicityrequireschosenstatementsinonetxn."
+  },
+  "135": {
+    "fixture": {
+      "request": {
+        "tenant": "A",
+        "role": "support",
+        "policy_epoch": 7,
+        "index_version": 2
+      },
+      "documents": [
+        {
+          "id": "A2",
+          "tenant": "A",
+          "roles": [
+            "support"
+          ],
+          "active": true,
+          "version": 2,
+          "current_version": 2,
+          "score": 0.8
+        },
+        {
+          "id": "B5",
+          "tenant": "B",
+          "roles": [
+            "support"
+          ],
+          "active": true,
+          "version": 5,
+          "current_version": 5,
+          "score": 0.99
+        },
+        {
+          "id": "A1",
+          "tenant": "A",
+          "roles": [
+            "support"
+          ],
+          "active": false,
+          "version": 1,
+          "current_version": 2,
+          "score": 0.98
+        }
+      ],
+      "k": 1
+    },
+    "expected": {
+      "authorized_top1": [
+        "A2"
+      ],
+      "global_top1_then_filter": [],
+      "after_A2_authoritative_deletion": [],
+      "stale_cached_A2_after_policy_epoch8": "reject"
+    },
+    "formula": "Filterrequesttenant+ACL+active+currentversion beforeranking;recheckauthoritativestatusbeforemodelcontextandresponse;cachekeyincludespolicyepoch,indexversion,authorizedscope,query",
+    "assumptions": [
+      "Fixedscoresandmetadataonly;noembeddings/modelAPI",
+      "Authoritativegateinthismodelseesdeletionimmediatelyevenwhileindexretainsentry",
+      "Deletionpropagationofindex/cache/backupsrequiresseparateprocess,notinstantglobalerase"
+    ],
+    "counterexample": "Filteringafterglobaltop1losesauthorizedA2;filteringonlyaftermodelalreadyreceivedB5cannotundoexposure."
+  },
+  "136": {
+    "fixture": {
+      "population": 10000,
+      "base_rate": 0.01,
+      "tpr": 0.9,
+      "fpr": 0.05,
+      "comparison_base_rate": 0.1,
+      "calibration_bin": {
+        "probability": 0.8,
+        "labels": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "expected": {
+      "rare": {
+        "TP": 90,
+        "FN": 10,
+        "FP": 495,
+        "TN": 9405,
+        "precision_fraction": "2/13",
+        "precision_percent_approx": 15.3846153846
+      },
+      "common": {
+        "TP": 900,
+        "FN": 100,
+        "FP": 450,
+        "TN": 8550,
+        "precision_fraction": "2/3",
+        "precision_percent_approx": 66.6666666667
+      },
+      "bin_observed_fraction": 0.8,
+      "bin_mean_brier": 0.16
+    },
+    "formula": "precision=TP/(TP+FP);Brier=mean((p-y)^2);sameconditionalTPR/FPRhypotheticallyheldconstantwhenprevalencechanges",
+    "assumptions": [
+      "Syntheticintegercounts,notmodelbenchmarkorpopulationestimate",
+      "Singlebinmatching0.8doesnotestablishfullcalibrationorsubgroupcalibration;8/10smallanduncertain",
+      "Positive=flaggedtargetclassnotmedicaldiagnosis;noadviceaboutindividualdecision"
+    ],
+    "counterexample": "90%TPRdoesnotmean90%ofalertsarecorrect;under1%baserateprecisionis15.38%."
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "id": "130",
+  "unit_id": "T06-L1",
+  "slug": "tcp-quic-reliable-transport",
+  "track": "T06",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T06-L1",
+    "T10-L2"
+  ],
+  "prerequisites": [
+    "17",
+    "46"
+  ],
+  "original_title_zh": "互联网的地址与规则",
+  "original_title_en": "Internet addresses and rules",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-130"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "dek": "A missing byte range explains why separate QUIC streams can make progress independently.",
+    "scenario": "An AI page receives several responses over one connection. Does one lost packet stop every response?",
+    "walkthrough": [
+      {
+        "title": "Lose A",
+        "text": "TCP offsets 0–99 are missing; 100–199 arrive."
+      },
+      {
+        "title": "Preserve order",
+        "text": "Buffer B until A arrives, then deliver A followed by B."
+      },
+      {
+        "title": "Separate streams",
+        "text": "A separate QUIC stream can deliver B while the stream containing A still waits."
+      },
+      {
+        "title": "Keep boundaries",
+        "text": "Same-stream ordering, shared congestion and business checks still apply."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "UDP alone makes QUIC reliable.",
+        "correction": "QUIC implements reliability on top of UDP."
+      },
+      {
+        "claim": "QUIC removes every kind of waiting.",
+        "correction": "Per-stream order, shared resources and application dependencies remain."
+      }
+    ],
+    "industry": {
+      "title": "Check each hop",
+      "body": "Edge and origin transports can differ, and mobile clients, proxies and service queues affect the end-to-end result."
+    },
+    "ai": {
+      "title": "Streaming needs application recovery",
+      "body": "An encrypted delivered stream does not authorize AI tools or establish whether a timed-out action committed."
+    },
+    "takeaways": [
+      "TCP orders one byte stream.",
+      "QUIC gives streams separate ordering domains.",
+      "Transport delivery, security and business completion are different claims."
+    ],
+    "glossary": [
+      {
+        "term": "Byte offset",
+        "definition": "A position in an ordered stream."
+      },
+      {
+        "term": "Head-of-line blocking",
+        "definition": "Later received content waits behind an earlier missing dependency."
+      },
+      {
+        "term": "Congestion control",
+        "definition": "Adjusting sending behavior to available network capacity."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Reliable transport has a specific boundary",
+        "paragraphs": [
+          "TCP presents a reliable ordered byte stream to an application. The network can lose, duplicate or reorder packets; TCP tracks sequence space and retransmits as needed so the receiver can reconstruct the stream. A successful transport delivery says that bytes reached the receiving stack under the protocol, not that a shopping order was valid or committed in a database.",
+          "QUIC is a secure transport built over UDP with multiple streams. Reliability and ordering are provided by QUIC, not by UDP itself. Streams have independent byte offsets, so missing data in one stream need not block delivery of already received data on another. A stream’s own missing earlier bytes still matter, and connection-level congestion and flow-control limits can couple its streams."
+        ]
+      },
+      {
+        "heading": "Trace a missing TCP segment",
+        "paragraphs": [
+          "In the teaching trace, bytes A occupy offsets 0–99 and bytes B occupy 100–199 in one TCP stream. A is lost; B arrives first. The receiver can retain B, but cannot deliver these later bytes as though the stream started at 100. It waits for the missing prefix so that the application sees the promised ordering.",
+          "When retransmitted A arrives, the receiver can deliver A followed by B. This is head-of-line blocking at the transport stream. If several application requests are multiplexed onto that same ordered byte stream, a missing segment can delay bytes belonging to otherwise unrelated requests. Actual loss detection and timing involve additional protocol state that the three-event illustration deliberately leaves out."
+        ]
+      },
+      {
+        "heading": "Separate QUIC streams change the dependency",
+        "paragraphs": [
+          "Now place A at offset 0 on conceptual QUIC stream 1 and B at offset 0 on conceptual stream 2. If A is lost while B arrives, stream 2 can deliver its own contiguous B without waiting for stream 1’s A. The labels here are names, not the wire-encoded numeric stream identifiers defined by QUIC. The important change is the separate ordering domain.",
+          "As a counterexample, put A at offset 0 and B at offset 100 on the same QUIC stream. B must then wait for the missing A, just as an ordered stream requires. QUIC removes this particular cross-stream ordering dependency; it does not remove all latency, congestion, application dependencies or head-of-line effects introduced at other layers such as header compression or a shared service queue."
+        ]
+      },
+      {
+        "heading": "Security and application semantics remain separate",
+        "paragraphs": [
+          "QUIC integrates TLS-based key negotiation and packet protection. TCP commonly carries TLS above its stream. Encryption protects channel confidentiality and integrity under the negotiated protocol, while certificate validation binds a server identity within a trust model. Neither transport encryption nor delivery ordering decides whether an AI tool call may access a private order or whether a repeated purchase should be charged twice.",
+          "An early-data mode can introduce replay considerations, so application operations with side effects need a suitable policy. Idempotency keys, authorization and transaction identifiers live above basic transport reliability. A client that times out may not know whether the server committed its operation; reconnecting through a different transport does not resolve that uncertainty by itself."
+        ]
+      },
+      {
+        "heading": "Current deployment claims need endpoint scope",
+        "paragraphs": [
+          "Cloudflare’s HTTP/3 page, updated December 6, 2026 and observed December 10, describes the visitor-to-edge setting and explicitly separates origin support. This is a useful current example for AI web applications: a browser’s transport to an edge does not identify the transport on every later hop to a model service. Inspect the actual path rather than projecting one enabled setting across the entire system.",
+          "The TCP and QUIC RFCs define the durable mechanisms; the provider page describes one deployment surface. Our loss trace sends no real packets and measures no latency. When selecting protocols for streaming answers, test loss, mobile path changes, proxy support and application recovery under stated conditions. A “QUIC enabled” badge is not a complete reliability or performance result."
+        ]
+      }
+    ],
+    "title": "TCP, QUIC and reliable transport",
+    "diagram": {
+      "kind": "grid",
+      "title": "TCP, QUIC and reliable transport",
+      "nodes": [
+        {
+          "label": "TCP: one byte stream",
+          "detail": "A0–99 missing; B100–199 waits"
+        },
+        {
+          "label": "Recovery",
+          "detail": "A arrives; deliver A then B"
+        },
+        {
+          "label": "QUIC: separate streams",
+          "detail": "A on stream 1 missing; B on stream 2 delivered"
+        },
+        {
+          "label": "Boundary",
+          "detail": "Later B on the same stream still waits for A"
+        }
+      ],
+      "caption": "Conceptual stream names, not QUIC numeric wire IDs. A deterministic loss illustration, not packet timing or a production measurement.",
+      "alt": "TCP buffers B while earlier A is missing. Separate QUIC streams permit B on stream 2 to be delivered while A on stream 1 waits; same-stream later B still waits."
+    }
+  },
+  "zh": {
+    "dek": "用一段缺失字节，解释不同QUIC流为什么可以分别继续交付。",
+    "scenario": "AI网页通过一个连接接收多个回答，丢一个包是否会让所有回答都停住？",
+    "walkthrough": [
+      {
+        "title": "缺少A",
+        "text": "TCP偏移0—99缺失，100—199先到。"
+      },
+      {
+        "title": "保持顺序",
+        "text": "先缓冲B，A到后依次交付A、B。"
+      },
+      {
+        "title": "分开流",
+        "text": "QUIC流二可以交付B，流一仍等A。"
+      },
+      {
+        "title": "保留边界",
+        "text": "同流顺序、共享拥塞和业务检查仍然存在。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "UDP本身让QUIC可靠。",
+        "correction": "可靠性由UDP之上的QUIC实现。"
+      },
+      {
+        "claim": "QUIC消除了所有等待。",
+        "correction": "同流顺序、共享资源和应用依赖仍然存在。"
+      }
+    ],
+    "industry": {
+      "title": "逐跳核对",
+      "body": "边缘与源站使用的传输可能不同；移动客户端、代理和服务队列都会影响端到端结果。"
+    },
+    "ai": {
+      "title": "流式输出也需要应用恢复",
+      "body": "字节被加密送达，不能授权AI工具，也不能证明超时操作是否已经提交。"
+    },
+    "takeaways": [
+      "TCP为一条字节流保证顺序。",
+      "QUIC把顺序范围划到各条流。",
+      "传输交付、安全和业务完成是不同主张。"
+    ],
+    "glossary": [
+      {
+        "term": "字节偏移",
+        "definition": "某个字节在有序流中的位置。"
+      },
+      {
+        "term": "队头阻塞",
+        "definition": "后面收到的内容等待前面缺失的依赖。"
+      },
+      {
+        "term": "拥塞控制",
+        "definition": "依据网络容量调整发送行为。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "可靠传输有明确的负责范围",
+        "paragraphs": [
+          "TCP向应用提供可靠、有序的字节流。网络可能丢包、重复或乱序，TCP通过序号跟踪和必要重传，让接收方重建字节顺序。传输成功只说明字节在协议范围内到达接收栈，不能说明购物订单有效、付款完成，或数据库已经提交。这些结果属于更高一层的应用协议。",
+          "QUIC是在UDP之上建立的安全传输协议，支持多条流。可靠性和有序性由QUIC提供，不是UDP天然具备。每条流有自己的字节偏移，因此一条流缺数据时，不必扣住另一条流已经收到的内容。但同一条流内部仍要遵守顺序，连接级拥塞和流量控制也会让不同流相互影响。"
+        ]
+      },
+      {
+        "heading": "跟踪TCP缺少前段字节时发生什么",
+        "paragraphs": [
+          "教学例子里，同一TCP字节流中的A占偏移0—99，B占100—199。A丢失，B先到达。接收方可以把B放进缓冲区，却不能假装流从100开始，直接按完整前缀交给应用；它必须等待前面缺少的内容，才能保持向应用承诺的有序语义。",
+          "重传的A到达后，接收方就可以先交付A，再交付B。这是传输字节流的队头阻塞。若多个应用请求复用同一条有序流，缺少的传输段就可能拖住其他请求的字节。实际的丢失检测和重传时机还有更多协议状态；本课三个事件只突出有序交付关系。"
+        ]
+      },
+      {
+        "heading": "不同QUIC流改变的是依赖关系",
+        "paragraphs": [
+          "现在把A放在概念上的QUIC流一的偏移0，把B放在流二的偏移0。A丢失而B到达时，流二可以交付自己已经连续收到的B，不必等待流一的A。这里“流一、流二”是便于理解的名字，不是QUIC线上编码的数字流标识；关键是顺序分别属于不同的流。",
+          "反过来，若A在同一QUIC流偏移0，B在偏移100，B仍必须等缺少的A。QUIC消除的是这一类跨流顺序依赖，不是消除所有延迟、拥塞和应用依赖。头部压缩、共享服务队列或上层业务关系，也可能在其他层次引入等待，不能只凭协议名称预测用户体验。"
+        ]
+      },
+      {
+        "heading": "安全通道与业务含义仍须分别处理",
+        "paragraphs": [
+          "QUIC结合TLS密钥协商和分组保护；TCP通常在字节流上承载TLS。加密在协商协议和相应假设下保护通道机密性与完整性，证书验证在信任模型中绑定服务端身份。这些机制都不能替AI工具判断是否有权读取私有订单，也不能决定重复购买请求是否应该再次扣款。",
+          "某些早期数据模式还涉及重放风险，因此有副作用的操作需要专门规则。幂等键、授权和事务标识属于传输可靠性之上的层次。客户端超时时，可能并不知道服务端是否已提交；换一种传输协议重新连接，也不会自动消除这种业务结果未知的问题。"
+        ]
+      },
+      {
+        "heading": "当前部署信息要说明端点范围",
+        "paragraphs": [
+          "Cloudflare的HTTP/3页面注明2026年12月6日更新，12月10日核对；它说明的是访问者到边缘的设置，并区分源站支持。对AI网页应用，这提醒我们：浏览器到边缘使用什么传输，并不能直接说明之后每一跳到模型服务也相同。要检查真实路径，不能把一个开关的作用扩大到整个系统。",
+          "TCP、QUIC的RFC定义长期机制，提供方页面描述某个部署范围。本例不发送真实数据包，也不测延迟。选择流式回答的传输方案时，应在明确条件下测试丢包、移动网络切换、代理支持和应用恢复。“已启用QUIC”这样的标记，不能代替完整的可靠性或性能结果。"
+        ]
+      }
+    ],
+    "title": "TCP、QUIC与可靠传输",
+    "diagram": {
+      "kind": "grid",
+      "title": "TCP、QUIC与可靠传输",
+      "nodes": [
+        {
+          "label": "TCP：一条字节流",
+          "detail": "A的0—99缺失；B的100—199等待"
+        },
+        {
+          "label": "恢复顺序",
+          "detail": "A到达，再交付A、B"
+        },
+        {
+          "label": "QUIC：不同流",
+          "detail": "流一A缺失；流二B可交付"
+        },
+        {
+          "label": "适用边界",
+          "detail": "同一流里的B仍要等A"
+        }
+      ],
+      "caption": "流名为概念标签，不是QUIC线上数字标识。确定性的丢失示意，不表示分组耗时或生产测量。",
+      "alt": "TCP在A缺失时缓冲B；QUIC不同流允许流二交付B，流一继续等A；同一流的后续B仍须等待。"
+    }
+  },
+  "sources": [
+    {
+      "id": "tcp-standard",
+      "title": "IETF · RFC9293",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "supports": "TCP reliable ordered byte-stream semantics.",
+      "supports_zh": "TCP可靠有序字节流语义。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "quic-standard",
+      "title": "IETF · RFC9000",
+      "url": "https://www.rfc-editor.org/rfc/rfc9000.html",
+      "supports": "QUIC stream ordering, offsets and shared connection constraints.",
+      "supports_zh": "QUIC流顺序、偏移和连接共享限制。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "cloudflare-http3",
+      "title": "Cloudflare · HTTP/3",
+      "url": "https://developers.cloudflare.com/speed/optimization/protocol/http3/",
+      "supports": "Observed deployment documentation distinguishes visitor-to-edge from origin scope; updated 2026-12-06.",
+      "supports_zh": "所观察部署文档区分访问者到边缘与源站范围，更新于2026-12-06。",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

@@ -1,0 +1,295 @@
+{
+  "id": "129",
+  "unit_id": "T05-L5",
+  "slug": "gpu-scheduling-continuous-batching",
+  "track": "T05",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L5",
+    "T09-L2"
+  ],
+  "prerequisites": [
+    "33",
+    "64"
+  ],
+  "original_title_zh": "AI 任务如何改变系统需求",
+  "original_title_en": "How AI workloads change system requirements",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-129"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "dek": "A two-slot token timeline explains how finished requests make room for new ones.",
+    "scenario": "One answer is short, another is long, and a new request arrives before the first batch finishes.",
+    "walkthrough": [
+      {
+        "title": "Set arrivals",
+        "text": "A and B arrive at 0; C arrives at 1; output lengths 3,1,2."
+      },
+      {
+        "title": "Free a slot",
+        "text": "Step 1 emits A1/B1; B completes."
+      },
+      {
+        "title": "Admit C",
+        "text": "Steps 2–3 emit A2/C1 and A3/C2."
+      },
+      {
+        "title": "Compare",
+        "text": "Continuous makespan 3; fixed-membership makespan 5 abstract steps."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Continuous batching always accelerates every user.",
+        "correction": "Admission, memory and latency tradeoffs depend on workload."
+      },
+      {
+        "claim": "Two slots mean two GPU cores.",
+        "correction": "Slots are an abstract request-capacity limit in this model."
+      }
+    ],
+    "industry": {
+      "title": "Measure the service objective",
+      "body": "Interactive AI services balance first-token delay, token pauses, throughput, fairness and memory rather than choosing a single peak figure."
+    },
+    "ai": {
+      "title": "Current serving controls",
+      "body": "The observed vLLM reference exposes several scheduling and memory controls. This teaching model runs no model or GPU benchmark."
+    },
+    "takeaways": [
+      "Autoregressive requests finish at different iterations.",
+      "Continuous batching can reuse a freed slot before a fixed batch ends.",
+      "State memory, prefill, timing and fairness assumptions before claiming improvement."
+    ],
+    "glossary": [
+      {
+        "term": "Prefill",
+        "definition": "Processing the prompt before subsequent token generation."
+      },
+      {
+        "term": "Decode",
+        "definition": "Extending a request’s output from its existing context."
+      },
+      {
+        "term": "Makespan",
+        "definition": "The time or abstract boundary at which the entire workload finishes."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Autoregressive work has changing membership",
+        "paragraphs": [
+          "An autoregressive language model produces successive tokens, with each decoding step depending on earlier context. Different requests need different output lengths, and new requests arrive while old ones are still running. A GPU scheduler chooses which requests share the next execution step. Batching can reuse model work across requests, but it does not make their contexts or permissions interchangeable.",
+          "Separate prefill, which processes the prompt, from decode, which extends the output. They can stress hardware differently, and each request also needs memory for its state. Continuous batching updates batch membership between iterations instead of waiting for every request in a fixed batch to finish. It is a scheduling mechanism, not a promise that every request becomes faster."
+        ]
+      },
+      {
+        "heading": "Fix the toy workload before comparing",
+        "paragraphs": [
+          "The teaching model has two active slots. Requests A and B arrive at boundary 0 and need three and one decode steps respectively. C arrives at boundary 1 and needs two steps. Every active request emits exactly one token per step. Admission occurs only at step boundaries. We ignore prefill, transfer, memory allocation and variable execution time to isolate batch membership.",
+          "This is not a measured GPU workload. A step is an abstract iteration, not a millisecond, and two slots are a capacity assumption rather than two physical GPU cores. In real serving, a longer prompt may occupy more memory and take more prefill work; a scheduler cannot admit C simply because a request slot is empty if another resource is exhausted."
+        ]
+      },
+      {
+        "heading": "Follow the three continuous steps",
+        "paragraphs": [
+          "Step 1 runs A1 and B1; B finishes at boundary 1. C is now eligible and takes the freed slot. Step 2 runs A2 and C1. Step 3 runs A3 and C2, completing both requests. Completion boundaries are B=1, A=3 and C=3, and the workload makespan is three steps. Six output tokens are produced in total.",
+          "For the fixed-batch comparison, start the same A/B batch but do not admit C until both A and B are done. B still needs only step 1 of computation, while its slot stays unused in steps 2 and 3. C then runs in steps 4 and 5. The makespan is five steps. This comparison does not assume that a finished B response must be withheld from the client."
+        ]
+      },
+      {
+        "heading": "Memory and fairness change the decision",
+        "paragraphs": [
+          "A real scheduler must account for model weights, KV state, temporary buffers and allocation granularity. Reclaiming a finished request’s slot and reclaiming all of its resources are related but different operations. Paging techniques can reduce wasted KV storage, while prefix sharing needs compatible model/configuration and an appropriate authorization boundary. Neither technique removes the underlying memory budget.",
+          "Large prefills can delay short decodes, while optimizing only total tokens per second can worsen an interactive user’s time to first token or later pauses. Admission control, prefill chunking, priorities and limits express tradeoffs among throughput, latency and fairness. Report the workload and tail behavior along with an average so that “better batching” is tied to an actual service goal."
+        ]
+      },
+      {
+        "heading": "Read current serving options with their assumptions",
+        "paragraphs": [
+          "The current vLLM run-batch reference observed on December 10, 2026 exposes scheduler, KV-capacity and streaming-interval choices. The original Orca paper explains iteration-level scheduling, and the PagedAttention paper explains a distinct memory-management contribution. Current software combines multiple mechanisms; their names should not be collapsed into a single unexplained speed claim.",
+          "A business choosing an AI serving stack should compare the same model, request distribution, output policy and hardware budget, then measure accepted work, latency and resource use. Our three-versus-five trace establishes only the stated toy schedule. It does not reproduce a paper’s benchmark, demonstrate model quality or predict a production GPU speedup. Stable scheduling ideas remain useful even as implementations change."
+        ]
+      }
+    ],
+    "title": "GPU scheduling and continuous batching",
+    "diagram": {
+      "kind": "grid",
+      "title": "GPU scheduling and continuous batching",
+      "nodes": [
+        {
+          "label": "Workload",
+          "detail": "A:3 steps; B:1; C:2, arriving at 1"
+        },
+        {
+          "label": "Step 1",
+          "detail": "A1+B1; B finishes"
+        },
+        {
+          "label": "Steps 2 and 3",
+          "detail": "A2+C1; then A3+C2"
+        },
+        {
+          "label": "Comparison",
+          "detail": "Continuous:3 steps; fixed batch:5"
+        }
+      ],
+      "caption": "Synthetic decode-only schedule, not GPU timing. Two slots; one token per active request per step; prefill and memory costs omitted.",
+      "alt": "Two slots run A/B in step 1, then A/C in steps 2 and 3. A fixed batch leaves a slot empty until A finishes; C runs in steps 4 and 5."
+    }
+  },
+  "zh": {
+    "dek": "用两个处理位置的Token时间线，解释完成的请求怎样给新请求让位。",
+    "scenario": "一个回答很短，另一个很长，第一批还没结束，新请求已经到了。",
+    "walkthrough": [
+      {
+        "title": "设定到达",
+        "text": "A、B在0到达，C在1到达；输出分别需3、1、2步。"
+      },
+      {
+        "title": "释放位置",
+        "text": "第1步输出A1、B1，B完成。"
+      },
+      {
+        "title": "加入C",
+        "text": "第2、3步分别输出A2/C1和A3/C2。"
+      },
+      {
+        "title": "比较",
+        "text": "连续处理全部完成需3步；固定成员对照需5步。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "连续批处理一定让每个人都更快。",
+        "correction": "准入、内存和延迟取舍取决于实际负载。"
+      },
+      {
+        "claim": "两个处理位置就是两个GPU核心。",
+        "correction": "这里的位置只是请求容量的抽象限制。"
+      }
+    ],
+    "industry": {
+      "title": "衡量真正的服务目标",
+      "body": "交互AI服务需要兼顾首Token延迟、输出停顿、吞吐、公平性与内存，不能只挑一个峰值数字。"
+    },
+    "ai": {
+      "title": "当前推理系统的调度选项",
+      "body": "所核对的vLLM参考文档包含多种调度和内存选项；本例不运行模型或GPU基准。"
+    },
+    "takeaways": [
+      "自回归请求在不同迭代完成。",
+      "连续批处理可以提前复用释放的位置。",
+      "说明内存、预填充、耗时与公平性条件，再谈改进。"
+    ],
+    "glossary": [
+      {
+        "term": "预填充",
+        "definition": "继续生成前，处理提示词的阶段。"
+      },
+      {
+        "term": "解码",
+        "definition": "依据已有上下文，继续扩展输出的阶段。"
+      },
+      {
+        "term": "全部完成时间",
+        "definition": "整个负载全部结束的时间或抽象边界。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "自回归任务的成员会不断变化",
+        "paragraphs": [
+          "自回归语言模型逐个生成后续Token，每次解码都依赖已有上下文。不同请求需要的输出长度不同，旧请求尚未完成，新请求又会到来。GPU调度器要决定下一步让哪些请求一起运行。批处理可以让多个请求共享某些模型计算，但不代表它们的上下文、身份和访问权限可以混在一起。",
+          "应区分处理提示词的预填充，与继续输出的解码；两者给硬件带来的压力可能不同，每个请求还需要保存自己的状态。连续批处理会在迭代之间调整成员，不必等固定批次里的所有请求全部结束。它说明的是调度方法，不能直接承诺每一个请求都会更快。"
+        ]
+      },
+      {
+        "heading": "先固定比较的教学负载",
+        "paragraphs": [
+          "教学模型有两个可同时处理请求的位置。A、B在边界0到达，分别需要3步和1步解码；C在边界1到达，需要2步。每个正在运行的请求每步恰好输出一个Token，只有在步与步的边界才能加入新请求。为突出成员变化，本模型暂不计算预填充、数据传输、内存分配和每步耗时差异。",
+          "这不是GPU实测负载。“一步”是抽象迭代，不是1毫秒；两个位置也不是两颗GPU计算核心。真实服务中，长提示词可能占用更多内存，还要做更多预填充工作；即使位置空了，若其他资源已经耗尽，调度器也不能直接加入C。"
+        ]
+      },
+      {
+        "heading": "完整跟踪连续处理的三步",
+        "paragraphs": [
+          "第1步同时运行A1和B1，B在边界1完成。此时C已到达，可以占用释放的位置；第2步运行A2和C1，第3步运行A3和C2，两者完成。因此B在1完成，A、C都在3完成，全部任务共需3步，总共生成6个输出Token。这里每一个编号都表示相应请求的第几个解码Token。",
+          "对照方案也先运行A、B，但固定这一批的成员，直到两者都完成才让C加入。B只在第1步计算，之后第2、3步的位置闲着；C只能在第4、5步运行，所以全部完成要5步。这个对照只限制新请求何时加入，并没有规定必须扣住B的完成结果不发给用户。"
+        ]
+      },
+      {
+        "heading": "内存与公平性会改变选择",
+        "paragraphs": [
+          "真实调度器还要考虑模型权重、KV状态、临时缓冲区和内存分配粒度。请求完成后释放处理位置，与释放它占用的全部资源，并不是完全相同的一件事。分页技术可以减少KV存储浪费；共享前缀还要求兼容的模型、配置和合适的授权边界。两种办法都没有取消显存总量限制。",
+          "很大的预填充可能拖慢短请求的解码；只优化每秒输出Token总数，也可能让交互用户更晚看到第一个Token，或在后续输出中遇到长停顿。准入、预填充分块、优先级和限额体现吞吐、延迟与公平性的取舍。报告应同时写清负载和尾部表现，才能判断批处理是否改善了真正的服务目标。"
+        ]
+      },
+      {
+        "heading": "带着条件阅读当前推理系统",
+        "paragraphs": [
+          "2026年12月10日核对的vLLM run-batch参考文档提供调度器、KV容量和流式输出间隔等选项。早期Orca论文解释迭代级调度，PagedAttention论文则提出另一项内存管理机制。当前软件经常把多种办法组合起来，不能把这些名字混成一个没有条件的加速数字。",
+          "选择AI推理系统时，应固定模型、请求分布、输出规则和硬件预算，再衡量有效任务、延迟与资源占用。本课的3步与5步，只证明明确假设下的教学调度结果，没有复现论文基准、判断模型质量或预测生产GPU加速比。软件会变，理解调度条件的方法仍然通用。"
+        ]
+      }
+    ],
+    "title": "GPU任务调度与连续批处理",
+    "diagram": {
+      "kind": "grid",
+      "title": "GPU任务调度与连续批处理",
+      "nodes": [
+        {
+          "label": "固定负载",
+          "detail": "A需3步；B需1步；C在1到达、需2步"
+        },
+        {
+          "label": "第1步",
+          "detail": "A1+B1；B完成"
+        },
+        {
+          "label": "第2、3步",
+          "detail": "A2+C1；A3+C2"
+        },
+        {
+          "label": "对照结果",
+          "detail": "连续3步；固定批次5步"
+        }
+      ],
+      "caption": "合成的纯解码调度，不是GPU耗时；两个位置，每个活动请求每步一个Token，忽略预填充与内存开销。",
+      "alt": "连续批处理第1步运行A、B，第2、3步运行A、C。固定成员对照等A结束后才加入C，让C在第4、5步运行。"
+    }
+  },
+  "sources": [
+    {
+      "id": "orca-iterations",
+      "title": "USENIX · Orca",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "supports": "Iteration-level scheduling motivation, not a reproduced throughput claim.",
+      "supports_zh": "迭代级调度的动机，不采用未复现的吞吐数字。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "paged-attention",
+      "title": "Kwon et al. · PagedAttention",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "supports": "Separate KV memory-management contribution and its workload-dependent scope.",
+      "supports_zh": "KV内存管理贡献及其负载条件。",
+      "checked": "2026-12-10",
+      "published_at": "2023-09-12"
+    },
+    {
+      "id": "vllm-current-scheduler",
+      "title": "vLLM · run-batch reference",
+      "url": "https://docs.vllm.ai/en/latest/cli/run-batch/",
+      "supports": "Observed current scheduler, memory and output controls; no installed-version or benchmark claim.",
+      "supports_zh": "当前调度、内存与输出选项的文档观察，不宣称已安装版本或基准结果。",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

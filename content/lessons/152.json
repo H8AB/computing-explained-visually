@@ -1,0 +1,336 @@
+{
+  "id": "152",
+  "unit_id": "T12-L1",
+  "slug": "open-source-licenses-operating-costs",
+  "track": "T12",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L1",
+    "T09-L5"
+  ],
+  "prerequisites": [
+    "48",
+    "67"
+  ],
+  "original_title_zh": "技术产业怎样创造和获取价值",
+  "original_title_en": "How computing creates and captures value",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-152"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Open-source licenses, model openness and operating costs",
+    "dek": "Read each component’s terms before comparing a fictional operating budget.",
+    "scenario": "A team selecting an AI knowledge assistant must distinguish downloadable weights, permission and operating work.",
+    "sections": [
+      {
+        "heading": "Code, weights and data can have different terms",
+        "paragraphs": [
+          "A downloadable AI project may contain source code, model parameters, tokenizer files, datasets and other assets from different owners. A license on the code does not automatically relicense every other component. Inventory the exact artifact and version, locate its own terms, and record required notices or restrictions before describing the package as open source or commercially usable. Download access alone is not a permission analysis.",
+          "The MIT license grants broad rights for the covered software while requiring preservation of its notices. Apache 2.0 includes its own copyright, notice and patent-license provisions and conditions. These are specific texts, not interchangeable labels meaning no obligations. Training-data privacy, third-party content rights and service contracts can remain separate questions even when the code or weights carry a permissive license."
+        ]
+      },
+      {
+        "heading": "Trace two fictional packages through a use decision",
+        "paragraphs": [
+          "Teaching package A contains MIT-licensed code and separately CC BY-NC 4.0 licensed weights. The noncommercial license alone does not grant commercial permission for covered material; the MIT code label does not remove that condition. For a proposed commercial assistant, mark this permission as unresolved by the available noncommercial grant, rather than presenting the entire package as unrestricted. No actual vendor package is being accused or assessed here.",
+          "Package B has MIT code and Apache 2.0 weights under the stated fictional fixture. That identifies relevant code/weight terms but does not settle every dataset, privacy, attribution or deployment obligation. Record those components separately and inspect the actual license scope. Applicable exceptions, public-domain material or a separate agreement can change a real situation; this example teaches artifact tracing and does not decide a reader’s legal case."
+        ]
+      },
+      {
+        "heading": "Open weights and an open-source AI system are different descriptions",
+        "paragraphs": [
+          "OSI’s Open Source AI Definition 1.0 describes freedoms to use, study, modify and share, together with a preferred form for modification. Its machine-learning requirements cover data information, code and parameters; they do not reduce openness to a weight-download link. State that this is the OSI definition being applied, rather than claiming every organization uses one identical openness taxonomy.",
+          "The definition calls for sufficient training-data information, including information about unshareable data, rather than simply demanding unrestricted redistribution of every original training item. Check which required artifacts and information are actually available. A model can be useful and downloadable without that observation establishing compliance with the complete definition. Operational control, inspectability and license permissions should each have an explicit evidence basis."
+        ]
+      },
+      {
+        "heading": "No-charge licensing does not make operation cost-free",
+        "paragraphs": [
+          "For a purely hypothetical 1000-task-per-day workflow, self-hosting costs 1 US dollar per day in amortized setup, 12 in compute, 3 in storage and 2 in review: 18 total. A managed option costs 10 for the service and 2 for review: 12 total. These are invented US-dollar daily amounts, not regional vendor prices or measured quality-adjusted offers. The arithmetic compares a declared scenario, not an unconditional buy recommendation.",
+          "Both options are assumed to meet the same permission, privacy and task-quality requirements for this calculation. Real comparisons must include appropriate labor, maintenance, reliability, data transfer, migration and other relevant costs, with a stated time horizon. Higher utilization may spread fixed costs; an idle self-hosted system still needs support. License permission is an eligibility condition, while cost and operational performance are further decisions."
+        ]
+      },
+      {
+        "heading": "Current model releases make the distinctions practical",
+        "paragraphs": [
+          "Black Forest Labs’ October 15, 2026 FLUX 3 Image Klein release calls the model open weights and identifies a separate FLUX Kommunity License. That is current evidence that weight availability and named terms must be read together; the announcement alone is not a complete commercial-use determination or an OSI-compliance assessment. No provider price, ranking or licensing conclusion is inferred beyond the published description.",
+          "For an AI knowledge assistant, keep a component inventory, exact license texts, source versions and operating assumptions alongside the deployment record. Model upgrades can change terms, artifacts or resource requirements, so a familiar model-family name is insufficient evidence. The companion example calculates the fictional daily totals and records component distinctions. It runs no model and supplies no automated legal-clearance decision."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Open-source licenses, model openness and operating costs",
+      "nodes": [
+        {
+          "label": "Package A",
+          "detail": "fictional MIT code + CC BY-NC 4.0 weights; NC alone does not grant commercial use"
+        },
+        {
+          "label": "Package B",
+          "detail": "fictional MIT code + Apache 2.0 weights; data/privacy reviewed separately"
+        },
+        {
+          "label": "Openness",
+          "detail": "OSI 1.0 covers data information, code and parameters"
+        },
+        {
+          "label": "Daily cost",
+          "detail": "hypothetical US$: self-host 1+12+3+2=18; managed 10+2=12"
+        }
+      ],
+      "caption": "Read each component’s terms before comparing a fictional operating budget.",
+      "alt": "Fictional package A has MIT code and CC BY-NC 4.0 weights; the code license does not erase separate noncommercial terms. Package B has MIT code and Apache 2.0 weights, with data rights still separate. OSI 1.0 evaluates data information, code and parameters. A hypothetical daily budget totals 18 US dollars for self-hosting and 12 for a managed option, with all assumptions explicit."
+    },
+    "walkthrough": [
+      {
+        "title": "Inventory components",
+        "text": "Find separate code, weight, data and dependency terms for exact versions."
+      },
+      {
+        "title": "Check the intended use",
+        "text": "The MIT code label does not erase package A’s separate noncommercial weight terms."
+      },
+      {
+        "title": "Name the openness definition",
+        "text": "A weight link alone does not establish compliance with OSI 1.0."
+      },
+      {
+        "title": "Count operating work",
+        "text": "The fictional daily totals 18 and 12 include declared setup/compute/storage/review or service/review."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "MIT code means every included model component has MIT terms.",
+        "correction": "Weights, data and assets can have separate owners and terms."
+      },
+      {
+        "claim": "Downloadable weights prove an open-source AI system costs nothing to run.",
+        "correction": "Openness criteria, use permissions and operating cost are different decisions."
+      }
+    ],
+    "industry": {
+      "title": "Eligibility comes before cost comparison",
+      "body": "A cheaper daily budget cannot remove missing rights, privacy constraints or quality requirements."
+    },
+    "ai": {
+      "title": "Current releases name different openness and license scopes",
+      "body": "FLUX 3 Image Klein’s release uses open-weights wording and names a separate license; inspect actual terms rather than infer them from a label."
+    },
+    "takeaways": [
+      "Code, weights and data can have different terms",
+      "Open weights and an open-source AI system are different descriptions",
+      "Current model releases make the distinctions practical"
+    ],
+    "glossary": [
+      {
+        "term": "Component license",
+        "definition": "Terms covering a specified artifact, not automatically every item in the package."
+      },
+      {
+        "term": "Open weights",
+        "definition": "Availability of learned parameters under stated terms, without itself proving full-system openness."
+      },
+      {
+        "term": "Data information",
+        "definition": "Training-data documentation specified by the named openness definition."
+      },
+      {
+        "term": "Operating cost",
+        "definition": "Resources and work needed to keep an eligible system functioning over a stated period."
+      }
+    ]
+  },
+  "zh": {
+    "title": "开源许可、模型开放程度与运营成本",
+    "dek": "先查看每个组件的条款，再比较虚构运行预算。",
+    "scenario": "团队选择知识助手时，需要区分权重可下载、使用权限与运行工作。",
+    "sections": [
+      {
+        "heading": "代码、权重与数据，可能采用不同条款",
+        "paragraphs": [
+          "可下载的AI项目可能包含源代码、模型参数、分词文件、数据集和其他资产，来自不同权利方。代码采用一种许可，并不会自动把所有组件重新许可。应先按具体文件与版本建立清单，找到各自条款，记录通知或限制，再说明整个包开放到什么程度、拟议使用是否得到许可。能下载，不等于已经完成权限判断。",
+          "MIT许可对所覆盖软件授予广泛使用权，同时要求保留相应通知。Apache 2.0另有版权、通知、专利许可与条件，不能把这些名字都理解为“没有义务”。即使代码或权重采用宽松许可，训练数据隐私、第三方内容权利与服务合同，也可能仍是另一个问题，不能靠项目首页一句开源全部解决。"
+        ]
+      },
+      {
+        "heading": "用两个虚构软件包跟踪使用决定",
+        "paragraphs": [
+          "教学软件包A的代码采用MIT许可，权重另采用CC BY-NC 4.0。对许可覆盖的材料，非商业许可本身没有授予商业使用权限，代码上的MIT标签不会取消这项条件。面对拟议商业助手，应记录“现有非商业授予尚未解决该权限”，不能把整个包说成不受限制。这里并未评估或指控任何真实厂商软件包。",
+          "虚构软件包B采用MIT代码、Apache 2.0权重。这能明确相应代码与权重条款，却没有自动解决所有数据、隐私、署名或部署义务。还要分别记录组件与实际许可范围。适用例外、公有领域材料或单独协议，可能改变真实情况；本例教的是资产追踪，不为读者的具体法律情形作结论。"
+        ]
+      },
+      {
+        "heading": "开放权重，与开源AI系统，是不同描述",
+        "paragraphs": [
+          "OSI《开源AI定义1.0》说明使用、研究、修改、分享的自由，以及适于修改的形式。机器学习部分涉及数据信息、代码和参数，不把开放程度缩成一个权重下载链接。这里应明确采用的是OSI定义，不能声称所有组织都使用同一种开放分类，更不能把定义直接当成某地法律。",
+          "该定义要求足够详细的训练数据信息，也包含不可分享数据的信息，并不是简单要求所有原始训练项都能不受限制再分发。需要核对哪些材料和信息实际可得。模型有用、可以下载，不等于已经证明符合整套定义；操作控制、可检查程度和许可范围，也都需要各自可追溯的依据。"
+        ]
+      },
+      {
+        "heading": "许可不收费，不代表运行没有成本",
+        "paragraphs": [
+          "纯教学场景每天处理1000项任务。自建按日摊销准备成本1美元、计算12美元、存储3美元、审阅2美元，合计18美元；托管方案服务10美元、审阅2美元，合计12美元。全部是虚构的每日美元金额，不是任何地区的厂商现价，也不是按实测质量调整的报价，不能据此直接推荐购买。",
+          "计算假设两种方案满足相同权限、隐私与任务质量要求。真实比较还应按时间范围纳入人员、维护、可靠性、数据传输、迁移等相关成本。使用量增大可能分摊固定成本，闲置自建系统也仍需维护。许可权限决定是否有资格采用，成本和运行效果是后续不同问题，不能把免费标签当作整体经济结论。"
+        ]
+      },
+      {
+        "heading": "当代模型发布，让这些区别更实际",
+        "paragraphs": [
+          "Black Forest Labs在2026年10月15日发布FLUX 3 Image Klein，称其开放权重，并注明独立的FLUX Kommunity License。这说明权重可得与具体条款需要一起看；发布文章本身不是完整商业许可结论，也不是符合OSI定义的认证。这里只采用发布描述，不引入厂商价格、排名或额外许可推断。",
+          "知识助手部署记录应保留组件清单、准确许可文本、来源版本与运行假设。模型升级可能改变条款、产物或资源需求，熟悉的模型家族名字并不足以证明新版本相同。配套例子计算虚构每日总额并记录组件差别，不运行模型，也不提供自动法律放行判断；真正选择应依据实际材料与使用场景。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "开源许可、模型开放程度与运营成本",
+      "nodes": [
+        {
+          "label": "软件包A",
+          "detail": "虚构MIT代码＋CC BY-NC 4.0权重；NC本身不授予商业使用"
+        },
+        {
+          "label": "软件包B",
+          "detail": "虚构MIT代码＋Apache 2.0权重；数据与隐私另查"
+        },
+        {
+          "label": "开放程度",
+          "detail": "OSI 1.0涉及数据信息、代码与参数"
+        },
+        {
+          "label": "每日成本",
+          "detail": "假设美元：自建1+12+3+2=18；托管10+2=12"
+        }
+      ],
+      "caption": "先查看每个组件的条款，再比较虚构运行预算。",
+      "alt": "虚构软件包A采用MIT代码、CC BY-NC 4.0权重，代码许可不取消独立非商业条款；B采用MIT代码、Apache 2.0权重，数据权利仍另查。OSI 1.0涉及数据信息、代码与参数。假设每日预算，自建合计18美元、托管12美元，计算条件明确标出。"
+    },
+    "walkthrough": [
+      {
+        "title": "列出组件",
+        "text": "为准确版本分别查代码、权重、数据与依赖条款。"
+      },
+      {
+        "title": "核对拟议使用",
+        "text": "MIT代码标签不会取消软件包A权重的独立非商业条款。"
+      },
+      {
+        "title": "说明开放定义",
+        "text": "权重链接本身不能证明符合OSI 1.0。"
+      },
+      {
+        "title": "计算运行工作",
+        "text": "虚构每日总额18与12分别包括明确的自建或服务及审阅成本。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "代码是MIT，所有模型组件就都是MIT。",
+        "correction": "权重、数据与资产可能有不同权利方和条款。"
+      },
+      {
+        "claim": "权重可下载，就证明系统开源而且运行免费。",
+        "correction": "开放标准、使用许可与运行成本是不同判断。"
+      }
+    ],
+    "industry": {
+      "title": "先确定采用条件，再比较成本",
+      "body": "较低日预算不会消除权限、隐私或质量要求。"
+    },
+    "ai": {
+      "title": "当代发布需要说明开放与许可范围",
+      "body": "FLUX 3 Image Klein发布采用开放权重表述并注明独立许可，具体条款应查看，不能由标签猜测。"
+    },
+    "takeaways": [
+      "代码、权重与数据，可能采用不同条款",
+      "开放权重，与开源AI系统，是不同描述",
+      "当代模型发布，让这些区别更实际"
+    ],
+    "glossary": [
+      {
+        "term": "组件许可",
+        "definition": "覆盖指定资产的条款，不自动覆盖包内所有项目。"
+      },
+      {
+        "term": "开放权重",
+        "definition": "在明确条款下可取得参数，不因此证明完整系统开源。"
+      },
+      {
+        "term": "数据信息",
+        "definition": "所采用开放定义要求的训练数据说明。"
+      },
+      {
+        "term": "运行成本",
+        "definition": "在明确期间让具备使用条件的系统持续运行所需资源与工作。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OSI — Open Source AI Definition 1.0",
+      "url": "https://opensource.org/ai/open-source-ai-definition",
+      "supports": "Specific openness freedoms and data-information/code/parameter requirements; not all raw data must be redistributed.",
+      "supports_zh": "特定开放自由及数据信息、代码、参数要求，不是所有原始数据都须再分发。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "1.0"
+    },
+    {
+      "id": "s2",
+      "title": "OSI — MIT license",
+      "url": "https://opensource.org/license/mit",
+      "supports": "Covered software rights and notice conditions, not automatic terms for separate weights.",
+      "supports_zh": "覆盖软件的权利与通知条件，不自动许可独立权重。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Apache Software Foundation — Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "supports": "Copyright, notice and patent-license provisions have a defined scope and conditions.",
+      "supports_zh": "版权、通知与专利许可有明确范围与条件。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Apache License 2.0, January 2004"
+    },
+    {
+      "id": "s4",
+      "title": "Creative Commons — CC BY-NC 4.0 legal code",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+      "supports": "Noncommercial grant and applicable limits/exceptions; no individualized legal determination.",
+      "supports_zh": "非商业授予及适用限制、例外，不作具体法律结论。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "CC BY-NC 4.0 International"
+    },
+    {
+      "id": "s5",
+      "title": "Black Forest Labs — FLUX 3 Image Klein release",
+      "url": "https://bfl.ai/blog/flux-3-image-klein",
+      "supports": "2026-10-15 open-weights wording and named Kommunity license; full legal scope not inferred from announcement.",
+      "supports_zh": "2026年10月15日开放权重表述与Kommunity许可名称，不从发布文章推断完整法律范围。",
+      "checked": "2026-12-11",
+      "published": "2026-10-15",
+      "observed_at": "2026-12-11",
+      "publication_date_status": "dated provider release"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

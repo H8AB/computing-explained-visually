@@ -1,0 +1,254 @@
+{
+  "review_id": "season-11-2026-12-11",
+  "started_at": "2026-12-10",
+  "finalized_at": "2026-12-11",
+  "lessons": [
+    {
+      "lesson_id": "129",
+      "title_en": "GPU scheduling and continuous batching",
+      "title_zh": "GPU任务调度与连续批处理",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Two slots;A(0,3steps),B(0,1),C(1,2).Continuous ends3;fixed-membership ends5;six outputtokens.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "orca-iterations",
+          "title": "USENIX · Orca",
+          "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+          "supports": "Iteration-level scheduling motivation, not a reproduced throughput claim.",
+          "supports_zh": "迭代级调度的动机，不采用未复现的吞吐数字。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "paged-attention",
+          "title": "Kwon et al. · PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "supports": "Separate KV memory-management contribution and its workload-dependent scope.",
+          "supports_zh": "KV内存管理贡献及其负载条件。",
+          "checked": "2026-12-10",
+          "published_at": "2023-09-12"
+        },
+        {
+          "id": "vllm-current-scheduler",
+          "title": "vLLM · run-batch reference",
+          "url": "https://docs.vllm.ai/en/latest/cli/run-batch/",
+          "supports": "Observed current scheduler, memory and output controls; no installed-version or benchmark claim.",
+          "supports_zh": "当前调度、内存与输出选项的文档观察，不宣称已安装版本或基准结果。",
+          "checked": "2026-12-10"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/129.png",
+          "sha256": "c4306b53c0bf96a870cb9354ad359b9e7a93b260d684f14bb2ffc9825978f9d2",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "All8 table cells and idle fixed-batch cells inspected;continuous steps A1/B1,A2/C1,A3/C2 and fixed C1/C2 at4/5 correct.3-versus5 makespan and6tokens preserved. Removed misleading KV(outputtoken)labels and corrected unclear Chinese prefill text. Model units,omissions and full margins explicit. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/129.png",
+          "sha256": "4d2ffbde79edba0e8bfb2b6f66878d2c6f251bb76874e6b7616ceada912c1550",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "All8 table cells and idle fixed-batch cells inspected;continuous steps A1/B1,A2/C1,A3/C2 and fixed C1/C2 at4/5 correct.3-versus5 makespan and6tokens preserved. Removed misleading KV(outputtoken)labels and corrected unclear Chinese prefill text. Model units,omissions and full margins explicit. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/129-zh-correction.txt",
+            "visual-assets/prompts/129-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Synthetic decode iterations,not milliseconds or GPU measurements;prefill,memory,transfers and variable step duration omitted. No model or installed-vLLM benchmark.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "130",
+      "title_en": "TCP, QUIC and reliable transport",
+      "title_zh": "TCP、QUIC与可靠传输",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "TCP missingA buffersB untilA arrives;QUIC separate streamB can deliver;laterB on same stream must wait.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "tcp-standard",
+          "title": "IETF · RFC9293",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+          "supports": "TCP reliable ordered byte-stream semantics.",
+          "supports_zh": "TCP可靠有序字节流语义。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "quic-standard",
+          "title": "IETF · RFC9000",
+          "url": "https://www.rfc-editor.org/rfc/rfc9000.html",
+          "supports": "QUIC stream ordering, offsets and shared connection constraints.",
+          "supports_zh": "QUIC流顺序、偏移和连接共享限制。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "cloudflare-http3",
+          "title": "Cloudflare · HTTP/3",
+          "url": "https://developers.cloudflare.com/speed/optimization/protocol/http3/",
+          "supports": "Observed deployment documentation distinguishes visitor-to-edge from origin scope; updated 2026-12-06.",
+          "supports_zh": "所观察部署文档区分访问者到边缘与源站范围，更新于2026-12-06。",
+          "checked": "2026-12-10"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/130.png",
+          "sha256": "7e82bc7b59930ef077946f68403d812d5e21531f48aea7240bc3e1d417a62f7b",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "TCP byte offsets0–99/100–199 and buffer-before-prefix arrival correct;separate QUIC streams deliverB whileAwaiting,same-stream counterexample retainsorder. Removed absolute no-failure claim and endpointA/B collisions. Current edge/origin scope,security-versus-commit boundary and full footer inspected. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/130.png",
+          "sha256": "44644aaeda329ea55733346c9d3ae0ef173cde1e100dc46bee23a205c459a296",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "TCP byte offsets0–99/100–199 and buffer-before-prefix arrival correct;separate QUIC streams deliverB whileAwaiting,same-stream counterexample retainsorder. Removed absolute no-failure claim and endpointA/B collisions. Current edge/origin scope,security-versus-commit boundary and full footer inspected. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/130-zh-correction.txt",
+            "visual-assets/prompts/130-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Conceptual stream names,not numeric wire IDs. No real packets,network timing,QUIC implementation or latency comparison.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "131",
+      "title_en": "Network retries: backoff, deadlines and retry budgets",
+      "title_zh": "网络重试：退避、截止时间与重试预算",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Attempt1(0,100),wait40,attempt2(140,240);nextwait80wouldstart320>300,stopat240;oneextra retryspent.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "aws-retries",
+          "title": "AWS · Timeouts, retries, and backoff with jitter",
+          "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+          "supports": "Timeouts, retries, side effects and jitter in distributed services.",
+          "supports_zh": "超时、重试、副作用与抖动的工程考虑。",
+          "checked": "2026-12-10",
+          "published_at": "2019-12-05"
+        },
+        {
+          "id": "sre-overload",
+          "title": "Google SRE · Handling Overload",
+          "url": "https://sre.google/sre-book/handling-overload/",
+          "supports": "Retry budgets and overload amplification.",
+          "supports_zh": "重试预算与负载放大的背景。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "current-api-errors",
+          "title": "OpenAI · Rate-limit troubleshooting",
+          "url": "https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors",
+          "supports": "Observed current distinctions among temporary throttling, balance and spending limits, SDK retries and failed-request usage.",
+          "supports_zh": "当前文档区分临时限流与余额、支出限制，并说明SDK重试及失败请求计量。",
+          "checked": "2026-12-10"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/131.png",
+          "sha256": "21d3529c1d459a0afc2f3da06611fa9dbed0bfd3542192250401408f50fabbee",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Synthetic0–100/140–240ms attempts,40/80chosenwaits,300deadline and planned320rejected correct. Extra budget2allowed/1spent/1remaining distinguished from totalattemptcap3. Corrected jitter cap versus chosenwait and removed erroneous402example. Both footers fully visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/131-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/131.png",
+          "sha256": "05c28c3f6bb8ca2b002bd6b590b22ffa5e5e89e434e35d2407995fbc812c68c5",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Synthetic0–100/140–240ms attempts,40/80chosenwaits,300deadline and planned320rejected correct. Extra budget2allowed/1spent/1remaining distinguished from totalattemptcap3. Corrected jitter cap versus chosenwait and removed erroneous402example. Both footers fully visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/131-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Synthetic clock and selected jitter values;no random-production sample,network call or AI API. Timeouts do not establish side-effect absence.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "132",
+      "title_en": "Streaming AI responses, cancellation and backpressure",
+      "title_zh": "AI流式响应、取消与背压",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Capacity2 blocksC untilAconsumed;g7visibleAB at20ms,cancel25,lateC at30ignored.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "streams-standard",
+          "title": "WHATWG · Streams Standard",
+          "url": "https://streams.spec.whatwg.org/",
+          "supports": "Streaming queues and backpressure; living-standard update date October25,2026, observed December10.",
+          "supports_zh": "流式队列与背压机制；现行标准更新于2026-10-25，12月10日核对。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "browser-abort",
+          "title": "MDN · AbortController.abort",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort",
+          "supports": "Browser abort behavior differs from application terminal state and remote completion.",
+          "supports_zh": "浏览器中止行为不等于应用终止状态或远端完成。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "claude-stream-events",
+          "title": "Claude Platform · Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "supports": "Observed incremental event protocol, including text, tool use and errors.",
+          "supports_zh": "当前增量事件协议的文档观察，包含文字、工具使用与错误。",
+          "checked": "2026-12-10"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/132.png",
+          "sha256": "3da0338f8cf3047f9566008441ce5040f270ddde892103a9bbce0378d50dd53b",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Two independent traces clearly separated:capacity2queue[A]→[A,B]→waitC→[B]→[B,C];g7A10/B20/cancel25/lateC30ignored,draftABremainscancelled. Backpressure direction,byte-versus-chunk limit,event parsing and tool-argument authority boundaries checked in both languages;full margins intact. Final Chinese section heading corrected to 流式响应：解析完整事件; parsing is not a factual-trust claim. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": []
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/132.png",
+          "sha256": "f941a0b8e63e0db74464ecec83fd4b9f6ea17e154829f08fd6f478256d9c9221",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Two independent traces clearly separated:capacity2queue[A]→[A,B]→waitC→[B]→[B,C];g7A10/B20/cancel25/lateC30ignored,draftABremainscancelled. Backpressure direction,byte-versus-chunk limit,event parsing and tool-argument authority boundaries checked in both languages;full margins intact. Final Chinese section heading corrected to 流式响应：解析完整事件; parsing is not a factual-trust claim. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/132-zh-correction.txt",
+            "visual-assets/prompts/132-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Two deterministic models,no AI call,real streaming fetch or remote cancellation measurement. Abort is best-effort;network close is not validated completion.",
+      "independent_human_validation": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Use case: scientific-educational. Create a finished 1024×1536 portrait computer-science teaching infographic, primarily meaningful diagrams integrated with crisp readable type, not a text article. Established project style: warm ivory paper, deep navy headings, orange highlights, teal secondary traces, clean editorial illustrations and spacious gutters. Accurate original drawings, arrows only for actual relationships. Every text below must be legible, with natural line wrapping and at least40px outer margins. Separate panels show the complete fixed example and causal mechanism. No brand logos, no exercise, no decorative filler. Modern AI connection must be inside the diagram story, not a detached news card. Use only requested language except identifiers, formulas and conventional computing terms. All titles explicitly identify topic. Keep entire footer safely inside image.
+主标题：广度优先搜索与Dijkstra最短路径
+副标题：边数最少，与总成本最低，是两个不同问题。
+上方主图：五个点S、A、B、C、T，恰好五条有向边：S→A权重1，S→B权重4，A→C权重1，C→T权重1，B→T权重1。不加其他边。布局S在左，A在中上，C在右上，T最右，B在中下。箭头清楚，画面距离不代表成本。
+中部两条路线并列对比：
+BFS：先进先出，首次发现。S→B→T，两条边，成本4+1=5。队列依次为[S]→[A,B]→[B,C]→[C,T]→[T]→[]。相邻点先A后B。
+Dijkstra：每次取暂定成本最小的点；要求非负权重。确定次序S:0→A:1→C:2→T:3。最优路径S→A→C→T，成本1+1+1=3。松弛u→v：d[v]←min(d[v],d[u]+w)。
+下部机制与边界：目标作为有效最小项取出时才能停止，不能第一次看到目标就停。堆中保留重复记录时，跳过旧距离。负权边会破坏确定后不变的保证。
+AI图检索的连贯流程：资料→关系图→核对证据的答案。最短路径不能证明答案真实，也不能赋予访问权限。GraphRAG组织关系和摘要，边未必是路程成本。
+页脚：BFS为O(V+E)；带索引二叉堆的Dijkstra为O((V+E)log V)。成本为教学假设；有向边，没有隐藏的反向路径。

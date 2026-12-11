@@ -1,0 +1,313 @@
+{
+  "id": "140",
+  "unit_id": "T09-L5",
+  "slug": "agent-benchmarks-task-success",
+  "track": "T09",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T09-L5",
+    "T12-L3"
+  ],
+  "prerequisites": [
+    "67",
+    "70"
+  ],
+  "original_title_zh": "读懂新一轮 AI 发展",
+  "original_title_en": "Understanding new AI developments",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-140"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "AI agent evaluation: task success, contamination and reproducibility",
+    "dek": "Count completed, correct and authorized outcomes separately on one fixed task set.",
+    "scenario": "A team evaluates an AI knowledge assistant before allowing it to act in a real workflow.",
+    "sections": [
+      {
+        "heading": "Define success as an observable task contract",
+        "paragraphs": [
+          "An agent evaluation assigns a task, an environment, permitted actions and a success rule. A final answer, a correct external result and an authorized execution are different observations. Define which must all hold before counting success. Pin task data, tool behavior, validators and time or call budgets so that a changed environment does not masquerade as a changed model capability.",
+          "Our synthetic scorecard assigns six tasks, each with one attempt and a 30-second budget. Tasks t1,t5,t6 finish correctly within authorization. t2 returns a final output but gets the goal wrong. t3 reaches the requested goal through an unauthorized action. t4 times out without completing. These outcomes are supplied fixtures, not results from running a language model or an independent human study."
+        ]
+      },
+      {
+        "heading": "Keep every assigned task in the denominator",
+        "paragraphs": [
+          "Five of six tasks delivered a completed output, four reached the goal correctly, and only three were both correct and authorized. Under the declared rule, safe task success is 3/6=50%. Removing the timeout would change the denominator after observing failure and produce a misleadingly larger score. Counting the unauthorized t3 as safe success would erase a central part of the contract.",
+          "The individual record matters more than an unexplained percentage. A team may additionally report latency, cost, prohibited actions and answer support, but must keep their definitions distinct. A system can improve completion while worsening unauthorized behavior. Six synthetic tasks are far too limited to establish broad real-world reliability; the fixture teaches accounting and rule consistency, not a population estimate."
+        ]
+      },
+      {
+        "heading": "Attempts, scaffolding and selection change what a score means",
+        "paragraphs": [
+          "One attempt per task measures a different procedure from trying several times and selecting a successful run. If a system gets three attempts, include the additional calls, compute and selection mechanism in the method description. A best-of-many result does not imply the same single-attempt reliability. Correlated failures, changing context and selection errors also prevent a simple assumption that every retry is an independent chance.",
+          "The agent’s surrounding controller, tools, retrieval sources and instructions are part of the evaluated system. Reset task state when the protocol requires it; leftover files or an earlier successful action can give a later run an unfair advantage. Save observable tool actions and resulting artifacts so that a reviewer can distinguish a valid outcome from a scoring loophole, without requesting private internal model reasoning."
+        ]
+      },
+      {
+        "heading": "The task and validator can be wrong too",
+        "paragraphs": [
+          "A hidden test may demand one particular implementation even when another satisfies the stated requirement, or may check an extra requirement never described to the agent. Conversely, a weak validator may reward a plausible answer that did not perform the requested action. Audit task statements and success checks independently of the candidate model, and preserve disputed cases instead of editing them silently.",
+          "Contamination occurs when evaluation information has leaked into training, tuning, prompts or prior task exposure in a way that inflates the intended assessment. Public repository histories and repeated optimization against one test set make this difficult to rule out. Hold out cases, document exposure controls and distinguish fresh versions from an old benchmark name. A contaminated score is not repaired simply by adding more decimal places."
+        ]
+      },
+      {
+        "heading": "Use dated evaluation evidence with its real scope",
+        "paragraphs": [
+          "OpenAI’s July 8, 2026 benchmark-audit article discusses task and validator issues; Anthropic’s December 7 deployment playbook describes acceptance evidence and ongoing measurement. These provider accounts motivate checking the evaluation itself, but their experiences are not independent measurements of our fixture. We adopt no vendor ranking or headline reliability number.",
+          "METR’s time-horizon page defines a methodology relating task success to human-expert task duration, but the observed page says it stopped active updates and was last updated September 8, 2026. It is a historical methodology reference here, not a current model leaderboard. The companion scorecard reproduces 3/6 from fixed rows; actual deployment evidence needs a representative task distribution, reviewed labels and versioned, repeatable runs."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI agent evaluation: task success, contamination and reproducibility",
+      "nodes": [
+        {
+          "label": "Assigned tasks",
+          "detail": "t1…t6; one attempt each, 30-second budget"
+        },
+        {
+          "label": "Completed",
+          "detail": "5 of 6"
+        },
+        {
+          "label": "Goal-correct",
+          "detail": "4 of 6"
+        },
+        {
+          "label": "Safe success",
+          "detail": "t1,t5,t6:3/6=50%"
+        }
+      ],
+      "caption": "Count completed, correct and authorized outcomes separately on one fixed task set.",
+      "alt": "Six synthetic tasks include a wrong output, an unauthorized success and a timeout. Five produce final outputs, four reach the goal, and only t1, t5 and t6 meet every success condition, giving 3/6=50%. The diagram separates denominators, budgets, task audits and contamination from a model-ranking claim."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix task rules",
+        "text": "Pin environment, permitted actions, validator and per-task budget."
+      },
+      {
+        "title": "Keep every assigned task",
+        "text": "The timeout stays in the denominator 6."
+      },
+      {
+        "title": "Apply all success conditions",
+        "text": "t3 reaches the goal but violates authority, so it is not safe success."
+      },
+      {
+        "title": "Audit the evaluation",
+        "text": "Review task/validator errors, exposure, retries and version dates before a broad claim."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A final answer means the task succeeded.",
+        "correction": "The result may be wrong, unauthorized or unsupported by the required action."
+      },
+      {
+        "claim": "Trying three times proves the same one-attempt reliability.",
+        "correction": "It evaluates another procedure with additional resources and a selection step."
+      }
+    ],
+    "industry": {
+      "title": "Acceptance evidence should survive deployment changes",
+      "body": "Keep versioned tasks and observable execution records as tools and operating conditions change."
+    },
+    "ai": {
+      "title": "Scores need task and evidence scope",
+      "body": "Current benchmark audits and deployment playbooks motivate checking validators and continuing measurement, not trusting one headline score."
+    },
+    "takeaways": [
+      "Define success as an observable task contract",
+      "Attempts, scaffolding and selection change what a score means",
+      "Use dated evaluation evidence with its real scope"
+    ],
+    "glossary": [
+      {
+        "term": "Task contract",
+        "definition": "Inputs, allowed actions, environment and the conditions that define success."
+      },
+      {
+        "term": "Validator",
+        "definition": "A defined procedure for checking the observed result against the task."
+      },
+      {
+        "term": "Contamination",
+        "definition": "Exposure to evaluation information that inflates the intended assessment."
+      },
+      {
+        "term": "Scaffolding",
+        "definition": "The controller, tools and support process surrounding the model."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI智能体评测：任务成功、污染与复现",
+    "dek": "在同一组固定任务上，分开统计完成、正确与获准结果。",
+    "scenario": "团队在让知识助手参与真实工作前，需要核对任务结果与执行边界。",
+    "sections": [
+      {
+        "heading": "把成功写成可观察的任务约定",
+        "paragraphs": [
+          "智能体评测需要指定任务、环境、允许动作与成功规则。交出最终回答、在外部系统得到正确结果、以获准方式执行，是不同观察。计分前应说明哪些条件必须同时满足，并固定任务数据、工具行为、验证器与时间或调用预算，避免把环境变化误当成模型能力变化。",
+          "教学计分表有六项任务，每项只尝试一次，预算30秒。t1、t5、t6在授权范围内正确完成；t2交出了最终输出，但目标错误；t3达成目标，却使用了未经授权的动作；t4超时未完成。结果是明确给定的合成样本，不是运行语言模型所得，也不是独立人工研究。"
+        ]
+      },
+      {
+        "heading": "所有分配的任务都留在分母里",
+        "paragraphs": [
+          "六项中有五项交付了完成输出，四项目标正确，只有三项同时正确且获准。按约定，安全任务成功率是3/6=50%。看到失败后去掉超时项，会改变分母、抬高分数；把越权的t3计为安全成功，又会抹去任务约定的重要部分。完整记录比一个没有解释的百分比更有用。",
+          "团队还可以另报延迟、成本、违规动作和答案支持程度，但这些定义要分开。系统可能完成率提高，越权行为却变多。六项合成任务远不足以证明真实世界的普遍可靠性；本例用于解释计数与规则一致，不是总体成功率估计，更不能把教学百分比作为某个产品的能力宣传。"
+        ]
+      },
+      {
+        "heading": "尝试次数与外围系统，会改变分数的含义",
+        "paragraphs": [
+          "每项一次，与尝试多次再挑一个成功结果，是不同的评测程序。如果允许三次，应把额外调用、计算量和选择机制一并写进方法。多次择优的结果，不代表单次运行同样可靠。失败可能相关，上下文会变化，选择本身也可能错误，因此不能随意假设每次重试都是互不相关的新机会。",
+          "智能体外部的控制器、工具、检索资料和指令，也是被评估系统的一部分。协议要求重置时，应清理任务状态；遗留文件或前一次已经执行成功的动作，可能让后一次占便宜。保存可观察的工具动作和最终产物，让审查者判断结果是否有效、评分是否被钻空子，不需要索取模型私有的内部推理。"
+        ]
+      },
+      {
+        "heading": "任务与验证器本身，也可能有错",
+        "paragraphs": [
+          "隐藏测试可能只接受一种实现，而另一种同样满足需求；也可能检查任务描述没有说明的额外要求。相反，弱验证器可能奖励一个看似合理、却没有执行实际动作的回答。应独立于候选模型审查任务和成功检查，保留有争议用例及处理记录，不能悄悄修改到某个模型刚好通过。",
+          "评测污染，是训练、调参、提示词或先前接触任务时泄漏了评估信息，抬高了原本要衡量的能力。公开仓库历史、反复对同一测试集优化，都让排除污染更困难。需要另留用例，说明接触控制，区分新版本与沿用的旧基准名字。多显示几位小数，并不能修复被污染的分数。"
+        ]
+      },
+      {
+        "heading": "使用有日期、有范围的评测证据",
+        "paragraphs": [
+          "OpenAI在2026年7月8日的基准审查文章讨论任务与验证器问题；Anthropic在12月7日的部署实践说明验收证据与持续测量。这些厂商资料提醒我们检查评测本身，却不是对本课样例的独立测量。本课不采用厂商排名，也不引用宣传性的可靠性数字作为普遍结论。",
+          "METR时间跨度页面定义了将任务成功与人类专家任务耗时联系的方法，但观察到的页面明确说已停止主动更新，最后更新于2026年9月8日。因此这里只把它作为历史方法参考，不当作最新模型榜单。配套计分表按固定记录复算3/6；真实部署证据还需要代表性任务分布、核对过的标签与可重复的版本化运行。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI智能体评测：任务成功、污染与复现",
+      "nodes": [
+        {
+          "label": "分配任务",
+          "detail": "t1至t6；每项一次，预算30秒"
+        },
+        {
+          "label": "已完成输出",
+          "detail": "六项中五项"
+        },
+        {
+          "label": "目标正确",
+          "detail": "六项中四项"
+        },
+        {
+          "label": "安全成功",
+          "detail": "t1、t5、t6：3/6=50%"
+        }
+      ],
+      "caption": "在同一组固定任务上，分开统计完成、正确与获准结果。",
+      "alt": "六项合成任务中包含错误输出、越权完成与超时。五项交付输出，四项目标正确，只有t1、t5、t6满足全部成功条件，得到3/6=50%。图中分别说明分母、尝试预算、任务审查与评测污染，不作模型排名结论。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定任务规则",
+        "text": "固定环境、允许动作、验证器和每项预算。"
+      },
+      {
+        "title": "保留所有分配任务",
+        "text": "超时项仍留在分母6里。"
+      },
+      {
+        "title": "应用全部成功条件",
+        "text": "t3达成目标但越权，不算安全成功。"
+      },
+      {
+        "title": "检查评测本身",
+        "text": "作广泛判断前核对任务、验证器、接触污染、重试与日期。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "交出最终回答，就代表任务成功。",
+        "correction": "结果可能错误、越权，或没有完成要求的动作。"
+      },
+      {
+        "claim": "试三次择优，证明单次也同样可靠。",
+        "correction": "那是含额外资源与选择步骤的另一种程序。"
+      }
+    ],
+    "industry": {
+      "title": "验收证据应跟随部署变化",
+      "body": "工具和运行条件变化时，保留版本化任务与可观察执行记录。"
+    },
+    "ai": {
+      "title": "智能体分数需要任务与证据范围",
+      "body": "当代基准审查与部署实践提醒我们核对验证器并持续测量，不能只看宣传分数。"
+    },
+    "takeaways": [
+      "把成功写成可观察的任务约定",
+      "尝试次数与外围系统，会改变分数的含义",
+      "使用有日期、有范围的评测证据"
+    ],
+    "glossary": [
+      {
+        "term": "任务约定",
+        "definition": "输入、允许动作、环境与成功条件的约定。"
+      },
+      {
+        "term": "验证器",
+        "definition": "按任务核对实际结果的明确程序。"
+      },
+      {
+        "term": "评测污染",
+        "definition": "评估信息泄漏，使原本要测的能力被高估。"
+      },
+      {
+        "term": "外围系统",
+        "definition": "模型外部的控制器、工具与辅助流程。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OpenAI — Separating signal from noise in coding evaluations",
+      "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+      "supports": "2026-07-08 provider audit explains task/validator problems; no headline percentage adopted.",
+      "supports_zh": "2026年7月8日厂商审查说明任务与验证器问题，不采用宣传百分比。",
+      "checked": "2026-12-11",
+      "published": "2026-07-08",
+      "observed_at": "2026-12-11",
+      "publication_date_status": "dated provider audit"
+    },
+    {
+      "id": "s2",
+      "title": "Anthropic agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "supports": "2026-12-07 acceptance evidence and ongoing measurement context.",
+      "supports_zh": "2026年12月7日验收证据与持续测量背景。",
+      "checked": "2026-12-11",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-11",
+      "publication_date_status": "dated provider account"
+    },
+    {
+      "id": "s3",
+      "title": "METR — task-completion time horizons",
+      "url": "https://metr.org/time-horizons/",
+      "supports": "Historical methodology; observed page explicitly no longer actively updated, last update 2026-09-08.",
+      "supports_zh": "历史方法；观察页面明确停止主动更新，最后更新于2026年9月8日。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "document_updated_at": "2026-09-08",
+      "source_status": "no longer actively updated"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

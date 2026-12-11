@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Recall, precision and calibrated probability answer different questions."><meta name="color-scheme" content="light"><title>Classifier base rates, precision and calibration · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/136-classifier-base-rates-calibration/index.html"><meta property="og:title" content="Classifier base rates, precision and calibration"><meta property="og:description" content="Recall, precision and calibrated probability answer different questions."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/136.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="136"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/136-classifier-base-rates-calibration/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/136-classifier-base-rates-calibration/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 12 / 136 · Deep dive · T09-L1 · <a href="../../../posters/en/136.png?v=0.12.0" data-open-poster>Enlarge</a></p><h1>Classifier base rates, precision and calibration</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/24-what-a-machine-learns/index.html">24 · Training and evaluating machine learning</a> · <a href="../../../en/lessons/70-technology-research-evidence/index.html">70 · Investigating computing technology with statistical evidence</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/136.png?v=0.12.0" data-open-poster><img src="../../../posters/en/136.png?v=0.12.0" alt="Among 10,000 messages with a 1% positive base rate, 90% recall and 5% false positive rate yield TP 90, FN 10, FP 495 and TN 9405; precision is 90/585, approximately 15.38%. At a 10% base rate with the same hypothetical conditional rates, precision is 900/1350, approximately 66.67%. A separate ten-item bin at probability 0.8 with eight positives has binary mean-square Brier score 0.16." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic counts and a separate ten-item calibration bin; not a real classifier benchmark.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/136.png?v=0.12.0" download="136-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-11 · Next review 2027-06-11</p><p>A model catches 90% of unwanted messages, yet most alerts are false.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/24-what-a-machine-learns/index.html">Training and evaluating machine learning</a> · <a href="../../../en/lessons/70-technology-research-evidence/index.html">Investigating computing technology with statistical evidence</a></p><section class="reading-section" id="section-0"><h2>An alert changes the denominator</h2><p>A classifier marks messages for manual review. True positive rate, also called recall, asks what fraction of genuinely unwanted messages are flagged. Precision asks a different question: among the flagged messages, what fraction are genuinely unwanted? Neither is the fraction of all messages classified correctly, and a high recall alone does not answer how much unnecessary review work the alerts create.</p><p>Choose a synthetic batch of 10,000 messages with 1% unwanted content: 100 actual positives and 9,900 actual negatives. Fix recall at 90% and false positive rate at 5%. These are hypothetical conditional rates for this worked example, not a measured model, company service or forecast of any real population.</p></section><section class="reading-section" id="section-1"><h2>Calculate all four counts before quoting precision</h2><p>Of 100 actual positives, the classifier flags 90 and misses 10. Of 9,900 actual negatives, it incorrectly flags 495 and leaves 9,405 unflagged. The confusion counts therefore are TP 90, FN 10, FP 495, TN 9405, total 10,000. The alert queue has 90+495=585 messages, not just the 90 correct flags.</p><p>Precision is 90/585=2/13, approximately 15.38%. Recall is 90/100=90%, while the false positive rate is 495/9900=5%. These fractions use different denominators. The low precision follows from the rare positive class combined with a much larger negative population; it is not an arithmetic contradiction or proof that recall was measured incorrectly.</p></section><section class="reading-section" id="section-2"><h2>Change the base rate while holding conditional rates hypothetically fixed</h2><p>For comparison, use 10% actual positives in the same 10,000 messages. There are 1,000 positives and 9,000 negatives. With the same selected 90% recall and 5% false positive rate, the counts become TP 900, FN 100, FP 450, TN 8550. Precision is 900/(900+450)=2/3, approximately 66.67%.</p><p>This isolates the role of prevalence in a calculation. Real deployment shifts can change recall and false positive rate too; they are not guaranteed constant when the message mix changes. Threshold changes also trade false positives against misses. Choose metrics against task costs and available review capacity instead of treating one global percentage as a universal model-quality certificate. For a separate planning assumption of ten seconds of review per alert, the first batch creates 5850 seconds, or 97.5 minutes, of review work. That arithmetic describes the selected queue, not an observed worker speed. A lower false-positive rate could reduce that burden but may also change recall; compare the full resulting counts rather than optimizing a percentage in isolation.</p></section><section class="reading-section" id="section-3"><h2>Calibration asks whether scores match observed frequencies</h2><p>Consider a separate small group of 10 messages, each assigned probability 0.8, with 8 actual positives and 2 actual negatives. The observed fraction 8/10=0.8 matches that one score bin. Its binary Brier score, defined here as mean((p−y)^2), is [8×0.04+2×0.64]/10=0.16. This checks probability values rather than choosing a yes/no threshold. The Brier score measures probability-prediction error and combines calibration, resolution and outcome uncertainty; a lower value alone does not establish calibration.</p><p>One matching bin of 10 examples does not establish calibration across scores, subgroups or future data. It also does not make every individual 0.8 prediction correct. Proper evaluation separates calibration data from final assessment, and reports sample uncertainty and distribution changes. A fluent model statement that it is “80% confident” is not automatically a calibrated probability.</p></section><section class="reading-section" id="section-4"><h2>Current AI evaluation still needs task-specific populations</h2><p>The currently observed OpenAI evaluation guide recommends task-specific cases reflecting real-world distributions. That principle connects directly to alert prevalence, thresholds and review burden: a test set with equal classes can give a precision value that does not transfer to a rare-event inbox. Record the population, time window, labels and metric definitions alongside any score.</p><p>The offline example reproduces these counts and the explicitly defined binary Brier calculation without training or calling an AI model. It does not estimate real spam prevalence, certify a classifier or prescribe an individual moderation decision. The useful result is a way to question which denominator and score meaning a claim actually supports.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Count actual classes</h3><p>At 1% base rate,100 positives and 9,900 negatives.</p></div><div class="worked-step"><h3>Apply rates</h3><p>90 correct flags,10 misses,495 false flags,9,405 correct nonflags.</p></div><div class="worked-step"><h3>Use the alert denominator</h3><p>Precision 90/(90+495)≈15.38%; a 10% base rate gives 66.67% under hypothetical fixed conditional rates.</p></div><div class="worked-step"><h3>Check score meaning</h3><p>Separate ten-item group at p=0.8 has 8 positives and Brier 0.16; one bin does not prove full calibration.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>90% recall means 90% of alerts are correct.</h3><p>Precision uses a different denominator and depends on prevalence.</p></div><div class="distinction"><h3>A model’s stated confidence is a calibrated probability.</h3><p>Calibration needs labeled observations and a defined assessment distribution.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Review workload</h2><p>False alerts and missed cases impose different costs at different base rates.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Task-specific AI evaluation</h2><p>Current evaluation guidance emphasizes cases matching real-world distributions.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Write the denominator before interpreting a percentage.</li><li>Base rates and thresholds affect practical alert value.</li><li>Check calibration separately from classification accuracy.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Base rate</dt><dd>Actual positive-class frequency in the assessed population.</dd></div><div><dt>Precision</dt><dd>True positives divided by all predicted positives.</dd></div><div><dt>Calibration</dt><dd>Agreement between predicted probabilities and observed frequencies under a defined distribution.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall">Google classification metrics</a><p>Task-specific metric denominators and threshold behavior; counts original.</p><span>Source checked 2026-12-11</span></li><li><a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn probability calibration</a><p>Calibration compares predicted probabilities and observed frequencies; one-bin demonstration is limited.</p><span>Source checked 2026-12-11</span></li><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html">scikit-learn Brier loss</a><p>Binary squared-probability error; this example explicitly uses mean((p-y)^2).</p><span>Source checked 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI evaluation best practices</a><p>Observed current guide favors task-specific cases reflecting real-world distributions; not a measured model benchmark.</p><span>Source checked 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Actual SQLite constraints, transactions and snapshot reads with fixed permission and calibration models; requires SQLite 3.37+.</p><pre><code>133 constraints: {&#x27;null&#x27;: &#x27;rejected&#x27;, &#x27;negative&#x27;: &#x27;rejected&#x27;, &#x27;foreign key&#x27;: &#x27;rejected&#x27;, &#x27;duplicate ref&#x27;: &#x27;rejected&#x27;, &#x27;fractional&#x27;: &#x27;rejected&#x27;} orders: 1 sum cents: 1200
+133 weak CHECK accepts NULL: True nullable UNIQUE NULL rows: 2
+133 STRICT permits lossless 12.0 coercion: (12, &#x27;integer&#x27;)
+134 failure rollback stock/orders: (2, 0) success: (1, 1)
+134 two-autocommit counterexample stock/orders: (1, 0)
+134 established snapshot, same transaction after commit, new transaction: (2, 2, 1)
+135 filter before ranking: [&#x27;A2&#x27;] global top1 then filter: []
+135 authoritative deletion excludes stale index: []
+135 epoch7 cache with epoch8 policy: False
+136 base positives: 100 counts: {&#x27;TP&#x27;: 90, &#x27;FN&#x27;: 10, &#x27;FP&#x27;: 495, &#x27;TN&#x27;: 9405} precision: 2/13 15.38%
+136 base positives: 1000 counts: {&#x27;TP&#x27;: 900, &#x27;FN&#x27;: 100, &#x27;FP&#x27;: 450, &#x27;TN&#x27;: 8550} precision: 2/3 66.67%
+136 separate p=.8 bin: 8/10 positives; Brier: 0.16
+136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes
+Scope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Actual SQLite constraints/snapshots plus fixed authorization/statistics models.&quot;&quot;&quot;
+from fractions import Fraction
+from pathlib import Path
+import sqlite3
+import tempfile
+
+
+def constraint_trace():
+    if sqlite3.sqlite_version_info&lt;(3,37,0):raise RuntimeError(&#x27;This example requires SQLite 3.37+ for STRICT tables&#x27;)
+    conn=sqlite3.connect(&#x27;:memory:&#x27;)
+    try:
+        conn.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+        conn.executescript(&#x27;&#x27;&#x27;CREATE TABLE customers(id INTEGER PRIMARY KEY);
+        INSERT INTO customers VALUES(1);
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),
+        amount_cents INTEGER NOT NULL CHECK(amount_cents&gt;=0),external_ref TEXT NOT NULL UNIQUE) STRICT;
+        INSERT INTO orders VALUES(10,1,1200,&#x27;A&#x27;);&#x27;&#x27;&#x27;)
+        outcomes={}
+        for name,row in [(&#x27;null&#x27;,(11,1,None,&#x27;B&#x27;)),(&#x27;negative&#x27;,(12,1,-1,&#x27;C&#x27;)),
+                         (&#x27;foreign key&#x27;,(13,9,100,&#x27;D&#x27;)),(&#x27;duplicate ref&#x27;,(14,1,100,&#x27;A&#x27;)),
+                         (&#x27;fractional&#x27;,(15,1,12.5,&#x27;E&#x27;))]:
+            try:conn.execute(&#x27;INSERT INTO orders VALUES(?,?,?,?)&#x27;,row)
+            except sqlite3.IntegrityError:outcomes[name]=&#x27;rejected&#x27;
+            else:outcomes[name]=&#x27;accepted&#x27;
+        count,total=conn.execute(&#x27;SELECT COUNT(*),SUM(amount_cents) FROM orders&#x27;).fetchone()
+        conn.executescript(&#x27;CREATE TABLE weak(amount INTEGER CHECK(amount&gt;=0));INSERT INTO weak VALUES(NULL);CREATE TABLE nullable(value TEXT UNIQUE);INSERT INTO nullable VALUES(NULL),(NULL);CREATE TABLE coerce(value INTEGER) STRICT;INSERT INTO coerce VALUES(12.0);&#x27;)
+        weak=conn.execute(&#x27;SELECT amount IS NULL FROM weak&#x27;).fetchone()[0]==1
+        nulls=conn.execute(&#x27;SELECT COUNT(*) FROM nullable&#x27;).fetchone()[0]
+        coercion=conn.execute(&#x27;SELECT value,typeof(value) FROM coerce&#x27;).fetchone()
+        return outcomes,count,total,weak,nulls,coercion
+    finally:conn.close()
+
+
+def setup_stock(conn):
+    conn.executescript(&quot;CREATE TABLE stock(sku TEXT PRIMARY KEY,qty INTEGER NOT NULL CHECK(qty&gt;=0));INSERT INTO stock VALUES(&#x27;A&#x27;,2);CREATE TABLE orders(id INTEGER PRIMARY KEY CHECK(id&gt;0));&quot;)
+
+
+def place_order(conn,fail_after_decrement=False):
+    conn.execute(&#x27;BEGIN IMMEDIATE&#x27;)
+    try:
+        cursor=conn.execute(&quot;UPDATE stock SET qty=qty-1 WHERE sku=&#x27;A&#x27; AND qty&gt;=1&quot;)
+        if cursor.rowcount!=1:raise ValueError(&#x27;No stock available&#x27;)
+        if fail_after_decrement:raise RuntimeError(&#x27;Injected before order insertion&#x27;)
+        conn.execute(&#x27;INSERT INTO orders DEFAULT VALUES&#x27;)
+        conn.execute(&#x27;COMMIT&#x27;)
+    except BaseException:
+        conn.execute(&#x27;ROLLBACK&#x27;)
+        raise
+    return conn.execute(&quot;SELECT qty FROM stock WHERE sku=&#x27;A&#x27;&quot;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+
+
+def autocommit_counterexample():
+    conn=sqlite3.connect(&#x27;:memory:&#x27;,isolation_level=None);setup_stock(conn)
+    try:
+        conn.execute(&quot;UPDATE stock SET qty=qty-1 WHERE sku=&#x27;A&#x27;&quot;)
+        try:conn.execute(&#x27;INSERT INTO orders VALUES(0)&#x27;)
+        except sqlite3.IntegrityError:pass
+        else:raise AssertionError(&#x27;Expected selected CHECK failure&#x27;)
+        return conn.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+    finally:conn.close()
+
+
+def transaction_trace():
+    conn=sqlite3.connect(&#x27;:memory:&#x27;,isolation_level=None);setup_stock(conn)
+    try:
+        try:place_order(conn,True)
+        except RuntimeError:pass
+        failed=(conn.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0])
+        success=place_order(conn)
+    finally:conn.close()
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)/&#x27;snapshot.sqlite&#x27;
+        writer=sqlite3.connect(path,isolation_level=None)
+        reader=None
+        try:
+            assert writer.execute(&#x27;PRAGMA journal_mode=WAL&#x27;).fetchone()[0]==&#x27;wal&#x27;
+            writer.execute(&#x27;PRAGMA read_uncommitted=OFF&#x27;);setup_stock(writer)
+            reader=sqlite3.connect(path,isolation_level=None);reader.execute(&#x27;PRAGMA read_uncommitted=OFF&#x27;)
+            reader.execute(&#x27;BEGIN&#x27;);before=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            place_order(writer)
+            same=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            reader.execute(&#x27;COMMIT&#x27;);reader.execute(&#x27;BEGIN&#x27;)
+            fresh=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            reader.execute(&#x27;COMMIT&#x27;)
+        finally:
+            if reader is not None:reader.close()
+            writer.close()
+    return failed,success,(before,same,fresh)
+
+
+DOCUMENTS=[dict(id=&#x27;A2&#x27;,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;,active=True,version=2,current=2,score=.8),
+           dict(id=&#x27;B5&#x27;,tenant=&#x27;B&#x27;,role=&#x27;support&#x27;,active=True,version=5,current=5,score=.99),
+           dict(id=&#x27;A1&#x27;,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;,active=False,version=1,current=2,score=.98)]
+
+
+def permitted(doc,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;):
+    return doc[&#x27;tenant&#x27;]==tenant and doc[&#x27;role&#x27;]==role and doc[&#x27;active&#x27;] and doc[&#x27;version&#x27;]==doc[&#x27;current&#x27;]
+
+
+def ranked(docs,k=1,filter_first=True):
+    source=[d for d in docs if permitted(d)] if filter_first else docs
+    result=sorted(source,key=lambda d:d[&#x27;score&#x27;],reverse=True)[:k]
+    return [d[&#x27;id&#x27;] for d in result if permitted(d)]
+
+
+def cached_result_allowed(cached_epoch,current_epoch,doc):
+    return cached_epoch==current_epoch and permitted(doc)
+
+
+def confusion(population,positives,tpr=Fraction(9,10),fpr=Fraction(1,20)):
+    negatives=population-positives;tp=positives*tpr;fp=negatives*fpr
+    if min(population,positives,negatives)&lt;0 or tp.denominator!=1 or fp.denominator!=1:raise ValueError(&#x27;Use integral selected count fixtures&#x27;)
+    tp,fp=int(tp),int(fp);fn=positives-tp;tn=negatives-fp
+    return {&#x27;TP&#x27;:tp,&#x27;FN&#x27;:fn,&#x27;FP&#x27;:fp,&#x27;TN&#x27;:tn},Fraction(tp,tp+fp) if tp+fp else None
+
+
+def brier(probabilities,labels):
+    if not labels or len(probabilities)!=len(labels):raise ValueError(&#x27;Paired nonempty predictions and labels required&#x27;)
+    if any(not 0&lt;=p&lt;=1 for p in probabilities) or any(y not in [0,1] for y in labels):raise ValueError(&#x27;Invalid probability or label&#x27;)
+    return sum((p-y)**2 for p,y in zip(probabilities,labels))/len(labels)
+
+
+def main():
+    outcomes,count,total,weak,nulls,coercion=constraint_trace()
+    print(&#x27;133 constraints:&#x27;,outcomes,&#x27;orders:&#x27;,count,&#x27;sum cents:&#x27;,total)
+    print(&#x27;133 weak CHECK accepts NULL:&#x27;,weak,&#x27;nullable UNIQUE NULL rows:&#x27;,nulls)
+    print(&#x27;133 STRICT permits lossless 12.0 coercion:&#x27;,coercion)
+    failed,success,snapshots=transaction_trace()
+    print(&#x27;134 failure rollback stock/orders:&#x27;,failed,&#x27;success:&#x27;,success)
+    print(&#x27;134 two-autocommit counterexample stock/orders:&#x27;,autocommit_counterexample())
+    print(&#x27;134 established snapshot, same transaction after commit, new transaction:&#x27;,snapshots)
+    print(&#x27;135 filter before ranking:&#x27;,ranked(DOCUMENTS),&#x27;global top1 then filter:&#x27;,ranked(DOCUMENTS,filter_first=False))
+    deleted=[dict(d,active=False) if d[&#x27;id&#x27;]==&#x27;A2&#x27; else dict(d) for d in DOCUMENTS]
+    print(&#x27;135 authoritative deletion excludes stale index:&#x27;,ranked(deleted))
+    print(&#x27;135 epoch7 cache with epoch8 policy:&#x27;,cached_result_allowed(7,8,DOCUMENTS[0]))
+    for positives in [100,1000]:
+        counts,precision=confusion(10000,positives)
+        print(&#x27;136 base positives:&#x27;,positives,&#x27;counts:&#x27;,counts,&#x27;precision:&#x27;,str(precision),f&#x27;{float(precision)*100:.2f}%&#x27;)
+    score=brier([Fraction(4,5)]*10,[1]*8+[0]*2)
+    print(&#x27;136 separate p=.8 bin: 8/10 positives; Brier:&#x27;,float(score))
+    print(&#x27;136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes&#x27;)
+    print(&#x27;Scope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/database-policy-models">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-11 · AI evaluation and deployment distributions</p><h3>AI evaluation and deployment distributions</h3><p>The observed guide recommends task-specific cases reflecting real-world distributions.</p><p><b>Course interpretation：</b>Interpret alert precision using the target population and conditional rates; check probability calibration with labeled data separately.</p><p class="metadata">December 11 is observation, not a first-release date; all 10,000-message counts and the ten-item calibration bin are synthetic, with no model training or benchmark.</p><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI · Evaluation best practices</a><p class="metadata"><a href="../../../en/lessons/136-classifier-base-rates-calibration/index.html">136</a> · Source checked 2026-12-11 · Next review 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/135-rag-permissions-deletion/index.html"><span>Previous lesson</span><strong>RAG permissions, versions and deletion propagation</strong></a><a href="../../../en/lessons/137-diffusion-noise-denoising/index.html"><span>Next lesson</span><strong>Diffusion models: noise, denoising and image generation</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/136.png?v=0.12.0" alt="Among 10,000 messages with a 1% positive base rate, 90% recall and 5% false positive rate yield TP 90, FN 10, FP 495 and TN 9405; precision is 90/585, approximately 15.38%. At a 10% base rate with the same hypothetical conditional rates, precision is 900/1350, approximately 66.67%. A separate ten-item bin at probability 0.8 with eight positives has binary mean-square Brier score 0.16."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

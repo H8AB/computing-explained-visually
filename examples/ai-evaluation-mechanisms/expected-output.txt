@@ -1,0 +1,12 @@
+137 scalar noisy coordinate: 1.0 oracle reconstruction: 2.0 wrong noise=0: 1.25
+138 q1 P@2/R@2/RR: (0.5, 0.5, 1.0)
+138 q2 P@2/R@2/RR: (0.5, 1.0, 0.5)
+138 mean precision / macro recall / MRR: (0.5, 0.75, 0.75)
+138 pooled recall at2: 2/3 q1 at3 P/R: ('2/3', '1')
+139 independent proposal: read_document {'document_id': 7} => allowed remaining budget: 1
+139 observation answer: {'source_id': 7, 'version': 3, 'fact': 'The shop closes at 18:00.'} state: ['planned', 'validated', 'running', 'observed', 'done']
+139 independent proposal: read_document {'document_id': 8} => denied_scope remaining budget: 1
+139 independent proposal: write_document {'document_id': 7, 'text': 'changed'} => denied_tool remaining budget: 1
+139 independent proposal: read_document {'document_id': 7, 'url': 'https://example.invalid'} => rejected_schema remaining budget: 1
+140 six assigned tasks: completed 5 goal-correct 4 correct+completed+authorized 3 rate 1/2
+Scope: supplied scalar/noise/relevance/tool/task fixtures; no diffusion or agent model run

@@ -1,0 +1,15 @@
+125 real descriptor reads original,duplicate,independent,duplicate-after-close: ['ab', 'cd', 'ab', 'ef']
+126 actual controlled thread increments: 1 with lock: 2
+126 wait P->Q->P: True
+127 offer A True ['A']
+127 offer B True ['A', 'B']
+127 offer C False ['A', 'B']
+127 take: A
+127 retry C: True ['B', 'C']
+127 drain: B C
+127 closed queue rejects D
+128 before replacement: ['v1']
+128 live path / already-open object: v2 v1
+128 before directory sync: ['v1', 'v2']
+128 after directory sync: ['v2']
+Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests

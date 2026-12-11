@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished portrait poster, exactly 1024x1536 pixels. Cream paper, navy typography, teal and orange accents, clear arrows, familiar illustrations integrated with explanatory text. Four coherent mechanism panels, complete margins, legible substantial content. Exact topic title, all specified numeric cases correct. ONLY render specified text and labels; no invented code, extra examples, fake benchmark outputs, package names or numbers. Natural English spacing and Chinese wording. No exercises or logos. 标题：数据库约束、空值与数据完整性
+副标题：缺失、无效与越权，是不同问题。
+第1区“声明规则”：购物数据库与客户1示意，三张结构卡：'customer_id：NOT NULL + 已启用外键'；'amount_cents：STRICT整数列 + NOT NULL + CHECK(amount_cents>=0)'；'external_ref：NOT NULL + UNIQUE'。'事务开始前启用外键。'
+第2区“有效一行，拒绝五种错误”：有效收据'订单10 | 客户1 | 1200分 | 编号A → 保存'。五张独立错误卡'金额NULL → NOT NULL'；'金额−1 → CHECK'；'客户9 → 外键'；'第二个编号A → UNIQUE'；'金额12.5 → STRICT整数列'。各次尝试其他字段有效，不画错误的跨行关联。
+第3区“NULL暴露缺失规则”：并排两例'仅有CHECK(amount>=0)：允许NULL'；'可空UNIQUE：允许两个NULL'。'未知不等于假，必填需要单独规定。'
+第4区“AI生成SQL需要多种边界”：三项带图标检查'数据完整性' + '权限' + '资源限制'。动态说明'2026-12-07：SQLite 3.55.0新增SQLITE_LIMIT_CTES，限制恶意SQL的资源风险。''资源限制不是数据完整性约束。'
+页脚：'人民币整数分，仅为教学假设。SQLite 3.37以上STRICT，外键已启用。未测评模型或恶意查询。' 

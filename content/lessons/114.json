@@ -1,0 +1,319 @@
+{
+  "id": "114",
+  "unit_id": "T03-L2",
+  "slug": "bfs-dijkstra-shortest-path",
+  "track": "T03",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T03-L2",
+    "T03-L1"
+  ],
+  "prerequisites": [
+    "14",
+    "39"
+  ],
+  "original_title_zh": "沿着图走一遍算法",
+  "original_title_en": "Following an algorithm through a graph",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-114"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Breadth-first search and Dijkstra shortest paths",
+    "dek": "One graph, two objectives: fewest edges or least total cost.",
+    "scenario": "A route planner and a graph-based knowledge assistant both use graphs, but their edges mean different things.",
+    "sections": [
+      {
+        "heading": "Specify what shortest means",
+        "paragraphs": [
+          "A route is a sequence of directed edges, and its cost is the sum of their weights. Fewest edges and smallest total weight are different objectives. Our fixed graph has vertices S,A,B,C,T and directed edges S→A:1, S→B:4, A→C:1, C→T:1, B→T:1. Every weight is a synthetic nonnegative cost unit; there are no additional edges or hidden reverse roads.",
+          "BFS treats each edge as one step. In adjacency order A before B, it discovers A and B from S, then C from A and T from B. Thus it returns S→B→T with two edges, whose weighted cost is 5. That answer is correct for the fewest-edge question. It is not the least-cost route: S→A→C→T uses three edges but costs 3."
+        ]
+      },
+      {
+        "heading": "A FIFO queue creates distance layers",
+        "paragraphs": [
+          "For BFS, mark a vertex when it is enqueued, store its predecessor, and process the queue first in, first out. The queue begins [S], then becomes [A,B], [B,C], [C,T], [T], and empty as vertices are processed. The first discovery of T establishes a two-edge route because all one-edge candidates have already been expanded before any three-edge candidate can win.",
+          "The distance-layer argument depends on equal edge costs or an objective that simply counts edges. Adjacency-list BFS takes O(V+E) work on the reachable graph under constant-time queue operations, with O(V) bookkeeping. A FIFO queue does not become a weighted shortest-path algorithm merely because the drawing prints weights beside its arrows."
+        ]
+      },
+      {
+        "heading": "Dijkstra chooses the smallest tentative cost",
+        "paragraphs": [
+          "Initialize d[S]=0 and all other distances to infinity. Settle S first, relaxing its outgoing edges to obtain d[A]=1 and d[B]=4. Settle A next and set d[C]=2. Settle C next and set d[T]=3. The remaining tentative keys are T:3 and B:4, so T is settled next; following predecessor links returns S→A→C→T.",
+          "Relaxing u→v with weight w means comparing d[u]+w with d[v] and updating both the distance and predecessor when the candidate is smaller. With nonnegative weights, leaving a not-yet-settled vertex cannot reduce the cost already chosen for the minimum tentative vertex. That is the decisive reason this settled distance is final, rather than a property of the route looking geographically short."
+        ]
+      },
+      {
+        "heading": "Queue implementation affects work and stopping",
+        "paragraphs": [
+          "An indexed heap can decrease an existing vertex key. A simpler heap may insert a new pair whenever a distance improves, leaving older pairs behind. On popping, compare the queued distance with the current distance and skip an obsolete pair. Do not expand a stale version as if it were a new best route. Our fixed example needs no decrease-key, but a general implementation must define this case.",
+          "For a single target, stop when that target is removed as the valid minimum entry, not when it is first discovered. With adjacency lists and an indexed binary heap, Dijkstra uses O((V+E) log V) work; a lazy duplicate-entry implementation is commonly bounded by O((V+E) log(V+E)). These bounds describe a chosen implementation, not measured milliseconds or every possible graph library."
+        ]
+      },
+      {
+        "heading": "Algorithms need the correct meaning of an edge",
+        "paragraphs": [
+          "A negative edge can invalidate the settled-distance argument. For S→A:2, S→B:5 and B→A:−4, settling A at cost 2 misses the later route of cost 1 if settled vertices are never revisited. Negative cycles can make a finite shortest route undefined. Detect unsupported weights or choose an appropriate algorithm; do not silently label all route outputs optimal.",
+          "Graph-based AI retrieval illustrates a separate boundary. Current Microsoft GraphRAG documentation describes extracted relationships, communities and summaries. A graph edge in such a system need not be a travel cost, and a shortest graph route does not establish a true answer, complete evidence or access permission. Validate relationship provenance, retrieval quality and permissions independently of the exact path computation."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Breadth-first search and Dijkstra shortest paths",
+      "nodes": [
+        {
+          "label": "Directed graph",
+          "detail": "S→A:1, S→B:4, A→C:1, C→T:1, B→T:1"
+        },
+        {
+          "label": "BFS result",
+          "detail": "S→B→T: 2 edges, cost 5"
+        },
+        {
+          "label": "Dijkstra result",
+          "detail": "S→A→C→T: 3 edges, cost 3"
+        },
+        {
+          "label": "Valid minimum order",
+          "detail": "S:0 → A:1 → C:2 → T:3"
+        }
+      ],
+      "caption": "One graph, two objectives: fewest edges or least total cost.",
+      "alt": "The five-edge directed graph has routes S-B-T costing 5 in2 edges and S-A-C-T costing 3 in3 edges . BFS explores a FIFO queue and returns the fewer-edge route. Dijkstra settles S0,A1,C2,T3 and returns the lower-cost route; weights must be nonnegative and stale heap entries are skipped."
+    },
+    "walkthrough": [
+      {
+        "title": "Set the objective",
+        "text": "BFS minimizes edge count; Dijkstra minimizes the sum of nonnegative costs."
+      },
+      {
+        "title": "Trace BFS",
+        "text": "Queues [S],[A,B],[B,C],[C,T],[T],[] yield S-B-T with 2 edges and cost 5."
+      },
+      {
+        "title": "Relax weighted costs",
+        "text": "S sets A1,B4; A sets C2; C sets T3."
+      },
+      {
+        "title": "Stop at the valid minimum",
+        "text": "Popping T3 finalizes S-A-C-T, cost 3; discovering a target earlier is insufficient."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Fewer edges always means a cheaper route.",
+        "correction": "In this graph the 2-edge route costs 5, while the 3-edge route costs 3."
+      },
+      {
+        "claim": "Dijkstra can stop when it first sees the target.",
+        "correction": "Stop when the target is popped as a valid minimum; a later relaxation may improve a discovered target."
+      }
+    ],
+    "industry": {
+      "title": "Routing depends on the cost model",
+      "body": "Roads, network links and workflow dependencies require different edge directions and costs; a route engine must state which objective and assumptions it supports."
+    },
+    "ai": {
+      "title": "Graph retrieval also needs evidence checks",
+      "body": "Current GraphRAG documentation connects extracted relationships with communities and summaries. Those relations are not automatically additive route costs, and an exact path does not prove an answer true or accessible."
+    },
+    "takeaways": [
+      "Specify what shortest means",
+      "Dijkstra chooses the smallest tentative cost",
+      "Algorithms need the correct meaning of an edge"
+    ],
+    "glossary": [
+      {
+        "term": "BFS",
+        "definition": "Breadth-first search: expand vertices by edge-count layers using a FIFO queue."
+      },
+      {
+        "term": "Relaxation",
+        "definition": "Compare a route through an edge with the best known distance and update if smaller."
+      },
+      {
+        "term": "Tentative distance",
+        "definition": "The best cost discovered so far, before finalization is justified."
+      },
+      {
+        "term": "Stale heap entry",
+        "definition": "An older queued distance superseded by a smaller current value."
+      },
+      {
+        "term": "Predecessor",
+        "definition": "The previous vertex stored to reconstruct the selected route."
+      }
+    ]
+  },
+  "zh": {
+    "title": "广度优先搜索与Dijkstra最短路径",
+    "dek": "同一张图，区分边数最少与总成本最低。",
+    "scenario": "路线规划器与图检索助手都使用图，但边的含义必须分别定义。",
+    "sections": [
+      {
+        "heading": "先说清“最短”按什么衡量",
+        "paragraphs": [
+          "一条路径由连续的有向边组成，总成本是各边权重之和。边数最少与成本最低，是两个不同问题。固定图有S、A、B、C、T五个点，只有五条有向边：S→A为1，S→B为4，A→C为1，C→T为1，B→T为1。数字是教学假设的非负成本，没有隐藏的反向道路或额外连线。",
+          "广度优先搜索BFS把每条边都当作一步。在相邻点先A后B的顺序下，它从S发现A、B，再从A发现C，从B发现T。因此返回S→B→T，两条边，总成本为5。这是“边数最少”的正确答案，却不是成本最低的答案：S→A→C→T有三条边，总成本只有3。"
+        ]
+      },
+      {
+        "heading": "先进先出队列形成逐层搜索",
+        "paragraphs": [
+          "BFS在节点入队时就标记已发现，同时保存前驱，并按先进先出的顺序处理队列。随着各点被取出处理，队列从[S]变成[A,B]、[B,C]、[C,T]、[T]，最后为空。第一次发现T时，已经逐层检查到两条边；更深的候选不会抢在浅层候选前完成发现。",
+          "这个分层论证依赖每条边成本相同，或者目标就是计算边数。用邻接表表示图、队列操作为常数成本时，BFS需要O(V+E)工作和O(V)辅助空间。图上写了权重，并不会让先进先出队列自动理解这些权重；选算法之前必须先确认问题的目标和输入条件。"
+        ]
+      },
+      {
+        "heading": "Dijkstra每次选暂定成本最小的点",
+        "paragraphs": [
+          "初始化d[S]=0，其余距离为无穷大。先确定S，沿出边更新A为1、B为4。接着确定A，更新C为2；再确定C，更新T为3。此时剩余候选为T:3和B:4，所以先确定T。沿前驱回溯，得到S→A→C→T，总成本为3。",
+          "沿u→v、权重为w的边进行“松弛”，就是比较d[u]+w与d[v]，若前者更小，就同时更新距离和前驱。非负权重保证后面绕过尚未确定的节点，不能把已经最小的暂定距离变得更小。这是距离能够最终确定的关键原因，与图画得近不近、路线看起来直不直无关。"
+        ]
+      },
+      {
+        "heading": "优先队列实现决定额外工作与停止条件",
+        "paragraphs": [
+          "带索引的堆可以直接减小某个顶点的键；更简单的实现可以在距离变小时再插入一条新记录，把旧记录留在堆里。取出时将记录距离与当前距离比较，过时记录直接跳过，不能把旧版本当作新的最优状态展开。固定示例没有发生减小已有键，但通用程序仍必须处理这种情况。",
+          "只求一个目标时，应在目标作为有效最小项取出时停止，不能在第一次看到目标时就停。邻接表配合带索引的二叉堆，工作量为O((V+E) log V)；保留重复条目的实现，常用界为O((V+E) log(V+E))。这是对指定实现的分析，不是实际毫秒数，也不能替代对具体图数据和库的测量。"
+        ]
+      },
+      {
+        "heading": "边的含义与算法条件同样重要",
+        "paragraphs": [
+          "负权边会破坏“确定后不再改变”的理由。例如S→A为2，S→B为5，B→A为−4；若先把A按2确定、以后不重新访问，就错过成本为1的另一条路径。负环还可能让有限的最短成本根本不存在。程序应拒绝不支持的权重，或改用合适算法，不能把任何输出都称为最优。",
+          "图结构在AI检索中也很常见。当前Microsoft GraphRAG文档介绍从资料提取关系、组织社区并生成摘要，但其中的边未必表示可相加的路程或成本。图上最短的一条路，不能证明答案正确、证据完整或用户有权访问。关系来源、检索效果与权限，需要独立核对，不能由路径算法代替。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "广度优先搜索与Dijkstra最短路径",
+      "nodes": [
+        {
+          "label": "固定有向图",
+          "detail": "S→A:1，S→B:4，A→C:1，C→T:1，B→T:1"
+        },
+        {
+          "label": "BFS结果",
+          "detail": "S→B→T：2条边，成本5"
+        },
+        {
+          "label": "Dijkstra结果",
+          "detail": "S→A→C→T：3条边，成本3"
+        },
+        {
+          "label": "有效最小项次序",
+          "detail": "S:0 → A:1 → C:2 → T:3"
+        }
+      ],
+      "caption": "同一张图，区分边数最少与总成本最低。",
+      "alt": "固定有向图有5条边。S-B-T有2条边、成本5；S-A-C-T有3条边、成本3。BFS用先进先出队列分层，得到边数更少的路径；Dijkstra依次确定S0、A1、C2、T3，得到成本更低的路径，要求非负权重并跳过堆中的旧距离。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定目标",
+        "text": "BFS最小化边数，Dijkstra最小化非负成本之和。"
+      },
+      {
+        "title": "跟踪BFS",
+        "text": "队列[S]、[A,B]、[B,C]、[C,T]、[T]、[]，得到S-B-T，两条边、成本5。"
+      },
+      {
+        "title": "逐步松弛",
+        "text": "S将A更新为1、B为4；A将C更新为2；C将T更新为3。"
+      },
+      {
+        "title": "取出有效最小项",
+        "text": "T3取出后确定S-A-C-T，成本3；仅首次发现目标还不能停止。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "边更少，路径就一定更便宜。",
+        "correction": "本图两条边的路径成本5，三条边的路径成本3。"
+      },
+      {
+        "claim": "Dijkstra第一次看到目标就能停止。",
+        "correction": "需要目标作为有效最小项取出；后续松弛可能改进已发现目标。"
+      }
+    ],
+    "industry": {
+      "title": "路线依赖成本模型",
+      "body": "道路、网络链路与流程依赖，采用的方向和成本不相同；路线工具应说明支持的目标与条件。"
+    },
+    "ai": {
+      "title": "图检索仍要核对证据",
+      "body": "当前GraphRAG文档将提取关系与社区、摘要联系起来。这些关系未必是可相加的路径成本；路径算得精确，也不能证明回答真实或用户有权访问。"
+    },
+    "takeaways": [
+      "先说清“最短”按什么衡量",
+      "Dijkstra每次选暂定成本最小的点",
+      "边的含义与算法条件同样重要"
+    ],
+    "glossary": [
+      {
+        "term": "广度优先搜索",
+        "definition": "用先进先出队列，按边数层次扩展节点的搜索方法。"
+      },
+      {
+        "term": "松弛",
+        "definition": "比较沿一条边到达的候选成本，较小时更新当前距离。"
+      },
+      {
+        "term": "暂定距离",
+        "definition": "目前发现的最小成本，但尚未获得最终确定的保证。"
+      },
+      {
+        "term": "旧堆条目",
+        "definition": "已被更小当前距离取代的早先排队记录。"
+      },
+      {
+        "term": "前驱",
+        "definition": "为恢复路径而保存的前一个节点。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Princeton Algorithms — BFS",
+      "url": "https://algs4.cs.princeton.edu/41graph/index.php",
+      "supports": "FIFO exploration and fewest-edge paths.",
+      "supports_zh": "核对先进先出搜索与边数最少路径。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "Princeton Algorithms — Shortest Paths",
+      "url": "https://algs4.cs.princeton.edu/44sp/",
+      "supports": "Relaxation and Dijkstra assumptions.",
+      "supports_zh": "核对松弛与Dijkstra适用条件。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Microsoft GraphRAG documentation",
+      "url": "https://microsoft.github.io/graphrag/",
+      "supports": "Current graph extraction, communities and summaries; not a shortest-path correctness claim.",
+      "supports_zh": "当前关系提取、社区与摘要，不据此主张最短路径能保证回答正确。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

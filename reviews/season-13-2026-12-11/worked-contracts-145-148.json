@@ -1,0 +1,272 @@
+{
+  "145": {
+    "fixture": {
+      "vertices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "budget": 2
+    },
+    "expected": {
+      "minimum_vertex_cover_size": 2,
+      "minimum_vertex_covers": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "set_cover_universe": [
+        "AB",
+        "BC",
+        "CA",
+        "CD"
+      ],
+      "set_cover_sets": {
+        "A": [
+          "AB",
+          "CA"
+        ],
+        "B": [
+          "AB",
+          "BC"
+        ],
+        "C": [
+          "BC",
+          "CA",
+          "CD"
+        ],
+        "D": [
+          "CD"
+        ]
+      },
+      "set_cover_minimum_size": 2,
+      "invalid_AB_uncovered": [
+        "CD"
+      ]
+    },
+    "formula": "VertexCover(G,k) reduces to SetCover(U=edges,S_v=edgesincidenttov,k),yesiff;8incidencesbuiltinlinearsize",
+    "assumptions": [
+      "Decisionversions,sizeatmostk;subsetcertificatecheckpolynomial;original4vertexexample doesnotproveNPcompletenessbyitself",
+      "PvsNPopen,noproofthatallNPproblemsneedsuperpolynomialtime;nontargetquantumclassclaim"
+    ],
+    "counterexample": "A fastheuristicorAIfindingsolutionsonsamplesdoesnotestablishworstcasepolynomialalgorithmorP=NP;reductionarrowmustpointfromknownproblemtoinvokedsolver."
+  },
+  "146": {
+    "fixture": {
+      "codewords": [
+        "000",
+        "111"
+      ],
+      "encoded_state": "alpha|000>+beta|111>",
+      "checks": [
+        "Z1Z2",
+        "Z2Z3"
+      ],
+      "syndrome_binary_1_means_minus1": true,
+      "syndromes": {
+        "noerror": "00",
+        "X1": "10",
+        "X2": "11",
+        "X3": "01"
+      },
+      "independent_X_probability": 0.1
+    },
+    "expected": {
+      "single_X2_state": "alpha|010>+beta|101>",
+      "single_X2_syndrome": "11",
+      "correction": "X2",
+      "restored_state": "alpha|000>+beta|111>",
+      "double_X1X2_syndrome": "01",
+      "wrong_single_error_decoder_correction": "X3",
+      "double_error_logical_X": true,
+      "Z1_syndrome": "00",
+      "logical_X_probability": 0.028
+    },
+    "formula": "3*p^2*(1-p)+p^3=.028 underindependentbitflipsandperfectencodingchecksdecodingcorrection",
+    "assumptions": [
+      "Restricted3qubitquantumbitfliprepetitioncode;αandβ amplitudes normalized,not3independentclones",
+      "DoesnotcorrectphaseZerror;paritycheckstellsrelativeparitywithoutmeasuringlogicalαβ",
+      "Noisyancillas/gates/correlatednoiseexcluded;offlinebasislabelenumeration,notgeneralquantumsimulatororhardwarethreshold"
+    ],
+    "counterexample": "Z1changesrelativephasewithsyndrome00;twoXflipsmimicanothersingleflip;physicalqubitcountaloneisnotlogicalreliability."
+  },
+  "147": {
+    "fixture": {
+      "query": [
+        0,
+        0
+      ],
+      "points": {
+        "A": [
+          1,
+          0
+        ],
+        "B": [
+          0,
+          2
+        ],
+        "C": [
+          3,
+          0
+        ],
+        "D": [
+          0,
+          4
+        ],
+        "E": [
+          5,
+          0
+        ],
+        "F": [
+          0,
+          6
+        ]
+      },
+      "k": 2,
+      "visited_candidates": [
+        "A",
+        "C",
+        "D"
+      ],
+      "authorized_ids": [
+        "B",
+        "C",
+        "E",
+        "F"
+      ]
+    },
+    "expected": {
+      "squared_L2": {
+        "A": 1,
+        "B": 4,
+        "C": 9,
+        "D": 16,
+        "E": 25,
+        "F": 36
+      },
+      "exact_top2": [
+        "A",
+        "B"
+      ],
+      "candidate_top2": [
+        "A",
+        "C"
+      ],
+      "candidate_recall_at2": 0.5,
+      "distance_counts": {
+        "exact": 6,
+        "candidate": 3
+      },
+      "exact_authorized_top2": [
+        "B",
+        "C"
+      ],
+      "global_top2_then_authorization": [
+        "B"
+      ],
+      "authorized_recall_global_top2_then_filter": 0.5
+    },
+    "formula": "squaredL2=sum((q_i-x_i)^2);recall@k=intersectionreturnedandexact_topk/k forfixedauthorizedcorpus,metric,embeddingversionandties",
+    "assumptions": [
+      "Explicitcandidatebudgetdemonstration;notHNSW/IVFimplementation,notwallclocklatencymeasurement",
+      "Euclideansquaredmetric,noembeddingscomputed;fixedfilterbeforegroundtruthforauthorizedscenario",
+      "Globalexacttop2A,BfiltersexcludesAandkeepsB;approxA,CfilterwouldkeepC,distinguishpaths"
+    ],
+    "counterexample": "Three ratherthansixdistanceevaluations doesnotprove2xfaster;retrievalrecallisnotanswercorrectnessorpermissiongrant."
+  },
+  "148": {
+    "fixture": {
+      "linear_samples": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "decimation_indices": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "linear_foreground": [
+        1,
+        0,
+        0
+      ],
+      "foreground_alpha": 0.5,
+      "linear_background": [
+        0,
+        0,
+        1
+      ],
+      "background_alpha": 1
+    },
+    "expected": {
+      "point_decimation": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pair_average_linear": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "srgb_encode_linear_half": 0.7353569830524495,
+      "srgb_decode_encoded_half": 0.21404114048223255,
+      "source_over_linear_rgb": [
+        0.5,
+        0,
+        0.5
+      ],
+      "output_alpha": 1,
+      "encoded_display_rgb": [
+        0.7353569830524495,
+        0,
+        0.7353569830524495
+      ],
+      "foreground_premultiplied": [
+        0.5,
+        0,
+        0
+      ]
+    },
+    "formula": "samplepairmean=(a+b)/2;encode(c)=12.92c if c<=.0031308 else1.055*c^(1/2.4)-.055;decode(e)=e/12.92 ife<=.04045 else((e+.055)/1.055)^2.4;sourceoverpremult=alpha_s*C_s+alpha_b*C_b*(1-alpha_s),alpha_o=alpha_s+alpha_b*(1-alpha_s)",
+    "assumptions": [
+      "Explicitlinear-lightRGBteachingpipeline;doesnotclaimallCSS/Canvasdefaultscompositeinlinearlight",
+      "Alpha iscoverage/opacity,notgammaencodedcolor;straightvspremultipliedmustbespecified",
+      "Noactualimageeditingorpixelbenchmark;GPTdiagramcolorsillustrativeonly"
+    ],
+    "counterexample": "Droppingalternatingsamplesselectsallblack;encoded0.5isnotlinear0.5;transparentpixelRGBanddisplaycoloraredifferent;samplingdoesnotcreategenuinefinedetail."
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "121": {
+    "fixture": {
+      "width_bits": 4,
+      "a": "0111",
+      "b": "0011",
+      "carry_in": 0
+    },
+    "expected": {
+      "sum_bits": "1010",
+      "carry_out": 0,
+      "unsigned": [
+        7,
+        3,
+        10
+      ],
+      "signed_twos_complement": [
+        7,
+        3,
+        -6
+      ],
+      "signed_overflow": true
+    },
+    "formula": "s_i=a_i XOR b_i XOR c_i; c_(i+1)=(a_i AND b_i) OR ((a_i XOR b_i) AND c_i)",
+    "bit_trace_lsb_first": [
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "assumptions": [
+      "Exactly4bits,LSBfirst tracecolumns a,b,carryin,sum,carryout",
+      "Samebits have signed or unsigned interpretation; signedoverflow is carryintoMSB XOR carryoutMSB"
+    ],
+    "counterexample": "Carryout0 does not imply signed no-overflow:7+3 gives signed-6."
+  },
+  "122": {
+    "fixture": {
+      "stages": [
+        "IF",
+        "ID",
+        "EX",
+        "MEM",
+        "WB"
+      ],
+      "instructions": [
+        "I1:LOAD r1,[100]",
+        "I2:ADD r2,r1,r3",
+        "I3:ADD r4,r2,r5"
+      ]
+    },
+    "expected": {
+      "forwarding_cycles": 8,
+      "no_hazard_baseline_cycles": 7,
+      "stall_cycles": 1,
+      "schedule": {
+        "I1": {
+          "IF": 1,
+          "ID": 2,
+          "EX": 3,
+          "MEM": 4,
+          "WB": 5
+        },
+        "I2": {
+          "IF": 2,
+          "ID": [
+            3,
+            4
+          ],
+          "EX": 5,
+          "MEM": 6,
+          "WB": 7
+        },
+        "I3": {
+          "IF": [
+            3,
+            4
+          ],
+          "ID": 5,
+          "EX": 6,
+          "MEM": 7,
+          "WB": 8
+        }
+      }
+    },
+    "assumptions": [
+      "Singleissue,inorder,5stage teachingpipeline,onecycleperstage",
+      "Full EX/MEM and MEM/WB forwarding; loaded value available afterMEM; immediatelyfollowingconsumer stalls1cycle",
+      "DuringstallI2heldinIDandI3heldinIF; no branches/cachemisses/resourceconflicts;EXresultforwardsto nextEX"
+    ],
+    "counterexample": "Forwarding removes ADD-to-ADD wait but cannot provide a load value beforeMEM completes; resultnotrealCPUbenchmark."
+  },
+  "123": {
+    "fixture": {
+      "instructions": [
+        "LOAD r1,[100]",
+        "LOAD r2,[104]",
+        "ADD r3,r1,r2",
+        "STORE [108],r3",
+        "HALT"
+      ],
+      "memory_initial": {
+        "100": 7,
+        "104": 5,
+        "108": 0
+      },
+      "cycles": {
+        "LOAD": 4,
+        "ADD": 1,
+        "STORE": 4,
+        "HALT": 1
+      },
+      "memory_access_cost_changed": {
+        "LOAD": 2,
+        "ADD": 1,
+        "STORE": 2,
+        "HALT": 1
+      }
+    },
+    "expected": {
+      "r1": 7,
+      "r2": 5,
+      "r3": 12,
+      "memory_final_108": 12,
+      "retired_instructions": 5,
+      "baseline_cycles": 14,
+      "baseline_cpi": 2.8,
+      "changed_cycles": 8,
+      "changed_cpi": 1.6,
+      "same_frequency_speedup": 1.75
+    },
+    "formula": "runtime=retiredinstructions*CPI/clockfrequency;syntheticcycles4+4+1+4+1=14",
+    "assumptions": [
+      "Nonoverlapped educationalinstructionmachine;allregistersinitialzero",
+      "CPIcountsHALT;instructionfetchcostalreadyincludedinspecifiedopcodecost",
+      "Fixedcyclesarenotactualhardwaremeasurements"
+    ],
+    "counterexample": "Fewer instructions neednotmeanlesstimeiftheircyclecostsarehigher;CPIcannotcompareunmatchedworkloadsorfrequencies."
+  },
+  "124": {
+    "fixture": {
+      "weight_bytes": 2000000000,
+      "operations_per_request": 4000000000,
+      "memory_bandwidth_bytes_per_second": 1000000000000,
+      "compute_operations_per_second": 100000000000000
+    },
+    "expected": {
+      "memory_lower_bound_seconds": 0.002,
+      "compute_lower_bound_seconds": 4e-05,
+      "combined_lower_bound_seconds": 0.002,
+      "arithmetic_intensity_ops_per_byte": 2,
+      "roofline_knee_ops_per_byte": 100,
+      "two_times_compute_lower_bound_seconds": 0.002,
+      "two_times_bandwidth_lower_bound_seconds": 0.001
+    },
+    "formula": "time>=max(bytes/bandwidth,ops/compute);2GB/1TBpersecond=2ms;4Gops/100Topspersecond=0.04ms",
+    "assumptions": [
+      "DecimalGB=10^9bytes,TB/s=10^12bytes/s;oneoperationmeansonespecifiedarithmeticoperationnotambiguousFLOPpair",
+      "Fixedsyntheticrequestreadseachweightonce;ignoresKVcache,activations,communication,scheduling,energy;limitsareoptimisticlowerboundsnotlatencymeasurements"
+    ],
+    "counterexample": "Doublingpeakcomputealoneleavesthe2msmemorylowerboundunchanged;HBMcapacity,bandwidth,packagingyieldandinterconnectsaredifferentconstraints."
+  }
+}

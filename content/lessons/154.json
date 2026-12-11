@@ -1,0 +1,294 @@
+{
+  "id": "154",
+  "unit_id": "T12-L3",
+  "slug": "technology-statistics-uncertainty",
+  "track": "T12",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L3",
+    "T09-L1"
+  ],
+  "prerequisites": [
+    "24",
+    "70"
+  ],
+  "original_title_zh": "做一份基于证据的技术调查",
+  "original_title_en": "Conducting an evidence-based technology investigation",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-154"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "dek": "Read 20 paired task results before interpreting a 15-point score increase or an uncertainty interval.",
+    "scenario": "A chart says an AI system improved from 75% to 90%. What was counted, and what does that change support?",
+    "walkthrough": [
+      {
+        "title": "Count all tasks",
+        "text": "14+1+4+1=20 paired cases."
+      },
+      {
+        "title": "Compute proportions",
+        "text": "Baseline 15/20=75%; candidate 18/20=90%."
+      },
+      {
+        "title": "Name the change",
+        "text": "Three extra successes; 15 percentage points; 20% relative increase."
+      },
+      {
+        "title": "State uncertainty scope",
+        "text": "Wilson interval is for candidate proportion under explicit sampling assumptions, not paired improvement."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A 15% increase means 15 percentage points.",
+        "correction": "Relative percent and absolute percentage-point change differ."
+      },
+      {
+        "claim": "A confidence interval repairs a biased benchmark.",
+        "correction": "Its sampling assumptions do not remove selection bias or measurement mismatch."
+      }
+    ],
+    "industry": {
+      "title": "Keep counts and regressions visible",
+      "body": "A useful report retains the denominator, paired disagreements, task scope and critical subgroup failures."
+    },
+    "ai": {
+      "title": "Check the evaluation’s maintenance status",
+      "body": "The observed METR page is explicitly no longer actively updated; dated methodology should not be presented as a live frontier ranking."
+    },
+    "takeaways": [
+      "State numerator, denominator and success rule.",
+      "Preserve pairing and distinguish relative percent from percentage points.",
+      "Match uncertainty and generalization claims to the actual sampling design."
+    ],
+    "glossary": [
+      {
+        "term": "Percentage point",
+        "definition": "An absolute difference between two percentages."
+      },
+      {
+        "term": "Paired comparison",
+        "definition": "Two systems evaluated on the same cases with results linked by case."
+      },
+      {
+        "term": "Sampling model",
+        "definition": "Assumptions describing how observed cases relate to a target population."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "A percentage requires a denominator",
+        "paragraphs": [
+          "A task-success percentage divides successful tasks by eligible attempted tasks under a defined rule. State the task set, grading criteria, time and resource budget, and how errors or missing results are counted. A reported 90% can describe 18 of 20 cases or 9000 of 10000; the same percentage carries different sampling information. It also means little if failed attempts are quietly removed from the denominator.",
+          "This teaching fixture compares two hypothetical systems on the same 20 tasks. It is supplied count data, not an AI evaluation we ran. Baseline succeeds on 15 tasks and candidate on 18, giving 75% and 90%. The absolute change is 15 percentage points; the relative increase in the success fraction is (90 − 75) / 75 = 20%. Percentage points and relative percent are not interchangeable."
+        ]
+      },
+      {
+        "heading": "Paired results retain disagreement",
+        "paragraphs": [
+          "Of the 20 tasks, both systems succeed on 14, only baseline succeeds on 1, only candidate succeeds on 4, and neither succeeds on 1. These four cells sum to 20. Baseline total is 14+1=15; candidate total is 14+4=18. Candidate therefore gains three successes overall, but also loses one previously successful case. The total alone hides that regression.",
+          "Pairing matters because these systems face the same task difficulty. An uncertainty calculation for the difference should respect the paired design and the discordant cases, rather than treating the two proportions as unrelated samples. Examine the regressed task and relevant subgroups before concluding that a higher aggregate score makes every user better off."
+        ]
+      },
+      {
+        "heading": "An interval needs a sampling model",
+        "paragraphs": [
+          "For illustration only, assume 20 independent Bernoulli task draws from a defined target distribution. With candidate proportion p=18/20 and z=1.96, the Wilson interval has center (p+z²/(2n))/(1+z²/n) and half-width z·sqrt(p(1−p)/n+z²/(4n²))/(1+z²/n), where n=20. It is approximately 0.699 to 0.972, or 69.9% to 97.2%.",
+          "This is an interval for the candidate’s success proportion under the stated sampling model, not an interval for the paired improvement. A handpicked fixed set does not establish those population-sampling assumptions. The 95% label describes the interval procedure’s repeated-sampling coverage, approximately under its assumptions; it is not a promise that 95% of future tasks will succeed or that this specific unknown parameter has a frequentist probability assigned to it."
+        ]
+      },
+      {
+        "heading": "Selection and measurement can dominate arithmetic",
+        "paragraphs": [
+          "If a benchmark overrepresents short English coding tasks, it may not predict long multilingual operational work. Task leakage, changed tools, retry limits and grading ambiguity can alter a score. Keep benchmark version and evaluation harness visible. Compare the same scope before attributing a score change to a model rather than to easier tasks, more compute or a different success definition.",
+          "Subgroups can also move differently from the aggregate. A deployment decision may require a minimum success rate for a critical group, not just a weighted average dominated by frequent easy work. Include counts and failure types with the score, and distinguish descriptive comparison from a causal claim that the model change caused a measured business improvement."
+        ]
+      },
+      {
+        "heading": "Current evidence needs visible maintenance status",
+        "paragraphs": [
+          "The METR time-horizon page observed on December 11, 2026 says it is no longer actively updated and identifies September 8 as its last update. Its method relates task completion probability to human-expert task duration; it is not the elapsed runtime of an agent or a live frontier leaderboard. Reading that maintenance status is part of interpreting current evidence, not a minor footnote.",
+          "The 2026 AI Index similarly combines different technical, economic and social indicators with their own sources and periods. NIST’s statistical handbook supplies the Wilson formula, not a guarantee that any chosen AI task set is representative. Our fixture’s counts and interval are reproducible arithmetic; the broader judgment still requires an honest denominator, measurement design and evidence boundary."
+        ]
+      }
+    ],
+    "title": "Technology statistics: denominators, samples and uncertainty",
+    "diagram": {
+      "kind": "grid",
+      "title": "Technology statistics: denominators, samples and uncertainty",
+      "nodes": [
+        {
+          "label": "Same 20 tasks",
+          "detail": "Both succeed:14; baseline only:1; candidate only:4; neither:1"
+        },
+        {
+          "label": "Scores",
+          "detail": "15/20=75%; 18/20=90%"
+        },
+        {
+          "label": "Change",
+          "detail": "+3 successes; +15 percentage points; +20% relative"
+        },
+        {
+          "label": "Conditional interval",
+          "detail": "Candidate Wilson ≈69.9–97.2%; not an interval for paired improvement"
+        }
+      ],
+      "caption": "Synthetic counts, no model run. Wilson illustration assumes independent draws from a defined target distribution; handpicked cases do not establish population inference.",
+      "alt": "Fourteen tasks succeed on both systems, one only on baseline, four only on candidate, and one on neither. Scores are 75% and 90%, with one regression despite three net gains."
+    }
+  },
+  "zh": {
+    "dek": "先读懂20项配对结果，再解释15个百分点提升和不确定性区间。",
+    "scenario": "图表说AI系统从75%提高到90%，数了什么，能支持多大范围的结论？",
+    "walkthrough": [
+      {
+        "title": "计入全部任务",
+        "text": "14+1+4+1=20项配对案例。"
+      },
+      {
+        "title": "计算比例",
+        "text": "基础15/20=75%，候选18/20=90%。"
+      },
+      {
+        "title": "说清变化",
+        "text": "多成功3项，增15个百分点，成功比例相对增20%。"
+      },
+      {
+        "title": "限定不确定性",
+        "text": "Wilson只说明明确抽样假设下候选比例，不是配对改进区间。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "增加15%就是增加15个百分点。",
+        "correction": "相对百分比与绝对百分点变化不同。"
+      },
+      {
+        "claim": "有置信区间就能消除基准偏差。",
+        "correction": "抽样假设不能消除选取偏差或测量错位。"
+      }
+    ],
+    "industry": {
+      "title": "保留计数与退步案例",
+      "body": "有用报告应保留分母、配对分歧、任务范围和关键群体失败。"
+    },
+    "ai": {
+      "title": "核对评测维护状态",
+      "body": "所核对METR页面明确不再持续更新，注明日期的方法资料不能当成实时前沿排名。"
+    },
+    "takeaways": [
+      "写清分子、分母与成功规则。",
+      "保留配对关系，区分相对百分比和百分点。",
+      "让不确定性与推广结论符合真实抽样设计。"
+    ],
+    "glossary": [
+      {
+        "term": "百分点",
+        "definition": "两个百分比之间的绝对差值。"
+      },
+      {
+        "term": "配对比较",
+        "definition": "在相同案例上评估两系统，并按案例连接结果。"
+      },
+      {
+        "term": "抽样模型",
+        "definition": "说明所观察案例怎样关联到目标总体的假设。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "百分比首先要说清分母",
+        "paragraphs": [
+          "任务成功率是按明确规则，用成功任务数除以符合条件的尝试任务数。要说明任务集、评分条件、时间与资源预算，以及错误和缺失结果怎样计入。90%可能指20次里成功18次，也可能指10000次里成功9000次；比例相同，抽样信息却不同。若把失败悄悄移出分母，数字更失去可比性。",
+          "本教学例子让两个假设系统面对相同20项任务，使用给定计数，不是我们实际运行的AI评测。基础方案成功15项，候选成功18项，分别为75%和90%。绝对变化是15个百分点；成功比例的相对增长为(90−75)/75=20%。百分点与相对百分比不能混用。"
+        ]
+      },
+      {
+        "heading": "配对结果保留了分歧",
+        "paragraphs": [
+          "20项任务中，两边都成功14项，仅基础方案成功1项，仅候选成功4项，两边都失败1项，合计20。基础总数14+1=15，候选14+4=18，所以总体多成功3项，但也失去了一项原本成功的案例。只看总分，会掩盖这项退步。",
+          "两系统面对的是相同难度任务，因此配对关系很重要。若计算差异的不确定性，应尊重配对设计和不一致结果，而不能把两个比例当作完全无关的样本。还要检查退步的任务及有关群体，不能因为总体分数更高，就推断每位用户都受益。"
+        ]
+      },
+      {
+        "heading": "区间需要抽样模型",
+        "paragraphs": [
+          "仅为说明方法，假设20项任务来自已定义目标分布的独立伯努利抽样。候选比例p=18/20，n=20，z=1.96。Wilson区间中心为(p+z²/(2n))/(1+z²/n)，半宽为z·sqrt(p(1−p)/n+z²/(4n²))/(1+z²/n)，结果约为0.699到0.972，即69.9%—97.2%。",
+          "这是上述抽样模型下候选成功比例的区间，不是配对改进幅度的区间。人工挑选的固定案例，并不能证明总体抽样假设成立。95%描述的是该区间方法在重复抽样中的近似覆盖表现，不是承诺未来95%的任务都会成功，也不是给这个固定未知参数赋予频率学意义的概率。"
+        ]
+      },
+      {
+        "heading": "选择与测量可能比算术影响更大",
+        "paragraphs": [
+          "如果基准主要是短英文编程任务，就未必能预测长时间、多语言的实际工作。任务泄漏、工具改变、重试次数和评分歧义，都能改变分数。应显示基准版本和评测流程；比较同一范围后，才能讨论变化是否来自模型，而不是任务更容易、计算更多或成功定义改变。",
+          "不同群体也可能与总体走向不同。部署决策可能要求关键群体达到最低成功水平，而不能只看由大量简单任务主导的加权平均。报告比例时应同时给出计数和失败类型，并区分描述性比较，与“模型变化导致业务改善”的因果主张。"
+        ]
+      },
+      {
+        "heading": "当前证据还要看维护状态",
+        "paragraphs": [
+          "2026年12月11日核对的METR时间跨度页面明确写着不再持续更新，最后更新为9月8日。它把任务完成概率与人类专家任务时长联系起来，不是智能体自身运行耗时，也不是实时前沿排行榜。读取这种维护状态，是理解证据的一部分，而不只是小字附注。",
+          "2026 AI Index也把技术、经济和社会指标汇集到一起，各自有不同来源和统计期间。NIST统计手册提供Wilson公式，却不能保证随手选择的AI任务集具有代表性。本例计数与区间可以复算，但更广泛的判断，仍需要诚实分母、合理测量设计和清楚证据边界。"
+        ]
+      }
+    ],
+    "title": "技术统计：分母、样本与不确定性",
+    "diagram": {
+      "kind": "grid",
+      "title": "技术统计：分母、样本与不确定性",
+      "nodes": [
+        {
+          "label": "相同20项任务",
+          "detail": "都成功14；仅基础1；仅候选4；都失败1"
+        },
+        {
+          "label": "成功比例",
+          "detail": "15/20=75%；18/20=90%"
+        },
+        {
+          "label": "变化口径",
+          "detail": "多成功3项；增15个百分点；相对增20%"
+        },
+        {
+          "label": "有条件的区间",
+          "detail": "候选Wilson约69.9%—97.2%，不是配对差异区间"
+        }
+      ],
+      "caption": "合成计数，未运行模型。Wilson示例假设来自明确目标分布的独立抽样；人工挑选案例不能证明总体推断条件。",
+      "alt": "配对表中都成功14、仅基础1、仅候选4、都失败1，得到75%与90%；净多成功3项，同时仍有1项退步。"
+    }
+  },
+  "sources": [
+    {
+      "id": "nist-wilson",
+      "title": "NIST · Confidence intervals for proportions",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "supports": "Wilson interval formula; application requires a justified sampling model.",
+      "supports_zh": "Wilson区间公式；应用需要有依据的抽样模型。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "metr-status",
+      "title": "METR · Task-completion time horizons",
+      "url": "https://metr.org/time-horizons/",
+      "supports": "Observed page says no longer actively updated, last updated 2026-09-08; method concerns human task duration and success probability.",
+      "supports_zh": "页面明确不再持续更新，最后更新2026-09-08；方法研究人类任务时长与成功概率。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "ai-index-periods",
+      "title": "Stanford HAI · 2026 AI Index",
+      "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+      "supports": "Different technical, economic and social indicators retain different underlying measurement periods.",
+      "supports_zh": "技术、经济与社会指标各有不同原始统计期间。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

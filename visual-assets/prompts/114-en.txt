@@ -1,0 +1,10 @@
+Use case: scientific-educational. Create a finished 1024×1536 portrait computer-science teaching infographic, primarily meaningful diagrams integrated with crisp readable type, not a text article. Established project style: warm ivory paper, deep navy headings, orange highlights, teal secondary traces, clean editorial illustrations and spacious gutters. Accurate original drawings, arrows only for actual relationships. Every text below must be legible, with natural line wrapping and at least40px outer margins. Separate panels show the complete fixed example and causal mechanism. No brand logos, no exercise, no decorative filler. Modern AI connection must be inside the diagram story, not a detached news card. Use only requested language except identifiers, formulas and conventional computing terms. All titles explicitly identify topic. Keep entire footer safely inside image.
+TITLE: Breadth-first search and Dijkstra shortest paths
+SUBTITLE: Fewest edges and lowest total cost are different questions.
+TOP main accurate directed graph fiveverticesS,A,B,C,T, exactlyfivearrows S→A cost1; S→B cost4; A→C cost1; C→T cost1; B→T cost1. No otheredges. ArrangeSleft,Auppermiddle,Cupperright,Tfar-right,Blowermiddle. Arrowheadsclear; graphgeometrynotcost.
+MIDDLE comparetwo colored route strips:
+BFS: FIFO queue; first discovery. S→B→T =2edges, cost4+1=5. Process queue [S]→[A,B]→[B,C]→[C,T]→[T]→[]. NeighborsAthenB.
+Dijkstra: minimum tentative cost; nonnegative weights. Settle S:0 → A:1 → C:2 → T:3. Best route S→A→C→T, cost1+1+1=3. Relax u→v: d[v]←min(d[v],d[u]+w).
+LOWER failure/engineering diagram: Stop when target is popped as valid minimum, not first seen. If duplicate heap entries are used, skip stale distances. Negative weights break this settled-distance guarantee.
+AI graph retrieval illustration: documents→relationshipgraph→evidencecheckedanswer. Shortest path does not prove truth or access permission. GraphRAG uses relationships and summaries, not automatically travel costs.
+Footer: BFS O(V+E). Dijkstra with indexed binary heap O((V+E)log V). Fixed synthetic costs; directed edges; no hidden reverse routes.

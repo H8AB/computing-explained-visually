@@ -1,0 +1,311 @@
+{
+  "id": "127",
+  "unit_id": "T05-L3",
+  "slug": "bounded-queues-backpressure",
+  "track": "T05",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L3",
+    "T03-L1"
+  ],
+  "prerequisites": [
+    "14",
+    "43"
+  ],
+  "original_title_zh": "做一个调度与并发实验",
+  "original_title_en": "Following a scheduling and concurrency example",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-127"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Bounded queues, producers, consumers and backpressure",
+    "dek": "Track a two-slot queue, then explain waiting, wakeup and shutdown.",
+    "scenario": "Image decoding can outrun AI annotation; the producer needs a clear capacity signal.",
+    "sections": [
+      {
+        "heading": "A queue connects work rates, not just objects",
+        "paragraphs": [
+          "A photo pipeline has a producer decoding images and a consumer creating AI annotations. A FIFO queue holds items in arrival order between them. If production remains faster than consumption, an unbounded queue can keep growing until memory or acceptable waiting time is exhausted. A bounded queue makes the capacity decision explicit, but the producer still needs a policy when the bound is reached.",
+          "Our model holds at most two waiting items. The capacity does not include work already removed by a consumer, nor does an item count directly bound byte usage when images differ in size. Backpressure means communicating downstream limits upstream so production slows or admission is reduced. Silently discarding an item is a different policy and must not be described as lossless blocking."
+        ]
+      },
+      {
+        "heading": "Trace every admission and removal",
+        "paragraphs": [
+          "Put A into the empty queue: [A]. Put B: [A,B]. Attempt to put C while the queue is full; C is not admitted, and the queue remains [A,B]. A consumer removes A, leaving [B]. The producer retries after rechecking available capacity and puts C, producing [B,C]. Subsequent removals return B then C, leaving [C] and then [].",
+          "Exactly three items were admitted and exactly three were consumed. At every stable state, 0≤queue length≤2; admitted minus consumed equals the number waiting in this simple model. Count attempts separately: the first attempt for C did not create a second C. An enqueue acknowledgment should have a defined meaning, because retrying an operation whose outcome is unknown may otherwise duplicate work."
+        ]
+      },
+      {
+        "heading": "Check and wait under the same synchronization protocol",
+        "paragraphs": [
+          "A concurrent bounded queue typically protects its items and closed state with one mutex, plus conditions for not-empty and not-full. A producer checks the not-full condition while holding the mutex. Waiting atomically releases the mutex and suspends the thread; after waking, it reacquires the mutex and checks the condition again in a loop before modifying the queue.",
+          "Notification is a prompt to reconsider the condition, not a reservation of a slot. Another producer can fill the slot before this waiter resumes, and some APIs allow spurious wakeups. Checking size outside the synchronization protocol and then putting later is a race. Current Python queue documentation explicitly warns that size, empty and full observations do not guarantee the next operation will avoid blocking."
+        ]
+      },
+      {
+        "heading": "Shutdown, failure and ownership need explicit states",
+        "paragraphs": [
+          "In this lesson, closing the queue rejects all new puts while allowing already admitted items to drain. A closed empty queue tells a consumer there will be no future item; it is not an ordinary temporary empty state. Cancellation must wake affected waiters, and callers must know whether an in-flight item was admitted, completed or abandoned. A queue removal alone is not a durable completion record.",
+          "An AI annotation worker can fail after taking an item. A production design may require a separate acknowledgment, retry identifier and durable source record. Increasing the queue bound absorbs bursts but can increase latency and memory; it cannot fix a permanently overloaded consumer. Dropping old previews, rejecting new requests and blocking a producer can each be reasonable, but they implement different user-visible promises."
+        ]
+      },
+      {
+        "heading": "Current serving systems expose multiple capacity boundaries",
+        "paragraphs": [
+          "Ray Serve’s current configuration distinguishes queued requests at callers from ongoing requests sent to replicas. These are different stages of a real AI request path, so a single bounded queue diagram should not be mistaken for the full serving system. The observed documentation supplies an application context, while this lesson’s two-slot trace stays intentionally deterministic.",
+          "Separate queue delay, active processing time and end-to-end deadline when evaluating an AI photo workflow. If the user cancels, stop unnecessary upstream work and define how queued versus running items are handled. The companion model checks FIFO order, capacity, admission counts and closed-state behavior. It does not run Ray, benchmark inference, provide durable delivery or claim that every runtime uses these exact condition variables."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Bounded queues, producers, consumers and backpressure",
+      "nodes": [
+        {
+          "label": "Fill",
+          "detail": "put A→[A]; put B→[A,B]"
+        },
+        {
+          "label": "Full",
+          "detail": "try C blocks; queue stays [A,B]"
+        },
+        {
+          "label": "Resume",
+          "detail": "get A→[B]; retry C→[B,C]"
+        },
+        {
+          "label": "Drain and close",
+          "detail": "get B→[C]; get C→[]; close rejects new puts"
+        }
+      ],
+      "caption": "Track a two-slot queue, then explain waiting, wakeup and shutdown.",
+      "alt": "A and B fill a FIFO queue with capacity 2, so C waits outside. Removing A lets the producer recheck and admit C, after which B then C are consumed. Three items enter and three leave; closing rejects new puts and permits draining, while wakeup always requires rechecking the shared condition."
+    },
+    "walkthrough": [
+      {
+        "title": "Admit two items",
+        "text": "A and B fill the two waiting slots."
+      },
+      {
+        "title": "Wait without duplicating",
+        "text": "C is not admitted while full."
+      },
+      {
+        "title": "Recheck after wakeup",
+        "text": "After A is removed, a producer rechecks and admits C."
+      },
+      {
+        "title": "Drain with a stated shutdown rule",
+        "text": "B then C are consumed; closed rejects new work."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Notification reserves a slot for the awakened producer.",
+        "correction": "Reacquire the lock and recheck; another producer may win first."
+      },
+      {
+        "claim": "Two waiting slots bound the whole AI service’s memory.",
+        "correction": "Item bytes, running jobs, caches and downstream queues are separate resources."
+      }
+    ],
+    "industry": {
+      "title": "Capacity exists at several request stages",
+      "body": "Current serving configuration separately limits waiting and ongoing requests; measure the right stage."
+    },
+    "ai": {
+      "title": "Cancel unnecessary upstream AI work",
+      "body": "An annotation pipeline needs distinct handling for queued, running and completed jobs when the user cancels."
+    },
+    "takeaways": [
+      "A queue connects work rates, not just objects",
+      "Check and wait under the same synchronization protocol",
+      "Current serving systems expose multiple capacity boundaries"
+    ],
+    "glossary": [
+      {
+        "term": "FIFO",
+        "definition": "Remove admitted items in their arrival order."
+      },
+      {
+        "term": "Backpressure",
+        "definition": "Propagate downstream limits upstream to control production or admission."
+      },
+      {
+        "term": "Condition variable",
+        "definition": "A mechanism for waiting and rechecking a shared-state condition with a mutex."
+      },
+      {
+        "term": "Admission",
+        "definition": "The point at which the queue accepts responsibility for an item under its contract."
+      }
+    ]
+  },
+  "zh": {
+    "title": "有界队列、生产者消费者与背压",
+    "dek": "跟踪两格队列，再说明等待、唤醒与关闭。",
+    "scenario": "图片解码可能快于AI标注，上游需要明确知道容量限制。",
+    "sections": [
+      {
+        "heading": "队列连接处理速率，不只是存放对象",
+        "paragraphs": [
+          "相册流水线一边解码图片，一边由AI工作进程生成标签。先进先出队列按到达顺序保存两者之间的待处理任务。若生产长期快于消费，无界队列会持续增长，直到内存不足或等待时间不可接受。有界队列让容量成为明确选择，但达到上限后，生产者究竟等待、拒绝还是丢弃，也必须有约定。",
+          "本模型最多保存两个等待项，不包括消费者已经取走、正在处理的任务。图片大小不同，限制项目数也不等于限制总字节数。背压是把下游的处理限制传回上游，让生产减速或减少接入。静默丢弃属于另一种策略，不能把它说成无损等待，更不能只画一个队列就隐去这一差别。"
+        ]
+      },
+      {
+        "heading": "逐项跟踪接入与取出",
+        "paragraphs": [
+          "空队列放入A，变成[A]；再放入B，成为[A,B]。此时尝试放入C，因为已满，C尚未被接受，队列仍为[A,B]。消费者取出A，剩下[B]；生产者重新检查有空位后再放C，得到[B,C]。之后依次取出B、C，队列先为[C]，最后为空。每一步都能核对项目是否真正进入。",
+          "成功接入恰好三项，消费也恰好三项。各稳定状态都满足队列长度在0到2之间；在这个简单模型中，已接入数减去已消费数，等于等待项数。尝试次数要另算，第一次放C失败并没有生成第二个C。接入确认需要明确含义，否则结果未知后重试，可能把同一任务重复送入。"
+        ]
+      },
+      {
+        "heading": "检查与等待必须属于同一同步协议",
+        "paragraphs": [
+          "并发有界队列通常用一把互斥锁保护数据和关闭状态，再设置“非空”“未满”两个条件。生产者持锁检查未满条件；等待时，以原子方式释放锁并挂起；醒来后重新取得锁，再用循环检查条件，确认满足才修改队列。不能把检查与修改拆到互不保护的两个时刻。",
+          "通知只表示可以重新检查条件，不等于替某个等待者预留了位置。它恢复运行之前，另一个生产者可能先填满空位；部分接口还允许没有对应状态改变的唤醒。当前Python队列文档明确提醒：观察到大小、空或满，并不能保证下一步操作不会阻塞。应用应使用队列本身的同步操作，而不是靠一次快照猜测。"
+        ]
+      },
+      {
+        "heading": "关闭、失败与任务归属需要明确状态",
+        "paragraphs": [
+          "本课约定关闭之后拒绝所有新放入，但允许已经接入的项目继续被取完。关闭且为空，表示不会再有后续项目，与暂时为空不同。取消操作还应唤醒相关等待者，并说明正在进行的任务是已接入、已完成还是被放弃。仅从队列取走，不等于已经形成持久的完成记录。",
+          "AI标注进程可能在取出任务后失败，生产系统还需另行设计确认、重试标识与可靠的来源记录。增大队列可以吸收短暂突发，却会增加内存和等待，无法修复长期过载。丢弃旧预览、拒绝新请求、让上游等待，都可能合理，但对用户承诺的行为不同，不能混为一谈。"
+        ]
+      },
+      {
+        "heading": "当代推理服务存在多层容量边界",
+        "paragraphs": [
+          "当前Ray Serve配置文档区分调用方排队请求，以及已经发给副本的处理中请求。这些属于真实AI请求路径的不同阶段，因此不能把一个两格队列当成整个推理系统。文档提供现实应用背景，本课的两格轨迹则刻意保持确定，便于逐项核对机制与条件。",
+          "评估AI相册流程时，应分开记录排队等待、主动处理耗时和端到端截止时间。用户取消后，应停止不必要的上游工作，并说明等待任务与正在执行任务如何处理。配套模型核对顺序、容量、接入数量和关闭状态，不运行Ray、不测量推理，不提供持久投递，也不声称所有运行时采用完全相同的条件变量。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "有界队列、生产者消费者与背压",
+      "nodes": [
+        {
+          "label": "填满",
+          "detail": "放A→[A]；放B→[A,B]"
+        },
+        {
+          "label": "已满",
+          "detail": "尝试放C等待；队列仍为[A,B]"
+        },
+        {
+          "label": "恢复",
+          "detail": "取A→[B]；重试放C→[B,C]"
+        },
+        {
+          "label": "取完并关闭",
+          "detail": "取B→[C]；取C→[]；关闭后拒绝新放入"
+        }
+      ],
+      "caption": "跟踪两格队列，再说明等待、唤醒与关闭。",
+      "alt": "A、B占满容量为2的先进先出队列，C在外等待。取出A后，生产者重查条件并接入C，再依次消费B、C。共接入和消费三项；关闭后拒绝新放入、允许取完，任何唤醒都需要重查共享条件。"
+    },
+    "walkthrough": [
+      {
+        "title": "接入两项",
+        "text": "A、B占满两个等待位置。"
+      },
+      {
+        "title": "等待而不重复接入",
+        "text": "队列满时C尚未进入。"
+      },
+      {
+        "title": "醒来后重新检查",
+        "text": "取走A后，生产者重新检查再接入C。"
+      },
+      {
+        "title": "按约定关闭并取完",
+        "text": "依次消费B、C，关闭后拒绝新任务。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "通知就替被唤醒者预留了一个位置。",
+        "correction": "应重新持锁检查，另一个生产者可能先进入。"
+      },
+      {
+        "claim": "两个等待位置就限制了整个AI服务的内存。",
+        "correction": "项目字节数、运行任务、缓存和下游队列都是不同资源。"
+      }
+    ],
+    "industry": {
+      "title": "请求链路存在多层容量",
+      "body": "当前服务配置分别限制等待与处理中请求，应测量相应阶段。"
+    },
+    "ai": {
+      "title": "取消后停止不必要的上游工作",
+      "body": "用户取消标注时，需要分别处理等待、运行和已完成任务。"
+    },
+    "takeaways": [
+      "队列连接处理速率，不只是存放对象",
+      "检查与等待必须属于同一同步协议",
+      "当代推理服务存在多层容量边界"
+    ],
+    "glossary": [
+      {
+        "term": "先进先出",
+        "definition": "按已接入项目的到达顺序取出。"
+      },
+      {
+        "term": "背压",
+        "definition": "将下游限制传给上游，控制生产或接入。"
+      },
+      {
+        "term": "条件变量",
+        "definition": "配合互斥锁等待并重新检查共享条件的机制。"
+      },
+      {
+        "term": "接入",
+        "definition": "队列按约定真正接受项目的时刻。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python queue reference",
+      "url": "https://docs.python.org/3/library/queue.html",
+      "supports": "Synchronized bounded queues and non-guaranteeing size snapshots.",
+      "supports_zh": "核对同步有界队列与大小快照不能保证后续操作。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "OSTEP — Condition Variables",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+      "supports": "Wait/recheck protocol and producer-consumer coordination.",
+      "supports_zh": "核对等待后重查与生产者消费者协调。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Ray Serve configuration",
+      "url": "https://docs.ray.io/en/latest/serve/configure-serve-deployment.html",
+      "supports": "Observed Ray2.61.0 page distinguishes queued and ongoing requests.",
+      "supports_zh": "观察到Ray2.61.0页面分别约定排队与处理中请求。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

@@ -1,0 +1,302 @@
+{
+  "id": "111",
+  "unit_id": "T02-L4",
+  "slug": "pure-functions-side-effects",
+  "track": "T02",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T02-L4",
+    "T02-L1"
+  ],
+  "prerequisites": [
+    "06",
+    "50"
+  ],
+  "original_title_zh": "怎样让复杂程序更容易推理",
+  "original_title_en": "Making complex programs easier to reason about",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-111"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Pure functions, shared state and side effects",
+    "dek": "Make repeated calculations predictable; make effects explicit.",
+    "scenario": "A retried bill calculation adds the same fee twice.",
+    "sections": [
+      {
+        "heading": "Make the result depend on explicit inputs",
+        "paragraphs": [
+          "A pure function returns the same result for the same input values and does not change state outside its calculation. The relevant inputs must include every value that affects the result. Reading a clock, random generator, hidden tax setting or mutable global cache introduces another dependency even when the function’s printed signature looks simple.",
+          "A bill example uses item prices (1000, 500), quantity one for each, and an explicit fee of 100 integer cents. The pure calculation total(prices, fee) returns 1600. Prices and fee are fictional CNY teaching values. Returning an integer also avoids a caller later modifying a returned shared list and thereby changing what appears to be a previous result."
+        ]
+      },
+      {
+        "heading": "A small mutation can make retries change the bill",
+        "paragraphs": [
+          "A flawed function appends the fee to a shared list and then sums it. Starting with shared=[1000,500], the first call appends 100 and returns 1600. A second identical-looking call appends another 100, producing [1000,500,100,100] and returning 1700. The hidden input is the previous call’s mutation.",
+          "By contrast, sum(prices) + fee reads the immutable tuple (1000,500) and returns 1600 on both calls. The unchanged input makes retry reasoning local: replay the same values and obtain the same answer. This calculation still does not guarantee that a payment request sent twice will charge only once; external effects require their own identity and coordination."
+        ]
+      },
+      {
+        "heading": "Separate deciding from doing",
+        "paragraphs": [
+          "A useful architecture places the deterministic decision in a small core and performs necessary effects at a boundary. Read validated bill rows, pass explicit price values to the calculation, and then write the selected result once. The core can instead return a description of an intended action for the outer layer to authorize and execute.",
+          "This separation does not eliminate I/O, logging, persistence or user interaction from the application. It makes their order visible. If writing fails, report that state rather than pretending the pure calculation also saved the file. If policy depends on current date or exchange rate, capture those values with their units and source, then pass them explicitly."
+        ]
+      },
+      {
+        "heading": "Immutability is useful but must be defined deeply enough",
+        "paragraphs": [
+          "A tuple prevents changing its own entries, but a tuple can still contain mutable lists. A frozen dataclass prevents ordinary field assignment without automatically freezing every object referenced by its fields. Choose a representation that matches the update contract, and do not infer deep immutability merely from an outer container’s label.",
+          "Copying whole state on every change can be costly. Persistent data structures, narrow immutable records or carefully owned mutable buffers offer different tradeoffs. Mutation inside a private calculation can remain unobservable to callers, so implementation style alone does not decide purity. What matters here is the observable result and effects under the stated input and resource assumptions."
+        ]
+      },
+      {
+        "heading": "AI-generated refactors need observable-behavior checks",
+        "paragraphs": [
+          "Current coding-agent workflows make it cheap to propose refactors and cache calculations. A pure, explicitly parameterized core gives such tools a smaller behavior contract to inspect. Yet a cache is valid only when its key covers all result-affecting inputs, including policy or data versions. Reusing a result after the fee policy changes is a correctness error.",
+          "Compare repeated calls, changed fees and the original input after execution. Those checks establish evidence for this fixed implementation and contract, not a proof of all future inputs. Runtime permissions and static type annotations provide different controls; neither alone explains or prevents a duplicated fee caused by hidden shared state."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Pure functions, shared state and side effects",
+      "nodes": [
+        {
+          "label": "Inputs",
+          "detail": "prices=(1000,500), fee=100 cents"
+        },
+        {
+          "label": "Pure core",
+          "detail": "sum(prices)+fee → 1600, then 1600"
+        },
+        {
+          "label": "Shared-state bug",
+          "detail": "append fee → 1600, then 1700"
+        },
+        {
+          "label": "Effect boundary",
+          "detail": "Validate → calculate → publish"
+        }
+      ],
+      "caption": "Fictional CNY cents; deterministic calculation does not make an external payment idempotent.",
+      "alt": "Pure sum((1000,500))+100 returns 1600 on both calls with unchanged input. Mutating shared=[1000,500] by appending 100 returns 1600 then 1700. Validation and pure decisions precede separately authorized writes or payments."
+    },
+    "walkthrough": [
+      {
+        "title": "Start",
+        "text": "prices=(1000,500), fee=100; shared=[1000,500]."
+      },
+      {
+        "title": "Pure calls",
+        "text": "The expression sum(prices)+fee returns 1600 twice and leaves prices unchanged."
+      },
+      {
+        "title": "Mutating calls",
+        "text": "Append-and-sum returns 1600, then 1700; shared becomes [1000,500,100,100]."
+      },
+      {
+        "title": "Separate effects",
+        "text": "The outer layer authorizes and performs output publication or payment separately."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Pure calculations make all retries safe.",
+        "correction": "External effects need separate idempotency controls."
+      },
+      {
+        "claim": "A frozen outer object is deeply immutable.",
+        "correction": "Its fields can still reference mutable objects."
+      }
+    ],
+    "industry": {
+      "title": "Business rules",
+      "body": "Explicit inputs make policy changes and cached-result keys reviewable."
+    },
+    "ai": {
+      "title": "AI refactoring",
+      "body": "Check repeated calls and hidden dependencies before accepting generated refactors."
+    },
+    "takeaways": [
+      "Expose every dependency that changes the result.",
+      "Keep deterministic decisions distinct from necessary effects.",
+      "Check the depth and cost of immutability."
+    ],
+    "glossary": [
+      {
+        "term": "Pure function",
+        "definition": "Same input values produce the same observable result without external state changes."
+      },
+      {
+        "term": "Side effect",
+        "definition": "An observable change outside the returned calculation result."
+      },
+      {
+        "term": "Referential transparency",
+        "definition": "Replacing an expression by its result preserves the relevant behavior."
+      }
+    ]
+  },
+  "zh": {
+    "title": "纯函数、共享状态与副作用",
+    "dek": "让重复计算可预测，让副作用有明确边界。",
+    "scenario": "重试一次账单计算，为什么同一笔费用被重复加入？",
+    "sections": [
+      {
+        "heading": "把决定结果的输入写清楚",
+        "paragraphs": [
+          "纯函数在输入值相同的条件下返回相同结果，并且不会改变计算之外的可观察状态。所有影响结果的值都应列入输入。即使函数的参数表看起来很简单，读取时钟、随机数、隐藏的税费配置或可变全局缓存，也会引入额外依赖；只看函数名无法判断这些依赖。",
+          "账单示例的商品价格为(1000, 500)，每件数量均为1，另外明确传入100分费用。纯计算total(prices, fee)返回1600。这里全部金额都是人民币整数分，价格仅为教学假设。返回整数还能避免调用方修改共享结果列表，导致之前看似已经算好的结果又发生变化。"
+        ]
+      },
+      {
+        "heading": "重复调用为什么会多收一次费用",
+        "paragraphs": [
+          "错误版本会先把费用追加到共享列表，再求和。初始shared=[1000,500]，第一次调用追加100，返回1600；第二次看似用相同参数调用，又追加一个100，列表变为[1000,500,100,100]，结果为1700。真正隐藏的输入是上一次调用已经修改过的共享状态。",
+          "相对地，sum(prices) + fee读取不可变元组(1000,500)，连续调用两次都返回1600，输入本身保持不变。这样重试时更容易推理：同样的数据会得到同样结果。但计算结果稳定不表示把支付请求发送两次就只扣一次款，外部动作仍需要自己的请求身份、幂等和协调机制。"
+        ]
+      },
+      {
+        "heading": "把决定和执行分开",
+        "paragraphs": [
+          "一种实用结构是让小型确定性核心负责计算，由外层执行必要副作用。先读取并校验账单行，把明确的价格和费用交给核心，再由外层把选定结果写入文件。核心也可以只返回“准备执行什么动作”的描述，交由有权限的外层检查后真正执行。",
+          "这种结构并没有取消文件读写、日志、持久化或用户交互，而是让执行顺序变得清楚。写入失败时，应报告失败状态，不能把“算出来了”说成“保存成功”。如果业务规则依赖当前日期或汇率，应在边界获取数值、单位、来源和版本，再把它们作为明确输入传入。"
+        ]
+      },
+      {
+        "heading": "不可变也需要看具体范围",
+        "paragraphs": [
+          "元组不允许替换自己的元素，但元组里可以放可变列表。frozen数据类可以阻止通常的字段重新赋值，却不会自动冻结字段所指向的每个嵌套对象。因此需要根据修改约定选择数据表示，不能因为最外层叫“不可变”或“冻结”，就推断所有内部状态都无法改变。",
+          "每次更新都复制整个状态可能很昂贵。持久化数据结构、小型不可变记录、明确归属的可变缓冲区，各有时间和内存取舍。计算过程内部的临时修改如果对调用方完全不可见，并不必然破坏这里讨论的纯度；判断依据是约定输入与资源条件下，调用方能观察到的结果和副作用。"
+        ]
+      },
+      {
+        "heading": "审查AI重构时核对行为",
+        "paragraphs": [
+          "当前编程智能体可以快速提出重构和计算缓存方案。参数明确的纯计算核心缩小了需要核对的行为范围，但缓存键必须覆盖所有影响结果的输入，包括业务规则和数据版本。费用规则已经改变，却继续复用旧结果，即使程序运行顺利，也属于正确性错误。",
+          "具体核对连续调用的返回值、费用变化后的结果，以及执行后原始输入是否保持不变。这些检查能为当前实现与约定提供证据，不是对未来所有输入的普遍证明。执行权限和静态类型标注是另外两类控制，它们本身都不能说明或阻止隐藏共享状态造成的重复费用。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "纯函数、共享状态与副作用",
+      "nodes": [
+        {
+          "label": "明确输入",
+          "detail": "价格(1000,500)，费用100分"
+        },
+        {
+          "label": "纯计算",
+          "detail": "sum(prices)+fee：两次均为1600"
+        },
+        {
+          "label": "共享状态错误",
+          "detail": "追加费用：先1600，再1700"
+        },
+        {
+          "label": "副作用边界",
+          "detail": "校验 → 计算 → 发布"
+        }
+      ],
+      "caption": "人民币金额仅为教学假设；确定性计算不等于外部支付幂等。",
+      "alt": "纯计算sum((1000,500))+100两次均为1600，输入不变；共享列表每次追加100再求和，则先1600、后1700。校验与纯决定之后，外层单独授权并执行写入或支付。"
+    },
+    "walkthrough": [
+      {
+        "title": "初始输入",
+        "text": "prices=(1000,500)，fee=100；共享列表为[1000,500]。"
+      },
+      {
+        "title": "纯计算两次",
+        "text": "sum(prices)+fee两次均返回1600，prices不变。"
+      },
+      {
+        "title": "修改后求和",
+        "text": "追加费用后求和，先返回1600，再返回1700；列表成为[1000,500,100,100]。"
+      },
+      {
+        "title": "分开执行",
+        "text": "由外层单独核对权限并发布结果，或执行支付等外部动作。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "纯计算让所有重试都安全。",
+        "correction": "外部动作仍需要单独的幂等控制。"
+      },
+      {
+        "claim": "冻结外层对象就等于深层不可变。",
+        "correction": "字段仍可能指向可变的嵌套对象。"
+      }
+    ],
+    "industry": {
+      "title": "业务规则",
+      "body": "明确输入后，可以审查规则变化和缓存键是否匹配。"
+    },
+    "ai": {
+      "title": "AI重构",
+      "body": "接受生成的重构前，核对重复调用和隐藏依赖。"
+    },
+    "takeaways": [
+      "明确所有影响结果的依赖。",
+      "把确定性决定与必要副作用分开。",
+      "核对不可变的范围及其成本。"
+    ],
+    "glossary": [
+      {
+        "term": "纯函数",
+        "definition": "输入值相同，返回相同可观察结果，且不改变外部状态。"
+      },
+      {
+        "term": "副作用",
+        "definition": "除返回计算结果之外，对外部产生的可观察改变。"
+      },
+      {
+        "term": "引用透明",
+        "definition": "把表达式替换为其结果后，相关行为保持一致。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "python-functional",
+      "title": "Python functional programming guide",
+      "url": "https://docs.python.org/3/howto/functional.html",
+      "supports": "Explicit inputs, outputs and avoiding external side effects.",
+      "supports_zh": "明确输入输出及避免外部副作用。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "python-dataclasses",
+      "title": "Python dataclasses",
+      "url": "https://docs.python.org/3/library/dataclasses.html",
+      "supports": "Frozen fields do not imply deep immutability.",
+      "supports_zh": "冻结字段不等于深层不可变。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "python-data",
+      "title": "Python data model",
+      "url": "https://docs.python.org/3/reference/datamodel.html",
+      "supports": "Immutable containers can reference mutable objects.",
+      "supports_zh": "不可变容器仍可以引用可变对象。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "agent-security",
+      "title": "Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "supports": "Current execution controls have a distinct scope from program behavior.",
+      "supports_zh": "当前执行控制与程序行为正确性具有不同范围。",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

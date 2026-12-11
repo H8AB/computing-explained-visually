@@ -1,0 +1,302 @@
+{
+  "id": "109",
+  "unit_id": "T02-L1",
+  "slug": "variables-references-mutation",
+  "track": "T02",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T02-L1",
+    "T03-L1"
+  ],
+  "prerequisites": [
+    "06",
+    "14"
+  ],
+  "original_title_zh": "程序的五块积木",
+  "original_title_en": "Five building blocks of a program",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-109"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Variables, references and mutation",
+    "dek": "Follow the references before predicting a change.",
+    "scenario": "A copied shopping list unexpectedly changes with its original.",
+    "sections": [
+      {
+        "heading": "Names point to objects",
+        "paragraphs": [
+          "A Python assignment binds a name to an object. It does not place a fresh independent object into a container named after the variable. A list has an identity and mutable contents; an integer has an identity and an immutable value. This distinction explains why two names can observe one edit without any communication between them.",
+          "Our shopping example begins with a = [[10], [20]]. The numbers represent item identifiers, not money. The outer list refers to two inner lists. The statement b = a creates another reference to that same outer list. No list has been copied, and the physical addresses are irrelevant to the explanation. Before changing anything, also create c = a.copy() and d = deepcopy(a); the following panels track these same objects."
+        ]
+      },
+      {
+        "heading": "A shallow copy preserves inner references",
+        "paragraphs": [
+          "Now c = a.copy() creates a new outer list with two entries. Those entries still refer to the original inner lists. At this point a is b is true, while a is c is false; nevertheless a[0] is c[0] is true. Identity and equal contents are different questions, expressed by is and == respectively.",
+          "Execute a[0].append(11). The first inner list becomes [10, 11]. Reading a, b or c now produces [[10, 11], [20]], because all three routes reach the edited inner object. Appending a new item to the outer list a would instead change only the shared outer list reached by a and b."
+        ]
+      },
+      {
+        "heading": "Rebinding changes a route, mutation changes an object",
+        "paragraphs": [
+          "The next statement b = [99] binds b to a newly created list. It does not replace the object to which a refers. Therefore b now reads [99], while a and c still read [[10, 11], [20]]. Drawing the changed arrow, rather than erasing every previous value, makes the causal step explicit.",
+          "Function parameters also receive bindings to objects. A function can mutate a caller-visible list through its parameter, but rebinding that local parameter alone does not rebind the caller’s name. This is Python’s object-sharing behavior; describing every parameter as a copied value or a writable caller variable would both give misleading predictions."
+        ]
+      },
+      {
+        "heading": "Copies have a scope and a cost",
+        "paragraphs": [
+          "Create d = deepcopy(a) before any mutation in this trace. For these nested lists of integers, d contains independently copied lists and remains [[10], [20]] after the append. Deep copying follows the object graph with bookkeeping for repeated references and cycles. It is not a universal command for cloning external resources such as open files.",
+          "A shallow copy can be sufficient when only the outer collection will change and its elements are immutable. A deeper copy may consume more time and memory, and can wrongly duplicate state intended to stay shared. An explicit immutable input format or a narrow update function often makes ownership clearer than copying an entire large application state."
+        ]
+      },
+      {
+        "heading": "AI-written code needs alias-aware review",
+        "paragraphs": [
+          "A contemporary coding agent may propose cache reuse, nested configuration updates or concurrent task preparation. Review which objects are shared before accepting those changes. A type annotation such as list[list[int]] describes permitted values but does not establish exclusive ownership, prevent mutation or perform runtime validation in Python.",
+          "The current agent-security documentation separates execution permissions from the code’s behavior. A sandbox can restrict files and network access while an allowed program still corrupts its own shared in-memory state. Verify the before-and-after object graph with fixed examples, then test the actual intended update boundary. This lesson does not evaluate any agent’s coding accuracy."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Variables, references and mutation",
+      "nodes": [
+        {
+          "label": "Bind",
+          "detail": "a and b → one outer list"
+        },
+        {
+          "label": "Shallow copy",
+          "detail": "c → new outer list; same inner lists"
+        },
+        {
+          "label": "Mutate",
+          "detail": "a[0].append(11): a, b, c change"
+        },
+        {
+          "label": "Rebind",
+          "detail": "b = [99]: a and c remain"
+        }
+      ],
+      "caption": "Trace assumes Python lists; d is deep-copied before mutation. Values 10, 11, 20 and 99 are item identifiers.",
+      "alt": "Initially a and b share outer list O1; c has separate outer O2, and both outer lists share inner lists [10] and [20]. Deep copy d is independent. Appending 11 to a[0] changes a,b,c but not d; rebinding b to [99] changes b only."
+    },
+    "walkthrough": [
+      {
+        "title": "Start",
+        "text": "a=[[10],[20]]; b=a; c=a.copy(); d=deepcopy(a)."
+      },
+      {
+        "title": "Mutate",
+        "text": "a[0].append(11): a,b,c become [[10,11],[20]]; d remains [[10],[20]]."
+      },
+      {
+        "title": "Rebind",
+        "text": "b=[99] changes only the name b; a and c retain their lists."
+      },
+      {
+        "title": "Check scope",
+        "text": "Outer append and inner append have different observers; compare identities as well as contents."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Assignment duplicates data.",
+        "correction": "Assignment binds another name; copying requires an explicit operation."
+      },
+      {
+        "claim": "A new outer list makes all data independent.",
+        "correction": "Shallow copying retains references to inner objects."
+      }
+    ],
+    "industry": {
+      "title": "Shared configuration",
+      "body": "Caches, requests and background jobs need an explicit update boundary."
+    },
+    "ai": {
+      "title": "Coding-agent review",
+      "body": "Check aliases even when the code runs inside an execution sandbox."
+    },
+    "takeaways": [
+      "Distinguish object identity, value and variable binding.",
+      "A shallow copy preserves nested references.",
+      "Choose copying and mutation boundaries deliberately."
+    ],
+    "glossary": [
+      {
+        "term": "Alias",
+        "definition": "A second reference to the same object."
+      },
+      {
+        "term": "Mutation",
+        "definition": "Changing the contents of an existing object."
+      },
+      {
+        "term": "Rebinding",
+        "definition": "Making a name refer to a different object."
+      }
+    ]
+  },
+  "zh": {
+    "title": "变量、引用与数据修改",
+    "dek": "先跟踪引用关系，再判断数据会怎样变化。",
+    "scenario": "购物清单已经复制，修改原清单时副本为什么也变了？",
+    "sections": [
+      {
+        "heading": "变量名指向对象",
+        "paragraphs": [
+          "Python中的赋值会把变量名绑定到对象，而不是为这个变量自动制作一份独立数据。列表有自己的身份，里面的元素可以修改；整数的值不能原地改变。理解这种区别，才能解释为什么只执行一次修改，多个变量读到的内容却同时变化。这不是几个变量互相发送消息，而是它们访问了同一个对象。",
+          "购物示例从a = [[10], [20]]开始，数字表示商品编号，不是金额。外层列表的两个位置分别指向一个内层列表。执行b = a后，b也指向同一个外层列表，没有复制任何列表。我们用对象编号和箭头表示关系，不依赖某次运行的实际内存地址。 在任何修改发生前，同时建立c = a.copy()与d = deepcopy(a)，后文持续跟踪这同一组对象。"
+        ]
+      },
+      {
+        "heading": "浅复制只复制这一层",
+        "paragraphs": [
+          "执行c = a.copy()后，会产生一个新的外层列表，但新列表中的两个位置仍指向原来的内层列表。因此a is b为真，a is c为假，而a[0] is c[0]仍为真。is比较是否为同一个对象，==比较内容是否相等；内容相等不能证明以后修改时互不影响。",
+          "接着执行a[0].append(11)，第一个内层列表变为[10, 11]。此时读取a、b或c，都得到[[10, 11], [20]]，因为三条路径都能到达被修改的内层对象。如果改为给a的外层追加一个元素，变化只会被指向同一外层的a和b看到，c的外层长度不会随之改变。"
+        ]
+      },
+      {
+        "heading": "重新绑定与原地修改不同",
+        "paragraphs": [
+          "随后执行b = [99]，只是让变量名b改为指向一个新列表，并不会替换a所指向的对象。现在b的内容为[99]，a和c仍为[[10, 11], [20]]。跟踪时应画出b箭头的变化，而不是把所有变量原来指向的内容一起擦掉。",
+          "函数形参同样会绑定到传入的对象。通过形参修改列表，调用方可能看见变化；仅在函数里让这个形参指向另一对象，则不会让调用方的变量名重新绑定。把这种行为简单说成“传入时都复制了数据”或“函数直接持有调用方变量”，都会对具体程序作出错误预测。"
+        ]
+      },
+      {
+        "heading": "复制的范围需要选择",
+        "paragraphs": [
+          "在本次轨迹的任何修改发生前，执行d = deepcopy(a)。对于这里由整数和嵌套列表组成的数据，d中的列表独立，因此追加11后，d仍是[[10], [20]]。深复制沿对象关系递归处理，并记录已复制对象以处理重复引用和循环；它并不是复制文件句柄、网络连接等外部资源的万能办法。",
+          "如果只会修改外层集合，而且内层元素不可变，浅复制可能已经足够。更深的复制会增加时间和内存开销，也可能把原本应共享的状态错误地分离。面对大型配置或购物状态，明确规定不可变输入，或者只允许一个范围清楚的更新函数，往往比无差别复制整个应用更容易审查。"
+        ]
+      },
+      {
+        "heading": "审查AI代码中的共享关系",
+        "paragraphs": [
+          "当下的编程智能体可能建议复用缓存、修改嵌套配置，或为并行任务准备数据。接受改动前，应先确认哪些对象仍被共享。list[list[int]]这样的Python类型标注描述数据形状，却不会自动给予独占所有权，也不会禁止修改；标注本身更不等于运行时输入校验。",
+          "当前智能体安全文档把执行权限与代码行为分别处理。沙箱能够限制文件和网络访问，但获准运行的程序仍可能把自己的共享内存状态改错。这里用固定输入核对修改前后的对象图，再检验修改边界是否符合需求；这类示例不能证明任何编程智能体整体上写代码正确。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "变量、引用与数据修改",
+      "nodes": [
+        {
+          "label": "绑定",
+          "detail": "a和b指向同一个外层列表"
+        },
+        {
+          "label": "浅复制",
+          "detail": "c的外层独立，内层仍共享"
+        },
+        {
+          "label": "修改",
+          "detail": "a[0].append(11)：a、b、c都可见"
+        },
+        {
+          "label": "重新绑定",
+          "detail": "b = [99]：a和c保留原内容"
+        }
+      ],
+      "caption": "采用Python列表；d在任何修改发生前深复制。10、11、20、99均为商品编号。",
+      "alt": "初始a、b共享外层O1，c使用独立外层O2，两外层共享内层[10]与[20]；深复制d独立。向a[0]追加11，a、b、c可见而d不变；随后b=[99]只改变b指向。"
+    },
+    "walkthrough": [
+      {
+        "title": "初始状态",
+        "text": "a=[[10],[20]]；b=a；c=a.copy()；d=deepcopy(a)。"
+      },
+      {
+        "title": "原地修改",
+        "text": "a[0].append(11)后，a、b、c均为[[10,11],[20]]，d仍为[[10],[20]]。"
+      },
+      {
+        "title": "重新绑定",
+        "text": "b=[99]只改变b的指向，a和c仍访问原有列表。"
+      },
+      {
+        "title": "核对范围",
+        "text": "外层追加和内层追加的可见范围不同，内容和对象身份要分别检查。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "赋值会自动复制数据。",
+        "correction": "赋值建立绑定，独立复制需要明确的复制操作。"
+      },
+      {
+        "claim": "外层列表独立，所有内层数据也会独立。",
+        "correction": "浅复制仍会保留内层对象的引用。"
+      }
+    ],
+    "industry": {
+      "title": "共享配置",
+      "body": "缓存、请求和后台任务需要明确的数据修改边界。"
+    },
+    "ai": {
+      "title": "编程智能体审查",
+      "body": "即使程序在沙箱中运行，仍要检查内部对象是否被意外共享。"
+    },
+    "takeaways": [
+      "区分对象身份、数据值和变量绑定。",
+      "浅复制会保留嵌套对象的引用。",
+      "明确选择复制深度与修改范围。"
+    ],
+    "glossary": [
+      {
+        "term": "别名",
+        "definition": "另一个指向同一对象的引用。"
+      },
+      {
+        "term": "原地修改",
+        "definition": "改变一个已有对象的内容。"
+      },
+      {
+        "term": "重新绑定",
+        "definition": "让变量名改为指向另一个对象。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "python-objects",
+      "title": "Python data model",
+      "url": "https://docs.python.org/3/reference/datamodel.html",
+      "supports": "Object identity and mutability; language behavior, not a promise about physical addresses.",
+      "supports_zh": "对象身份与可变性；语言行为不等于物理地址保证。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "python-copy",
+      "title": "Python copy module",
+      "url": "https://docs.python.org/3/library/copy.html",
+      "supports": "Assignment, shallow/deep copy and resources outside generic copying.",
+      "supports_zh": "赋值、浅复制、深复制及不能通用复制的外部资源。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "python-binding",
+      "title": "Python execution model",
+      "url": "https://docs.python.org/3/reference/executionmodel.html",
+      "supports": "Names and parameter bindings.",
+      "supports_zh": "名称与函数形参的绑定。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "agent-security",
+      "title": "Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "supports": "Current distinction between execution sandbox, approvals and network controls; no code-correctness guarantee.",
+      "supports_zh": "当前执行沙箱、审批和网络限制的区分，不构成代码正确性保证。",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

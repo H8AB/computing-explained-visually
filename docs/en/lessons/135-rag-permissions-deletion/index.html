@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Decide who may see which version before selecting evidence."><meta name="color-scheme" content="light"><title>RAG permissions, versions and deletion propagation · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/135-rag-permissions-deletion/index.html"><meta property="og:title" content="RAG permissions, versions and deletion propagation"><meta property="og:description" content="Decide who may see which version before selecting evidence."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/135.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="135"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/135-rag-permissions-deletion/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/135-rag-permissions-deletion/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 12 / 135 · Deep dive · T07-L5 · <a href="../../../posters/en/135.png?v=0.12.0" data-open-poster>Enlarge</a></p><h1>RAG permissions, versions and deletion propagation</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/35-governed-data-for-ai/index.html">35 · Data governance for AI</a> · <a href="../../../en/lessons/46-why-one-lock-is-not-enough/index.html">46 · TLS, sessions and access control</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/135.png?v=0.12.0" data-open-poster><img src="../../../posters/en/135.png?v=0.12.0" alt="A trusted tenant A/support request filters A2, active current version 2 with score 0.80; B5, tenant B with score 0.99; and A1, inactive old version 1 with score 0.98. Filter before top 1 returns A2; global top 1 then filter returns empty. Authoritative A2 deletion at policy epoch 8 rejects its stale cache while index cleanup can lag." width="1024" height="1536" fetchpriority="high"></a><figcaption>Fixed metadata/scores, no model API; authoritative changes ordered between checks, not a concurrent revocation proof.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/135.png?v=0.12.0" download="135-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-11 · Next review 2027-06-11</p><p>A knowledge assistant finds a highly similar document from the wrong tenant.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/35-governed-data-for-ai/index.html">Data governance for AI</a> · <a href="../../../en/lessons/46-why-one-lock-is-not-enough/index.html">TLS, sessions and access control</a></p><section class="reading-section" id="section-0"><h2>Retrieval relevance does not grant access</h2><p>A knowledge assistant should retrieve evidence the requesting person is allowed to use, not merely the text with the largest similarity score. Tenant identity, group membership and grants must come from trusted application state. A document containing the words “role=support” cannot grant itself permission, and a model-generated filter is not an authoritative access decision.</p><p>Our request belongs to tenant A with role support, policy epoch 7 and index version 2. Three indexed records have fixed scores: A2 belongs to A, is active and current version 2, score 0.80; B5 belongs to tenant B, score 0.99; A1 belongs to A but is inactive old version 1, score 0.98. These are synthetic scores, not computed embeddings.</p></section><section class="reading-section" id="section-1"><h2>Filter the authorized candidate set before ranking</h2><p>Apply all selected conditions: matching tenant, trusted role grant, active record and current approved version. Only A2 survives. Ranking this authorized set with k=1 returns A2 even though two excluded records have larger scores. The result is less globally similar but is the permitted current evidence under the stated policy.</p><p>By contrast, take global top 1 first: B5 wins, then a later access filter removes it and leaves no result. That ordering loses the valid A2 candidate. Worse, sending B5 to the model before filtering the final answer already exposes unauthorized content. Removing the citation or hiding a paragraph afterward cannot undo data the model or another service received.</p></section><section class="reading-section" id="section-2"><h2>Deletion changes authority before every copy is cleaned up</h2><p>Now the authoritative source marks A2 inactive and advances the policy epoch to 8. In this ordered teaching model, the next authoritative gate rejects A2 even if the vector index still contains its stale record. The permitted result becomes empty, so the assistant must report that no accessible evidence is available rather than answer from the removed passage.</p><p>Current OpenAI retrieval documentation explicitly describes vector-store file deletion as eventually consistent. Separate cleanup must propagate to indexed chunks, result caches, generated-answer caches and relevant retention systems. Immediate exclusion at an authoritative gate is different from immediate erasure everywhere. A previously displayed answer cannot be made unseen by deleting its source later.</p></section><section class="reading-section" id="section-3"><h2>Version cached work and define the authorization boundary</h2><p>A cache key should include the authorized scope, query, policy epoch and relevant data/index versions. A cached A2 result from epoch 7 is not reusable after the authoritative epoch becomes 8. Recheck authorization before providing model context and at the selected response boundary; those checks cover different opportunities for an update to intervene.</p><p>A check still has a time-of-check/time-of-use boundary. Strict revocation guarantees require an explicit synchronization or consistency contract, not just more informal rechecks. This fixture orders changes between checks and does not simulate a concurrent revocation. In production, stale indexes, cache invalidation and policy availability each need a declared behavior when the authoritative decision cannot be obtained.</p></section><section class="reading-section" id="section-4"><h2>Current AI search separates filters from trusted grants</h2><p>Microsoft’s security-filter guide, updated November 23,2026, distinguishes application-managed identity filters from native permission filtering. The checked guide explains that a principal field is only a string unless the application authenticates the requester, obtains trusted grants, applies every filter and prevents bypass. That distinction directly informs the metadata paths in this diagram.</p><p>The offline reproduction filters fixed records and compares candidate ordering and policy versions. It does not call an embedding service or model, implement a production identity provider, prove a vendor’s complete ACL enforcement or erase backups. A useful RAG design traces both which text was relevant and why that requester could receive that version at the chosen boundary.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Define authority</h3><p>Tenant and grants come from trusted application state, not document text.</p></div><div class="worked-step"><h3>Filter then rank</h3><p>Only active, current, authorized A2 remains and wins top 1.</p></div><div class="worked-step"><h3>Compare unsafe order</h3><p>Global top 1 selects B5; later filtering loses accessible A2, and post-model filtering cannot undo exposure.</p></div><div class="worked-step"><h3>Propagate deletion</h3><p>Mark A2 inactive/epoch 8, refuse old cache and clean index/caches separately.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>Relevant text is authorized evidence.</h3><p>Similarity says nothing about a requester’s access grant.</p></div><div class="distinction"><h3>Deleting an indexed source instantly erases every copy.</h3><p>Index cleanup, cached answers, retention and earlier disclosures have distinct lifecycles.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Permission-aware search</h2><p>Trusted grants and correct candidate ordering protect both access and useful retrieval.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Current retrieval docs</h2><p>Observed guides distinguish permission filters, attribute filtering and eventually consistent vector-file deletion.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Filter using trusted authorization before ranking.</li><li>Track active document and policy versions.</li><li>Define the check/use boundary and deletion propagation.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>RAG</dt><dd>Retrieval-augmented generation supplies selected evidence to a model.</dd></div><div><dt>ACL</dt><dd>Access-control list describing who has permitted access.</dd></div><div><dt>Tombstone</dt><dd>A deletion marker that can block use while physical cleanup continues.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search">Microsoft security filter pattern</a><p>November 23,2026 document update distinguishes application-managed filters from trusted/native access control.</p><span>Source checked 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/retrieval">OpenAI retrieval guide</a><p>Attribute filters apply before semantic search; vector-file removal eventually consistent.</p><span>Source checked 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/tools-file-search">OpenAI file search</a><p>Hosted keyword/semantic retrieval scope; the offline fixture does not invoke this service.</p><span>Source checked 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Actual SQLite constraints, transactions and snapshot reads with fixed permission and calibration models; requires SQLite 3.37+.</p><pre><code>133 constraints: {&#x27;null&#x27;: &#x27;rejected&#x27;, &#x27;negative&#x27;: &#x27;rejected&#x27;, &#x27;foreign key&#x27;: &#x27;rejected&#x27;, &#x27;duplicate ref&#x27;: &#x27;rejected&#x27;, &#x27;fractional&#x27;: &#x27;rejected&#x27;} orders: 1 sum cents: 1200
+133 weak CHECK accepts NULL: True nullable UNIQUE NULL rows: 2
+133 STRICT permits lossless 12.0 coercion: (12, &#x27;integer&#x27;)
+134 failure rollback stock/orders: (2, 0) success: (1, 1)
+134 two-autocommit counterexample stock/orders: (1, 0)
+134 established snapshot, same transaction after commit, new transaction: (2, 2, 1)
+135 filter before ranking: [&#x27;A2&#x27;] global top1 then filter: []
+135 authoritative deletion excludes stale index: []
+135 epoch7 cache with epoch8 policy: False
+136 base positives: 100 counts: {&#x27;TP&#x27;: 90, &#x27;FN&#x27;: 10, &#x27;FP&#x27;: 495, &#x27;TN&#x27;: 9405} precision: 2/13 15.38%
+136 base positives: 1000 counts: {&#x27;TP&#x27;: 900, &#x27;FN&#x27;: 100, &#x27;FP&#x27;: 450, &#x27;TN&#x27;: 8550} precision: 2/3 66.67%
+136 separate p=.8 bin: 8/10 positives; Brier: 0.16
+136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes
+Scope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Actual SQLite constraints/snapshots plus fixed authorization/statistics models.&quot;&quot;&quot;
+from fractions import Fraction
+from pathlib import Path
+import sqlite3
+import tempfile
+
+
+def constraint_trace():
+    if sqlite3.sqlite_version_info&lt;(3,37,0):raise RuntimeError(&#x27;This example requires SQLite 3.37+ for STRICT tables&#x27;)
+    conn=sqlite3.connect(&#x27;:memory:&#x27;)
+    try:
+        conn.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+        conn.executescript(&#x27;&#x27;&#x27;CREATE TABLE customers(id INTEGER PRIMARY KEY);
+        INSERT INTO customers VALUES(1);
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),
+        amount_cents INTEGER NOT NULL CHECK(amount_cents&gt;=0),external_ref TEXT NOT NULL UNIQUE) STRICT;
+        INSERT INTO orders VALUES(10,1,1200,&#x27;A&#x27;);&#x27;&#x27;&#x27;)
+        outcomes={}
+        for name,row in [(&#x27;null&#x27;,(11,1,None,&#x27;B&#x27;)),(&#x27;negative&#x27;,(12,1,-1,&#x27;C&#x27;)),
+                         (&#x27;foreign key&#x27;,(13,9,100,&#x27;D&#x27;)),(&#x27;duplicate ref&#x27;,(14,1,100,&#x27;A&#x27;)),
+                         (&#x27;fractional&#x27;,(15,1,12.5,&#x27;E&#x27;))]:
+            try:conn.execute(&#x27;INSERT INTO orders VALUES(?,?,?,?)&#x27;,row)
+            except sqlite3.IntegrityError:outcomes[name]=&#x27;rejected&#x27;
+            else:outcomes[name]=&#x27;accepted&#x27;
+        count,total=conn.execute(&#x27;SELECT COUNT(*),SUM(amount_cents) FROM orders&#x27;).fetchone()
+        conn.executescript(&#x27;CREATE TABLE weak(amount INTEGER CHECK(amount&gt;=0));INSERT INTO weak VALUES(NULL);CREATE TABLE nullable(value TEXT UNIQUE);INSERT INTO nullable VALUES(NULL),(NULL);CREATE TABLE coerce(value INTEGER) STRICT;INSERT INTO coerce VALUES(12.0);&#x27;)
+        weak=conn.execute(&#x27;SELECT amount IS NULL FROM weak&#x27;).fetchone()[0]==1
+        nulls=conn.execute(&#x27;SELECT COUNT(*) FROM nullable&#x27;).fetchone()[0]
+        coercion=conn.execute(&#x27;SELECT value,typeof(value) FROM coerce&#x27;).fetchone()
+        return outcomes,count,total,weak,nulls,coercion
+    finally:conn.close()
+
+
+def setup_stock(conn):
+    conn.executescript(&quot;CREATE TABLE stock(sku TEXT PRIMARY KEY,qty INTEGER NOT NULL CHECK(qty&gt;=0));INSERT INTO stock VALUES(&#x27;A&#x27;,2);CREATE TABLE orders(id INTEGER PRIMARY KEY CHECK(id&gt;0));&quot;)
+
+
+def place_order(conn,fail_after_decrement=False):
+    conn.execute(&#x27;BEGIN IMMEDIATE&#x27;)
+    try:
+        cursor=conn.execute(&quot;UPDATE stock SET qty=qty-1 WHERE sku=&#x27;A&#x27; AND qty&gt;=1&quot;)
+        if cursor.rowcount!=1:raise ValueError(&#x27;No stock available&#x27;)
+        if fail_after_decrement:raise RuntimeError(&#x27;Injected before order insertion&#x27;)
+        conn.execute(&#x27;INSERT INTO orders DEFAULT VALUES&#x27;)
+        conn.execute(&#x27;COMMIT&#x27;)
+    except BaseException:
+        conn.execute(&#x27;ROLLBACK&#x27;)
+        raise
+    return conn.execute(&quot;SELECT qty FROM stock WHERE sku=&#x27;A&#x27;&quot;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+
+
+def autocommit_counterexample():
+    conn=sqlite3.connect(&#x27;:memory:&#x27;,isolation_level=None);setup_stock(conn)
+    try:
+        conn.execute(&quot;UPDATE stock SET qty=qty-1 WHERE sku=&#x27;A&#x27;&quot;)
+        try:conn.execute(&#x27;INSERT INTO orders VALUES(0)&#x27;)
+        except sqlite3.IntegrityError:pass
+        else:raise AssertionError(&#x27;Expected selected CHECK failure&#x27;)
+        return conn.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+    finally:conn.close()
+
+
+def transaction_trace():
+    conn=sqlite3.connect(&#x27;:memory:&#x27;,isolation_level=None);setup_stock(conn)
+    try:
+        try:place_order(conn,True)
+        except RuntimeError:pass
+        failed=(conn.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0])
+        success=place_order(conn)
+    finally:conn.close()
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)/&#x27;snapshot.sqlite&#x27;
+        writer=sqlite3.connect(path,isolation_level=None)
+        reader=None
+        try:
+            assert writer.execute(&#x27;PRAGMA journal_mode=WAL&#x27;).fetchone()[0]==&#x27;wal&#x27;
+            writer.execute(&#x27;PRAGMA read_uncommitted=OFF&#x27;);setup_stock(writer)
+            reader=sqlite3.connect(path,isolation_level=None);reader.execute(&#x27;PRAGMA read_uncommitted=OFF&#x27;)
+            reader.execute(&#x27;BEGIN&#x27;);before=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            place_order(writer)
+            same=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            reader.execute(&#x27;COMMIT&#x27;);reader.execute(&#x27;BEGIN&#x27;)
+            fresh=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            reader.execute(&#x27;COMMIT&#x27;)
+        finally:
+            if reader is not None:reader.close()
+            writer.close()
+    return failed,success,(before,same,fresh)
+
+
+DOCUMENTS=[dict(id=&#x27;A2&#x27;,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;,active=True,version=2,current=2,score=.8),
+           dict(id=&#x27;B5&#x27;,tenant=&#x27;B&#x27;,role=&#x27;support&#x27;,active=True,version=5,current=5,score=.99),
+           dict(id=&#x27;A1&#x27;,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;,active=False,version=1,current=2,score=.98)]
+
+
+def permitted(doc,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;):
+    return doc[&#x27;tenant&#x27;]==tenant and doc[&#x27;role&#x27;]==role and doc[&#x27;active&#x27;] and doc[&#x27;version&#x27;]==doc[&#x27;current&#x27;]
+
+
+def ranked(docs,k=1,filter_first=True):
+    source=[d for d in docs if permitted(d)] if filter_first else docs
+    result=sorted(source,key=lambda d:d[&#x27;score&#x27;],reverse=True)[:k]
+    return [d[&#x27;id&#x27;] for d in result if permitted(d)]
+
+
+def cached_result_allowed(cached_epoch,current_epoch,doc):
+    return cached_epoch==current_epoch and permitted(doc)
+
+
+def confusion(population,positives,tpr=Fraction(9,10),fpr=Fraction(1,20)):
+    negatives=population-positives;tp=positives*tpr;fp=negatives*fpr
+    if min(population,positives,negatives)&lt;0 or tp.denominator!=1 or fp.denominator!=1:raise ValueError(&#x27;Use integral selected count fixtures&#x27;)
+    tp,fp=int(tp),int(fp);fn=positives-tp;tn=negatives-fp
+    return {&#x27;TP&#x27;:tp,&#x27;FN&#x27;:fn,&#x27;FP&#x27;:fp,&#x27;TN&#x27;:tn},Fraction(tp,tp+fp) if tp+fp else None
+
+
+def brier(probabilities,labels):
+    if not labels or len(probabilities)!=len(labels):raise ValueError(&#x27;Paired nonempty predictions and labels required&#x27;)
+    if any(not 0&lt;=p&lt;=1 for p in probabilities) or any(y not in [0,1] for y in labels):raise ValueError(&#x27;Invalid probability or label&#x27;)
+    return sum((p-y)**2 for p,y in zip(probabilities,labels))/len(labels)
+
+
+def main():
+    outcomes,count,total,weak,nulls,coercion=constraint_trace()
+    print(&#x27;133 constraints:&#x27;,outcomes,&#x27;orders:&#x27;,count,&#x27;sum cents:&#x27;,total)
+    print(&#x27;133 weak CHECK accepts NULL:&#x27;,weak,&#x27;nullable UNIQUE NULL rows:&#x27;,nulls)
+    print(&#x27;133 STRICT permits lossless 12.0 coercion:&#x27;,coercion)
+    failed,success,snapshots=transaction_trace()
+    print(&#x27;134 failure rollback stock/orders:&#x27;,failed,&#x27;success:&#x27;,success)
+    print(&#x27;134 two-autocommit counterexample stock/orders:&#x27;,autocommit_counterexample())
+    print(&#x27;134 established snapshot, same transaction after commit, new transaction:&#x27;,snapshots)
+    print(&#x27;135 filter before ranking:&#x27;,ranked(DOCUMENTS),&#x27;global top1 then filter:&#x27;,ranked(DOCUMENTS,filter_first=False))
+    deleted=[dict(d,active=False) if d[&#x27;id&#x27;]==&#x27;A2&#x27; else dict(d) for d in DOCUMENTS]
+    print(&#x27;135 authoritative deletion excludes stale index:&#x27;,ranked(deleted))
+    print(&#x27;135 epoch7 cache with epoch8 policy:&#x27;,cached_result_allowed(7,8,DOCUMENTS[0]))
+    for positives in [100,1000]:
+        counts,precision=confusion(10000,positives)
+        print(&#x27;136 base positives:&#x27;,positives,&#x27;counts:&#x27;,counts,&#x27;precision:&#x27;,str(precision),f&#x27;{float(precision)*100:.2f}%&#x27;)
+    score=brier([Fraction(4,5)]*10,[1]*8+[0]*2)
+    print(&#x27;136 separate p=.8 bin: 8/10 positives; Brier:&#x27;,float(score))
+    print(&#x27;136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes&#x27;)
+    print(&#x27;Scope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/database-policy-models">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Document updated 2026-11-23 · Permission-aware RAG</p><h3>Permission-aware RAG</h3><p>The updated guide distinguishes application-managed identity filters from native permission filtering; OpenAI’s checked retrieval guide separately documents eventually consistent vector-file deletion.</p><p><b>Course interpretation：</b>Trusted grants, authorized candidates and policy versions must govern model context and cached evidence; cleanup propagation remains a separate lifecycle.</p><p class="metadata">November 23 is a documentation update, not first publication; no production ACL implementation or immediate global-erasure guarantee is claimed.</p><a href="https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search">Microsoft · Security filter pattern</a><p class="metadata"><a href="../../../en/lessons/135-rag-permissions-deletion/index.html">135</a> · Source checked 2026-12-11 · Next review 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/134-sqlite-transactions-isolation/index.html"><span>Previous lesson</span><strong>SQLite transactions, isolation and rollback</strong></a><a href="../../../en/lessons/136-classifier-base-rates-calibration/index.html"><span>Next lesson</span><strong>Classifier base rates, precision and calibration</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/135.png?v=0.12.0" alt="A trusted tenant A/support request filters A2, active current version 2 with score 0.80; B5, tenant B with score 0.99; and A1, inactive old version 1 with score 0.98. Filter before top 1 returns A2; global top 1 then filter returns empty. Authoritative A2 deletion at policy epoch 8 rejects its stale cache while index cleanup can lag."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

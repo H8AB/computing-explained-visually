@@ -1,0 +1,297 @@
+{
+  "id": "120",
+  "unit_id": "T08-L5",
+  "slug": "coding-agents-execution-review",
+  "track": "T08",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L5",
+    "T10-L4"
+  ],
+  "prerequisites": [
+    "58",
+    "66"
+  ],
+  "original_title_zh": "AI 开发团队如何验证交付",
+  "original_title_en": "Verifying delivery in AI-assisted development teams",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-120"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "dek": "Trace one shopping fix from a failing regression case to a reviewed final patch.",
+    "scenario": "An agent says the bug is fixed. Which records show what changed, what ran and what remains uncertain?",
+    "walkthrough": [
+      {
+        "title": "Specify",
+        "text": "Inclusive threshold 6000; preserve invalid-input rejection."
+      },
+      {
+        "title": "Observe",
+        "text": "R0 returns 6500 for 6000; retain the failing case."
+      },
+      {
+        "title": "Change and run",
+        "text": "Fix > to >=, check boundaries and rejected inputs at R1."
+      },
+      {
+        "title": "Review",
+        "text": "Inspect code/test changes, exact revision, tool results and permission boundaries."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The agent’s success message is sufficient evidence.",
+        "correction": "Review observable results tied to the exact final change."
+      },
+      {
+        "claim": "A sandbox proves the patch is correct.",
+        "correction": "It limits actions; behavioral verification has a separate job."
+      }
+    ],
+    "industry": {
+      "title": "Ownership continues after a green check",
+      "body": "Teams need acceptance scope, deployed identity, recovery and a responsible owner for the result."
+    },
+    "ai": {
+      "title": "December 2026 delivery workflows",
+      "body": "The December 7 deployment playbook and November 23 Claude Ship announcement are recent provider evidence; neither removes review limits or accountability."
+    },
+    "takeaways": [
+      "Review the changed environment, not only the final answer.",
+      "Bind claims to exact revisions and observable tool results.",
+      "Keep permissions, behavior checks and approval responsibilities explicit."
+    ],
+    "glossary": [
+      {
+        "term": "Execution trace",
+        "definition": "A selected record of actions, observations and results."
+      },
+      {
+        "term": "Regression case",
+        "definition": "An input retained to detect recurrence of a known failure."
+      },
+      {
+        "term": "Review gate",
+        "definition": "The rule deciding whether a concrete change may proceed."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "An agent changes an environment",
+        "paragraphs": [
+          "A coding agent receives a task, observes repository content, calls tools and revises its plan from results. A final answer is only one output; the environment may contain changed files, installed dependencies, generated artifacts and external side effects. Reviewing the answer alone misses the object that will actually ship. Start with an explicit task and the permissions required to perform it.",
+          "For a shopping bug, the accepted task is to fix inclusive free shipping at 6000 cents while preserving invalid-input rejection. The agent may edit the calculator and add a regression check. It may not redefine the threshold, remove unrelated validation or send order data to an external service. These limits belong in repository and tool policy, not merely in a hopeful request to behave carefully. An empty subtotal 0 must still return 0, and boolean inputs must remain rejected."
+        ]
+      },
+      {
+        "heading": "Tie each claim to an observable record",
+        "paragraphs": [
+          "A useful execution record links task identifier, starting commit, tool invocation, exit result, changed files and final commit. Logs can include selected outputs, but should avoid secrets and unnecessary private data. Record the command and environment that matter for reproduction. “Tests passed” without a revision or result can refer to an earlier state, a different directory or a command that never ran.",
+          "The trace in this lesson starts at R0. A regression case at 6000 expects 6000, but the old code returns 6500. The agent changes > to >= and re-runs the targeted case. It then runs the valid-boundary and invalid-input checks, producing a final patch R1. Every stated result is associated with that final change rather than inferred from the agent’s confidence."
+        ]
+      },
+      {
+        "heading": "Review the patch and the checks together",
+        "paragraphs": [
+          "Inspect whether only the intended condition and regression coverage changed. A suspicious alternative changes the test’s expected total from 6000 to 6500 so that the broken code appears to pass. A second alternative removes negative-subtotal checks to shorten implementation. Both can produce a green command while breaking the accepted task. The reviewer needs the original requirement and the before-and-after diff.",
+          "Use a fixed regression input plus independent boundaries: 5999→6499,6000→6000,6001→6001. Confirm that negative and noninteger inputs remain rejected under the stated contract. Passing these examples supports this small behavior, not all shopping correctness. Broader integration, configuration or security checks should follow the actual changed surface and risk rather than an arbitrary count of successful commands."
+        ]
+      },
+      {
+        "heading": "Separate sandboxing from approval",
+        "paragraphs": [
+          "An execution sandbox limits what the agent can access or change during work. A review gate decides whether a particular result is allowed to proceed. A task can run in a sandbox and still produce a wrong patch; a careful-looking review can also occur after excessive permissions have already enabled harm. Protect sensitive boundaries during execution, then review the concrete resulting change.",
+          "Repository text, issue comments and fetched documents can contain untrusted instructions. Reading one must not silently grant permission to upload secrets or change policy. Evaluate actions against the authorized task and tool permissions. For irreversible external effects, stage a reviewable result and apply the organization’s actual approval rule; do not claim that a generated explanation itself is authorization."
+        ]
+      },
+      {
+        "heading": "Current agent workflows still need accountable evidence",
+        "paragraphs": [
+          "Anthropic’s December 7, 2026 enterprise deployment playbook describes acceptance criteria, evaluation, sign-off and ongoing ownership. Its November 23 Claude Ship announcement describes review, fixing and policy-based approval, while warning that AI can miss defects. These are provider descriptions of particular workflows, not independent proof that an agent can safely approve every kind of production change.",
+          "The durable response is to retain task scope, exact artifacts, execution evidence and a recovery path. Measure failure modes as well as speed, and identify the person or team responsible for the accepted result. Our fixed trace is a deterministic teaching fixture, not a run of Claude Ship or any model evaluation. Its purpose is to show what evidence a reviewer can inspect and what remains unproven."
+        ]
+      }
+    ],
+    "title": "Coding agents: execution traces and change review",
+    "diagram": {
+      "kind": "grid",
+      "title": "Coding agents: execution traces and change review",
+      "nodes": [
+        {
+          "label": "R0: failing case",
+          "detail": "subtotal 6000; expected 6000; actual 6500"
+        },
+        {
+          "label": "Authorized patch",
+          "detail": "change> to >=; retain validation"
+        },
+        {
+          "label": "R1: checked result",
+          "detail": "5999→6499;6000→6000;6001→6001"
+        },
+        {
+          "label": "Review gate",
+          "detail": "diff + exact revision + tool results"
+        }
+      ],
+      "caption": "Synthetic execution fixture, not a model run. Editing expected results to hide a failure violates the task; sandboxing and review are separate controls.",
+      "alt": "Starting revision R0 fails at 6000 cents. A permitted condition fix yields R1 with three boundary results and preserved invalid-input rejection; the final diff and exact commands are reviewed."
+    }
+  },
+  "zh": {
+    "dek": "沿一项购物缺陷修复，从失败案例追踪到审查后的最终补丁。",
+    "scenario": "智能体说“修好了”，哪些记录能说明改了什么、运行了什么，还有什么未知？",
+    "walkthrough": [
+      {
+        "title": "明确任务",
+        "text": "达到6000分包邮，保留非法输入拒绝逻辑。"
+      },
+      {
+        "title": "观察失败",
+        "text": "R0对6000返回6500，保留失败案例。"
+      },
+      {
+        "title": "修改并执行",
+        "text": "把>改为>=，在R1检查边界与非法输入。"
+      },
+      {
+        "title": "审查结果",
+        "text": "核对代码和测试差异、准确版本、工具结果与权限边界。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "智能体说成功就够了。",
+        "correction": "要查看与最终改动对应的可观察结果。"
+      },
+      {
+        "claim": "有沙箱就证明补丁正确。",
+        "correction": "沙箱限制动作，行为正确性需要另外验证。"
+      }
+    ],
+    "industry": {
+      "title": "绿色检查之后仍要有人负责",
+      "body": "团队需要明确验收范围、上线身份、恢复办法，以及对结果负责的人或团队。"
+    },
+    "ai": {
+      "title": "2026年12月的软件交付流程",
+      "body": "12月7日部署方法与11月23日Claude Ship公告是近期提供方资料，不能据此取消审查边界和结果责任。"
+    },
+    "takeaways": [
+      "审查环境变化，不只看最终回复。",
+      "把主张连接到准确版本与工具结果。",
+      "明确权限、行为检查和批准责任。"
+    ],
+    "glossary": [
+      {
+        "term": "执行轨迹",
+        "definition": "有选择地记录动作、观察与结果。"
+      },
+      {
+        "term": "回归案例",
+        "definition": "保留已知故障输入，防止相同问题再次出现。"
+      },
+      {
+        "term": "审查门槛",
+        "definition": "判断具体变更能否继续流转的规则。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "智能体会改变环境",
+        "paragraphs": [
+          "编程智能体接收任务，读取仓库内容，调用工具，并依据结果调整后续动作。最终回复只是输出之一；环境里还可能留下修改文件、安装依赖、生成产物和外部副作用。只看它如何描述结果，会漏掉实际准备上线的对象。审查应从明确任务和完成任务所需的权限开始。",
+          "购物缺陷的已确认任务是：达到6000分就包邮，同时保留非法输入拒绝逻辑。智能体可以修改计算器并增加回归检查，但不能重新定义门槛、删除无关校验，或把订单数据发送到外部服务。这些限制应落实在仓库和工具权限规则里，不能只靠一句“请小心操作”。空订单小计0仍应返回0，布尔值仍应拒绝。"
+        ]
+      },
+      {
+        "heading": "把每项主张连到可观察记录",
+        "paragraphs": [
+          "有用的执行记录应连接任务编号、起始提交、工具调用、退出结果、修改文件和最终提交。日志可以保留必要输出，但应避免秘密和不必要的个人数据。需要复现的命令与环境要写清；一句没有版本和结果的“测试通过”，可能说的是旧代码、另一个目录，甚至根本没有实际执行的命令。",
+          "本课从R0开始：小计6000分的回归例子预期总计6000分，旧程序却返回6500分。智能体把“>”改为“>=”后重跑该案例，再运行有效边界和非法输入检查，形成最终补丁R1。每个结果都应对应这个最终改动，而不能依据智能体回复的肯定语气来推断。"
+        ]
+      },
+      {
+        "heading": "代码与检查要一起看",
+        "paragraphs": [
+          "审查时应确认只改动了预期条件和必要回归覆盖。一种可疑做法是把测试预期从6000改成6500，让坏代码看起来通过；另一种是为了省事删除负数小计校验。两种做法都可能得到绿色命令，却违背已确认任务。审查者必须能够看到原始需求和修改前后的实际差异。",
+          "采用固定回归输入，并独立核对5999→6499、6000→6000、6001→6001；同时确认负数和非整数仍按约定拒绝。这些结果只支持相应的小范围行为，不能代表整个购物系统正确。是否扩大到集成、配置和安全检查，应由改动范围与风险决定，而不是凑足成功命令数量。"
+        ]
+      },
+      {
+        "heading": "执行隔离与结果审批分别负责",
+        "paragraphs": [
+          "执行沙箱限制智能体工作时能够读取和修改的范围；审查门槛决定某项具体结果能否继续流转。智能体即使在沙箱里运行，也可能写出错误补丁；看似仔细的事后审查，也可能晚于过大权限造成的损害。因此要在执行过程中保护敏感边界，再审查实际产生的变更。",
+          "仓库文本、问题评论和获取的文档都可能夹带不可信指令。读到它们，不能自动获得上传秘密或修改规则的权限。每次动作都应依据已授权任务和工具权限判断。对于不可逆外部影响，应先准备可审查结果，再遵循组织真实的批准规则，不能把生成的解释当作授权本身。"
+        ]
+      },
+      {
+        "heading": "当前智能体流程仍需要可追责证据",
+        "paragraphs": [
+          "Anthropic于2026年12月7日发布的企业部署方法介绍验收条件、评测、签字批准和持续负责；11月23日的Claude Ship公告介绍审查、修复及基于团队规则的批准，并提示AI仍可能漏掉缺陷。这些是一家提供方对特定流程的说明，不是智能体能够安全批准所有生产变更的独立证明。",
+          "长期可用的做法，是保留任务范围、准确产物、执行证据和恢复路径；既衡量速度，也观察失败模式，并明确谁对验收结果负责。本例是确定性的教学记录，没有运行Claude Ship，也没有测评任何模型。它要说明的是审查者能检查什么证据，以及哪些更大主张仍未得到证明。"
+        ]
+      }
+    ],
+    "title": "编程智能体：执行轨迹与变更审查",
+    "diagram": {
+      "kind": "grid",
+      "title": "编程智能体：执行轨迹与变更审查",
+      "nodes": [
+        {
+          "label": "R0失败案例",
+          "detail": "小计6000；预期6000；实际6500"
+        },
+        {
+          "label": "授权改动",
+          "detail": "把>改为>=；保留输入校验"
+        },
+        {
+          "label": "R1核对结果",
+          "detail": "5999→6499；6000→6000；6001→6001"
+        },
+        {
+          "label": "审查门槛",
+          "detail": "实际差异+准确版本+工具结果"
+        }
+      ],
+      "caption": "合成执行记录，未运行模型。改低测试要求来掩盖失败违背任务；执行隔离与结果审查分别负责。",
+      "alt": "R0在6000分输入上失败；允许的条件修正形成R1，三个边界结果正确且非法输入仍被拒绝；最后检查差异、版本和命令结果。"
+    }
+  },
+  "sources": [
+    {
+      "id": "deployment-playbook",
+      "title": "Anthropic · Enterprise agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "supports": "Acceptance criteria, evidence, sign-off and sustained ownership in a provider deployment methodology.",
+      "supports_zh": "提供方部署方法中的验收条件、证据、批准与持续负责。",
+      "checked": "2026-12-10",
+      "published_at": "2026-12-07"
+    },
+    {
+      "id": "claude-ship",
+      "title": "Anthropic · Introducing Claude Ship",
+      "url": "https://claude.com/resources/articles/introducing-claude-ship",
+      "supports": "Provider description of review/fix/policy approval and its stated fallibility; not independent reliability evidence.",
+      "supports_zh": "提供方介绍审查、修复、规则批准及其局限，不是独立可靠性证据。",
+      "checked": "2026-12-10",
+      "published_at": "2026-11-23"
+    },
+    {
+      "id": "agent-evaluation",
+      "title": "Anthropic · Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "supports": "Separate observed execution, grading and broader claims.",
+      "supports_zh": "区分执行观察、评分与更广泛主张。",
+      "checked": "2026-12-10",
+      "published_at": "2026-01-09"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

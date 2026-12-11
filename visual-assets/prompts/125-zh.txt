@@ -1,0 +1,9 @@
+Use case: scientific-educational. Finished1024x1536portrait computer-science teaching poster for generaladultreaders. Integrated meaningful diagrams plus readable concise text; ivorypaper/navyheadings/orangeandtealhighlights consistentwith existingproject. Clear visual hierarchy, direct exact title, no metaphoricheadline. At least32pxsafeoutermargin, no textclipping, sufficientgutters. Original educational illustrations; arrows only for actual causality/reference. No exercise, logos, decoration unrelated to mechanism. Mainmechanisms and exactworkedexample must be insideimage. ContemporaryAIworkflow partofthevisualstory; no detachednewscard. Use only requestedlanguage except standardAPI names, IDs and formulas.
+主标题：系统调用、文件描述符与进程资源
+副标题：复制句柄共享读取位置，重新打开则有独立位置。
+1. 三层关系图。进程描述符表有fd3、fd4、fd5。fd3和fd4共同指向一份“打开文件描述（共享偏移4）”；fd5指向另一份“打开文件描述（独立偏移2）”。两份描述都指向同一个普通文件abcdef。fd5不能连到共享描述。标注：描述符数字只是示例，不保证真实分配相同。
+2. 精确读取表，列为操作、返回字节、共享偏移、独立偏移。打开3并复制为4：共享0；通过3读2字节→ab，共享2；通过4读2字节→cd，共享4；独立打开5并读2字节→ab，共享仍4、独立2；关闭3后通过4读2字节→ef，共享6、独立仍2。图示ab、cd、ef字节段。不要把复制句柄画成复制文件字节。
+3. 关闭是移除一份引用。只划掉fd3的连线，fd4仍引用共享描述并可读取。独立打开5只使位置独立，文件内容仍共享。已有句柄可能继续指向路径替换前的旧文件。
+4. 应用→系统调用→操作系统资源：open/read/write/close。检查返回值；读取可能少于请求字节；访问和继承要明确。
+5. AI相册进程→辅助进程→资源句柄。句柄归属、执行新程序时关闭、失败清理都需要约定；沙箱访问范围与业务授权、内容正确性是不同问题。
+页脚：普通文件的POSIX风格模型。复制描述符共享偏移，但不是所有描述符标志。未声称网络分帧、崩溃持久性或智能体服务测评结果。

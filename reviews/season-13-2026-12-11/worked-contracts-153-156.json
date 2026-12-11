@@ -1,0 +1,159 @@
+{
+  "153": {
+    "fixture": {
+      "source_records": [
+        {
+          "id": "D1",
+          "version": 2,
+          "text": "policy 2",
+          "owner": "Alice",
+          "allowed": [
+            "Alice"
+          ],
+          "deleted": false
+        },
+        {
+          "id": "D2",
+          "version": 1,
+          "text": "private Bob",
+          "owner": "Bob",
+          "allowed": [
+            "Bob"
+          ],
+          "deleted": false
+        },
+        {
+          "id": "D3",
+          "version": 3,
+          "owner": "Alice",
+          "allowed": [
+            "Alice"
+          ],
+          "deleted": true
+        }
+      ],
+      "export_owner": "Alice",
+      "identity_map": {
+        "Alice": "acctA"
+      }
+    },
+    "expected": {
+      "exported_ids": [
+        "D1",
+        "D3"
+      ],
+      "live_ids": [
+        "D1"
+      ],
+      "tombstone_ids": [
+        "D3"
+      ],
+      "D1_version": 2,
+      "D1_text": "policy 2",
+      "target_D1_allowed": [
+        "acctA"
+      ],
+      "Bob_read_D1": false,
+      "D3_content_returned": false
+    },
+    "assumptions": [
+      "Authorizedscopedmigration;notexfiltration",
+      "PreserveIDs,versions,textsemanticsanddeletionstate;mapidentitiesexplicitly",
+      "Verifyexactbytesordefinedsemanticcanonicalization;neverdropACLsilently"
+    ],
+    "counterexample": "CSVonlytextlosesACL/version/tombstone,soapparentlycompletefileexportcanchangebehavior."
+  },
+  "154": {
+    "fixture": {
+      "paired_tasks": 20,
+      "both_success": 14,
+      "baseline_only": 1,
+      "candidate_only": 4,
+      "neither": 1,
+      "z": 1.96
+    },
+    "expected": {
+      "baseline_success": 15,
+      "candidate_success": 18,
+      "baseline_fraction": 0.75,
+      "candidate_fraction": 0.9,
+      "difference_percentage_points": 15,
+      "relative_improvement_percent": 20,
+      "additional_successes": 3,
+      "candidate_wilson95": [
+        0.6989617935882066,
+        0.9721341060158468
+      ]
+    },
+    "assumptions": [
+      "Fixedsyntheticpairedtaskset;noAIrun",
+      "WilsonillustrationassumesindependentBernoullidrawsfromdefinedtargetdistribution;handpickedtasksdonotjustifygeneralpopulationinference",
+      "Wilsonintervalforcandidateproportiononly,notCIforpaireddifference"
+    ],
+    "counterexample": "Droppingfailedtasksfromdenominatororcomparingdifferentsuitesinvalidatesthe90vs75comparison."
+  },
+  "155": {
+    "fixture": {
+      "IT_nameplate_MW": 100,
+      "average_IT_load_MW": 60,
+      "PUE_same_period": 1.2,
+      "hours": 8760
+    },
+    "expected": {
+      "average_facility_load_MW": 72,
+      "IT_energy_MWh": 525600,
+      "facility_energy_MWh": 630720,
+      "facility_energy_GWh": 630.72,
+      "half_year_facility_GWh": 315.36
+    },
+    "assumptions": [
+      "Synthetic365dayyearconstantaverage;PUE=facilityenergy/ITenergyforsameperiod",
+      "MWispower;MWhisenergy",
+      "NotallfacilityelectricityisAI;notestimatedrealregionorrealemissions",
+      "Announcedcapacity/connectionqueueisnotoperatingpower/actualenergy"
+    ],
+    "current_context": "IEAOct14,2026PoweringAI surveys34+jurisdictions~90%datacentercapacity;queuedemandmaycontainspeculative/duplicatedrequests,notallenergized."
+  },
+  "156": {
+    "fixture": {
+      "confidentiality_lifetime_years": 15,
+      "migration_lead_years": 5,
+      "hypothetical_quantum_horizon_years": 10,
+      "clients": {
+        "old": [
+          "legacy"
+        ],
+        "new": [
+          "legacy",
+          "H"
+        ]
+      },
+      "servers": {
+        "old": [
+          "legacy"
+        ],
+        "new": [
+          "legacy",
+          "H"
+        ]
+      },
+      "required_profile": "H"
+    },
+    "expected": {
+      "lifetime_plus_migration_years": 20,
+      "scenario_urgency": true,
+      "new_new": "acceptH",
+      "old_new": "reject",
+      "new_old": "reject",
+      "old_old": "reject"
+    },
+    "assumptions": [
+      "Hypotheticalscenario,notquantumarrivalforecast",
+      "Hsymbolizesaspecifiedvettedhybridprofile;nocryptographicprotocolimplementationhere",
+      "KEMestablishessharedsecret;signatureauthenticatesdata;rolesnotinterchangeable",
+      "NISTDec3plansrevisedmoreaggressivedeprecationtimeline,notyetpublishedfinal;CSADec4saysownmigrationrecommendationsunchanged",
+      "CurrentresearchdoesnotestablishpracticalbreakofstandardizedMLKEM/MLDSA"
+    ],
+    "counterexample": "SilentlyfallingbacktolegacyviolatesrequireHdespitesuccessfulconnection."
+  }
+}

@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished1024x1536 portrait illustrated teaching poster. Cream paper, navy typography, teal/orange accents, crisp clear arrows, elegant editorial teaching design. Four legible mechanism panels with complete margins. Render only requested content, no invented diagrams/code/examples/numeric claims. Keep all numbers, arrow directions, identities and assumptions exact. No exercises or logos. For English edition use ENGLISH ONLY, no Chinese. For Chinese edition use Chinese explanation with required English technical identifiers, no translated English duplicates. 标题：NP、问题归约与计算复杂度
+副标题：检查候选答案，与找到答案不同。
+第1区“顶点覆盖：最多选2个顶点”：恰好四点A、B、C、D，恰好四条边AB、BC、CA、CD。A左上、B左下、C中右、D最右。突出A、C，使每条边至少接触一个突出顶点。'候选{A,C}：四条边都覆盖。'绝不能增加AD或BD。
+第2区“转换为集合覆盖”：全集U={AB,BC,CA,CD}。四张准确相接集合卡'A={AB,CA}'、'B={AB,BC}'、'C={BC,CA,CD}'、'D={CD}'。箭头'顶点覆盖→集合覆盖'。'预算k不变，是或否答案不变。''每条边有端点入选，当且仅当每个边元素属于入选集合。'
+第3区“核对方向与限制”：候选{A,B}→'漏掉CD'；候选{A,C}→'全部覆盖'。'通用集合覆盖求解器，经过这次转换也能回答顶点覆盖。''P包含于NP，P与NP是否相等仍未解决。''NP不表示非多项式。'
+第4区“AI与优化证据”：模型提出候选→独立检查器→'可行 / 证明最优 / 超时'三种结果标记。'2026-12-07：Anthropic建议适用时使用代码或优化求解器。''厂商实践，不是复杂度突破。'
+页脚：'原创小图与一般多项式相接集合转换。基准跑得快，不等于最坏情况证明。' 

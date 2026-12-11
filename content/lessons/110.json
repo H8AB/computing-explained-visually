@@ -1,0 +1,302 @@
+{
+  "id": "110",
+  "unit_id": "T02-L3",
+  "slug": "safe-file-automation",
+  "track": "T02",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T02-L3",
+    "T05-L1"
+  ],
+  "prerequisites": [
+    "12",
+    "28"
+  ],
+  "original_title_zh": "做一个生活自动化工具",
+  "original_title_en": "A small tool for everyday work",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-110"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "File automation: validation, atomic replacement and recovery",
+    "dek": "Validate first; publish one complete candidate.",
+    "scenario": "An automated bill report must survive an invalid row without destroying yesterday’s report.",
+    "sections": [
+      {
+        "heading": "Define the file contract before writing",
+        "paragraphs": [
+          "A bill automation tool should treat its input, proposed output and published report as separate objects. Our fixed CSV has columns id and amount_cents and rows A,1200 and B,800. Amounts are nonnegative integer cents in a fictional CNY example. The intended new report is total_cents=2000; the previously published report says total_cents=1900.",
+          "First read and validate the entire source: exact columns, unique nonempty identifiers, a selected text encoding and ASCII-digit integer amounts with each amount and the total at most 99,999,999,999 cents. Reject a malformed row rather than silently coercing it to zero. CSV quoting and embedded newlines require a parser, not a split on each comma or physical line."
+        ]
+      },
+      {
+        "heading": "Build an unpublished candidate",
+        "paragraphs": [
+          "Compute 1200 + 800 = 2000 in memory and render the complete candidate report. Create a uniquely named temporary file in the destination directory, which keeps the final rename on the same filesystem. Write the candidate there, check that writing and closing succeed, and retain the old report until the candidate is ready.",
+          "The temporary pathname is not the published report. If parsing or writing fails before replacement, clean up that candidate and preserve the old 1900 result. A backup can support later recovery, but simply naming a file backup does not make it complete, durable, readable or independent of the failure that damaged the original."
+        ]
+      },
+      {
+        "heading": "Publish with one replacement boundary",
+        "paragraphs": [
+          "A successful os.replace(candidate, report) provides an atomic rename where the platform supports the documented semantics; the same-filesystem condition matters. A fresh open of the published pathname sees the old complete file or the new complete file, rather than the intermediate partially written candidate. Existing open descriptors may continue reading the old file.",
+          "Atomic visibility is narrower than crash durability. Buffered output must first reach the operating system; stronger persistence can require fsync on the candidate and, on systems that support it, the containing directory after replacement. Filesystem, operating-system and storage behavior still matter. The portable example does not claim to simulate power failure or guarantee every platform’s crash behavior."
+        ]
+      },
+      {
+        "heading": "Failure stages determine recovery",
+        "paragraphs": [
+          "Change the second amount from 800 to eight. Validation now rejects row B, so no replacement occurs and report remains total_cents=1900. Likewise, an injected failure after writing the candidate but before replacement leaves the old published result. These are deterministic failure demonstrations, not measurements of real disk faults.",
+          "A process failure after replacement means the new report may already be visible even if the caller received no success acknowledgement. Re-running a deterministic transformation can be safe, but sending emails or charging money alongside it requires a separate idempotency and recovery design. A file rename does not atomically commit an unrelated database or external service."
+        ]
+      },
+      {
+        "heading": "AI automation still needs a narrow write boundary",
+        "paragraphs": [
+          "Current coding-agent controls can constrain writable paths and network access. Those permissions reduce the area an automated tool may touch, but do not specify correct encoding, validation, file ownership or replacement order. Review the generated write path against the desired report contract and keep raw source files outside the output replacement target.",
+          "For shared production reports, concurrent writers also need a selected coordination policy: version check, lock or a transactional store. Without it, two individually atomic replacements can still lose one writer’s result. Keep the complete fixed-input trace and disclose which failure stages were tested. This lesson demonstrates local file publication, not a distributed transaction or universal backup system."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "File automation: validation, atomic replacement and recovery",
+      "nodes": [
+        {
+          "label": "Read",
+          "detail": "A:1200 + B:800 → 2000 cents"
+        },
+        {
+          "label": "Validate",
+          "detail": "Bad amount eight → reject"
+        },
+        {
+          "label": "Stage",
+          "detail": "Write a complete candidate beside report"
+        },
+        {
+          "label": "Replace",
+          "detail": "Old 1900 → new 2000; one boundary"
+        }
+      ],
+      "caption": "Synthetic CNY cents; same-filesystem atomic replacement is not a power-loss guarantee.",
+      "alt": "Valid CSV rows A 1200 and B 800 sum to 2000 cents. Write a complete temporary candidate in the report directory, then replace old 1900 report once; invalid amount eight or a pre-replacement failure preserves 1900. Atomic visibility is separate from crash durability."
+    },
+    "walkthrough": [
+      {
+        "title": "Contract",
+        "text": "Read the complete CSV and validate both rows before publishing."
+      },
+      {
+        "title": "Candidate",
+        "text": "Render total_cents=2000 into a unique destination-directory temporary file."
+      },
+      {
+        "title": "Publish",
+        "text": "Successful replacement switches the pathname from the old complete report to the new complete report."
+      },
+      {
+        "title": "Failure",
+        "text": "Invalid B=eight or a pre-replacement exception leaves total_cents=1900."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Atomic rename makes every write durable.",
+        "correction": "Visibility and persistence require separate assumptions."
+      },
+      {
+        "claim": "Two atomic writers cannot lose an update.",
+        "correction": "Replacement still needs a concurrency policy."
+      }
+    ],
+    "industry": {
+      "title": "Report publication",
+      "body": "Coordinate shared writers and preserve source data."
+    },
+    "ai": {
+      "title": "AI file automation",
+      "body": "Restrict write scope and review validation and failure stages."
+    },
+    "takeaways": [
+      "Separate input, candidate and published output.",
+      "Atomic replacement has a precise scope.",
+      "Test failures before and after the publication boundary."
+    ],
+    "glossary": [
+      {
+        "term": "Atomic replacement",
+        "definition": "One pathname transition without a partially visible candidate."
+      },
+      {
+        "term": "Durability",
+        "definition": "Persistence across the specified failure conditions."
+      },
+      {
+        "term": "Idempotency",
+        "definition": "Repeated execution has the intended single logical effect."
+      }
+    ]
+  },
+  "zh": {
+    "title": "文件自动化：校验、原子替换与失败恢复",
+    "dek": "先校验，再一次发布完整候选文件。",
+    "scenario": "自动生成账单报告时，输入坏行不应破坏昨天已经发布的报告。",
+    "sections": [
+      {
+        "heading": "先确定文件处理约定",
+        "paragraphs": [
+          "账单自动化工具应把输入文件、候选输出和已经发布的报告分别处理。本例CSV列名为id、amount_cents，两行为A,1200和B,800。金额采用非负整数分，人民币价格仅为教学假设。目标报告是total_cents=2000，已有报告则为total_cents=1900；开始处理新输入时，不应先清空已有报告。",
+          "先完整读取并校验源数据：列名是否符合约定，编号是否非空且唯一，文本编码是否明确，金额是否只含ASCII数字，且每笔及总额均不超过99,999,999,999分。发现坏行应明确失败，不能悄悄把无法解析的金额当作零。CSV中的引号和字段内换行需要正确的解析器，仅按逗号或物理行拆分会产生错误。"
+        ]
+      },
+      {
+        "heading": "先生成未发布的候选文件",
+        "paragraphs": [
+          "在内存中计算1200 + 800 = 2000，再生成完整报告内容。在目标目录里安全创建名称唯一的临时文件，使最后的替换能够留在同一文件系统内。把候选内容写到临时文件，确认写入和关闭成功后，才准备发布；在此之前，旧报告仍是有效的已发布版本。",
+          "临时路径不等于正式报告路径。解析或写入在替换前失败，应清理候选文件，并保留原来的1900结果。额外备份可以支持之后恢复，但仅把文件名写成backup，并不能证明备份完整、已持久保存、可以读取，或能够避开损坏原文件的同一种故障。"
+        ]
+      },
+      {
+        "heading": "用一次替换确定发布边界",
+        "paragraphs": [
+          "在平台符合文档语义、且源与目标位于同一文件系统等条件下，成功的os.replace(candidate, report)提供原子重命名。之后新打开正式路径的读者会看到完整旧文件或完整新文件，而不是写到一半的候选内容；但已经打开旧文件的描述符仍可能继续读取旧版本。",
+          "可见性上的原子性不等于断电后必然保留。缓冲区内容先要交给操作系统；更强的持久性可能还需要对候选文件执行fsync，并在支持的平台上于替换后同步目录。文件系统、操作系统与存储设备行为仍会影响结果。这里的可移植示例没有模拟断电，也不承诺所有平台的崩溃恢复语义一致。"
+        ]
+      },
+      {
+        "heading": "故障位置决定怎样恢复",
+        "paragraphs": [
+          "把第二个金额由800改为eight后，校验在B行失败，不会进入替换，正式报告仍为total_cents=1900。如果人为在候选文件写完、替换之前注入失败，旧报告同样保留。这些是明确阶段的确定性故障示范，不是实际磁盘损坏概率或存储性能测量。",
+          "如果进程在替换之后、返回成功之前退出，新报告可能已经可见，而调用方还没有收到确认。对确定性的文件转换重新运行可能安全，但若同时发送邮件或执行扣款，就需要另外设计幂等与恢复机制。文件重命名不会同时提交一个无关数据库事务，也不会自动撤销外部服务已经完成的动作。"
+        ]
+      },
+      {
+        "heading": "AI自动化仍须明确写入边界",
+        "paragraphs": [
+          "当前编程智能体可以通过可写路径和网络控制限制操作范围，但这些权限不会替你规定正确编码、字段校验、文件归属或替换顺序。审查生成的自动化工具时，要逐步核对写入路径，并让原始输入始终独立于被替换的输出文件，避免工具运行成功却覆盖了唯一原件。",
+          "多人发布同一份生产报告时，还要明确并发控制：使用版本检查、锁，或事务存储。两个各自原子的替换仍可能互相覆盖，导致一个写入者的结果丢失。应保留固定输入与完整轨迹，说明实际验证了哪些失败阶段；本课演示的是本地文件发布，不是分布式事务或通用备份系统。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "文件自动化：校验、原子替换与失败恢复",
+      "nodes": [
+        {
+          "label": "读取",
+          "detail": "A：1200分 + B：800分 = 2000分"
+        },
+        {
+          "label": "校验",
+          "detail": "金额为eight → 拒绝发布"
+        },
+        {
+          "label": "暂存",
+          "detail": "在目标目录写完整候选文件"
+        },
+        {
+          "label": "替换",
+          "detail": "旧报告1900分 → 新报告2000分"
+        }
+      ],
+      "caption": "金额为人民币教学假设；同一文件系统内的原子替换不等于断电持久性保证。",
+      "alt": "有效CSV行A1200与B800合计2000分。先在报告目录写完整临时候选，再一次替换旧1900报告；金额eight或替换前失败则保留1900。原子可见性与崩溃持久性不同。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定约定",
+        "text": "完整解析CSV，确认两行都有效后才准备发布。"
+      },
+      {
+        "title": "生成候选",
+        "text": "在目标目录的唯一临时文件写入total_cents=2000。"
+      },
+      {
+        "title": "发布",
+        "text": "成功替换让正式路径由完整旧报告切换为完整新报告。"
+      },
+      {
+        "title": "失败恢复",
+        "text": "B=eight或替换前异常，正式报告仍为total_cents=1900。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "原子重命名保证所有内容断电不丢失。",
+        "correction": "可见性和持久性有不同的保证条件。"
+      },
+      {
+        "claim": "两个原子写入者不会丢失更新。",
+        "correction": "替换操作仍然需要并发协调规则。"
+      }
+    ],
+    "industry": {
+      "title": "报告发布",
+      "body": "协调多人写入，并始终保留原始输入。"
+    },
+    "ai": {
+      "title": "AI文件自动化",
+      "body": "限制写入范围，同时审查校验过程与故障阶段。"
+    },
+    "takeaways": [
+      "区分输入、候选文件和已发布输出。",
+      "原子替换有明确的保证范围。",
+      "分别验证发布边界前后的失败。"
+    ],
+    "glossary": [
+      {
+        "term": "原子替换",
+        "definition": "路径一次切换，不暴露写到一半的候选内容。"
+      },
+      {
+        "term": "持久性",
+        "definition": "在约定的故障条件下仍能保留数据。"
+      },
+      {
+        "term": "幂等",
+        "definition": "重复执行仍产生预期的一次逻辑效果。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "python-csv",
+      "title": "Python CSV module",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "supports": "CSV parsing, quoting and newline handling.",
+      "supports_zh": "CSV解析、引号和换行处理。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "python-replace",
+      "title": "Python OS interfaces",
+      "url": "https://docs.python.org/3/library/os.html#os.replace",
+      "supports": "Same-filesystem replacement, documented atomic rename and fsync interface.",
+      "supports_zh": "同一文件系统替换、文档中的原子重命名及fsync接口。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "python-tempfile",
+      "title": "Python temporary files",
+      "url": "https://docs.python.org/3/library/tempfile.html",
+      "supports": "Securely created temporary paths and explicit location selection.",
+      "supports_zh": "安全创建临时路径并明确其所在目录。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "agent-permissions",
+      "title": "Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "supports": "Current writable-path and network boundaries are distinct from application correctness.",
+      "supports_zh": "当前可写路径和网络边界不同于应用正确性。",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

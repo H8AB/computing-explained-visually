@@ -1,0 +1,311 @@
+{
+  "id": "151",
+  "unit_id": "T11-L5",
+  "slug": "realtime-voice-turn-taking",
+  "track": "T11",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T11-L5",
+    "T06-L5"
+  ],
+  "prerequisites": [
+    "65",
+    "69"
+  ],
+  "original_title_zh": "生成式与空间交互走向哪里",
+  "original_title_en": "Where generative and spatial interaction is heading",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-151"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Realtime voice AI: turns, interruptions and latency",
+    "dek": "Calculate one turn’s latency and discard late audio after a recorded interruption.",
+    "scenario": "A voice photo assistant must stop obsolete speech when the user changes the request.",
+    "sections": [
+      {
+        "heading": "Speech detection, interpretation and turn taking are separate",
+        "paragraphs": [
+          "A voice assistant must capture audio, infer when a turn is ready, produce a response and play it. A silence-based voice activity detector identifies speech activity and pauses; it does not prove a transcript correct or establish the user’s full intent. Short endpoint waits can feel responsive but may interrupt a speaker who pauses mid-sentence. Longer waits can preserve the turn while delaying the reply.",
+          "Other endpointing methods can use semantic cues, and push-to-talk offers another interaction contract. State which method is being evaluated. The current provider VAD guide distinguishes silence-based and semantic modes rather than one universal silence threshold. Our worked timeline deliberately uses a fixed silence-based decision so its timing components can be calculated without a microphone, speech model or actual network."
+        ]
+      },
+      {
+        "heading": "Calculate latency along a declared serial path",
+        "paragraphs": [
+          "The user finishes speaking at 1000 ms. The detector declares the turn ended at 1300 ms after 300 ms of silence. In our synthetic serial path, transport takes 100 ms, model work 150 ms and audio setup 50 ms, so first playback starts at 1600 ms. End-of-speech to first audio is 1600−1000=600 ms: 300 ms endpoint wait plus 300 ms downstream work. All values are invented to explain measurement boundaries.",
+          "Real streaming stages can overlap, and system load, audio buffering and network variation change the path. Do not sum unrelated average stage durations and call the result measured end-to-end latency. A first-byte metric also differs from the first sound actually played or the time a complete task finishes. State the clock origin, playback boundary and distribution when presenting production measurements."
+        ]
+      },
+      {
+        "heading": "Interrupt generation and playback as different actions",
+        "paragraphs": [
+          "Response R1 begins playing at 1600 ms. The user starts speaking again at 2200 ms, detection occurs at 2250 ms and the application stops playback at 2260 ms. The modeled response audio actually played for 2260−1600=660 ms. Stopping generation alone would not remove audio already queued on the client. Stop playback and clear its queued chunks while also canceling the obsolete generation or observing its cancellation.",
+          "A late R1 audio chunk arrives at 2300 ms. The controller discards it because that response is no longer active; it must not restart playback just because another chunk arrived. This identity rule belongs at the audio consumer, not only beside a cancel button. Our model assumes no extra device-buffer delay after the recorded stop; real implementations must measure the audible boundary appropriate to their audio stack."
+        ]
+      },
+      {
+        "heading": "Conversation history must reflect the interrupted output",
+        "paragraphs": [
+          "Map response R1 to audio item A1 and retain the played-duration observation. For client-managed playback, the history-truncation input uses 660 ms relative to the item’s start, not the wall-clock timestamp 2260 ms. Unplayed output should not remain as if the user heard it. Removing unheard audio or transcript content does not supply a precise word-aligned transcript of the heard portion.",
+          "The observed Realtime conversation guide distinguishes server-managed WebRTC/SIP audio from client-managed WebSocket playback, so ownership and required control messages differ by transport. Do not apply one code snippet to every platform. A voice interruption also cannot undo a completed external tool action. If speech triggered a consequential operation, its permission, execution state and recovery need their own contract."
+        ]
+      },
+      {
+        "heading": "Current voice improvements do not settle the whole workflow",
+        "paragraphs": [
+          "OpenAI’s November 19, 2026 changelog announces GPT-Live-1.1 voice improvements and standby behavior for supported sessions. Those are current provider release details, not evidence that our detector waits 300 ms, that all transports behave alike or that an agent completes tasks reliably. Pronunciation, transcript quality, turn-taking latency and correct tool execution remain different dimensions.",
+          "For an AI photo assistant, interruption should let a person revise the request while preserving a truthful record of what was heard and what actually happened. Test pauses, background speech, cancellation, late chunks and backend failures against the chosen product behavior. The companion controller uses synthetic timestamps and response IDs only; it records no audio, invokes no model and reports no measured provider performance."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Realtime voice AI: turns, interruptions and latency",
+      "nodes": [
+        {
+          "label": "Endpoint wait",
+          "detail": "speech ends 1000 ms; detected 1300 ms"
+        },
+        {
+          "label": "First audio",
+          "detail": "1300+100+150+50=1600 ms; total 600 ms"
+        },
+        {
+          "label": "Interruption",
+          "detail": "2200 ms voice, 2250 ms detected, 2260 ms playback stops"
+        },
+        {
+          "label": "Late chunk",
+          "detail": "R1 at 2300 ms discarded; played duration 660 ms"
+        }
+      ],
+      "caption": "Calculate one turn’s latency and discard late audio after a recorded interruption.",
+      "alt": "Synthetic speech ends at 1000 ms, VAD ends the turn at 1300 ms, and first audio plays at 1600 ms: 600 ms total. Interruption starts at 2200 ms, is detected at 2250 ms, and playback stops at 2260 ms after 660 ms played. A late R1 chunk at 2300 ms is discarded, and history uses the played duration relative to item A1."
+    },
+    "walkthrough": [
+      {
+        "title": "Choose the endpoint rule",
+        "text": "The synthetic detector waits 300 ms after speech end."
+      },
+      {
+        "title": "Compute first-audio latency",
+        "text": "300 ms endpoint wait plus 300 ms serial downstream work gives 600 ms."
+      },
+      {
+        "title": "Stop both obsolete paths",
+        "text": "Cancel or observe canceled generation; stop playback and clear its queue."
+      },
+      {
+        "title": "Keep history and identity aligned",
+        "text": "Record 660 ms heard for item A1; discard later R1 chunks without replaying them."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Canceling generation instantly clears queued sound.",
+        "correction": "Playback and its queue require their own control under client-managed audio."
+      },
+      {
+        "claim": "A truncation offset should use the wall-clock stop time.",
+        "correction": "Use the audio item’s played duration, 660 ms here, under the relevant transport protocol."
+      }
+    ],
+    "industry": {
+      "title": "Measure the audible boundary",
+      "body": "First bytes, first played audio and full task completion are different latency metrics."
+    },
+    "ai": {
+      "title": "New voice features leave control work to verify",
+      "body": "Pronunciation updates do not establish cancellation, transcript support or authorized task execution."
+    },
+    "takeaways": [
+      "Speech detection, interpretation and turn taking are separate",
+      "Interrupt generation and playback as different actions",
+      "Current voice improvements do not settle the whole workflow"
+    ],
+    "glossary": [
+      {
+        "term": "VAD",
+        "definition": "Detect speech activity or turn boundaries under a chosen method."
+      },
+      {
+        "term": "Endpointing",
+        "definition": "Decide when enough input has arrived to end the current turn."
+      },
+      {
+        "term": "Playback buffer",
+        "definition": "Queued audio waiting to reach the speaker."
+      },
+      {
+        "term": "Played duration",
+        "definition": "The amount actually played relative to an audio item’s start."
+      }
+    ]
+  },
+  "zh": {
+    "title": "实时语音AI：轮次、打断与延迟",
+    "dek": "计算一轮延迟，并在记录打断后丢弃迟到音频。",
+    "scenario": "语音相册助手在用户修改请求时，需要停止过时回复。",
+    "sections": [
+      {
+        "heading": "语音活动、理解与轮次控制，需要分开",
+        "paragraphs": [
+          "语音助手需要采集声音、判断何时可以结束一轮、生成回复，再实际播放。基于静音的语音活动检测器识别说话与停顿，不能证明转写正确，也不保证已经理解完整意图。结束等待短，可能显得响应快，却容易打断句中停顿；等待长，可以保留说话轮次，但会拖慢回复。",
+          "其他结束判断还可使用语义线索，按住说话则是另一种交互约定。评估时应说明采用哪一种。当前厂商VAD指南区分静音模式与语义模式，不是为所有对话规定一个静音阈值。本课故意采用固定的静音判断，让时间分解能在没有麦克风、语音模型或真实网络的情况下核对。"
+        ]
+      },
+      {
+        "heading": "沿明确的串行路径计算延迟",
+        "paragraphs": [
+          "用户在1000毫秒说完；等待300毫秒静音后，检测器在1300毫秒宣布这一轮结束。教学串行路径再花网络100毫秒、模型150毫秒、音频准备50毫秒，第一段声音在1600毫秒播放。从说完到首次播放为1600−1000=600毫秒，其中结束等待300，后续处理300。所有数值都是说明测量边界的假设。",
+          "真实流式阶段可能重叠，系统负载、音频缓冲和网络波动也会改变路径。不能把不相关阶段的平均耗时相加，就声称测出了端到端延迟。第一个字节到达，与第一声真正播放、完整任务结束，也不是同一个指标。生产测量应说明时钟起点、播放边界与分布，不能只给一个没有条件的快慢数字。"
+        ]
+      },
+      {
+        "heading": "停止生成，与停止播放，是不同动作",
+        "paragraphs": [
+          "响应R1从1600毫秒开始播放。用户在2200毫秒再次说话，2250毫秒被检测到，应用在2260毫秒停止播放。模型中真正播出的音频时长为2260−1600=660毫秒。仅停止生成，清不掉客户端已经排队的声音；应停止播放、清空相关音频队列，并取消过时生成或观察其取消结果。",
+          "2300毫秒又到来一个R1音频块，控制器因为该响应不再活动而丢弃，不能只因收到新块就重新播放。身份检查应放在音频消费位置，而不只是取消按钮旁边。本模型假设记录的停止之后没有额外设备缓冲延迟；真实实现应按音频系统测量实际可听边界，不能把合成时间当作硬件保证。"
+        ]
+      },
+      {
+        "heading": "对话历史应对应真正听过的输出",
+        "paragraphs": [
+          "将响应R1映射到音频项A1，并保存实际播放时长。客户端管理播放时，历史截断使用的是相对该音频项开始的660毫秒，不是整段时间轴上的停止时刻2260毫秒。没有听到的输出，不应继续留在历史里假装用户已经听过。删除未播放音频或相关转写，也不等于提供听到部分逐词精确对齐的文字稿。",
+          "观察到的Realtime对话指南区分由服务器管理声音的WebRTC、SIP，以及客户端管理的WebSocket播放；不同传输，责任与控制消息不同，不能把同一代码片段套到所有平台。语音打断也不会撤销已经执行完的外部动作；如果说话触发重要操作，权限、执行状态与恢复仍须另有约定。"
+        ]
+      },
+      {
+        "heading": "当代语音进展，不能替整个流程作保证",
+        "paragraphs": [
+          "OpenAI在2026年11月19日的更新日志发布GPT-Live-1.1语音改进，以及适用会话的待机行为。这些是当前厂商发布信息，不能证明本例检测恰好等300毫秒、所有传输行为相同，或智能体可靠完成任务。发音、转写质量、轮次延迟与正确执行工具，是不同维度，应分别评估。",
+          "AI相册助手的打断，应允许用户修改请求，同时保留真正听到什么、实际发生什么的准确记录。按产品约定核对停顿、背景人声、取消、迟到音频块和后台失败。配套控制器只使用合成时间戳与响应身份，不录音、不调用模型，也不报告厂商实际性能；它解释的是可核对的状态与因果关系。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "实时语音AI：轮次、打断与延迟",
+      "nodes": [
+        {
+          "label": "轮次结束等待",
+          "detail": "1000毫秒说完，1300毫秒检测结束"
+        },
+        {
+          "label": "首次播放",
+          "detail": "1300+100+150+50=1600毫秒；总延迟600毫秒"
+        },
+        {
+          "label": "打断",
+          "detail": "2200毫秒开口，2250检测，2260停止播放"
+        },
+        {
+          "label": "迟到音频块",
+          "detail": "2300毫秒R1丢弃，已播放时长660毫秒"
+        }
+      ],
+      "caption": "计算一轮延迟，并在记录打断后丢弃迟到音频。",
+      "alt": "合成时间线在1000毫秒说完、1300毫秒结束检测、1600毫秒首次播放，总延迟600毫秒。2200毫秒开始打断，2250检测，2260停止，实际已播660毫秒。2300毫秒迟到的R1音频被丢弃，历史按音频项A1的相对已播时长处理。"
+    },
+    "walkthrough": [
+      {
+        "title": "选择结束规则",
+        "text": "合成检测器在说完后等待300毫秒。"
+      },
+      {
+        "title": "计算首次播放延迟",
+        "text": "结束等待300加串行后续处理300，合计600毫秒。"
+      },
+      {
+        "title": "停止两条过时路径",
+        "text": "取消或确认生成取消，并停止播放、清空队列。"
+      },
+      {
+        "title": "保持历史与身份对应",
+        "text": "记录音频项A1已听660毫秒，丢弃迟到R1音频。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "取消生成就会立刻清空排队声音。",
+        "correction": "客户端管理声音时，需要单独控制播放和队列。"
+      },
+      {
+        "claim": "截断位置应该使用时间轴上的停止时刻。",
+        "correction": "按相关传输协议使用音频项已播放时长，本例为660毫秒。"
+      }
+    ],
+    "industry": {
+      "title": "测量真正可听的边界",
+      "body": "首字节、首次播放和完整任务完成，是不同延迟指标。"
+    },
+    "ai": {
+      "title": "语音新功能仍需核对控制流程",
+      "body": "发音改进不证明取消、转写支持或任务授权执行都已可靠。"
+    },
+    "takeaways": [
+      "语音活动、理解与轮次控制，需要分开",
+      "停止生成，与停止播放，是不同动作",
+      "当代语音进展，不能替整个流程作保证"
+    ],
+    "glossary": [
+      {
+        "term": "语音活动检测",
+        "definition": "按所选方法检测说话活动或轮次边界。"
+      },
+      {
+        "term": "轮次结束判断",
+        "definition": "判断何时已有足够输入，可结束当前轮次。"
+      },
+      {
+        "term": "播放缓冲",
+        "definition": "等待送到扬声器的排队音频。"
+      },
+      {
+        "term": "已播放时长",
+        "definition": "相对音频项起点，已经真正播放的长度。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OpenAI — Realtime conversations",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-conversations",
+      "supports": "Observed transport-specific interruption and played-audio truncation; not one procedure for every Live/Realtime transport.",
+      "supports_zh": "观察到按传输区分打断与已播音频截断，不把一个流程推广到所有Live或Realtime传输。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "OpenAI — Voice activity detection",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-vad",
+      "supports": "Silence-based and semantic turn detection, timing controls and limitations.",
+      "supports_zh": "核对静音与语义轮次检测、时间控制及限制。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "OpenAI API changelog — November 19, 2026",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "supports": "GPT-Live-1.1 and standby release context; no measured performance adopted.",
+      "supports_zh": "GPT-Live-1.1与待机功能发布背景，不采用性能测量结论。",
+      "checked": "2026-12-11",
+      "published": "2026-11-19",
+      "observed_at": "2026-12-11",
+      "publication_date_status": "dated changelog entry"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

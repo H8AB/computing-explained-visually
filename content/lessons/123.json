@@ -1,0 +1,303 @@
+{
+  "id": "123",
+  "unit_id": "T04-L3",
+  "slug": "instruction-traces-performance",
+  "track": "T04",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T04-L3",
+    "T04-L2"
+  ],
+  "prerequisites": [
+    "26",
+    "41"
+  ],
+  "original_title_zh": "给一台微型 CPU 做体检",
+  "original_title_en": "Inspecting a miniature CPU",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-123"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "CPU instruction traces and performance counts",
+    "dek": "Verify the state trace before interpreting the speedup.",
+    "scenario": "A tiny CPU adds two values, then compares two explicit cost models.",
+    "sections": [
+      {
+        "heading": "An instruction trace records state changes",
+        "paragraphs": [
+          "A program is more than a list of operation names. To explain its result, specify the initial registers, data memory, instruction order and each instruction’s effect. Our tiny educational machine starts with registers zero and memory at byte addresses 100,104 and 108 holding the integers 7,5 and 0. These addresses name separate four-byte integer slots.",
+          "The program is LOAD r1,[100]; LOAD r2,[104]; ADD r3,r1,r2; STORE [108],r3; HALT. LOAD copies a selected memory value into a register; ADD reads two registers and writes one; STORE copies a register into the selected memory slot. HALT ends execution and counts as one retired instruction in this model."
+        ]
+      },
+      {
+        "heading": "Follow every instruction to the final memory value",
+        "paragraphs": [
+          "The first LOAD makes r1=7. The second makes r2=5. ADD calculates 7+5 and makes r3=12 without changing the two source registers. STORE then makes memory[108]=12. HALT changes the running state to stopped. The final registers and memory provide an independent correctness target before considering performance.",
+          "This is a restricted instruction language, not a complete RISC-V implementation or a host machine-code emulator. We omit instruction encoding, exceptions, caches, concurrent devices and address translation. The separate RISC-V source illustrates real load/store semantics; it does not turn the teaching opcodes or their chosen costs into an actual ISA performance model."
+        ]
+      },
+      {
+        "heading": "Count instructions and cycles separately",
+        "paragraphs": [
+          "Assign synthetic costs LOAD=4 cycles,ADD=1,STORE=4,HALT=1. The nonoverlapping trace therefore uses 4+4+1+4+1=14 cycles for 5 retired instructions. Average cycles per instruction(CPI) is 14/5=2.8. Instruction fetch is already included in each assigned opcode cost; adding another fetch charge would count it twice.",
+          "Now change only LOAD and STORE costs to 2 cycles. The same five instructions produce the same 12 result in 2+2+1+2+1=8 cycles, so CPI becomes 8/5=1.6. At the same clock frequency, synthetic speedup is 14/8=1.75. This comparison changes a model parameter; it does not report a measured CPU improvement or a new processor’s real performance."
+        ]
+      },
+      {
+        "heading": "Convert counts to time only with the missing conditions",
+        "paragraphs": [
+          "CPU execution time can be expressed as retired instruction count times average CPI divided by clock frequency, using compatible definitions. This identity alone does not tell us which parameter an optimization changes. Fewer instructions can be slower if they require more cycles, and a lower CPI can accompany a lower clock frequency or a different amount of work.",
+          "Real measurement must define whether it includes startup, compilation, I/O, background work and kernel execution. Counter events and permissions are platform-specific, and wall-clock time differs from time actively executing on a CPU. Repeated measurements and fixed inputs help expose variability. Our deterministic example deliberately reports assigned cycle counts rather than pretending these are hardware timings."
+        ]
+      },
+      {
+        "heading": "AI optimization claims need both correctness and matching work",
+        "paragraphs": [
+          "The November 5,2026 NVIDIA memory co-design account discusses hardware and serving software together. That context makes a tiny trace useful as a habit: first verify the work still produces the required result, then identify which resource and measurement changed. A provider’s agentic throughput metric is not the same unit as this machine’s retired instructions.",
+          "When an AI coding tool proposes faster code, keep the input, output contract, environment and compared work fixed. Inspect the final computation as well as the reported timing. The trace here demonstrates exact state and cost accounting, not inference throughput, energy efficiency, a hardware counter reading or the quality of an AI-generated optimization."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "CPU instruction traces and performance counts",
+      "nodes": [
+        {
+          "label": "Program",
+          "detail": "LOAD 7;LOAD 5;ADD;STORE;HALT"
+        },
+        {
+          "label": "Final state",
+          "detail": "r1=7,r2=5,r3=12;memory[108]=12"
+        },
+        {
+          "label": "Assigned costs",
+          "detail": "4+4+1+4+1=14 cycles;5 instructions"
+        },
+        {
+          "label": "Change memory cost",
+          "detail": "2+2+1+2+1=8; same-frequency speedup 1.75"
+        }
+      ],
+      "caption": "Synthetic nonoverlapping instruction model; fetch included in opcode costs and HALT included in retired count.",
+      "alt": "Memory 100=7 and 104=5 feeds LOAD r1,LOAD r2,ADD r3,STORE 108,HALT. Final memory 108=12. Five retired instructions take 14 assigned cycles(CPI 2.8), or 8(CPI 1.6) when each memory operation costs 2 rather than 4; same-frequency ratio 1.75."
+    },
+    "walkthrough": [
+      {
+        "title": "Initial state",
+        "text": "Registers zero; memory[100]=7,memory[104]=5,memory[108]=0."
+      },
+      {
+        "title": "Execute",
+        "text": "LOAD gives 7 and 5,ADD gives 12,STORE writes 12 at 108,HALT stops."
+      },
+      {
+        "title": "Baseline count",
+        "text": "Five instructions cost 4+4+1+4+1=14 cycles;CPI=2.8."
+      },
+      {
+        "title": "Compare",
+        "text": "Memory-op cost 2 yields 8 cycles,CPI 1.6 and speedup 14/8=1.75 at unchanged frequency."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Fewer instructions always run faster.",
+        "correction": "Instruction cost, frequency and the amount of work also matter."
+      },
+      {
+        "claim": "Model cycles are measured hardware time.",
+        "correction": "These cycle costs are explicitly assigned, not observed."
+      }
+    ],
+    "industry": {
+      "title": "Performance accounting",
+      "body": "Match workload, measurement scope and clock definitions before comparing."
+    },
+    "ai": {
+      "title": "AI optimization review",
+      "body": "Correct final state and a comparable measurement are separate requirements."
+    },
+    "takeaways": [
+      "Track state changes through the whole program.",
+      "Count retired instructions and assigned cycles separately.",
+      "State the conditions behind every speedup ratio."
+    ],
+    "glossary": [
+      {
+        "term": "Retired instruction",
+        "definition": "An instruction counted as completed under the selected model."
+      },
+      {
+        "term": "CPI",
+        "definition": "Average cycles per retired instruction."
+      },
+      {
+        "term": "Clock frequency",
+        "definition": "Cycles per second, needed to convert cycle counts into time."
+      }
+    ]
+  },
+  "zh": {
+    "title": "CPU指令追踪与性能计数",
+    "dek": "先核对状态轨迹，再解释加速比。",
+    "scenario": "微型CPU把两个数相加，并比较两种明确的成本模型。",
+    "sections": [
+      {
+        "heading": "指令追踪记录具体状态变化",
+        "paragraphs": [
+          "程序不仅是一串操作名称。要解释结果，必须写清初始寄存器、数据内存、指令顺序，以及每条指令改变什么。本课微型教学机初始寄存器均为0，字节地址100、104、108对应的三个四字节整数位置，分别保存7、5、0。地址和数据值要分开理解，不能把地址100当成参与加法的金额。",
+          "程序依次为LOAD r1,[100]、LOAD r2,[104]、ADD r3,r1,r2、STORE [108],r3、HALT。LOAD把内存值复制到寄存器，ADD读取两个寄存器并写入一个结果寄存器，STORE把寄存器值写回指定内存位置。HALT停止执行，并在本模型中算作一条已完成指令。"
+        ]
+      },
+      {
+        "heading": "逐条跟踪直到结果写回内存",
+        "paragraphs": [
+          "第一条LOAD得到r1=7，第二条得到r2=5；ADD计算7+5，使r3=12，两个源寄存器保持不变。STORE随后把memory[108]改为12，HALT再把运行状态改为停止。先把这些最终寄存器和内存状态作为独立的正确性目标，再讨论程序快慢，避免优化后悄悄改变任务。",
+          "这里采用受限教学指令语言，并不是完整RISC-V实现，也不是执行宿主机代码的模拟器。模型省略指令编码、异常、缓存、并发设备和地址转换。引用的RISC-V规范用于说明真实加载和存储的语义，不会让本课自定义操作名或周期成本自动变成真实指令集性能参数。"
+        ]
+      },
+      {
+        "heading": "指令数与周期数分别统计",
+        "paragraphs": [
+          "先假定LOAD用4周期、ADD用1周期、STORE用4周期、HALT用1周期，且各指令不重叠执行。因此总周期为4+4+1+4+1=14，已完成指令数为5，平均每条指令周期数CPI=14/5=2.8。取指成本已包含在每种操作的指定成本里，再另外加一次取指会重复计数。",
+          "只把LOAD和STORE成本改为2周期，仍执行相同五条指令，仍得到结果12，总周期变为2+2+1+2+1=8，CPI=8/5=1.6。在频率相同的前提下，模型加速比为14/8=1.75。这只是更改教学参数后的比较，不是测得某款CPU提速，也不代表一台新处理器的实际性能。"
+        ]
+      },
+      {
+        "heading": "换算时间还需要哪些条件",
+        "paragraphs": [
+          "CPU执行时间可以写为已完成指令数乘平均CPI，再除以时钟频率，前提是各项统计口径相容。公式本身不能告诉我们某次优化改变了哪一项。指令更少仍可能更慢，因为每条指令的周期成本可能更高；CPI更低也可能伴随更低频率，或执行了不同数量的工作。",
+          "真实测量需要说明是否包括启动、编译、文件读写、后台任务和内核执行。计数器事件与使用权限取决于平台，墙上时钟经过的时间也不同于CPU实际运行时间。固定输入并重复测量有助于观察波动。本例有意报告指定周期计数，不把确定性的模型计算冒充硬件测量。"
+        ]
+      },
+      {
+        "heading": "AI优化需要正确结果与相同任务",
+        "paragraphs": [
+          "NVIDIA在2026年11月5日的内存协同设计文章中，把硬件和推理服务软件放在一起讨论。微型轨迹在此提供的是可迁移的方法：先确认任务仍产生所需结果，再说明哪个资源、哪项测量发生变化。厂商的智能体吞吐量指标，与本教学机的已完成指令数并不是同一单位。",
+          "当AI编程工具建议更快的代码时，应固定输入、输出约定、运行环境和比较工作量，同时核对最终计算与时间记录。本轨迹展示精确的状态和成本统计，并未测量推理吞吐、能效或硬件计数器，也不能证明某个AI生成优化方案的质量。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "CPU指令追踪与性能计数",
+      "nodes": [
+        {
+          "label": "程序",
+          "detail": "读取7→读取5→相加→写回→停止"
+        },
+        {
+          "label": "最终状态",
+          "detail": "r1=7、r2=5、r3=12；内存[108]=12"
+        },
+        {
+          "label": "指定成本",
+          "detail": "4+4+1+4+1=14周期，共5条指令"
+        },
+        {
+          "label": "修改访存成本",
+          "detail": "2+2+1+2+1=8；同频加速比1.75"
+        }
+      ],
+      "caption": "指令不重叠的教学模型；取指已计入操作成本，HALT计入已完成指令数。",
+      "alt": "内存100为7、104为5，依次LOAD到r1、r2，ADD得r3=12，STORE写入108，HALT停止。五条指令指定14周期、CPI2.8；每次访存由4周期改为2周期后，总计8周期、CPI1.6；同频加速比1.75。"
+    },
+    "walkthrough": [
+      {
+        "title": "初始状态",
+        "text": "寄存器为0，memory[100]=7，memory[104]=5，memory[108]=0。"
+      },
+      {
+        "title": "逐条执行",
+        "text": "两次LOAD得到7与5，ADD得到12，STORE写回108，HALT停止。"
+      },
+      {
+        "title": "统计基线",
+        "text": "五条指令共4+4+1+4+1=14周期，CPI=2.8。"
+      },
+      {
+        "title": "固定频率比较",
+        "text": "访存成本改为2周期后，共8周期、CPI1.6，加速比14/8=1.75。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "指令更少就一定更快。",
+        "correction": "每条成本、频率与工作量也会影响时间。"
+      },
+      {
+        "claim": "模型周期就是真实硬件耗时。",
+        "correction": "这里明确指定成本，并非实际测量。"
+      }
+    ],
+    "industry": {
+      "title": "性能统计",
+      "body": "比较之前，统一任务、测量范围与时钟口径。"
+    },
+    "ai": {
+      "title": "AI优化审查",
+      "body": "最终状态正确和性能测量可比，是两项不同要求。"
+    },
+    "takeaways": [
+      "跟踪完整程序的状态变化。",
+      "分别统计指令数与指定周期。",
+      "说明每个加速比成立的条件。"
+    ],
+    "glossary": [
+      {
+        "term": "已完成指令",
+        "definition": "按所选模型统计为执行完成的指令。"
+      },
+      {
+        "term": "CPI",
+        "definition": "平均每条已完成指令使用的周期数。"
+      },
+      {
+        "term": "时钟频率",
+        "definition": "每秒周期数，用于把周期数换算成时间。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "nand-cpu",
+      "title": "Nand2Tetris computer architecture",
+      "url": "https://www.nand2tetris.org/project05",
+      "supports": "Educational CPU and full program-state validation; this restricted machine is original.",
+      "supports_zh": "教学CPU与完整程序状态核对；本受限教学机为原创。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "rv32i",
+      "title": "RV32I v2.1, ISA20260120",
+      "url": "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html",
+      "supports": "Separate load/store and register arithmetic semantics; no claim this toy implements RV32I.",
+      "supports_zh": "加载存储与寄存器运算语义；不声称本教学机实现RV32I。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "roofline",
+      "title": "Roofline technical report",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html",
+      "supports": "Resource bottleneck reasoning distinct from raw instruction counts.",
+      "supports_zh": "资源瓶颈推理不同于单看指令数。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "nv-bytes",
+      "title": "NVIDIA memory co-design",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "supports": "November5,2026 hardware/software serving context; no vendor throughput adopted.",
+      "supports_zh": "2026年11月5日硬件软件推理服务语境，不采用厂商吞吐数字。",
+      "checked": "2026-12-10",
+      "published_at": "2026-11-05"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

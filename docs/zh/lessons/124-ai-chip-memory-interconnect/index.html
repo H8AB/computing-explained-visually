@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="增加峰值计算能力，不能消除所有数据搬运限制。"><meta name="color-scheme" content="light"><title>AI芯片的HBM、封装与互连 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/124-ai-chip-memory-interconnect/index.html"><meta property="og:title" content="AI芯片的HBM、封装与互连"><meta property="og:description" content="增加峰值计算能力，不能消除所有数据搬运限制。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/124.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="124"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/124-ai-chip-memory-interconnect/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/124-ai-chip-memory-interconnect/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 11 期 / 124 · 专题详解 · T04-L5 · <a href="../../../posters/zh/124.png?v=0.11.0" data-open-poster>点图放大</a></p><h1>AI芯片的HBM、封装与互连</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/53-compute-is-not-application-speed/index.html">53 · 计算性能与硬件瓶颈</a> · <a href="../../../zh/lessons/63-the-ai-chip-supply-chain/index.html">63 · AI 芯片产业链</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/124.png?v=0.11.0" data-open-poster><img src="../../../posters/zh/124.png?v=0.11.0" alt="合成请求只读一次2GB数据、执行40亿次操作。1TB/s带宽下搬运至少2毫秒，每秒100万亿次下计算至少0.04毫秒。理想重叠总下界为2毫秒；计算翻倍仍为2毫秒，带宽翻倍则为1毫秒。HBM容量、封装与互连分别约束不同资源。" width="1024" height="1536" fetchpriority="high"></a><figcaption>采用十进制单位与合成参数，结果为理想下界，不是商业芯片实测或完整AI响应时间。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/124.png?v=0.11.0" download="124-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>一个合成AI请求虽然放得下权重，仍须等待数据移动。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/63-the-ai-chip-supply-chain/index.html">AI 芯片产业链</a> · <a href="../../../zh/lessons/53-compute-is-not-application-speed/index.html">计算性能与硬件瓶颈</a></p><section class="reading-section" id="section-0"><h2>容量、带宽与互连是不同资源</h2><p>HBM通过宽接口和先进封装，让堆叠内存靠近处理器。容量表示能够驻留多少字节，带宽表示每秒可以移动多少字节；处理器之间的互连负责另一类数据传输。封装工艺、功耗和散热还会约束一台系统能否真正制造并稳定运行，不能把这些限制都合并成一个“算力”数字。</p><p>模型虽然能放进内存，仍可能在等待数据搬运。反过来，如果所需状态放不下，必须经过更慢的存储层搬入搬出，再快的内存接口也不足以解决容量问题。应分别核对权重、激活值、KV缓存与软件开销，不能把标称HBM容量全部当成可用权重空间。</p></section><section class="reading-section" id="section-1"><h2>先计算两个理想资源下界</h2><p>固定一个合成请求：只读取一次共2GB权重，执行40亿次明确计数的算术操作；内存带宽为1TB/s，计算速率为每秒100万亿次。全部采用十进制前缀，GB为10^9字节，TB为10^12字节。“一次操作”按本课给定计数，不含未说明的乘加合并口径。</p><p>搬运下界为2×10^9/10^12=0.002秒，即2毫秒；计算下界为4×10^9/10^14=0.00004秒，即0.04毫秒。即使二者完美重叠，总时间也不能小于较大者2毫秒。实际可能更长，因为还省略很多成本；把两个下界直接相加，则采用了不同的重叠假设。</p></section><section class="reading-section" id="section-2"><h2>升级真正限制这个模型的资源</h2><p>仅将计算速率翻倍，计算下界缩短为0.02毫秒，但搬运下界仍为2毫秒，因此总下界不变。若只把带宽翻倍，搬运下界缩短为1毫秒，计算仍为0.04毫秒，总下界则变为1毫秒。这只是在明确参数下判断瓶颈，不是说所有AI负载都会因带宽翻倍而提速一倍。</p><p>算术强度为移动每字节执行的操作数，本例是40亿/20亿=2次操作/字节；计算速率除以带宽为100次操作/字节，因此本例远低于模型交界。批处理和权重复用可能提高强度，却也可能增加排队时间和内存需求；吞吐量提高不等于每个用户的响应都会更快。</p></section><section class="reading-section" id="section-3"><h2>封装与产业链决定可实现的系统</h2><p>HBM堆叠、逻辑芯片、封装基板、中介层与高速连接需要协同设计，并在良率允许的条件下制造。仅增加计算单元，不会自动增加内存通道、通信能力、电力或冷却余量。比较整个系统时，还应明确工作负载、数值格式、服务目标，以及功耗统计究竟覆盖芯片还是整台设备。</p><p>Micron于2026年3月16日发布的资料，把HBM4量产和更高堆叠样品交付分别说明；NVIDIA于11月5日的协同设计文章，则把内存层次和推理服务软件与芯片共同讨论。这些一手厂商报告能够说明其公开描述的活动与设计，不能独立证明普遍成本、供应数量或性能优势。</p></section><section class="reading-section" id="section-4"><h2>AI芯片主张要保留日期与负载条件</h2><p>AI加速器的规格和软件会在产品周期中变化。某日期的架构介绍、当前交付配置、真实测得的服务结果，是不同的证据对象。本课四项参数特意不归属于任何商业产品，读者可以直接复算，而不必假定某芯片一定达到宣传峰值，也不用随着一张产品规格表变动而改写算术结论。</p><p>下界省略了KV缓存流量、激活值、通信、调度、重复读取、带宽利用率与能耗。真实服务还受上下文长度、批量大小和用户请求分布影响。这个结果用于判断下一步应测什么，不应被当成“AI只需2毫秒回答”的结论，更不能从峰值运算速度直接推出厂商收入或市场回报。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>说明参数</h3><p>只读一次2GB，40亿次操作，带宽1TB/s，每秒100万亿次；均为十进制单位。</p></div><div class="worked-step"><h3>计算下界</h3><p>搬运2毫秒，计算0.04毫秒，理想重叠取较大者2毫秒。</p></div><div class="worked-step"><h3>比较升级</h3><p>计算翻倍仍为2毫秒；带宽翻倍使下界变为1毫秒。</p></div><div class="worked-step"><h3>列出省略</h3><p>KV缓存、激活值、通信、调度和利用率不足都会增加真实时间。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>HBM容量更大，带宽一定更高。</h3><p>容量与每秒移动字节数是不同规格。</p></div><div class="distinction"><h3>下界就是实测服务延迟。</h3><p>下界省略实际成本，只是乐观极限。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>AI芯片产业链</h2><p>内存堆叠、封装、互连、电力与软件共同约束系统。</p></div><div><p class="eyebrow">AI 应用</p><h2>当前HBM4资料</h2><p>Micron量产和NVIDIA协同设计文章是有日期的厂商证据，不是独立排名。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>分别核对容量、带宽与连接能力。</li><li>同时计算数据搬运和算术下界。</li><li>芯片主张需要负载、单位与日期。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>HBM</dt><dd>靠近处理逻辑、具有宽接口的堆叠高带宽内存。</dd></div><div><dt>算术强度</dt><dd>明确计数的操作数除以移动字节数。</dd></div><div><dt>下界</dt><dd>指定假设下的乐观最小值，并非观测完成时间。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html">Roofline technical report</a><p>带宽计算瓶颈与算术强度推理，数值例子原创。</p><span>来源核对 2026-12-10</span></li><li><a href="https://micron.gcs-web.com/news-releases/news-release-details/micron-high-volume-production-hbm4-designed-nvidia-vera-rubin">Micron HBM4 production release</a><p>2026年3月16日厂商资料区分HBM4量产和更高堆叠样品；不采用供应或速度排名。</p><span>来源核对 2026-12-10</span></li><li><a href="https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/">NVIDIA memory co-design</a><p>2026年11月5日厂商文章连接HBM层次、软件复用与系统设计；不采用基准倍数。</p><span>来源核对 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>四位加法、明确条件的流水线与指令模型，以及十进制单位的资源下界；不测量真实硬件耗时。</p><pre><code>121 bit columns a,b,carry-in,sum,carry-out: [(1, 1, 0, 0, 1), (1, 1, 1, 1, 1), (1, 0, 1, 0, 1), (0, 0, 1, 1, 0)]
+121 result: 1010 unsigned 10 signed -6 carry 0 signed overflow True
+122 I1 {&#x27;IF&#x27;: [1], &#x27;ID&#x27;: [2], &#x27;EX&#x27;: 3, &#x27;MEM&#x27;: 4, &#x27;WB&#x27;: 5}
+122 I2 {&#x27;IF&#x27;: [2], &#x27;ID&#x27;: [3, 4], &#x27;EX&#x27;: 5, &#x27;MEM&#x27;: 6, &#x27;WB&#x27;: 7}
+122 I3 {&#x27;IF&#x27;: [3, 4], &#x27;ID&#x27;: [5], &#x27;EX&#x27;: 6, &#x27;MEM&#x27;: 7, &#x27;WB&#x27;: 8}
+122 last WB: 8 cycles; baseline 7; one load-use stall
+123 registers: {&#x27;r1&#x27;: 7, &#x27;r2&#x27;: 5, &#x27;r3&#x27;: 12, &#x27;r4&#x27;: 0} memory[108]: 12
+123 cycles/CPI: 14 2.8 -&gt; 8 1.6
+123 same-frequency speedup: 1.75
+124 base optimistic bound ms: 2.0
+124 double compute optimistic bound ms: 2.0
+124 double bandwidth optimistic bound ms: 1.0
+124 arithmetic intensity: 2 operations/byte; knee: 100 operations/byte
+Scope: fixed teaching models; no real CPU, GPU or service timing
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Exact educational circuits, pipeline schedules and instruction counts.&quot;&quot;&quot;
+from fractions import Fraction
+
+
+def signed(value,width):
+    return value-(1&lt;&lt;width) if value &amp; (1&lt;&lt;(width-1)) else value
+
+
+def add_bits(a,b,width=4):
+    if width&lt;1 or not 0&lt;=a&lt;1&lt;&lt;width or not 0&lt;=b&lt;1&lt;&lt;width:
+        raise ValueError(&#x27;Operands must fit the selected unsigned width&#x27;)
+    carry, result, trace=0,0,[]
+    carry_into_sign=0
+    for index in range(width):
+        x,y=(a&gt;&gt;index)&amp;1,(b&gt;&gt;index)&amp;1
+        if index==width-1:carry_into_sign=carry
+        bit=x^y^carry
+        outgoing=(x&amp;y)|((x^y)&amp;carry)
+        trace.append((x,y,carry,bit,outgoing))
+        result|=bit&lt;&lt;index
+        carry=outgoing
+    return result,carry,bool(carry_into_sign^carry),trace
+
+
+def pipeline_schedule(instructions):
+    &quot;&quot;&quot;Single issue, in order, IF/ID/EX/MEM/WB; full forwarding.
+
+    LOAD data becomes available at the end of MEM; arithmetic at the end of EX.
+    A consumer needs its value at the start of EX. No branch/cache/resource stalls.
+    IF and ID hold their current instruction when EX cannot accept it.
+    &quot;&quot;&quot;
+    schedules,available={},{}
+    previous=None
+    for name,op,destination,reads in instructions:
+        identifier=2 if previous is None else previous[&#x27;EX&#x27;]
+        execute=max(identifier+1,max((available.get(reg,0)+1 for reg in reads),default=0))
+        fetch_start=1 if previous is None else previous[&#x27;ID&#x27;][0]
+        current={&#x27;IF&#x27;:list(range(fetch_start,identifier)),
+                 &#x27;ID&#x27;:list(range(identifier,execute)),
+                 &#x27;EX&#x27;:execute,&#x27;MEM&#x27;:execute+1,&#x27;WB&#x27;:execute+2}
+        schedules[name]=current
+        if destination:
+            available[destination]=current[&#x27;MEM&#x27;] if op==&#x27;LOAD&#x27; else execute
+        previous=current
+    return schedules
+
+
+def run_cpu(program,memory,costs):
+    registers={f&#x27;r{i}&#x27;:0 for i in range(1,5)}
+    memory=dict(memory);cycles=0;trace=[]
+    for instruction in program:
+        op,*args=instruction;cycles+=costs[op]
+        if op==&#x27;LOAD&#x27;:registers[args[0]]=memory[args[1]]
+        elif op==&#x27;ADD&#x27;:registers[args[0]]=registers[args[1]]+registers[args[2]]
+        elif op==&#x27;STORE&#x27;:memory[args[0]]=registers[args[1]]
+        elif op!=&#x27;HALT&#x27;:raise ValueError(&#x27;Unknown teaching opcode&#x27;)
+        trace.append((op,dict(registers),dict(memory),cycles))
+        if op==&#x27;HALT&#x27;:break
+    return registers,memory,cycles,trace
+
+
+def time_bound(byte_count,operations,bandwidth,compute):
+    if min(byte_count,operations)&lt;0 or min(bandwidth,compute)&lt;=0:
+        raise ValueError(&#x27;Nonnegative work and positive capacities required&#x27;)
+    return max(Fraction(byte_count,bandwidth),Fraction(operations,compute))
+
+
+def main():
+    result,carry,overflow,trace=add_bits(7,3)
+    print(&#x27;121 bit columns a,b,carry-in,sum,carry-out:&#x27;,trace)
+    print(&#x27;121 result:&#x27;,f&#x27;{result:04b}&#x27;,&#x27;unsigned&#x27;,result,&#x27;signed&#x27;,signed(result,4),&#x27;carry&#x27;,carry,&#x27;signed overflow&#x27;,overflow)
+    instructions=[(&#x27;I1&#x27;,&#x27;LOAD&#x27;,&#x27;r1&#x27;,()),(&#x27;I2&#x27;,&#x27;ADD&#x27;,&#x27;r2&#x27;,(&#x27;r1&#x27;,&#x27;r3&#x27;)),(&#x27;I3&#x27;,&#x27;ADD&#x27;,&#x27;r4&#x27;,(&#x27;r2&#x27;,&#x27;r5&#x27;))]
+    schedule=pipeline_schedule(instructions)
+    for name,row in schedule.items():print(&#x27;122&#x27;,name,row)
+    print(&#x27;122 last WB:&#x27;,max(row[&#x27;WB&#x27;] for row in schedule.values()),&#x27;cycles; baseline 7; one load-use stall&#x27;)
+    program=[(&#x27;LOAD&#x27;,&#x27;r1&#x27;,100),(&#x27;LOAD&#x27;,&#x27;r2&#x27;,104),(&#x27;ADD&#x27;,&#x27;r3&#x27;,&#x27;r1&#x27;,&#x27;r2&#x27;),(&#x27;STORE&#x27;,108,&#x27;r3&#x27;),(&#x27;HALT&#x27;,)]
+    memory={100:7,104:5,108:0}
+    old=run_cpu(program,memory,{&#x27;LOAD&#x27;:4,&#x27;ADD&#x27;:1,&#x27;STORE&#x27;:4,&#x27;HALT&#x27;:1})
+    new=run_cpu(program,memory,{&#x27;LOAD&#x27;:2,&#x27;ADD&#x27;:1,&#x27;STORE&#x27;:2,&#x27;HALT&#x27;:1})
+    print(&#x27;123 registers:&#x27;,old[0],&#x27;memory[108]:&#x27;,old[1][108])
+    print(&#x27;123 cycles/CPI:&#x27;,old[2],old[2]/len(old[3]),&#x27;-&gt;&#x27;,new[2],new[2]/len(new[3]))
+    print(&#x27;123 same-frequency speedup:&#x27;,old[2]/new[2])
+    work=(2_000_000_000,4_000_000_000)
+    for label,bandwidth,compute in [(&#x27;base&#x27;,10**12,10**14),(&#x27;double compute&#x27;,10**12,2*10**14),(&#x27;double bandwidth&#x27;,2*10**12,10**14)]:
+        print(&#x27;124&#x27;,label,&#x27;optimistic bound ms:&#x27;,float(1000*time_bound(*work,bandwidth,compute)))
+    print(&#x27;124 arithmetic intensity: 2 operations/byte; knee: 100 operations/byte&#x27;)
+    print(&#x27;Scope: fixed teaching models; no real CPU, GPU or service timing&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/hardware-traces">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-11-05 · HBM与AI芯片系统设计</p><h3>HBM与AI芯片系统设计</h3><p>厂商文章把内存层次、复用和服务软件视为协同设计问题；另核对的Micron3月16日资料区分量产与更高堆叠样品。</p><p><b>课程解读：</b>分别说明内存容量、每秒字节数、封装与互连，并按明确负载计算瓶颈。</p><p class="metadata">不采用厂商基准倍数、供应排名，也不声称真实AI两毫秒回答；数值例子的四项参数均为合成。</p><a href="https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/">NVIDIA · Memory co-design</a><p class="metadata"><a href="../../../zh/lessons/124-ai-chip-memory-interconnect/index.html">124</a> · 来源核对 2026-12-10 · 下次复核 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/123-instruction-traces-performance/index.html"><span>上一课</span><strong>CPU指令追踪与性能计数</strong></a><a href="../../../zh/lessons/125-system-calls-file-descriptors/index.html"><span>下一课</span><strong>系统调用、文件描述符与进程资源</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/124.png?v=0.11.0" alt="合成请求只读一次2GB数据、执行40亿次操作。1TB/s带宽下搬运至少2毫秒，每秒100万亿次下计算至少0.04毫秒。理想重叠总下界为2毫秒；计算翻倍仍为2毫秒，带宽翻倍则为1毫秒。HBM容量、封装与互连分别约束不同资源。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

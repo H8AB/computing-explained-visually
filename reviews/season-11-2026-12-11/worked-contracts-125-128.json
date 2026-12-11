@@ -1,0 +1,252 @@
+{
+  "125": {
+    "kind": "shared-open-file-offset",
+    "file_bytes_ascii": "abcdef",
+    "open_fd": 3,
+    "dup_fd": 4,
+    "independent_fd": 5,
+    "steps": [
+      {
+        "operation": "open path",
+        "fd": 3,
+        "shared_offset": 0
+      },
+      {
+        "operation": "dup3to4",
+        "shared_offset": 0
+      },
+      {
+        "operation": "read3 length2",
+        "output": "ab",
+        "shared_offset": 2
+      },
+      {
+        "operation": "read4 length2",
+        "output": "cd",
+        "shared_offset": 4
+      },
+      {
+        "operation": "independent open5 and read2",
+        "output": "ab",
+        "independent_offset": 2,
+        "shared_offset": 4
+      },
+      {
+        "operation": "close3;read4 length2",
+        "output": "ef",
+        "shared_offset": 6
+      }
+    ],
+    "assumptions": [
+      "POSIX-style regular file",
+      "dup descriptors refer same open-file description",
+      "separate open has separate offset",
+      "closing one duplicate does not close other",
+      "demonstrate real local temporaryfile; no secretfiles"
+    ]
+  },
+  "126": {
+    "kind": "lost-update-lock-and-deadlock",
+    "counter_initial": 0,
+    "unlocked_schedule": [
+      [
+        "T1",
+        "read",
+        0
+      ],
+      [
+        "T2",
+        "read",
+        0
+      ],
+      [
+        "T1",
+        "write",
+        1
+      ],
+      [
+        "T2",
+        "write",
+        1
+      ]
+    ],
+    "unlocked_final": 1,
+    "locked_schedule": [
+      [
+        "T1",
+        "lock"
+      ],
+      [
+        "T1",
+        "read",
+        0
+      ],
+      [
+        "T1",
+        "write",
+        1
+      ],
+      [
+        "T1",
+        "unlock"
+      ],
+      [
+        "T2",
+        "lock"
+      ],
+      [
+        "T2",
+        "read",
+        1
+      ],
+      [
+        "T2",
+        "write",
+        2
+      ],
+      [
+        "T2",
+        "unlock"
+      ]
+    ],
+    "locked_final": 2,
+    "deadlock": {
+      "holds": {
+        "P": "A",
+        "Q": "B"
+      },
+      "waits": {
+        "P": "B",
+        "Q": "A"
+      },
+      "wait_for_edges": [
+        [
+          "P",
+          "Q"
+        ],
+        [
+          "Q",
+          "P"
+        ]
+      ]
+    },
+    "prevention": "all tasks acquire A before B",
+    "assumptions": [
+      "read-modify-write is not one atomic operation",
+      "deterministic simulated schedules, not flaky realthread race",
+      "mutual exclusion does not itself prevent deadlock",
+      "critical section covers entire readmodifywrite"
+    ]
+  },
+  "127": {
+    "kind": "bounded-fifo",
+    "capacity": 2,
+    "events": [
+      [
+        "put",
+        "A"
+      ],
+      [
+        "put",
+        "B"
+      ],
+      [
+        "try_put",
+        "C",
+        "blocked"
+      ],
+      [
+        "get",
+        "A"
+      ],
+      [
+        "retry_put",
+        "C"
+      ],
+      [
+        "get",
+        "B"
+      ],
+      [
+        "get",
+        "C"
+      ],
+      [
+        "close"
+      ],
+      [
+        "put",
+        "D",
+        "rejected"
+      ]
+    ],
+    "queue_states": [
+      [
+        "A"
+      ],
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C"
+      ],
+      [],
+      [],
+      []
+    ],
+    "produced": 3,
+    "consumed": 3,
+    "assumptions": [
+      "one mutex protects queue and closed state",
+      "wait in while loop that rechecks condition",
+      "notification is not slot reservation",
+      "closed rejects new puts; remaining items may drain",
+      "capacity is waitingitems notrunninginference or totalmemory"
+    ]
+  },
+  "128": {
+    "kind": "explicit-toy-durable-replacement",
+    "old_version": "v1",
+    "new_version": "v2",
+    "sequence": [
+      "write temporary v2",
+      "fsync temporary",
+      "rename temporary to destination",
+      "fsync parent directory"
+    ],
+    "crash_allowed_destination_versions": {
+      "before_rename": [
+        "v1"
+      ],
+      "after_rename_before_directory_fsync": [
+        "v1",
+        "v2"
+      ],
+      "after_directory_fsync": [
+        "v2"
+      ]
+    },
+    "live_after_rename": "v2",
+    "already_open_old_reader": "v1",
+    "assumptions": [
+      "toy persistence model, notfilesystem certification",
+      "same filesystem atomic namespace replacement",
+      "filecontent fsync precedes rename",
+      "directory fsync commits namebinding within model",
+      "storage honorsflush; writebackerrorchecked",
+      "actualplatformfilesystem guarantees must be verified"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+Use case: scientific-educational. Create a polished 1024×1536 portrait educational infographic, meaningfully illustrated and integrated with readable text. Established course style: warm ivory, deep navy direct headings, orange highlights and teal states, clean editorial illustrations. Core concepts must be inside the image, not a decorative cover or prose article. Make numerals, signs, arrows and conditions exact; safe outer margins and no cropped footer. Include the current AI application naturally inside the mechanism diagrams. No exercises, no logo, no unsupported performance claims. Use only the requested language apart from IDs, formulas and standard API terms.
+主标题：扩散模型：加噪、去噪与图像生成
+副标题：学习预测噪声，再用兼容的调度器生成样本。
+1. 训练路径，画原创苹果图片小图：干净训练图x0→已知加噪过程→带噪图xt。预测模型接收xt、噪声水平t和可选条件；把预测噪声与已知训练噪声比较→计算损失→更新参数。训练与生成要分清。
+2. 单个坐标的精确例子，不是整张图片。x0=2，ᾱt=0.64，固定ε=−1。√ᾱt=0.8，√(1−ᾱt)=0.6。公式xt=0.8×2+0.6×(−1)=1.0。标注：归一化标量，固定噪声便于教学，不是采样效果测量。
+3. 干净值估计：x̂0=(xt−√(1−ᾱt)·ε̂)/√ᾱt。两分支：提供正确答案ε̂=−1→x̂0=2；误估ε̂=0→x̂0=1.25。已知答案的精确还原，不代表模型学会了这一能力；一个还原公式还不是完整采样器。
+4. 生成路径：随机噪声状态→模型预测→兼容调度器→下一噪声水平→重复→解码图像。没有一张已知原照片供逐项擦除噪声。条件引导可能输出，不规定唯一正确像素。调度器与模型分开，不能画成模型知道原来的确切噪声。
+5. 当代AI修图流程：源图＋提示词＋模型版本＋调度器＋精度→生成结果→检查文字、几何并保留来源。基础与步数蒸馏版本需要合适配置，更多步不一定更好。不能把每种FLUX或GPT作图产品都说成DDPM。
+页脚：标量DDPM关系，不是完整训练生成器；未训练模型或测量图像质量，也不证明图片记录了真实事件。看似合理的生成细节也可能不存在。

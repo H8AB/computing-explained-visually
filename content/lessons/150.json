@@ -1,0 +1,312 @@
+{
+  "id": "150",
+  "unit_id": "T11-L4",
+  "slug": "ai-confirmation-undo-reliance",
+  "track": "T11",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T11-L4",
+    "T11-L3"
+  ],
+  "prerequisites": [
+    "32",
+    "59"
+  ],
+  "original_title_zh": "怎样评价人与 AI 协作",
+  "original_title_en": "Evaluating human-AI collaboration",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-150"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Confirmation, undo and overreliance in AI interfaces",
+    "dek": "Tie a clear preview to a version, then undo a retained, recorded operation.",
+    "scenario": "An AI photo organizer proposes moving three photos to trash, with a chance to inspect and recover.",
+    "sections": [
+      {
+        "heading": "A confirmation needs an inspectable action",
+        "paragraphs": [
+          "An AI photo organizer proposes moving photos A,B,C to trash. A meaningful preview identifies the exact objects, current version, destination and consequence, rather than displaying only Are you sure? Explain that this is a reversible move while retained content exists, not permanent destruction. The user must be able to inspect the actual selection and change it without deciphering an internal operation log.",
+          "Confirmation, authorization and backend validation are different controls. Clicking a clear button expresses intent under the shown conditions; it does not grant unrelated permissions or force a stale operation to remain valid. Match interruptions to consequences. Repeatedly asking about low-impact steps already covered by the same authorization can train people to click mechanically and waste attention needed for consequential changes."
+        ]
+      },
+      {
+        "heading": "Bind the preview to the state it described",
+        "paragraphs": [
+          "Our fixed preview uses collection revision 4 and selects A,B,C. Another update advances the collection to revision 5 before execution. This model conservatively requires the whole collection revision to match, so the old confirmation is rejected without moving any photo. A new preview uses revision 5; after the user reviews that current basis, the same three IDs are confirmed for that revision.",
+          "The server performs this version check at the point of change, not only when rendering the preview. Stable IDs do not guarantee that every relevant object property stayed unchanged. Finer-grained object versions can reduce conflicts caused by unrelated updates, but must still cover the conditions the user relied on. A new preview is justified by a changed basis, not by a general rule that every AI tool call needs another question."
+        ]
+      },
+      {
+        "heading": "Record the actual effect before presenting success",
+        "paragraphs": [
+          "Apply operation op9 against confirmed revision 5. It moves A,B,C into retained trash and commits revision 6. The interface reports the actual result from the operation record, not merely that the assistant intended to delete. Distinguish pending, failed, canceled and completed outcomes, and show partial results if the real operation permits partial success. Our fixture treats the three-photo move as one atomic application operation.",
+          "The user can then undo before cleanup and while the required conflict checks still hold. Undo restores A,B,C and creates revision 7; the recorded inverse refers to the concrete operation and retained originals. It should not blindly overwrite newer unrelated changes. The exact operation identity and resulting versions connect the interface’s feedback to what the backend actually did."
+        ]
+      },
+      {
+        "heading": "Undo has a storage and consequence boundary",
+        "paragraphs": [
+          "A trash-based undo works because content and restoration information remain available. Once those originals have been permanently removed, a button cannot recreate them by changing its label. Sending an external message, disclosing private data or causing another person to act can also have consequences that an application-level reversal does not erase. Describe the reversible portion honestly rather than promising universal undo.",
+          "W3C’s error-prevention explanation describes reversibility, checking and confirmation as alternative safeguards for applicable important submissions; it does not say that every action requires all three. Our example combines preview, version checking and reversible storage because they address different failures. Keyboard access, understandable status and recovery paths still need separate review; citing a criterion is not a conformance assessment of this course or a proposed product."
+        ]
+      },
+      {
+        "heading": "Reduce overreliance by making verification practical",
+        "paragraphs": [
+          "A polished AI explanation can make an incorrect selection feel authoritative. Show the actual photos and selection basis, preserve a way to inspect uncertainty and let people correct the proposal. Confidence wording should not replace evidence. Design for the user’s goal: completing a safe organizing task, rather than demonstrating that the assistant can execute many actions autonomously.",
+          "Microsoft’s human-AI interaction guidelines provide established design context; current agent-control documentation separately describes validation and review near tools. These sources do not prove our interface prevents overreliance. The companion state model checks stale confirmation, trash movement and undo under fixed assumptions. No participant study, screen-reader study or behavioral improvement measurement was conducted for this example."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Confirmation, undo and overreliance in AI interfaces",
+      "nodes": [
+        {
+          "label": "Preview",
+          "detail": "revision 4; photos A,B,C; move to retained trash"
+        },
+        {
+          "label": "Stale basis",
+          "detail": "current revision 5 → reject old confirmation; no move"
+        },
+        {
+          "label": "Current execution",
+          "detail": "confirm 5; op9 → trash A,B,C; revision 6"
+        },
+        {
+          "label": "Undo",
+          "detail": "retained originals + conflict checks → restored A,B,C; revision 7"
+        }
+      ],
+      "caption": "Tie a clear preview to a version, then undo a retained, recorded operation.",
+      "alt": "A preview of photos A, B and C at revision 4 becomes stale when current state advances to 5, so no move occurs. After a current preview and confirmation, operation op9 moves the three retained photos to trash at revision 6. A conflict-checked undo restores them at revision 7; permanent cleanup or external consequences lie outside that reversible promise."
+    },
+    "walkthrough": [
+      {
+        "title": "Inspect the proposal",
+        "text": "Show exact objects, destination, consequence and version."
+      },
+      {
+        "title": "Reject the stale confirmation",
+        "text": "Version 4 cannot execute against current version 5 under this contract."
+      },
+      {
+        "title": "Execute the reviewed version",
+        "text": "Operation op9 moves three photos to trash and records revision 6."
+      },
+      {
+        "title": "Restore within the real boundary",
+        "text": "Undo uses retained originals and passes conflict checks before revision 7."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A generic confirmation proves the user understood the exact effect.",
+        "correction": "The scope and consequences must be visible and current enough to inspect."
+      },
+      {
+        "claim": "Undo can reverse any external consequence.",
+        "correction": "Retention, conflicts, disclosures and completed external actions limit reversibility."
+      }
+    ],
+    "industry": {
+      "title": "User control should preserve attention",
+      "body": "Match interruption to consequence, and avoid repeatedly asking for steps already covered by the same valid authorization."
+    },
+    "ai": {
+      "title": "Evidence is more useful than confident phrasing",
+      "body": "Show actual photos and a correction path; no interface wording alone proves that users avoid overreliance."
+    },
+    "takeaways": [
+      "A confirmation needs an inspectable action",
+      "Record the actual effect before presenting success",
+      "Reduce overreliance by making verification practical"
+    ],
+    "glossary": [
+      {
+        "term": "Confirmation basis",
+        "definition": "The scope, version and consequences shown when a user approves an action."
+      },
+      {
+        "term": "Soft deletion",
+        "definition": "Retain recoverable content while removing it from the active view."
+      },
+      {
+        "term": "Undo record",
+        "definition": "Information linking an inverse operation to the actual prior effect."
+      },
+      {
+        "term": "Overreliance",
+        "definition": "Trust in assistance exceeds what its evidence and behavior justify."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI界面的确认、撤销与过度依赖",
+    "dek": "让清楚的预览绑定版本，再撤销仍保留原件的具体操作。",
+    "scenario": "AI相册助手建议把三张照片移到回收站，用户需要查看与恢复的机会。",
+    "sections": [
+      {
+        "heading": "确认前，应让人看清具体动作",
+        "paragraphs": [
+          "AI相册助手建议把A、B、C三张照片移到回收站。有效预览应展示准确对象、当前版本、去向与后果，不能只问“确定吗”。需要说明这是保留原件期间可恢复的移动，不是永久销毁。用户应能直接查看并修改选择，不必阅读内部操作日志，才能理解接下来会发生什么。",
+          "确认、权限与后台校验是不同控制。点击清楚的按钮，表达的是在当前展示条件下的意图，不会授予无关权限，也不能让过时操作继续有效。打断程度应与后果相称。对同一授权已覆盖的低影响步骤反复提问，可能让用户机械点击，浪费本应用于重要变化的注意力。"
+        ]
+      },
+      {
+        "heading": "让确认绑定它所描述的状态",
+        "paragraphs": [
+          "固定预览使用集合版本4，选择A、B、C。执行前另一次更新把集合推进到版本5。本模型保守地要求整个集合版本一致，因此拒绝旧确认，照片一张也不移动。重新预览使用版本5；用户查看当前依据后，再为这个版本确认相同的三项标识。这里变化的是确认依据，不是模型想多问一次。",
+          "版本检查要在服务器真正修改的位置执行，不能只在预览界面检查。身份标识不变，不代表所有相关属性都没变。按对象采用更细粒度版本，可以减少无关更新导致的冲突，但仍应覆盖用户作决定所依赖的条件。不能由本例推导出“每次AI调用都要重新问人”，而应明确什么变化会使原确认失效。"
+        ]
+      },
+      {
+        "heading": "先记录实际影响，再显示成功",
+        "paragraphs": [
+          "操作op9针对已确认的版本5执行，把A、B、C移动到保留原件的回收站，提交版本6。界面根据操作记录报告真实结果，不只是说助手已经打算删除。需要区分等待、失败、取消与完成；若真实操作允许部分成功，也应展示部分结果。本例把三张照片的移动约定为一次原子应用操作。",
+          "用户在清理之前、冲突检查仍满足时撤销，恢复A、B、C，并形成版本7。逆操作关联到具体操作及保留的原件，不应盲目覆盖后来发生的无关修改。明确的操作身份与结果版本，让用户看到的反馈能够对应后台真正做过的事情，而不是只靠一段流畅说明。"
+        ]
+      },
+      {
+        "heading": "撤销依赖保存条件，也有后果边界",
+        "paragraphs": [
+          "回收站式撤销能成立，是因为原件与恢复信息还在。原件永久清除以后，按钮改个名称也不能把它们重新造出来。对外发送消息、披露私密资料、让他人采取行动，也可能留下应用逆操作无法抹去的后果。应如实说明可以恢复的部分，不能把所有动作都包装成随时可撤销。",
+          "W3C错误预防说明，在适用的重要提交中，可逆、检查、确认是不同可选保护，不是要求所有动作都同时具备三项。本例组合预览、版本检查与可恢复存储，是为了分别处理不同失败。键盘操作、状态理解与恢复路径还需另外核对；引用一条准则，不等于本课程或示例产品通过符合性认证。"
+        ]
+      },
+      {
+        "heading": "降低过度依赖，应让核对真正可做",
+        "paragraphs": [
+          "AI解释写得漂亮，可能让错误选择显得更有权威。应展示实际照片与选择依据，允许查看不确定性，并方便修改建议。自信措辞不能代替证据。设计要服务于用户安全完成相册整理的目标，而不是展示助手能自主执行多少动作；适当自动化与必要的用户控制，需要按场景权衡。",
+          "Microsoft人机AI交互指南提供长期设计背景；当前智能体控制文档另行说明工具附近的验证与审阅。这些来源不能证明本例界面已经防止过度依赖。配套状态模型只在固定假设下核对过时确认、移入回收站与撤销，没有参与者试验、读屏器研究，也没有测量用户行为改进。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI界面的确认、撤销与过度依赖",
+      "nodes": [
+        {
+          "label": "预览",
+          "detail": "版本4；照片A、B、C；移到保留原件的回收站"
+        },
+        {
+          "label": "依据过时",
+          "detail": "当前版本5→拒绝旧确认，不移动"
+        },
+        {
+          "label": "当前执行",
+          "detail": "确认5；op9→回收站A、B、C；版本6"
+        },
+        {
+          "label": "撤销",
+          "detail": "原件仍在且冲突检查通过→恢复A、B、C；版本7"
+        }
+      ],
+      "caption": "让清楚的预览绑定版本，再撤销仍保留原件的具体操作。",
+      "alt": "版本4预览选择A、B、C；当前变为5后，旧确认被拒绝，不移动照片。重新预览确认后，op9把三项移入保留原件的回收站，形成版本6；通过冲突检查的撤销恢复三项，形成版本7。永久清除和外部后果不包含在这项可逆承诺里。"
+    },
+    "walkthrough": [
+      {
+        "title": "查看建议",
+        "text": "展示准确对象、去向、后果与版本。"
+      },
+      {
+        "title": "拒绝过时确认",
+        "text": "本例约定版本4确认不能作用于当前版本5。"
+      },
+      {
+        "title": "执行已审阅版本",
+        "text": "op9移入三张照片并记录版本6。"
+      },
+      {
+        "title": "在真实边界内恢复",
+        "text": "撤销使用保留原件，核对冲突后形成版本7。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "通用确认框证明用户理解了具体影响。",
+        "correction": "范围与后果应具体可见，并保持当前有效。"
+      },
+      {
+        "claim": "撤销能逆转所有外部后果。",
+        "correction": "保留条件、冲突、信息披露和已完成外部动作都会限制恢复。"
+      }
+    ],
+    "industry": {
+      "title": "用户控制应珍惜注意力",
+      "body": "按后果决定打断程度，同一有效授权覆盖的步骤不反复提问。"
+    },
+    "ai": {
+      "title": "证据比自信措辞更有用",
+      "body": "展示真实照片和修改路径，单靠界面措辞不能证明用户不再过度依赖。"
+    },
+    "takeaways": [
+      "确认前，应让人看清具体动作",
+      "先记录实际影响，再显示成功",
+      "降低过度依赖，应让核对真正可做"
+    ],
+    "glossary": [
+      {
+        "term": "确认依据",
+        "definition": "用户同意动作时看到的范围、版本与后果。"
+      },
+      {
+        "term": "软删除",
+        "definition": "从正常视图移除，同时保留可恢复内容。"
+      },
+      {
+        "term": "撤销记录",
+        "definition": "把逆操作关联到具体先前影响的信息。"
+      },
+      {
+        "term": "过度依赖",
+        "definition": "对辅助系统的信任超过证据与表现支持的程度。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Microsoft Research — Guidelines for Human-AI Interaction",
+      "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+      "supports": "Established interaction design framework, published May 2019; not validation of this example.",
+      "supports_zh": "2019年5月交互设计框架，不是对本例的验证。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "month known, exact day not stated",
+      "publication_period": "2019-05"
+    },
+    {
+      "id": "s2",
+      "title": "W3C — Understanding WCAG 2.2 SC 3.3.4",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html",
+      "supports": "Reversibility, checking or confirmation for applicable important submissions; no conformance claim.",
+      "supports_zh": "适用重要提交中的可逆、校验或确认，不作符合性认证主张。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "OpenAI — Guardrails and human review",
+      "url": "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals",
+      "supports": "Current validation/review boundaries near tools and resumable control state.",
+      "supports_zh": "当前工具附近的校验、审阅与可恢复控制状态。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

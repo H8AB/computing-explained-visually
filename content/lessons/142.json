@@ -1,0 +1,295 @@
+{
+  "id": "142",
+  "unit_id": "T10-L2",
+  "slug": "tls-certificates-key-lifecycle",
+  "track": "T10",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T10-L2",
+    "T06-L1"
+  ],
+  "prerequisites": [
+    "17",
+    "46"
+  ],
+  "original_title_zh": "一把锁为什么还不够",
+  "original_title_en": "Why one lock is not enough",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-142"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "dek": "Trace certificate-chain, hostname and handshake checks before an AI client sends data.",
+    "scenario": "The connection is encrypted, but is it really the API endpoint the client intended to reach?",
+    "walkthrough": [
+      {
+        "title": "State the name",
+        "text": "The client expects api.example."
+      },
+      {
+        "title": "Validate credentials",
+        "text": "Check name, validity, chain and permitted purpose."
+      },
+      {
+        "title": "Bind this connection",
+        "text": "Require the handshake’s proof and transcript checks."
+      },
+      {
+        "title": "Manage the lifecycle",
+        "text": "Renew, deploy, reload and monitor; do not disable verification to suppress errors."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A self-signed root is automatically trusted.",
+        "correction": "Trust comes from local policy, not the self-signature."
+      },
+      {
+        "claim": "A renewed certificate means the service uses it.",
+        "correction": "Deployment and reload must update the certificate actually served."
+      }
+    ],
+    "industry": {
+      "title": "Monitor the served credential",
+      "body": "Endpoint owners need automated issuance, deployment, reload and failure handling as a connected lifecycle."
+    },
+    "ai": {
+      "title": "AI gateways inherit TLS obligations",
+      "body": "A valid encrypted channel does not authorize a tool or prove its answer; endpoint identity checks remain necessary."
+    },
+    "takeaways": [
+      "Encryption and intended-endpoint authentication are distinct.",
+      "Certificate acceptance needs several independent checks.",
+      "Renewal, key rotation and revocation have different roles."
+    ],
+    "glossary": [
+      {
+        "term": "Trust anchor",
+        "definition": "A key or certificate trusted by local policy as a validation starting point."
+      },
+      {
+        "term": "Subject alternative name",
+        "definition": "Certificate field naming the identities to which a key is bound."
+      },
+      {
+        "term": "Key rotation",
+        "definition": "Replacing cryptographic key material according to a managed lifecycle."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "TLS authenticates a channel endpoint",
+        "paragraphs": [
+          "TLS protects a connection’s confidentiality and integrity under its negotiated protocol and cryptographic assumptions. In the common server-authenticated case, a client must also establish that the server key belongs to the name it intended to reach. Successfully negotiating encryption with an arbitrary endpoint is not enough. An AI assistant connecting to an API still needs this endpoint check before sending sensitive content.",
+          "A certificate binds a public key to names and other claims under an issuer’s signature. A chain connects the leaf through permitted issuers toward a locally trusted anchor. Trust does not arise because a root certificate signs itself; it comes from the client’s trust policy. Intermediates and leaf certificates have constraints and purposes that affect whether the proposed chain is acceptable."
+        ]
+      },
+      {
+        "heading": "Follow a complete acceptance decision",
+        "paragraphs": [
+          "The conceptual client expects api.example. The leaf certificate’s subject-alternative-name entry includes api.example, its validity covers the current checking time, its chain signatures and constraints are accepted, and the TLS handshake proves possession of the relevant private key. Under the stated client policy, all these conditions permit accepting this server-authenticated connection. Domain names are reserved example names, not a real contacted service.",
+          "Checking a certificate file alone is different from verifying the live handshake. A copied valid certificate is public information; an attacker must not gain server authentication merely by displaying it. The handshake’s transcript and proof connect the presented authentication material to this connection. Our offline example evaluates explicit acceptance flags and does not implement X.509 path validation or perform a network handshake."
+        ]
+      },
+      {
+        "heading": "A valid chain can still be the wrong endpoint",
+        "paragraphs": [
+          "As a counterexample, the same valid chain contains a leaf for another.example while the client expects api.example. The hostname check fails, so this endpoint must be rejected under the example policy. Other independent failures include an expired leaf, an untrusted anchor or a disallowed certificate purpose. Do not collapse these checks into a single green “encrypted” indicator.",
+          "Server authentication does not automatically authenticate the user, grant API scopes or establish business correctness. A legitimate server can return an inaccurate AI answer, and a stolen application token can still be abused through an encrypted channel. Keep endpoint authentication, session credentials, authorization, input validation and response interpretation as separate layers with their own failure behavior."
+        ]
+      },
+      {
+        "heading": "Renewal and key rotation are different operations",
+        "paragraphs": [
+          "Certificate renewal obtains a replacement certificate, while key rotation changes key material. They may happen together but need not. Revocation communicates that a previously issued credential should no longer be accepted under a relying party’s rules; its practical checking behavior depends on the system. A shorter certificate lifetime limits some exposure but cannot guarantee immediate response to compromise.",
+          "Automate issuance, deployment and reload as a complete operational path, then monitor actual served certificates rather than only a successful renewal command. A new certificate stored on disk is useless if the process keeps serving the old one. Recovery also needs secure key access, correct clocks and a way to replace compromised credentials without silently turning off identity verification."
+        ]
+      },
+      {
+        "heading": "A current certificate transition is a future plan",
+        "paragraphs": [
+          "Let’s Encrypt’s October 7, 2026 announcement says its default certificate lifetime will become 64 days on February 10, 2027, while shorter profiles also exist. Observed on December 11, this is a dated provider transition plan, not a statement that every certificate currently lasts 64 days or that every organization faces the same deadline. It illustrates why hard-coded renewal schedules can age badly.",
+          "For AI APIs and tool gateways, the durable response is to inventory endpoints and owners, automate lifecycle handling, and validate the deployed result under the intended trust policy. The TLS and PKIX RFCs explain foundational roles; the provider announcement adds current operational context. The lesson does not recommend a universal certificate pinning or revocation policy, which requires a system-specific threat and recovery model."
+        ]
+      }
+    ],
+    "title": "TLS certificates, trust chains and key lifecycles",
+    "diagram": {
+      "kind": "grid",
+      "title": "TLS certificates, trust chains and key lifecycles",
+      "nodes": [
+        {
+          "label": "Expected endpoint",
+          "detail": "api.example"
+        },
+        {
+          "label": "Certificate checks",
+          "detail": "Name, validity, chain, constraints"
+        },
+        {
+          "label": "Handshake",
+          "detail": "Prove the corresponding private-key possession"
+        },
+        {
+          "label": "Decision boundary",
+          "detail": "Wrong name or untrusted anchor→reject"
+        }
+      ],
+      "caption": "Reserved example domains and explicit policy flags; no live TLS handshake or complete X.509 validator is implemented. The provider’s 64-day default is planned for February 10, 2027.",
+      "alt": "A client expecting api.example accepts only a valid permitted chain, matching name and key proof; a valid certificate for another name fails independently."
+    }
+  },
+  "zh": {
+    "dek": "沿证书链、名称与握手检查，理解AI客户端发数据前需要确认什么。",
+    "scenario": "连接加密了，但对面真的是客户端原本想访问的API端点吗？",
+    "walkthrough": [
+      {
+        "title": "明确名字",
+        "text": "客户端期望api.example。"
+      },
+      {
+        "title": "核对凭证",
+        "text": "检查名称、有效期、链和用途约束。"
+      },
+      {
+        "title": "绑定连接",
+        "text": "核对本次握手的证明与记录。"
+      },
+      {
+        "title": "管理生命周期",
+        "text": "续期、部署、重载并监测；不能为消除错误而关闭验证。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "根证书自签名就天然可信。",
+        "correction": "信任来自本地规则，不来自自签名本身。"
+      },
+      {
+        "claim": "证书续期了，服务就已经用上。",
+        "correction": "还要部署和重载，并核对实际提供的证书。"
+      }
+    ],
+    "industry": {
+      "title": "监测实际提供的凭证",
+      "body": "端点负责人要把签发、部署、重载与失败处理连接成完整生命周期。"
+    },
+    "ai": {
+      "title": "AI网关同样需要TLS验证",
+      "body": "加密通道不会授权工具，也不能证明回答正确；端点身份检查仍不可少。"
+    },
+    "takeaways": [
+      "加密与认证预期端点是不同性质。",
+      "接受证书需要多项独立检查。",
+      "续期、密钥轮换和撤销各自负责不同问题。"
+    ],
+    "glossary": [
+      {
+        "term": "信任锚",
+        "definition": "本地规则信任的密钥或证书，作为验证依据。"
+      },
+      {
+        "term": "主体备用名称",
+        "definition": "证书中说明公钥绑定哪些身份的字段。"
+      },
+      {
+        "term": "密钥轮换",
+        "definition": "按生命周期规则替换密码密钥材料。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "TLS认证的是通道端点",
+        "paragraphs": [
+          "TLS在协商协议和相应密码学假设下保护连接的机密性与完整性。常见的服务端认证场景中，客户端还必须确认服务端密钥属于自己原本要访问的名字。与任意端点成功协商加密并不够；AI助手把敏感内容发往API之前，同样需要核对端点身份。",
+          "证书通过签发者签名，把公钥与名字等声明联系起来；证书链经过允许的签发者，连接到本地信任锚。根证书不会因为自己给自己签名就天然可信，信任来自客户端的本地规则。中间证书与叶证书的约束、用途，也会决定这条链能否被接受。"
+        ]
+      },
+      {
+        "heading": "完整跟踪一次接受判断",
+        "paragraphs": [
+          "概念客户端期望访问api.example；叶证书的主体备用名称包含api.example，有效期覆盖核对时刻，链上签名和约束符合规则，TLS握手还证明对相应私钥的掌握。在本例客户端规则下，这些条件共同允许接受服务端认证连接。域名只是保留的示例名字，不会真的连接某个服务。",
+          "查看一份证书文件，与验证正在发生的握手不同。有效证书本来就是公开信息，攻击者不应仅凭展示拷贝就获得服务端身份。握手记录与证明把认证材料连接到本次连接。本课离线例子只评估明确的接受条件，不实现X.509路径验证，也不进行真实网络握手。"
+        ]
+      },
+      {
+        "heading": "链有效，也可能连错对象",
+        "paragraphs": [
+          "作为反例，即使证书链有效，叶证书若只包含another.example，而客户端想访问api.example，名称检查仍然失败，应按规则拒绝。叶证书过期、信任锚不被接受、用途不允许，也是相互独立的失败原因。不能把它们全部压缩成一个绿色“已加密”提示。",
+          "服务端认证不会自动认证用户、赋予API权限或证明业务正确。合法服务端仍可能返回错误AI回答，被盗的应用令牌也仍可能通过加密通道滥用。应把端点身份、会话凭据、授权、输入检查和响应解释分层处理，分别规定失败后应该怎样行动。"
+        ]
+      },
+      {
+        "heading": "续期与换密钥是两回事",
+        "paragraphs": [
+          "证书续期是获得替换证书，密钥轮换则改变密钥材料；两者可以一起发生，也可以分开。撤销传达的是某个已签发凭证不应再被接受，具体是否、如何检查，取决于依赖方系统。缩短证书期限能限制部分暴露窗口，却不能保证泄露发生后立即得到处置。",
+          "自动化应覆盖签发、部署和进程重载，并监测实际对外提供的证书，而不只是续期命令是否成功。新证书即使已存到磁盘，若进程仍在提供旧证书，也没有解决问题。恢复还需要安全的密钥访问、正确时钟，以及更换失陷凭据的办法，不能遇到错误就关闭身份验证。"
+        ]
+      },
+      {
+        "heading": "当前证书变化也要区分未来计划",
+        "paragraphs": [
+          "Let’s Encrypt在2026年10月7日公告中表示，默认证书期限将于2027年2月10日改为64天，同时也有更短配置。12月11日核对时，这仍是注明日期的提供方未来计划，不代表所有证书当前都是64天，也不意味着每个组织遵守同一日期。它说明硬编码续期周期为什么容易过时。",
+          "对AI接口和工具网关，长期可用的做法是登记端点与负责人，自动处理生命周期，再按预期信任规则验证实际部署结果。TLS与PKIX的RFC解释基础角色，提供方公告补充当前运营背景。本课不提出通用证书固定或撤销策略；这些选择需要结合系统自己的威胁与恢复模型。"
+        ]
+      }
+    ],
+    "title": "TLS证书、信任链与密钥生命周期",
+    "diagram": {
+      "kind": "grid",
+      "title": "TLS证书、信任链与密钥生命周期",
+      "nodes": [
+        {
+          "label": "预期端点",
+          "detail": "api.example"
+        },
+        {
+          "label": "证书检查",
+          "detail": "名称、有效期、链与用途约束"
+        },
+        {
+          "label": "本次握手",
+          "detail": "证明掌握对应私钥"
+        },
+        {
+          "label": "拒绝边界",
+          "detail": "名称不符或信任锚不可信→拒绝"
+        }
+      ],
+      "caption": "保留示例域名和明确规则条件；没有真实握手或完整X.509验证器。Let’s Encrypt的64天默认期限计划于2027年2月10日生效。",
+      "alt": "客户端期望api.example，只有证书链、名称、有效期、约束和握手密钥证明全部符合规则才接受；其他名字的有效证书仍应拒绝。"
+    }
+  },
+  "sources": [
+    {
+      "id": "tls13",
+      "title": "IETF · RFC8446 TLS1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "supports": "Handshake authentication and protected channels.",
+      "supports_zh": "握手认证与受保护通道。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "pkix",
+      "title": "IETF · RFC5280 PKIX",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "supports": "Certificate chains, validity and constraints.",
+      "supports_zh": "证书链、有效期与约束。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "letsencrypt-transition",
+      "title": "Let’s Encrypt · 64-Day Certificate Lifetimes Coming February 2027",
+      "url": "https://letsencrypt.org/2026/10/07/64-day-certs",
+      "supports": "Provider announcement of a future 64-day default transition on 2027-02-10, not a universal current period.",
+      "supports_zh": "提供方公告2027-02-10未来默认64天过渡，不是通用当前期限。",
+      "checked": "2026-12-11",
+      "published_at": "2026-10-07"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

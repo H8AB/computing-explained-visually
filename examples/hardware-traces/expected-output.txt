@@ -1,0 +1,14 @@
+121 bit columns a,b,carry-in,sum,carry-out: [(1, 1, 0, 0, 1), (1, 1, 1, 1, 1), (1, 0, 1, 0, 1), (0, 0, 1, 1, 0)]
+121 result: 1010 unsigned 10 signed -6 carry 0 signed overflow True
+122 I1 {'IF': [1], 'ID': [2], 'EX': 3, 'MEM': 4, 'WB': 5}
+122 I2 {'IF': [2], 'ID': [3, 4], 'EX': 5, 'MEM': 6, 'WB': 7}
+122 I3 {'IF': [3, 4], 'ID': [5], 'EX': 6, 'MEM': 7, 'WB': 8}
+122 last WB: 8 cycles; baseline 7; one load-use stall
+123 registers: {'r1': 7, 'r2': 5, 'r3': 12, 'r4': 0} memory[108]: 12
+123 cycles/CPI: 14 2.8 -> 8 1.6
+123 same-frequency speedup: 1.75
+124 base optimistic bound ms: 2.0
+124 double compute optimistic bound ms: 2.0
+124 double bandwidth optimistic bound ms: 1.0
+124 arithmetic intensity: 2 operations/byte; knee: 100 operations/byte
+Scope: fixed teaching models; no real CPU, GPU or service timing

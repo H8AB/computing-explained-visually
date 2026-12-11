@@ -1,0 +1,9 @@
+Use case: scientific-educational. Create a final 1024×1536 portrait computer-science infographic, rich in meaningful original diagrams integrated with readable concise text. Style: warm ivory, navy direct topic titles, orange emphasis and teal states, editorial teaching illustrations, spacious gutters and safe margins. No clipping, no exercises, no decorative prose article. Every numeric example must remain exact. Contemporary AI application is part of the visual mechanism, not a detached news card. Use only requested language except formulas, IDs and standard product/license names. No invented benchmark numbers or new example data.
+主标题：实时语音AI：轮次、打断与延迟
+副标题：分清说完判断、首次播放，以及打断时的控制。
+1. 合成串行时间线，明确不是厂商基准：1000毫秒说完→1300毫秒VAD宣布结束→网络100毫秒→模型150毫秒→音频准备50毫秒→1600毫秒首次播放。说完到首次播放＝1600−1000＝600毫秒＝静音等待300＋后续300。数字定义间隔，不能声称真实流式阶段总是这样串行相加。
+2. 轮次控制：说话活动→结束判断→响应→播放。静音等待短，可能打断句中停顿；等待长，回复更慢。VAD不证明转写真实或意图完整；语义判断与按住说话采用不同规则。
+3. 精确打断事件表：R1从1600毫秒播放；2200毫秒用户打断；2250检测到；2260停止播放；2300迟到R1音频块→丢弃。实际已播＝2260−1600＝660毫秒。取消生成，与停止播放、清空队列，是不同动作；迟到块不能让过时响应重新播放。
+4. 历史与身份：响应R1对应音频项A1；记录相对A1起点的660毫秒，不是墙上时间2260毫秒。历史去掉未播输出，不声称精确逐词对齐。本例客户端管理播放，WebRTC、SIP、WebSocket的管理责任不同。假设记录停止后没有额外设备缓冲延迟。
+5. 当代语音流程：2026年11月19日GPT-Live-1.1与待机功能发布，是厂商背景，不是本课延迟结果。发音、转写、轮次延迟和获准执行任务，要分别核对。语音打断不会撤销已经执行的外部动作。
+页脚：只有合成时间戳与状态控制器，不录音、不调用模型，也不测量服务延迟。保留真正听过什么、实际发生什么的准确记录。

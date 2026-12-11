@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="先确定谁能读哪个版本，再选择回答证据。"><meta name="color-scheme" content="light"><title>RAG权限过滤、版本与删除传播 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/135-rag-permissions-deletion/index.html"><meta property="og:title" content="RAG权限过滤、版本与删除传播"><meta property="og:description" content="先确定谁能读哪个版本，再选择回答证据。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/135.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="135"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/135-rag-permissions-deletion/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/135-rag-permissions-deletion/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 12 期 / 135 · 专题详解 · T07-L5 · <a href="../../../posters/zh/135.png?v=0.12.0" data-open-poster>点图放大</a></p><h1>RAG权限过滤、版本与删除传播</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/35-governed-data-for-ai/index.html">35 · AI 数据治理</a> · <a href="../../../zh/lessons/46-why-one-lock-is-not-enough/index.html">46 · TLS、会话与访问控制</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/135.png?v=0.12.0" data-open-poster><img src="../../../posters/zh/135.png?v=0.12.0" alt="租户A的support请求面对A2有效当前版本2得分0.80、B5其他租户0.99、A1失效旧版本0.98。先过滤再排序得A2；全局先取第一再过滤为空。A2权威删除并提升权限8后，即使索引清理滞后，也拒绝旧A2缓存。" width="1024" height="1536" fetchpriority="high"></a><figcaption>只复算固定元数据和分数，不调用模型；权威变化安排在检查之间，不证明并发撤权。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/135.png?v=0.12.0" download="135-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>知识助手找到很相似的文档，却属于另一个租户。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/35-governed-data-for-ai/index.html">AI 数据治理</a> · <a href="../../../zh/lessons/46-why-one-lock-is-not-enough/index.html">TLS、会话与访问控制</a></p><section class="reading-section" id="section-0"><h2>检索相关，不等于有权读取</h2><p>知识助手应检索请求者获准使用的证据，而不只是相似度最高的文本。租户身份、用户组和授权必须来自可信应用状态。文档写着“role=support”，不能让自己获得权限；模型生成了一条过滤条件，也不等于已经作出具有权威依据的访问决定。相关性和授权是不同的问题。</p><p>固定请求属于租户A，角色support，权限版本7、索引版本2。索引中三条记录采用合成分数：A2属于A，处于有效状态且为当前版本2，得分0.80；B5属于租户B，得分0.99；A1属于A但已失效，是旧版本1，得分0.98。示例没有计算向量，也没有使用真实客户资料。</p></section><section class="reading-section" id="section-1"><h2>先确定有权候选，再进行排序</h2><p>同时应用选定条件：租户匹配、可信角色授权、记录有效，以及经过批准的当前版本。只有A2留下；对这个候选集取k=1，得到A2。尽管两个被排除记录分数更高，A2才是当前权限约定下允许使用的证据；不能把降低全局相似度看成安全过滤失效。</p><p>反过来，先从全部记录取第一名，会选到B5，再做权限过滤便只剩空结果，同时丢失本来有权读取的A2。更严重的是，如果先把B5交给模型，最后才过滤答案，未经授权的内容已经传给模型或其他服务。之后删除引用、隐藏段落，都不能撤销已经发生的数据暴露。</p></section><section class="reading-section" id="section-2"><h2>删除先改变使用资格，清理所有副本需要传播</h2><p>现在权威来源把A2标为无效，并将权限版本提升为8。本教学模型按明确顺序执行，下一次权威检查立即拒绝A2，即使向量索引还保留旧记录。允许使用的结果变为空，助手应说明没有可访问证据，不能继续根据已删除段落编写回答。</p><p>当前OpenAI检索文档明确说明，向量存储文件的删除具有最终一致性。后续还要分别清理索引片段、检索缓存、生成答案缓存，以及相关保留系统。权威检查立即阻止使用，不等于所有位置立即彻底擦除；已经展示给用户的回答，也不能通过后来删除来源让对方“没有看过”。</p></section><section class="reading-section" id="section-3"><h2>缓存带上版本，明确授权生效边界</h2><p>缓存键应包含有权范围、查询、权限版本，以及相关数据和索引版本。权限已经从7变为8，旧的A2缓存结果就不能直接复用。在把内容交给模型之前，以及选定的响应发布边界，再核对授权；两次检查分别对应更新可能介入的不同阶段。</p><p>检查仍有“检查时刻与使用时刻不同”的边界。严格撤权保证需要明确的同步或一致性约定，不能靠随意增加几次检查来代替。本例把变化安排在检查之间，没有模拟并发撤权；真实系统还须规定索引过期、缓存失效或暂时无法取得权威权限决定时，应如何处理请求。</p></section><section class="reading-section" id="section-4"><h2>当前AI搜索区分过滤条件与可信授权</h2><p>Microsoft于2026年11月23日更新的安全过滤指南，区分应用管理的身份过滤与原生权限过滤。核对的文档说明，身份字段本身只是字符串；应用必须认证请求者、取得可信授权、每次应用过滤并防止绕过。这直接对应本图中权限来源和候选过滤两条路径，而不是让文档内容自行决定权限。</p><p>本地复算只过滤固定记录，比较候选顺序和权限版本；不调用嵌入服务或模型，不实现生产身份系统，也不能证明某厂商完整权限功能或备份删除。一个清楚的RAG设计应同时追踪：哪些文本相关，以及为什么这位请求者在选定边界有权获得这个版本。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>明确权威来源</h3><p>租户与授权来自可信应用状态，不来自文档正文。</p></div><div class="worked-step"><h3>先过滤再排序</h3><p>仅有效、当前且有权的A2保留，并成为第一名。</p></div><div class="worked-step"><h3>对比错误顺序</h3><p>全局第一名B5被移除后丢失A2；模型读过再过滤不能撤销暴露。</p></div><div class="worked-step"><h3>传播删除</h3><p>将A2标为无效、权限升至8，拒绝旧缓存，分别清理索引和缓存。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>相关文本就是有权使用的证据。</h3><p>相似度无法证明请求者拥有访问授权。</p></div><div class="distinction"><h3>删除来源会瞬间擦除所有副本。</h3><p>索引、缓存、保留系统和历史暴露有不同生命周期。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>带权限的检索</h2><p>可信授权与正确候选顺序，同时保护访问边界与检索效果。</p></div><div><p class="eyebrow">AI 应用</p><h2>当前检索文档</h2><p>已核对指南区分权限过滤、属性过滤和向量文件删除的最终一致性。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>用可信授权先过滤，再排序。</li><li>跟踪文档有效状态和权限版本。</li><li>明确检查使用边界及删除传播。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>RAG</dt><dd>检索增强生成，把选定证据交给模型生成回答。</dd></div><div><dt>ACL</dt><dd>访问控制列表，描述谁被允许访问。</dd></div><div><dt>删除标记</dt><dd>先阻止继续使用，再进行物理清理的状态记录。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search">Microsoft security filter pattern</a><p>2026年11月23日文档更新区分应用过滤与可信、原生访问控制。</p><span>来源核对 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/retrieval">OpenAI retrieval guide</a><p>属性条件可在语义搜索前过滤；向量文件删除为最终一致。</p><span>来源核对 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/tools-file-search">OpenAI file search</a><p>托管关键词、语义检索范围；离线例子未调用服务。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>实际SQLite约束、事务与快照读取，配合明确的权限和校准模型；需要SQLite 3.37+。</p><pre><code>133 constraints: {&#x27;null&#x27;: &#x27;rejected&#x27;, &#x27;negative&#x27;: &#x27;rejected&#x27;, &#x27;foreign key&#x27;: &#x27;rejected&#x27;, &#x27;duplicate ref&#x27;: &#x27;rejected&#x27;, &#x27;fractional&#x27;: &#x27;rejected&#x27;} orders: 1 sum cents: 1200
+133 weak CHECK accepts NULL: True nullable UNIQUE NULL rows: 2
+133 STRICT permits lossless 12.0 coercion: (12, &#x27;integer&#x27;)
+134 failure rollback stock/orders: (2, 0) success: (1, 1)
+134 two-autocommit counterexample stock/orders: (1, 0)
+134 established snapshot, same transaction after commit, new transaction: (2, 2, 1)
+135 filter before ranking: [&#x27;A2&#x27;] global top1 then filter: []
+135 authoritative deletion excludes stale index: []
+135 epoch7 cache with epoch8 policy: False
+136 base positives: 100 counts: {&#x27;TP&#x27;: 90, &#x27;FN&#x27;: 10, &#x27;FP&#x27;: 495, &#x27;TN&#x27;: 9405} precision: 2/13 15.38%
+136 base positives: 1000 counts: {&#x27;TP&#x27;: 900, &#x27;FN&#x27;: 100, &#x27;FP&#x27;: 450, &#x27;TN&#x27;: 8550} precision: 2/3 66.67%
+136 separate p=.8 bin: 8/10 positives; Brier: 0.16
+136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes
+Scope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Actual SQLite constraints/snapshots plus fixed authorization/statistics models.&quot;&quot;&quot;
+from fractions import Fraction
+from pathlib import Path
+import sqlite3
+import tempfile
+
+
+def constraint_trace():
+    if sqlite3.sqlite_version_info&lt;(3,37,0):raise RuntimeError(&#x27;This example requires SQLite 3.37+ for STRICT tables&#x27;)
+    conn=sqlite3.connect(&#x27;:memory:&#x27;)
+    try:
+        conn.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+        conn.executescript(&#x27;&#x27;&#x27;CREATE TABLE customers(id INTEGER PRIMARY KEY);
+        INSERT INTO customers VALUES(1);
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),
+        amount_cents INTEGER NOT NULL CHECK(amount_cents&gt;=0),external_ref TEXT NOT NULL UNIQUE) STRICT;
+        INSERT INTO orders VALUES(10,1,1200,&#x27;A&#x27;);&#x27;&#x27;&#x27;)
+        outcomes={}
+        for name,row in [(&#x27;null&#x27;,(11,1,None,&#x27;B&#x27;)),(&#x27;negative&#x27;,(12,1,-1,&#x27;C&#x27;)),
+                         (&#x27;foreign key&#x27;,(13,9,100,&#x27;D&#x27;)),(&#x27;duplicate ref&#x27;,(14,1,100,&#x27;A&#x27;)),
+                         (&#x27;fractional&#x27;,(15,1,12.5,&#x27;E&#x27;))]:
+            try:conn.execute(&#x27;INSERT INTO orders VALUES(?,?,?,?)&#x27;,row)
+            except sqlite3.IntegrityError:outcomes[name]=&#x27;rejected&#x27;
+            else:outcomes[name]=&#x27;accepted&#x27;
+        count,total=conn.execute(&#x27;SELECT COUNT(*),SUM(amount_cents) FROM orders&#x27;).fetchone()
+        conn.executescript(&#x27;CREATE TABLE weak(amount INTEGER CHECK(amount&gt;=0));INSERT INTO weak VALUES(NULL);CREATE TABLE nullable(value TEXT UNIQUE);INSERT INTO nullable VALUES(NULL),(NULL);CREATE TABLE coerce(value INTEGER) STRICT;INSERT INTO coerce VALUES(12.0);&#x27;)
+        weak=conn.execute(&#x27;SELECT amount IS NULL FROM weak&#x27;).fetchone()[0]==1
+        nulls=conn.execute(&#x27;SELECT COUNT(*) FROM nullable&#x27;).fetchone()[0]
+        coercion=conn.execute(&#x27;SELECT value,typeof(value) FROM coerce&#x27;).fetchone()
+        return outcomes,count,total,weak,nulls,coercion
+    finally:conn.close()
+
+
+def setup_stock(conn):
+    conn.executescript(&quot;CREATE TABLE stock(sku TEXT PRIMARY KEY,qty INTEGER NOT NULL CHECK(qty&gt;=0));INSERT INTO stock VALUES(&#x27;A&#x27;,2);CREATE TABLE orders(id INTEGER PRIMARY KEY CHECK(id&gt;0));&quot;)
+
+
+def place_order(conn,fail_after_decrement=False):
+    conn.execute(&#x27;BEGIN IMMEDIATE&#x27;)
+    try:
+        cursor=conn.execute(&quot;UPDATE stock SET qty=qty-1 WHERE sku=&#x27;A&#x27; AND qty&gt;=1&quot;)
+        if cursor.rowcount!=1:raise ValueError(&#x27;No stock available&#x27;)
+        if fail_after_decrement:raise RuntimeError(&#x27;Injected before order insertion&#x27;)
+        conn.execute(&#x27;INSERT INTO orders DEFAULT VALUES&#x27;)
+        conn.execute(&#x27;COMMIT&#x27;)
+    except BaseException:
+        conn.execute(&#x27;ROLLBACK&#x27;)
+        raise
+    return conn.execute(&quot;SELECT qty FROM stock WHERE sku=&#x27;A&#x27;&quot;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+
+
+def autocommit_counterexample():
+    conn=sqlite3.connect(&#x27;:memory:&#x27;,isolation_level=None);setup_stock(conn)
+    try:
+        conn.execute(&quot;UPDATE stock SET qty=qty-1 WHERE sku=&#x27;A&#x27;&quot;)
+        try:conn.execute(&#x27;INSERT INTO orders VALUES(0)&#x27;)
+        except sqlite3.IntegrityError:pass
+        else:raise AssertionError(&#x27;Expected selected CHECK failure&#x27;)
+        return conn.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+    finally:conn.close()
+
+
+def transaction_trace():
+    conn=sqlite3.connect(&#x27;:memory:&#x27;,isolation_level=None);setup_stock(conn)
+    try:
+        try:place_order(conn,True)
+        except RuntimeError:pass
+        failed=(conn.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0],conn.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0])
+        success=place_order(conn)
+    finally:conn.close()
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)/&#x27;snapshot.sqlite&#x27;
+        writer=sqlite3.connect(path,isolation_level=None)
+        reader=None
+        try:
+            assert writer.execute(&#x27;PRAGMA journal_mode=WAL&#x27;).fetchone()[0]==&#x27;wal&#x27;
+            writer.execute(&#x27;PRAGMA read_uncommitted=OFF&#x27;);setup_stock(writer)
+            reader=sqlite3.connect(path,isolation_level=None);reader.execute(&#x27;PRAGMA read_uncommitted=OFF&#x27;)
+            reader.execute(&#x27;BEGIN&#x27;);before=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            place_order(writer)
+            same=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            reader.execute(&#x27;COMMIT&#x27;);reader.execute(&#x27;BEGIN&#x27;)
+            fresh=reader.execute(&#x27;SELECT qty FROM stock&#x27;).fetchone()[0]
+            reader.execute(&#x27;COMMIT&#x27;)
+        finally:
+            if reader is not None:reader.close()
+            writer.close()
+    return failed,success,(before,same,fresh)
+
+
+DOCUMENTS=[dict(id=&#x27;A2&#x27;,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;,active=True,version=2,current=2,score=.8),
+           dict(id=&#x27;B5&#x27;,tenant=&#x27;B&#x27;,role=&#x27;support&#x27;,active=True,version=5,current=5,score=.99),
+           dict(id=&#x27;A1&#x27;,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;,active=False,version=1,current=2,score=.98)]
+
+
+def permitted(doc,tenant=&#x27;A&#x27;,role=&#x27;support&#x27;):
+    return doc[&#x27;tenant&#x27;]==tenant and doc[&#x27;role&#x27;]==role and doc[&#x27;active&#x27;] and doc[&#x27;version&#x27;]==doc[&#x27;current&#x27;]
+
+
+def ranked(docs,k=1,filter_first=True):
+    source=[d for d in docs if permitted(d)] if filter_first else docs
+    result=sorted(source,key=lambda d:d[&#x27;score&#x27;],reverse=True)[:k]
+    return [d[&#x27;id&#x27;] for d in result if permitted(d)]
+
+
+def cached_result_allowed(cached_epoch,current_epoch,doc):
+    return cached_epoch==current_epoch and permitted(doc)
+
+
+def confusion(population,positives,tpr=Fraction(9,10),fpr=Fraction(1,20)):
+    negatives=population-positives;tp=positives*tpr;fp=negatives*fpr
+    if min(population,positives,negatives)&lt;0 or tp.denominator!=1 or fp.denominator!=1:raise ValueError(&#x27;Use integral selected count fixtures&#x27;)
+    tp,fp=int(tp),int(fp);fn=positives-tp;tn=negatives-fp
+    return {&#x27;TP&#x27;:tp,&#x27;FN&#x27;:fn,&#x27;FP&#x27;:fp,&#x27;TN&#x27;:tn},Fraction(tp,tp+fp) if tp+fp else None
+
+
+def brier(probabilities,labels):
+    if not labels or len(probabilities)!=len(labels):raise ValueError(&#x27;Paired nonempty predictions and labels required&#x27;)
+    if any(not 0&lt;=p&lt;=1 for p in probabilities) or any(y not in [0,1] for y in labels):raise ValueError(&#x27;Invalid probability or label&#x27;)
+    return sum((p-y)**2 for p,y in zip(probabilities,labels))/len(labels)
+
+
+def main():
+    outcomes,count,total,weak,nulls,coercion=constraint_trace()
+    print(&#x27;133 constraints:&#x27;,outcomes,&#x27;orders:&#x27;,count,&#x27;sum cents:&#x27;,total)
+    print(&#x27;133 weak CHECK accepts NULL:&#x27;,weak,&#x27;nullable UNIQUE NULL rows:&#x27;,nulls)
+    print(&#x27;133 STRICT permits lossless 12.0 coercion:&#x27;,coercion)
+    failed,success,snapshots=transaction_trace()
+    print(&#x27;134 failure rollback stock/orders:&#x27;,failed,&#x27;success:&#x27;,success)
+    print(&#x27;134 two-autocommit counterexample stock/orders:&#x27;,autocommit_counterexample())
+    print(&#x27;134 established snapshot, same transaction after commit, new transaction:&#x27;,snapshots)
+    print(&#x27;135 filter before ranking:&#x27;,ranked(DOCUMENTS),&#x27;global top1 then filter:&#x27;,ranked(DOCUMENTS,filter_first=False))
+    deleted=[dict(d,active=False) if d[&#x27;id&#x27;]==&#x27;A2&#x27; else dict(d) for d in DOCUMENTS]
+    print(&#x27;135 authoritative deletion excludes stale index:&#x27;,ranked(deleted))
+    print(&#x27;135 epoch7 cache with epoch8 policy:&#x27;,cached_result_allowed(7,8,DOCUMENTS[0]))
+    for positives in [100,1000]:
+        counts,precision=confusion(10000,positives)
+        print(&#x27;136 base positives:&#x27;,positives,&#x27;counts:&#x27;,counts,&#x27;precision:&#x27;,str(precision),f&#x27;{float(precision)*100:.2f}%&#x27;)
+    score=brier([Fraction(4,5)]*10,[1]*8+[0]*2)
+    print(&#x27;136 separate p=.8 bin: 8/10 positives; Brier:&#x27;,float(score))
+    print(&#x27;136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes&#x27;)
+    print(&#x27;Scope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/database-policy-models">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">文档更新 2026-11-23 · 带权限的RAG</p><h3>带权限的RAG</h3><p>更新后的指南区分应用管理身份过滤与原生权限过滤；另核对的OpenAI指南说明向量文件删除为最终一致。</p><p><b>课程解读：</b>可信授权、有权候选和权限版本决定模型上下文及缓存证据；清理传播另有生命周期。</p><p class="metadata">11月23日是文档更新日，不是首次发布日；不声称实现生产ACL或立即全局擦除。</p><a href="https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search">Microsoft · Security filter pattern</a><p class="metadata"><a href="../../../zh/lessons/135-rag-permissions-deletion/index.html">135</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/134-sqlite-transactions-isolation/index.html"><span>上一课</span><strong>SQLite事务、隔离与失败回退</strong></a><a href="../../../zh/lessons/136-classifier-base-rates-calibration/index.html"><span>下一课</span><strong>分类模型的基率、精确率与校准</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/135.png?v=0.12.0" alt="租户A的support请求面对A2有效当前版本2得分0.80、B5其他租户0.99、A1失效旧版本0.98。先过滤再排序得A2；全局先取第一再过滤为空。A2权威删除并提升权限8后，即使索引清理滞后，也拒绝旧A2缓存。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

@@ -1,0 +1,294 @@
+{
+  "id": "117",
+  "unit_id": "T08-L1",
+  "slug": "git-commits-merges-conflicts",
+  "track": "T08",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L1",
+    "T02-L3"
+  ],
+  "prerequisites": [
+    "12",
+    "16"
+  ],
+  "original_title_zh": "协作开发的共同语言",
+  "original_title_en": "The shared language of collaborative development",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-117"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "dek": "A shopping-rule conflict shows what snapshots, branches and three-way merges can—and cannot—decide.",
+    "scenario": "Two contributors change the same free-shipping rule. Which version will customers receive?",
+    "walkthrough": [
+      {
+        "title": "Base",
+        "text": "A: threshold 5000, shipping 500."
+      },
+      {
+        "title": "Diverge",
+        "text": "B changes 5000→6000; C changes 5000→4000."
+      },
+      {
+        "title": "Resolve",
+        "text": "Choose 6000, align guide, stage and commit M with two parents."
+      },
+      {
+        "title": "Verify",
+        "text": "5999+500=6499;6000+0=6000 at exact merged revision."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "No conflict means correct.",
+        "correction": "Text can merge cleanly while behavior or documentation disagrees."
+      },
+      {
+        "claim": "A branch is an independent copy of everything.",
+        "correction": "It is a movable commit reference; worktree and external-resource isolation are separate."
+      }
+    ],
+    "industry": {
+      "title": "Review the version that will ship",
+      "body": "Shopping teams need a trace from approved requirement to tested commit and deployed artifact; branch names alone are movable."
+    },
+    "ai": {
+      "title": "Worktrees separate file edits",
+      "body": "The current Claude Code documentation is an observed provider workflow, not evidence that parallel agents remove integration or security work."
+    },
+    "takeaways": [
+      "A commit records a selected snapshot and parent history.",
+      "Three-way merging compares a common base and both tips.",
+      "Review requirements and boundary behavior after resolving conflicts."
+    ],
+    "glossary": [
+      {
+        "term": "Index",
+        "definition": "The staged content selected for the next commit."
+      },
+      {
+        "term": "Merge base",
+        "definition": "A common ancestor used when comparing divergent histories."
+      },
+      {
+        "term": "Fast-forward",
+        "definition": "Updating a reference when its old tip is already an ancestor of the new one."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "A commit records a snapshot",
+        "paragraphs": [
+          "A shopping calculator lives in a directory, but Git history is a graph of committed snapshots. A commit names a tree of tracked files, its parent commit or parents, and metadata. Repeated unchanged content can be shared internally; snapshot semantics do not mean copying every byte into a new physical folder. Untracked files and unstaged edits are outside that committed snapshot.",
+          "The working tree is the editable checkout. The index, also called the staging area, selects the next snapshot. A branch is a movable reference to a commit, and HEAD normally identifies the checked-out branch. Saving a file does not create a commit; committing does not automatically send it to a remote or deploy the shopping service."
+        ]
+      },
+      {
+        "heading": "Follow two diverging edits",
+        "paragraphs": [
+          "Use integer cents throughout this fictional example. Base commit A sets free_shipping=5000 and shipping_fee=500. Main commit B changes the threshold to 6000. Feature commit C, also based on A, changes the same threshold to 4000 and updates a guide. B and C have the same parent A; neither tip is an ancestor of the other.",
+          "When main merges feature, a three-way merge compares A, B and C. The conflicting threshold has two different changes relative to A, so Git cannot choose the business rule. This is different from a fast-forward: if one tip were already an ancestor of the other, moving a branch reference could integrate the history without creating a new merge commit."
+        ]
+      },
+      {
+        "heading": "Resolve meaning as well as markers",
+        "paragraphs": [
+          "The accepted requirement is free shipping from 6000 cents, inclusive. Resolve the file to 6000, remove all conflict markers, and correct the feature guide to say the same thing. Stage the resolved files, inspect the staged diff, and commit merge M with parents B and C. Parent arrows in the diagram point from each child toward the commits it builds on.",
+          "Check concrete boundaries: subtotal 5999 pays 500 shipping, for total 6499; subtotal 6000 pays zero shipping, for total 6000. A merge that leaves the guide promising free shipping from 4000 can be syntactically clean and still wrong. Git reasons about history and content; the application requirement and independent checks decide the intended behavior."
+        ]
+      },
+      {
+        "heading": "Reproducible review needs the exact revision",
+        "paragraphs": [
+          "A pull-request discussion can refer to an old branch tip after further pushes. Record the exact commit tested, dependency lock and configuration, then inspect the final diff again after conflict resolution. Re-running only a previously passing test on the old tip says nothing about the new merged snapshot. A changed test can also conceal a changed requirement.",
+          "Git can show who recorded a commit, but an author name alone is not verified identity. A content identifier helps detect changed objects under its algorithmic assumptions; it is neither a security review nor proof of sensible code. Keep secrets out of history and use repository permissions, trusted verification and appropriate review for sensitive changes."
+        ]
+      },
+      {
+        "heading": "AI parallelism increases integration work",
+        "paragraphs": [
+          "The Claude Code worktree documentation observed on December 10, 2026 describes separate working directories sharing repository history. This makes concurrent agent edits easier to isolate, but it does not decide which shopping rule is correct. Worktrees can still share history, external services and other resources; file separation is a narrower guarantee than a complete security sandbox.",
+          "Teams can let different people or agents prepare bounded changes, then integrate by exact revisions, explicit requirements and shared acceptance checks. More parallel branches can shorten writing time while increasing conflict and review effort. Choose small coherent changes so that the reviewer can explain the resulting behavior instead of merely accepting a clean merge indicator."
+        ]
+      }
+    ],
+    "title": "Git commits, merges and conflicts",
+    "diagram": {
+      "kind": "grid",
+      "title": "Git commits, merges and conflicts",
+      "nodes": [
+        {
+          "label": "Snapshot A",
+          "detail": "threshold 5000; fee 500"
+        },
+        {
+          "label": "Divergence",
+          "detail": "B:6000 / C:4000"
+        },
+        {
+          "label": "Resolution M",
+          "detail": "parents B,C; threshold 6000"
+        },
+        {
+          "label": "Independent check",
+          "detail": "5999→6499;6000→6000"
+        }
+      ],
+      "caption": "Fictional integer-cent example. Parent edges describe history, not execution; a clean merge does not establish business correctness.",
+      "alt": "Base A forks to main B and feature C. Both modify the threshold. Resolved M has B and C as parents and chooses 6000 cents, with boundary checks."
+    }
+  },
+  "zh": {
+    "dek": "用一次购物规则冲突，看清快照、分支和三方合并各自负责什么。",
+    "scenario": "两位贡献者同时修改包邮门槛，顾客最终会遇到哪条规则？",
+    "walkthrough": [
+      {
+        "title": "基础版本",
+        "text": "A：门槛5000分，运费500分。"
+      },
+      {
+        "title": "分叉修改",
+        "text": "B把5000改为6000；C把5000改为4000。"
+      },
+      {
+        "title": "解决冲突",
+        "text": "选择6000，同步文档，暂存后创建双父提交M。"
+      },
+      {
+        "title": "验证边界",
+        "text": "5999+500=6499；6000+0=6000，并记录合并后的准确版本。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "没有冲突就说明合并正确。",
+        "correction": "文本能自动合并，行为与文档仍可能互相矛盾。"
+      },
+      {
+        "claim": "分支完全隔离所有东西。",
+        "correction": "分支只是可移动的提交引用；工作区和外部资源的隔离要分别考虑。"
+      }
+    ],
+    "industry": {
+      "title": "审查即将发布的准确版本",
+      "body": "购物团队需要把需求、测过的提交与上线产物连接起来，不能只记录会移动的分支名称。"
+    },
+    "ai": {
+      "title": "工作树隔开文件修改",
+      "body": "当前Claude Code文档是一项提供方工作流程说明，不能据此认定并行智能体消除了整合和安全工作。"
+    },
+    "takeaways": [
+      "提交保存选定快照及父提交历史。",
+      "三方合并比较共同基础与两个末端。",
+      "解决冲突后仍要核对需求和边界行为。"
+    ],
+    "glossary": [
+      {
+        "term": "暂存区",
+        "definition": "选择下一次提交应包含内容的区域。"
+      },
+      {
+        "term": "合并基础",
+        "definition": "比较分叉历史时使用的共同祖先。"
+      },
+      {
+        "term": "快进合并",
+        "definition": "旧末端已经是新末端祖先时，直接更新引用。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "提交记录的是一个快照",
+        "paragraphs": [
+          "购物计算器虽然放在一个目录里，但Git历史是由已提交快照组成的图。每次提交指向一棵记录受跟踪文件的目录树，同时保存父提交和元数据。未改变的内容可以在底层共享；“快照”不等于每次都把所有文件物理复制一遍。未跟踪文件和未暂存的修改，不会自动进入这次提交。",
+          "工作区是正在编辑的文件，暂存区用来选择下一次提交应包含的内容。分支是可以移动的提交引用，HEAD通常标记当前检出的分支。保存文件不等于提交，提交也不等于上传远程仓库，更不等于上线购物服务。把这些边界分清，才能解释为什么本地看起来正确，别人却还没有收到修改。"
+        ]
+      },
+      {
+        "heading": "沿着两次分叉修改看合并",
+        "paragraphs": [
+          "这个教学购物例子统一使用“分”。基础提交A设置包邮门槛5000分，运费500分。main上的提交B把门槛改为6000分；从A另建的feature分支在提交C里把同一门槛改为4000分，还修改了说明文档。B和C的共同父提交都是A，但两者都不是对方的祖先。",
+          "main合并feature时，三方合并比较共同基础A与两个分支末端B、C。相对于A，同一条门槛规则出现了两种不同修改，Git不能替业务负责人决定采用哪一种。若其中一个末端已经是另一个的祖先，就可以进行快进合并，直接移动分支引用；这与此处真正分叉的情况不同。"
+        ]
+      },
+      {
+        "heading": "解决冲突，也要统一业务含义",
+        "paragraphs": [
+          "已经确认的需求是“满6000分包邮，包含恰好6000分”。因此应把代码门槛改为6000，去掉所有冲突标记，并同步纠正文档。把解决后的文件加入暂存区，检查暂存差异，再创建同时以B、C为父提交的合并提交M。图中的父边从新提交指向它所依据的旧提交，不表示代码执行顺序。",
+          "随后核对边界：商品小计5999分，运费500分，总计6499分；小计6000分，运费为0，总计6000分。即使Git没有再报冲突，文档若仍承诺4000分包邮，产品含义依然不一致。Git处理历史与文本，需求和独立验证才能判断合并后的购物规则是否正确。"
+        ]
+      },
+      {
+        "heading": "审查要对应到准确版本",
+        "paragraphs": [
+          "拉取请求又追加提交后，先前的讨论和检查结果可能对应旧版本。应记录实际测过的提交、依赖锁定文件与配置；解决合并冲突后，要重新检查最终差异。旧分支通过的测试不能直接证明新合并快照也正确，测试本身的修改还可能悄悄改变原来的验收要求。",
+          "提交里可以填写作者姓名，但姓名字段本身不构成可信身份认证。内容标识可以在相应算法假设下帮助发现对象变化，却不能代替安全审查或正确性证据。敏感信息不应写入历史；涉及重要变更时，还需结合仓库权限、可信验证和适合风险的审查流程。"
+        ]
+      },
+      {
+        "heading": "AI并行工作让整合更重要",
+        "paragraphs": [
+          "2026年12月10日核对的Claude Code工作树文档介绍了分别检出文件、共享仓库历史的方式。这能减少多个智能体直接覆盖同一工作区的问题，但不会替团队决定购物门槛。工作树仍可能共享历史、外部服务和其他资源，因此“文件修改分开”比“完整安全沙箱”所保证的范围小得多。",
+          "团队可以让人或智能体分别准备范围明确的修改，再依据准确提交、明确需求和共同验收条件整合。并行分支增加，写代码可能更快，合并与审查负担却可能上升。把变更控制在可以解释清楚的范围内，审查者才能说明最终行为，而不是只看一个绿色的合并提示。"
+        ]
+      }
+    ],
+    "title": "Git提交、合并与冲突",
+    "diagram": {
+      "kind": "grid",
+      "title": "Git提交、合并与冲突",
+      "nodes": [
+        {
+          "label": "快照A",
+          "detail": "门槛5000分；运费500分"
+        },
+        {
+          "label": "分叉修改",
+          "detail": "B改6000；C改4000"
+        },
+        {
+          "label": "解决后M",
+          "detail": "父提交B、C；门槛6000"
+        },
+        {
+          "label": "独立核对",
+          "detail": "5999→6499；6000→6000"
+        }
+      ],
+      "caption": "金额均为教学假设，单位为分。父边描述历史关系，不是执行顺序；无文本冲突不等于业务正确。",
+      "alt": "基础A分叉到B和C，两边修改同一包邮门槛。M同时以B、C为父提交，选择6000分，并检查门槛两侧结果。"
+    }
+  },
+  "sources": [
+    {
+      "id": "git-snapshots",
+      "title": "Git · What is Git?",
+      "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+      "supports": "Snapshot model, working tree and staging area.",
+      "supports_zh": "快照、工作区与暂存区。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "git-merges",
+      "title": "Git · Basic Branching and Merging",
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "supports": "Divergence, common-base merges and conflict resolution.",
+      "supports_zh": "分叉、共同基础与冲突解决。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "agent-worktrees",
+      "title": "Claude Code · Worktrees",
+      "url": "https://code.claude.com/docs/en/worktrees",
+      "supports": "Observed current documentation: separate working directories share repository history; not universal sandboxing.",
+      "supports_zh": "当前文档说明独立工作目录共享仓库历史，不等于通用安全沙箱。",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

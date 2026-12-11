@@ -1,0 +1,129 @@
+{
+  "109": {
+    "fixture": {
+      "a": [
+        [
+          10
+        ],
+        [
+          20
+        ]
+      ],
+      "operations": [
+        "b=a",
+        "c=a.copy()",
+        "d=deepcopy(a)",
+        "a[0].append(11)",
+        "b=[99]"
+      ]
+    },
+    "expected": {
+      "a": [
+        [
+          10,
+          11
+        ],
+        [
+          20
+        ]
+      ],
+      "b": [
+        99
+      ],
+      "c": [
+        [
+          10,
+          11
+        ],
+        [
+          20
+        ]
+      ],
+      "d": [
+        [
+          10
+        ],
+        [
+          20
+        ]
+      ]
+    },
+    "assumptions": [
+      "Python nested lists containing integers; d copied before mutation"
+    ],
+    "counterexample": "Shallow outer copy does not isolate a mutable inner list."
+  },
+  "110": {
+    "fixture": {
+      "csv": "id,amount_cents\nA,1200\nB,800\n",
+      "old_report": "total_cents=1900\n"
+    },
+    "expected": {
+      "success": "total_cents=2000\n",
+      "invalid_B_eight": "total_cents=1900\n",
+      "injected_before_replace": "total_cents=1900\n"
+    },
+    "formula": "1200+800=2000",
+    "assumptions": [
+      "Temporary file in destination directory; complete input validation before replace; os.replace successful on same filesystem",
+      "No power-loss or cross-platform crash durability test claimed"
+    ],
+    "counterexample": "Atomic pathname replacement alone does not prevent concurrent lost updates or guarantee crash persistence."
+  },
+  "111": {
+    "fixture": {
+      "prices": [
+        1000,
+        500
+      ],
+      "fee_cents": 100,
+      "repetitions": 2
+    },
+    "expected": {
+      "pure": [
+        1600,
+        1600
+      ],
+      "mutating": [
+        1600,
+        1700
+      ],
+      "mutated_shared": [
+        1000,
+        500,
+        100,
+        100
+      ]
+    },
+    "formula": "sum(prices)+fee versus append then sum",
+    "assumptions": [
+      "Fictional CNY integer cents; pure input is immutable tuple; fee explicit"
+    ],
+    "counterexample": "A pure total calculation does not make repeated external payments idempotent."
+  },
+  "112": {
+    "fixture": {
+      "inputs": [
+        0,
+        4999,
+        5000,
+        -1,
+        true
+      ],
+      "shipping_cents": 500,
+      "threshold_cents": 5000
+    },
+    "expected": [
+      0,
+      5499,
+      5000,
+      "reject",
+      "reject"
+    ],
+    "formula": "if type(x) is not int or x<0 reject; if x==0 return0; if x<5000 return x+500; else return x",
+    "assumptions": [
+      "Fictional CNY integer cents; explicitly excludes bool; no dependency needed"
+    ],
+    "counterexample": "Total is not globally monotonic:4999->5499 but5000->5000; a hash only identifies selected bytes."
+  }
+}

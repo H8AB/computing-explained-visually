@@ -1,0 +1,14 @@
+133 constraints: {'null': 'rejected', 'negative': 'rejected', 'foreign key': 'rejected', 'duplicate ref': 'rejected', 'fractional': 'rejected'} orders: 1 sum cents: 1200
+133 weak CHECK accepts NULL: True nullable UNIQUE NULL rows: 2
+133 STRICT permits lossless 12.0 coercion: (12, 'integer')
+134 failure rollback stock/orders: (2, 0) success: (1, 1)
+134 two-autocommit counterexample stock/orders: (1, 0)
+134 established snapshot, same transaction after commit, new transaction: (2, 2, 1)
+135 filter before ranking: ['A2'] global top1 then filter: []
+135 authoritative deletion excludes stale index: []
+135 epoch7 cache with epoch8 policy: False
+136 base positives: 100 counts: {'TP': 90, 'FN': 10, 'FP': 495, 'TN': 9405} precision: 2/13 15.38%
+136 base positives: 1000 counts: {'TP': 900, 'FN': 100, 'FP': 450, 'TN': 8550} precision: 2/3 66.67%
+136 separate p=.8 bin: 8/10 positives; Brier: 0.16
+136 synthetic alert-review time: 585 alerts * 10 seconds = 97.5 minutes
+Scope: real isolated SQL; fixed scores/counts/clocks; no model API or production benchmark

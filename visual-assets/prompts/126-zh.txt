@@ -1,0 +1,9 @@
+Use case: scientific-educational. Finished1024x1536portrait computer-science teaching poster for generaladultreaders. Integrated meaningful diagrams plus readable concise text; ivorypaper/navyheadings/orangeandtealhighlights consistentwith existingproject. Clear visual hierarchy, direct exact title, no metaphoricheadline. At least32pxsafeoutermargin, no textclipping, sufficientgutters. Original educational illustrations; arrows only for actual causality/reference. No exercise, logos, decoration unrelated to mechanism. Mainmechanisms and exactworkedexample must be insideimage. ContemporaryAIworkflow partofthevisualstory; no detachednewscard. Use only requestedlanguage except standardAPI names, IDs and formulas.
+主标题：竞态条件、互斥锁与死锁
+副标题：保护完整更新，还要另外保证任务能够前进。
+1. 丢失更新。初始计数0，四行严格按顺序：T1读0；T2读0；T1写1；T2写1。最终计数1，但完成了2项任务。画两个线程的本地旧值都是0，再写回1。一次读取—修改—写入，不自动等于一个原子操作。
+2. 同一互斥锁保护完整临界区。先T1：加锁→读0→写1→解锁；再T2：加锁→读1→写2→解锁。最终计数2。不是每个线程各用一把锁；只锁写入仍不够。能安全分开的慢工作尽量放在锁外。
+3. 死锁。两个任务P、Q。P标签：持有A，等待B。Q标签：持有B，等待A。等待关系图只有P→Q与Q→P，两条箭头都表示等待对方。互斥不等于保证前进。
+4. 破坏循环等待。所有任务都先取A、再取B。P得到A后取B；Q必须先等A，不能先持有B。只要所有路径都遵守同一顺序，就排除这个循环。超时还需要安全清理，不会自动撤销已发生的操作。
+5. 并行AI进程→隔离工作产物→单一更新方与版本核对→发布清单。模型自信不等于同步；权限另行约定。固定线程交错用于解释机制，不代表生产竞态发生概率。
+页脚：显式读写事件的共享内存模型；死锁示例中每把锁只有一个实例。内存可见性细节依赖语言与锁接口。不声称AI评测或运行环境认证。

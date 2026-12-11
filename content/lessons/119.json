@@ -1,0 +1,294 @@
+{
+  "id": "119",
+  "unit_id": "T08-L3",
+  "slug": "release-artifacts-config-rollback",
+  "track": "T08",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L3",
+    "T08-L2"
+  ],
+  "prerequisites": [
+    "44",
+    "45"
+  ],
+  "original_title_zh": "把一个小服务交付出去",
+  "original_title_en": "Delivering a small service",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-119"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "dek": "Follow a failed canary and see why reverting only the executable can leave the failure in place.",
+    "scenario": "A shopping release builds successfully, but its canary has 8 failures in 100 requests.",
+    "walkthrough": [
+      {
+        "title": "Identify",
+        "text": "Record artifact digest, configuration reference and schema compatibility."
+      },
+      {
+        "title": "Check",
+        "text": "Run fixed fixtures for the exact candidate tuple."
+      },
+      {
+        "title": "Observe",
+        "text": "Canary 8/100=8%, above the 2% teaching gate."
+      },
+      {
+        "title": "Recover",
+        "text": "Reject promotion and restore A,C1; review side effects separately."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A source commit identifies everything running.",
+        "correction": "Build inputs, configuration and data expectations also matter."
+      },
+      {
+        "claim": "Rollback reverses all consequences.",
+        "correction": "Written data and external actions need their own recovery plan."
+      }
+    ],
+    "industry": {
+      "title": "Release the tested combination",
+      "body": "A stable build identity and explicit configuration make failures diagnosable and recovery reviewable."
+    },
+    "ai": {
+      "title": "Provenance complements code review",
+      "body": "SLSA v1.2 and current artifact-attestation guidance help check build origin; they do not establish behavioral correctness of AI-generated code."
+    },
+    "takeaways": [
+      "Track artifact, configuration and schema expectations together.",
+      "Set the observation and acceptance policy before rollout.",
+      "Recovery must include the actual failing component and side effects."
+    ],
+    "glossary": [
+      {
+        "term": "Artifact",
+        "definition": "The concrete bytes deployed or installed."
+      },
+      {
+        "term": "Canary",
+        "definition": "A limited initial exposure used to observe selected behavior."
+      },
+      {
+        "term": "Provenance",
+        "definition": "A record describing where and how an artifact was built."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "A release is more than its source commit",
+        "paragraphs": [
+          "A deployed service combines an executable artifact, configuration, dependencies and data-schema expectations. A source commit is important provenance, but it is not enough to identify that running combination. A build can pull changing dependencies or use different options. The teaching release record therefore names artifact A or B, configuration C1 or C2, schema 1, and the exact checks for that combination.",
+          "An artifact digest is computed from the artifact bytes; do not treat a mutable tag such as latest as the digest. Build once, verify the selected artifact, and promote those same bytes between environments when the platform allows it. Secret values should not be printed into manifests; track their managed references and versioning through the appropriate protected mechanism."
+        ]
+      },
+      {
+        "heading": "Make the acceptance gate explicit",
+        "paragraphs": [
+          "Assume the shopping service currently runs A with C1 against schema 1. Candidate B with C2 also supports schema 1. Before production, verify the artifact identity, parse the configuration, check compatibility and run fixed order cases. These steps catch different failures; a valid signature cannot show that a shipping calculation is right, and a passing unit test cannot identify which bytes were deployed.",
+          "The illustrative canary gate is at most 2 failed requests among 100 selected requests, equivalent to 2%. It is a stated teaching policy, not a universal reliability target or a statistically conclusive safety estimate. Hold the observation window, request selection and failure definition fixed before interpreting the result. Hidden traffic differences can make comparisons misleading."
+        ]
+      },
+      {
+        "heading": "Trace a rejected canary",
+        "paragraphs": [
+          "The candidate receives 100 requests and 8 fail. Compute 8/100=8%, which exceeds 2%, so the gate rejects promotion. Keep or restore the accepted release tuple A,C1,schema 1. Record the failed candidate, observed request count, failure count and decision. A dashboard’s green deployment status merely says the platform completed its rollout steps; it does not override the application acceptance rule.",
+          "If the defect is in C2, rolling the executable from B to A while keeping C2 can preserve the failure. The rollback unit must cover the incompatible component, not just the container image. Conversely, reverting application code does not erase orders already written or automatically reverse an external payment. Recovery of data and side effects requires its own documented procedure."
+        ]
+      },
+      {
+        "heading": "Design reversibility before changing data",
+        "paragraphs": [
+          "A backward-incompatible schema change can make A unable to read data written by B. In such a case the simple rollback just described is invalid. An expand-and-contract migration first adds compatible fields or paths, moves readers and writers with checks, and only later removes old structures. This reduces coupling but adds temporary complexity and requires observing which versions are still active.",
+          "Readiness checks, progressive exposure and observability reduce different risks. A readiness endpoint can be healthy while real requests fail on an external dependency. A small canary may miss rare customers or delayed jobs. Decide which signals stop the rollout, who handles recovery, and how long evidence remains representative instead of promising that staged deployment makes failure impossible."
+        ]
+      },
+      {
+        "heading": "Supply-chain evidence has a defined scope",
+        "paragraphs": [
+          "The approved SLSA v1.2 verification page observed on December 10, 2026 describes checking provenance against expected builder and build parameters. GitHub documents artifact attestations as build-origin evidence. These are useful in an AI-assisted delivery pipeline, where more code may be prepared automatically, but provenance is not a general judgment that the program is safe or meets customer needs.",
+          "Kubernetes Deployment documentation separately covers rollout and revision rollback behavior. Our tuple and 100-request gate are an original deterministic model, not a Kubernetes cluster, a SLSA-certified builder or a production experiment. A useful release record joins origin, tests, deployed identity, measured behavior and recovery limits while keeping each kind of evidence honest about what it establishes."
+        ]
+      }
+    ],
+    "title": "Software releases: artifacts, configuration and rollback",
+    "diagram": {
+      "kind": "grid",
+      "title": "Software releases: artifacts, configuration and rollback",
+      "nodes": [
+        {
+          "label": "Accepted tuple",
+          "detail": "A + C1 + schema 1"
+        },
+        {
+          "label": "Candidate tuple",
+          "detail": "B + C2 + schema 1"
+        },
+        {
+          "label": "Canary gate",
+          "detail": "8/100=8% >2%"
+        },
+        {
+          "label": "Decision",
+          "detail": "Reject; restore A+C1"
+        }
+      ],
+      "caption": "Synthetic gate: at most 2 failures in 100; both application versions support schema 1. Data and external side effects require separate recovery.",
+      "alt": "Accepted release A,C1,schema 1 changes to candidate B,C2,schema 1. Eight failed canary requests out of 100 exceed the 2% policy; promotion is rejected and both artifact and configuration are restored."
+    }
+  },
+  "zh": {
+    "dek": "跟踪一次失败的灰度发布，看清为什么只退回程序文件还不够。",
+    "scenario": "购物服务构建成功，灰度100个请求却失败8个，应该继续推广吗？",
+    "walkthrough": [
+      {
+        "title": "标明身份",
+        "text": "记录产物摘要、配置引用和数据兼容要求。"
+      },
+      {
+        "title": "核对组合",
+        "text": "针对准确候选组合运行固定数据检查。"
+      },
+      {
+        "title": "观察结果",
+        "text": "灰度失败8/100=8%，超过2%的教学门槛。"
+      },
+      {
+        "title": "执行恢复",
+        "text": "拒绝推广，恢复A+C1；另行检查已经产生的副作用。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "记录源代码提交就够了。",
+        "correction": "构建输入、配置和数据要求也决定实际行为。"
+      },
+      {
+        "claim": "回退会自动撤销一切。",
+        "correction": "已写入数据与外部操作需要独立恢复方案。"
+      }
+    ],
+    "industry": {
+      "title": "发布实际测过的组合",
+      "body": "稳定的构建身份与明确配置有助于定位故障，也让恢复方案可以被审查。"
+    },
+    "ai": {
+      "title": "来源验证补充代码审查",
+      "body": "SLSA v1.2与当前产物证明指南帮助核对构建来源，不能直接证明AI生成代码的行为正确。"
+    },
+    "takeaways": [
+      "一起记录产物、配置与数据要求。",
+      "发布前确定观察方式和验收门槛。",
+      "恢复要覆盖真正出错的组件与副作用。"
+    ],
+    "glossary": [
+      {
+        "term": "构建产物",
+        "definition": "实际部署或安装的具体字节。"
+      },
+      {
+        "term": "灰度发布",
+        "definition": "先对有限范围放量，观察指定行为。"
+      },
+      {
+        "term": "来源记录",
+        "definition": "描述产物在哪里、怎样构建的记录。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "发布对象不只是源代码提交",
+        "paragraphs": [
+          "运行中的服务由可执行产物、配置、依赖和数据结构要求共同组成。源代码提交可以帮助追溯来源，却不足以唯一描述正在运行的组合。构建可能拉取变化的依赖，也可能使用不同参数。本例因此同时记录产物A或B、配置C1或C2、数据结构版本1，以及针对这一组合的检查。",
+          "产物摘要根据实际字节计算，不能用会移动的latest标签代替。条件允许时，应构建一次，验证选定产物，再把相同字节推广到不同环境。密钥内容不应输出到普通发布记录里；应通过受保护机制管理密钥引用和版本，不能为了追溯性反而泄露秘密。"
+        ]
+      },
+      {
+        "heading": "事先写清验收门槛",
+        "paragraphs": [
+          "假设购物服务当前使用A+C1，访问数据结构版本1；候选B+C2也兼容版本1。上线前需要分别核对产物身份、解析配置、检查兼容性，并运行固定订单案例。不同检查针对不同故障：签名有效不能说明运费算对，单元检查通过也不能证明生产环境加载了哪一份字节。",
+          "本例规定：选取的100个灰度请求最多失败2个，即失败率不超过2%。这是明确披露的教学规则，不是所有服务都应采用的可靠性目标，更不是充分统计证明。解释结果前，要固定观察时间、请求选取方式和“失败”的定义，否则流量不同就可能让比较失真。"
+        ]
+      },
+      {
+        "heading": "完整跟踪一次被拒绝的灰度",
+        "paragraphs": [
+          "候选版本处理100个请求，其中8个失败，失败率8/100=8%，高于2%门槛，因此拒绝推广。继续使用或恢复已验收的A+C1+数据结构版本1，并记录候选版本、请求数、失败数和决策。平台显示部署完成，只说明它完成了编排步骤，不能覆盖应用层的验收要求。",
+          "如果问题来自配置C2，只把程序从B退回A却保留C2，故障可能照旧。回退范围必须包含不兼容组件，不能只盯着容器镜像。另一方面，退回程序也不会抹去已经写入的订单，更不会自动撤销外部付款；数据修复和外部副作用需要各自明确的恢复办法。"
+        ]
+      },
+      {
+        "heading": "改数据前先设计可恢复性",
+        "paragraphs": [
+          "如果数据结构发生不向后兼容的修改，旧程序A可能读不懂B已经写入的数据，此时刚才的简单回退就不再成立。先扩展、后收缩的迁移会先增加兼容字段或访问路径，逐步切换读写方，验证后才移除旧结构。这能降低耦合，但会增加临时复杂度，也要观察旧版本是否仍在运行。",
+          "就绪检查、逐步放量和可观测性分别降低不同风险。就绪接口可能正常，真实请求却在外部依赖上失败；很小的灰度也可能漏掉少数客户或延迟任务。应提前决定哪些信号停止发布、谁负责恢复、观察窗口有多大代表性，不能承诺分阶段上线就不会失败。"
+        ]
+      },
+      {
+        "heading": "供应链证据也有明确范围",
+        "paragraphs": [
+          "2026年12月10日核对的已批准SLSA v1.2页面介绍了依据预期构建者和构建参数验证来源记录；GitHub文档介绍产物证明。AI辅助交付让自动准备的代码更多，这类来源证据因此更有用，但它们不能直接判断程序安全，更不能证明程序满足顾客需求。",
+          "Kubernetes Deployment文档另行说明发布和版本回退。本例的发布组合与100请求门槛是原创确定性模型，没有启动集群、认证构建平台或做生产实验。一份可靠记录应把来源、检查、上线身份、实际行为和恢复限制连接起来，同时诚实说明每类证据究竟证明了什么。"
+        ]
+      }
+    ],
+    "title": "软件发布：构建产物、配置与回退",
+    "diagram": {
+      "kind": "grid",
+      "title": "软件发布：构建产物、配置与回退",
+      "nodes": [
+        {
+          "label": "已验收组合",
+          "detail": "A+C1+数据结构1"
+        },
+        {
+          "label": "候选组合",
+          "detail": "B+C2+数据结构1"
+        },
+        {
+          "label": "灰度门槛",
+          "detail": "8/100=8% >2%"
+        },
+        {
+          "label": "发布决策",
+          "detail": "拒绝；恢复A+C1"
+        }
+      ],
+      "caption": "合成门槛为100次最多失败2次；A、B都兼容数据结构1。数据写入和外部操作另行恢复。",
+      "alt": "已验收A、C1、结构1切换候选B、C2、结构1。100个灰度请求失败8个，超过2%门槛，拒绝推广并同时恢复产物和配置。"
+    }
+  },
+  "sources": [
+    {
+      "id": "slsa-verification",
+      "title": "SLSA v1.2 · Verifying artifacts",
+      "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+      "supports": "Verify provenance against expected builder and build parameters; not software behavior.",
+      "supports_zh": "按预期构建者和参数验证来源，不等于程序行为验证。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "github-attestations",
+      "title": "GitHub · Artifact attestations",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+      "supports": "Build origin and artifact-attestation workflow.",
+      "supports_zh": "构建来源与产物证明流程。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "kubernetes-deployments",
+      "title": "Kubernetes · Deployments",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "supports": "Rollout and revision rollback are separate from data recovery.",
+      "supports_zh": "发布与版本回退不等于数据恢复。",
+      "checked": "2026-12-10"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

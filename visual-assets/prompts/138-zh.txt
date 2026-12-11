@@ -1,0 +1,9 @@
+Use case: scientific-educational. Create a polished 1024×1536 portrait educational infographic, meaningfully illustrated and integrated with readable text. Established course style: warm ivory, deep navy direct headings, orange highlights and teal states, clean editorial illustrations. Core concepts must be inside the image, not a decorative cover or prose article. Make numerals, signs, arrows and conditions exact; safe outer margins and no cropped footer. Include the current AI application naturally inside the mechanism diagrams. No exercises, no logo, no unsupported performance claims. Use only the requested language apart from IDs, formulas and standard API terms.
+主标题：检索评估：召回、排序与答案证据
+副标题：两个固定问题，说明每个指标究竟除以什么。
+1. 两排文档排名卡。q1相关集合{d2,d4}，结果依次d2、d1｜d4、d5，在d1后清楚画前2项截断线。q2相关集合{d3}，结果d1、d3｜d2，在d3后截断。只把相关项涂为青色，其余中性色，编号准确且不重复。
+2. 指标公式：前k项精确率＝前k项相关命中数÷k；前k项召回率＝前k项相关命中数÷允许集合的全部相关项。取k=2的表格：q1命中1，精确率1/2，召回率1/2，第一个相关项排1，RR=1；q2命中1，精确率1/2，召回率1/1，第一个相关项排2，RR=1/2。RR是第一个相关项排名的倒数。
+3. 按问题平均：平均精确率0.5；宏平均召回率(0.5+1)/2=0.75；MRR=(1+0.5)/2=0.75。另列对比：合并计数的召回率为2/3，不是宏平均0.75。分母改变，结论也改变。q1取前3项，精确率2/3，召回率1；覆盖更多也会增加上下文成本。
+4. AI知识助手流程：固定权限与版本的资料集合→检索排序→证据→生成答案→核对引用支持与事实。找到了相关文档，仍可能误引；检索分数不等于答案真实。
+5. 受控评估：固定问题含义、标签、资料版本和权限；去除重复身份；明确未判断项处理；没有相关项的问题另行报告。当前向量检索服务开放排序与过滤选择，因此配置应与分数一起保存。
+页脚：合成二元标签与固定排名；不是人工标注研究、模型调用、trec_eval运行或产品基准。宏平均让每个问题权重相同。

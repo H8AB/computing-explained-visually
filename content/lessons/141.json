@@ -1,0 +1,302 @@
+{
+  "id": "141",
+  "unit_id": "T10-L1",
+  "slug": "hash-encryption-digital-signatures",
+  "track": "T10",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T10-L1",
+    "T01-L1"
+  ],
+  "prerequisites": [
+    "05",
+    "23"
+  ],
+  "original_title_zh": "安全的基础积木",
+  "original_title_en": "The building blocks of security",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-141"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "dek": "Compare exact invoice bytes, then separate content identity, confidentiality and signer trust.",
+    "scenario": "An AI assistant receives an invoice file. Does a matching hash mean it came from the right sender?",
+    "walkthrough": [
+      {
+        "title": "Fix bytes",
+        "text": "Use ASCII invoice:6000 with no newline."
+      },
+      {
+        "title": "Compute",
+        "text": "SHA-256 begins 2758630d; invoice:6500 begins 71354cdb."
+      },
+      {
+        "title": "Check trust",
+        "text": "A replacement digest alone supplies no sender identity."
+      },
+      {
+        "title": "Choose evidence",
+        "text": "Use the appropriate confidentiality and trusted-signature workflow; neither proves invoice truth."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A hash proves who sent a file.",
+        "correction": "An unkeyed digest needs a trusted reference or authenticated origin context."
+      },
+      {
+        "claim": "A valid signature proves the claim is true.",
+        "correction": "It authenticates protected content under a key/identity model, not the real-world statement."
+      }
+    ],
+    "industry": {
+      "title": "Name the required security property",
+      "body": "Invoices, software builds and model artifacts need different combinations of privacy, integrity, identity and authorization."
+    },
+    "ai": {
+      "title": "Check an expected origin",
+      "body": "Current Sigstore examples bind verification to expected identity and issuer; generated summaries and model behavior still require separate checks."
+    },
+    "takeaways": [
+      "Hashes compare content without hiding it or naming a sender.",
+      "Encryption needs a specified authenticated scheme and key lifecycle.",
+      "Signatures need trusted identity binding and do not prove real-world truth."
+    ],
+    "glossary": [
+      {
+        "term": "Digest",
+        "definition": "A compact value computed from message bytes."
+      },
+      {
+        "term": "Authenticated encryption",
+        "definition": "A scheme protecting confidentiality and detecting unauthorized modification under its assumptions."
+      },
+      {
+        "term": "Digital signature",
+        "definition": "A value made with a signing key and checked with a corresponding trusted verification key."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Three primitives answer different questions",
+        "paragraphs": [
+          "A cryptographic hash maps message bytes to a digest. It helps compare content, but uses no sender secret and does not hide the message. Encryption transforms plaintext into ciphertext using a key and a specified scheme, aiming to protect confidentiality. A digital signature is produced with a signing key and checked with a corresponding public verification key, binding protected bytes to that key under the scheme’s security assumptions.",
+          "An invoice passed to an AI assistant can need all three: a content identifier for exact bytes, an encrypted channel or encrypted storage for privacy, and a trusted signature workflow for origin. None of these alone proves that the invoice is truthful, the goods were delivered or the user is authorized to approve payment. Security properties must name the object and the threat."
+        ]
+      },
+      {
+        "heading": "Compute a precise digest comparison",
+        "paragraphs": [
+          "Use the ASCII bytes invoice:6000 with no newline. SHA-256 gives 2758630ddee8fbae2a021b74a279842ceea143c454536343ed2d1adedd038844. Changing the bytes to invoice:6500 gives 71354cdbf1db67e169119a6f3a36615325cbdace870152841b75c5603f8e60f0. These are actual deterministic hash results. The poster abbreviates their prefixes for readability; security comparisons must use the full required digest, not the abbreviated drawing.",
+          "An unkeyed hash cannot identify who sent the file. An attacker able to replace both a message and its untrusted accompanying digest can compute a new matching digest. A trusted reference digest, authenticated manifest or signature workflow supplies the missing trust context. Also distinguish a cryptographic collision-resistance claim from saying different messages can never share a digest; a fixed-length digest necessarily has collisions."
+        ]
+      },
+      {
+        "heading": "Encryption needs a complete scheme",
+        "paragraphs": [
+          "Naming AES is not a complete encryption design. An authenticated-encryption scheme also defines nonce handling, associated data, tag checking and failure behavior. Nonces must follow that scheme’s uniqueness or other requirements. The receiver should not treat unauthenticated plaintext as accepted data when verification fails. Use reviewed libraries and protocols rather than inventing a small cipher from a classroom analogy.",
+          "Encryption does not automatically hide all metadata, protect an already compromised endpoint or grant authorization to the recipient. A stolen decryption key can change the result, and encrypted backups are unusable without recoverable key access. The illustration explains these roles conceptually; this article’s offline numerical fixture computes hashes and does not claim to implement an encryption system."
+        ]
+      },
+      {
+        "heading": "A signature needs a trusted verification key",
+        "paragraphs": [
+          "A signer uses a private signing key to produce a signature over a defined encoding of the protected content. A verifier checks the signature with the expected public key or an authenticated identity binding. The public key is not secret, but its association with the intended signer must be established. Accepting any key supplied beside a file only proves consistency with that supplied key.",
+          "Signing is not generally “encrypting with the private key”; signature schemes have their own encodings and security properties. A valid signature can remain valid on a false statement signed by its owner. It also does not necessarily establish when the statement was signed without additional trusted time evidence. Revocation, key compromise and permitted signing purposes belong to the surrounding trust workflow."
+        ]
+      },
+      {
+        "heading": "Current AI artifacts still need scoped trust",
+        "paragraphs": [
+          "The Sigstore verification documentation observed on December 11, 2026 requires an expected signer identity and issuer in its identity-based verification examples. This is a contemporary application of the same distinction: checking bytes and signature mathematics is different from deciding whose build or model artifact is acceptable. A particular verification tool is not a guarantee of general software safety.",
+          "For an AI workflow, preserve the source file, exact content identity, authorized access and evidence needed to interpret its origin. A generated summary can still misread a correctly signed file, and a signed model artifact can still behave badly. The stable teaching goal is to select the primitive for the required property and avoid promoting narrow cryptographic evidence into a claim of universal truth."
+        ]
+      }
+    ],
+    "title": "Hashes, encryption and digital signatures",
+    "diagram": {
+      "kind": "grid",
+      "title": "Hashes, encryption and digital signatures",
+      "nodes": [
+        {
+          "label": "Hash",
+          "detail": "invoice:6000→2758630d…"
+        },
+        {
+          "label": "Changed bytes",
+          "detail": "invoice:6500→71354cdb…"
+        },
+        {
+          "label": "Encrypt",
+          "detail": "Protect confidentiality with a complete scheme"
+        },
+        {
+          "label": "Sign and verify",
+          "detail": "Bind bytes to a trusted expected key or identity"
+        }
+      ],
+      "caption": "SHA-256 prefixes abbreviate full digests; inputs are ASCII without newline. Encryption and signature workflows are conceptual here; only the hash fixture is computed.",
+      "alt": "Two invoice strings produce different SHA-256 digests. Separate diagrams distinguish unkeyed hashes, keyed encryption and private-key signing with trusted public verification."
+    }
+  },
+  "zh": {
+    "dek": "先比较发票的准确字节，再区分内容标识、机密性与签名来源。",
+    "scenario": "AI助手收到发票文件，哈希相符是否就能说明发件人可信？",
+    "walkthrough": [
+      {
+        "title": "固定字节",
+        "text": "使用无换行ASCII字符串invoice:6000。"
+      },
+      {
+        "title": "计算摘要",
+        "text": "它的SHA-256以2758630d开头；invoice:6500以71354cdb开头。"
+      },
+      {
+        "title": "核对信任",
+        "text": "可一起替换的摘要，不能提供发件人身份。"
+      },
+      {
+        "title": "选择证据",
+        "text": "按需使用加密与可信签名流程，二者都不能单独证明发票属实。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "哈希能证明文件是谁发的。",
+        "correction": "无密钥摘要需要可信参考或经过认证的来源背景。"
+      },
+      {
+        "claim": "签名有效就证明陈述真实。",
+        "correction": "它按密钥和身份模型验证受保护内容，不证明现实中的陈述。"
+      }
+    ],
+    "industry": {
+      "title": "说清需要的安全性质",
+      "body": "发票、构建产物和模型文件，需要不同组合的隐私、完整性、身份与授权机制。"
+    },
+    "ai": {
+      "title": "核对预期来源",
+      "body": "当前Sigstore示例把验证绑定到预期身份与签发者；生成摘要和模型行为仍须另行检查。"
+    },
+    "takeaways": [
+      "哈希比较内容，不隐藏原文，也不标明发送者。",
+      "加密需要明确的认证方案和密钥生命周期。",
+      "签名需要可信身份绑定，不能证明现实陈述属实。"
+    ],
+    "glossary": [
+      {
+        "term": "摘要",
+        "definition": "根据消息字节计算出的简短值。"
+      },
+      {
+        "term": "认证加密",
+        "definition": "在相应假设下同时保护机密性并检测未经授权修改的方案。"
+      },
+      {
+        "term": "数字签名",
+        "definition": "用签名密钥生成，并用对应可信验证密钥检查的值。"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "三种工具回答不同的问题",
+        "paragraphs": [
+          "密码学哈希把消息字节映射为摘要，可以帮助比较内容，但没有使用发送者秘密，也不会隐藏原文。加密使用密钥和明确方案把明文变成密文，主要保护机密性。数字签名由签名密钥生成，再由对应公钥验证，在相应安全假设下把受保护字节与该密钥联系起来。",
+          "交给AI助手处理的发票可能同时需要三者：用内容标识确认准确字节，用加密通道或加密存储保护隐私，用可信签名流程核对来源。但这些工具都不能单独证明发票内容属实、货物已经交付，或用户有权批准付款。说明安全性质时，必须说清保护对象和防范的威胁。"
+        ]
+      },
+      {
+        "heading": "准确复算一次摘要比较",
+        "paragraphs": [
+          "固定输入为ASCII字节invoice:6000，不包含换行。SHA-256结果是2758630ddee8fbae2a021b74a279842ceea143c454536343ed2d1adedd038844。把内容改成invoice:6500后，结果为71354cdbf1db67e169119a6f3a36615325cbdace870152841b75c5603f8e60f0。这些值可以确定性复算；图里为便于阅读只显示前缀，真正安全比较应使用要求的完整摘要。",
+          "没有密钥的哈希不能判断文件是谁发的。若攻击者既能替换消息，也能替换旁边未经信任的摘要，就可以重新计算一份相符值。可信参考摘要、经过认证的清单或签名流程，才补上相应信任背景。固定长度摘要必然存在碰撞；抗碰撞讨论的是寻找碰撞的困难程度，不是声称不同消息绝不可能产生相同摘要。"
+        ]
+      },
+      {
+        "heading": "加密需要完整方案",
+        "paragraphs": [
+          "只说“使用AES”还不是完整加密设计。认证加密方案还要规定随机量或计数值的使用、附加认证数据、标签检查与失败处理。Nonce应满足相应方案的唯一性等要求；验证失败时，接收者不能把未经认证的明文当作已接受数据。应使用经过审查的库和协议，不能把课堂类比直接改造成自制密码。",
+          "加密不会自动隐藏全部元数据，也不能保护已经被攻陷的终端，更不会赋予接收方操作权限。解密密钥被窃取，结果就可能改变；加密备份如果无法恢复密钥，也无法恢复数据。本图只在概念上解释这些角色，离线数值例子实际计算的是哈希，不宣称实现了一套加密系统。"
+        ]
+      },
+      {
+        "heading": "签名验证还需要可信公钥",
+        "paragraphs": [
+          "签名者使用私有签名密钥，对明确编码的受保护内容产生签名；验证者用预期公钥或经过认证的身份绑定来检查。公钥不需要保密，但它与预期签名者之间的关系必须可信。若无条件接受文件旁边随附的任意公钥，就只能证明文件与那把随附密钥一致，不能证明来自所期待的人或组织。",
+          "签名不能笼统解释为“用私钥加密”，不同签名方案有自己的编码和安全性质。签名者完全可能对一段错误陈述产生有效签名；没有额外可信时间证据，也不能自动确定签名发生时刻。撤销、密钥泄露和允许签名的用途，属于外围信任流程必须处理的问题。"
+        ]
+      },
+      {
+        "heading": "当前AI产物仍需要限定信任范围",
+        "paragraphs": [
+          "2026年12月11日核对的Sigstore验证文档，在基于身份的示例中要求预期签名身份和签发者。这是同一基础区别的当代应用：检查字节和签名数学，与决定是否接受某人的构建或模型产物，是不同层次的判断。使用某个验证工具，并不能保证所有软件行为安全。",
+          "AI流程应保留源文件、准确内容标识、授权范围，以及解释来源所需的证据。签过名的文件仍可能被生成摘要误读，签过名的模型产物也仍可能表现错误。长期通用的目标是根据所需性质选择工具，不把范围有限的密码学证据扩大成内容永远真实的保证。"
+        ]
+      }
+    ],
+    "title": "哈希、加密与数字签名",
+    "diagram": {
+      "kind": "grid",
+      "title": "哈希、加密与数字签名",
+      "nodes": [
+        {
+          "label": "哈希",
+          "detail": "invoice:6000→2758630d…"
+        },
+        {
+          "label": "内容改变",
+          "detail": "invoice:6500→71354cdb…"
+        },
+        {
+          "label": "加密",
+          "detail": "用完整方案保护机密性"
+        },
+        {
+          "label": "签名与验证",
+          "detail": "把字节绑定到预期可信密钥或身份"
+        }
+      ],
+      "caption": "SHA-256只缩写显示前缀；输入为无换行ASCII。加密与签名为概念流程，离线例子实际复算哈希。",
+      "alt": "两条发票字符串产生不同SHA-256摘要；另图分别解释无密钥哈希、使用密钥的加密，以及私钥签名和可信公钥验证。"
+    }
+  },
+  "sources": [
+    {
+      "id": "nist-hashes",
+      "title": "NIST · Hash Functions",
+      "url": "https://csrc.nist.gov/projects/hash-functions",
+      "supports": "Hash algorithms and message digests; SHA-256 computation is independently reproduced.",
+      "supports_zh": "哈希算法与消息摘要；SHA-256由本例独立复算。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "aes-standard",
+      "title": "NIST · FIPS197 AES",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "supports": "Block-cipher primitive; a full encryption scheme requires additional rules.",
+      "supports_zh": "分组密码原语；完整加密方案还需要其他规则。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "dss-standard",
+      "title": "NIST · FIPS186-5 Digital Signature Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "supports": "Digital-signature properties and verification role.",
+      "supports_zh": "数字签名性质与验证角色。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sigstore-identities",
+      "title": "Sigstore · Verifying Signatures",
+      "url": "https://docs.sigstore.dev/cosign/verifying/verify/",
+      "supports": "Observed identity-based verification requires an expected identity and issuer.",
+      "supports_zh": "当前基于身份验证的示例要求预期身份和签发者。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

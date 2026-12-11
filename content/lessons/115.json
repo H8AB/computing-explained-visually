@@ -1,0 +1,319 @@
+{
+  "id": "115",
+  "unit_id": "T03-L3",
+  "slug": "algorithm-benchmark-methods",
+  "track": "T03",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T03-L3",
+    "T08-L2"
+  ],
+  "prerequisites": [
+    "40",
+    "44"
+  ],
+  "original_title_zh": "做一个可测量的路线规划器",
+  "original_title_en": "A measurable route planner",
+  "season": 10,
+  "poster_revision": "0.10.0",
+  "current_context_ids": [
+    "s10-topic-115"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Measuring algorithms: inputs, timing and fair comparisons",
+    "dek": "Compare the same answers, count work and define the timing boundary.",
+    "scenario": "A shop choosing a lookup method must include preparation and repeated-query workload.",
+    "sections": [
+      {
+        "heading": "Define the decision before starting a timer",
+        "paragraphs": [
+          "Suppose a shop must choose between linear search and binary search for repeated lookups. State the dataset size, key distribution, number of queries, successful and missing lookups, and whether sorting belongs to the measured operation. An algorithm that receives pre-sorted data is not doing the same preparation as one that receives an arbitrary CSV file. Correct results are a precondition for speed comparisons.",
+          "Use the fixed sorted keys [1,3,5,7,9,11,13,15] and queries [1,15,8,9]. Count one inspected array element per probe, even when the implementation checks equality and order separately. Linear search here scans from the beginning and stops on equality; it does not stop early after exceeding the key. Binary search uses a half-open [lo,hi) interval and mid=floor((lo+hi)/2)."
+        ]
+      },
+      {
+        "heading": "Reproduce work counts before discussing elapsed time",
+        "paragraphs": [
+          "The linear probe counts are 1,8,8,5, totaling 22. The binary counts are 4,3,3,1, totaling 11: query 1 inspects indices 4,2,1,0; query 15 inspects 4,6,7; query 8 inspects 4,2,3 and reports missing; query 9 inspects index 4. Both methods return the same positions or missing result. These are deterministic counts, not timings.",
+          "A different midpoint convention, early termination for sorted linear search, or another query set changes these exact numbers. Complexity summarizes growth under a model; it does not predict a universal speed ratio from one tiny fixture. Binary search can perform fewer probes yet run slower on a particular small in-memory array because branching, overhead and layout also matter."
+        ]
+      },
+      {
+        "heading": "A timing boundary must include the claimed work",
+        "paragraphs": [
+          "For the synthetic planning calculation, sorting costs 40 work units once; four repeated-query groups then cost 40+4×11=84 units with binary search, versus 4×22=88 with linear search. One group favors linear: 22 versus 51. The break-even comparison is 40+11r<22r, so integer r must be at least 4. These invented work units are an explicit model, not a benchmark result.",
+          "If data changes after each lookup group, the preparation may need repeating and the conclusion changes. If sorting destroys a required input order, retain original identifiers or use another index. State whether allocation, parsing, network access, setup, warmup and result checking fall inside the measured interval. A fast cached query is a legitimate measurement only when the claim identifies the cached condition."
+        ]
+      },
+      {
+        "heading": "Collect repeated observations with environment details",
+        "paragraphs": [
+          "An elapsed-time benchmark should use a monotonic high-resolution timer, enough repeated work to exceed timer noise, and separately recorded runs. Keep interpreter, library versions, hardware, operating system, workload and parameters with the result. Warmups can reduce startup effects, while cold-start behavior may itself be the user-relevant quantity. Do not remove it merely because it makes the chart less attractive.",
+          "Python timeit supplies controlled repeated timing for small snippets; pyperf adds process-level runs, warmup and metadata facilities. These tools organize measurement but cannot repair an unfair task boundary or a wrong answer. Report dispersion and outliers with their context. A best-case microbenchmark is not the same metric as end-to-end tail latency under concurrent customer traffic."
+        ]
+      },
+      {
+        "heading": "An AI optimization loop still needs a trustworthy evaluator",
+        "paragraphs": [
+          "A generated candidate may exploit a fixed dataset, skip validation or move work outside the timer. Keep an independent correctness oracle, hidden or separately held-out cases, and a defined resource budget. Compare output semantics before accepting a faster candidate. A technique improving a kernel may leave the whole workflow unchanged when another stage dominates.",
+          "Google Cloud’s July 10, 2026 AlphaEvolve announcement describes an AI code-optimization and discovery service. That is a current example of why an evaluator becomes part of the system specification; the provider announcement does not validate our algorithms or establish general superiority. This lesson reproduces exact probe counts and a disclosed cost model, while measured local timings belong in separately dated run records."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Measuring algorithms: inputs, timing and fair comparisons",
+      "nodes": [
+        {
+          "label": "Fixed workload",
+          "detail": "keys[1,3,5,7,9,11,13,15]; queries[1,15,8,9]"
+        },
+        {
+          "label": "Linear probes",
+          "detail": "1+8+8+5=22"
+        },
+        {
+          "label": "Binary probes",
+          "detail": "4+3+3+1=11"
+        },
+        {
+          "label": "Synthetic preparation model",
+          "detail": "40+11r<22r; integer r≥4"
+        }
+      ],
+      "caption": "Compare the same answers, count work and define the timing boundary.",
+      "alt": "On eight sorted keys and queries 1,15,8,9, linear search probes 1,8,8,5 elements and binary search probes 4,3,3,1, totaling 22 and 11. With an invented one-time sorting cost 40, four query groups cost 88 versus 84. The figure separates deterministic work counts from an actual elapsed-time benchmark."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix inputs and semantics",
+        "text": "Both searches return[0,7,missing,4] on the same key array and query list."
+      },
+      {
+        "title": "Count inspected elements",
+        "text": "Linear totals 22; half-open binary search totals 11, under the stated implementations."
+      },
+      {
+        "title": "Include preparation",
+        "text": "With synthetic sorting cost 40, one group costs 51 for binary; four groups cost 84 versus linear 88."
+      },
+      {
+        "title": "Measure a declared interval",
+        "text": "For actual timing, record included stages, repeats, warm/cold conditions, environment and dispersion."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Half as many probes proves twice the speed.",
+        "correction": "Probe counts omit instruction, branch, memory and setup costs; elapsed time needs a separate controlled measurement."
+      },
+      {
+        "claim": "Sorting can always stay outside the benchmark.",
+        "correction": "Exclude it only when the claimed workload genuinely receives already prepared data or separately accounts for preparation."
+      }
+    ],
+    "industry": {
+      "title": "Preparation can change the preferred method",
+      "body": "A shop’s repeated lookups may amortize index preparation; frequently changing data or a different query distribution can reverse the decision."
+    },
+    "ai": {
+      "title": "The evaluator is part of AI optimization",
+      "body": "A generated candidate may skip work or memorize fixtures. Use separate correctness cases, a fixed workload and a resource budget before accepting optimization claims."
+    },
+    "takeaways": [
+      "Define the decision before starting a timer",
+      "A timing boundary must include the claimed work",
+      "An AI optimization loop still needs a trustworthy evaluator"
+    ],
+    "glossary": [
+      {
+        "term": "Probe",
+        "definition": "Inspect one array element under the lesson’s explicit counting rule."
+      },
+      {
+        "term": "Measurement boundary",
+        "definition": "The stages included in a reported timing or cost."
+      },
+      {
+        "term": "Warmup",
+        "definition": "Work done before recorded samples to separate some startup effects."
+      },
+      {
+        "term": "Correctness oracle",
+        "definition": "An independent expected result used before accepting performance improvements."
+      },
+      {
+        "term": "Tail latency",
+        "definition": "A high percentile of request durations rather than only an average."
+      }
+    ]
+  },
+  "zh": {
+    "title": "算法性能测量：输入、计时与比较条件",
+    "dek": "先保证答案相同，再比较工作次数并界定计时范围。",
+    "scenario": "商店选择查找方案，需要同时考虑准备成本与重复查询量。",
+    "sections": [
+      {
+        "heading": "计时之前，先确定要做的选择",
+        "paragraphs": [
+          "商店要在线性查找和二分查找之间选择，不能只看一次运行的快慢。应说明数据规模、键的分布、查询次数、命中与未命中比例，以及是否把排序计入成本。直接拿到有序数据的算法，与从任意CSV开始的算法，承担的准备工作不同。输出正确，是比较速度的前提，不能用更快的错误答案获胜。",
+          "固定数据为[1,3,5,7,9,11,13,15]，查询依次为[1,15,8,9]。每检查一个数组元素记一次探查，不把同一次探查中的相等判断、大小判断拆开计数。线性查找从头扫描，遇到相等才停止，不利用有序性提前结束。二分查找采用半开区间[lo,hi)，中点为floor((lo+hi)/2)。"
+        ]
+      },
+      {
+        "heading": "先复算工作次数，再讨论实际耗时",
+        "paragraphs": [
+          "线性查找四次分别探查1、8、8、5个元素，合计22。二分查找分别为4、3、3、1，合计11：查1访问下标4、2、1、0；查15访问4、6、7；查8访问4、2、3后确认不存在；查9只访问4。两种方法返回相同位置或未找到。这些是确定的操作次数，不是计时结果。",
+          "改变中点约定，让有序线性查找提前停止，或者换一组查询，具体数字都可能变化。复杂度分析说明模型中的增长方式，不能用一个很小的样例推出普遍速度倍数。二分查找即使探查更少，也可能因分支、函数开销和内存布局，在某台机器的小数组上实际更慢。"
+        ]
+      },
+      {
+        "heading": "测量边界必须包含结论声称的工作",
+        "paragraphs": [
+          "教学成本模型假设排序一次花40个工作单位。重复四组相同查询时，二分方案为40+4×11=84，线性方案为4×22=88；只查一组则线性更少，为22对51。由40+11r<22r可知，整数r至少为4才有优势。这里的工作单位是明确假设，不能包装成真实机器的性能测量。",
+          "若每组查询前数据都会变化，排序成本可能需要重付，结论就会改变。排序还可能破坏原有业务顺序，应保留记录标识或建立独立索引。计时前要界定解析、分配、网络、准备、预热和结果校验是否包含在内。缓存命中的快速查询可以测量，但图表标题必须说明这是缓存命中的条件。"
+        ]
+      },
+      {
+        "heading": "重复测量，并保留环境和波动",
+        "paragraphs": [
+          "实际耗时测量应使用单调高精度时钟，通过足够次数的重复减少计时噪声，并保存多次独立运行。结果需同时记录解释器、依赖版本、硬件、操作系统、输入和参数。预热有助于区分启动影响；若用户关心第一次调用，冷启动本身就是要保留的指标，不能因为它让图表不好看就删掉。",
+          "Python timeit提供小片段的重复计时，pyperf进一步组织进程级运行、预热和环境元数据。但工具不能修正错误的任务边界，也不能让错误输出变得可比。应解释离散程度与异常值的背景。单机小片段的最佳耗时，不等于并发顾客请求下整个服务的尾部延迟。"
+        ]
+      },
+      {
+        "heading": "AI优化算法，仍然依赖可信的评估器",
+        "paragraphs": [
+          "自动生成的候选程序可能记住固定数据、跳过验证，或把工作移到计时区间之外。需要独立的正确性参照、另行保留的测试输入，以及明确的时间与资源预算。先比较输出含义，再接受速度改进。某个计算内核快了，如果流程瓶颈在别处，整体体验也可能几乎不变。",
+          "Google Cloud在2026年7月10日发布的AlphaEvolve介绍，描述了AI代码优化与算法发现服务，这说明评估器本身已是系统设计的重要部分。厂商发布并不验证本课算法，也不证明通用优势。本课复算精确探查次数与公开的成本假设；实际本机耗时应放在另附日期和环境的运行记录里。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "算法性能测量：输入、计时与比较条件",
+      "nodes": [
+        {
+          "label": "固定工作负载",
+          "detail": "键[1,3,5,7,9,11,13,15]；查询[1,15,8,9]"
+        },
+        {
+          "label": "线性探查",
+          "detail": "1+8+8+5=22"
+        },
+        {
+          "label": "二分探查",
+          "detail": "4+3+3+1=11"
+        },
+        {
+          "label": "教学准备成本",
+          "detail": "40+11r<22r；整数r至少为4"
+        }
+      ],
+      "caption": "先保证答案相同，再比较工作次数并界定计时范围。",
+      "alt": "在8个有序键和查询1、15、8、9上，线性查找探查次数为1、8、8、5，二分为4、3、3、1，合计分别是22和11。若假设一次排序成本40，查询四组时总成本分别为88和84。图中将确定的工作次数与实际耗时测量分开。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定输入与答案",
+        "text": "两种查找都应返回[0,7,未找到,4]。"
+      },
+      {
+        "title": "计算探查次数",
+        "text": "给定实现下线性合计22次，半开区间二分合计11次。"
+      },
+      {
+        "title": "计入准备成本",
+        "text": "教学排序成本40；二分一组51，四组84，对应线性四组88。"
+      },
+      {
+        "title": "界定实际测量",
+        "text": "记录纳入计时的阶段、重复次数、冷启动或预热、环境与波动。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "探查次数减半，就证明速度加倍。",
+        "correction": "次数没有涵盖指令、分支、访存与准备成本，真实耗时需要另行控制条件测量。"
+      },
+      {
+        "claim": "排序总能放在计时区间之外。",
+        "correction": "只有工作确实收到已准备数据，或另行核算准备成本时，才能这样限定结论。"
+      }
+    ],
+    "industry": {
+      "title": "准备工作会改变选择",
+      "body": "商店的重复查询可以分摊索引准备成本；数据经常变化或查询分布不同，也可能让结论反转。"
+    },
+    "ai": {
+      "title": "评估器是AI优化的一部分",
+      "body": "候选程序可能跳过工作或记住样例；应使用另留的正确性输入、固定工作负载与资源预算，再接受优化结论。"
+    },
+    "takeaways": [
+      "计时之前，先确定要做的选择",
+      "测量边界必须包含结论声称的工作",
+      "AI优化算法，仍然依赖可信的评估器"
+    ],
+    "glossary": [
+      {
+        "term": "探查",
+        "definition": "按本课规则检查一个数组元素。"
+      },
+      {
+        "term": "测量边界",
+        "definition": "报告中的时间或成本所包含的处理阶段。"
+      },
+      {
+        "term": "预热",
+        "definition": "正式采样之前进行的工作，用于区分部分启动影响。"
+      },
+      {
+        "term": "正确性参照",
+        "definition": "在接受性能改进前，用于独立核对输出的预期结果。"
+      },
+      {
+        "term": "尾部延迟",
+        "definition": "请求耗时的高百分位，而不只是平均值。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Python timeit reference",
+      "url": "https://docs.python.org/3/library/timeit.html",
+      "supports": "Timing boundaries, setup and repetitions.",
+      "supports_zh": "核对计时边界、准备与重复运行。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "pyperf Runner CLI",
+      "url": "https://pyperf.readthedocs.io/en/stable/runner.html",
+      "supports": "Process-level samples, warmups and metadata.",
+      "supports_zh": "核对进程样本、预热与元数据。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Google Cloud — AlphaEvolve availability",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone",
+      "supports": "2026-07-10 provider announcement of optimization service; no general performance claim adopted.",
+      "supports_zh": "2026年7月10日厂商介绍优化服务，不采用通用性能结论。",
+      "checked": "2026-12-10",
+      "published": "2026-07-10",
+      "observed_at": "2026-12-10",
+      "publication_date_status": "dated provider announcement"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

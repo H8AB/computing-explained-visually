@@ -1,0 +1,11 @@
+129 continuous steps: [(1, ['A1', 'B1 done']), (2, ['A2', 'C1']), (3, ['A3 done', 'C2 done'])] finish: {'B': 1, 'A': 3, 'C': 3} makespan: 3
+129 static steps: [(1, ['A1', 'B1 done']), (2, ['A2']), (3, ['A3 done']), (4, ['C1']), (5, ['C2 done'])] finish: {'B': 1, 'A': 3, 'C': 5} makespan: 5
+130 TCP B before A: []
+130 TCP after A: ['A', 'B']
+130 QUIC B on separate stream: ['B']
+130 QUIC later offset on same stream: []
+131 attempts, next planned start, extra retries spent: ([(0, 100), (140, 240)], 320, 1)
+131 zero retry budget: ([(0, 100)], None, 0)
+132 cancelled text/state/late chunk accepted: AB cancelled False
+132 bounded buffer states: [['A'], ['A', 'B'], ['A', 'B'], ['B'], ['B', 'C']]
+Scope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement

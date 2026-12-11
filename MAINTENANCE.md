@@ -45,3 +45,11 @@ Season 07 (0.7.0) source checks: 2026-12-07. Dated current evidence is retained 
 Season 08 (0.8.0) source checks: 2026-12-07. Dated current evidence is retained in `radar/2026-12-07-season8.json` with next review 2027-01-07. New durable explanations are due for foundation review by 2027-06-07, or earlier after a known error. Release review scope is recorded under `reviews/season-08-2026-12-07/`.
 
 Season 09 (0.9.0) source checks: 2026-12-08. Dated current evidence is retained in `radar/2026-12-08-season9.json` with next review 2027-01-08. New durable explanations are due for foundation review by 2027-06-08, or earlier after a known error. Release review scope is recorded under `reviews/season-09-2026-12-08/`.
+
+Season 10 (published with 0.13.0) source checks: 2026-12-10. Dated evidence: `radar/2026-12-10-season10.json`; current-context review due 2027-01-10; durable explanations due for review 2027-06-11, or sooner after a known error. Review scope: `reviews/season-10-2026-12-11/`.
+
+Season 11 (published with 0.13.0) source checks: 2026-12-10. Dated evidence: `radar/2026-12-10-season11.json`; current-context review due 2027-01-10; durable explanations due for review 2027-06-11, or sooner after a known error. Review scope: `reviews/season-11-2026-12-11/`.
+
+Season 12 (published with 0.13.0) source checks: 2026-12-11. Dated evidence: `radar/2026-12-11-season12.json`; current-context review due 2027-01-11; durable explanations due for review 2027-06-11, or sooner after a known error. Review scope: `reviews/season-12-2026-12-11/`.
+
+Season 13 (published with 0.13.0) source checks: 2026-12-11. Dated evidence: `radar/2026-12-11-season13.json`; current-context review due 2027-01-11; durable explanations due for review 2027-06-11, or sooner after a known error. Review scope: `reviews/season-13-2026-12-11/`.

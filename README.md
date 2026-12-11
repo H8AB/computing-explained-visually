@@ -4,13 +4,13 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 09: Network, data and AI system mechanisms](https://h8ab.github.io/computing-explained-visually/en/seasons/09/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 13: Computing limits, interaction and industry evidence](https://h8ab.github.io/computing-explained-visually/en/seasons/13/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**9 seasons: 108 image-led lessons, 216 GPT teaching posters, in selectable English and Chinese.**
+**13 seasons: 156 image-led lessons, 312 GPT teaching posters, in selectable English and Chinese.**
 
 **v0.4.1 reviewed the titles and language of all 48 then-published lessons.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
@@ -182,9 +182,85 @@ These twelve articles expand existing original-plan units, retaining the canonic
 
 These twelve articles expand existing network, database, AI, security, interaction and technology-decision units. Complete offline examples reproduce cache/replica states, SQL results, numerical AI mechanisms and synthetic task costs. An optional bilingual interactive demonstration follows preview, confirmation, cancellation and versioned undo. No model API or production benchmark is implied.
 
+## The tenth season · topic deep dives
+
+[Read Season 10](https://h8ab.github.io/computing-explained-visually/en/seasons/10/) — Programming, algorithms and software verification
+
+109. **T02-L1** — Variables, references and mutation
+110. **T02-L3** — File automation: validation, atomic replacement and recovery
+111. **T02-L4** — Pure functions, shared state and side effects
+112. **T02-L5** — AI code review: requirements, dependencies and evidence
+113. **T03-L1** — Heaps and priority queues
+114. **T03-L2** — Breadth-first search and Dijkstra shortest paths
+115. **T03-L3** — Measuring algorithms: inputs, timing and fair comparisons
+116. **T03-L4** — Greedy algorithms: choice rules and counterexamples
+117. **T08-L1** — Git commits, merges and conflicts
+118. **T08-L2** — Software testing: boundaries, properties and test oracles
+119. **T08-L3** — Software releases: artifacts, configuration and rollback
+120. **T08-L5** — Coding agents: execution traces and change review
+
+These twelve illustrated articles expand the original units with complete traces, assumptions, counterexamples and dated primary evidence. Supplementary explanations and complete offline examples can be opened as needed; there are no exercises.
+
+## The eleventh season · topic deep dives
+
+[Read Season 11](https://h8ab.github.io/computing-explained-visually/en/seasons/11/) — Hardware, operating systems and network operation
+
+121. **T04-L1** — Binary addition, carry and overflow
+122. **T04-L2** — CPU pipelines and instruction dependencies
+123. **T04-L3** — CPU instruction traces and performance counts
+124. **T04-L5** — HBM, packaging and interconnects for AI chips
+125. **T05-L1** — System calls, file descriptors and process resources
+126. **T05-L2** — Race conditions, mutexes and deadlocks
+127. **T05-L3** — Bounded queues, producers, consumers and backpressure
+128. **T05-L4** — File durability and crash recovery
+129. **T05-L5** — GPU scheduling and continuous batching
+130. **T06-L1** — TCP, QUIC and reliable transport
+131. **T06-L3** — Network retries: backoff, deadlines and retry budgets
+132. **T06-L5** — Streaming AI responses, cancellation and backpressure
+
+These twelve illustrated articles expand the original units with complete traces, assumptions, counterexamples and dated primary evidence. Supplementary explanations and complete offline examples can be opened as needed; there are no exercises.
+
+## The twelfth season · topic deep dives
+
+[Read Season 12](https://h8ab.github.io/computing-explained-visually/en/seasons/12/) — Databases, AI evaluation and security mechanisms
+
+133. **T07-L1** — Database constraints, nulls and data integrity
+134. **T07-L3** — SQLite transactions, isolation and rollback
+135. **T07-L5** — RAG permissions, versions and deletion propagation
+136. **T09-L1** — Classifier base rates, precision and calibration
+137. **T09-L2** — Diffusion models: noise, denoising and image generation
+138. **T09-L3** — Retrieval evaluation: recall, ranking and answer evidence
+139. **T09-L4** — AI tool calls, execution state and permissions
+140. **T09-L5** — AI agent evaluation: task success, contamination and reproducibility
+141. **T10-L1** — Hashes, encryption and digital signatures
+142. **T10-L2** — TLS certificates, trust chains and key lifecycles
+143. **T10-L3** — Backups, recovery points and recovery time
+144. **T10-L4** — Prompt injection, data exfiltration and trust boundaries
+
+These twelve illustrated articles expand the original units with complete traces, assumptions, counterexamples and dated primary evidence. Supplementary explanations and complete offline examples can be opened as needed; there are no exercises.
+
+## The thirteenth season · topic deep dives
+
+[Read Season 13](https://h8ab.github.io/computing-explained-visually/en/seasons/13/) — Computing limits, interaction and industry evidence
+
+145. **T01-L4** — NP, reductions and computational complexity
+146. **T01-L5** — Quantum error correction, logical qubits and evidence
+147. **T03-L5** — Vector search recall, latency and filtering
+148. **T11-L1** — Image sampling, color and transparency
+149. **T11-L2** — 3D graphics: projection, rasterization and depth
+150. **T11-L4** — Confirmation, undo and overreliance in AI interfaces
+151. **T11-L5** — Realtime voice AI: turns, interruptions and latency
+152. **T12-L1** — Open-source licenses, model openness and operating costs
+153. **T12-L2** — Data export, interoperability and platform migration
+154. **T12-L3** — Technology statistics: denominators, samples and uncertainty
+155. **T12-L5** — AI industry and energy data: scope and evidence
+156. **T10-L5** — Post-quantum cryptography migration: inventory and interoperability
+
+These twelve illustrated articles expand the original units with complete traces, assumptions, counterexamples and dated primary evidence. Supplementary explanations and complete offline examples can be opened as needed; there are no exercises.
+
 ## Run and maintain
 
-Python 3.9+ and the standard library build the course and run the Python demonstrations. No install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
+Python 3.9+ and the standard library build the course and run the Python demonstrations. The optional versioned-delivery example also requires Git 2.28+; database-policy-models needs SQLite 3.37+ for STRICT tables (the SQLite version linked into Python matters). No Python package install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
 
 ```sh
 python3 scripts/check_content.py
@@ -207,7 +283,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 216 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 312 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
@@ -215,10 +291,10 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.9.0 (9 seasons, 2026-12-08) was produced with AI assistance and checked for bilingual structure,
+Version 0.13.0 (13 seasons, 2026-12-11) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
-are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Season 09 research and source checks span 2026-12-07–08, with actual dates retained per record. Earlier observations remain archived. A verification date is not a claim
+are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Season 09 research and source checks span 2026-12-07–08, with actual dates retained per record. Seasons 10–13 retain source observations from 2026-12-10–2026-12-11 in their individual records. Earlier observations remain archived. A verification date is not a claim
 that the underlying source was published that day.
 
 The long-term map has 12 directions and six depths: notice, name, explain, follow

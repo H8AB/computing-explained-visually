@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished1024x1536 portrait illustrated teaching poster. Cream paper, navy typography, teal/orange accents, crisp clear arrows, elegant editorial teaching design. Four legible mechanism panels with complete margins. Render only requested content, no invented diagrams/code/examples/numeric claims. Keep all numbers, arrow directions, identities and assumptions exact. No exercises or logos. For English edition use ENGLISH ONLY, no Chinese. For Chinese edition use Chinese explanation with required English technical identifiers, no translated English duplicates. 标题：图像采样、颜色与透明度
+副标题：像素数量，不能单独定义光强或透明度。
+第1区“缩小前先过滤”：准确8格线性条带0、1、0、1、0、1、0、1，黑白交替。路径'取索引0、2、4、6'→四黑格0、0、0、0；另一路'先对每一对求平均'→四灰格0.5、0.5、0.5、0.5。'改变取样起点，也可能变成全白。'
+第2区“存储数值不等于线性光”：两条数值路径'线性0.5→编码sRGB约0.7354'；'编码sRGB0.5→解码线性约0.2140'。黑+白→线性平均0.5图。'中间计算不舍入，显示小数是近似值。'
+第3区“选定线性source-over”：红RGB(1,0,0)、alpha0.5，覆盖不透明蓝RGB(0,0,1)、alpha1→线性结果RGB(0.5,0,0.5)、alpha1。紫色结果示意块'sRGB显示约(0.7354,0,0.7354)'。'非预乘红：(1,0,0)、alpha0.5；预乘：(0.5,0,0)、alpha0.5。''alpha不是伽马编码的颜色。'
+第4区“AI图像也需要图形处理路径”：生成照片或抠图→缩放滤波→工作空间与透明度约定→导出配置。'CSS Color4，2026-12-07：候选推荐草案，不是最终推荐标准。''所选线性计算，不代表所有浏览器默认。''生成细节，不能证明原场景细节。'
+页脚：'原创数值例子，GPT色块仅示意，不是校准参考像素；未测评图像工具或显示设备。' 

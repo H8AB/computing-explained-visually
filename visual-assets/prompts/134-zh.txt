@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished portrait poster, exactly 1024x1536 pixels. Cream paper, navy typography, teal and orange accents, clear arrows, familiar illustrations integrated with explanatory text. Four coherent mechanism panels, complete margins, legible substantial content. Exact topic title, all specified numeric cases correct. ONLY render specified text and labels; no invented code, extra examples, fake benchmark outputs, package names or numbers. Natural English spacing and Chinese wording. No exercises or logos. 标题：SQLite事务、隔离与失败回退
+副标题：扣减库存与创建订单，需要同一个成功边界。
+第1区“初始状态”：库存货架'数量2'，订单清单'0笔订单'。两张目标卡'成功：库存1 + 订单1'、'失败：库存2 + 订单0'。
+第2区“提交或明确回退”：流程'BEGIN IMMEDIATE'→'扣减一行符合条件的库存'→'插入订单'→'COMMIT'，绿色终点'库存1，订单1'。红色异常分支只能从扣减之后、插入之前引出，通向'ROLLBACK'→'库存2，订单0'。'语句出错，不一定回退整个事务。'
+第3区“WAL读取快照”：两泳道顺序时间线，第1步读取方'BEGIN；SELECT→2'，第2步写入方'购买；COMMIT→1'，第3步读取方'同一事务SELECT→2'，第4步读取方'结束；新事务SELECT→1'。'第一次SELECT建立快照。同一时刻只允许一个写者。'不能让旧读取事务提前看见1。
+第4区“AI查询审查”：生成的UPDATE和INSERT→事务与错误路径核对。'核对修改行数、提交边界和实际回退。''记录真实sqlite3运行库版本。''当前SQLite版本3.55.0发布于2026-12-07，不代表本地已安装。'
+页脚：'本机独立连接按顺序运行WAL，无共享缓存。不是断电、并发压力或外部支付保证。' 

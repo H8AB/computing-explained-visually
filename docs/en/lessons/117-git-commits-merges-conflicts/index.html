@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A shopping-rule conflict shows what snapshots, branches and three-way merges can—and cannot—decide."><meta name="color-scheme" content="light"><title>Git commits, merges and conflicts · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/117-git-commits-merges-conflicts/index.html"><meta property="og:title" content="Git commits, merges and conflicts"><meta property="og:description" content="A shopping-rule conflict shows what snapshots, branches and three-way merges can—and cannot—decide."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/117.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="117"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/117-git-commits-merges-conflicts/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/117-git-commits-merges-conflicts/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 10 / 117 · Deep dive · T08-L1 · <a href="../../../posters/en/117.png?v=0.10.0" data-open-poster>Enlarge</a></p><h1>Git commits, merges and conflicts</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/12-a-bill-analyzer/index.html">12 · Processing bills with Python</a> · <a href="../../../en/lessons/16-shared-language-of-development/index.html">16 · Version control with Git</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/117.png?v=0.10.0" data-open-poster><img src="../../../posters/en/117.png?v=0.10.0" alt="Base A forks to main B and feature C. Both modify the threshold. Resolved M has B and C as parents and chooses 6000 cents, with boundary checks." width="1024" height="1536" fetchpriority="high"></a><figcaption>Fictional integer-cent example. Parent edges describe history, not execution; a clean merge does not establish business correctness.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/117.png?v=0.10.0" download="117-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-10 · Next review 2027-06-11</p><p>Two contributors change the same free-shipping rule. Which version will customers receive?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/16-shared-language-of-development/index.html">Version control with Git</a> · <a href="../../../en/lessons/12-a-bill-analyzer/index.html">Processing bills with Python</a></p><section class="reading-section" id="section-0"><h2>A commit records a snapshot</h2><p>A shopping calculator lives in a directory, but Git history is a graph of committed snapshots. A commit names a tree of tracked files, its parent commit or parents, and metadata. Repeated unchanged content can be shared internally; snapshot semantics do not mean copying every byte into a new physical folder. Untracked files and unstaged edits are outside that committed snapshot.</p><p>The working tree is the editable checkout. The index, also called the staging area, selects the next snapshot. A branch is a movable reference to a commit, and HEAD normally identifies the checked-out branch. Saving a file does not create a commit; committing does not automatically send it to a remote or deploy the shopping service.</p></section><section class="reading-section" id="section-1"><h2>Follow two diverging edits</h2><p>Use integer cents throughout this fictional example. Base commit A sets free_shipping=5000 and shipping_fee=500. Main commit B changes the threshold to 6000. Feature commit C, also based on A, changes the same threshold to 4000 and updates a guide. B and C have the same parent A; neither tip is an ancestor of the other.</p><p>When main merges feature, a three-way merge compares A, B and C. The conflicting threshold has two different changes relative to A, so Git cannot choose the business rule. This is different from a fast-forward: if one tip were already an ancestor of the other, moving a branch reference could integrate the history without creating a new merge commit.</p></section><section class="reading-section" id="section-2"><h2>Resolve meaning as well as markers</h2><p>The accepted requirement is free shipping from 6000 cents, inclusive. Resolve the file to 6000, remove all conflict markers, and correct the feature guide to say the same thing. Stage the resolved files, inspect the staged diff, and commit merge M with parents B and C. Parent arrows in the diagram point from each child toward the commits it builds on.</p><p>Check concrete boundaries: subtotal 5999 pays 500 shipping, for total 6499; subtotal 6000 pays zero shipping, for total 6000. A merge that leaves the guide promising free shipping from 4000 can be syntactically clean and still wrong. Git reasons about history and content; the application requirement and independent checks decide the intended behavior.</p></section><section class="reading-section" id="section-3"><h2>Reproducible review needs the exact revision</h2><p>A pull-request discussion can refer to an old branch tip after further pushes. Record the exact commit tested, dependency lock and configuration, then inspect the final diff again after conflict resolution. Re-running only a previously passing test on the old tip says nothing about the new merged snapshot. A changed test can also conceal a changed requirement.</p><p>Git can show who recorded a commit, but an author name alone is not verified identity. A content identifier helps detect changed objects under its algorithmic assumptions; it is neither a security review nor proof of sensible code. Keep secrets out of history and use repository permissions, trusted verification and appropriate review for sensitive changes.</p></section><section class="reading-section" id="section-4"><h2>AI parallelism increases integration work</h2><p>The Claude Code worktree documentation observed on December 10, 2026 describes separate working directories sharing repository history. This makes concurrent agent edits easier to isolate, but it does not decide which shopping rule is correct. Worktrees can still share history, external services and other resources; file separation is a narrower guarantee than a complete security sandbox.</p><p>Teams can let different people or agents prepare bounded changes, then integrate by exact revisions, explicit requirements and shared acceptance checks. More parallel branches can shorten writing time while increasing conflict and review effort. Choose small coherent changes so that the reviewer can explain the resulting behavior instead of merely accepting a clean merge indicator.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Base</h3><p>A: threshold 5000, shipping 500.</p></div><div class="worked-step"><h3>Diverge</h3><p>B changes 5000→6000; C changes 5000→4000.</p></div><div class="worked-step"><h3>Resolve</h3><p>Choose 6000, align guide, stage and commit M with two parents.</p></div><div class="worked-step"><h3>Verify</h3><p>5999+500=6499;6000+0=6000 at exact merged revision.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>No conflict means correct.</h3><p>Text can merge cleanly while behavior or documentation disagrees.</p></div><div class="distinction"><h3>A branch is an independent copy of everything.</h3><p>It is a movable commit reference; worktree and external-resource isolation are separate.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Review the version that will ship</h2><p>Shopping teams need a trace from approved requirement to tested commit and deployed artifact; branch names alone are movable.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Worktrees separate file edits</h2><p>The current Claude Code documentation is an observed provider workflow, not evidence that parallel agents remove integration or security work.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>A commit records a selected snapshot and parent history.</li><li>Three-way merging compares a common base and both tips.</li><li>Review requirements and boundary behavior after resolving conflicts.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Index</dt><dd>The staged content selected for the next commit.</dd></div><div><dt>Merge base</dt><dd>A common ancestor used when comparing divergent histories.</dd></div><div><dt>Fast-forward</dt><dd>Updating a reference when its old tip is already an ancestor of the new one.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F">Git · What is Git?</a><p>Snapshot model, working tree and staging area.</p><span>Source checked 2026-12-10</span></li><li><a href="https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging">Git · Basic Branching and Merging</a><p>Divergence, common-base merges and conflict resolution.</p><span>Source checked 2026-12-10</span></li><li><a href="https://code.claude.com/docs/en/worktrees">Claude Code · Worktrees</a><p>Observed current documentation: separate working directories share repository history; not universal sandboxing.</p><span>Source checked 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Actual isolated local Git merge, boundary regression and explicit synthetic release gates; requires Git 2.28+ and does not run an AI agent or deploy a service.</p><pre><code>117 actual Git: {&quot;clean_merge_left_stale_guide&quot;: true, &quot;conflicts&quot;: [&quot;config.json&quot;], &quot;diverged&quot;: true, &quot;guide_consistent&quot;: true, &quot;threshold&quot;: 6000, &quot;two_expected_parents&quot;: true}
+118 independent expected: [6499, 6000, 6001]
+118 corrected: [6499, 6000, 6001]
+118 strict-greater mutant: [6499, 6500, 6001]
+119 candidate identity and compatibility: True
+119 canary: 8/100 = 8%; gate &lt;= 2%; False
+119 rollback selected tuple: A, C1, schema 1
+119 mismatched configuration rejected: True
+119 incompatible schema rejected: True
+120 R0 boundary: 6500 expected 6000
+120 R1 boundaries: [6499, 6000, 6001]
+120 trace scope: deterministic fixture; no model or deployment run
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Actual local Git integration plus explicit synthetic release/agent fixtures.&quot;&quot;&quot;
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+def total(subtotal, threshold=6000, inclusive=True):
+    if type(subtotal) is not int or subtotal &lt; 0:
+        raise ValueError(&#x27;Nonnegative integer cents; booleans excluded&#x27;)
+    if subtotal == 0:
+        return 0
+    free = subtotal &gt;= threshold if inclusive else subtotal &gt; threshold
+    return subtotal if free else subtotal + 500
+
+
+def git_merge_trace():
+    &quot;&quot;&quot;No remote, user&#x27;s repository or user Git configuration is accessed.&quot;&quot;&quot;
+    with tempfile.TemporaryDirectory(prefix=&#x27;course-git-&#x27;) as directory:
+        root=Path(directory)
+        env=dict(os.environ)
+        env.update(GIT_CONFIG_NOSYSTEM=&#x27;1&#x27;,GIT_CONFIG_GLOBAL=os.devnull,
+                   GIT_AUTHOR_NAME=&#x27;Course fixture&#x27;,GIT_AUTHOR_EMAIL=&#x27;fixture@example.invalid&#x27;,
+                   GIT_COMMITTER_NAME=&#x27;Course fixture&#x27;,GIT_COMMITTER_EMAIL=&#x27;fixture@example.invalid&#x27;,
+                   GIT_AUTHOR_DATE=&#x27;2026-12-10T00:00:00+00:00&#x27;,
+                   GIT_COMMITTER_DATE=&#x27;2026-12-10T00:00:00+00:00&#x27;,
+                   GIT_TERMINAL_PROMPT=&#x27;0&#x27;)
+        def git(*args,check=True):
+            return subprocess.run([&#x27;git&#x27;,&#x27;-c&#x27;,&#x27;core.hooksPath=&#x27;+os.devnull,
+                                   &#x27;-c&#x27;,&#x27;commit.gpgsign=false&#x27;,*args],cwd=root,
+                                  env=env,capture_output=True,text=True,check=check)
+        def commit(message):
+            git(&#x27;add&#x27;,&#x27;config.json&#x27;,&#x27;guide.txt&#x27;);git(&#x27;commit&#x27;,&#x27;-m&#x27;,message)
+            return git(&#x27;rev-parse&#x27;,&#x27;HEAD&#x27;).stdout.strip()
+        def config(threshold):
+            (root/&#x27;config.json&#x27;).write_text(json.dumps({&#x27;free_shipping&#x27;:threshold,&#x27;shipping_fee&#x27;:500},indent=2)+&#x27;\n&#x27;)
+        git(&#x27;init&#x27;,&#x27;--initial-branch=main&#x27;)
+        config(5000);(root/&#x27;guide.txt&#x27;).write_text(&#x27;Free shipping from 5000 cents.\n&#x27;)
+        a=commit(&#x27;A: selected base&#x27;)
+        git(&#x27;branch&#x27;,&#x27;feature&#x27;)
+        config(6000);b=commit(&#x27;B: main threshold&#x27;)
+        git(&#x27;checkout&#x27;,&#x27;feature&#x27;);config(4000)
+        (root/&#x27;guide.txt&#x27;).write_text(&#x27;Free shipping from 4000 cents.\n&#x27;)
+        c=commit(&#x27;C: feature threshold and guide&#x27;)
+        git(&#x27;checkout&#x27;,&#x27;main&#x27;)
+        merging=git(&#x27;merge&#x27;,&#x27;--no-ff&#x27;,&#x27;--no-commit&#x27;,&#x27;feature&#x27;,check=False)
+        assert merging.returncode==1
+        conflicts=git(&#x27;diff&#x27;,&#x27;--name-only&#x27;,&#x27;--diff-filter=U&#x27;).stdout.splitlines()
+        assert conflicts==[&#x27;config.json&#x27;]
+        stale_guide=&#x27;4000&#x27; in (root/&#x27;guide.txt&#x27;).read_text()
+        config(6000);(root/&#x27;guide.txt&#x27;).write_text(&#x27;Free shipping from 6000 cents.\n&#x27;)
+        commit(&#x27;M: resolve accepted rule and guide&#x27;)
+        parents=git(&#x27;show&#x27;,&#x27;-s&#x27;,&#x27;--format=%P&#x27;,&#x27;HEAD&#x27;).stdout.strip().split()
+        merged=json.loads((root/&#x27;config.json&#x27;).read_text())
+        return {&#x27;diverged&#x27;:b!=c and a not in [b,c],
+                &#x27;conflicts&#x27;:conflicts,&#x27;clean_merge_left_stale_guide&#x27;:stale_guide,
+                &#x27;two_expected_parents&#x27;:parents==[b,c],
+                &#x27;threshold&#x27;:merged[&#x27;free_shipping&#x27;],
+                &#x27;guide_consistent&#x27;:str(merged[&#x27;free_shipping&#x27;]) in (root/&#x27;guide.txt&#x27;).read_text()}
+
+
+def canary_gate(failures, requests, allowed_failures=2, selected_requests=100):
+    if not 0 &lt;= failures &lt;= requests or requests != selected_requests:
+        raise ValueError(&#x27;Use the predefined 100-request observation window&#x27;)
+    return failures &lt;= allowed_failures
+
+
+def compatible_release(digest, expected, config_version, expected_config,
+                       schema, supported_schemas):
+    return (digest==expected and config_version==expected_config
+            and schema in supported_schemas)
+
+
+def main():
+    trace=git_merge_trace()
+    print(&#x27;117 actual Git:&#x27;,json.dumps(trace,sort_keys=True))
+    inputs=[5999,6000,6001]
+    expected=[6499,6000,6001]
+    print(&#x27;118 independent expected:&#x27;,expected)
+    print(&#x27;118 corrected:&#x27;,[total(x) for x in inputs])
+    print(&#x27;118 strict-greater mutant:&#x27;,[total(x,inclusive=False) for x in inputs])
+    artifact_a=hashlib.sha256(b&#x27;synthetic artifact A&#x27;).hexdigest()
+    artifact_b=hashlib.sha256(b&#x27;synthetic artifact B&#x27;).hexdigest()
+    assert artifact_a!=artifact_b
+    print(&#x27;119 candidate identity and compatibility:&#x27;,compatible_release(artifact_b,artifact_b,&#x27;C2&#x27;,&#x27;C2&#x27;,1,{1}))
+    print(&#x27;119 canary:&#x27;, &#x27;8/100 = 8%; gate &lt;= 2%;&#x27;,canary_gate(8,100))
+    print(&#x27;119 rollback selected tuple: A, C1, schema 1&#x27;)
+    print(&#x27;119 mismatched configuration rejected:&#x27;,not compatible_release(artifact_a,artifact_a,&#x27;C2&#x27;,&#x27;C1&#x27;,1,{1}))
+    print(&#x27;119 incompatible schema rejected:&#x27;,not compatible_release(artifact_a,artifact_a,&#x27;C1&#x27;,&#x27;C1&#x27;,2,{1}))
+    print(&#x27;120 R0 boundary:&#x27;,total(6000,inclusive=False),&#x27;expected&#x27;,6000)
+    print(&#x27;120 R1 boundaries:&#x27;,[total(x) for x in inputs])
+    print(&#x27;120 trace scope: deterministic fixture; no model or deployment run&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/versioned-delivery">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-10 · Git integration and AI worktrees</p><h3>Separate edits still require a coherent merge</h3><p>The current Claude Code worktree guide describes separate working directories sharing repository history.</p><p><b>Course interpretation：</b>Review the merged requirement,exact revision and boundary behavior,even when parallel file edits were isolated.</p><p class="metadata">Observed December10,2026;first publication unknown. Provider workflow,not evidence that worktrees remove semantic conflicts or provide full sandboxing.</p><a href="https://code.claude.com/docs/en/worktrees">Claude Code · Worktrees</a><p class="metadata"><a href="../../../en/lessons/117-git-commits-merges-conflicts/index.html">117</a> · Source checked 2026-12-10 · Next review 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/116-greedy-algorithms-counterexamples/index.html"><span>Previous lesson</span><strong>Greedy algorithms: choice rules and counterexamples</strong></a><a href="../../../en/lessons/118-software-tests-properties-oracles/index.html"><span>Next lesson</span><strong>Software testing: boundaries, properties and test oracles</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/117.png?v=0.10.0" alt="Base A forks to main B and feature C. Both modify the threshold. Resolved M has B and C as parents and chooses 6000 cents, with boundary checks."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

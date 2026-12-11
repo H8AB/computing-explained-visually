@@ -1,0 +1,12 @@
+117 actual Git: {"clean_merge_left_stale_guide": true, "conflicts": ["config.json"], "diverged": true, "guide_consistent": true, "threshold": 6000, "two_expected_parents": true}
+118 independent expected: [6499, 6000, 6001]
+118 corrected: [6499, 6000, 6001]
+118 strict-greater mutant: [6499, 6500, 6001]
+119 candidate identity and compatibility: True
+119 canary: 8/100 = 8%; gate <= 2%; False
+119 rollback selected tuple: A, C1, schema 1
+119 mismatched configuration rejected: True
+119 incompatible schema rejected: True
+120 R0 boundary: 6500 expected 6000
+120 R1 boundaries: [6499, 6000, 6001]
+120 trace scope: deterministic fixture; no model or deployment run

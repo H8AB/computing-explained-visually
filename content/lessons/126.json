@@ -1,0 +1,311 @@
+{
+  "id": "126",
+  "unit_id": "T05-L2",
+  "slug": "race-conditions-deadlocks",
+  "track": "T05",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L2",
+    "T02-L2"
+  ],
+  "prerequisites": [
+    "11",
+    "42"
+  ],
+  "original_title_zh": "操作系统怎样安排和保护资源",
+  "original_title_en": "Scheduling and protecting resources",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-126"
+  ],
+  "verified_at": "2026-12-10",
+  "minutes": 20,
+  "en": {
+    "title": "Race conditions, mutexes and deadlocks",
+    "dek": "Follow a lost update, a correct critical section and a circular wait.",
+    "scenario": "Parallel photo or AI workers share a counter and two protected resources.",
+    "sections": [
+      {
+        "heading": "A shared update is often several operations",
+        "paragraphs": [
+          "Two photo workers each increment a shared completed-job counter. The expression counter=counter+1 may involve reading a value, computing a new one and writing it back. Unless the implementation provides an appropriate atomic operation or synchronization, another worker can run between those steps. A race condition occurs when correctness depends on an uncontrolled ordering of concurrent actions.",
+          "Our deterministic teaching schedule starts at 0. T1 reads 0, T2 reads 0, T1 writes 1, then T2 writes 1. Two jobs finished, but the stored count is 1. Each individual write may be perfectly intact; the error is that the two complete read-modify-write operations did not form a safe combined history. This is a lost update, not a demonstration that a processor randomly corrupts integers."
+        ]
+      },
+      {
+        "heading": "Protect the whole critical section",
+        "paragraphs": [
+          "Use one mutex shared by all accesses that participate in this counter protocol. T1 acquires it, reads 0, writes 1 and releases it. T2 then acquires the same mutex, reads 1, writes 2 and releases it. The final value is 2. Acquiring a different lock in each worker would not protect shared state, and locking only the write would still allow both reads to observe the old value.",
+          "A critical section is the operation sequence whose shared-state assumptions must remain protected. Its boundary follows the invariant, rather than a convenient source-code line. Keep unrelated slow work outside when safe; perform the protected check and corresponding update together. Language memory models and lock APIs determine visibility guarantees. A lock drawn around a box does not, by itself, explain every possible compiler or hardware behavior."
+        ]
+      },
+      {
+        "heading": "Mutual exclusion can still lead to deadlock",
+        "paragraphs": [
+          "Suppose P holds lock A and requests B, while Q holds B and requests A. P cannot continue until Q releases B, and Q cannot continue until P releases A. The wait-for graph has arrows P→Q and Q→P, a cycle. In this fixed single-instance-lock scenario neither thread can progress without a change to the protocol. This failure is different from a counter becoming numerically wrong.",
+          "A lock protects exclusive access but does not guarantee progress. The classic deadlock conditions include exclusive resources, holding one while requesting another, no forced resource removal, and a circular wait. Conditions vary with the resource model; a wait cycle alone is not a universal detector for resources with multiple interchangeable instances. Describe exactly what nodes and edges mean before interpreting the graph."
+        ]
+      },
+      {
+        "heading": "An ordering rule removes this circular wait",
+        "paragraphs": [
+          "Require every participant to acquire A before B. A worker that holds B may not then request A under that rule. If P has acquired A, Q must wait before taking A, so it cannot simultaneously hold B while P waits for B. This prevents the illustrated cycle, provided every path, including cleanup and callbacks, obeys the same global order.",
+          "Other designs avoid holding multiple locks, transfer data through a queue, or attempt acquisition with release and retry. Those alternatives have different latency, fairness and failure properties. A timeout can let a caller stop waiting, but it must also unwind any partial operation safely; abandoning a lock or retrying after an irreversible side effect can introduce a different bug. Progress is a separate design obligation from mutual exclusion."
+        ]
+      },
+      {
+        "heading": "Parallel AI work does not remove shared-state rules",
+        "paragraphs": [
+          "Multiple AI workers editing one manifest, updating an order or sharing a cache can reproduce the same lost-update structure. A model’s confident explanation is not synchronization. Use isolated work products where possible, declare a single owner for shared updates, and validate the resulting version before publication. Tool permissions and business authorization remain separate from thread locks.",
+          "The December 7, 2026 Anthropic deployment playbook emphasizes explicit design and evidence before production sign-off. Our application of that idea is to include shared-resource ownership and failure recovery in the execution contract. The companion program fixes the interleaving with a barrier in two real threads, compares it with a locked update, and models the wait graph. Its deterministic results do not estimate production race frequency, evaluate an AI model or certify a runtime."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Race conditions, mutexes and deadlocks",
+      "nodes": [
+        {
+          "label": "Lost update",
+          "detail": "T1 read 0; T2 read 0; T1 write 1; T2 write 1 →1"
+        },
+        {
+          "label": "One mutex",
+          "detail": "T1 lock/read 0/write 1/unlock; T2 lock/read 1/write 2/unlock →2"
+        },
+        {
+          "label": "Deadlock",
+          "detail": "P holds A wants B; Q holds B wants A; P→Q→P"
+        },
+        {
+          "label": "Global order",
+          "detail": "Every task acquires A before B."
+        }
+      ],
+      "caption": "Follow a lost update, a correct critical section and a circular wait.",
+      "alt": "T1 and T2 both read 0 and write 1, losing an update. Protecting each complete read-modify-write with the same mutex yields 2. A separate wait graph has P holding A and waiting for B, while Q holds B and waits for A; ordering all acquisitions A-before-B removes this illustrated cycle."
+    },
+    "walkthrough": [
+      {
+        "title": "Expose the interleaving",
+        "text": "Two reads of 0 followed by two writes of 1 lose one completed update."
+      },
+      {
+        "title": "Protect the operation",
+        "text": "The same mutex covers each complete read-modify-write, yielding 2."
+      },
+      {
+        "title": "Draw waits",
+        "text": "P waits for Q and Q waits for P while each holds a required lock."
+      },
+      {
+        "title": "Remove the circular order",
+        "text": "Require A-before-B on every path; timeout still needs safe cleanup."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Locking only the write prevents lost updates.",
+        "correction": "Both reads can still see 0; protect the whole read-modify-write."
+      },
+      {
+        "claim": "Using locks guarantees progress.",
+        "correction": "Conflicting acquisition orders can create a circular wait."
+      }
+    ],
+    "industry": {
+      "title": "Shared-state ownership remains a design choice",
+      "body": "Isolating worker outputs or assigning one update owner can reduce conflicting writes."
+    },
+    "ai": {
+      "title": "Parallel agents need a merge and update protocol",
+      "body": "Model reasoning cannot substitute for actual synchronization or version checks around shared manifests."
+    },
+    "takeaways": [
+      "A shared update is often several operations",
+      "Mutual exclusion can still lead to deadlock",
+      "Parallel AI work does not remove shared-state rules"
+    ],
+    "glossary": [
+      {
+        "term": "Race condition",
+        "definition": "Correctness depends on an uncontrolled ordering of concurrent actions."
+      },
+      {
+        "term": "Critical section",
+        "definition": "A shared-state operation sequence protected as one protocol step."
+      },
+      {
+        "term": "Mutex",
+        "definition": "A synchronization object allowing one holder at a time."
+      },
+      {
+        "term": "Wait-for graph",
+        "definition": "An arrow from a task to the task holding a needed resource."
+      }
+    ]
+  },
+  "zh": {
+    "title": "竞态条件、互斥锁与死锁",
+    "dek": "跟踪丢失更新、正确临界区与循环等待。",
+    "scenario": "并行相册或AI工作进程共享计数器与两项受保护资源。",
+    "sections": [
+      {
+        "heading": "一次共享更新，往往包含多个操作",
+        "paragraphs": [
+          "两个相册工作线程分别把“已完成任务数”加一。counter=counter+1可能包含读取旧值、计算新值、写回三个动作。若没有合适的原子操作或同步机制，另一个线程可以插入这些动作之间。当正确性依赖没有控制的并发顺序时，就会出现竞态条件；不是写了一行代码，就自动成为不可分割的一步。",
+          "固定教学调度从0开始：T1读0，T2也读0，T1写1，T2再写1。明明完成两项任务，最终记录却是1。每次整数写入都可以完整无损，错误仍然存在，因为两个完整的“读取—修改—写入”没有形成安全的合并历史。这称为丢失更新，不是声称处理器会随机损坏整数。"
+        ]
+      },
+      {
+        "heading": "锁要保护整个临界区",
+        "paragraphs": [
+          "所有参与计数协议的访问使用同一把互斥锁。T1先加锁，读0、写1、解锁；T2再加锁，读1、写2、解锁，最终得到2。如果两个线程各用自己的锁，就保护不了同一共享状态；若只锁写入，两个读取仍可能同时得到旧值，问题依然没有解决。",
+          "临界区是必须一起保护、才能保持共享状态约束的一段操作。它的边界应由不变量决定，不能只按代码行数图方便。可安全分离的慢工作应尽量放在外面，而受保护的检查与对应修改要连在一起。内存可见性的具体保证取决于语言和锁接口，不能靠图上一个锁图标替代全部说明。"
+        ]
+      },
+      {
+        "heading": "互斥正确，也可能发生死锁",
+        "paragraphs": [
+          "P已经持有锁A，继续请求B；Q已经持有B，继续请求A。P必须等Q释放B，Q又必须等P释放A。等待关系图出现P→Q、Q→P的环。在这个每把锁只有一个实例的固定情景中，不改变协议，两者都无法前进。这与计数值算错是不同种类的失败，需要分别分析。",
+          "锁提供独占访问，不等于保证任务一定完成。经典死锁条件包括资源互斥、持有资源时继续等待、不能强制取走资源，以及循环等待。资源模型不同，判断方式也会不同；有多个可替换实例时，图中有环未必就足以判定死锁。解释图之前，必须说明节点、箭头与资源实例分别表示什么。"
+        ]
+      },
+      {
+        "heading": "统一获取顺序，破坏循环等待",
+        "paragraphs": [
+          "规定所有参与者都先取A、再取B。遵守规则的线程不能拿着B再回头请求A。如果P已经取得A，Q就在取得A之前等待，因此不会同时持有B，让P等待B。只要所有路径，包括清理与回调，都遵守同一全局顺序，就能排除图中这类循环等待。",
+          "也可减少同时持锁、通过队列传递数据，或获取失败后释放并重试，但这些方案有不同的延迟、公平与失败代价。超时只能让调用者不再等待，还必须安全清理已经完成的一部分操作；遗留锁、或在不可逆副作用之后直接重试，又可能制造新问题。互斥和保证前进，是两个设计责任。"
+        ]
+      },
+      {
+        "heading": "并行AI工作仍需明确共享状态规则",
+        "paragraphs": [
+          "多个AI工作进程修改同一清单、更新订单或共享缓存时，也会出现相同的丢失更新结构。模型写出自信的解释，不会产生同步。应尽可能隔离各自的工作产物，为共享修改指定明确归属，并在发布前核对最终版本。工具权限和业务授权，也不是线程互斥锁所能代替的。",
+          "Anthropic在2026年12月7日的部署实践中强调明确设计，以及上线前的证据。本课将这一思路用于执行约定中的共享资源归属和失败恢复。配套程序在两个真实线程中用屏障固定交错顺序，与加锁更新对比，并建立等待图模型。确定结果不代表生产竞态发生概率，不评估AI模型，也不认证运行环境。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "竞态条件、互斥锁与死锁",
+      "nodes": [
+        {
+          "label": "丢失更新",
+          "detail": "T1读0；T2读0；T1写1；T2写1→1"
+        },
+        {
+          "label": "同一互斥锁",
+          "detail": "T1加锁读0写1解锁；T2加锁读1写2解锁→2"
+        },
+        {
+          "label": "死锁",
+          "detail": "P持有A等B；Q持有B等A；P→Q→P"
+        },
+        {
+          "label": "全局顺序",
+          "detail": "每个任务都先取A，再取B。"
+        }
+      ],
+      "caption": "跟踪丢失更新、正确临界区与循环等待。",
+      "alt": "T1、T2都先读0再写1，导致丢失一次更新。用同一互斥锁保护各自完整读改写，结果为2。另一等待图中，P持有A等B，Q持有B等A；统一先A后B的获取顺序，可以排除图中循环。"
+    },
+    "walkthrough": [
+      {
+        "title": "展开交错顺序",
+        "text": "两次读0再两次写1，丢失一次更新。"
+      },
+      {
+        "title": "保护整个操作",
+        "text": "同一锁保护完整的读改写，最终为2。"
+      },
+      {
+        "title": "画出等待关系",
+        "text": "两者各持有对方需要的锁，互相等待。"
+      },
+      {
+        "title": "破坏循环顺序",
+        "text": "所有路径统一先A后B；超时仍须安全清理。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "只锁写入即可避免丢失更新。",
+        "correction": "两个读取仍可能都看到0，需要保护完整读改写。"
+      },
+      {
+        "claim": "用了锁就能保证任务前进。",
+        "correction": "相反的获取顺序会形成循环等待。"
+      }
+    ],
+    "industry": {
+      "title": "共享状态归属仍须设计",
+      "body": "隔离工作产物或指定单一更新方，有助于减少写入冲突。"
+    },
+    "ai": {
+      "title": "并行智能体需要合并与更新协议",
+      "body": "模型推理不能替代共享清单的实际同步与版本核对。"
+    },
+    "takeaways": [
+      "一次共享更新，往往包含多个操作",
+      "互斥正确，也可能发生死锁",
+      "并行AI工作仍需明确共享状态规则"
+    ],
+    "glossary": [
+      {
+        "term": "竞态条件",
+        "definition": "正确性依赖未受控制的并发动作顺序。"
+      },
+      {
+        "term": "临界区",
+        "definition": "作为一个协议步骤保护的共享状态操作序列。"
+      },
+      {
+        "term": "互斥锁",
+        "definition": "同一时刻只允许一个持有者的同步对象。"
+      },
+      {
+        "term": "等待关系图",
+        "definition": "任务指向占有其所需资源的任务的关系图。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "OSTEP — Locks",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+      "supports": "Critical-section locking and shared-state atomicity.",
+      "supports_zh": "核对临界区锁与共享状态原子性。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "OSTEP — Common Concurrency Problems",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf",
+      "supports": "Atomicity bugs, deadlock conditions and acquisition ordering.",
+      "supports_zh": "核对原子性错误、死锁条件与获取顺序。",
+      "checked": "2026-12-10",
+      "published": null,
+      "observed_at": "2026-12-10",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "Anthropic agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "supports": "Current production-design context; shared-resource example is this project’s inference, not a provider concurrency result.",
+      "supports_zh": "当前生产设计背景；共享资源例子为本项目推导，不冒充厂商并发结果。",
+      "checked": "2026-12-10",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-10",
+      "publication_date_status": "dated provider publication"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

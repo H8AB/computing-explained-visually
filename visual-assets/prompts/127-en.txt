@@ -1,0 +1,11 @@
+Use case: scientific-educational. Finished1024x1536portrait computer-science teaching poster for generaladultreaders. Integrated meaningful diagrams plus readable concise text; ivorypaper/navyheadings/orangeandtealhighlights consistentwith existingproject. Clear visual hierarchy, direct exact title, no metaphoricheadline. At least32pxsafeoutermargin, no textclipping, sufficientgutters. Original educational illustrations; arrows only for actual causality/reference. No exercise, logos, decoration unrelated to mechanism. Mainmechanisms and exactworkedexample must be insideimage. ContemporaryAIworkflow partofthevisualstory; no detachednewscard. Use only requestedlanguage except standardAPI names, IDs and formulas.
+TITLE: Bounded queues, producers, consumers and backpressure
+SUBTITLE: Two waiting slots: show what enters, what waits and what happens on shutdown.
+1. Imageproducer→TWO-SLOT FIFOqueue→AIannotationconsumer. Onlywaitingitems counttowardcapacity2; runningworkandimagebytesareseparate.
+2. EXACTSTATEtable with nineorderedrows:
+putA→[A]; putB→[A,B]; tryputC→blocked,[A,B]; getA→[B]; retryputC→[B,C]; getB→[C]; getC→[]; close→[]; putD→rejected,[]
+Coutsidequeuewhileblocked;do notdrawCinsidethefullqueue. Accepted3,consumed3. Atallstates0≤length≤2.
+3. MUTEX+CONDITION workflow: holdmutex→whilefullandnotclosed:wait→reacquireandRECHECK→appendifopen→notifyconsumer→unlock. Consumerchecksnotempty similarly. Notification isnotaslotreservation. A sizesnapshot cannotguarantee thenextput/get.
+4. SHUTDOWN states: openempty=maywait; closedwithitems=drain; closedempty=no futureitems. Closing rejectsnewputs andwakeswaiters. Takingitem isnot durablecompletion. Failureaftergetneedsseparateack/retrypolicy.
+5. AI requestpath shows admissionqueue→activeinference→result. Boundedwaiting doesnotboundrunningtasksorcachememory. Slowconsumer: backpressureupstream or explicitlyreject/drop; a biggerqueuecannotfixpermanentoverload. RayServecurrentlyseparatesqueuedandongoingrequestlimits.
+Footer: Fixed FIFO teaching trace. No measured throughput, durable delivery or full Ray implementation. Cancellation must distinguish queued, running and completed work.

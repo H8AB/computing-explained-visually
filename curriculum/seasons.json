@@ -1,6 +1,6 @@
 {
-  "release_version": "0.9.0",
-  "released_at": "2026-12-08",
+  "release_version": "0.13.0",
+  "released_at": "2026-12-11",
   "seasons": [
     {
       "id": 1,
@@ -202,6 +202,98 @@
       "current_context_path": "radar/2026-12-08-season9.json",
       "rationale_zh": "按原规划允许的单元多篇图解继续展开。保留72个基础单元与原URL，专题明确链接基础课，追踪具体机制、条件、失败和当前AI应用。",
       "release_timezone": "Asia/Shanghai"
+    },
+    {
+      "id": 10,
+      "kind": "deep-dive",
+      "title_zh": "编程、算法与软件验证",
+      "title_en": "Programming, algorithms and software verification",
+      "lesson_ids": [
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120"
+      ],
+      "released_at": "2026-12-11",
+      "current_context_path": "radar/2026-12-10-season10.json",
+      "rationale_zh": "按照原规划允许的每单元1–3篇图解深入具体机制，保留72个基础单元、前置关系和已发布链接；用完整实例、反例和有日期的一手资料连接生活、工作与当代AI。"
+    },
+    {
+      "id": 11,
+      "kind": "deep-dive",
+      "title_zh": "硬件、操作系统与网络运行",
+      "title_en": "Hardware, operating systems and network operation",
+      "lesson_ids": [
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "131",
+        "132"
+      ],
+      "released_at": "2026-12-11",
+      "current_context_path": "radar/2026-12-10-season11.json",
+      "rationale_zh": "按照原规划允许的每单元1–3篇图解深入具体机制，保留72个基础单元、前置关系和已发布链接；用完整实例、反例和有日期的一手资料连接生活、工作与当代AI。"
+    },
+    {
+      "id": 12,
+      "kind": "deep-dive",
+      "title_zh": "数据库、AI评估与安全机制",
+      "title_en": "Databases, AI evaluation and security mechanisms",
+      "lesson_ids": [
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "140",
+        "141",
+        "142",
+        "143",
+        "144"
+      ],
+      "released_at": "2026-12-11",
+      "current_context_path": "radar/2026-12-11-season12.json",
+      "rationale_zh": "按照原规划允许的每单元1–3篇图解深入具体机制，保留72个基础单元、前置关系和已发布链接；用完整实例、反例和有日期的一手资料连接生活、工作与当代AI。"
+    },
+    {
+      "id": 13,
+      "kind": "deep-dive",
+      "title_zh": "计算边界、交互与产业证据",
+      "title_en": "Computing limits, interaction and industry evidence",
+      "lesson_ids": [
+        "145",
+        "146",
+        "147",
+        "148",
+        "149",
+        "150",
+        "151",
+        "152",
+        "153",
+        "154",
+        "155",
+        "156"
+      ],
+      "released_at": "2026-12-11",
+      "current_context_path": "radar/2026-12-11-season13.json",
+      "rationale_zh": "按照原规划允许的每单元1–3篇图解深入具体机制，保留72个基础单元、前置关系和已发布链接；用完整实例、反例和有日期的一手资料连接生活、工作与当代AI。"
     }
   ],
   "season2_units": [
@@ -1735,6 +1827,590 @@
       "slug": "ai-cost-verified-outcomes",
       "title_en": "AI service costs and verified task outcomes",
       "title_zh": "AI服务成本与有效任务产出"
+    }
+  ],
+  "season10_deep_dives": [
+    {
+      "id": "109",
+      "unit_id": "T02-L1",
+      "related_unit_ids": [
+        "T02-L1",
+        "T03-L1"
+      ],
+      "season": 10,
+      "slug": "variables-references-mutation",
+      "title_en": "Variables, references and mutation",
+      "title_zh": "变量、引用与数据修改"
+    },
+    {
+      "id": "110",
+      "unit_id": "T02-L3",
+      "related_unit_ids": [
+        "T02-L3",
+        "T05-L1"
+      ],
+      "season": 10,
+      "slug": "safe-file-automation",
+      "title_en": "File automation: validation, atomic replacement and recovery",
+      "title_zh": "文件自动化：校验、原子替换与失败恢复"
+    },
+    {
+      "id": "111",
+      "unit_id": "T02-L4",
+      "related_unit_ids": [
+        "T02-L4",
+        "T02-L1"
+      ],
+      "season": 10,
+      "slug": "pure-functions-side-effects",
+      "title_en": "Pure functions, shared state and side effects",
+      "title_zh": "纯函数、共享状态与副作用"
+    },
+    {
+      "id": "112",
+      "unit_id": "T02-L5",
+      "related_unit_ids": [
+        "T02-L5",
+        "T08-L2"
+      ],
+      "season": 10,
+      "slug": "ai-code-contracts-dependencies",
+      "title_en": "AI code review: requirements, dependencies and evidence",
+      "title_zh": "AI代码审查：需求、依赖与验证证据"
+    },
+    {
+      "id": "113",
+      "unit_id": "T03-L1",
+      "related_unit_ids": [
+        "T03-L1",
+        "T03-L2"
+      ],
+      "season": 10,
+      "slug": "heaps-priority-queues",
+      "title_en": "Heaps and priority queues",
+      "title_zh": "堆与优先队列"
+    },
+    {
+      "id": "114",
+      "unit_id": "T03-L2",
+      "related_unit_ids": [
+        "T03-L2",
+        "T03-L1"
+      ],
+      "season": 10,
+      "slug": "bfs-dijkstra-shortest-path",
+      "title_en": "Breadth-first search and Dijkstra shortest paths",
+      "title_zh": "广度优先搜索与Dijkstra最短路径"
+    },
+    {
+      "id": "115",
+      "unit_id": "T03-L3",
+      "related_unit_ids": [
+        "T03-L3",
+        "T08-L2"
+      ],
+      "season": 10,
+      "slug": "algorithm-benchmark-methods",
+      "title_en": "Measuring algorithms: inputs, timing and fair comparisons",
+      "title_zh": "算法性能测量：输入、计时与比较条件"
+    },
+    {
+      "id": "116",
+      "unit_id": "T03-L4",
+      "related_unit_ids": [
+        "T03-L4",
+        "T01-L2"
+      ],
+      "season": 10,
+      "slug": "greedy-algorithms-counterexamples",
+      "title_en": "Greedy algorithms: choice rules and counterexamples",
+      "title_zh": "贪心算法：选择规则与失败反例"
+    },
+    {
+      "id": "117",
+      "unit_id": "T08-L1",
+      "related_unit_ids": [
+        "T08-L1",
+        "T02-L3"
+      ],
+      "season": 10,
+      "slug": "git-commits-merges-conflicts",
+      "title_en": "Git commits, merges and conflicts",
+      "title_zh": "Git提交、合并与冲突"
+    },
+    {
+      "id": "118",
+      "unit_id": "T08-L2",
+      "related_unit_ids": [
+        "T08-L2",
+        "T02-L4"
+      ],
+      "season": 10,
+      "slug": "software-tests-properties-oracles",
+      "title_en": "Software testing: boundaries, properties and test oracles",
+      "title_zh": "软件测试：边界、性质与预期结果"
+    },
+    {
+      "id": "119",
+      "unit_id": "T08-L3",
+      "related_unit_ids": [
+        "T08-L3",
+        "T08-L2"
+      ],
+      "season": 10,
+      "slug": "release-artifacts-config-rollback",
+      "title_en": "Software releases: artifacts, configuration and rollback",
+      "title_zh": "软件发布：构建产物、配置与回退"
+    },
+    {
+      "id": "120",
+      "unit_id": "T08-L5",
+      "related_unit_ids": [
+        "T08-L5",
+        "T10-L4"
+      ],
+      "season": 10,
+      "slug": "coding-agents-execution-review",
+      "title_en": "Coding agents: execution traces and change review",
+      "title_zh": "编程智能体：执行轨迹与变更审查"
+    }
+  ],
+  "season11_deep_dives": [
+    {
+      "id": "121",
+      "unit_id": "T04-L1",
+      "related_unit_ids": [
+        "T04-L1",
+        "T01-L1"
+      ],
+      "season": 11,
+      "slug": "binary-addition-carry",
+      "title_en": "Binary addition, carry and overflow",
+      "title_zh": "二进制加法、进位与溢出"
+    },
+    {
+      "id": "122",
+      "unit_id": "T04-L2",
+      "related_unit_ids": [
+        "T04-L2",
+        "T04-L1"
+      ],
+      "season": 11,
+      "slug": "cpu-pipeline-hazards",
+      "title_en": "CPU pipelines and instruction dependencies",
+      "title_zh": "CPU流水线与指令依赖"
+    },
+    {
+      "id": "123",
+      "unit_id": "T04-L3",
+      "related_unit_ids": [
+        "T04-L3",
+        "T04-L2"
+      ],
+      "season": 11,
+      "slug": "instruction-traces-performance",
+      "title_en": "CPU instruction traces and performance counts",
+      "title_zh": "CPU指令追踪与性能计数"
+    },
+    {
+      "id": "124",
+      "unit_id": "T04-L5",
+      "related_unit_ids": [
+        "T04-L5",
+        "T04-L4"
+      ],
+      "season": 11,
+      "slug": "ai-chip-memory-interconnect",
+      "title_en": "HBM, packaging and interconnects for AI chips",
+      "title_zh": "AI芯片的HBM、封装与互连"
+    },
+    {
+      "id": "125",
+      "unit_id": "T05-L1",
+      "related_unit_ids": [
+        "T05-L1",
+        "T02-L2"
+      ],
+      "season": 11,
+      "slug": "system-calls-file-descriptors",
+      "title_en": "System calls, file descriptors and process resources",
+      "title_zh": "系统调用、文件描述符与进程资源"
+    },
+    {
+      "id": "126",
+      "unit_id": "T05-L2",
+      "related_unit_ids": [
+        "T05-L2",
+        "T02-L2"
+      ],
+      "season": 11,
+      "slug": "race-conditions-deadlocks",
+      "title_en": "Race conditions, mutexes and deadlocks",
+      "title_zh": "竞态条件、互斥锁与死锁"
+    },
+    {
+      "id": "127",
+      "unit_id": "T05-L3",
+      "related_unit_ids": [
+        "T05-L3",
+        "T03-L1"
+      ],
+      "season": 11,
+      "slug": "bounded-queues-backpressure",
+      "title_en": "Bounded queues, producers, consumers and backpressure",
+      "title_zh": "有界队列、生产者消费者与背压"
+    },
+    {
+      "id": "128",
+      "unit_id": "T05-L4",
+      "related_unit_ids": [
+        "T05-L4",
+        "T05-L1"
+      ],
+      "season": 11,
+      "slug": "file-durability-crash-recovery",
+      "title_en": "File durability and crash recovery",
+      "title_zh": "文件持久化与崩溃恢复"
+    },
+    {
+      "id": "129",
+      "unit_id": "T05-L5",
+      "related_unit_ids": [
+        "T05-L5",
+        "T09-L2"
+      ],
+      "season": 11,
+      "slug": "gpu-scheduling-continuous-batching",
+      "title_en": "GPU scheduling and continuous batching",
+      "title_zh": "GPU任务调度与连续批处理"
+    },
+    {
+      "id": "130",
+      "unit_id": "T06-L1",
+      "related_unit_ids": [
+        "T06-L1",
+        "T10-L2"
+      ],
+      "season": 11,
+      "slug": "tcp-quic-reliable-transport",
+      "title_en": "TCP, QUIC and reliable transport",
+      "title_zh": "TCP、QUIC与可靠传输"
+    },
+    {
+      "id": "131",
+      "unit_id": "T06-L3",
+      "related_unit_ids": [
+        "T06-L3",
+        "T08-L4"
+      ],
+      "season": 11,
+      "slug": "retry-budgets-backoff",
+      "title_en": "Network retries: backoff, deadlines and retry budgets",
+      "title_zh": "网络重试：退避、截止时间与重试预算"
+    },
+    {
+      "id": "132",
+      "unit_id": "T06-L5",
+      "related_unit_ids": [
+        "T06-L5",
+        "T05-L3"
+      ],
+      "season": 11,
+      "slug": "streaming-ai-backpressure",
+      "title_en": "Streaming AI responses, cancellation and backpressure",
+      "title_zh": "AI流式响应、取消与背压"
+    }
+  ],
+  "season12_deep_dives": [
+    {
+      "id": "133",
+      "unit_id": "T07-L1",
+      "related_unit_ids": [
+        "T07-L1",
+        "T07-L3"
+      ],
+      "season": 12,
+      "slug": "database-constraints-null",
+      "title_en": "Database constraints, nulls and data integrity",
+      "title_zh": "数据库约束、空值与数据完整性"
+    },
+    {
+      "id": "134",
+      "unit_id": "T07-L3",
+      "related_unit_ids": [
+        "T07-L3",
+        "T07-L2"
+      ],
+      "season": 12,
+      "slug": "sqlite-transactions-isolation",
+      "title_en": "SQLite transactions, isolation and rollback",
+      "title_zh": "SQLite事务、隔离与失败回退"
+    },
+    {
+      "id": "135",
+      "unit_id": "T07-L5",
+      "related_unit_ids": [
+        "T07-L5",
+        "T10-L2"
+      ],
+      "season": 12,
+      "slug": "rag-permissions-deletion",
+      "title_en": "RAG permissions, versions and deletion propagation",
+      "title_zh": "RAG权限过滤、版本与删除传播"
+    },
+    {
+      "id": "136",
+      "unit_id": "T09-L1",
+      "related_unit_ids": [
+        "T09-L1",
+        "T12-L3"
+      ],
+      "season": 12,
+      "slug": "classifier-base-rates-calibration",
+      "title_en": "Classifier base rates, precision and calibration",
+      "title_zh": "分类模型的基率、精确率与校准"
+    },
+    {
+      "id": "137",
+      "unit_id": "T09-L2",
+      "related_unit_ids": [
+        "T09-L2",
+        "T11-L1"
+      ],
+      "season": 12,
+      "slug": "diffusion-noise-denoising",
+      "title_en": "Diffusion models: noise, denoising and image generation",
+      "title_zh": "扩散模型：加噪、去噪与图像生成"
+    },
+    {
+      "id": "138",
+      "unit_id": "T09-L3",
+      "related_unit_ids": [
+        "T09-L3",
+        "T03-L5"
+      ],
+      "season": 12,
+      "slug": "retrieval-evaluation-metrics",
+      "title_en": "Retrieval evaluation: recall, ranking and answer evidence",
+      "title_zh": "检索评估：召回、排序与答案证据"
+    },
+    {
+      "id": "139",
+      "unit_id": "T09-L4",
+      "related_unit_ids": [
+        "T09-L4",
+        "T10-L4"
+      ],
+      "season": 12,
+      "slug": "tool-calling-agent-control",
+      "title_en": "AI tool calls, execution state and permissions",
+      "title_zh": "AI工具调用、执行状态与权限控制"
+    },
+    {
+      "id": "140",
+      "unit_id": "T09-L5",
+      "related_unit_ids": [
+        "T09-L5",
+        "T12-L3"
+      ],
+      "season": 12,
+      "slug": "agent-benchmarks-task-success",
+      "title_en": "AI agent evaluation: task success, contamination and reproducibility",
+      "title_zh": "AI智能体评测：任务成功、污染与复现"
+    },
+    {
+      "id": "141",
+      "unit_id": "T10-L1",
+      "related_unit_ids": [
+        "T10-L1",
+        "T01-L1"
+      ],
+      "season": 12,
+      "slug": "hash-encryption-digital-signatures",
+      "title_en": "Hashes, encryption and digital signatures",
+      "title_zh": "哈希、加密与数字签名"
+    },
+    {
+      "id": "142",
+      "unit_id": "T10-L2",
+      "related_unit_ids": [
+        "T10-L2",
+        "T06-L1"
+      ],
+      "season": 12,
+      "slug": "tls-certificates-key-lifecycle",
+      "title_en": "TLS certificates, trust chains and key lifecycles",
+      "title_zh": "TLS证书、信任链与密钥生命周期"
+    },
+    {
+      "id": "143",
+      "unit_id": "T10-L3",
+      "related_unit_ids": [
+        "T10-L3",
+        "T05-L4"
+      ],
+      "season": 12,
+      "slug": "backup-restore-rpo-rto",
+      "title_en": "Backups, recovery points and recovery time",
+      "title_zh": "备份恢复、数据丢失窗口与恢复时间"
+    },
+    {
+      "id": "144",
+      "unit_id": "T10-L4",
+      "related_unit_ids": [
+        "T10-L4",
+        "T09-L4"
+      ],
+      "season": 12,
+      "slug": "prompt-injection-trust-boundaries",
+      "title_en": "Prompt injection, data exfiltration and trust boundaries",
+      "title_zh": "提示注入、数据外传与信任边界"
+    }
+  ],
+  "season13_deep_dives": [
+    {
+      "id": "145",
+      "unit_id": "T01-L4",
+      "related_unit_ids": [
+        "T01-L4",
+        "T03-L4"
+      ],
+      "season": 13,
+      "slug": "np-reductions-complexity",
+      "title_en": "NP, reductions and computational complexity",
+      "title_zh": "NP、问题归约与计算复杂度"
+    },
+    {
+      "id": "146",
+      "unit_id": "T01-L5",
+      "related_unit_ids": [
+        "T01-L5",
+        "T12-L3"
+      ],
+      "season": 13,
+      "slug": "quantum-error-correction-evidence",
+      "title_en": "Quantum error correction, logical qubits and evidence",
+      "title_zh": "量子纠错、逻辑量子比特与证据"
+    },
+    {
+      "id": "147",
+      "unit_id": "T03-L5",
+      "related_unit_ids": [
+        "T03-L5",
+        "T07-L4"
+      ],
+      "season": 13,
+      "slug": "vector-search-recall-latency",
+      "title_en": "Vector search recall, latency and filtering",
+      "title_zh": "向量检索的召回率、延迟与过滤"
+    },
+    {
+      "id": "148",
+      "unit_id": "T11-L1",
+      "related_unit_ids": [
+        "T11-L1",
+        "T01-L1"
+      ],
+      "season": 13,
+      "slug": "sampling-color-alpha",
+      "title_en": "Image sampling, color and transparency",
+      "title_zh": "图像采样、颜色与透明度"
+    },
+    {
+      "id": "149",
+      "unit_id": "T11-L2",
+      "related_unit_ids": [
+        "T11-L2",
+        "T11-L1"
+      ],
+      "season": 13,
+      "slug": "projection-rasterization-depth",
+      "title_en": "3D graphics: projection, rasterization and depth",
+      "title_zh": "3D图形：投影、栅格化与深度"
+    },
+    {
+      "id": "150",
+      "unit_id": "T11-L4",
+      "related_unit_ids": [
+        "T11-L4",
+        "T11-L3"
+      ],
+      "season": 13,
+      "slug": "ai-confirmation-undo-reliance",
+      "title_en": "Confirmation, undo and overreliance in AI interfaces",
+      "title_zh": "AI界面的确认、撤销与过度依赖"
+    },
+    {
+      "id": "151",
+      "unit_id": "T11-L5",
+      "related_unit_ids": [
+        "T11-L5",
+        "T06-L5"
+      ],
+      "season": 13,
+      "slug": "realtime-voice-turn-taking",
+      "title_en": "Realtime voice AI: turns, interruptions and latency",
+      "title_zh": "实时语音AI：轮次、打断与延迟"
+    },
+    {
+      "id": "152",
+      "unit_id": "T12-L1",
+      "related_unit_ids": [
+        "T12-L1",
+        "T09-L5"
+      ],
+      "season": 13,
+      "slug": "open-source-licenses-operating-costs",
+      "title_en": "Open-source licenses, model openness and operating costs",
+      "title_zh": "开源许可、模型开放程度与运营成本"
+    },
+    {
+      "id": "153",
+      "unit_id": "T12-L2",
+      "related_unit_ids": [
+        "T12-L2",
+        "T07-L5"
+      ],
+      "season": 13,
+      "slug": "data-export-interoperability",
+      "title_en": "Data export, interoperability and platform migration",
+      "title_zh": "数据导出、互操作与平台迁移"
+    },
+    {
+      "id": "154",
+      "unit_id": "T12-L3",
+      "related_unit_ids": [
+        "T12-L3",
+        "T09-L1"
+      ],
+      "season": 13,
+      "slug": "technology-statistics-uncertainty",
+      "title_en": "Technology statistics: denominators, samples and uncertainty",
+      "title_zh": "技术统计：分母、样本与不确定性"
+    },
+    {
+      "id": "155",
+      "unit_id": "T12-L5",
+      "related_unit_ids": [
+        "T12-L5",
+        "T04-L5"
+      ],
+      "season": 13,
+      "slug": "ai-energy-industry-evidence",
+      "title_en": "AI industry and energy data: scope and evidence",
+      "title_zh": "AI产业与能源数据：口径和证据"
+    },
+    {
+      "id": "156",
+      "unit_id": "T10-L5",
+      "related_unit_ids": [
+        "T10-L5",
+        "T10-L2"
+      ],
+      "season": 13,
+      "slug": "post-quantum-migration-inventory",
+      "title_en": "Post-quantum cryptography migration: inventory and interoperability",
+      "title_zh": "后量子密码迁移：资产清单与互操作"
     }
   ]
 }

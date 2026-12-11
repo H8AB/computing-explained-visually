@@ -1,0 +1,270 @@
+{
+  "review_id": "season-10-2026-12-11",
+  "started_at": "2026-12-10",
+  "finalized_at": "2026-12-11",
+  "lessons": [
+    {
+      "lesson_id": "117",
+      "title_en": "Git commits, merges and conflicts",
+      "title_zh": "Git提交、合并与冲突",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "A5000 forks B6000/C4000;M resolves6000 with parentsB,C and aligned guide;5999→6499,6000→6000.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "git-snapshots",
+          "title": "Git · What is Git?",
+          "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+          "supports": "Snapshot model, working tree and staging area.",
+          "supports_zh": "快照、工作区与暂存区。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "git-merges",
+          "title": "Git · Basic Branching and Merging",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+          "supports": "Divergence, common-base merges and conflict resolution.",
+          "supports_zh": "分叉、共同基础与冲突解决。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "agent-worktrees",
+          "title": "Claude Code · Worktrees",
+          "url": "https://code.claude.com/docs/en/worktrees",
+          "supports": "Observed current documentation: separate working directories share repository history; not universal sandboxing.",
+          "supports_zh": "当前文档说明独立工作目录共享仓库历史，不等于通用安全沙箱。",
+          "checked": "2026-12-10"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/117.png",
+          "sha256": "c80f2be220d1d87d5cb5d14db900ff4cbb827ddaad00ec19387a2598aa7f7068",
+          "generated_at": "2026-12-10",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Selected EN/ZH exact contract titles; correct child-to-parent DAG edges B→A,C→A,M→B,M→C; threshold5000/6000/4000 resolution6000;5999+500=6499,6000+0=6000. Corrected reversed arrows,branch-misattributed receipt labels,English heading typo and unnatural Chinese scope. All footers visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/117-en-correction.txt",
+            "visual-assets/prompts/117-en-correction-2.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/117.png",
+          "sha256": "d7c4b5d458fda922ed486b5caf851c46095a7f4e039d1f284f94a6fbc31f1f0b",
+          "generated_at": "2026-12-10",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Selected EN/ZH exact contract titles; correct child-to-parent DAG edges B→A,C→A,M→B,M→C; threshold5000/6000/4000 resolution6000;5999+500=6499,6000+0=6000. Corrected reversed arrows,branch-misattributed receipt labels,English heading typo and unnatural Chinese scope. All footers visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/117-zh-correction.txt",
+            "visual-assets/prompts/117-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Integer-cent fictional rule;parent arrows show history,not execution. Worktree file separation is not a complete sandbox. No model or production service run.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "118",
+      "title_en": "Software testing: boundaries, properties and test oracles",
+      "title_zh": "软件测试：边界、性质与预期结果",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Positive5999→6499,6000→6000,6001→6001;empty0→0;mutant>returns6500at6000;false monotonicity counterexample.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "python-unittest",
+          "title": "Python · unittest",
+          "url": "https://docs.python.org/3/library/unittest.html",
+          "supports": "Fixtures, test cases and assertions.",
+          "supports_zh": "测试数据准备、测试用例与断言。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "hypothesis-properties",
+          "title": "Hypothesis · Quickstart",
+          "url": "https://hypothesis.readthedocs.io/en/latest/quickstart.html",
+          "supports": "Input generation for property-based tests; observed documentation, not completeness proof.",
+          "supports_zh": "性质测试的输入生成；文档观察不构成完整性证明。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "agent-eval-graders",
+          "title": "Anthropic · Demystifying evals for AI agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "supports": "Tasks, graders and evaluation limits for agent workflows.",
+          "supports_zh": "智能体工作流中的任务、评分器与评测边界。",
+          "checked": "2026-12-10",
+          "published_at": "2026-01-09"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/118.png",
+          "sha256": "f59ada5a838d3f8c1e41f26c90720e3802ff941a283d926d44439a2b3b1cd1df",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "All three boundary receipts correct,>=versus> exact,shared exclusive-threshold error consistently produces wrong6500 expectation at6000. Monotonic-total counterexample decreases6499→6000 by499. Positive-subtotal scope/empty0exception,Chinese测试判据 terminology and full margins checked. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/118-en-correction.txt",
+            "visual-assets/prompts/118-en-correction-2.txt",
+            "visual-assets/prompts/118-en-correction-3.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/118.png",
+          "sha256": "5755037e753beb72383993cd33b1359a951bcc6aeda23fd177cd2b46f415ae10",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "All three boundary receipts correct,>=versus> exact,shared exclusive-threshold error consistently produces wrong6500 expectation at6000. Monotonic-total counterexample decreases6499→6000 by499. Positive-subtotal scope/empty0exception,Chinese测试判据 terminology and full margins checked. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/118-zh-correction.txt",
+            "visual-assets/prompts/118-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Synthetic integer-cent rule;reject bool,negative and noninteger values. Properties and test counts do not establish complete correctness or independent AI review.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "119",
+      "title_en": "Software releases: artifacts, configuration and rollback",
+      "title_zh": "软件发布：构建产物、配置与回退",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "AcceptedA,C1,schema1;candidateB,C2,schema1;syntheticcanary8of100fails;8%>2%→reject;restoreA,C1.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "slsa-verification",
+          "title": "SLSA v1.2 · Verifying artifacts",
+          "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+          "supports": "Verify provenance against expected builder and build parameters; not software behavior.",
+          "supports_zh": "按预期构建者和参数验证来源，不等于程序行为验证。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "github-attestations",
+          "title": "GitHub · Artifact attestations",
+          "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations",
+          "supports": "Build origin and artifact-attestation workflow.",
+          "supports_zh": "构建来源与产物证明流程。",
+          "checked": "2026-12-10"
+        },
+        {
+          "id": "kubernetes-deployments",
+          "title": "Kubernetes · Deployments",
+          "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+          "supports": "Rollout and revision rollback are separate from data recovery.",
+          "supports_zh": "发布与版本回退不等于数据恢复。",
+          "checked": "2026-12-10"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/119.png",
+          "sha256": "b6334e676509034a51de6d959b7957113ee4edefb33f7748ef388eac5a597a17",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Artifact/config/schema tuples consistent;canary8/100=8% exceeds2%;recovery restoresA+C1. Corrected misleading incoming100/10%denominator and real-traffic wording to synthetic scope. Signature/origin distinct from behavior and separate side-effect recovery visible;all margins complete. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/119-en-correction.txt",
+            "visual-assets/prompts/119-en-correction-2.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/119.png",
+          "sha256": "83f66d6cef8663cb8367cb8c4c0f4aa5ca46f4d91e9b630f47e58a1df8836c22",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Artifact/config/schema tuples consistent;canary8/100=8% exceeds2%;recovery restoresA+C1. Corrected misleading incoming100/10%denominator and real-traffic wording to synthetic scope. Signature/origin distinct from behavior and separate side-effect recovery visible;all margins complete. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/119-zh-correction.txt",
+            "visual-assets/prompts/119-zh-correction-2.txt",
+            "visual-assets/prompts/119-zh-correction-3.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Synthetic traffic and acceptance gate;both versions compatible withschema1. No real deployment,cluster,attestation service or certification. Data/external actions require separate recovery.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "120",
+      "title_en": "Coding agents: execution traces and change review",
+      "title_zh": "编程智能体：执行轨迹与变更审查",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "R0:6000expected6000actual6500;R1changes>to>=,retainsinputvalidation;5999→6499,6000→6000,6001→6001.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "deployment-playbook",
+          "title": "Anthropic · Enterprise agent deployment playbook",
+          "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+          "supports": "Acceptance criteria, evidence, sign-off and sustained ownership in a provider deployment methodology.",
+          "supports_zh": "提供方部署方法中的验收条件、证据、批准与持续负责。",
+          "checked": "2026-12-10",
+          "published_at": "2026-12-07"
+        },
+        {
+          "id": "claude-ship",
+          "title": "Anthropic · Introducing Claude Ship",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship",
+          "supports": "Provider description of review/fix/policy approval and its stated fallibility; not independent reliability evidence.",
+          "supports_zh": "提供方介绍审查、修复、规则批准及其局限，不是独立可靠性证据。",
+          "checked": "2026-12-10",
+          "published_at": "2026-11-23"
+        },
+        {
+          "id": "agent-evaluation",
+          "title": "Anthropic · Demystifying evals for AI agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "supports": "Separate observed execution, grading and broader claims.",
+          "supports_zh": "区分执行观察、评分与更广泛主张。",
+          "checked": "2026-12-10",
+          "published_at": "2026-01-09"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/120.png",
+          "sha256": "72b32356d022d9601da5eb1b2a2ad8e9ad510343d3219eb1addbf9c37f55d54d",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Exact R0 failure6000/6500,authorized>to>=,R1three boundary receipts and prohibited expected-value weakening preserved. Sandboxing separate from review. Corrected misleading真实case wording to teaching case and generic current-context heading to direct patch review. Synthetic/no-model scope and all footers present. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/120-en-correction.txt",
+            "visual-assets/prompts/120-en-correction-2.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/120.png",
+          "sha256": "4c05024b96857a9d306d8a1428a43a67ebd2b8ab9c2be5eb8ff267ecac9a582b",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Exact R0 failure6000/6500,authorized>to>=,R1three boundary receipts and prohibited expected-value weakening preserved. Sandboxing separate from review. Corrected misleading真实case wording to teaching case and generic current-context heading to direct patch review. Synthetic/no-model scope and all footers present. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/120-zh-correction.txt",
+            "visual-assets/prompts/120-zh-correction-2.txt",
+            "visual-assets/prompts/120-zh-correction-3.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Deterministic teaching trace,not agent/model execution. Claims tied to revisions and tool results;no general benchmark or independent reviewer certification.",
+      "independent_human_validation": false
+    }
+  ]
+}

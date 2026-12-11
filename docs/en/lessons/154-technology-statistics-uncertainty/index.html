@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Read 20 paired task results before interpreting a 15-point score increase or an uncertainty interval."><meta name="color-scheme" content="light"><title>Technology statistics: denominators, samples and uncertainty · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/154-technology-statistics-uncertainty/index.html"><meta property="og:title" content="Technology statistics: denominators, samples and uncertainty"><meta property="og:description" content="Read 20 paired task results before interpreting a 15-point score increase or an uncertainty interval."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/154.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="154"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/154-technology-statistics-uncertainty/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/154-technology-statistics-uncertainty/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 13 / 154 · Deep dive · T12-L3 · <a href="../../../posters/en/154.png?v=0.13.0" data-open-poster>Enlarge</a></p><h1>Technology statistics: denominators, samples and uncertainty</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/24-what-a-machine-learns/index.html">24 · Training and evaluating machine learning</a> · <a href="../../../en/lessons/70-technology-research-evidence/index.html">70 · Investigating computing technology with statistical evidence</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/154.png?v=0.13.0" data-open-poster><img src="../../../posters/en/154.png?v=0.13.0" alt="Fourteen tasks succeed on both systems, one only on baseline, four only on candidate, and one on neither. Scores are 75% and 90%, with one regression despite three net gains." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic counts, no model run. Wilson illustration assumes independent draws from a defined target distribution; handpicked cases do not establish population inference.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/154.png?v=0.13.0" download="154-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-11 · Next review 2027-06-11</p><p>A chart says an AI system improved from 75% to 90%. What was counted, and what does that change support?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/70-technology-research-evidence/index.html">Investigating computing technology with statistical evidence</a> · <a href="../../../en/lessons/24-what-a-machine-learns/index.html">Training and evaluating machine learning</a></p><section class="reading-section" id="section-0"><h2>A percentage requires a denominator</h2><p>A task-success percentage divides successful tasks by eligible attempted tasks under a defined rule. State the task set, grading criteria, time and resource budget, and how errors or missing results are counted. A reported 90% can describe 18 of 20 cases or 9000 of 10000; the same percentage carries different sampling information. It also means little if failed attempts are quietly removed from the denominator.</p><p>This teaching fixture compares two hypothetical systems on the same 20 tasks. It is supplied count data, not an AI evaluation we ran. Baseline succeeds on 15 tasks and candidate on 18, giving 75% and 90%. The absolute change is 15 percentage points; the relative increase in the success fraction is (90 − 75) / 75 = 20%. Percentage points and relative percent are not interchangeable.</p></section><section class="reading-section" id="section-1"><h2>Paired results retain disagreement</h2><p>Of the 20 tasks, both systems succeed on 14, only baseline succeeds on 1, only candidate succeeds on 4, and neither succeeds on 1. These four cells sum to 20. Baseline total is 14+1=15; candidate total is 14+4=18. Candidate therefore gains three successes overall, but also loses one previously successful case. The total alone hides that regression.</p><p>Pairing matters because these systems face the same task difficulty. An uncertainty calculation for the difference should respect the paired design and the discordant cases, rather than treating the two proportions as unrelated samples. Examine the regressed task and relevant subgroups before concluding that a higher aggregate score makes every user better off.</p></section><section class="reading-section" id="section-2"><h2>An interval needs a sampling model</h2><p>For illustration only, assume 20 independent Bernoulli task draws from a defined target distribution. With candidate proportion p=18/20 and z=1.96, the Wilson interval has center (p+z²/(2n))/(1+z²/n) and half-width z·sqrt(p(1−p)/n+z²/(4n²))/(1+z²/n), where n=20. It is approximately 0.699 to 0.972, or 69.9% to 97.2%.</p><p>This is an interval for the candidate’s success proportion under the stated sampling model, not an interval for the paired improvement. A handpicked fixed set does not establish those population-sampling assumptions. The 95% label describes the interval procedure’s repeated-sampling coverage, approximately under its assumptions; it is not a promise that 95% of future tasks will succeed or that this specific unknown parameter has a frequentist probability assigned to it.</p></section><section class="reading-section" id="section-3"><h2>Selection and measurement can dominate arithmetic</h2><p>If a benchmark overrepresents short English coding tasks, it may not predict long multilingual operational work. Task leakage, changed tools, retry limits and grading ambiguity can alter a score. Keep benchmark version and evaluation harness visible. Compare the same scope before attributing a score change to a model rather than to easier tasks, more compute or a different success definition.</p><p>Subgroups can also move differently from the aggregate. A deployment decision may require a minimum success rate for a critical group, not just a weighted average dominated by frequent easy work. Include counts and failure types with the score, and distinguish descriptive comparison from a causal claim that the model change caused a measured business improvement.</p></section><section class="reading-section" id="section-4"><h2>Current evidence needs visible maintenance status</h2><p>The METR time-horizon page observed on December 11, 2026 says it is no longer actively updated and identifies September 8 as its last update. Its method relates task completion probability to human-expert task duration; it is not the elapsed runtime of an agent or a live frontier leaderboard. Reading that maintenance status is part of interpreting current evidence, not a minor footnote.</p><p>The 2026 AI Index similarly combines different technical, economic and social indicators with their own sources and periods. NIST’s statistical handbook supplies the Wilson formula, not a guarantee that any chosen AI task set is representative. Our fixture’s counts and interval are reproducible arithmetic; the broader judgment still requires an honest denominator, measurement design and evidence boundary.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Count all tasks</h3><p>14+1+4+1=20 paired cases.</p></div><div class="worked-step"><h3>Compute proportions</h3><p>Baseline 15/20=75%; candidate 18/20=90%.</p></div><div class="worked-step"><h3>Name the change</h3><p>Three extra successes; 15 percentage points; 20% relative increase.</p></div><div class="worked-step"><h3>State uncertainty scope</h3><p>Wilson interval is for candidate proportion under explicit sampling assumptions, not paired improvement.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>A 15% increase means 15 percentage points.</h3><p>Relative percent and absolute percentage-point change differ.</p></div><div class="distinction"><h3>A confidence interval repairs a biased benchmark.</h3><p>Its sampling assumptions do not remove selection bias or measurement mismatch.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Keep counts and regressions visible</h2><p>A useful report retains the denominator, paired disagreements, task scope and critical subgroup failures.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Check the evaluation’s maintenance status</h2><p>The observed METR page is explicitly no longer actively updated; dated methodology should not be presented as a live frontier ranking.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>State numerator, denominator and success rule.</li><li>Preserve pairing and distinguish relative percent from percentage points.</li><li>Match uncertainty and generalization claims to the actual sampling design.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Percentage point</dt><dd>An absolute difference between two percentages.</dd></div><div><dt>Paired comparison</dt><dd>Two systems evaluated on the same cases with results linked by case.</dd></div><div><dt>Sampling model</dt><dd>Assumptions describing how observed cases relate to a target population.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST · Confidence intervals for proportions</a><p>Wilson interval formula; application requires a justified sampling model.</p><span>Source checked 2026-12-11</span></li><li><a href="https://metr.org/time-horizons/">METR · Task-completion time horizons</a><p>Observed page says no longer actively updated, last updated 2026-09-08; method concerns human task duration and success probability.</p><span>Source checked 2026-12-11</span></li><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI · 2026 AI Index</a><p>Different technical, economic and social indicators retain different underlying measurement periods.</p><span>Source checked 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Scoped metadata migration and exact cost, paired-count and energy calculations, with symbolic required security profiles; supplied teaching inputs only.</p><pre><code>152 fictional USD/day: self-host 18 managed 12
+152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate
+153 exported IDs: [&#x27;D1&#x27;, &#x27;D3&#x27;] live: [&#x27;D1&#x27;] tombstones: [&#x27;D3&#x27;]
+153 D1 acctA/Bob: policy 2 None
+153 D3 deleted content: None
+154 paired summary: {&#x27;n&#x27;: 20, &#x27;baseline&#x27;: 15, &#x27;candidate&#x27;: 18, &#x27;difference_pp&#x27;: 15.0, &#x27;relative_percent&#x27;: 20.0}
+154 conditional Wilson for candidate fraction: [0.698962, 0.972134] not a paired-difference interval
+155 synthetic average facility MW: 72.0
+155 IT/facility MWh: 525600 630720 facility GWh: 630.72
+155 half-year GWh: 315.36
+156 hypothetical lifetime + migration: 20 years; exceeds hypothetical10: True
+156 new/new =&gt; H
+156 old/new =&gt; reject
+156 new/old =&gt; reject
+156 old/old =&gt; reject
+Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Scoped metadata migration, paired statistics, energy units and policy models.&quot;&quot;&quot;
+from fractions import Fraction
+import json
+import math
+
+
+SOURCE=[dict(id=&#x27;D1&#x27;,version=2,text=&#x27;policy 2&#x27;,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=False),
+        dict(id=&#x27;D2&#x27;,version=1,text=&#x27;private Bob&#x27;,owner=&#x27;Bob&#x27;,allowed=[&#x27;Bob&#x27;],deleted=False),
+        dict(id=&#x27;D3&#x27;,version=3,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=True)]
+
+
+def export_owned(records,actor):
+    required={&#x27;id&#x27;,&#x27;version&#x27;,&#x27;owner&#x27;,&#x27;allowed&#x27;,&#x27;deleted&#x27;}
+    result=[]
+    for record in records:
+        if not required&lt;=set(record):raise ValueError(&#x27;Required identity/version/permission/deletion metadata missing&#x27;)
+        if record[&#x27;owner&#x27;]!=actor:continue
+        if type(record[&#x27;deleted&#x27;]) is not bool or type(record[&#x27;version&#x27;]) is not int or record[&#x27;version&#x27;]&lt;1:raise ValueError(&#x27;Invalid typed metadata&#x27;)
+        if actor not in record[&#x27;allowed&#x27;]:raise ValueError(&#x27;Actor outside the declared export policy&#x27;)
+        if not record[&#x27;deleted&#x27;] and &#x27;text&#x27; not in record:raise ValueError(&#x27;Live content missing&#x27;)
+        result.append(dict(record,allowed=list(record[&#x27;allowed&#x27;])))
+    return json.dumps(result,sort_keys=True,ensure_ascii=False)
+
+
+def import_mapped(payload,identities):
+    records=json.loads(payload);result=[]
+    for source in records:
+        if source[&#x27;owner&#x27;] not in identities or any(a not in identities for a in source[&#x27;allowed&#x27;]):
+            raise ValueError(&#x27;Explicit mapping required; do not silently drop or broaden permissions&#x27;)
+        record=dict(source,owner=identities[source[&#x27;owner&#x27;]],allowed=[identities[a] for a in source[&#x27;allowed&#x27;]])
+        result.append(record)
+    return result
+
+
+def read_record(records,identifier,actor):
+    for record in records:
+        if record[&#x27;id&#x27;]==identifier and not record[&#x27;deleted&#x27;] and actor in record[&#x27;allowed&#x27;]:return record[&#x27;text&#x27;]
+    return None
+
+
+def paired_summary(both=14,baseline_only=1,candidate_only=4,neither=1):
+    cells=(both,baseline_only,candidate_only,neither)
+    if any(type(x) is not int or x&lt;0 for x in cells) or sum(cells)==0:raise ValueError(&#x27;Nonnegative paired counts required&#x27;)
+    n=sum(cells);baseline=both+baseline_only;candidate=both+candidate_only
+    delta=Fraction(candidate-baseline,n)
+    return dict(n=n,baseline=baseline,candidate=candidate,
+                difference_pp=float(delta*100),
+                relative_percent=float(Fraction(candidate-baseline,baseline)*100) if baseline else None)
+
+
+def wilson(successes,n,z=1.96):
+    if n&lt;1 or not 0&lt;=successes&lt;=n:raise ValueError(&#x27;Valid successes and sample size required&#x27;)
+    p=successes/n;denominator=1+z*z/n
+    center=(p+z*z/(2*n))/denominator
+    half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/denominator
+    return max(0,center-half),min(1,center+half)
+
+
+def facility_energy(average_it_mw=60,pue=Fraction(6,5),hours=8760):
+    &quot;&quot;&quot;PUE is the matched-period facility/IT energy ratio, not an average of ratios.&quot;&quot;&quot;
+    if average_it_mw&lt;0 or pue&lt;1 or hours&lt;0:raise ValueError(&#x27;Invalid selected energy parameters&#x27;)
+    it_mwh=average_it_mw*hours;facility_mwh=it_mwh*pue
+    return dict(average_facility_mw=average_it_mw*pue,it_mwh=it_mwh,
+                facility_mwh=facility_mwh,facility_gwh=facility_mwh/1000)
+
+
+def profile_allowed(client,server,required=&#x27;H&#x27;):
+    return required if required in client and required in server else None
+
+
+def main():
+    self_host=dict(setup_amortized=1,compute=12,storage=3,review=2)
+    managed=dict(service=10,review=2)
+    print(&#x27;152 fictional USD/day: self-host&#x27;,sum(self_host.values()),&#x27;managed&#x27;,sum(managed.values()))
+    print(&#x27;152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate&#x27;)
+    payload=export_owned(SOURCE,&#x27;Alice&#x27;);target=import_mapped(payload,{&#x27;Alice&#x27;:&#x27;acctA&#x27;})
+    print(&#x27;153 exported IDs:&#x27;,[d[&#x27;id&#x27;] for d in target],&#x27;live:&#x27;,[d[&#x27;id&#x27;] for d in target if not d[&#x27;deleted&#x27;]],&#x27;tombstones:&#x27;,[d[&#x27;id&#x27;] for d in target if d[&#x27;deleted&#x27;]])
+    print(&#x27;153 D1 acctA/Bob:&#x27;,read_record(target,&#x27;D1&#x27;,&#x27;acctA&#x27;),read_record(target,&#x27;D1&#x27;,&#x27;Bob&#x27;))
+    print(&#x27;153 D3 deleted content:&#x27;,read_record(target,&#x27;D3&#x27;,&#x27;acctA&#x27;))
+    print(&#x27;154 paired summary:&#x27;,paired_summary())
+    lower,upper=wilson(18,20)
+    print(&#x27;154 conditional Wilson for candidate fraction:&#x27;,f&#x27;[{lower:.6f}, {upper:.6f}]&#x27;,&#x27;not a paired-difference interval&#x27;)
+    values=facility_energy()
+    print(&#x27;155 synthetic average facility MW:&#x27;,float(values[&#x27;average_facility_mw&#x27;]))
+    print(&#x27;155 IT/facility MWh:&#x27;,values[&#x27;it_mwh&#x27;],int(values[&#x27;facility_mwh&#x27;]),&#x27;facility GWh:&#x27;,f&#x27;{float(values[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;155 half-year GWh:&#x27;,f&#x27;{float(facility_energy(hours=4380)[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;156 hypothetical lifetime + migration:&#x27;,15+5,&#x27;years; exceeds hypothetical10:&#x27;,15+5&gt;10)
+    old,new={&#x27;legacy&#x27;},{&#x27;legacy&#x27;,&#x27;H&#x27;}
+    for label,client,server in [(&#x27;new/new&#x27;,new,new),(&#x27;old/new&#x27;,old,new),(&#x27;new/old&#x27;,new,old),(&#x27;old/old&#x27;,old,old)]:
+        print(&#x27;156&#x27;,label,&#x27;=&gt;&#x27;,profile_allowed(client,server) or &#x27;reject&#x27;)
+    print(&#x27;Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/evidence-decisions">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Document updated 2026-09-08 · AI benchmark statistics and maintenance status</p><h3>Read the denominator and the update status</h3><p>The observed METR time-horizon page says it is no longer actively updated and identifies September 8, 2026 as its last update. Its method relates completion probability to human-expert task duration.</p><p><b>Course interpretation：</b>Retain task version, grading, resource budget, pairing and sampling assumptions alongside a score; do not present an archived methodology page as a live frontier ranking.</p><p class="metadata">Observed December 11, 2026; page last updated September 8; first publication unknown. The lesson’s 20 synthetic outcomes are unrelated to METR measurements.</p><a href="https://metr.org/time-horizons/">METR · Task-completion time horizons</a><p class="metadata"><a href="../../../en/lessons/154-technology-statistics-uncertainty/index.html">154</a> · Source checked 2026-12-11 · Next review 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/153-data-export-interoperability/index.html"><span>Previous lesson</span><strong>Data export, interoperability and platform migration</strong></a><a href="../../../en/lessons/155-ai-energy-industry-evidence/index.html"><span>Next lesson</span><strong>AI industry and energy data: scope and evidence</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/154.png?v=0.13.0" alt="Fourteen tasks succeed on both systems, one only on baseline, four only on candidate, and one on neither. Scores are 75% and 90%, with one regression despite three net gains."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

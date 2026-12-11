@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A 300 ms deadline shows why another permitted retry may still be too late."><meta name="color-scheme" content="light"><title>Network retries: backoff, deadlines and retry budgets · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/131-retry-budgets-backoff/index.html"><meta property="og:title" content="Network retries: backoff, deadlines and retry budgets"><meta property="og:description" content="A 300 ms deadline shows why another permitted retry may still be too late."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/131.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="131"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/131-retry-budgets-backoff/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/131-retry-budgets-backoff/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 11 / 131 · Deep dive · T06-L3 · <a href="../../../posters/en/131.png?v=0.11.0" data-open-poster>Enlarge</a></p><h1>Network retries: backoff, deadlines and retry budgets</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/22-observing-a-service-failure/index.html">22 · Network timeouts, retries and idempotency</a> · <a href="../../../en/lessons/56-designing-reliability-and-cost/index.html">56 · Service reliability, capacity and cost</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/131.png?v=0.11.0" data-open-poster><img src="../../../posters/en/131.png?v=0.11.0" alt="Attempt 1 runs from 0 to 100 ms and times out. After 40 ms, attempt 2 runs from 140 to 240. A further 80 ms delay would start attempt 3 at 320, beyond the 300 ms deadline, so it is not started." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic millisecond clock and fixed jitter choices, not latency measurements. One extra retry spent; the remaining one cannot override the deadline.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/131.png?v=0.11.0" download="131-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-10 · Next review 2027-06-11</p><p>An AI request times out twice. There is one retry left, but is there time to use it?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/22-observing-a-service-failure/index.html">Network timeouts, retries and idempotency</a> · <a href="../../../en/lessons/56-designing-reliability-and-cost/index.html">Service reliability, capacity and cost</a></p><section class="reading-section" id="section-0"><h2>Timeout does not establish the server outcome</h2><p>A timeout limits how long the client waits for an attempt. It does not prove that the server did nothing: a shopping order may have committed while its response was lost. Retrying a mutation therefore needs a suitable idempotency contract or an explicit reconciliation path. Some failures are transient; invalid credentials, invalid input or an exhausted billing balance usually require a different action.</p><p>An end-to-end deadline limits the total useful time for the operation, including connection setup, attempts and waiting. A retry budget limits additional load. A per-attempt timeout, total deadline and maximum extra retries answer different questions. Applying them together avoids letting many individually bounded attempts create an unexpectedly long and expensive user-visible operation.</p></section><section class="reading-section" id="section-1"><h2>Backoff spreads load instead of amplifying it</h2><p>If every failing client retries immediately, an overloaded service receives more work precisely when it has the least capacity. Backoff delays later attempts, often with an increasing cap. Jitter chooses different delays so clients do not all return at the same instant. Jitter reduces synchronization; it does not manufacture capacity or guarantee eventual success.</p><p>The teaching schedule uses a first jitter cap of 100 ms and a second cap of 200 ms, with selected delays 40 ms and 80 ms. These are disclosed fixed selections, not measurements or a recommendation for all networks. A real server’s valid Retry-After hint must be respected within the operation’s remaining deadline, and SDK-level retries must be included when calculating the total budget.</p></section><section class="reading-section" id="section-2"><h2>Trace the deadline before the next attempt</h2><p>Start at 0 ms with a 300 ms absolute deadline, 100 ms attempt timeout and at most two extra retries. Attempt 1 runs 0–100 and times out. After a 40 ms selected delay, attempt 2 starts at 140 and times out at 240. One extra retry has been used, so one remains in the count budget. The operation has made two attempts in total.</p><p>The next selected delay is 80 ms, so the planned third start would be 240 + 80 = 320 ms. That exceeds the 300 ms deadline. Do not sleep and then launch a useless attempt; at 240 ms stop scheduling it. The count budget alone would have permitted another retry, but the deadline rejects it. Actual implementations should also cap each attempt timeout to the remaining useful time.</p></section><section class="reading-section" id="section-3"><h2>Budgets apply across layers</h2><p>If three application attempts each trigger three SDK attempts, the downstream can receive up to nine attempts rather than three. Additional retrying layers multiply the work again. Choose a responsible layer, propagate deadlines and cancellation, and distinguish a per-request attempt cap from a shared system-wide retry quota. Both can be useful, but they enforce different load boundaries.</p><p>As a counterexample, a request with zero extra-retry budget must stop after its first failure even if enough time remains. Conversely, a large retry quota cannot override an expired deadline. A circuit breaker or admission controller can further stop work under persistent failure. Such controls change overload behavior, but do not replace correct authorization, idempotency or outcome reconciliation.</p></section><section class="reading-section" id="section-4"><h2>Current AI APIs make error classification practical</h2><p>OpenAI’s current rate-limit guidance observed on December 10, 2026 distinguishes temporary throttling from balance or spending limits, notes existing SDK retries and warns that unsuccessful requests contribute to rate usage. The practical lesson is to inspect the reported error and avoid wrapping every failure in an unbounded generic retry loop. Documentation observation is not a new universal protocol rule.</p><p>AWS’s retry guidance and Google SRE’s overload discussion supply complementary engineering context. Our times are synthetic and no AI API or network service is contacted. For a real assistant, report total attempts, elapsed time, cancellation and final outcome together. A lower visible error count bought with uncontrolled retries can hide higher cost and a less stable downstream service.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Set limits</h3><p>Deadline 300 ms; each attempt≤100 ms; at most 2 extra retries.</p></div><div class="worked-step"><h3>First failure</h3><p>Attempt 1: 0–100; selected wait 40.</p></div><div class="worked-step"><h3>Second failure</h3><p>Attempt 2: 140–240; 1 extra retry remains.</p></div><div class="worked-step"><h3>Stop before waiting</h3><p>Planned start 320&gt;300; do not launch attempt 3.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>A timeout proves no side effect occurred.</h3><p>The response may be lost after the server commits.</p></div><div class="distinction"><h3>Retry count alone bounds the operation.</h3><p>Total time and shared downstream load need their own limits.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Avoid retry multiplication</h2><p>Application and SDK retries must share an understood budget, with cancellation and deadlines propagated across calls.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Classify current API failures</h2><p>Observed OpenAI guidance distinguishes temporary throttling from balance and spending errors; repeated requests do not fix every 429.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Separate per-attempt timeout, deadline and retry budget.</li><li>Use backoff and jitter within the remaining deadline.</li><li>Retry side effects only with an appropriate outcome contract.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Deadline</dt><dd>The latest useful time for the whole operation.</dd></div><div><dt>Jitter</dt><dd>Deliberately varying a retry delay to reduce synchronization.</dd></div><div><dt>Retry budget</dt><dd>A limit on additional attempts or shared retry load.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">AWS · Timeouts, retries, and backoff with jitter</a><p>Timeouts, retries, side effects and jitter in distributed services.</p><span>Source checked 2026-12-10</span></li><li><a href="https://sre.google/sre-book/handling-overload/">Google SRE · Handling Overload</a><p>Retry budgets and overload amplification.</p><span>Source checked 2026-12-10</span></li><li><a href="https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors">OpenAI · Rate-limit troubleshooting</a><p>Observed current distinctions among temporary throttling, balance and spending limits, SDK retries and failed-request usage.</p><span>Source checked 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Synthetic batch admission, stream ordering, retry deadlines and cancellation identities; no provider, GPU or network measurements.</p><pre><code>129 continuous steps: [(1, [&#x27;A1&#x27;, &#x27;B1 done&#x27;]), (2, [&#x27;A2&#x27;, &#x27;C1&#x27;]), (3, [&#x27;A3 done&#x27;, &#x27;C2 done&#x27;])] finish: {&#x27;B&#x27;: 1, &#x27;A&#x27;: 3, &#x27;C&#x27;: 3} makespan: 3
+129 static steps: [(1, [&#x27;A1&#x27;, &#x27;B1 done&#x27;]), (2, [&#x27;A2&#x27;]), (3, [&#x27;A3 done&#x27;]), (4, [&#x27;C1&#x27;]), (5, [&#x27;C2 done&#x27;])] finish: {&#x27;B&#x27;: 1, &#x27;A&#x27;: 3, &#x27;C&#x27;: 5} makespan: 5
+130 TCP B before A: []
+130 TCP after A: [&#x27;A&#x27;, &#x27;B&#x27;]
+130 QUIC B on separate stream: [&#x27;B&#x27;]
+130 QUIC later offset on same stream: []
+131 attempts, next planned start, extra retries spent: ([(0, 100), (140, 240)], 320, 1)
+131 zero retry budget: ([(0, 100)], None, 0)
+132 cancelled text/state/late chunk accepted: AB cancelled False
+132 bounded buffer states: [[&#x27;A&#x27;], [&#x27;A&#x27;, &#x27;B&#x27;], [&#x27;A&#x27;, &#x27;B&#x27;], [&#x27;B&#x27;], [&#x27;B&#x27;, &#x27;C&#x27;]]
+Scope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Synthetic clocks, queues and stream identities; no inference or network runs.&quot;&quot;&quot;
+from collections import deque
+
+
+def decode_schedule(requests,slots=2,continuous=True):
+    if slots&lt;1 or len({r[&#x27;id&#x27;] for r in requests})!=len(requests):raise ValueError(&#x27;Positive capacity and unique IDs required&#x27;)
+    if any(r[&#x27;arrival&#x27;]&lt;0 or r[&#x27;decode_steps&#x27;]&lt;1 for r in requests):raise ValueError(&#x27;Nonnegative arrivals and positive work required&#x27;)
+    waiting=deque();future=deque(sorted(enumerate(requests),key=lambda pair:(pair[1][&#x27;arrival&#x27;],pair[0])))
+    active=[];time=0;rows=[];finished={}
+    while future or waiting or active:
+        while future and future[0][1][&#x27;arrival&#x27;]&lt;=time:
+            _,r=future.popleft();waiting.append(dict(r,emitted=0))
+        if continuous or not active:
+            while waiting and len(active)&lt;slots:active.append(waiting.popleft())
+        if not active:
+            if future:time=future[0][1][&#x27;arrival&#x27;];continue
+            break
+        time+=1;row=[];remaining=[]
+        for request in active:
+            request[&#x27;emitted&#x27;]+=1
+            done=request[&#x27;emitted&#x27;]==request[&#x27;decode_steps&#x27;]
+            row.append(request[&#x27;id&#x27;]+str(request[&#x27;emitted&#x27;])+(&#x27; done&#x27; if done else &#x27;&#x27;))
+            if done:finished[request[&#x27;id&#x27;]]=time
+            else:remaining.append(request)
+        rows.append((time,row));active=remaining
+    return rows,finished,time
+
+
+class OrderedBytes:
+    &quot;&quot;&quot;An illustrative reassembly model for selected nonoverlapping chunks.&quot;&quot;&quot;
+    def __init__(self):self.expected=0;self.pending={}
+    def receive(self,offset,size,label):
+        if offset&lt;self.expected or size&lt;=0:return []
+        self.pending[offset]=(size,label);delivered=[]
+        while self.expected in self.pending:
+            size,label=self.pending.pop(self.expected)
+            self.expected+=size;delivered.append(label)
+        return delivered
+
+
+def retry_plan(deadline=300,timeout=100,max_extra=2,jitter=(40,80),caps=(100,200)):
+    if deadline&lt;=0 or timeout&lt;=0 or max_extra&lt;0:raise ValueError(&#x27;Invalid retry contract&#x27;)
+    attempts=[];start=0;next_planned=None
+    for index in range(max_extra+1):
+        if start&gt;=deadline:break
+        end=min(start+timeout,deadline);attempts.append((start,end))
+        if index==max_extra or end&gt;=deadline:break
+        delay=jitter[index]
+        if not 0&lt;=delay&lt;=caps[index]:raise ValueError(&#x27;Selected jitter outside its cap&#x27;)
+        next_planned=end+delay
+        if next_planned&gt;=deadline:break
+        start=next_planned
+    return attempts,next_planned,len(attempts)-1
+
+
+class Generation:
+    def __init__(self,identifier):
+        self.identifier=identifier;self.state=&#x27;streaming&#x27;;self.next_sequence=0;self.text=&#x27;&#x27;
+    def receive(self,identifier,sequence,text):
+        if self.state!=&#x27;streaming&#x27; or identifier!=self.identifier or sequence!=self.next_sequence:return False
+        self.text+=text;self.next_sequence+=1;return True
+    def cancel(self):
+        if self.state==&#x27;streaming&#x27;:self.state=&#x27;cancelled&#x27;
+
+
+class ChunkBuffer:
+    def __init__(self,capacity=2):self.capacity=capacity;self.items=deque()
+    def offer(self,text):
+        if len(self.items)&gt;=self.capacity:return False
+        self.items.append(text);return True
+    def consume(self):return self.items.popleft()
+
+
+def main():
+    requests=[{&#x27;id&#x27;:&#x27;A&#x27;,&#x27;arrival&#x27;:0,&#x27;decode_steps&#x27;:3},{&#x27;id&#x27;:&#x27;B&#x27;,&#x27;arrival&#x27;:0,&#x27;decode_steps&#x27;:1},{&#x27;id&#x27;:&#x27;C&#x27;,&#x27;arrival&#x27;:1,&#x27;decode_steps&#x27;:2}]
+    for continuous in [True,False]:
+        rows,finished,time=decode_schedule(requests,continuous=continuous)
+        label=&#x27;continuous&#x27; if continuous else &#x27;static&#x27;
+        print(&#x27;129&#x27;,label,&#x27;steps:&#x27;,rows,&#x27;finish:&#x27;,finished,&#x27;makespan:&#x27;,time)
+    tcp=OrderedBytes()
+    print(&#x27;130 TCP B before A:&#x27;,tcp.receive(100,100,&#x27;B&#x27;))
+    print(&#x27;130 TCP after A:&#x27;,tcp.receive(0,100,&#x27;A&#x27;))
+    first,second=OrderedBytes(),OrderedBytes()
+    print(&#x27;130 QUIC B on separate stream:&#x27;,second.receive(0,100,&#x27;B&#x27;))
+    print(&#x27;130 QUIC later offset on same stream:&#x27;,first.receive(100,100,&#x27;B&#x27;))
+    print(&#x27;131 attempts, next planned start, extra retries spent:&#x27;,retry_plan())
+    print(&#x27;131 zero retry budget:&#x27;,retry_plan(max_extra=0))
+    generation=Generation(&#x27;g7&#x27;);generation.receive(&#x27;g7&#x27;,0,&#x27;A&#x27;);generation.receive(&#x27;g7&#x27;,1,&#x27;B&#x27;);generation.cancel()
+    accepted=generation.receive(&#x27;g7&#x27;,2,&#x27;C&#x27;)
+    print(&#x27;132 cancelled text/state/late chunk accepted:&#x27;,generation.text,generation.state,accepted)
+    buffer=ChunkBuffer();states=[]
+    for text in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]:buffer.offer(text);states.append(list(buffer.items))
+    buffer.consume();states.append(list(buffer.items));buffer.offer(&#x27;C&#x27;);states.append(list(buffer.items))
+    print(&#x27;132 bounded buffer states:&#x27;,states)
+    print(&#x27;Scope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/serving-transport">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-10 · API errors and bounded retries</p><h3>Classify the failure before retrying</h3><p>The observed OpenAI guide distinguishes temporary throttling from balance and spending limits,and discusses SDK retries and unsuccessful-request usage.</p><p><b>Course interpretation：</b>Use an end-to-end deadline and account for retries at every layer;repeated calls cannot resolve every reported429.</p><p class="metadata">Observed December10,2026;first publication unknown. Relative update labels were not converted into an invented release date;no API request or billing action was made.</p><a href="https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors">OpenAI · Rate-limit troubleshooting</a><p class="metadata"><a href="../../../en/lessons/131-retry-budgets-backoff/index.html">131</a> · Source checked 2026-12-10 · Next review 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/130-tcp-quic-reliable-transport/index.html"><span>Previous lesson</span><strong>TCP, QUIC and reliable transport</strong></a><a href="../../../en/lessons/132-streaming-ai-backpressure/index.html"><span>Next lesson</span><strong>Streaming AI responses, cancellation and backpressure</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/131.png?v=0.11.0" alt="Attempt 1 runs from 0 to 100 ms and times out. After 40 ms, attempt 2 runs from 140 to 240. A further 80 ms delay would start attempt 3 at 320, beyond the 300 ms deadline, so it is not started."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

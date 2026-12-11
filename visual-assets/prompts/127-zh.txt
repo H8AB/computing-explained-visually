@@ -1,0 +1,9 @@
+Use case: scientific-educational. Finished1024x1536portrait computer-science teaching poster for generaladultreaders. Integrated meaningful diagrams plus readable concise text; ivorypaper/navyheadings/orangeandtealhighlights consistentwith existingproject. Clear visual hierarchy, direct exact title, no metaphoricheadline. At least32pxsafeoutermargin, no textclipping, sufficientgutters. Original educational illustrations; arrows only for actual causality/reference. No exercise, logos, decoration unrelated to mechanism. Mainmechanisms and exactworkedexample must be insideimage. ContemporaryAIworkflow partofthevisualstory; no detachednewscard. Use only requestedlanguage except standardAPI names, IDs and formulas.
+主标题：有界队列、生产者消费者与背压
+副标题：两个等待位置，说明谁进入、谁等待，以及如何关闭。
+1. 图片生产者→两格先进先出队列→AI标注消费者。容量2只计算等待项；运行中任务和图片字节数是另外的资源。
+2. 九行精确状态表：放A→[A]；放B→[A,B]；尝试放C→等待，[A,B]；取A→[B]；重试放C→[B,C]；取B→[C]；取C→[]；关闭→[]；放D→拒绝，[]。C等待时画在队列外，不能画进已满的格子。成功接入3项，消费3项。始终满足0≤队列长度≤2。
+3. 互斥锁与条件变量流程：持锁→当已满且未关闭时等待→重新取得锁并重查→未关闭才放入→通知消费者→解锁。消费者相应检查非空。通知不等于预留位置；一次大小快照不能保证下一次放入或取出不会阻塞。
+4. 关闭状态：打开且空＝可能等待；关闭但有项目＝允许取完；关闭且空＝不会再有项目。关闭拒绝新放入，并唤醒等待者。取出不等于持久完成，取出后失败需另设确认与重试办法。
+5. AI请求链路：接入队列→主动推理→结果。限制等待项，不等于限制运行任务或缓存内存。下游较慢，应向上传递背压，或明确拒绝、丢弃；队列更大不能修复长期过载。当前Ray Serve分别限制排队与处理中请求。
+页脚：固定先进先出教学轨迹，不代表吞吐测量、持久投递或完整Ray实现。取消需要区分等待、运行与已完成工作。

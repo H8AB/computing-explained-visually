@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Move a knowledge assistant’s records without losing identity, versions, permissions or deletion state."><meta name="color-scheme" content="light"><title>Data export, interoperability and platform migration · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/153-data-export-interoperability/index.html"><meta property="og:title" content="Data export, interoperability and platform migration"><meta property="og:description" content="Move a knowledge assistant’s records without losing identity, versions, permissions or deletion state."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/153.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="153"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/153-data-export-interoperability/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/153-data-export-interoperability/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 13 / 153 · Deep dive · T12-L2 · <a href="../../../posters/en/153.png?v=0.13.0" data-open-poster>Enlarge</a></p><h1>Data export, interoperability and platform migration</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/35-governed-data-for-ai/index.html">35 · Data governance for AI</a> · <a href="../../../en/lessons/60-how-technology-shapes-social-outcomes/index.html">60 · Computing standards and social effects</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/153.png?v=0.13.0" data-open-poster><img src="../../../posters/en/153.png?v=0.13.0" alt="Alice’s export contains live D1 and deleted D3, excluding Bob’s D2. Mapping Alice to acctA preserves D1 access and D3’s tombstone, with Bob still denied." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic scoped migration, no platform connection. Metadata description is not permission enforcement; explicit target checks are required.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/153.png?v=0.13.0" download="153-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-11 · Next review 2027-06-11</p><p>A platform offers a data export. Will the imported assistant preserve what each user may read?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/60-how-technology-shapes-social-outcomes/index.html">Computing standards and social effects</a> · <a href="../../../en/lessons/35-governed-data-for-ai/index.html">Data governance for AI</a></p><section class="reading-section" id="section-0"><h2>A file format is only one layer of interoperability</h2><p>Exporting data means producing bytes that another system can read. Interoperability also requires preserving what the records mean and how they may be used. A JSON file can be syntactically valid while losing units, versions, relationships or access rules. An AI assistant migrated to a new platform can therefore appear to have all its documents while returning different or unauthorized answers.</p><p>Describe the exchange contract before moving data: identifiers, encoding, field meanings, versions, relationships, allowed readers and deletion state. Some application behavior depends on proprietary features that a format does not represent. A portable data file is valuable, but it is not a complete copy of an application, its permission system or the organization’s operating procedures.</p></section><section class="reading-section" id="section-1"><h2>Trace a scoped knowledge migration</h2><p>The synthetic source contains D1 version 2, whose text is policy 2 and whose owner and allowed reader are Alice. D2 belongs to Bob and is outside this migration’s authorized scope. D3 is Alice’s version 3 deletion marker, with no retained document text. The authorized export selects D1 and D3, rather than every record that happens to exist in the source.</p><p>The target identity map explicitly translates Alice to acctA. Import D1 with its identifier, version, text and mapped allowed reader; import D3 as a tombstone, not a live document. The expected target has one readable live document, D1, and one deletion marker, D3. Bob still cannot read D1. These expectations specify behavior, not merely a count of transferred files.</p></section><section class="reading-section" id="section-2"><h2>Check both bytes and semantics</h2><p>A digest can confirm exact exported bytes when the reference digest and transfer are trusted. If the target uses a different serialization, define a canonical representation or compare specified semantic fields instead of expecting arbitrary JSON formatting to match byte for byte. Duplicate identifiers, missing references or silently converted numeric values can still change meaning even when a parser accepts the file.</p><p>A CSV containing only D1’s text loses its access list, version and D3’s deletion marker. Importing that text as public or resurrecting D3 would violate the exchange contract. Reject an unmapped identity or unresolved required field rather than silently granting broad access. Record any intentional transformation so that the migration result can be reviewed and reversed where appropriate.</p></section><section class="reading-section" id="section-3"><h2>Migration includes dependencies and exit costs</h2><p>Embeddings, indexes, tool configuration and evaluation fixtures may depend on a model, tokenizer or provider interface. Keeping source text is often more portable than keeping only an opaque index, but rebuilding can cost time and computation. A target’s search ranking may change even with identical documents. Preserve the source of truth and define which outcomes must remain stable versus which will be re-evaluated.</p><p>Export capability does not automatically include a license to redistribute every third-party document or permission to move private data to another destination. Review the actual authorized scope and relevant agreements. Operational exit costs also include identity remapping, workflow changes, monitoring and rollback. These are concrete engineering and organizational tasks rather than a reason to treat every open format as sufficient interoperability.</p></section><section class="reading-section" id="section-4"><h2>Current AI protocols have a narrower scope</h2><p>The MCP architecture overview observed on December 11, 2026 explicitly focuses on context exchange rather than dictating how an AI application uses models or manages context. This current draft documentation illustrates why a shared tool protocol is not a universal application-export format. W3C data best practices and DCAT 3 separately emphasize metadata and access-rights description; descriptions do not themselves enforce permissions.</p><p>The complete fixture here serializes selected records and verifies identities, versions, content and tombstones. It contacts no platform and claims no compatibility certification. A friendly migration explanation should tell users what was transferred, what changed and what still needs checking. The durable lesson is to test the meaning and authority of migrated data, not only the fact that a download completed.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Select scope</h3><p>Export Alice’s D1 and D3; exclude Bob’s D2.</p></div><div class="worked-step"><h3>Map identity</h3><p>Translate Alice to acctA explicitly.</p></div><div class="worked-step"><h3>Import semantics</h3><p>Keep D1 version 2, text policy 2 and mapped access; keep D3 deleted.</p></div><div class="worked-step"><h3>Verify behavior</h3><p>One live document and one tombstone; acctA can read D1, Bob cannot.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>Valid JSON means a correct migration.</h3><p>The target must preserve defined meaning and authority.</p></div><div class="distinction"><h3>A shared tool protocol exports the whole application.</h3><p>Protocol scope and full application state are different.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Count the actual exit work</h2><p>Identity mapping, source preservation, index rebuilds, workflow changes and recovery contribute to platform migration effort.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Context exchange is not full portability</h2><p>Observed MCP draft architecture has a defined scope; source data, model-dependent indexes and application behavior still need separate migration contracts.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Define the exchange contract before choosing a format.</li><li>Preserve versions, permissions and deletion state.</li><li>Verify target behavior, not only file counts.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Interoperability</dt><dd>Systems exchange information while preserving agreed meaning and behavior.</dd></div><div><dt>Tombstone</dt><dd>A marker retaining the fact and version of a deletion.</dd></div><div><dt>Identity map</dt><dd>An explicit correspondence between source and target principals.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.w3.org/TR/dwbp/">W3C · Data on the Web Best Practices</a><p>Metadata, provenance, versioning and understandable reuse.</p><span>Source checked 2026-12-11</span></li><li><a href="https://www.w3.org/TR/vocab-dcat-3/">W3C · DCAT 3</a><p>Dataset metadata, versions and access-rights description, not enforcement.</p><span>Source checked 2026-12-11</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc8259.html">IETF · RFC8259 JSON</a><p>Data-interchange syntax is distinct from application semantics.</p><span>Source checked 2026-12-11</span></li><li><a href="https://modelcontextprotocol.io/docs/draft/learn/architecture">MCP · Draft Architecture Overview</a><p>Observed draft scope focuses on context exchange, not complete AI application state management.</p><span>Source checked 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Scoped metadata migration and exact cost, paired-count and energy calculations, with symbolic required security profiles; supplied teaching inputs only.</p><pre><code>152 fictional USD/day: self-host 18 managed 12
+152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate
+153 exported IDs: [&#x27;D1&#x27;, &#x27;D3&#x27;] live: [&#x27;D1&#x27;] tombstones: [&#x27;D3&#x27;]
+153 D1 acctA/Bob: policy 2 None
+153 D3 deleted content: None
+154 paired summary: {&#x27;n&#x27;: 20, &#x27;baseline&#x27;: 15, &#x27;candidate&#x27;: 18, &#x27;difference_pp&#x27;: 15.0, &#x27;relative_percent&#x27;: 20.0}
+154 conditional Wilson for candidate fraction: [0.698962, 0.972134] not a paired-difference interval
+155 synthetic average facility MW: 72.0
+155 IT/facility MWh: 525600 630720 facility GWh: 630.72
+155 half-year GWh: 315.36
+156 hypothetical lifetime + migration: 20 years; exceeds hypothetical10: True
+156 new/new =&gt; H
+156 old/new =&gt; reject
+156 new/old =&gt; reject
+156 old/old =&gt; reject
+Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Scoped metadata migration, paired statistics, energy units and policy models.&quot;&quot;&quot;
+from fractions import Fraction
+import json
+import math
+
+
+SOURCE=[dict(id=&#x27;D1&#x27;,version=2,text=&#x27;policy 2&#x27;,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=False),
+        dict(id=&#x27;D2&#x27;,version=1,text=&#x27;private Bob&#x27;,owner=&#x27;Bob&#x27;,allowed=[&#x27;Bob&#x27;],deleted=False),
+        dict(id=&#x27;D3&#x27;,version=3,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=True)]
+
+
+def export_owned(records,actor):
+    required={&#x27;id&#x27;,&#x27;version&#x27;,&#x27;owner&#x27;,&#x27;allowed&#x27;,&#x27;deleted&#x27;}
+    result=[]
+    for record in records:
+        if not required&lt;=set(record):raise ValueError(&#x27;Required identity/version/permission/deletion metadata missing&#x27;)
+        if record[&#x27;owner&#x27;]!=actor:continue
+        if type(record[&#x27;deleted&#x27;]) is not bool or type(record[&#x27;version&#x27;]) is not int or record[&#x27;version&#x27;]&lt;1:raise ValueError(&#x27;Invalid typed metadata&#x27;)
+        if actor not in record[&#x27;allowed&#x27;]:raise ValueError(&#x27;Actor outside the declared export policy&#x27;)
+        if not record[&#x27;deleted&#x27;] and &#x27;text&#x27; not in record:raise ValueError(&#x27;Live content missing&#x27;)
+        result.append(dict(record,allowed=list(record[&#x27;allowed&#x27;])))
+    return json.dumps(result,sort_keys=True,ensure_ascii=False)
+
+
+def import_mapped(payload,identities):
+    records=json.loads(payload);result=[]
+    for source in records:
+        if source[&#x27;owner&#x27;] not in identities or any(a not in identities for a in source[&#x27;allowed&#x27;]):
+            raise ValueError(&#x27;Explicit mapping required; do not silently drop or broaden permissions&#x27;)
+        record=dict(source,owner=identities[source[&#x27;owner&#x27;]],allowed=[identities[a] for a in source[&#x27;allowed&#x27;]])
+        result.append(record)
+    return result
+
+
+def read_record(records,identifier,actor):
+    for record in records:
+        if record[&#x27;id&#x27;]==identifier and not record[&#x27;deleted&#x27;] and actor in record[&#x27;allowed&#x27;]:return record[&#x27;text&#x27;]
+    return None
+
+
+def paired_summary(both=14,baseline_only=1,candidate_only=4,neither=1):
+    cells=(both,baseline_only,candidate_only,neither)
+    if any(type(x) is not int or x&lt;0 for x in cells) or sum(cells)==0:raise ValueError(&#x27;Nonnegative paired counts required&#x27;)
+    n=sum(cells);baseline=both+baseline_only;candidate=both+candidate_only
+    delta=Fraction(candidate-baseline,n)
+    return dict(n=n,baseline=baseline,candidate=candidate,
+                difference_pp=float(delta*100),
+                relative_percent=float(Fraction(candidate-baseline,baseline)*100) if baseline else None)
+
+
+def wilson(successes,n,z=1.96):
+    if n&lt;1 or not 0&lt;=successes&lt;=n:raise ValueError(&#x27;Valid successes and sample size required&#x27;)
+    p=successes/n;denominator=1+z*z/n
+    center=(p+z*z/(2*n))/denominator
+    half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/denominator
+    return max(0,center-half),min(1,center+half)
+
+
+def facility_energy(average_it_mw=60,pue=Fraction(6,5),hours=8760):
+    &quot;&quot;&quot;PUE is the matched-period facility/IT energy ratio, not an average of ratios.&quot;&quot;&quot;
+    if average_it_mw&lt;0 or pue&lt;1 or hours&lt;0:raise ValueError(&#x27;Invalid selected energy parameters&#x27;)
+    it_mwh=average_it_mw*hours;facility_mwh=it_mwh*pue
+    return dict(average_facility_mw=average_it_mw*pue,it_mwh=it_mwh,
+                facility_mwh=facility_mwh,facility_gwh=facility_mwh/1000)
+
+
+def profile_allowed(client,server,required=&#x27;H&#x27;):
+    return required if required in client and required in server else None
+
+
+def main():
+    self_host=dict(setup_amortized=1,compute=12,storage=3,review=2)
+    managed=dict(service=10,review=2)
+    print(&#x27;152 fictional USD/day: self-host&#x27;,sum(self_host.values()),&#x27;managed&#x27;,sum(managed.values()))
+    print(&#x27;152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate&#x27;)
+    payload=export_owned(SOURCE,&#x27;Alice&#x27;);target=import_mapped(payload,{&#x27;Alice&#x27;:&#x27;acctA&#x27;})
+    print(&#x27;153 exported IDs:&#x27;,[d[&#x27;id&#x27;] for d in target],&#x27;live:&#x27;,[d[&#x27;id&#x27;] for d in target if not d[&#x27;deleted&#x27;]],&#x27;tombstones:&#x27;,[d[&#x27;id&#x27;] for d in target if d[&#x27;deleted&#x27;]])
+    print(&#x27;153 D1 acctA/Bob:&#x27;,read_record(target,&#x27;D1&#x27;,&#x27;acctA&#x27;),read_record(target,&#x27;D1&#x27;,&#x27;Bob&#x27;))
+    print(&#x27;153 D3 deleted content:&#x27;,read_record(target,&#x27;D3&#x27;,&#x27;acctA&#x27;))
+    print(&#x27;154 paired summary:&#x27;,paired_summary())
+    lower,upper=wilson(18,20)
+    print(&#x27;154 conditional Wilson for candidate fraction:&#x27;,f&#x27;[{lower:.6f}, {upper:.6f}]&#x27;,&#x27;not a paired-difference interval&#x27;)
+    values=facility_energy()
+    print(&#x27;155 synthetic average facility MW:&#x27;,float(values[&#x27;average_facility_mw&#x27;]))
+    print(&#x27;155 IT/facility MWh:&#x27;,values[&#x27;it_mwh&#x27;],int(values[&#x27;facility_mwh&#x27;]),&#x27;facility GWh:&#x27;,f&#x27;{float(values[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;155 half-year GWh:&#x27;,f&#x27;{float(facility_energy(hours=4380)[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;156 hypothetical lifetime + migration:&#x27;,15+5,&#x27;years; exceeds hypothetical10:&#x27;,15+5&gt;10)
+    old,new={&#x27;legacy&#x27;},{&#x27;legacy&#x27;,&#x27;H&#x27;}
+    for label,client,server in [(&#x27;new/new&#x27;,new,new),(&#x27;old/new&#x27;,old,new),(&#x27;new/old&#x27;,new,old),(&#x27;old/old&#x27;,old,old)]:
+        print(&#x27;156&#x27;,label,&#x27;=&gt;&#x27;,profile_allowed(client,server) or &#x27;reject&#x27;)
+    print(&#x27;Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/evidence-decisions">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-11 · AI context protocols and application migration</p><h3>Context exchange is not a complete application export</h3><p>The observed MCP architecture draft explicitly focuses on context exchange without defining how an AI application uses models or manages its complete state.</p><p><b>Course interpretation：</b>A migration contract still needs field semantics, identity mapping, authorization, deletion state and behavioral checks; rebuild model-dependent indexes from authorized source records.</p><p class="metadata">Observed December 11, 2026; first publication unknown. Explicit draft documentation, not a complete application portability standard or evidence that a real migration succeeded.</p><a href="https://modelcontextprotocol.io/docs/draft/learn/architecture">MCP · Draft Architecture Overview</a><p class="metadata"><a href="../../../en/lessons/153-data-export-interoperability/index.html">153</a> · Source checked 2026-12-11 · Next review 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/152-open-source-licenses-operating-costs/index.html"><span>Previous lesson</span><strong>Open-source licenses, model openness and operating costs</strong></a><a href="../../../en/lessons/154-technology-statistics-uncertainty/index.html"><span>Next lesson</span><strong>Technology statistics: denominators, samples and uncertainty</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/153.png?v=0.13.0" alt="Alice’s export contains live D1 and deleted D3, excluding Bob’s D2. Mapping Alice to acctA preserves D1 access and D3’s tombstone, with Bob still denied."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

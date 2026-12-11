@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Carry and signed overflow answer different questions."><meta name="color-scheme" content="light"><title>Binary addition, carry and overflow · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/121-binary-addition-carry/index.html"><meta property="og:title" content="Binary addition, carry and overflow"><meta property="og:description" content="Carry and signed overflow answer different questions."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/121.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="121"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/121-binary-addition-carry/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/121-binary-addition-carry/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 11 / 121 · Deep dive · T04-L1 · <a href="../../../posters/en/121.png?v=0.11.0" data-open-poster>Enlarge</a></p><h1>Binary addition, carry and overflow</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/05-bits-and-encoding/index.html">05 · Information encoding and compression</a> · <a href="../../../en/lessons/25-from-switches-to-a-computer/index.html">25 · The parts of a computer</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/121.png?v=0.11.0" data-open-poster><img src="../../../posters/en/121.png?v=0.11.0" alt="Four full-adder stages process 0111+0011 from bit 0 to bit 3. Sum bits low-to-high 0,1,0,1; carries 1,1,1,0. Stored 1010 means unsigned 10 or signed-6; signed overflow true despite final carry 0." width="1024" height="1536" fetchpriority="high"></a><figcaption>Exactly four bits; ripple-carry trace, not measured chip timing.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/121.png?v=0.11.0" download="121-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-11 · Next review 2027-06-11</p><p>A four-bit adder returns 1010 for 0111+0011. Is that 10 or-6?</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/25-from-switches-to-a-computer/index.html">The parts of a computer</a> · <a href="../../../en/lessons/05-bits-and-encoding/index.html">Information encoding and compression</a></p><section class="reading-section" id="section-0"><h2>One bit adds three inputs</h2><p>A full adder takes one bit from each operand and the carry from the preceding position. Its sum bit is a XOR b XOR carry_in. Its carry_out is (a AND b) OR ((a XOR b) AND carry_in). XOR is one when its inputs differ, so the equations distinguish the digit kept at this position from the value carried onward.</p><p>Connect four such stages for a four-bit ripple-carry adder. Addition starts at the least significant bit, the rightmost written digit. A carry may propagate through several stages before the final outputs settle. The mathematical trace does not imply all stages finish instantaneously, and a faster hardware adder can organize carry calculation differently.</p></section><section class="reading-section" id="section-1"><h2>Follow 0111 plus 0011 from right to left</h2><p>Choose a=0111, b=0011 and initial carry zero. At bit 0, 1+1+0=2, so sum 0=0 and carry 1=1. At bit 1, 1+1+1=3, so sum 1=1 and carry 2=1. At bit 2, 1+0+1=2, so sum 2=0 and carry 3=1.</p><p>At the most significant bit 3, 0+0+1=1, so sum 3=1 and carry 4=0. Reading the stored result from bit 3 down to bit 0 gives 1010. The four rows are ordered by processing direction, not by the left-to-right reading order of the final binary number. Every carry becomes the following row’s carry input.</p></section><section class="reading-section" id="section-2"><h2>The same result bits have different meanings</h2><p>Under unsigned interpretation, four bits represent 0 through 15; operands 0111 and 0011 mean 7 and 3, and result 1010 means 10. This sum fits, so there is no unsigned overflow. Under four-bit two’s complement, the representable range is-8 through 7; the same result 1010 means-6, which is not the mathematical sum of 7 and 3.</p><p>Signed overflow occurred because two nonnegative inputs produced a negative stored result. Equivalently for this two’s-complement addition, carry into the sign position differs from carry out:1 XOR 0=1. Carry out alone is insufficient: here it is zero even though signed overflow occurred. Interpretation and selected width are part of the calculation contract.</p></section><section class="reading-section" id="section-3"><h2>Hardware bits do not decide language policy</h2><p>A processor instruction can retain the low fixed-width bits while software applies a separate rule for out-of-range values. The checked RV32I specification describes low-width integer results without arithmetic overflow exceptions. That is one instruction-set contract; it does not establish the semantics of all languages, libraries or safety-critical applications.</p><p>Python’s ordinary integers grow as necessary, while explicitly selected machine-word types have other rules. A bill calculator may reject an out-of-range amount before arithmetic, and an image operation may clamp its result. Wrapping, saturating and checked arithmetic are different choices, with different failure behavior. Do not infer a safe business result from a correct bit-level sum.</p></section><section class="reading-section" id="section-4"><h2>Low-bit AI formats need an explicit number format</h2><p>NVIDIA’s November 5,2026 discussion of memory efficiency describes NVFP4 values with scaling. A four-bit floating format is not the same as the four-bit two’s-complement integer in this worked example. A bit count alone does not specify representable values, scaling metadata, rounding behavior or error in a model’s outputs.</p><p>As AI hardware uses compact formats, the durable question is still what each stored pattern means and how operations handle values outside its range. This poster explains a full-adder trace and signed versus unsigned interpretation. It does not emulate an AI tensor format, measure a chip’s propagation delay, or endorse a vendor’s model-quality or throughput claims.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Set width</h3><p>a=0111,b=0011,carry 0=0; four-bit result only.</p></div><div class="worked-step"><h3>Low bits</h3><p>bit 0:(1,1,0)→(0,1); bit 1:(1,1,1)→(1,1).</p></div><div class="worked-step"><h3>High bits</h3><p>bit 2:(1,0,1)→(0,1); bit 3:(0,0,1)→(1,0).</p></div><div class="worked-step"><h3>Interpret</h3><p>1010=unsigned 10 or signed-6; signed overflow 1 XOR 0=true.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>No final carry means no overflow.</h3><p>Signed overflow also depends on the selected signed range.</p></div><div class="distinction"><h3>All four-bit AI values are small integers.</h3><p>Floating and scaled formats have different encoding contracts.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Arithmetic policy</h2><p>Processors, languages and applications can choose different overflow behavior.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI numeric formats</h2><p>A four-bit width alone does not define NVFP4 or its scaling.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Follow each carry into the next bit.</li><li>Interpret bits using an explicit width and signedness.</li><li>Separate bit arithmetic from application policy.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Carry</dt><dd>Value passed to the next higher bit position.</dd></div><div><dt>Two’s complement</dt><dd>Signed representation whose high bit has negative weight.</dd></div><div><dt>Overflow</dt><dd>A mathematical result outside the selected representable range.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.nand2tetris.org/project02">Nand2Tetris Boolean arithmetic</a><p>Full adders and fixed-width ALU building blocks; this four-bit example is original.</p><span>Source checked 2026-12-10</span></li><li><a href="https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html">RV32I v2.1, ISA20260120</a><p>Low-width integer arithmetic and no arithmetic exceptions in the specified ISA.</p><span>Source checked 2026-12-10</span></li><li><a href="https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/">NVIDIA memory co-design</a><p>November5,2026 NVFP4 and scaling discussion; do not equate a floating format with this integer adder.</p><span>Source checked 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Exact four-bit adder, fully specified pipeline and instruction models, plus decimal-unit resource bounds; no real hardware timing.</p><pre><code>121 bit columns a,b,carry-in,sum,carry-out: [(1, 1, 0, 0, 1), (1, 1, 1, 1, 1), (1, 0, 1, 0, 1), (0, 0, 1, 1, 0)]
+121 result: 1010 unsigned 10 signed -6 carry 0 signed overflow True
+122 I1 {&#x27;IF&#x27;: [1], &#x27;ID&#x27;: [2], &#x27;EX&#x27;: 3, &#x27;MEM&#x27;: 4, &#x27;WB&#x27;: 5}
+122 I2 {&#x27;IF&#x27;: [2], &#x27;ID&#x27;: [3, 4], &#x27;EX&#x27;: 5, &#x27;MEM&#x27;: 6, &#x27;WB&#x27;: 7}
+122 I3 {&#x27;IF&#x27;: [3, 4], &#x27;ID&#x27;: [5], &#x27;EX&#x27;: 6, &#x27;MEM&#x27;: 7, &#x27;WB&#x27;: 8}
+122 last WB: 8 cycles; baseline 7; one load-use stall
+123 registers: {&#x27;r1&#x27;: 7, &#x27;r2&#x27;: 5, &#x27;r3&#x27;: 12, &#x27;r4&#x27;: 0} memory[108]: 12
+123 cycles/CPI: 14 2.8 -&gt; 8 1.6
+123 same-frequency speedup: 1.75
+124 base optimistic bound ms: 2.0
+124 double compute optimistic bound ms: 2.0
+124 double bandwidth optimistic bound ms: 1.0
+124 arithmetic intensity: 2 operations/byte; knee: 100 operations/byte
+Scope: fixed teaching models; no real CPU, GPU or service timing
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Exact educational circuits, pipeline schedules and instruction counts.&quot;&quot;&quot;
+from fractions import Fraction
+
+
+def signed(value,width):
+    return value-(1&lt;&lt;width) if value &amp; (1&lt;&lt;(width-1)) else value
+
+
+def add_bits(a,b,width=4):
+    if width&lt;1 or not 0&lt;=a&lt;1&lt;&lt;width or not 0&lt;=b&lt;1&lt;&lt;width:
+        raise ValueError(&#x27;Operands must fit the selected unsigned width&#x27;)
+    carry, result, trace=0,0,[]
+    carry_into_sign=0
+    for index in range(width):
+        x,y=(a&gt;&gt;index)&amp;1,(b&gt;&gt;index)&amp;1
+        if index==width-1:carry_into_sign=carry
+        bit=x^y^carry
+        outgoing=(x&amp;y)|((x^y)&amp;carry)
+        trace.append((x,y,carry,bit,outgoing))
+        result|=bit&lt;&lt;index
+        carry=outgoing
+    return result,carry,bool(carry_into_sign^carry),trace
+
+
+def pipeline_schedule(instructions):
+    &quot;&quot;&quot;Single issue, in order, IF/ID/EX/MEM/WB; full forwarding.
+
+    LOAD data becomes available at the end of MEM; arithmetic at the end of EX.
+    A consumer needs its value at the start of EX. No branch/cache/resource stalls.
+    IF and ID hold their current instruction when EX cannot accept it.
+    &quot;&quot;&quot;
+    schedules,available={},{}
+    previous=None
+    for name,op,destination,reads in instructions:
+        identifier=2 if previous is None else previous[&#x27;EX&#x27;]
+        execute=max(identifier+1,max((available.get(reg,0)+1 for reg in reads),default=0))
+        fetch_start=1 if previous is None else previous[&#x27;ID&#x27;][0]
+        current={&#x27;IF&#x27;:list(range(fetch_start,identifier)),
+                 &#x27;ID&#x27;:list(range(identifier,execute)),
+                 &#x27;EX&#x27;:execute,&#x27;MEM&#x27;:execute+1,&#x27;WB&#x27;:execute+2}
+        schedules[name]=current
+        if destination:
+            available[destination]=current[&#x27;MEM&#x27;] if op==&#x27;LOAD&#x27; else execute
+        previous=current
+    return schedules
+
+
+def run_cpu(program,memory,costs):
+    registers={f&#x27;r{i}&#x27;:0 for i in range(1,5)}
+    memory=dict(memory);cycles=0;trace=[]
+    for instruction in program:
+        op,*args=instruction;cycles+=costs[op]
+        if op==&#x27;LOAD&#x27;:registers[args[0]]=memory[args[1]]
+        elif op==&#x27;ADD&#x27;:registers[args[0]]=registers[args[1]]+registers[args[2]]
+        elif op==&#x27;STORE&#x27;:memory[args[0]]=registers[args[1]]
+        elif op!=&#x27;HALT&#x27;:raise ValueError(&#x27;Unknown teaching opcode&#x27;)
+        trace.append((op,dict(registers),dict(memory),cycles))
+        if op==&#x27;HALT&#x27;:break
+    return registers,memory,cycles,trace
+
+
+def time_bound(byte_count,operations,bandwidth,compute):
+    if min(byte_count,operations)&lt;0 or min(bandwidth,compute)&lt;=0:
+        raise ValueError(&#x27;Nonnegative work and positive capacities required&#x27;)
+    return max(Fraction(byte_count,bandwidth),Fraction(operations,compute))
+
+
+def main():
+    result,carry,overflow,trace=add_bits(7,3)
+    print(&#x27;121 bit columns a,b,carry-in,sum,carry-out:&#x27;,trace)
+    print(&#x27;121 result:&#x27;,f&#x27;{result:04b}&#x27;,&#x27;unsigned&#x27;,result,&#x27;signed&#x27;,signed(result,4),&#x27;carry&#x27;,carry,&#x27;signed overflow&#x27;,overflow)
+    instructions=[(&#x27;I1&#x27;,&#x27;LOAD&#x27;,&#x27;r1&#x27;,()),(&#x27;I2&#x27;,&#x27;ADD&#x27;,&#x27;r2&#x27;,(&#x27;r1&#x27;,&#x27;r3&#x27;)),(&#x27;I3&#x27;,&#x27;ADD&#x27;,&#x27;r4&#x27;,(&#x27;r2&#x27;,&#x27;r5&#x27;))]
+    schedule=pipeline_schedule(instructions)
+    for name,row in schedule.items():print(&#x27;122&#x27;,name,row)
+    print(&#x27;122 last WB:&#x27;,max(row[&#x27;WB&#x27;] for row in schedule.values()),&#x27;cycles; baseline 7; one load-use stall&#x27;)
+    program=[(&#x27;LOAD&#x27;,&#x27;r1&#x27;,100),(&#x27;LOAD&#x27;,&#x27;r2&#x27;,104),(&#x27;ADD&#x27;,&#x27;r3&#x27;,&#x27;r1&#x27;,&#x27;r2&#x27;),(&#x27;STORE&#x27;,108,&#x27;r3&#x27;),(&#x27;HALT&#x27;,)]
+    memory={100:7,104:5,108:0}
+    old=run_cpu(program,memory,{&#x27;LOAD&#x27;:4,&#x27;ADD&#x27;:1,&#x27;STORE&#x27;:4,&#x27;HALT&#x27;:1})
+    new=run_cpu(program,memory,{&#x27;LOAD&#x27;:2,&#x27;ADD&#x27;:1,&#x27;STORE&#x27;:2,&#x27;HALT&#x27;:1})
+    print(&#x27;123 registers:&#x27;,old[0],&#x27;memory[108]:&#x27;,old[1][108])
+    print(&#x27;123 cycles/CPI:&#x27;,old[2],old[2]/len(old[3]),&#x27;-&gt;&#x27;,new[2],new[2]/len(new[3]))
+    print(&#x27;123 same-frequency speedup:&#x27;,old[2]/new[2])
+    work=(2_000_000_000,4_000_000_000)
+    for label,bandwidth,compute in [(&#x27;base&#x27;,10**12,10**14),(&#x27;double compute&#x27;,10**12,2*10**14),(&#x27;double bandwidth&#x27;,2*10**12,10**14)]:
+        print(&#x27;124&#x27;,label,&#x27;optimistic bound ms:&#x27;,float(1000*time_bound(*work,bandwidth,compute)))
+    print(&#x27;124 arithmetic intensity: 2 operations/byte; knee: 100 operations/byte&#x27;)
+    print(&#x27;Scope: fixed teaching models; no real CPU, GPU or service timing&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/hardware-traces">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Published 2026-11-05 · Low-bit AI number formats</p><h3>Low-bit AI number formats</h3><p>The dated vendor article describes scaled NVFP4 values.</p><p><b>Course interpretation：</b>A four-bit width alone cannot identify the format: this lesson’s two’s-complement integer adder does not implement floating NVFP4.</p><p class="metadata">Vendor technical account; no accuracy, speed or energy multiplier adopted, and no AI tensor kernel run.</p><a href="https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/">NVIDIA · Memory co-design</a><p class="metadata"><a href="../../../en/lessons/121-binary-addition-carry/index.html">121</a> · Source checked 2026-12-10 · Next review 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/120-coding-agents-execution-review/index.html"><span>Previous lesson</span><strong>Coding agents: execution traces and change review</strong></a><a href="../../../en/lessons/122-cpu-pipeline-hazards/index.html"><span>Next lesson</span><strong>CPU pipelines and instruction dependencies</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/121.png?v=0.11.0" alt="Four full-adder stages process 0111+0011 from bit 0 to bit 3. Sum bits low-to-high 0,1,0,1; carries 1,1,1,0. Stored 1010 means unsigned 10 or signed-6; signed overflow true despite final carry 0."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

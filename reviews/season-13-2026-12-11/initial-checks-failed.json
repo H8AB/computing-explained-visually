@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/check_content.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.1,
+    "output": "156 lessons × 2 languages: complete, aligned, ordered, sourced; worked examples verified.\n"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/check_curriculum.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.04,
+    "output": "72/72 original units + 12 case articles + 72 deep dives: mapping, prerequisites and dated industry/society/AI context verified.\n"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/check_depth_review.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.06,
+    "output": "24-lesson review records verified; current-revision artwork checks: False\n"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/check_title_language_review.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.02,
+    "output": "48 bilingual title/language review records checked; current artwork checks: False.\n"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/check_visuals.py"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 0.14,
+    "output": "Traceback (most recent call last):\n  File \"/Users/cl/Documents/Codex/2026-12-02/g/outputs/computing-explained-visually/scripts/check_visuals.py\", line 35, in <module>\n    if previous.get('archived_path'):assert (ROOT/previous['archived_path']).is_file(),(p,'Missing archived version')\nAssertionError: (PosixPath('/Users/cl/Documents/Codex/2026-12-02/g/outputs/computing-explained-visually/visual-assets/en/113.png'), 'Missing archived version')\n"
+  }
+]

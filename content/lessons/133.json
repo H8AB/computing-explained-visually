@@ -1,0 +1,303 @@
+{
+  "id": "133",
+  "unit_id": "T07-L1",
+  "slug": "database-constraints-null",
+  "track": "T07",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T07-L1",
+    "T07-L3"
+  ],
+  "prerequisites": [
+    "19",
+    "21"
+  ],
+  "original_title_zh": "表、关系和查询",
+  "original_title_en": "Tables, relationships, and queries",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-133"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Database constraints, nulls and data integrity",
+    "dek": "Presence, range, identity and relationships need different checks.",
+    "scenario": "A shopping import must reject missing amounts and nonexistent customers.",
+    "sections": [
+      {
+        "heading": "A database enforces selected rules at every write",
+        "paragraphs": [
+          "Input validation in a form can help a person correct a mistake, but orders may also arrive through an import, background process or generated SQL. A schema constraint places a rule at the shared storage boundary. It can reject a write regardless of which application path submitted it, provided the connection and database enforce the intended configuration.",
+          "Our fictional shopping schema has customers(id INTEGER PRIMARY KEY) and a STRICT orders table. Each order has an integer id, a required customer_id referencing customers, a required integer amount_cents with CHECK(amount_cents>=0), and a required unique external_ref. Enable PRAGMA foreign_keys=ON before the transaction. Amounts are CNY integer cents, not an unspecified decimal amount."
+        ]
+      },
+      {
+        "heading": "Follow one valid order and five rejected writes",
+        "paragraphs": [
+          "Begin with customer 1 and insert order 10, customer 1, amount 1200, reference A. The row exists, its customer exists, its amount is present and nonnegative, and reference A is not used by another order. The database therefore stores one order totaling 1200 cents. This fixture demonstrates the declared rules, not every possible commercial requirement.",
+          "In separate trials using otherwise valid rows and distinct unused ids, NULL amount fails NOT NULL,−1 fails CHECK, customer 9 fails the enabled foreign key, and a second reference A fails UNIQUE. A fractional amount 12.5 fails the STRICT INTEGER column. Keep trials separate so one failure’s transaction state does not confuse the cause of the next result."
+        ]
+      },
+      {
+        "heading": "NULL exposes gaps in apparently sensible constraints",
+        "paragraphs": [
+          "A weaker table with amount INTEGER CHECK(amount>=0), but without NOT NULL, accepts NULL. The comparison produces unknown rather than false; SQLite rejects CHECK only when its expression evaluates to zero. Consequently, a nonnegative-value check does not by itself establish that a value is present. Test these requirements separately.",
+          "UNIQUE also does not mean required. In SQLite a nullable UNIQUE field can contain multiple NULL values. Use an explicit presence rule where the identifier must exist. STRICT typing rejects values it cannot losslessly convert, but may accept a text representation that converts exactly. It is not a promise that every caller’s original input type is preserved."
+        ]
+      },
+      {
+        "heading": "Constraints cannot infer the whole business process",
+        "paragraphs": [
+          "A foreign key establishes that the referenced customer row exists, not that the current user may buy for that customer. A nonnegative amount does not establish the correct price or currency. A unique external reference helps identify an operation, but alone does not prevent inconsistent inventory updates or duplicate external payments.",
+          "Multiple related writes still need a transaction and an intentional conflict policy. SQLite’s default ABORT behavior normally undoes the failing statement rather than all preceding statements in an open transaction. Review the application’s rollback handling instead of assuming any constraint error automatically restores the entire workflow. Permissions and backup integrity have separate roles."
+        ]
+      },
+      {
+        "heading": "Generated SQL needs both integrity and resource boundaries",
+        "paragraphs": [
+          "SQLite 3.55.0, released December 7,2026, adds SQLITE_LIMIT_CTES to harden handling of hostile SQL inputs. That is a resource-limit control, separate from this lesson’s NOT NULL, CHECK, UNIQUE and foreign-key integrity rules. Current AI-assisted query tools make the distinction practical: a syntactically valid query may still be unauthorized, expensive or inconsistent with business meaning.",
+          "The offline example executes ordinary SQLite operations against synthetic data and records the actual runtime version. It does not claim to run the newest library, reproduce a denial-of-service attack or validate a real AI SQL generator. Use explicit rules, trusted permissions and actual failure results as complementary evidence rather than treating any one mechanism as complete database safety."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Database constraints, nulls and data integrity",
+      "nodes": [
+        {
+          "label": "Required",
+          "detail": "NOT NULL rejects a missing amount"
+        },
+        {
+          "label": "Range and type",
+          "detail": "CHECK≥0; STRICT INTEGER rejects 12.5"
+        },
+        {
+          "label": "Identity",
+          "detail": "UNIQUE external_ref rejects duplicate A"
+        },
+        {
+          "label": "Relationship",
+          "detail": "Enabled foreign key requires customer 1"
+        }
+      ],
+      "caption": "SQLite 3.37+ STRICT with foreign keys enabled; fictional CNY cents and separate invalid-write trials.",
+      "alt": "Customer 1 permits order 10 with 1200 cents and external reference A. Separate NULL, negative 1, customer 9, duplicate A and fractional 12.5 writes fail the selected constraints. A weak CHECK-only column accepts NULL; a nullable UNIQUE column accepts repeated NULL."
+    },
+    "walkthrough": [
+      {
+        "title": "Configure",
+        "text": "Create STRICT orders with required amount/customer/ref; enable foreign keys before the transaction."
+      },
+      {
+        "title": "Insert valid row",
+        "text": "Order 10/customer 1/1200/A stores one order totaling 1200 cents."
+      },
+      {
+        "title": "Reject invalid rows",
+        "text": "Test NULL,−1, customer 9, duplicate A and 12.5 separately."
+      },
+      {
+        "title": "Expose weak rules",
+        "text": "CHECK alone accepts NULL; nullable UNIQUE accepts multiple NULL values."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "CHECK(amount>=0) also requires an amount.",
+        "correction": "NULL is not false, so presence requires a separate rule."
+      },
+      {
+        "claim": "A foreign key proves access is authorized.",
+        "correction": "It checks a relationship, not the requesting user’s permission."
+      }
+    ],
+    "industry": {
+      "title": "Shared storage rules",
+      "body": "Imports, forms and automation should meet the same declared invariants."
+    },
+    "ai": {
+      "title": "Current SQL hardening",
+      "body": "SQLite 3.55.0 resource limits complement data-integrity constraints; generated SQL still needs authorization."
+    },
+    "takeaways": [
+      "Define presence, type, range and relationship separately.",
+      "Verify constraints are actually enabled.",
+      "Treat transaction handling and permissions as separate controls."
+    ],
+    "glossary": [
+      {
+        "term": "Constraint",
+        "definition": "A declared rule checked on relevant database writes."
+      },
+      {
+        "term": "NULL",
+        "definition": "A missing or unknown value, not ordinary zero."
+      },
+      {
+        "term": "STRICT",
+        "definition": "SQLite table option that enforces selected types with permitted lossless conversion."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数据库约束、空值与数据完整性",
+    "dek": "必填、范围、身份与关系，需要分别检查。",
+    "scenario": "导入购物订单时，数据库怎样拒绝缺失金额与不存在的客户？",
+    "sections": [
+      {
+        "heading": "让数据库在每次写入时检查规则",
+        "paragraphs": [
+          "表单校验能帮助用户修正输入，但订单还可能来自批量导入、后台任务或AI生成的SQL。数据库约束把规则放在共同的存储边界，只要连接与数据库采用了预期配置，就能对不同入口的写入统一检查；不能因为一个网页已经检查过，就假定其他写入路径也不会出错。",
+          "本课虚构购物数据使用customers(id INTEGER PRIMARY KEY)，以及STRICT订单表。订单包含整数id、必须填写并引用客户的customer_id、必须填写且满足CHECK(amount_cents>=0)的整数amount_cents，以及必须填写并唯一的external_ref。事务开始前启用PRAGMA foreign_keys=ON。金额统一为人民币整数分。"
+        ]
+      },
+      {
+        "heading": "跟踪一笔有效订单与五种拒绝",
+        "paragraphs": [
+          "先建立客户1，再插入订单10、客户1、金额1200分、外部编号A。客户行存在，金额非空且非负，编号A也没有被其他订单使用，因此数据库保存一笔订单，总额1200分。这个固定例子只验证明确写出的规则，不代表真实购物业务的全部条件都已覆盖。",
+          "接着分别用其他字段有效、订单id互不重复的行尝试写入：金额NULL触发NOT NULL，金额−1触发CHECK，客户9触发已启用的外键，第二个外部编号A触发UNIQUE；金额12.5则不符合STRICT表中的INTEGER列。各失败独立执行，避免上一次失败留下的事务状态影响下一次原因判断。"
+        ]
+      },
+      {
+        "heading": "空值会暴露看似合理规则的缺口",
+        "paragraphs": [
+          "较弱的amount INTEGER CHECK(amount>=0)没有NOT NULL时，可以接受NULL。因为NULL参与比较得到未知，而不是假；SQLite仅在CHECK表达式结果为零时判为违反约束。所以“金额不能为负”和“金额必须存在”是两项不同要求，需要分别定义和核对，不能把一条比较表达式当作两者都已满足。",
+          "UNIQUE也不等于必填。SQLite的可空唯一列允许多行NULL，如果外部编号必须存在，就还需要明确的非空规则。STRICT会拒绝无法无损转换为指定类型的值，但仍可能接受可以准确转换的文本表示；因此严格类型并不承诺原封不动保留调用方最初传入的类型。"
+        ]
+      },
+      {
+        "heading": "约束不能自动理解完整业务",
+        "paragraphs": [
+          "外键能证明所引用客户行存在，不能证明当前用户有权替该客户购买；非负金额不能证明价格和币种正确。唯一外部编号能帮助识别一次操作，但单靠它并不能保证库存与订单同步改变，也不能让外部支付自动避免重复执行。不同规则的作用边界必须分开说明。",
+          "相关多次写入仍需要事务与明确的冲突策略。SQLite默认ABORT通常撤销本次失败语句，却不自动撤销打开事务中此前成功的语句。因此要检查应用是否显式回退，不能假定任何约束错误都会自动恢复整个流程。权限检查、备份和数据库文件完整性也各自承担不同责任。"
+        ]
+      },
+      {
+        "heading": "生成SQL同时需要完整性和资源边界",
+        "paragraphs": [
+          "SQLite于2026年12月7日发布3.55.0，新增SQLITE_LIMIT_CTES，用于限制恶意SQL带来的资源风险。这与本课NOT NULL、CHECK、UNIQUE及外键等完整性规则不是同一机制。当前AI辅助查询让这一区别更实际：语法有效的查询，仍可能越权、消耗过大，或误解业务含义。",
+          "本地示例在合成数据上运行普通SQLite操作，并记录实际运行库版本，不声称已经采用最新版本，也不复现拒绝服务攻击或测评真实AI查询工具。明确规则、可信权限和实际失败结果应作为互补证据；其中任何一项都不能单独代表完整的数据库安全。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "数据库约束、空值与数据完整性",
+      "nodes": [
+        {
+          "label": "必须填写",
+          "detail": "NOT NULL拒绝缺失金额"
+        },
+        {
+          "label": "范围与类型",
+          "detail": "CHECK非负；STRICT整数列拒绝12.5"
+        },
+        {
+          "label": "唯一身份",
+          "detail": "UNIQUE拒绝重复外部编号A"
+        },
+        {
+          "label": "关系存在",
+          "detail": "已启用外键要求客户1存在"
+        }
+      ],
+      "caption": "采用SQLite3.37以上的STRICT表并启用外键；人民币金额为教学假设，无效写入分别验证。",
+      "alt": "客户1存在，订单10、1200分、外部编号A可写入；分别尝试NULL、−1、客户9、重复A与12.5，各触发相应拒绝。仅有CHECK可接受NULL，可空UNIQUE可接受多个NULL。"
+    },
+    "walkthrough": [
+      {
+        "title": "设置约束",
+        "text": "建立STRICT订单表，金额、客户和外部编号必填；事务前启用外键。"
+      },
+      {
+        "title": "有效写入",
+        "text": "订单10、客户1、1200分、编号A，保存一笔订单。"
+      },
+      {
+        "title": "分别拒绝",
+        "text": "独立尝试NULL、−1、客户9、重复A和12.5，检查各自错误。"
+      },
+      {
+        "title": "核对弱规则",
+        "text": "单靠CHECK允许NULL，可空UNIQUE允许多个NULL。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "CHECK(amount>=0)也保证填写了金额。",
+        "correction": "NULL不等于假，存在性需要单独规定。"
+      },
+      {
+        "claim": "外键能证明用户有权访问客户。",
+        "correction": "外键检查关系存在，不检查请求者的权限。"
+      }
+    ],
+    "industry": {
+      "title": "共同存储规则",
+      "body": "导入、表单和自动化都应遵守同一组明确约束。"
+    },
+    "ai": {
+      "title": "当前SQL加固",
+      "body": "SQLite3.55.0资源限制补充完整性约束；生成SQL仍须检查权限。"
+    },
+    "takeaways": [
+      "分别定义必填、类型、范围和关系。",
+      "确认约束真正启用。",
+      "另行设计事务处理与访问权限。"
+    ],
+    "glossary": [
+      {
+        "term": "约束",
+        "definition": "数据库对相关写入检查的明确规则。"
+      },
+      {
+        "term": "NULL",
+        "definition": "缺失或未知值，不是普通的零。"
+      },
+      {
+        "term": "STRICT",
+        "definition": "SQLite严格表选项，按指定类型检查并允许规定的无损转换。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sqlite-create",
+      "title": "SQLite CREATE TABLE",
+      "url": "https://www.sqlite.org/lang_createtable.html",
+      "supports": "NOT NULL, CHECK, UNIQUE, INTEGER PRIMARY KEY and NULL behavior.",
+      "supports_zh": "非空、检查、唯一、整数主键及NULL行为。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-fk",
+      "title": "SQLite foreign keys",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "supports": "Foreign key enforcement enabled per connection before transactions.",
+      "supports_zh": "在事务之前对连接启用外键执行。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-strict",
+      "title": "SQLite STRICT tables",
+      "url": "https://www.sqlite.org/stricttables.html",
+      "supports": "STRICT availability and permitted type conversion.",
+      "supports_zh": "STRICT适用版本与允许的类型转换。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-changes",
+      "title": "SQLite release history",
+      "url": "https://www.sqlite.org/changes.html",
+      "supports": "December 7,2026 SQLite 3.55.0 adds SQLITE_LIMIT_CTES; distinct resource-control scope.",
+      "supports_zh": "2026年12月7日SQLite3.55.0新增SQLITE_LIMIT_CTES，属于独立资源限制范围。",
+      "checked": "2026-12-11",
+      "published_at": "2026-12-07"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

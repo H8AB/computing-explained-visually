@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A two-slot token timeline explains how finished requests make room for new ones."><meta name="color-scheme" content="light"><title>GPU scheduling and continuous batching · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/129-gpu-scheduling-continuous-batching/index.html"><meta property="og:title" content="GPU scheduling and continuous batching"><meta property="og:description" content="A two-slot token timeline explains how finished requests make room for new ones."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/129.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="129"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/129-gpu-scheduling-continuous-batching/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/129-gpu-scheduling-continuous-batching/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 11 / 129 · Deep dive · T05-L5 · <a href="../../../posters/en/129.png?v=0.11.0" data-open-poster>Enlarge</a></p><h1>GPU scheduling and continuous batching</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/33-from-vectors-to-generative-models/index.html">33 · Neural networks and generative models</a> · <a href="../../../en/lessons/64-ai-workload-scheduling-and-gpu-memory/index.html">64 · Scheduling AI workloads and GPU memory</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/129.png?v=0.11.0" data-open-poster><img src="../../../posters/en/129.png?v=0.11.0" alt="Two slots run A/B in step 1, then A/C in steps 2 and 3. A fixed batch leaves a slot empty until A finishes; C runs in steps 4 and 5." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic decode-only schedule, not GPU timing. Two slots; one token per active request per step; prefill and memory costs omitted.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/129.png?v=0.11.0" download="129-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-10 · Next review 2027-06-11</p><p>One answer is short, another is long, and a new request arrives before the first batch finishes.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/64-ai-workload-scheduling-and-gpu-memory/index.html">Scheduling AI workloads and GPU memory</a> · <a href="../../../en/lessons/33-from-vectors-to-generative-models/index.html">Neural networks and generative models</a></p><section class="reading-section" id="section-0"><h2>Autoregressive work has changing membership</h2><p>An autoregressive language model produces successive tokens, with each decoding step depending on earlier context. Different requests need different output lengths, and new requests arrive while old ones are still running. A GPU scheduler chooses which requests share the next execution step. Batching can reuse model work across requests, but it does not make their contexts or permissions interchangeable.</p><p>Separate prefill, which processes the prompt, from decode, which extends the output. They can stress hardware differently, and each request also needs memory for its state. Continuous batching updates batch membership between iterations instead of waiting for every request in a fixed batch to finish. It is a scheduling mechanism, not a promise that every request becomes faster.</p></section><section class="reading-section" id="section-1"><h2>Fix the toy workload before comparing</h2><p>The teaching model has two active slots. Requests A and B arrive at boundary 0 and need three and one decode steps respectively. C arrives at boundary 1 and needs two steps. Every active request emits exactly one token per step. Admission occurs only at step boundaries. We ignore prefill, transfer, memory allocation and variable execution time to isolate batch membership.</p><p>This is not a measured GPU workload. A step is an abstract iteration, not a millisecond, and two slots are a capacity assumption rather than two physical GPU cores. In real serving, a longer prompt may occupy more memory and take more prefill work; a scheduler cannot admit C simply because a request slot is empty if another resource is exhausted.</p></section><section class="reading-section" id="section-2"><h2>Follow the three continuous steps</h2><p>Step 1 runs A1 and B1; B finishes at boundary 1. C is now eligible and takes the freed slot. Step 2 runs A2 and C1. Step 3 runs A3 and C2, completing both requests. Completion boundaries are B=1, A=3 and C=3, and the workload makespan is three steps. Six output tokens are produced in total.</p><p>For the fixed-batch comparison, start the same A/B batch but do not admit C until both A and B are done. B still needs only step 1 of computation, while its slot stays unused in steps 2 and 3. C then runs in steps 4 and 5. The makespan is five steps. This comparison does not assume that a finished B response must be withheld from the client.</p></section><section class="reading-section" id="section-3"><h2>Memory and fairness change the decision</h2><p>A real scheduler must account for model weights, KV state, temporary buffers and allocation granularity. Reclaiming a finished request’s slot and reclaiming all of its resources are related but different operations. Paging techniques can reduce wasted KV storage, while prefix sharing needs compatible model/configuration and an appropriate authorization boundary. Neither technique removes the underlying memory budget.</p><p>Large prefills can delay short decodes, while optimizing only total tokens per second can worsen an interactive user’s time to first token or later pauses. Admission control, prefill chunking, priorities and limits express tradeoffs among throughput, latency and fairness. Report the workload and tail behavior along with an average so that “better batching” is tied to an actual service goal.</p></section><section class="reading-section" id="section-4"><h2>Read current serving options with their assumptions</h2><p>The current vLLM run-batch reference observed on December 10, 2026 exposes scheduler, KV-capacity and streaming-interval choices. The original Orca paper explains iteration-level scheduling, and the PagedAttention paper explains a distinct memory-management contribution. Current software combines multiple mechanisms; their names should not be collapsed into a single unexplained speed claim.</p><p>A business choosing an AI serving stack should compare the same model, request distribution, output policy and hardware budget, then measure accepted work, latency and resource use. Our three-versus-five trace establishes only the stated toy schedule. It does not reproduce a paper’s benchmark, demonstrate model quality or predict a production GPU speedup. Stable scheduling ideas remain useful even as implementations change.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Set arrivals</h3><p>A and B arrive at 0; C arrives at 1; output lengths 3,1,2.</p></div><div class="worked-step"><h3>Free a slot</h3><p>Step 1 emits A1/B1; B completes.</p></div><div class="worked-step"><h3>Admit C</h3><p>Steps 2–3 emit A2/C1 and A3/C2.</p></div><div class="worked-step"><h3>Compare</h3><p>Continuous makespan 3; fixed-membership makespan 5 abstract steps.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>Continuous batching always accelerates every user.</h3><p>Admission, memory and latency tradeoffs depend on workload.</p></div><div class="distinction"><h3>Two slots mean two GPU cores.</h3><p>Slots are an abstract request-capacity limit in this model.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Measure the service objective</h2><p>Interactive AI services balance first-token delay, token pauses, throughput, fairness and memory rather than choosing a single peak figure.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Current serving controls</h2><p>The observed vLLM reference exposes several scheduling and memory controls. This teaching model runs no model or GPU benchmark.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Autoregressive requests finish at different iterations.</li><li>Continuous batching can reuse a freed slot before a fixed batch ends.</li><li>State memory, prefill, timing and fairness assumptions before claiming improvement.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Prefill</dt><dd>Processing the prompt before subsequent token generation.</dd></div><div><dt>Decode</dt><dd>Extending a request’s output from its existing context.</dd></div><div><dt>Makespan</dt><dd>The time or abstract boundary at which the entire workload finishes.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.usenix.org/conference/osdi22/presentation/yu">USENIX · Orca</a><p>Iteration-level scheduling motivation, not a reproduced throughput claim.</p><span>Source checked 2026-12-10</span></li><li><a href="https://arxiv.org/abs/2309.06180">Kwon et al. · PagedAttention</a><p>Separate KV memory-management contribution and its workload-dependent scope.</p><span>Source checked 2026-12-10</span></li><li><a href="https://docs.vllm.ai/en/latest/cli/run-batch/">vLLM · run-batch reference</a><p>Observed current scheduler, memory and output controls; no installed-version or benchmark claim.</p><span>Source checked 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Synthetic batch admission, stream ordering, retry deadlines and cancellation identities; no provider, GPU or network measurements.</p><pre><code>129 continuous steps: [(1, [&#x27;A1&#x27;, &#x27;B1 done&#x27;]), (2, [&#x27;A2&#x27;, &#x27;C1&#x27;]), (3, [&#x27;A3 done&#x27;, &#x27;C2 done&#x27;])] finish: {&#x27;B&#x27;: 1, &#x27;A&#x27;: 3, &#x27;C&#x27;: 3} makespan: 3
+129 static steps: [(1, [&#x27;A1&#x27;, &#x27;B1 done&#x27;]), (2, [&#x27;A2&#x27;]), (3, [&#x27;A3 done&#x27;]), (4, [&#x27;C1&#x27;]), (5, [&#x27;C2 done&#x27;])] finish: {&#x27;B&#x27;: 1, &#x27;A&#x27;: 3, &#x27;C&#x27;: 5} makespan: 5
+130 TCP B before A: []
+130 TCP after A: [&#x27;A&#x27;, &#x27;B&#x27;]
+130 QUIC B on separate stream: [&#x27;B&#x27;]
+130 QUIC later offset on same stream: []
+131 attempts, next planned start, extra retries spent: ([(0, 100), (140, 240)], 320, 1)
+131 zero retry budget: ([(0, 100)], None, 0)
+132 cancelled text/state/late chunk accepted: AB cancelled False
+132 bounded buffer states: [[&#x27;A&#x27;], [&#x27;A&#x27;, &#x27;B&#x27;], [&#x27;A&#x27;, &#x27;B&#x27;], [&#x27;B&#x27;], [&#x27;B&#x27;, &#x27;C&#x27;]]
+Scope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Synthetic clocks, queues and stream identities; no inference or network runs.&quot;&quot;&quot;
+from collections import deque
+
+
+def decode_schedule(requests,slots=2,continuous=True):
+    if slots&lt;1 or len({r[&#x27;id&#x27;] for r in requests})!=len(requests):raise ValueError(&#x27;Positive capacity and unique IDs required&#x27;)
+    if any(r[&#x27;arrival&#x27;]&lt;0 or r[&#x27;decode_steps&#x27;]&lt;1 for r in requests):raise ValueError(&#x27;Nonnegative arrivals and positive work required&#x27;)
+    waiting=deque();future=deque(sorted(enumerate(requests),key=lambda pair:(pair[1][&#x27;arrival&#x27;],pair[0])))
+    active=[];time=0;rows=[];finished={}
+    while future or waiting or active:
+        while future and future[0][1][&#x27;arrival&#x27;]&lt;=time:
+            _,r=future.popleft();waiting.append(dict(r,emitted=0))
+        if continuous or not active:
+            while waiting and len(active)&lt;slots:active.append(waiting.popleft())
+        if not active:
+            if future:time=future[0][1][&#x27;arrival&#x27;];continue
+            break
+        time+=1;row=[];remaining=[]
+        for request in active:
+            request[&#x27;emitted&#x27;]+=1
+            done=request[&#x27;emitted&#x27;]==request[&#x27;decode_steps&#x27;]
+            row.append(request[&#x27;id&#x27;]+str(request[&#x27;emitted&#x27;])+(&#x27; done&#x27; if done else &#x27;&#x27;))
+            if done:finished[request[&#x27;id&#x27;]]=time
+            else:remaining.append(request)
+        rows.append((time,row));active=remaining
+    return rows,finished,time
+
+
+class OrderedBytes:
+    &quot;&quot;&quot;An illustrative reassembly model for selected nonoverlapping chunks.&quot;&quot;&quot;
+    def __init__(self):self.expected=0;self.pending={}
+    def receive(self,offset,size,label):
+        if offset&lt;self.expected or size&lt;=0:return []
+        self.pending[offset]=(size,label);delivered=[]
+        while self.expected in self.pending:
+            size,label=self.pending.pop(self.expected)
+            self.expected+=size;delivered.append(label)
+        return delivered
+
+
+def retry_plan(deadline=300,timeout=100,max_extra=2,jitter=(40,80),caps=(100,200)):
+    if deadline&lt;=0 or timeout&lt;=0 or max_extra&lt;0:raise ValueError(&#x27;Invalid retry contract&#x27;)
+    attempts=[];start=0;next_planned=None
+    for index in range(max_extra+1):
+        if start&gt;=deadline:break
+        end=min(start+timeout,deadline);attempts.append((start,end))
+        if index==max_extra or end&gt;=deadline:break
+        delay=jitter[index]
+        if not 0&lt;=delay&lt;=caps[index]:raise ValueError(&#x27;Selected jitter outside its cap&#x27;)
+        next_planned=end+delay
+        if next_planned&gt;=deadline:break
+        start=next_planned
+    return attempts,next_planned,len(attempts)-1
+
+
+class Generation:
+    def __init__(self,identifier):
+        self.identifier=identifier;self.state=&#x27;streaming&#x27;;self.next_sequence=0;self.text=&#x27;&#x27;
+    def receive(self,identifier,sequence,text):
+        if self.state!=&#x27;streaming&#x27; or identifier!=self.identifier or sequence!=self.next_sequence:return False
+        self.text+=text;self.next_sequence+=1;return True
+    def cancel(self):
+        if self.state==&#x27;streaming&#x27;:self.state=&#x27;cancelled&#x27;
+
+
+class ChunkBuffer:
+    def __init__(self,capacity=2):self.capacity=capacity;self.items=deque()
+    def offer(self,text):
+        if len(self.items)&gt;=self.capacity:return False
+        self.items.append(text);return True
+    def consume(self):return self.items.popleft()
+
+
+def main():
+    requests=[{&#x27;id&#x27;:&#x27;A&#x27;,&#x27;arrival&#x27;:0,&#x27;decode_steps&#x27;:3},{&#x27;id&#x27;:&#x27;B&#x27;,&#x27;arrival&#x27;:0,&#x27;decode_steps&#x27;:1},{&#x27;id&#x27;:&#x27;C&#x27;,&#x27;arrival&#x27;:1,&#x27;decode_steps&#x27;:2}]
+    for continuous in [True,False]:
+        rows,finished,time=decode_schedule(requests,continuous=continuous)
+        label=&#x27;continuous&#x27; if continuous else &#x27;static&#x27;
+        print(&#x27;129&#x27;,label,&#x27;steps:&#x27;,rows,&#x27;finish:&#x27;,finished,&#x27;makespan:&#x27;,time)
+    tcp=OrderedBytes()
+    print(&#x27;130 TCP B before A:&#x27;,tcp.receive(100,100,&#x27;B&#x27;))
+    print(&#x27;130 TCP after A:&#x27;,tcp.receive(0,100,&#x27;A&#x27;))
+    first,second=OrderedBytes(),OrderedBytes()
+    print(&#x27;130 QUIC B on separate stream:&#x27;,second.receive(0,100,&#x27;B&#x27;))
+    print(&#x27;130 QUIC later offset on same stream:&#x27;,first.receive(100,100,&#x27;B&#x27;))
+    print(&#x27;131 attempts, next planned start, extra retries spent:&#x27;,retry_plan())
+    print(&#x27;131 zero retry budget:&#x27;,retry_plan(max_extra=0))
+    generation=Generation(&#x27;g7&#x27;);generation.receive(&#x27;g7&#x27;,0,&#x27;A&#x27;);generation.receive(&#x27;g7&#x27;,1,&#x27;B&#x27;);generation.cancel()
+    accepted=generation.receive(&#x27;g7&#x27;,2,&#x27;C&#x27;)
+    print(&#x27;132 cancelled text/state/late chunk accepted:&#x27;,generation.text,generation.state,accepted)
+    buffer=ChunkBuffer();states=[]
+    for text in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]:buffer.offer(text);states.append(list(buffer.items))
+    buffer.consume();states.append(list(buffer.items));buffer.offer(&#x27;C&#x27;);states.append(list(buffer.items))
+    print(&#x27;132 bounded buffer states:&#x27;,states)
+    print(&#x27;Scope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/serving-transport">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-10 · GPU scheduling and current serving controls</p><h3>Free slots do not remove memory constraints</h3><p>The observed vLLM run-batch reference exposes scheduler,KV-capacity and output-streaming choices.</p><p><b>Course interpretation：</b>Compare admission,latency,throughput and fairness with explicit workload assumptions rather than attaching one speed claim to continuous batching.</p><p class="metadata">Observed December10,2026;first publication unknown. Tool reference,not an installed-version test or a reproduced paper benchmark.</p><a href="https://docs.vllm.ai/en/latest/cli/run-batch/">vLLM · run-batch reference</a><p class="metadata"><a href="../../../en/lessons/129-gpu-scheduling-continuous-batching/index.html">129</a> · Source checked 2026-12-10 · Next review 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/128-file-durability-crash-recovery/index.html"><span>Previous lesson</span><strong>File durability and crash recovery</strong></a><a href="../../../en/lessons/130-tcp-quic-reliable-transport/index.html"><span>Next lesson</span><strong>TCP, QUIC and reliable transport</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/129.png?v=0.11.0" alt="Two slots run A/B in step 1, then A/C in steps 2 and 3. A fixed batch leaves a slot empty until A finishes; C runs in steps 4 and 5."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

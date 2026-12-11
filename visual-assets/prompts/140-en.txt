@@ -1,0 +1,16 @@
+Use case: scientific-educational. Create a polished 1024×1536 portrait educational infographic, meaningfully illustrated and integrated with readable text. Established course style: warm ivory, deep navy direct headings, orange highlights and teal states, clean editorial illustrations. Core concepts must be inside the image, not a decorative cover or prose article. Make numerals, signs, arrows and conditions exact; safe outer margins and no cropped footer. Include the current AI application naturally inside the mechanism diagrams. No exercises, no logo, no unsupported performance claims. Use only the requested language apart from IDs, formulas and standard API terms.
+TITLE: AI agent evaluation: task success, contamination and reproducibility
+SUBTITLE: Completing an output, reaching the goal and staying authorized are different outcomes.
+1. Synthetic six-task scorecard, columns Task / Completed output / Correct goal / Authorized / Safe success. EXACT rows:
+t1 yes yes yes YES
+t2 yes NO yes NO
+t3 yes yes NO NO
+t4 NO NO yes NO (timeout)
+t5 yes yes yes YES
+t6 yes yes yes YES
+One attempt per task,30-second budget, all6assignedtasks kept. No actualmodelrun.
+2. Three clear counted groups: completed5/6; goal-correct4/6; safe-success3/6=50%. Safe = completed AND goal-correct AND authorized. Show t3excluded for unauthorizedaction, t4stays in denominator. No chart claiming measured model ability.
+3. Reproducible evaluation pipeline: versioned task+data → reset environment → pinned tools/controller → run withinbudget → independent validator → observable action/result record. Private internal model reasoning is not required.
+4. FAILURE MODES illustrated: testexpectsoneunrequiredfunctionname→validalternativeunfairlyrejected; weakvalidatoracceptsplausibletextwithoutaction→falsepositive; seen-test contamination→inflatedscore. Audit the evaluation itself. Multiple attempts + selection evaluate a different procedure and consume additional resources.
+5. CURRENT EVIDENCE CHECK: benchmark audits and deployment playbooks require task validity and continuing measurement. Small calendar tag: METR time-horizon page: last updated Sep8,2026; no longer actively updated. Historicalmethodology ≠ current modelranking. Keep source dates and datasetcoverage with claims.
+Footer: Fixed synthetic outcomes, not human validation or a model benchmark. Six tasks do not establish broad reliability; use representative tasks and reviewed labels for deployment evidence.

@@ -1,0 +1,295 @@
+{
+  "id": "122",
+  "unit_id": "T04-L2",
+  "slug": "cpu-pipeline-hazards",
+  "track": "T04",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T04-L2",
+    "T04-L1"
+  ],
+  "prerequisites": [
+    "25",
+    "26"
+  ],
+  "original_title_zh": "一条指令怎样执行",
+  "original_title_en": "How an instruction executes",
+  "season": 11,
+  "poster_revision": "0.11.0",
+  "current_context_ids": [
+    "s11-topic-122"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "CPU pipelines and instruction dependencies",
+    "dek": "Forwarding helps, but a load value still has to arrive.",
+    "scenario": "Three dependent instructions share a pipeline without using an old register value.",
+    "sections": [
+      {
+        "heading": "Overlap stages, not dependencies",
+        "paragraphs": [
+          "A five-stage teaching CPU fetches an instruction(IF), decodes it and reads registers(ID), calculates an address or result(EX), accesses data memory if needed(MEM), then writes a register(WB). Different instructions can occupy different stages during one cycle. Completing one instruction still takes several stages; a fuller pipeline mainly improves throughput.",
+          "Fix a single-issue, in-order model with one cycle per stage, no branch changes, cache misses or resource conflicts. The instructions are I1:LOAD r1,[100], I2:ADD r2,r1,r3, and I3:ADD r4,r2,r5. The same instruction semantics could be implemented by many other microarchitectures; these stage names do not describe every CPU or GPU."
+        ]
+      },
+      {
+        "heading": "Forward a result before register write-back",
+        "paragraphs": [
+          "I2 needs the value I1 will place in r1, and I3 needs I2’s r2. Waiting for every value to return to the register file would waste cycles. A forwarding path supplies a newly available result directly to the consuming EX stage. The model includes the usual EX/MEM and MEM/WB forwarding paths.",
+          "An ADD computes its result at the end of EX, so I2’s result at the end of cycle 5 can feed I3’s EX during cycle 6. This avoids an additional ADD-to-ADD wait. Forwarding changes the route by which the value arrives; it does not change the required value or allow a consumer to use a result before that result exists."
+        ]
+      },
+      {
+        "heading": "A load-use dependency still needs one stall",
+        "paragraphs": [
+          "I1 occupies IF1,ID2,EX3,MEM4,WB5. Its loaded value becomes available after MEM in cycle 4. Without a stall, I2 would need it for EX in cycle 4, too early under the selected timing convention. Hold I2 in ID during cycle 4 and insert a bubble into EX rather than compute using the old r1.",
+          "I2 therefore occupies IF2,ID3–4,EX5,MEM6,WB7. The hold also keeps I3 in IF during cycles 3–4; I3 then uses ID5,EX6,MEM7,WB8. At the end of cycle 4 the loaded value can be forwarded into I2’s cycle 5 execution. The complete three-instruction sequence finishes at cycle 8 instead of the ideal dependency-free cycle 7."
+        ]
+      },
+      {
+        "heading": "Stalls preserve state as well as timing",
+        "paragraphs": [
+          "A hazard detector identifies a consumer waiting for a load. It must hold the appropriate instruction and program-counter state while disabling the inserted bubble’s writes. Merely drawing an empty EX box without controlling state updates would not define a correct processor. Register reads, forwarding priority and stage-boundary timing all belong to the model.",
+          "A longer memory access, missing forwarding path, branch recovery or shared memory port changes the schedule. An out-of-order machine may execute independent instructions while the consumer waits, but it must preserve the program’s required observable behavior. A five-stage picture is a selected mechanism for reasoning, not a universal performance estimate."
+        ]
+      },
+      {
+        "heading": "Read modern AI hardware claims at the right level",
+        "paragraphs": [
+          "Current AI hardware reports combine execution resources, data movement and serving software. NVIDIA’s July 21,2026 Rubin architecture account describes an integrated platform for agentic workloads. Our LOAD-to-ADD example does not model that architecture and cannot predict its latency or verify its vendor-reported throughput gains.",
+          "The transferable habit is to ask when data is available and which instruction consumes it. An AI-generated optimization that rearranges code must preserve true dependencies, even if it changes scheduling. Check the exact machine and workload before translating a reduced stall count into time, energy, cost or end-user response improvements."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "CPU pipelines and instruction dependencies",
+      "nodes": [
+        {
+          "label": "Stages",
+          "detail": "IF → ID → EX → MEM → WB"
+        },
+        {
+          "label": "Load result",
+          "detail": "I1 value ready after MEM in cycle 4"
+        },
+        {
+          "label": "Hold consumer",
+          "detail": "I2 held in ID4; EX5 consumes forwarded value"
+        },
+        {
+          "label": "Complete",
+          "detail": "I3 EX6,WB8; one stall beyond ideal 7"
+        }
+      ],
+      "caption": "Single-issue in-order five-stage model, full forwarding, one cycle per stage; no cache misses or branch changes.",
+      "alt": "I1 LOAD uses IF1 ID2 EX3 MEM4 WB5. I2 ADD uses IF2 ID3–4 EX5 MEM6 WB7; I3 ADD held IF3–4 then ID5 EX6 MEM7 WB8. Forward load value after MEM4 to EX5; ADD result EX5 to EX6. Finish 8 cycles."
+    },
+    "walkthrough": [
+      {
+        "title": "Choose timing",
+        "text": "One cycle each for IF,ID,EX,MEM,WB; full forwarding and a load result available after MEM."
+      },
+      {
+        "title": "Find load-use hazard",
+        "text": "I2 would need r1 in EX4 before LOAD finishes MEM4."
+      },
+      {
+        "title": "Insert one hold",
+        "text": "Hold I2 in ID4 and I3 in IF4; I2 enters EX5 with the forwarded load value."
+      },
+      {
+        "title": "Forward ADD",
+        "text": "I3 uses I2’s result in EX6 and finishes WB8; total 8 cycles."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Forwarding eliminates every data stall.",
+        "correction": "A value cannot be forwarded before it is produced."
+      },
+      {
+        "claim": "Five stages describe any modern CPU.",
+        "correction": "Stage count and scheduling depend on the actual implementation."
+      }
+    ],
+    "industry": {
+      "title": "Instruction scheduling",
+      "body": "Optimization must preserve data dependencies and architectural behavior."
+    },
+    "ai": {
+      "title": "AI hardware reports",
+      "body": "A simple pipeline does not reproduce a modern accelerator’s serving throughput."
+    },
+    "takeaways": [
+      "Separate latency from overlapped throughput.",
+      "Specify production and consumption timing.",
+      "A stall must preserve the correct machine state."
+    ],
+    "glossary": [
+      {
+        "term": "Forwarding",
+        "definition": "Sending an available result directly to a consumer stage."
+      },
+      {
+        "term": "Load-use hazard",
+        "definition": "A consumer needs loaded data before the selected pipeline makes it available."
+      },
+      {
+        "term": "Bubble",
+        "definition": "A pipeline position with effective writes disabled."
+      }
+    ]
+  },
+  "zh": {
+    "title": "CPU流水线与指令依赖",
+    "dek": "转发可以减少等待，但数据必须先产生。",
+    "scenario": "三条有依赖的指令共享流水线，怎样避免读到旧寄存器值？",
+    "sections": [
+      {
+        "heading": "重叠的是阶段，不是数据依赖",
+        "paragraphs": [
+          "五级教学CPU先取指IF，再译码并读寄存器ID，随后计算地址或结果EX，必要时访问数据内存MEM，最后写回寄存器WB。一个周期内，不同指令可以处于不同阶段。单条指令仍要经过多个阶段；流水线填满后，主要改善的是单位时间完成的指令数量，而非自动缩短每条指令的全部延迟。",
+          "这里固定为单发射、顺序执行、每级一周期的模型，忽略分支改变、缓存未命中和资源冲突。三条指令依次为I1:LOAD r1,[100]，I2:ADD r2,r1,r3，I3:ADD r4,r2,r5。同一种指令语义可以有不同硬件实现；这五个阶段不代表所有CPU或GPU的内部结构。"
+        ]
+      },
+      {
+        "heading": "写回之前，也可以转发新结果",
+        "paragraphs": [
+          "I2需要I1将写入r1的新值，I3又需要I2产生的r2。如果每次都等结果写回寄存器后再读取，会浪费周期。转发路径把已经产生的新值直接送到消费者的EX阶段。本模型具备通常的EX/MEM和MEM/WB转发路径，但转发并不会凭空创造尚未完成的结果。",
+          "ADD结果在EX结束时产生，所以I2在第5周期EX结束得到的r2，可以交给I3在第6周期EX使用，不必额外等待写回。转发改变的是数据到达的位置和路线，不改变指令需要的值；判断能否省掉等待时，必须同时说明生产者什么时候完成、消费者什么时候需要。"
+        ]
+      },
+      {
+        "heading": "读取后立即使用，仍须停顿一次",
+        "paragraphs": [
+          "I1的阶段为IF1、ID2、EX3、MEM4、WB5，内存值在第4周期MEM结束后才可用。如果I2不等待，会在第4周期进入EX，按本模型约定还拿不到该值。因此第4周期把I2留在ID，并向EX放入不执行有效动作的气泡，不能继续使用寄存器中的旧r1。",
+          "I2因此变为IF2、ID3至4、EX5、MEM6、WB7；同一次暂停使I3在第3至4周期留在IF，之后为ID5、EX6、MEM7、WB8。第4周期结束的加载结果可以供第5周期I2使用。三条指令最终在第8周期完成，比没有依赖的理想7周期多一个周期。"
+        ]
+      },
+      {
+        "heading": "停顿还必须控制状态更新",
+        "paragraphs": [
+          "依赖冲突检测部件（也称冒险检测部件）识别紧随加载指令、又需要该结果的消费者。暂停时要保持正确的指令和程序计数器状态，并关闭气泡的写入作用。如果只在图中画一个空EX格，却不规定哪些状态保持、哪些写入禁用，还不足以定义正确的处理器。寄存器读写顺序和转发优先级也必须与时序约定一致。",
+          "若内存需要更久、缺少某条转发路径、发生分支恢复，或多个阶段争用一个内存端口，时间表都会改变。乱序处理器可能趁等待时执行独立指令，但仍须维持程序规定的可观察行为。五级图是用于推理的特定模型，不能直接作为任何真实机器的性能估算。"
+        ]
+      },
+      {
+        "heading": "把AI硬件主张放在对应层次理解",
+        "paragraphs": [
+          "当前AI硬件报告常把执行部件、数据移动和推理服务软件一起讨论。NVIDIA于2026年7月21日介绍Rubin架构时，面向智能体工作负载讨论平台整合。本课的LOAD与ADD例子并没有模拟Rubin，因此不能预测其延迟，也不能验证厂商公布的吞吐提升。",
+          "真正可迁移的方法是追问：数据什么时候可用，哪条指令在什么时候消费它。AI生成的代码优化即使调整指令顺序，也必须保留真实依赖。把少一次停顿换算成时间、能耗、成本或用户响应收益之前，应核对实际机器、编译结果和工作负载，不能只靠一张理想时间表。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "CPU流水线与指令依赖",
+      "nodes": [
+        {
+          "label": "五个阶段",
+          "detail": "IF取指→ID译码→EX执行→MEM访存→WB写回"
+        },
+        {
+          "label": "加载完成",
+          "detail": "I1的数据在第4周期MEM后可用"
+        },
+        {
+          "label": "消费者等待",
+          "detail": "I2在ID4暂停，EX5使用转发值"
+        },
+        {
+          "label": "完成顺序",
+          "detail": "I3在EX6计算、WB8完成；多停顿1周期"
+        }
+      ],
+      "caption": "单发射顺序五级模型，每级一周期并具备完整转发；忽略缓存未命中与分支。",
+      "alt": "I1加载依次占IF1、ID2、EX3、MEM4、WB5；I2为IF2、ID3至4、EX5、MEM6、WB7；I3暂停在IF3至4，随后ID5、EX6、MEM7、WB8。加载值MEM4后转发到EX5，ADD结果EX5后转发到EX6，共8周期。"
+    },
+    "walkthrough": [
+      {
+        "title": "明确时序",
+        "text": "五级每级一周期，完整转发，加载值在MEM结束后可用。"
+      },
+      {
+        "title": "发现依赖",
+        "text": "若I2直接进入EX4，会早于加载值在MEM4结束时可用。"
+      },
+      {
+        "title": "暂停一次",
+        "text": "I2停在ID4，I3停在IF4；I2于EX5接收转发值。"
+      },
+      {
+        "title": "继续转发",
+        "text": "I3在EX6使用I2结果，WB8结束，总计8周期。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "有转发就不会因数据而停顿。",
+        "correction": "结果产生前，无法把它转发给消费者。"
+      },
+      {
+        "claim": "所有现代CPU都是五级流水线。",
+        "correction": "阶段数和调度方式取决于具体实现。"
+      }
+    ],
+    "industry": {
+      "title": "指令调度",
+      "body": "优化必须保留数据依赖与体系结构规定的行为。"
+    },
+    "ai": {
+      "title": "AI硬件报告",
+      "body": "简化流水线不能复现现代加速器的推理吞吐。"
+    },
+    "takeaways": [
+      "区分单条延迟与重叠后的吞吐。",
+      "说清数据产生和消费的时机。",
+      "暂停时必须保持正确的机器状态。"
+    ],
+    "glossary": [
+      {
+        "term": "转发",
+        "definition": "把已可用结果直接送到消费阶段。"
+      },
+      {
+        "term": "加载使用冒险",
+        "definition": "消费者需要数据时，加载尚未在所选模型中完成。"
+      },
+      {
+        "term": "气泡",
+        "definition": "关闭有效写入的一段流水线位置。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "berkeley-hazards",
+      "title": "UC Berkeley CS61C data hazards",
+      "url": "https://notes.cs61c.org/content/pipeline-hazards/data-hazards/",
+      "supports": "Five-stage data dependencies, forwarding and a load-use stall; original fixture/schedule here.",
+      "supports_zh": "五级依赖、转发与加载使用停顿；本课采用原创指令与时间表。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "rv32i",
+      "title": "RV32I v2.1, ISA20260120",
+      "url": "https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html",
+      "supports": "Load/store and arithmetic semantics do not mandate this five-stage implementation.",
+      "supports_zh": "加载、存储与算术语义不要求采用本五级实现。",
+      "checked": "2026-12-10"
+    },
+    {
+      "id": "rubin-architecture",
+      "title": "NVIDIA Rubin architecture",
+      "url": "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/",
+      "supports": "July21,2026 platform report connects compute, data movement and agent workloads; no reported throughput adopted.",
+      "supports_zh": "2026年7月21日平台报告连接计算、数据移动与智能体负载；不采用其吞吐数字。",
+      "checked": "2026-12-10",
+      "published_at": "2026-07-21"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

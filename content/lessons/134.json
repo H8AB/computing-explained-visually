@@ -1,0 +1,311 @@
+{
+  "id": "134",
+  "unit_id": "T07-L3",
+  "slug": "sqlite-transactions-isolation",
+  "track": "T07",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T07-L3",
+    "T07-L2"
+  ],
+  "prerequisites": [
+    "20",
+    "21"
+  ],
+  "original_title_zh": "建立一个可查询的小世界",
+  "original_title_en": "Build a small queryable world",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-134"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "SQLite transactions, isolation and rollback",
+    "dek": "Choose the transaction boundary and verify both outcomes.",
+    "scenario": "A purchase must not lose stock without creating its order.",
+    "sections": [
+      {
+        "heading": "Group the writes that must succeed together",
+        "paragraphs": [
+          "A purchase changes stock and creates an order. If the stock decrement commits but the order insertion fails, the system records an unexplained missing item. Our local SQLite fixture begins with stock 2 and zero orders; a successful purchase must end with stock 1 and one order, while a failed purchase must retain stock 2 and zero orders.",
+          "Open an explicit transaction with BEGIN IMMEDIATE, conditionally decrement stock only where qty>=1, check that exactly one row changed, insert the order, and COMMIT. A zero-row update is a business failure rather than evidence a purchase succeeded. On an injected exception after decrement but before insertion, the application explicitly runs ROLLBACK."
+        ]
+      },
+      {
+        "heading": "An error and a whole-transaction rollback are different events",
+        "paragraphs": [
+          "During the successful transaction, the writer temporarily sees stock 1 before the order exists. Those are intermediate changes inside its own transaction. Only after both required writes succeed does COMMIT publish the completed state. In the injected failure case, explicit ROLLBACK restores the previous stock and leaves no order.",
+          "SQLite’s ordinary ABORT conflict handling generally reverses the failing statement, not earlier successful statements in an open transaction. Therefore catching an insertion error and then accidentally committing can preserve the decrement alone. The example includes a deliberately separate two-autocommit counterexample to make the missing atomic boundary visible; a transaction does not identify the correct boundary for the programmer."
+        ]
+      },
+      {
+        "heading": "A WAL reader keeps its established snapshot",
+        "paragraphs": [
+          "Choose a local file in WAL mode, two separate connections, no shared cache and read_uncommitted disabled. A reader starts a transaction and reads stock 2, establishing its snapshot. Another connection commits a valid purchase and now sees stock 1 with one order. The first reader’s next SELECT in the same transaction still sees 2.",
+          "After the reader ends that transaction and starts a new one, it sees the committed 1. WAL allows a reader and a writer to make progress concurrently, but SQLite still permits only one writer at a time. A BEGIN alone is not enough for our demonstration: the first SELECT establishes the snapshot before the other connection commits."
+        ]
+      },
+      {
+        "heading": "Isolation does not eliminate every operational failure",
+        "paragraphs": [
+          "BEGIN IMMEDIATE obtains the write transaction early and may return a busy condition if another writer is active. Keeping transactions short reduces contention, but appropriate retry handling still needs a deadline and must repeat the intended transaction safely. Long readers can also affect checkpoint progress and WAL size; a concurrency feature is not unlimited parallel capacity.",
+          "The fixture runs sequenced operations in one process against a temporary local database. It does not simulate power loss, concurrent thread stress or storage corruption. Journal mode, synchronization policy, SQLite patch version and backup procedure matter to production durability. Copying only the main database file while a WAL database is active is not a general backup method."
+        ]
+      },
+      {
+        "heading": "AI-generated SQL needs transaction-aware evidence",
+        "paragraphs": [
+          "Current SQLite documentation distinguishes isolation, transaction control and conflict algorithms; its December 7,2026 release history also illustrates that runtime features and fixes evolve. Record the actual sqlite3 library version rather than assuming an installed Python version implies the newest SQLite. The offline example’s maintained scope is its tested sequential WAL scenario.",
+          "An AI tool can produce individually valid UPDATE and INSERT statements while omitting the transaction that connects their business meaning. Review the success and failure paths, actual row counts and reader visibility. A database commit also cannot atomically charge an external payment service; that requires another workflow with idempotency and reconciliation beyond this local example."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "SQLite transactions, isolation and rollback",
+      "nodes": [
+        {
+          "label": "Initial",
+          "detail": "stock 2; orders 0"
+        },
+        {
+          "label": "Commit together",
+          "detail": "decrement+insert→stock 1; orders 1"
+        },
+        {
+          "label": "Failure rollback",
+          "detail": "exception before insert→stock 2; orders 0"
+        },
+        {
+          "label": "WAL snapshots",
+          "detail": "reader 2→same transaction 2→new transaction 1"
+        }
+      ],
+      "caption": "Local sequenced WAL operations, two connections, no shared cache; explicit rollback, not a power-loss or stress test.",
+      "alt": "Starting stock 2 and zero orders, a transaction decrements stock and inserts an order before commit, ending at stock 1 and one order. An injected pre-insert failure explicitly rolls back to stock 2 and zero orders. A WAL reader established at stock 2 retains that snapshot after another connection commits stock 1; a new read transaction sees 1."
+    },
+    "walkthrough": [
+      {
+        "title": "Start",
+        "text": "Local WAL database starts stock 2/orders 0; a reader SELECT establishes snapshot 2."
+      },
+      {
+        "title": "Succeed",
+        "text": "A writer BEGIN IMMEDIATE, decrements one row, inserts an order and commits stock 1/orders 1."
+      },
+      {
+        "title": "Observe",
+        "text": "Existing reader transaction still sees 2; after ending it, a new transaction sees 1."
+      },
+      {
+        "title": "Fail separately",
+        "text": "Reset fixture; inject failure after decrement and explicitly ROLLBACK: stock 2/orders 0."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Any SQL error rolls back the whole workflow.",
+        "correction": "Default ABORT can leave earlier statements pending in the open transaction."
+      },
+      {
+        "claim": "WAL means unlimited simultaneous writers.",
+        "correction": "Readers can coexist with a writer; only one write transaction is allowed at a time."
+      }
+    ],
+    "industry": {
+      "title": "Order atomicity",
+      "body": "The programmer must choose the writes that share a success boundary."
+    },
+    "ai": {
+      "title": "AI SQL review",
+      "body": "Check transaction and error paths, not only individually valid statements."
+    },
+    "takeaways": [
+      "Specify the business state before and after commit.",
+      "Rollback behavior must be explicit.",
+      "Established snapshots and new read transactions see different versions."
+    ],
+    "glossary": [
+      {
+        "term": "Transaction",
+        "definition": "A selected group of database changes committed or rolled back together."
+      },
+      {
+        "term": "Snapshot",
+        "definition": "The database view established for a read transaction."
+      },
+      {
+        "term": "WAL",
+        "definition": "Write-ahead logging, with distinct concurrency and operational assumptions."
+      }
+    ]
+  },
+  "zh": {
+    "title": "SQLite事务、隔离与失败回退",
+    "dek": "明确事务边界，核对成功和失败两条路径。",
+    "scenario": "购物扣减库存与创建订单，怎样一起完成或一起回退？",
+    "sections": [
+      {
+        "heading": "把必须一起成功的写入放进同一事务",
+        "paragraphs": [
+          "购物会扣减库存并创建订单。如果扣库存先提交，随后建订单失败，系统就留下了一件没有订单解释的库存减少。本地SQLite例子初始库存2、订单0：成功购买后应为库存1、订单1；失败购买后应保持库存2、订单0。这个约定先确定了什么才算一次完成的业务变化。",
+          "用BEGIN IMMEDIATE开启明确事务，只在qty>=1时扣减库存，并检查恰好修改一行，再插入订单，最后COMMIT。修改零行应判为业务失败，而不是购买成功。若在扣减之后、插入之前人为触发异常，应用明确执行ROLLBACK，不能仅打印错误后继续提交。"
+        ]
+      },
+      {
+        "heading": "语句出错不等于整个事务已回退",
+        "paragraphs": [
+          "成功流程中，写入连接在自己的事务内会暂时看见库存1、订单尚未创建；这是中间状态。只有两项必要写入都成功，COMMIT才发布完整结果。人为注入失败时，显式ROLLBACK把库存恢复为2，并保持没有订单，让失败路径也符合一开始写出的业务约定。",
+          "SQLite通常的ABORT冲突处理会撤销失败语句，却保留打开事务中此前成功的语句。因此捕获插入错误后误执行提交，仍可能只保留扣库存结果。示例另外用两个自动提交语句展示缺少共同原子边界的反例；数据库提供事务能力，并不会替程序员决定哪些动作必须属于同一事务。"
+        ]
+      },
+      {
+        "heading": "WAL读取事务保持已经建立的快照",
+        "paragraphs": [
+          "固定使用本机文件、WAL模式、两个独立连接，不共享缓存并关闭read_uncommitted。读取连接先开始事务并读到库存2，建立快照；另一连接随后完成购买并提交，写入方看到库存1、订单1，而原读取方在同一事务内再次SELECT，仍看到库存2。",
+          "原读取方结束事务后，再开一个读取事务，才看到已经提交的库存1。WAL允许读者和写者并行推进，但SQLite同一时刻仍只允许一个写者。本例必须在另一连接提交前执行第一次SELECT建立快照，不能只写一个BEGIN，就假定已经固定了同一读取视图。"
+        ]
+      },
+      {
+        "heading": "隔离不能消除所有运行故障",
+        "paragraphs": [
+          "BEGIN IMMEDIATE会较早申请写事务，已有写者时可能返回忙。缩短事务能减少争用，但重试仍需要截止时间，并且要安全地重复整个预期事务。长期读取也可能影响检查点推进和WAL大小；提高读写并行并不等于系统拥有无限并发容量。",
+          "本例在同一进程中按确定顺序操作临时本地数据库，没有模拟断电、并发线程压力或存储损坏。生产持久性还取决于日志模式、同步策略、SQLite修复版本和备份方法。WAL数据库正在使用时，仅复制主数据库文件并不是通用可靠的备份方法，不能把本课的回退验证当作备份验证。"
+        ]
+      },
+      {
+        "heading": "AI生成SQL需要事务层面的证据",
+        "paragraphs": [
+          "当前SQLite资料分别说明隔离、事务控制和冲突处理；2026年12月7日的版本历史也表明，运行库功能和修复会持续变化。应记录实际sqlite3库版本，不能因为安装了某个Python版本，就假定SQLite一定最新。本地维护示例只对实际测试的顺序WAL场景给出证据。",
+          "AI工具可能生成各自语法正确的UPDATE和INSERT，却漏掉连接两者业务含义的事务。审查时应沿成功、失败两条路径核对真实修改行数与读者可见状态。数据库提交也不能同时原子扣款到外部支付服务；那需要另外的幂等、对账与恢复流程，超出本地示例的保证范围。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "SQLite事务、隔离与失败回退",
+      "nodes": [
+        {
+          "label": "初始状态",
+          "detail": "库存2，订单0"
+        },
+        {
+          "label": "共同提交",
+          "detail": "扣库存+建订单→库存1，订单1"
+        },
+        {
+          "label": "失败回退",
+          "detail": "插入前异常→库存2，订单0"
+        },
+        {
+          "label": "WAL快照",
+          "detail": "读到2→同事务仍2→新事务见1"
+        }
+      ],
+      "caption": "本机两个连接按顺序操作WAL，无共享缓存，明确执行回退；不是断电或压力测试。",
+      "alt": "初始库存2、订单0，事务先扣库存再插订单，提交后为库存1、订单1；插入前异常显式回退则恢复2、0。WAL读取事务先读到2，在另一连接提交1后仍读到2，结束后新事务才读到1。"
+    },
+    "walkthrough": [
+      {
+        "title": "建立状态",
+        "text": "本地WAL数据库为库存2、订单0；读取方SELECT先建立快照2。"
+      },
+      {
+        "title": "成功提交",
+        "text": "写入方BEGIN IMMEDIATE，扣减一行、插入订单后提交，得到库存1、订单1。"
+      },
+      {
+        "title": "观察快照",
+        "text": "旧读取事务仍见2；结束后新读取事务见1。"
+      },
+      {
+        "title": "单独验证失败",
+        "text": "重置数据，在扣减后注入失败，显式ROLLBACK，恢复库存2、订单0。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "任何SQL错误都会回退整个业务流程。",
+        "correction": "默认ABORT可能让此前语句继续留在打开事务中。"
+      },
+      {
+        "claim": "WAL可以让任意多个写者同时写。",
+        "correction": "读者可与写者共存，但同时只允许一个写事务。"
+      }
+    ],
+    "industry": {
+      "title": "订单原子性",
+      "body": "需要由程序员选择共享成功边界的写入。"
+    },
+    "ai": {
+      "title": "AI查询审查",
+      "body": "不仅检查各条语句，还要检查事务与错误路径。"
+    },
+    "takeaways": [
+      "明确提交前后的业务状态。",
+      "清楚规定回退行为。",
+      "已有快照与新读取事务看到不同版本。"
+    ],
+    "glossary": [
+      {
+        "term": "事务",
+        "definition": "一组共同提交或共同回退的选定数据库变化。"
+      },
+      {
+        "term": "快照",
+        "definition": "读取事务建立的数据库视图。"
+      },
+      {
+        "term": "WAL",
+        "definition": "预写式日志，具有明确的并发和运行条件。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sqlite-txn",
+      "title": "SQLite transactions",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "supports": "BEGIN IMMEDIATE, COMMIT, ROLLBACK and single writer.",
+      "supports_zh": "立即事务、提交、回退与单写者。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-isolation",
+      "title": "SQLite isolation",
+      "url": "https://www.sqlite.org/isolation.html",
+      "supports": "Separate-connection isolation and WAL snapshot behavior.",
+      "supports_zh": "独立连接隔离和WAL快照行为。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-conflict",
+      "title": "SQLite conflict algorithms",
+      "url": "https://www.sqlite.org/lang_conflict.html",
+      "supports": "ABORT statement undo differs from whole-transaction ROLLBACK.",
+      "supports_zh": "语句撤销ABORT不同于整个事务ROLLBACK。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-wal",
+      "title": "SQLite WAL",
+      "url": "https://www.sqlite.org/wal.html",
+      "supports": "WAL concurrency, local-host assumptions, checkpointing and operational version limitations; no stress reproduction.",
+      "supports_zh": "WAL并发、本机条件、检查点与运行版本限制，不作压力复现。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sqlite-changes",
+      "title": "SQLite release history",
+      "url": "https://www.sqlite.org/changes.html",
+      "supports": "December 7,2026 release demonstrates changing runtime features; tested version recorded separately.",
+      "supports_zh": "2026年12月7日版本说明功能演进，实际测试版本另行记录。",
+      "checked": "2026-12-11",
+      "published_at": "2026-12-07"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

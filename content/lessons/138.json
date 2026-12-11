@@ -1,0 +1,311 @@
+{
+  "id": "138",
+  "unit_id": "T09-L3",
+  "slug": "retrieval-evaluation-metrics",
+  "track": "T09",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T09-L3",
+    "T03-L5"
+  ],
+  "prerequisites": [
+    "36",
+    "62"
+  ],
+  "original_title_zh": "亲手验证一个 AI 工作流",
+  "original_title_en": "Following an AI workflow end to end",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-138"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Retrieval evaluation: recall, ranking and answer evidence",
+    "dek": "Use two questions to calculate precision, recall and reciprocal rank exactly.",
+    "scenario": "A knowledge assistant needs relevant authorized evidence before its answer can be checked.",
+    "sections": [
+      {
+        "heading": "Define relevant evidence and the eligible collection",
+        "paragraphs": [
+          "A retrieval system ranks documents for a question; evaluation requires a declared set of relevant documents for that question. Fix the collection version, query meaning, access permissions and relevance rules before counting. Relevant means useful for the stated information need, not merely containing similar words. For an assistant, an inaccessible private document must not become a permitted answer just because an evaluator labelled it relevant.",
+          "Our synthetic collection uses unique document IDs and binary relevance labels. For q1, relevant documents are {d2,d4} and the ranking is [d2,d1,d4,d5]. For q2, the relevant set is {d3} and the ranking is [d1,d3,d2]. Both questions are included in the final average. These supplied labels are teaching assumptions, not an independent human annotation study or a measured search product result."
+        ]
+      },
+      {
+        "heading": "Precision and recall use different denominators",
+        "paragraphs": [
+          "Precision at k divides relevant returned items within the first k positions by k. Recall at k divides relevant returned items within those positions by the total relevant items for that query in the eligible collection. For q1 at k=2, only d2 is relevant among [d2,d1], so precision=1/2 and recall=1/2. The missing d4 matters to recall even though it appears immediately below the cutoff.",
+          "For q2 at k=2, d3 is the one relevant item in [d1,d3]. Precision is again 1/2, but recall is 1/1=1. Increasing q1’s cutoff to 3 includes d4, making recall 2/2=1 while precision becomes 2/3. A larger candidate set can improve coverage and simultaneously add noise, context cost or latency. A displayed score must identify the cutoff and denominator."
+        ]
+      },
+      {
+        "heading": "Ranking quality needs its own measure",
+        "paragraphs": [
+          "Reciprocal rank is the inverse of the first relevant item’s position; use 0 when no relevant item is returned under the evaluation rule. q1 has its first relevant item at rank 1, so RR=1. q2 has its first at rank 2, so RR=1/2. The mean reciprocal rank across these two queries is (1+1/2)/2=0.75. This emphasizes how early the first useful result appears.",
+          "Macro recall at 2 gives each query equal weight: (0.5+1)/2=0.75. Mean precision at 2 is 0.5. Pooling relevant hits across the queries instead gives recall 2/3, a different aggregation because q1 contributes more relevant documents. None of these summaries reveals every per-query failure. Report individual outcomes or important slices alongside an average when deployment decisions depend on them."
+        ]
+      },
+      {
+        "heading": "Ground truth and missing judgments can invalidate a comparison",
+        "paragraphs": [
+          "A document outside the judged set is not automatically known to be irrelevant. Evaluation collections use defined policies for unjudged items; different choices can change results. A query with no relevant document has an undefined recall denominator under this simple formula, so decide whether to report it separately or use another explicit convention. Do not quietly remove difficult queries after seeing the rankings.",
+          "Deduplicate document identities before giving credit, freeze labels independently of the candidate ranking and preserve a separate evaluation set when tuning. Permission filters and collection updates can change what is eligible, so evaluate against matching labels and versions. Duplicate passages from one source can crowd out distinct evidence even when a passage-level metric looks good; the chosen evaluation unit must match the actual task."
+        ]
+      },
+      {
+        "heading": "Retrieved evidence and a supported answer are separate outcomes",
+        "paragraphs": [
+          "An AI assistant can retrieve d2 yet cite it for a statement the document does not support. Measure source coverage, citation support, answer correctness and abstention separately from retrieval precision and recall. Conversely, a fluent answer from model memory does not prove that authorized supporting evidence was retrieved. The deterministic fixture exposes these measurement boundaries without pretending to judge arbitrary language.",
+          "Current OpenAI retrieval documentation describes semantic search, ranking controls and filtering in a vector-store workflow. That gives a current application for the durable metrics, not a guarantee of any model’s answer quality. Stanford’s retrieval text and NIST’s trec_eval provide established evaluation background. The companion script calculates exact results from supplied rankings; it neither invokes an AI service nor runs trec_eval or a full-scale retrieval benchmark."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Retrieval evaluation: recall, ranking and answer evidence",
+      "nodes": [
+        {
+          "label": "q1",
+          "detail": "relevant {d2,d4}; ranking [d2,d1,d4,d5]"
+        },
+        {
+          "label": "q2",
+          "detail": "relevant {d3}; ranking [d1,d3,d2]"
+        },
+        {
+          "label": "At k=2",
+          "detail": "precision 0.5 each; recall 0.5 and 1"
+        },
+        {
+          "label": "Macro summary",
+          "detail": "mean precision 0.5; recall 0.75; MRR 0.75"
+        }
+      ],
+      "caption": "Use two questions to calculate precision, recall and reciprocal rank exactly.",
+      "alt": "For q1, relevant documents d2 and d4 rank first and third; for q2, d3 ranks second. At cutoff 2, both precisions are 0.5, while recalls are 0.5 and 1. Averaging by query gives recall 0.75 and MRR 0.75; the answer still needs a separate support check."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix relevance and scope",
+        "text": "Use supplied binary labels, unique document IDs and a fixed authorized collection."
+      },
+      {
+        "title": "Count the top two",
+        "text": "q1 hits 1 of 2 relevant documents; q2 hits its only relevant document."
+      },
+      {
+        "title": "Use the right denominator",
+        "text": "Precision divides by 2; recall divides by the query’s relevant-set size."
+      },
+      {
+        "title": "Average and separate answer checks",
+        "text": "RR values 1 and 0.5 average to 0.75; evidence support is another outcome."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Equal precision means equal recall.",
+        "correction": "Both queries have precision 0.5, but their recall values are 0.5 and 1."
+      },
+      {
+        "claim": "Retrieving a relevant document proves the answer is supported.",
+        "correction": "The answer can misquote or assert something the retrieved source never says."
+      }
+    ],
+    "industry": {
+      "title": "Collection changes affect the denominator",
+      "body": "Keep relevance labels, permissions and collection versions aligned when comparing search systems."
+    },
+    "ai": {
+      "title": "A retrieval score is one stage of RAG quality",
+      "body": "Assess citation support, factual answers and appropriate abstention separately from ranking metrics."
+    },
+    "takeaways": [
+      "Define relevant evidence and the eligible collection",
+      "Ranking quality needs its own measure",
+      "Retrieved evidence and a supported answer are separate outcomes"
+    ],
+    "glossary": [
+      {
+        "term": "Precision at k",
+        "definition": "Relevant hits in the first k positions divided by k."
+      },
+      {
+        "term": "Recall at k",
+        "definition": "Relevant hits in the first k positions divided by all eligible relevant items."
+      },
+      {
+        "term": "Reciprocal rank",
+        "definition": "Inverse position of the first relevant result, or 0 when none is found under the rule."
+      },
+      {
+        "term": "Macro average",
+        "definition": "Give each query equal weight when averaging its score."
+      }
+    ]
+  },
+  "zh": {
+    "title": "检索评估：召回、排序与答案证据",
+    "dek": "用两个问题精确计算精确率、召回率与倒数排名。",
+    "scenario": "知识助手需要找到相关且获准使用的证据，之后还要核对回答。",
+    "sections": [
+      {
+        "heading": "先确定相关证据与允许检索的集合",
+        "paragraphs": [
+          "检索系统为一个问题排列资料，评估则需要先约定哪些文档真正相关。计算之前应固定资料版本、问题含义、访问权限和相关性标准。“相关”表示对指定信息需求有用，不只是词语相似。对知识助手来说，即使评估者把一份私有文档标为相关，也不能因此把它变成当前用户获准使用的证据。",
+          "教学集合使用唯一文档编号和二元相关标签。q1的相关集合是{d2,d4}，排名为[d2,d1,d4,d5]；q2的相关集合是{d3}，排名为[d1,d3,d2]。最终平均包含两个问题。标签是明确提供的教学假设，不是独立人工标注研究，也不是对某个真实搜索产品的效果测量。"
+        ]
+      },
+      {
+        "heading": "精确率与召回率，使用不同分母",
+        "paragraphs": [
+          "前k项精确率，是前k项中相关项目数除以k；前k项召回率，是同样的相关命中数，除以允许集合内该问题的全部相关项目数。q1取前2项[d2,d1]，只有d2相关，因此精确率1/2，召回率也是1/2。d4虽然紧接着排在第三位，但仍处于本次截断范围之外，不能提前算作已召回。",
+          "q2的前2项[d1,d3]里，d3是唯一相关项，精确率仍为1/2，召回率却是1/1=1。把q1范围增至前3项，就包含d4，召回率变为2/2=1，精确率变为2/3。扩大候选范围可增加覆盖，也可能增加无关信息、上下文成本和延迟。展示分数时，必须同时说明截断位置与分母。"
+        ]
+      },
+      {
+        "heading": "排序靠前的质量，需要另一个指标",
+        "paragraphs": [
+          "倒数排名RR是第一个相关结果排名的倒数；按约定没有返回相关项时记0。q1的第一个相关项排第一，所以RR=1；q2排第二，所以RR=1/2。两问题的平均倒数排名MRR=(1+1/2)/2=0.75。它强调第一个有用结果出现得早不早，不等于覆盖了全部相关资料。",
+          "前2项宏平均召回率，让每个问题权重相同：(0.5+1)/2=0.75；平均精确率是0.5。如果先把命中数和相关总数跨问题合并，召回则为2/3，这是另一种汇总，因为q1提供了更多相关文档。任何平均数都不能展示所有失败；若上线选择取决于某类用户或问题，还应保留逐题结果或重要分组。"
+        ]
+      },
+      {
+        "heading": "标签与未判断项目，也会影响比较",
+        "paragraphs": [
+          "未被判断过的文档，不自动等于已经确定无关。评估集合会约定未判断项如何处理，不同办法会改变结果。如果一个问题没有任何相关文档，本课简单公式的召回分母为0，应另行报告或明确采用其他约定。不能看到结果以后，悄悄删除那些让分数难看的问题。",
+          "计分前去除重复文档身份，独立于候选排名固定标签，调参时保留另一个评估集合。权限过滤和资料更新会改变允许范围，所以标签、版本和可检索集合必须对应。同一来源的重复段落可能挤掉不同证据，即使按段落计分看起来不错；评估单位应与真正任务一致，不能任意更换。"
+        ]
+      },
+      {
+        "heading": "找到了资料，与回答有证据支持，不是一件事",
+        "paragraphs": [
+          "AI助手可能找到了d2，却用它引用一个原文并不支持的说法。因此资料覆盖、引用支持、答案正确性和应当拒答时能否拒答，需要与检索精确率、召回率分开衡量。反过来，凭模型记忆写出流畅回答，也不能证明已检索到有权限的支持证据。固定样例用于解释指标边界，不假装能判断任意自然语言答案。",
+          "当前OpenAI检索文档介绍向量存储上的语义检索、排序控制与过滤，提供这些基础指标的现实应用场景，但不保证模型答案质量。Stanford检索教材和NIST的trec_eval提供评估背景。配套脚本按已知排名计算精确结果，不调用AI服务、不运行trec_eval，也不是大规模真实检索基准。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "检索评估：召回、排序与答案证据",
+      "nodes": [
+        {
+          "label": "q1",
+          "detail": "相关{d2,d4}；排名[d2,d1,d4,d5]"
+        },
+        {
+          "label": "q2",
+          "detail": "相关{d3}；排名[d1,d3,d2]"
+        },
+        {
+          "label": "取前2项",
+          "detail": "精确率均0.5；召回率为0.5和1"
+        },
+        {
+          "label": "按问题平均",
+          "detail": "平均精确率0.5、召回率0.75、MRR 0.75"
+        }
+      ],
+      "caption": "用两个问题精确计算精确率、召回率与倒数排名。",
+      "alt": "q1的相关文档d2、d4排第一、第三，q2的d3排第二。取前两项时，两个问题精确率均0.5，召回率分别为0.5和1。按问题平均得到召回率0.75、MRR 0.75；生成回答仍需另查证据支持。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定相关性与范围",
+        "text": "使用已知二元标签、唯一文档身份与固定权限集合。"
+      },
+      {
+        "title": "统计前两项",
+        "text": "q1命中两份相关文档中的一份，q2命中唯一相关文档。"
+      },
+      {
+        "title": "使用正确分母",
+        "text": "精确率除以2；召回率除以该问题相关集合的大小。"
+      },
+      {
+        "title": "平均后仍另查回答",
+        "text": "RR为1和0.5，平均0.75；答案是否受证据支持是另一项结果。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "精确率相同，召回率也相同。",
+        "correction": "两个问题精确率均0.5，召回率却分别为0.5和1。"
+      },
+      {
+        "claim": "找到相关资料，就证明回答有依据。",
+        "correction": "回答仍可能误引，或说出来源并未支持的结论。"
+      }
+    ],
+    "industry": {
+      "title": "资料变化会影响分母",
+      "body": "比较搜索系统时，让相关标签、权限与集合版本相互对应。"
+    },
+    "ai": {
+      "title": "检索分数只是RAG质量的一部分",
+      "body": "引用支持、答案事实与适当拒答，应与排名指标分别评估。"
+    },
+    "takeaways": [
+      "先确定相关证据与允许检索的集合",
+      "排序靠前的质量，需要另一个指标",
+      "找到了资料，与回答有证据支持，不是一件事"
+    ],
+    "glossary": [
+      {
+        "term": "前k项精确率",
+        "definition": "前k项相关命中数除以k。"
+      },
+      {
+        "term": "前k项召回率",
+        "definition": "前k项相关命中数除以允许集合的全部相关项。"
+      },
+      {
+        "term": "倒数排名",
+        "definition": "第一个相关项排名的倒数，按规则未找到则为0。"
+      },
+      {
+        "term": "宏平均",
+        "definition": "平均各题得分时，让每个问题权重相同。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Stanford — Introduction to Information Retrieval",
+      "url": "https://nlp.stanford.edu/IR-book/pdf/irbookprint.pdf",
+      "supports": "Evaluation chapter distinguishes ranked cutoffs, recall and aggregation.",
+      "supports_zh": "评估章节区分排名截断、召回与汇总方式。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "NIST — trec_eval",
+      "url": "https://github.com/usnistgov/trec_eval",
+      "supports": "Primary evaluation implementation includes precision, recall and reciprocal-rank measures.",
+      "supports_zh": "一手评估实现包含精确率、召回率和倒数排名指标。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "s3",
+      "title": "OpenAI retrieval guide",
+      "url": "https://developers.openai.com/api/docs/guides/retrieval",
+      "supports": "Current semantic search, ranking and filtering context; no measured quality adopted.",
+      "supports_zh": "当前语义检索、排序与过滤背景，不采用测量质量结论。",
+      "checked": "2026-12-11",
+      "published": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

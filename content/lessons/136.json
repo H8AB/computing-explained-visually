@@ -1,0 +1,302 @@
+{
+  "id": "136",
+  "unit_id": "T09-L1",
+  "slug": "classifier-base-rates-calibration",
+  "track": "T09",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T09-L1",
+    "T12-L3"
+  ],
+  "prerequisites": [
+    "24",
+    "70"
+  ],
+  "original_title_zh": "机器“学习”了什么",
+  "original_title_en": "What does a machine learn?",
+  "season": 12,
+  "poster_revision": "0.12.0",
+  "current_context_ids": [
+    "s12-topic-136"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Classifier base rates, precision and calibration",
+    "dek": "Recall, precision and calibrated probability answer different questions.",
+    "scenario": "A model catches 90% of unwanted messages, yet most alerts are false.",
+    "sections": [
+      {
+        "heading": "An alert changes the denominator",
+        "paragraphs": [
+          "A classifier marks messages for manual review. True positive rate, also called recall, asks what fraction of genuinely unwanted messages are flagged. Precision asks a different question: among the flagged messages, what fraction are genuinely unwanted? Neither is the fraction of all messages classified correctly, and a high recall alone does not answer how much unnecessary review work the alerts create.",
+          "Choose a synthetic batch of 10,000 messages with 1% unwanted content: 100 actual positives and 9,900 actual negatives. Fix recall at 90% and false positive rate at 5%. These are hypothetical conditional rates for this worked example, not a measured model, company service or forecast of any real population."
+        ]
+      },
+      {
+        "heading": "Calculate all four counts before quoting precision",
+        "paragraphs": [
+          "Of 100 actual positives, the classifier flags 90 and misses 10. Of 9,900 actual negatives, it incorrectly flags 495 and leaves 9,405 unflagged. The confusion counts therefore are TP 90, FN 10, FP 495, TN 9405, total 10,000. The alert queue has 90+495=585 messages, not just the 90 correct flags.",
+          "Precision is 90/585=2/13, approximately 15.38%. Recall is 90/100=90%, while the false positive rate is 495/9900=5%. These fractions use different denominators. The low precision follows from the rare positive class combined with a much larger negative population; it is not an arithmetic contradiction or proof that recall was measured incorrectly."
+        ]
+      },
+      {
+        "heading": "Change the base rate while holding conditional rates hypothetically fixed",
+        "paragraphs": [
+          "For comparison, use 10% actual positives in the same 10,000 messages. There are 1,000 positives and 9,000 negatives. With the same selected 90% recall and 5% false positive rate, the counts become TP 900, FN 100, FP 450, TN 8550. Precision is 900/(900+450)=2/3, approximately 66.67%.",
+          "This isolates the role of prevalence in a calculation. Real deployment shifts can change recall and false positive rate too; they are not guaranteed constant when the message mix changes. Threshold changes also trade false positives against misses. Choose metrics against task costs and available review capacity instead of treating one global percentage as a universal model-quality certificate. For a separate planning assumption of ten seconds of review per alert, the first batch creates 5850 seconds, or 97.5 minutes, of review work. That arithmetic describes the selected queue, not an observed worker speed. A lower false-positive rate could reduce that burden but may also change recall; compare the full resulting counts rather than optimizing a percentage in isolation."
+        ]
+      },
+      {
+        "heading": "Calibration asks whether scores match observed frequencies",
+        "paragraphs": [
+          "Consider a separate small group of 10 messages, each assigned probability 0.8, with 8 actual positives and 2 actual negatives. The observed fraction 8/10=0.8 matches that one score bin. Its binary Brier score, defined here as mean((p−y)^2), is [8×0.04+2×0.64]/10=0.16. This checks probability values rather than choosing a yes/no threshold. The Brier score measures probability-prediction error and combines calibration, resolution and outcome uncertainty; a lower value alone does not establish calibration.",
+          "One matching bin of 10 examples does not establish calibration across scores, subgroups or future data. It also does not make every individual 0.8 prediction correct. Proper evaluation separates calibration data from final assessment, and reports sample uncertainty and distribution changes. A fluent model statement that it is “80% confident” is not automatically a calibrated probability."
+        ]
+      },
+      {
+        "heading": "Current AI evaluation still needs task-specific populations",
+        "paragraphs": [
+          "The currently observed OpenAI evaluation guide recommends task-specific cases reflecting real-world distributions. That principle connects directly to alert prevalence, thresholds and review burden: a test set with equal classes can give a precision value that does not transfer to a rare-event inbox. Record the population, time window, labels and metric definitions alongside any score.",
+          "The offline example reproduces these counts and the explicitly defined binary Brier calculation without training or calling an AI model. It does not estimate real spam prevalence, certify a classifier or prescribe an individual moderation decision. The useful result is a way to question which denominator and score meaning a claim actually supports."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Classifier base rates, precision and calibration",
+      "nodes": [
+        {
+          "label": "Base rate",
+          "detail": "10,000 messages;100 positives;9,900 negatives"
+        },
+        {
+          "label": "Conditional rates",
+          "detail": "Recall 90%; false positive rate 5%"
+        },
+        {
+          "label": "Alert precision",
+          "detail": "TP 90+FP 495=585; precision 90/585≈15.38%"
+        },
+        {
+          "label": "Calibration bin",
+          "detail": "p=0.8;8 of 10 positive; binary Brier 0.16"
+        }
+      ],
+      "caption": "Synthetic counts and a separate ten-item calibration bin; not a real classifier benchmark.",
+      "alt": "Among 10,000 messages with a 1% positive base rate, 90% recall and 5% false positive rate yield TP 90, FN 10, FP 495 and TN 9405; precision is 90/585, approximately 15.38%. At a 10% base rate with the same hypothetical conditional rates, precision is 900/1350, approximately 66.67%. A separate ten-item bin at probability 0.8 with eight positives has binary mean-square Brier score 0.16."
+    },
+    "walkthrough": [
+      {
+        "title": "Count actual classes",
+        "text": "At 1% base rate,100 positives and 9,900 negatives."
+      },
+      {
+        "title": "Apply rates",
+        "text": "90 correct flags,10 misses,495 false flags,9,405 correct nonflags."
+      },
+      {
+        "title": "Use the alert denominator",
+        "text": "Precision 90/(90+495)≈15.38%; a 10% base rate gives 66.67% under hypothetical fixed conditional rates."
+      },
+      {
+        "title": "Check score meaning",
+        "text": "Separate ten-item group at p=0.8 has 8 positives and Brier 0.16; one bin does not prove full calibration."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "90% recall means 90% of alerts are correct.",
+        "correction": "Precision uses a different denominator and depends on prevalence."
+      },
+      {
+        "claim": "A model’s stated confidence is a calibrated probability.",
+        "correction": "Calibration needs labeled observations and a defined assessment distribution."
+      }
+    ],
+    "industry": {
+      "title": "Review workload",
+      "body": "False alerts and missed cases impose different costs at different base rates."
+    },
+    "ai": {
+      "title": "Task-specific AI evaluation",
+      "body": "Current evaluation guidance emphasizes cases matching real-world distributions."
+    },
+    "takeaways": [
+      "Write the denominator before interpreting a percentage.",
+      "Base rates and thresholds affect practical alert value.",
+      "Check calibration separately from classification accuracy."
+    ],
+    "glossary": [
+      {
+        "term": "Base rate",
+        "definition": "Actual positive-class frequency in the assessed population."
+      },
+      {
+        "term": "Precision",
+        "definition": "True positives divided by all predicted positives."
+      },
+      {
+        "term": "Calibration",
+        "definition": "Agreement between predicted probabilities and observed frequencies under a defined distribution."
+      }
+    ]
+  },
+  "zh": {
+    "title": "分类模型的基率、精确率与校准",
+    "dek": "召回率、精确率与校准概率，回答不同问题。",
+    "scenario": "模型找出90%的目标消息，为什么大部分提醒仍可能是误报？",
+    "sections": [
+      {
+        "heading": "收到提醒后，分母已经改变",
+        "paragraphs": [
+          "分类模型给消息打上“需要人工复核”的标记。真正例率也称召回率，问的是：真实垃圾消息中，有多少被标出？精确率问的是：已经被标出的消息里，有多少确实属于垃圾消息？两者都不是全部消息的分类正确率；召回率高，也不能单独说明提醒队列会增加多少无效复核工作。",
+          "固定一个合成批次，共10,000条消息，其中1%属于目标类（垃圾消息），即100条真实正例、9,900条真实负例。假定召回率90%、假正率5%。这些是为复算选定的条件概率，不代表测得某个模型或公司服务的表现，也不是对真实人群或平台消息分布的预测。"
+        ]
+      },
+      {
+        "heading": "先算完整四格，再报告精确率",
+        "paragraphs": [
+          "100条真实正例中，90条被标出，10条漏掉；9,900条真实负例中，495条被误报，9,405条未被标出。因此混淆矩阵为真正例TP90、假负例FN10、假正例FP495、真负例TN9405，总数10,000。提醒队列实际有90+495=585条，而不是只有90条正确提醒。",
+          "精确率为90/585=2/13，约15.38%；召回率为90/100=90%，假正率为495/9900=5%。这些分数的分母不同。低精确率来自正例稀少、负例数量很大时积累了较多误报，不是算术矛盾，也不能仅凭这个结果断言召回率计算错了。"
+        ]
+      },
+      {
+        "heading": "改变基率，暂时固定条件表现作比较",
+        "paragraphs": [
+          "在同样10,000条消息中，把目标类比例改为10%，便有1,000条正例、9,000条负例。如果暂时保持召回率90%、假正率5%，将得到TP900、FN100、FP450、TN8550。精确率为900/(900+450)=2/3，约66.67%，与上一批次明显不同。",
+          "这是用明确假设单独观察基率作用，并不保证真实部署换一批数据后，召回率与假正率仍不变。调整判定门槛也会在误报和漏报之间取舍。因此应结合任务成本、人工复核容量和数据分布选择指标，不能把一个整体百分比当成所有场景通用的模型质量证明。若另假定每条提醒复核10秒，第一批585条就需要5850秒，即97.5分钟；这是选定队列的计算，不是测得的人员工作速度。降低假正率可能减轻负担，但也可能改变召回率，应比较完整计数。"
+        ]
+      },
+      {
+        "heading": "校准关注分数是否对应实际频率",
+        "paragraphs": [
+          "再看一组独立的小例子：10条消息都预测目标概率0.8，实际8条为正、2条为负，观测比例8/10=0.8，与这个分数组一致。这里二分类Brier分数定义为mean((p−y)^2)，结果为[8×0.04+2×0.64]/10=0.16。它评价概率数值，与选择一个是否标记的门槛不是同一问题。 Brier衡量概率预测误差，综合涉及校准、分辨能力和事件本身的不确定性；分数更低，不能单独证明校准更好。",
+          "只有10个例子的一组分数吻合，并不能证明所有概率区间、用户群或未来数据都校准良好，也不表示每一次0.8预测都正确。评估应把校准数据与最终检验分开，报告样本不确定性和分布变化。生成模型流畅地说“我有80%把握”，本身并不能让这句话变成经过校准的概率。"
+        ]
+      },
+      {
+        "heading": "当前AI评估仍要匹配真实任务人群",
+        "paragraphs": [
+          "目前核对的OpenAI评估指南建议采用符合真实分布的任务案例。这直接关系到目标类基率、门槛与复核负担：正负各半的测试集算出的精确率，不一定适用于目标类很少的消息收件箱。应把样本人群、时间范围、标签含义和指标定义，与分数一起记录。",
+          "离线示例只复算四格计数和明确定义的二分类Brier结果，不训练或调用AI模型，不估计真实垃圾消息比例，不认证分类器，也不规定某条真实消息该如何处理。这里提供的是核对方法：一项技术主张究竟使用了哪个分母，所谓概率或置信度又有什么证据支持。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "分类模型的基率、精确率与校准",
+      "nodes": [
+        {
+          "label": "目标类基率",
+          "detail": "10,000条消息，正例100、负例9,900"
+        },
+        {
+          "label": "条件表现",
+          "detail": "召回率90%，假正率5%"
+        },
+        {
+          "label": "提醒精确率",
+          "detail": "TP90+FP495=585，90/585约15.38%"
+        },
+        {
+          "label": "校准分数组",
+          "detail": "概率0.8，10条中8条为正，Brier0.16"
+        }
+      ],
+      "caption": "合成计数，校准采用独立10条样例；不是真实分类器基准。",
+      "alt": "10,000条消息、正例1%，召回90%与假正率5%得到TP90、FN10、FP495、TN9405，精确率90/585约15.38%。假定条件率不变，正例10%时精确率900/1350约66.67%。另一个概率0.8、8/10为正的分数组，二分类均方Brier为0.16。"
+    },
+    "walkthrough": [
+      {
+        "title": "统计真实类别",
+        "text": "基率1%时，共100条正例、9,900条负例。"
+      },
+      {
+        "title": "应用条件率",
+        "text": "正确标记90、漏报10、误报495、正确未标记9,405。"
+      },
+      {
+        "title": "换成提醒分母",
+        "text": "精确率90/(90+495)约15.38%；假定条件率不变，基率10%则约66.67%。"
+      },
+      {
+        "title": "核对分数含义",
+        "text": "独立10条样例预测0.8、实际8条正例，Brier0.16；单组吻合不能证明整体校准。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "召回率90%，表示90%的提醒正确。",
+        "correction": "精确率分母不同，还依赖目标类比例。"
+      },
+      {
+        "claim": "模型说的把握程度就是校准概率。",
+        "correction": "校准需要有标签的观察数据与明确评估分布。"
+      }
+    ],
+    "industry": {
+      "title": "人工复核负担",
+      "body": "不同基率下，误报和漏报带来不同成本。"
+    },
+    "ai": {
+      "title": "面向任务的AI评估",
+      "body": "当前指南强调评估案例要匹配真实任务分布。"
+    },
+    "takeaways": [
+      "解释百分比前先写出分母。",
+      "基率与门槛影响提醒的实际价值。",
+      "把校准与分类正确率分别核对。"
+    ],
+    "glossary": [
+      {
+        "term": "基率",
+        "definition": "评估人群中目标类实际出现的比例。"
+      },
+      {
+        "term": "精确率",
+        "definition": "真正例占所有预测正例的比例。"
+      },
+      {
+        "term": "校准",
+        "definition": "在明确分布下，预测概率与实际频率相符的程度。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "google-metrics",
+      "title": "Google classification metrics",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "supports": "Task-specific metric denominators and threshold behavior; counts original.",
+      "supports_zh": "任务指标分母与门槛行为，计数例子原创。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sklearn-calibration",
+      "title": "scikit-learn probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "supports": "Calibration compares predicted probabilities and observed frequencies; one-bin demonstration is limited.",
+      "supports_zh": "校准比较预测概率与实际频率，单分组演示有限。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "sklearn-brier",
+      "title": "scikit-learn Brier loss",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html",
+      "supports": "Binary squared-probability error; this example explicitly uses mean((p-y)^2).",
+      "supports_zh": "二分类概率平方误差，本例明确定义为mean((p-y)^2)。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "openai-evals",
+      "title": "OpenAI evaluation best practices",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "supports": "Observed current guide favors task-specific cases reflecting real-world distributions; not a measured model benchmark.",
+      "supports_zh": "观察到的当前指南强调真实分布的任务案例，不是实测模型基准。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

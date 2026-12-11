@@ -1,0 +1,463 @@
+{
+  "review_type": "Second AI content and visual review",
+  "reviewer": "AI agent /root/seasons10_13_a, separate from authors of lessons125–132",
+  "reviewed_at": "2026-12-11T09:57:25.179279+08:00",
+  "status": "passed_after_author_corrections",
+  "scope": {
+    "lesson_ids": [
+      "125",
+      "126",
+      "127",
+      "128",
+      "129",
+      "130",
+      "131",
+      "132"
+    ],
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "selected_posters": 16
+  },
+  "limitations": [
+    "This is a second AI review, not independent human expert certification or learner validation.",
+    "All selected posters were actually opened with view_image; one omitted image (126zh) was separately reopened.",
+    "No production network, model/GPU benchmark, power-cut experiment, calibrated display or complete filesystem certification was run.",
+    "Reviewed root's two local demos and reran both once; outputs matched the supplied expected files. No repository or author-stage file was modified by this reviewer."
+  ],
+  "lesson_checks": {
+    "125": {
+      "text": "Read both complete JSON editions, including explanatory notes, walkthrough, glossary, misconceptions, industry/AI fields and sources. Three-object distinction, shared offset versus independent open, close-reference behavior and positive-count EOF qualification agree with the local demonstration and Linux manuals.",
+      "trace": "abcdef; duplicated descriptors return ab then cd at shared offsets 2 and 4; independent open returns ab at independent offset 2; closing the original leaves duplicate able to read ef at shared offset 6. Descriptor numbers are illustrative.",
+      "images": {
+        "en": "Viewed full final English PNG. fd3/fd4 arrow into the same open description; fd5 enters a different description, both descriptions point to abcdef. Trace table returns ab/cd/ab/ef, offsets 0/2/4/6 versus independent 2. Closed fd3 is crossed out and fd4 remains connected. Footer distinguishes shared offset from descriptor flags; AI helper/inheritance is integrated.",
+        "zh": "Viewed full final Chinese PNG. Shared A has fd3/fd4 and offset 4; separate B has fd5 and offset 2, with arrows to the same abcdef file. Exact read table and ab/cd/ef strips match the fixture. Close removes only fd3; path-replacement panel preserves the old open object. Caption, Chinese title and inheritance/cleanup boundaries readable."
+      },
+      "source_notes": "Reopened Linux open(2), dup(2), read(2) and December 7, 2026 Anthropic playbook. Verified shared open-description offsets, distinct descriptor flags and count=0 exception. Current playbook used as application context, not OS safety evidence.",
+      "findings": [
+        "Author corrected starts at0 and positive-count EOF condition in both languages; added read(2) primary source checked December 11. Final revisions re-read."
+      ]
+    },
+    "126": {
+      "text": "Read both complete editions. Whole read-modify-write protected by the same mutex, lost-update versus progress failure, single-instance-lock cycle and global ordering scope are correctly distinguished. Actual controlled-thread example matches, without claiming race frequency.",
+      "trace": "Unlocked reads 0/0 then writes 1/1 yield 1; one shared lock serializes 0→1→2. P holds A waits for B, Q holds B waits for A; wait edges P→Q and Q→P. All paths A-before-B prevent the illustrated cycle.",
+      "images": {
+        "en": "Viewed full English PNG. Four lost-update rows, one-lock complete critical sections and final 1 versus 2 are correct. Orange P→Q and return Q→P arrows are labelled waits-for. Both ordering paths acquire A then B and release B then A. Parallel AI outputs flow through one version-check owner.",
+        "zh": "Viewed full Chinese PNG, separately because initial four-image tool output omitted this asset. Local old values 0/0 and two writes 1, then locked 0→1 and 1→2, are clear. P/Q held locks and arrows are correct; consistent lock ordering and safe timeout cleanup retain assumptions. AI merge ownership is integrated."
+      },
+      "source_notes": "Reopened OSTEP Locks and Common Concurrency Problems chapters; checked atomic critical sections, wait cycles and prevention by ordering. December 7 provider practice is separated from this project's concurrency inference.",
+      "findings": []
+    },
+    "127": {
+      "text": "Read both complete editions. Capacity means waiting items, not running tasks or bytes; fixed FIFO admission counts, while-loop recheck, notify-not-reserve and closed/drain states are correct. Root example uses one Condition with notify_all; poster's two conditions express an equivalent mutex protocol, not a claim of identical implementation.",
+      "trace": "Capacity 2: [A]→[A,B]; C not admitted; consume A→[B]; retry C→[B,C]; consume B→[C], C→[]; close, reject D. Accepted=consumed=3. Remaining items may drain after close.",
+      "images": {
+        "en": "Viewed full English PNG. Nine FIFO rows and counts are exact; producer/consumer pseudocode waits in while, checks closed, signals opposite condition and unlocks. Shutdown table distinguishes open-empty, closed-items and closed-empty. AI admission queue is distinct from active inference and cache memory.",
+        "zh": "Viewed full Chinese PNG. Two waiting slots contain A/B with C visibly outside; nine state rows match fixture. One mutex/two conditions, wake-recheck and notify-not-reserve notes correct. Closed queue permits draining and rejects new puts; Ray queue/ongoing distinction included."
+      },
+      "source_notes": "Reopened Python queue documentation, OSTEP Condition Variables and Ray Serve 2.61.0 configuration. Verified approximate qsize cannot guarantee next operation and separate caller max_queued_requests versus per-replica max_ongoing_requests.",
+      "findings": [
+        "Author corrected stays[A,B] to stays [A,B] in English diagram detail."
+      ]
+    },
+    "128": {
+      "text": "Read both complete editions. Separates online atomic namespace replacement from declared durability assumptions; old open readers can retain v1, file/directory sync ordering, error checking and multi-file counterexample all agree with the explicit model. No universal filesystem or power-cut certification implied.",
+      "trace": "Write/validate temporary v2→fsync temporary→same-filesystem rename→fsync parent. Before rename recovered destination v1; after rename before directory sync allowed v1/v2; after successful directory sync v2. New live opens v2 while old open object v1.",
+      "images": {
+        "en": "Viewed full English PNG. Four ordered operations, error checks, new reader v2 versus already-open reader v1, and model crash-outcome table match contract. Multi-file A-v2/B-v1 counterexample is correct. Assumptions and not-full-SQLite/no-crash-test footer explicit.",
+        "zh": "Viewed full Chinese PNG. Four-step same-filesystem sequence and v1-v2 namespace/readers are correctly drawn. Crash table has v1, v1或v2, then v2; model-only warning prominent. Two independent renames leave mixed versions after crash; no hardware claim."
+      },
+      "source_notes": "Reopened Linux fsync(2), rename(2), SQLite atomic-commit documentation and current agent playbook. Directory entry synchronization distinct from file bytes; already-open descriptors unaffected by rename. Tutorial's finite crash outcomes remain explicit assumptions.",
+      "findings": [
+        "Author corrected seesv2 to sees v2 in English misconception.",
+        "Author added spaces after the three English crash-outcome colons; final string re-read."
+      ]
+    },
+    "129": {
+      "text": "Read both complete editions. Prefill/decode, separate per-request KV state, request-slot abstraction, continuous membership and omitted real GPU costs are retained. Three-versus-five abstract schedule matches root's deterministic reproduction; no throughput multiplier adopted.",
+      "trace": "Two slots, arrivals A/B=0,C=1 and decode lengths 3/1/2. Continuous A1+B1;A2+C1;A3+C2, finished B1/A3/C3. Static A1+B1,A2,A3,C1,C2, makespan5; total output6.",
+      "images": {
+        "en": "Viewed full English PNG. Workload table and 3-row continuous/5-row static tables match. Slot reuse at boundary1 is labelled next step2; static idle cells correct. Total tokens6, own KV states, memory/fairness limits and abstract-step footer clear.",
+        "zh": "Viewed full Chinese PNG. Requests 3/1/2 tokens and arrivals0/0/1 correct. Continuous three rows and fixed five rows, idle positions, B completion at1 and C final at3/5 agree. Separate KV cards and memory/first-token/fairness limits integrated."
+      },
+      "source_notes": "Reopened Orca USENIX abstract, PagedAttention arXiv abstract/submission metadata and current vLLM run-batch reference. Scheduler and stream-interval controls found. Distinguishes iteration scheduling from memory management; no claim of reproducing paper benchmarks.",
+      "findings": []
+    },
+    "130": {
+      "text": "Read both complete editions. TCP byte ordering versus separate QUIC stream ordering, same-stream counterexample, shared connection constraints and transport versus business completion are correct. Stream1/2 are conceptual labels, not wire IDs. December6 Cloudflare update is limited to visitor-edge setting.",
+      "trace": "A offsets0–99 missing and B100–199 arriving: TCP buffers B then delivers A/B after A. QUIC B at offset0 of separate stream can deliver while A's stream waits. Same-stream later B still waits.",
+      "images": {
+        "en": "Viewed full English PNG. Lost A, received/buffered B, A retransmission and A→B delivery arrows correct. Separate conceptual QUIC streams and same-stream counterexample are distinct. Browser→edge→origin→model path and security/business boundary retained.",
+        "zh": "Viewed full Chinese PNG. Missing/received byte ranges and buffering/delivery order exact. Two conceptual QUIC streams have separate outcomes, while same-stream B waits. Visitor-edge HTTP/3 scope, shared congestion and application dependencies explicit."
+      },
+      "source_notes": "Reopened RFC9293 and RFC9000 stream semantics; QUIC section2 supports ordering domains and shared flow control. Cloudflare page explicitly updated December6,2026 and visitor-to-edge only, with origin unsupported. No packets or latency test claimed.",
+      "findings": [
+        "English missing;100 and updated2026 spacing corrected by original author and rechecked."
+      ]
+    },
+    "131": {
+      "text": "Read both complete editions. Per-attempt timeout, whole deadline, retry count, selected jitter/caps, stop-at240 decision, cross-layer multiplication and mutation outcome uncertainty agree with root's synthetic clock. Temporary429 versus billing failure distinctions supported.",
+      "trace": "Deadline300ms, attempt100ms, max2 extra; attempts0–100,140–240 after40ms wait. Next selected80ms would start320>300, so stop decision240; two attempts and one extra retry spent. Zero-extra counterexample retained.",
+      "images": {
+        "en": "Viewed full English PNG. Axis0/100/140/240/300/320 and two executed attempt blocks correct. Next80ms interval is dashed and explicitly not executed, stop at240, attempt3 not started. Retry budget1 remaining, caps100/200 and fixed40/80 selections correct; API classification and idempotency boundary included.",
+        "zh": "Viewed full Chinese PNG. First/second attempts,40ms actual wait,80ms proposed unexecuted wait and300 deadline all correct. Decision at240 rejects third start320; extra retry budget remains1. SDK+application total max3 attempts and side-effect warning clear."
+      },
+      "source_notes": "Reopened AWS retry guide (2019-12-05 publication verified), Google SRE retry budgets and current OpenAI help page. SDK eligible retries/Retry-After and unsuccessful-request rate usage verified; temporary throttling separated from exhausted credits/spending limits.",
+      "findings": [
+        "Original author corrected English number/word/colon/semicolon spacing, including of 100/of 200/a 300/a 40/be 240 and walkthrough Attempt 1: 0–100, Attempt 2: 140–240; 1; final strings re-read."
+      ]
+    },
+    "132": {
+      "text": "Read both complete editions. Network chunks versus parsed events versus tokens, bounded chunks not bytes, generation identity/terminal guard, preserved partial AB and abort-not-server-stop limits correct. Root model additionally checks exact next sequence as documented.",
+      "trace": "Separate queue [A]→[A,B]→unchanged full→[B]→[B,C]. Generationg7 start0,A10,B20,cancel25,C30ignored; draftAB terminalcancelled. No valid completion implied by network close.",
+      "images": {
+        "en": "Viewed full English PNG. Capacity-two full backpressure points upstream; table states exact. Generationg7 times0/10/20/25/30 preserveAB and ignore lateC; result cancelled/notcompleted. Decode→complete events→text/status/toolarguments path and partial-tool warning correct.",
+        "zh": "Viewed the full original PNG and actually reopened the corrected final PNG after author targeted GPT edit. Third heading now reads 流式响应：解析完整事件, removing the implication that parsing establishes semantic trust. Queue/backpressure direction, all five queue states, g7 times 0/10/20/25/30, identity and terminal checks, AB/cancelled outcome and partial-tool warning remain correct. Metadata SHA matches the final local image actually inspected."
+      },
+      "source_notes": "Reopened WHATWG Streams (lastupdated2026-10-25), MDN abort and Claude streaming protocol. Verified abort concerns async browser operation, partial_json tool argument deltas and distinct terminal/error events. No remote-stop or tool-authorization implication adopted.",
+      "findings": [
+        "Author corrected English prose/array/number/punctuation spacing; final modified strings actually re-read.",
+        "Author changed Chinese poster parsing-to-trusted-information heading to parsing-complete-events. Final targeted GPT image actually reopened and rechecked."
+      ]
+    }
+  },
+  "semantic_hash_contract": {
+    "fields": [
+      "id",
+      "unit_id",
+      "slug",
+      "prerequisites",
+      "en",
+      "zh",
+      "sources"
+    ],
+    "serialization": "json.dumps({k: lesson[k] for k in fields}, sort_keys=True, ensure_ascii=False).encode('utf-8') using Python default separators; no trailing newline",
+    "source_sha256": "SHA-256 of raw source lesson JSON bytes; sources_field_sha256 separately hashes the sources array."
+  },
+  "lesson_fingerprints": {
+    "125": {
+      "path": "work/season11-staging/125-128/content/lessons/125.json",
+      "file_sha256": "70e37c5112454ac5f3ba6fb43960a7956aa069aefbfddb2e115f520c6dd7b4c1",
+      "semantic_sha256": "bc6ce92cf20a64dba80583a24ed9f43278aeff6742ccc3aa17b70a4e440c0af5",
+      "source_sha256": "70e37c5112454ac5f3ba6fb43960a7956aa069aefbfddb2e115f520c6dd7b4c1",
+      "sources_field_sha256": "e25059e8552a10d781de2fbee0179404d6e4547c8b482b9372c73b372bd4abdf"
+    },
+    "126": {
+      "path": "work/season11-staging/125-128/content/lessons/126.json",
+      "file_sha256": "d70d9cf31e08ecebe3e6fafd2656ef08f09a6d8e42757a0df44fe178694a3efd",
+      "semantic_sha256": "9a69031be10e2659bcbcdba541fbf762b505e589259e5f1ee509d388c48585e5",
+      "source_sha256": "d70d9cf31e08ecebe3e6fafd2656ef08f09a6d8e42757a0df44fe178694a3efd",
+      "sources_field_sha256": "7db54ec07edb800fe9537144179a829039338d2fb3bd8153d3970cf4f4cd660c"
+    },
+    "127": {
+      "path": "work/season11-staging/125-128/content/lessons/127.json",
+      "file_sha256": "562972b5153a792d67e06cf8432f12de745d6bf7d87c944df37f9313348fe300",
+      "semantic_sha256": "1582dac254641658f0c8db3cbe428d986517bffac7434a7ad80b08028e9dd4ed",
+      "source_sha256": "562972b5153a792d67e06cf8432f12de745d6bf7d87c944df37f9313348fe300",
+      "sources_field_sha256": "164f394f194622bb23baab86fb76b82381c626e3c129fa7b6c10f4fe52b90415"
+    },
+    "128": {
+      "path": "work/season11-staging/125-128/content/lessons/128.json",
+      "file_sha256": "958dff0ee0c3c9ba30dda94a7a5ae6517381a233938353461df92102c28046ee",
+      "semantic_sha256": "6db5b275776d25feae292755769805213e93c97b4eb04c9423248bb07129601b",
+      "source_sha256": "958dff0ee0c3c9ba30dda94a7a5ae6517381a233938353461df92102c28046ee",
+      "sources_field_sha256": "b7b3090b1d92484edd1dba39dde1841e865b009ddb65d4b88bee49c5203fd702"
+    },
+    "129": {
+      "path": "work/season11-staging/129-132/content/lessons/129.json",
+      "file_sha256": "e74c72092f1fe3d9dd206aef865da8bd17d78ba3eff9eebc2b449aedff91744b",
+      "semantic_sha256": "ded9b527732981ae5dcbea8077fb2c49c018d7abdc43e0cf0bf63ae4323fd397",
+      "source_sha256": "e74c72092f1fe3d9dd206aef865da8bd17d78ba3eff9eebc2b449aedff91744b",
+      "sources_field_sha256": "a615732330c0630ac26dc81c9a3271f7e59d6919792d03b2b9d7d518976a0914"
+    },
+    "130": {
+      "path": "work/season11-staging/129-132/content/lessons/130.json",
+      "file_sha256": "a7c47a4a15ee768d1ddf9cca7863ee0fd629b6bb5f4e3650fa6348c0b4476fc2",
+      "semantic_sha256": "d593e74d46637cff1a1731ef32c08ed1e8002e10f32ba408e2b9bac09ce67c74",
+      "source_sha256": "a7c47a4a15ee768d1ddf9cca7863ee0fd629b6bb5f4e3650fa6348c0b4476fc2",
+      "sources_field_sha256": "07246d490648c12daeff0b9a78ba9290d802ca4c7adccfc53fde5376efd32c08"
+    },
+    "131": {
+      "path": "work/season11-staging/129-132/content/lessons/131.json",
+      "file_sha256": "4d5d43d9ad2baafb780bdbfa0faee4661ef725b17d05b6e88087a903015cee7c",
+      "semantic_sha256": "6c0ce04b3abdd3c53bda2ba33e19113a828574c3ead170b49668999b3614863e",
+      "source_sha256": "4d5d43d9ad2baafb780bdbfa0faee4661ef725b17d05b6e88087a903015cee7c",
+      "sources_field_sha256": "82d42aa23ed18aa0c49b5127768f79c07b3dcc2b9b2ab1015407dcd4134b4582"
+    },
+    "132": {
+      "path": "work/season11-staging/129-132/content/lessons/132.json",
+      "file_sha256": "841d0a46cf7083d48a7810c2a2f97c98d3e8f8223822b97ef9d85f151e5da516",
+      "semantic_sha256": "e25f0b2971d6ecbe3792e8331c7b907ac96caa11e156fffb87f7541b1a9aff9f",
+      "source_sha256": "841d0a46cf7083d48a7810c2a2f97c98d3e8f8223822b97ef9d85f151e5da516",
+      "sources_field_sha256": "77ac4e6d4373612f1b94e0e3cecd5a0d99cf4557ff3e3b4faedfb4c901dfce70"
+    }
+  },
+  "artifacts": [
+    {
+      "lesson_id": "125",
+      "language": "en",
+      "path": "work/season11-staging/125-128/visual-assets/en/125.png",
+      "sha256": "4ad0f04fea157119745c91b323be910bdd7b7da1817204b88dc481131483a96e",
+      "inspection": "Viewed full final English PNG. fd3/fd4 arrow into the same open description; fd5 enters a different description, both descriptions point to abcdef. Trace table returns ab/cd/ab/ef, offsets 0/2/4/6 versus independent 2. Closed fd3 is crossed out and fd4 remains connected. Footer distinguishes shared offset from descriptor flags; AI helper/inheritance is integrated."
+    },
+    {
+      "lesson_id": "125",
+      "language": "zh",
+      "path": "work/season11-staging/125-128/visual-assets/zh/125.png",
+      "sha256": "8a844903e1896086db92321ec016696792bdb26609037d4bccd7bb4a3fe761e0",
+      "inspection": "Viewed full final Chinese PNG. Shared A has fd3/fd4 and offset 4; separate B has fd5 and offset 2, with arrows to the same abcdef file. Exact read table and ab/cd/ef strips match the fixture. Close removes only fd3; path-replacement panel preserves the old open object. Caption, Chinese title and inheritance/cleanup boundaries readable."
+    },
+    {
+      "lesson_id": "126",
+      "language": "en",
+      "path": "work/season11-staging/125-128/visual-assets/en/126.png",
+      "sha256": "c709268a1f3b8cf08899685faf64b59dee4d8bfddf31cb8d80da10063fb152c9",
+      "inspection": "Viewed full English PNG. Four lost-update rows, one-lock complete critical sections and final 1 versus 2 are correct. Orange P→Q and return Q→P arrows are labelled waits-for. Both ordering paths acquire A then B and release B then A. Parallel AI outputs flow through one version-check owner."
+    },
+    {
+      "lesson_id": "126",
+      "language": "zh",
+      "path": "work/season11-staging/125-128/visual-assets/zh/126.png",
+      "sha256": "658e6b5a442e1f8e8b8bae25a4af7f2e7def79640acfb80129730027545211e0",
+      "inspection": "Viewed full Chinese PNG, separately because initial four-image tool output omitted this asset. Local old values 0/0 and two writes 1, then locked 0→1 and 1→2, are clear. P/Q held locks and arrows are correct; consistent lock ordering and safe timeout cleanup retain assumptions. AI merge ownership is integrated."
+    },
+    {
+      "lesson_id": "127",
+      "language": "en",
+      "path": "work/season11-staging/125-128/visual-assets/en/127.png",
+      "sha256": "8ff4e601ed149f1a7fa8ac6cca04e4f397d0ca33a711ee56df5c71388291dd81",
+      "inspection": "Viewed full English PNG. Nine FIFO rows and counts are exact; producer/consumer pseudocode waits in while, checks closed, signals opposite condition and unlocks. Shutdown table distinguishes open-empty, closed-items and closed-empty. AI admission queue is distinct from active inference and cache memory."
+    },
+    {
+      "lesson_id": "127",
+      "language": "zh",
+      "path": "work/season11-staging/125-128/visual-assets/zh/127.png",
+      "sha256": "9a992e98f868886ae77b1b0a78e458355819b0e5d0ed06c699755d05a1bc47d3",
+      "inspection": "Viewed full Chinese PNG. Two waiting slots contain A/B with C visibly outside; nine state rows match fixture. One mutex/two conditions, wake-recheck and notify-not-reserve notes correct. Closed queue permits draining and rejects new puts; Ray queue/ongoing distinction included."
+    },
+    {
+      "lesson_id": "128",
+      "language": "en",
+      "path": "work/season11-staging/125-128/visual-assets/en/128.png",
+      "sha256": "e8849868572ac4cf5e5dd7505341295e9a14d53e5418c2c3c14e91807ecfd876",
+      "inspection": "Viewed full English PNG. Four ordered operations, error checks, new reader v2 versus already-open reader v1, and model crash-outcome table match contract. Multi-file A-v2/B-v1 counterexample is correct. Assumptions and not-full-SQLite/no-crash-test footer explicit."
+    },
+    {
+      "lesson_id": "128",
+      "language": "zh",
+      "path": "work/season11-staging/125-128/visual-assets/zh/128.png",
+      "sha256": "706987154e74f0219fe56620bc91d940013acffd487cdab9d0f34b15c812b60a",
+      "inspection": "Viewed full Chinese PNG. Four-step same-filesystem sequence and v1-v2 namespace/readers are correctly drawn. Crash table has v1, v1或v2, then v2; model-only warning prominent. Two independent renames leave mixed versions after crash; no hardware claim."
+    },
+    {
+      "lesson_id": "129",
+      "language": "en",
+      "path": "work/season11-staging/129-132/visual-assets/en/129.png",
+      "sha256": "c4306b53c0bf96a870cb9354ad359b9e7a93b260d684f14bb2ffc9825978f9d2",
+      "inspection": "Viewed full English PNG. Workload table and 3-row continuous/5-row static tables match. Slot reuse at boundary1 is labelled next step2; static idle cells correct. Total tokens6, own KV states, memory/fairness limits and abstract-step footer clear."
+    },
+    {
+      "lesson_id": "129",
+      "language": "zh",
+      "path": "work/season11-staging/129-132/visual-assets/zh/129.png",
+      "sha256": "4d2ffbde79edba0e8bfb2b6f66878d2c6f251bb76874e6b7616ceada912c1550",
+      "inspection": "Viewed full Chinese PNG. Requests 3/1/2 tokens and arrivals0/0/1 correct. Continuous three rows and fixed five rows, idle positions, B completion at1 and C final at3/5 agree. Separate KV cards and memory/first-token/fairness limits integrated."
+    },
+    {
+      "lesson_id": "130",
+      "language": "en",
+      "path": "work/season11-staging/129-132/visual-assets/en/130.png",
+      "sha256": "7e82bc7b59930ef077946f68403d812d5e21531f48aea7240bc3e1d417a62f7b",
+      "inspection": "Viewed full English PNG. Lost A, received/buffered B, A retransmission and A→B delivery arrows correct. Separate conceptual QUIC streams and same-stream counterexample are distinct. Browser→edge→origin→model path and security/business boundary retained."
+    },
+    {
+      "lesson_id": "130",
+      "language": "zh",
+      "path": "work/season11-staging/129-132/visual-assets/zh/130.png",
+      "sha256": "44644aaeda329ea55733346c9d3ae0ef173cde1e100dc46bee23a205c459a296",
+      "inspection": "Viewed full Chinese PNG. Missing/received byte ranges and buffering/delivery order exact. Two conceptual QUIC streams have separate outcomes, while same-stream B waits. Visitor-edge HTTP/3 scope, shared congestion and application dependencies explicit."
+    },
+    {
+      "lesson_id": "131",
+      "language": "en",
+      "path": "work/season11-staging/129-132/visual-assets/en/131.png",
+      "sha256": "21d3529c1d459a0afc2f3da06611fa9dbed0bfd3542192250401408f50fabbee",
+      "inspection": "Viewed full English PNG. Axis0/100/140/240/300/320 and two executed attempt blocks correct. Next80ms interval is dashed and explicitly not executed, stop at240, attempt3 not started. Retry budget1 remaining, caps100/200 and fixed40/80 selections correct; API classification and idempotency boundary included."
+    },
+    {
+      "lesson_id": "131",
+      "language": "zh",
+      "path": "work/season11-staging/129-132/visual-assets/zh/131.png",
+      "sha256": "05c28c3f6bb8ca2b002bd6b590b22ffa5e5e89e434e35d2407995fbc812c68c5",
+      "inspection": "Viewed full Chinese PNG. First/second attempts,40ms actual wait,80ms proposed unexecuted wait and300 deadline all correct. Decision at240 rejects third start320; extra retry budget remains1. SDK+application total max3 attempts and side-effect warning clear."
+    },
+    {
+      "lesson_id": "132",
+      "language": "en",
+      "path": "work/season11-staging/129-132/visual-assets/en/132.png",
+      "sha256": "3da0338f8cf3047f9566008441ce5040f270ddde892103a9bbce0378d50dd53b",
+      "inspection": "Viewed full English PNG. Capacity-two full backpressure points upstream; table states exact. Generationg7 times0/10/20/25/30 preserveAB and ignore lateC; result cancelled/notcompleted. Decode→complete events→text/status/toolarguments path and partial-tool warning correct."
+    },
+    {
+      "lesson_id": "132",
+      "language": "zh",
+      "path": "work/season11-staging/129-132/visual-assets/zh/132.png",
+      "sha256": "f941a0b8e63e0db74464ecec83fd4b9f6ea17e154829f08fd6f478256d9c9221",
+      "inspection": "Viewed the full original PNG and actually reopened the corrected final PNG after author targeted GPT edit. Third heading now reads 流式响应：解析完整事件, removing the implication that parsing establishes semantic trust. Queue/backpressure direction, all five queue states, g7 times 0/10/20/25/30, identity and terminal checks, AB/cancelled outcome and partial-tool warning remain correct. Metadata SHA matches the final local image actually inspected."
+    }
+  ],
+  "source_checks": [
+    {
+      "url": "https://man7.org/linux/man-pages/man2/read.2.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Positive request-count EOF versus count=0 return distinction; partial reads."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/open.2.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Descriptor-table entry/open description/underlying file distinction, separate opens."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/dup.2.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Duplicated descriptions share offsets and status flags but not descriptor flags."
+    },
+    {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf",
+      "checked_at": "2026-12-11",
+      "evidence": "Whole critical sections and a shared mutex."
+    },
+    {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf",
+      "checked_at": "2026-12-11",
+      "evidence": "Wait cycles and lock ordering conditions."
+    },
+    {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf",
+      "checked_at": "2026-12-11",
+      "evidence": "Two condition variables and while-loop recheck; notifications do not reserve capacity."
+    },
+    {
+      "url": "https://docs.python.org/3/library/queue.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Size observations do not guarantee next operation; bounded queue behavior."
+    },
+    {
+      "url": "https://docs.ray.io/en/latest/serve/configure-serve-deployment.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Observed Ray2.61.0; caller queued limits versus replica ongoing limits."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+      "checked_at": "2026-12-11",
+      "evidence": "File sync does not alone sync parent-directory entry."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/rename.2.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Existing open descriptors unaffected; live atomic replacement."
+    },
+    {
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Storage assumptions, ordering and failure scope; tutorial does not reproduce full SQLite protocol."
+    },
+    {
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "checked_at": "2026-12-11",
+      "evidence": "December7,2026 dated practice used as application context; no OS/concurrency safety claim."
+    },
+    {
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "checked_at": "2026-12-11",
+      "evidence": "Orca iteration-level scheduling motivation; no benchmark multiplier adopted."
+    },
+    {
+      "url": "https://arxiv.org/abs/2309.06180",
+      "checked_at": "2026-12-11",
+      "evidence": "September12,2023 submission and distinct PagedAttention KV-memory contribution."
+    },
+    {
+      "url": "https://docs.vllm.ai/en/latest/cli/run-batch/",
+      "checked_at": "2026-12-11",
+      "evidence": "Current scheduling-policy, chunked-prefill and stream-interval reference options actually found."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "checked_at": "2026-12-11",
+      "evidence": "TCP ordered byte-stream specification."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9000.html",
+      "checked_at": "2026-12-11",
+      "evidence": "Separate stream offsets/ordering and shared connection constraints."
+    },
+    {
+      "url": "https://developers.cloudflare.com/speed/optimization/protocol/http3/",
+      "checked_at": "2026-12-11",
+      "evidence": "December6,2026 update; visitor-to-edge setting, origin not supported on this documented surface."
+    },
+    {
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "checked_at": "2026-12-11",
+      "evidence": "December5,2019 publication; redirects to AWS Builder Center; side effects and jitter."
+    },
+    {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "checked_at": "2026-12-11",
+      "evidence": "Per-request and per-client retry budgets; layered retry amplification."
+    },
+    {
+      "url": "https://help.openai.com/en/articles/5955604-troubleshooting-api-rate-limits-and-429-errors",
+      "checked_at": "2026-12-11",
+      "evidence": "Temporary429 versus credits/spend, SDK eligible retries and Retry-After, failed-request rate usage verified."
+    },
+    {
+      "url": "https://streams.spec.whatwg.org/",
+      "checked_at": "2026-12-11",
+      "evidence": "Living-standard header last updated October25,2026 observed; later fragment retrieval was unavailable. Queue mechanism also corroborated by Python/OSTEP."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort",
+      "checked_at": "2026-12-11",
+      "evidence": "Abort async browser operation; no claim remote work has stopped."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "checked_at": "2026-12-11",
+      "evidence": "Partial tool argument JSON deltas and message-stop/error layering."
+    }
+  ],
+  "local_verification": {
+    "system-coordination": {
+      "command": "python3 -B demo.py",
+      "exit_code": 0,
+      "exact_expected_output_match": true,
+      "verified_stdout": "125 real descriptor reads original,duplicate,independent,duplicate-after-close: ['ab', 'cd', 'ab', 'ef']\n126 actual controlled thread increments: 1 with lock: 2\n126 wait P->Q->P: True\n127 offer A True ['A']\n127 offer B True ['A', 'B']\n127 offer C False ['A', 'B']\n127 take: A\n127 retry C: True ['B', 'C']\n127 drain: B C\n127 closed queue rejects D\n128 before replacement: ['v1']\n128 live path / already-open object: v2 v1\n128 before directory sync: ['v1', 'v2']\n128 after directory sync: ['v2']\nScope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests\n",
+      "demo_sha256": "06624508c90467ac848d9fc99d3993331a77f339d3c82656a29a8b27d72703fe",
+      "expected_output_sha256": "fcde2b9904e7743c88cd6f1ece88019513e70fd274653e825ec2f83d027611d5",
+      "scope": "Actual reviewer rerun once; expected-output match, not a network/GPU/power-cut benchmark."
+    },
+    "serving-transport": {
+      "command": "python3 -B demo.py",
+      "exit_code": 0,
+      "exact_expected_output_match": true,
+      "verified_stdout": "129 continuous steps: [(1, ['A1', 'B1 done']), (2, ['A2', 'C1']), (3, ['A3 done', 'C2 done'])] finish: {'B': 1, 'A': 3, 'C': 3} makespan: 3\n129 static steps: [(1, ['A1', 'B1 done']), (2, ['A2']), (3, ['A3 done']), (4, ['C1']), (5, ['C2 done'])] finish: {'B': 1, 'A': 3, 'C': 5} makespan: 5\n130 TCP B before A: []\n130 TCP after A: ['A', 'B']\n130 QUIC B on separate stream: ['B']\n130 QUIC later offset on same stream: []\n131 attempts, next planned start, extra retries spent: ([(0, 100), (140, 240)], 320, 1)\n131 zero retry budget: ([(0, 100)], None, 0)\n132 cancelled text/state/late chunk accepted: AB cancelled False\n132 bounded buffer states: [['A'], ['A', 'B'], ['A', 'B'], ['B'], ['B', 'C']]\nScope: declared steps, synthetic milliseconds and reassembly models; no provider speed or real traffic measurement\n",
+      "demo_sha256": "343c6cb8c64f72b4db3a2cde26bd94659f076cba47e8118bec6c268462fe3b0b",
+      "expected_output_sha256": "31d21532ac2e99ba28bfe57965096c650bdd0298f86b7f7ba5c4b09d0518b9bb",
+      "scope": "Actual reviewer rerun once; expected-output match, not a network/GPU/power-cut benchmark."
+    }
+  },
+  "freeze_confirmation": {
+    "author_B": "Confirmed 125–128 final after EOF and spacing corrections; no image changes.",
+    "author_C": "Confirmed 129–132 final after last English punctuation fixes and final132zh heading edit.",
+    "no_author_files_modified_by_reviewer": true,
+    "excluded_own_authored_lessons": [
+      "121",
+      "122",
+      "123",
+      "124"
+    ]
+  }
+}

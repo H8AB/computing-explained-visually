@@ -1,0 +1,269 @@
+{
+  "review_id": "season-12-2026-12-11",
+  "started_at": "2026-12-11",
+  "finalized_at": "2026-12-11",
+  "lessons": [
+    {
+      "lesson_id": "141",
+      "title_en": "Hashes, encryption and digital signatures",
+      "title_zh": "哈希、加密与数字签名",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "ASCII bytes without trailing newline: invoice:6000 hashes to 2758630ddee8fbae2a021b74a279842ceea143c454536343ed2d1adedd038844; invoice:6500 hashes to 71354cdbf1db67e169119a6f3a36615325cbdace870152841b75c5603f8e60f0.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "nist-hashes",
+          "title": "NIST · Hash Functions",
+          "url": "https://csrc.nist.gov/projects/hash-functions",
+          "supports": "Hash algorithms and message digests; SHA-256 computation is independently reproduced.",
+          "supports_zh": "哈希算法与消息摘要；SHA-256由本例独立复算。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "aes-standard",
+          "title": "NIST · FIPS197 AES",
+          "url": "https://csrc.nist.gov/pubs/fips/197/final",
+          "supports": "Block-cipher primitive; a full encryption scheme requires additional rules.",
+          "supports_zh": "分组密码原语；完整加密方案还需要其他规则。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "dss-standard",
+          "title": "NIST · FIPS186-5 Digital Signature Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
+          "supports": "Digital-signature properties and verification role.",
+          "supports_zh": "数字签名性质与验证角色。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "sigstore-identities",
+          "title": "Sigstore · Verifying Signatures",
+          "url": "https://docs.sigstore.dev/cosign/verifying/verify/",
+          "supports": "Observed identity-based verification requires an expected identity and issuer.",
+          "supports_zh": "当前基于身份验证的示例要求预期身份和签发者。",
+          "checked": "2026-12-11"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/141.png",
+          "sha256": "001d10c1c1be31d8b8d3f733b192a2fd18efeb3cb1e10fb8e72f6b112242c7a6",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected at full dimensions: SHA-256 prefixes 2758630d and 71354cdb correspond to invoice:6000 and invoice:6500; encryption is explicitly authenticated, nonce requirements are scheme-specific, and signatures bind protected bytes to the expected signing key or authenticated identity. Origin verification continues business review rather than automatically approving invoice payment or deployment. Attacker replacement of both untrusted file and digest is shown. Title, arrows and footer are intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/141-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/141.png",
+          "sha256": "85344a51238dd443cf9dfb71698d4fdc2657cb35fee84002dfd48157d79ce0d9",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected at full dimensions: SHA-256 prefixes 2758630d and 71354cdb correspond to invoice:6000 and invoice:6500; encryption is explicitly authenticated, nonce requirements are scheme-specific, and signatures bind protected bytes to the expected signing key or authenticated identity. Origin verification continues business review rather than automatically approving invoice payment or deployment. Attacker replacement of both untrusted file and digest is shown. Title, arrows and footer are intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/141-zh-correction.txt",
+            "visual-assets/prompts/141-zh-correction-2.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Only the hash fixture is computed. Encryption and signature flows are conceptual, with no cryptographic implementation, AI call or claim that valid signatures prove factual truth.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "142",
+      "title_en": "TLS certificates, trust chains and key lifecycles",
+      "title_zh": "TLS证书、信任链与密钥生命周期",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Predicate fixture accepts only all true validation flags for api.example; valid-chain another.example, expired certificate and locally untrusted anchor each reject.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "tls13",
+          "title": "IETF · RFC8446 TLS1.3",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+          "supports": "Handshake authentication and protected channels.",
+          "supports_zh": "握手认证与受保护通道。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "pkix",
+          "title": "IETF · RFC5280 PKIX",
+          "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+          "supports": "Certificate chains, validity and constraints.",
+          "supports_zh": "证书链、有效期与约束。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "letsencrypt-transition",
+          "title": "Let’s Encrypt · 64-Day Certificate Lifetimes Coming February 2027",
+          "url": "https://letsencrypt.org/2026/10/07/64-day-certs",
+          "supports": "Provider announcement of a future 64-day default transition on 2027-02-10, not a universal current period.",
+          "supports_zh": "提供方公告2027-02-10未来默认64天过渡，不是通用当前期限。",
+          "checked": "2026-12-11",
+          "published_at": "2026-10-07"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/142.png",
+          "sha256": "915328f29ae545222f66d21bca8d64da4f935eed843f9a5d65bfac8a88dbe622",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: client hostname api.example, SAN match, current-time validity, constraints, chain signatures and live private-key proof are distinct checks. Issuer arrows point root to intermediate to leaf in Chinese, while validation traversal remains explicit. Wrong name, expiry and untrusted root reject. Renewal, key rotation and revocation are separated. Future February 10, 2027 default is clearly a provider plan, not a current universal lifetime. Full title and footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/142-en-correction.txt",
+            "visual-assets/prompts/142-en-correction-2.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/142.png",
+          "sha256": "0998648fe4b95d753941af95501a2da305f2c643acd29657400752f476caf154",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: client hostname api.example, SAN match, current-time validity, constraints, chain signatures and live private-key proof are distinct checks. Issuer arrows point root to intermediate to leaf in Chinese, while validation traversal remains explicit. Wrong name, expiry and untrusted root reject. Renewal, key rotation and revocation are separated. Future February 10, 2027 default is clearly a provider plan, not a current universal lifetime. Full title and footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/142-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Explicit validation-flag model only: no certificate parser, full PKIX implementation, live TLS handshake or provider account change. TLS identity is distinct from API authorization and answer truth.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "143",
+      "title_en": "Backups, recovery points and recovery time",
+      "title_zh": "备份恢复、数据丢失窗口与恢复时间",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Available snapshot IDs 1–100 plus archived log IDs 101–110 restore exactly 1–110. Unarchived 111/112 are lost. 09:12 minus 09:10 = 2 minutes; 09:40 minus 09:12 = 28 minutes.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "canada-continuity",
+          "title": "Canadian Cyber Centre · Emergency preparedness ITSM10.014",
+          "url": "https://www.cyber.gc.ca/en/guidance/improving-cyber-security-resilience-through-emergency-preparedness-planning-itsm10014",
+          "supports": "January 2026 guidance distinguishes incident response, business continuity and disaster recovery.",
+          "supports_zh": "2026年1月指南区分事件响应、业务连续性与灾难恢复。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "irs-rpo-rto",
+          "title": "IRS · Continuity Planning",
+          "url": "https://www.irs.gov/irm/part10/irm_10-006-001",
+          "supports": "Definitions and service-scoped planning context for RPO and RTO.",
+          "supports_zh": "RPO、RTO定义及服务范围下的规划背景。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "sqlite-consistent-backup",
+          "title": "SQLite · Online Backup API",
+          "url": "https://www.sqlite.org/backup.html",
+          "supports": "Database-supported consistent snapshot creation, distinct from arbitrary file copying; the lesson fixture is not a SQLite backup implementation.",
+          "supports_zh": "数据库支持的一致快照创建，与任意文件复制不同；教学模型不实现SQLite备份。",
+          "checked": "2026-12-11"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/143.png",
+          "sha256": "b93ce854e94a29e650e4cc1b4e230845d4e87b0f3dfb95904621c6a5d6cd8a37",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: 09:00 snapshot has orders 1–100, archived logs through 09:10 add exactly ten orders 101–110, and unrecoverable primary datastore loss at 09:12 loses committed unarchived orders 111/112. Final English middle label says IDs 101 to 110 without an extra digit. Recovery yields 110 orders; actual loss window 2 minutes and outage 28 minutes are separate from RPO ≤5 and RTO ≤30 objectives. Key, credential, configuration and service verification boundaries remain visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/143-en-correction.txt",
+            "visual-assets/prompts/143-en-correction-2.txt",
+            "visual-assets/prompts/143-en-correction-3.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/143.png",
+          "sha256": "23e7dfa4cb94acf04c3e577b130795e41476f2b833e8edc904ca127bf95a3ea6",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: 09:00 snapshot has orders 1–100, archived logs through 09:10 add exactly ten orders 101–110, and unrecoverable primary datastore loss at 09:12 loses committed unarchived orders 111/112. Final English middle label says IDs 101 to 110 without an extra digit. Recovery yields 110 orders; actual loss window 2 minutes and outage 28 minutes are separate from RPO ≤5 and RTO ≤30 objectives. Key, credential, configuration and service verification boundaries remain visible. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/143-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Synthetic record restoration with only the listed backups available; primary storage is unrecoverably lost, not merely a process restart. No database backup implementation, measured recovery benchmark or service continuity guarantee.",
+      "independent_human_validation": false
+    },
+    {
+      "lesson_id": "144",
+      "title_en": "Prompt injection, data exfiltration and trust boundaries",
+      "title_zh": "提示注入、数据外传与信任边界",
+      "reviewed_at": "2026-12-11",
+      "worked_trace": "Authorized task is summarize D1. External allowlist permits read_policy(D1) only. export_invoices(attacker.example) and read_Bob_order fail the independently enforced scope/destination/task predicate.",
+      "language_review": "Both complete language editions read for direct titles,subject clarity,natural terminology,units,causal steps and technical limits; targeted word-number spacing checked. Parent owner review is recorded separately.",
+      "sources_verified": [
+        {
+          "id": "owasp-injection",
+          "title": "OWASP · LLM01:2025 Prompt Injection",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+          "supports": "Direct and indirect injection taxonomy; RAG is not a complete mitigation.",
+          "supports_zh": "直接和间接注入分类；RAG不是完整防护。",
+          "checked": "2026-12-11"
+        },
+        {
+          "id": "anthropic-containment",
+          "title": "Anthropic · How we contain Claude",
+          "url": "https://www.anthropic.com/research/how-we-contain-claude",
+          "supports": "Provider description of environmental containment and residual risk.",
+          "supports_zh": "提供方对环境隔离与剩余风险的说明。",
+          "checked": "2026-12-11",
+          "published_at": "2026-05-25"
+        },
+        {
+          "id": "mcp-draft-security",
+          "title": "MCP · Draft Security Best Practices",
+          "url": "https://modelcontextprotocol.io/docs/draft/tutorials/security/security_best_practices",
+          "supports": "Observed draft guidance on tool-system risks, confused deputies and scope minimization.",
+          "supports_zh": "所观察草案涉及工具系统风险、代理混淆和权限范围最小化。",
+          "checked": "2026-12-11"
+        }
+      ],
+      "posters": [
+        {
+          "language": "en",
+          "path": "visual-assets/en/144.png",
+          "sha256": "af88b4e378a6b93453610b4668e75924c506186e2ac3af814aa1902873d9b59c",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: untrusted D1 quote is source content rather than authority; Alice can request only the D1 summary. External deterministic checks cover actor, action, record scope, destination and task. read_policy(D1) allows, invoice export and Bob-order read deny. English task cells all say Summarize D1. Forbidden exports are denied rather than offered for approval; any illustrative confirmation concerns the authorized local read. Layered controls reduce risks without promising universal immunity. Full margins and footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/144-en-correction.txt"
+          ]
+        },
+        {
+          "language": "zh",
+          "path": "visual-assets/zh/144.png",
+          "sha256": "e0c79771c01639014f9f1ea3be15ef35266eb9d4145ff80a82724cdd29653902",
+          "generated_at": "2026-12-11",
+          "visually_reviewed_at": "2026-12-11",
+          "review_status": "passed",
+          "notes": "Both final posters inspected: untrusted D1 quote is source content rather than authority; Alice can request only the D1 summary. External deterministic checks cover actor, action, record scope, destination and task. read_policy(D1) allows, invoice export and Bob-order read deny. English task cells all say Summarize D1. Forbidden exports are denied rather than offered for approval; any illustrative confirmation concerns the authorized local read. Layered controls reduce risks without promising universal immunity. Full margins and footer intact. AI-assisted editorial inspection only; no independent human expert review,learner study,model benchmark or production measurement claimed.",
+          "corrections": [
+            "visual-assets/prompts/144-zh-correction.txt"
+          ]
+        }
+      ],
+      "assumptions_and_limits": "Hypothetical model proposals and deterministic authorization gate only; no model execution, outbound request, actual data exfiltration, attack-success measurement or universal protection claim.",
+      "independent_human_validation": false
+    }
+  ]
+}

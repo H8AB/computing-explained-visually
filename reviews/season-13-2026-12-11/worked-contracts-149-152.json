@@ -1,0 +1,208 @@
+{
+  "149": {
+    "kind": "perspective-raster-depth-toy",
+    "camera": "origin, looks+z; xright,yup",
+    "focal_length": 1.0,
+    "near_triangle": [
+      [
+        -1,
+        -1,
+        2
+      ],
+      [
+        1,
+        -1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "far_triangle": [
+      [
+        -2,
+        -2,
+        4
+      ],
+      [
+        2,
+        -2,
+        4
+      ],
+      [
+        0,
+        2,
+        4
+      ]
+    ],
+    "projected_both": [
+      [
+        -0.5,
+        -0.5
+      ],
+      [
+        0.5,
+        -0.5
+      ],
+      [
+        0,
+        0.5
+      ]
+    ],
+    "projection": "u=x/z,v=y/z",
+    "viewport": {
+      "width": 3,
+      "height": 3,
+      "screen_x": "1.5*(u+1)",
+      "screen_y": "1.5*(1-v)",
+      "screen_origin": "top-left"
+    },
+    "projected_screen": [
+      [
+        0.75,
+        2.25
+      ],
+      [
+        2.25,
+        2.25
+      ],
+      [
+        1.5,
+        0.75
+      ]
+    ],
+    "sample_screen": [
+      1.5,
+      1.5
+    ],
+    "sample_normalized": [
+      0,
+      0
+    ],
+    "barycentric": [
+      0.25,
+      0.25,
+      0.5
+    ],
+    "near_sample_depth": 2.0,
+    "far_sample_depth": 4.0,
+    "winner": "near",
+    "assumptions": [
+      "allverticespositivez, no clippingcrossingcase",
+      "toy depthstorescamera z, realgraphicsAPIs oftenstoreprojecteddepth",
+      "constantdepthtrianglesavoidperspectiveinterpolationambiguity",
+      "samplestrictlyinside, noedgeownershiptie",
+      "generalattributeinterpolation needs1/z andattribute/z"
+    ]
+  },
+  "150": {
+    "kind": "ai-soft-delete-confirmation-undo",
+    "photo_ids": [
+      "A",
+      "B",
+      "C"
+    ],
+    "initial_revision": 4,
+    "proposal": {
+      "action": "move_to_trash",
+      "ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "revision": 4
+    },
+    "concurrent_revision": 5,
+    "old_confirmation_outcome": "reject_stale",
+    "reconfirmed_revision": 5,
+    "operation_id": "op9",
+    "committed_revision": 6,
+    "after_commit_trash": [
+      "A",
+      "B",
+      "C"
+    ],
+    "undo_revision": 7,
+    "after_undo_trash": [],
+    "after_undo_restored": [
+      "A",
+      "B",
+      "C"
+    ],
+    "assumptions": [
+      "soft deletion only,notpermanentdelete",
+      "confirmation tiedtoexactscope/revision",
+      "undoavailable onlywhile originalcontentretained andconflictconditionspermit",
+      "nohumanusabilitystudy conducted",
+      "designcounterexample: confirmationnotmeaningfulifscopechangesafterpreview"
+    ]
+  },
+  "151": {
+    "kind": "synthetic-voice-latency-cancel",
+    "user_speech_end_ms": 1000,
+    "vad_end_detected_ms": 1300,
+    "first_audio_play_ms": 1600,
+    "silence_wait_ms": 300,
+    "post_vad_ms": 300,
+    "post_vad_parts_ms": {
+      "transport": 100,
+      "model": 150,
+      "audio_setup": 50
+    },
+    "end_to_first_audio_ms": 600,
+    "response_id": "R1",
+    "user_interrupt_ms": 2200,
+    "interrupt_detected_ms": 2250,
+    "playback_stop_ms": 2260,
+    "played_audio_ms": 660,
+    "late_audio_arrival_ms": 2300,
+    "late_audio_response_id": "R1",
+    "late_audio_outcome": "discard",
+    "assumptions": [
+      "synthetictimings, notproviderbenchmark",
+      "playedamountmeasuredfrom1600to2260;noadditionaldevicebufferlatencyinmodel",
+      "cancelgenerationandstopplaybackareseparateactions",
+      "clearqueuedaudio;truncateconversationonlytotheactuallyplayedportion",
+      "VADdetectsspeechboundariesnotintent/transcripttruth",
+      "alreadyexecutedtoolsideeffectsnotundonebyvoicecancellation"
+    ],
+    "audio_item_id": "A1"
+  },
+  "152": {
+    "kind": "synthetic-license-and-operating-cost-comparison",
+    "package_a": {
+      "code_license": "MIT",
+      "weights_license": "CC BY-NC 4.0",
+      "commercial_use_clearance": "notprovidedbyNClicensealone"
+    },
+    "package_b": {
+      "code_license": "MIT",
+      "weights_license": "Apache-2.0",
+      "dataset_rights": "separate review"
+    },
+    "hypothetical_usd_per_day": {
+      "self_host": {
+        "setup_amortized": 1,
+        "compute": 12,
+        "storage": 3,
+        "review": 2,
+        "total": 18
+      },
+      "managed": {
+        "service": 10,
+        "review": 2,
+        "total": 12
+      }
+    },
+    "assumptions": [
+      "fictionalpackages/costs,notcurrentvendorpricing orlegaladvice",
+      "MITcodelicense doesnotrelicenseweights",
+      "CCBYNCdoesnotgrantcommercialpermission",
+      "Apacheweightslicense doesnotsettletrainingdataprivacy/copyright",
+      "OSIopen-sourceAIsystemcriteria broaderthanweightdownloadavailability",
+      "samehypothetical1000task/day andquality/permissionrequirements;servicecomparisonneedsrealmeasurement"
+    ]
+  }
+}

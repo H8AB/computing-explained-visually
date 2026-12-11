@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Track a two-slot queue, then explain waiting, wakeup and shutdown."><meta name="color-scheme" content="light"><title>Bounded queues, producers, consumers and backpressure · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/127-bounded-queues-backpressure/index.html"><meta property="og:title" content="Bounded queues, producers, consumers and backpressure"><meta property="og:description" content="Track a two-slot queue, then explain waiting, wakeup and shutdown."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/127.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="en" data-lesson="127"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/127-bounded-queues-backpressure/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/127-bounded-queues-backpressure/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 11 / 127 · Deep dive · T05-L3 · <a href="../../../posters/en/127.png?v=0.11.0" data-open-poster>Enlarge</a></p><h1>Bounded queues, producers, consumers and backpressure</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/14-choosing-data-containers/index.html">14 · Common data structures</a> · <a href="../../../en/lessons/43-observing-scheduling-and-concurrency/index.html">43 · CPU scheduling and thread communication</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/127.png?v=0.11.0" data-open-poster><img src="../../../posters/en/127.png?v=0.11.0" alt="A and B fill a FIFO queue with capacity 2, so C waits outside. Removing A lets the producer recheck and admit C, after which B then C are consumed. Three items enter and three leave; closing rejects new puts and permits draining, while wakeup always requires rechecking the shared condition." width="1024" height="1536" fetchpriority="high"></a><figcaption>Track a two-slot queue, then explain waiting, wakeup and shutdown.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/127.png?v=0.11.0" download="127-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-10 · Next review 2027-06-11</p><p>Image decoding can outrun AI annotation; the producer needs a clear capacity signal.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/43-observing-scheduling-and-concurrency/index.html">CPU scheduling and thread communication</a> · <a href="../../../en/lessons/14-choosing-data-containers/index.html">Common data structures</a></p><section class="reading-section" id="section-0"><h2>A queue connects work rates, not just objects</h2><p>A photo pipeline has a producer decoding images and a consumer creating AI annotations. A FIFO queue holds items in arrival order between them. If production remains faster than consumption, an unbounded queue can keep growing until memory or acceptable waiting time is exhausted. A bounded queue makes the capacity decision explicit, but the producer still needs a policy when the bound is reached.</p><p>Our model holds at most two waiting items. The capacity does not include work already removed by a consumer, nor does an item count directly bound byte usage when images differ in size. Backpressure means communicating downstream limits upstream so production slows or admission is reduced. Silently discarding an item is a different policy and must not be described as lossless blocking.</p></section><section class="reading-section" id="section-1"><h2>Trace every admission and removal</h2><p>Put A into the empty queue: [A]. Put B: [A,B]. Attempt to put C while the queue is full; C is not admitted, and the queue remains [A,B]. A consumer removes A, leaving [B]. The producer retries after rechecking available capacity and puts C, producing [B,C]. Subsequent removals return B then C, leaving [C] and then [].</p><p>Exactly three items were admitted and exactly three were consumed. At every stable state, 0≤queue length≤2; admitted minus consumed equals the number waiting in this simple model. Count attempts separately: the first attempt for C did not create a second C. An enqueue acknowledgment should have a defined meaning, because retrying an operation whose outcome is unknown may otherwise duplicate work.</p></section><section class="reading-section" id="section-2"><h2>Check and wait under the same synchronization protocol</h2><p>A concurrent bounded queue typically protects its items and closed state with one mutex, plus conditions for not-empty and not-full. A producer checks the not-full condition while holding the mutex. Waiting atomically releases the mutex and suspends the thread; after waking, it reacquires the mutex and checks the condition again in a loop before modifying the queue.</p><p>Notification is a prompt to reconsider the condition, not a reservation of a slot. Another producer can fill the slot before this waiter resumes, and some APIs allow spurious wakeups. Checking size outside the synchronization protocol and then putting later is a race. Current Python queue documentation explicitly warns that size, empty and full observations do not guarantee the next operation will avoid blocking.</p></section><section class="reading-section" id="section-3"><h2>Shutdown, failure and ownership need explicit states</h2><p>In this lesson, closing the queue rejects all new puts while allowing already admitted items to drain. A closed empty queue tells a consumer there will be no future item; it is not an ordinary temporary empty state. Cancellation must wake affected waiters, and callers must know whether an in-flight item was admitted, completed or abandoned. A queue removal alone is not a durable completion record.</p><p>An AI annotation worker can fail after taking an item. A production design may require a separate acknowledgment, retry identifier and durable source record. Increasing the queue bound absorbs bursts but can increase latency and memory; it cannot fix a permanently overloaded consumer. Dropping old previews, rejecting new requests and blocking a producer can each be reasonable, but they implement different user-visible promises.</p></section><section class="reading-section" id="section-4"><h2>Current serving systems expose multiple capacity boundaries</h2><p>Ray Serve’s current configuration distinguishes queued requests at callers from ongoing requests sent to replicas. These are different stages of a real AI request path, so a single bounded queue diagram should not be mistaken for the full serving system. The observed documentation supplies an application context, while this lesson’s two-slot trace stays intentionally deterministic.</p><p>Separate queue delay, active processing time and end-to-end deadline when evaluating an AI photo workflow. If the user cancels, stop unnecessary upstream work and define how queued versus running items are handled. The companion model checks FIFO order, capacity, admission counts and closed-state behavior. It does not run Ray, benchmark inference, provide durable delivery or claim that every runtime uses these exact condition variables.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Admit two items</h3><p>A and B fill the two waiting slots.</p></div><div class="worked-step"><h3>Wait without duplicating</h3><p>C is not admitted while full.</p></div><div class="worked-step"><h3>Recheck after wakeup</h3><p>After A is removed, a producer rechecks and admits C.</p></div><div class="worked-step"><h3>Drain with a stated shutdown rule</h3><p>B then C are consumed; closed rejects new work.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>Notification reserves a slot for the awakened producer.</h3><p>Reacquire the lock and recheck; another producer may win first.</p></div><div class="distinction"><h3>Two waiting slots bound the whole AI service’s memory.</h3><p>Item bytes, running jobs, caches and downstream queues are separate resources.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Capacity exists at several request stages</h2><p>Current serving configuration separately limits waiting and ongoing requests; measure the right stage.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Cancel unnecessary upstream AI work</h2><p>An annotation pipeline needs distinct handling for queued, running and completed jobs when the user cancels.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>A queue connects work rates, not just objects</li><li>Check and wait under the same synchronization protocol</li><li>Current serving systems expose multiple capacity boundaries</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>FIFO</dt><dd>Remove admitted items in their arrival order.</dd></div><div><dt>Backpressure</dt><dd>Propagate downstream limits upstream to control production or admission.</dd></div><div><dt>Condition variable</dt><dd>A mechanism for waiting and rechecking a shared-state condition with a mutex.</dd></div><div><dt>Admission</dt><dd>The point at which the queue accepts responsibility for an item under its contract.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://docs.python.org/3/library/queue.html">Python queue reference</a><p>Synchronized bounded queues and non-guaranteeing size snapshots.</p><span>Source checked 2026-12-10</span></li><li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf">OSTEP — Condition Variables</a><p>Wait/recheck protocol and producer-consumer coordination.</p><span>Source checked 2026-12-10</span></li><li><a href="https://docs.ray.io/en/latest/serve/configure-serve-deployment.html">Ray Serve configuration</a><p>Observed Ray2.61.0 page distinguishes queued and ongoing requests.</p><span>Source checked 2026-12-10</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Actual local descriptor/thread behavior with deterministic queue and crash-persistence models; not a power-cut test.</p><pre><code>125 real descriptor reads original,duplicate,independent,duplicate-after-close: [&#x27;ab&#x27;, &#x27;cd&#x27;, &#x27;ab&#x27;, &#x27;ef&#x27;]
+126 actual controlled thread increments: 1 with lock: 2
+126 wait P-&gt;Q-&gt;P: True
+127 offer A True [&#x27;A&#x27;]
+127 offer B True [&#x27;A&#x27;, &#x27;B&#x27;]
+127 offer C False [&#x27;A&#x27;, &#x27;B&#x27;]
+127 take: A
+127 retry C: True [&#x27;B&#x27;, &#x27;C&#x27;]
+127 drain: B C
+127 closed queue rejects D
+128 before replacement: [&#x27;v1&#x27;]
+128 live path / already-open object: v2 v1
+128 before directory sync: [&#x27;v1&#x27;, &#x27;v2&#x27;]
+128 after directory sync: [&#x27;v2&#x27;]
+Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Actual local descriptors/threads plus explicit queue and persistence models.&quot;&quot;&quot;
+from collections import deque
+import os
+from pathlib import Path
+import tempfile
+import threading
+
+
+def descriptor_trace():
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)/&#x27;letters.bin&#x27;;path.write_bytes(b&#x27;abcdef&#x27;)
+        original=os.open(path,os.O_RDONLY)
+        duplicate=independent=None
+        try:
+            duplicate=os.dup(original);independent=os.open(path,os.O_RDONLY)
+            result=[os.read(original,2).decode(),os.read(duplicate,2).decode(),
+                    os.read(independent,2).decode()]
+            os.close(original);original=None
+            result.append(os.read(duplicate,2).decode())
+            return result
+        finally:
+            for descriptor in [original,duplicate,independent]:
+                if descriptor is not None:os.close(descriptor)
+
+
+def controlled_lost_update():
+    counter=[0];barrier=threading.Barrier(2,timeout=3);errors=[]
+    def worker():
+        try:
+            previous=counter[0]
+            barrier.wait()
+            counter[0]=previous+1
+        except BaseException as error:errors.append(error)
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join(timeout=5)
+    if any(t.is_alive() for t in threads) or errors:raise RuntimeError(&#x27;Controlled interleaving failed&#x27;)
+    return counter[0]
+
+
+def locked_update():
+    counter=[0];lock=threading.Lock()
+    def worker():
+        with lock:counter[0]=counter[0]+1
+    threads=[threading.Thread(target=worker) for _ in range(2)]
+    for thread in threads:thread.start()
+    for thread in threads:thread.join()
+    return counter[0]
+
+
+def has_wait_cycle(graph):
+    active,finished=set(),set()
+    def visit(vertex):
+        if vertex in active:return True
+        if vertex in finished:return False
+        active.add(vertex)
+        if any(visit(nxt) for nxt in graph.get(vertex,())):return True
+        active.remove(vertex);finished.add(vertex)
+        return False
+    return any(visit(vertex) for vertex in graph if vertex not in finished)
+
+
+class BoundedQueue:
+    &quot;&quot;&quot;Mutex/condition queue; full signals backpressure without dropping items.&quot;&quot;&quot;
+    def __init__(self,capacity):
+        if capacity&lt;1:raise ValueError(&#x27;Positive capacity required&#x27;)
+        self.capacity=capacity;self.items=deque();self.closed=False
+        self.condition=threading.Condition()
+    def put(self,item,block=True):
+        with self.condition:
+            while len(self.items)&gt;=self.capacity and not self.closed:
+                if not block:return False
+                self.condition.wait()
+            if self.closed:raise ValueError(&#x27;Queue closed&#x27;)
+            self.items.append(item)
+            self.condition.notify_all()
+            return True
+    def offer(self,item):return self.put(item,block=False)
+    def take(self,block=False):
+        with self.condition:
+            while not self.items and not self.closed:
+                if not block:return None
+                self.condition.wait()
+            if not self.items:return None
+            result=self.items.popleft()
+            self.condition.notify_all()
+            return result
+    def close(self):
+        with self.condition:
+            self.closed=True
+            self.condition.notify_all()
+
+
+class PersistenceModel:
+    &quot;&quot;&quot;A declared teaching model, not a portable filesystem specification.
+
+    File sync preserves the selected complete content; directory sync preserves
+    names. Before directory sync, this model permits either old or new namespace
+    to survive. It assumes valid atomic rename and storage honoring sync requests.
+    &quot;&quot;&quot;
+    def __init__(self):
+        self.files={&#x27;old&#x27;:b&#x27;v1&#x27;};self.stable_files=dict(self.files)
+        self.names={&#x27;report&#x27;:&#x27;old&#x27;};self.stable_names=dict(self.names)
+    def write_candidate(self):self.files[&#x27;new&#x27;]=b&#x27;v2&#x27;
+    def sync_candidate(self):self.stable_files[&#x27;new&#x27;]=self.files[&#x27;new&#x27;]
+    def replace(self):self.names[&#x27;report&#x27;]=&#x27;new&#x27;
+    def sync_directory(self):self.stable_names=dict(self.names)
+    def crash_outcomes(self):
+        names=[self.stable_names,self.names]
+        return {self.stable_files.get(mapping[&#x27;report&#x27;],b&#x27;&lt;unavailable&gt;&#x27;) for mapping in names}
+
+
+def main():
+    print(&#x27;125 real descriptor reads original,duplicate,independent,duplicate-after-close:&#x27;,descriptor_trace())
+    print(&#x27;126 actual controlled thread increments:&#x27;,controlled_lost_update(),&#x27;with lock:&#x27;,locked_update())
+    print(&#x27;126 wait P-&gt;Q-&gt;P:&#x27;,has_wait_cycle({&#x27;P&#x27;:[&#x27;Q&#x27;],&#x27;Q&#x27;:[&#x27;P&#x27;]}))
+    queue=BoundedQueue(2)
+    for value in [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]:
+        accepted=queue.offer(value);print(&#x27;127 offer&#x27;,value,accepted,list(queue.items))
+    print(&#x27;127 take:&#x27;,queue.take());print(&#x27;127 retry C:&#x27;,queue.offer(&#x27;C&#x27;),list(queue.items))
+    print(&#x27;127 drain:&#x27;,queue.take(),queue.take());queue.close()
+    try:queue.offer(&#x27;D&#x27;)
+    except ValueError:print(&#x27;127 closed queue rejects D&#x27;)
+    fs=PersistenceModel();fs.write_candidate();fs.sync_candidate()
+    print(&#x27;128 before replacement:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    old_handle=fs.names[&#x27;report&#x27;];fs.replace()
+    print(&#x27;128 live path / already-open object:&#x27;,fs.files[fs.names[&#x27;report&#x27;]].decode(),fs.files[old_handle].decode())
+    print(&#x27;128 before directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    fs.sync_directory();print(&#x27;128 after directory sync:&#x27;,sorted(x.decode() for x in fs.crash_outcomes()))
+    print(&#x27;Scope: descriptor/thread behavior is local; crash outcomes are a declared model, not power-cut tests&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/system-coordination">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-10 · Operating systems in AI workflows</p><h3>Waiting and active AI work have different capacity limits</h3><p>The observed Ray2.61.0 documentation distinguishes queued requests at callers and ongoing requests sent to replicas.</p><p><b>Course interpretation：</b>Use the bounded-queue mechanism to reason about admission and backpressure without treating item count as a total memory bound.</p><p class="metadata">Rolling documentation observed December10; not a first-publication date. The two-slot model does not implement or benchmark Ray.</p><a href="https://docs.ray.io/en/latest/serve/configure-serve-deployment.html">Ray Serve · deployment configuration</a><p class="metadata"><a href="../../../en/lessons/127-bounded-queues-backpressure/index.html">127</a> · Source checked 2026-12-10 · Next review 2027-01-10</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/126-race-conditions-deadlocks/index.html"><span>Previous lesson</span><strong>Race conditions, mutexes and deadlocks</strong></a><a href="../../../en/lessons/128-file-durability-crash-recovery/index.html"><span>Next lesson</span><strong>File durability and crash recovery</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/127.png?v=0.11.0" alt="A and B fill a FIFO queue with capacity 2, so C waits outside. Removing A lets the producer recheck and admit C, after which B then C are consumed. Three items enter and three leave; closing rejects new puts and permits draining, while wakeup always requires rechecking the shared condition."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished portrait poster, exactly 1024x1536 pixels. Cream paper, navy typography, teal and orange accents, clear arrows, familiar illustrations integrated with explanatory text. Four coherent mechanism panels, complete margins, legible substantial content. Exact topic title, all specified numeric cases correct. ONLY render specified text and labels; no invented code, extra examples, fake benchmark outputs, package names or numbers. Natural English spacing and Chinese wording. No exercises or logos. 标题：分类模型的基率、精确率与校准
+副标题：找出90%的垃圾消息，不等于90%的提醒都正确。
+第1区“正例少，负例多”：10,000条消息→'垃圾消息100条（1%）'与'非垃圾消息9,900条'。'召回率90%，假正率5%。'
+第2区“算出提醒队列”：准确四格表，行'实际垃圾消息'、'实际非垃圾消息'，列'被标记'、'未标记'。垃圾行90、10；非垃圾行495、9405。橙色提醒队列'90条正确提醒 + 495条误报 = 585条提醒'。'精确率=90/585≈15.38%。'
+第3区“基率改变，精确率也会变”：并排卡'正例1%：90/585≈15.38%'、'正例10%：900/1350≈66.67%'。'假定召回率与假正率不变，真实分布变化时二者也可能改变。'复核时钟小图'合成假设：每条10秒；5850秒=97.5分钟。'
+第4区“校准是另一问题”：十个清楚圆点，恰好8个橙色正例、2个灰色负例。'独立分数组：p=0.8，实际8/10为正'。'二分类Brier=mean((p−y)^2)=0.16'。'单个小分组不能证明整体校准。'结合AI评估核对图'当前评估指南：匹配真实任务分布，不单凭模型自述把握程度。'
+页脚：'全部为合成计数，没有训练或测评模型。精确率、召回率与校准概率，需要不同证据。'  仅使用中文说明，技术标识可保留英文；不要添加英文翻译。

@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把明确的计算负载换算为能耗，再区分实际运行与公告容量。"><meta name="color-scheme" content="light"><title>AI产业与能源数据：口径和证据 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.13.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/155-ai-energy-industry-evidence/index.html"><meta property="og:title" content="AI产业与能源数据：口径和证据"><meta property="og:description" content="把明确的计算负载换算为能耗，再区分实际运行与公告容量。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/155.png"><script defer src="../../../assets/site.js?v=0.13.0"></script></head><body data-lang="zh" data-lesson="155"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/155-ai-energy-industry-evidence/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/155-ai-energy-industry-evidence/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 13 期 / 155 · 专题详解 · T12-L5 · <a href="../../../posters/zh/155.png?v=0.13.0" data-open-poster>点图放大</a></p><h1>AI产业与能源数据：口径和证据</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/63-the-ai-chip-supply-chain/index.html">63 · AI 芯片产业链</a> · <a href="../../../zh/lessons/72-computing-industry-trends/index.html">72 · 计算机与 AI 产业趋势分析</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/155.png?v=0.13.0" data-open-poster><img src="../../../posters/zh/155.png?v=0.13.0" alt="假设IT容量100MW、平均IT负载60MW，PUE为1.2，则设施平均72MW，8760小时用电630.72GWh；另区分公告到运行的项目阶段。" width="1024" height="1536" fetchpriority="high"></a><figcaption>365天合成计算，不是AI需求实测。PUE使用相同期间和边界；公告或排队容量不是实际用电。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/155.png?v=0.13.0" download="155-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>新闻宣布一个100MW的AI数据中心，这能说明它实际用了多少电吗？</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/72-computing-industry-trends/index.html">计算机与 AI 产业趋势分析</a> · <a href="../../../zh/lessons/63-the-ai-chip-supply-chain/index.html">AI 芯片产业链</a></p><section class="reading-section" id="section-0"><h2>容量、功率与用电量不同</h2><p>数据中心公告可能用兆瓦MW报告额定容量。功率是消耗能量的速率，一段时间累计用电则用兆瓦时MWh等单位表示。规划100MW的站点不一定持续消耗100MW，申请电网接入也不等于已经运行。比较产业数字前，要先区分项目阶段和电表统计边界。</p><p>本教学站点IT额定容量为100MW，假设选定一年平均IT负载60MW。这是合成负载条件，不是实际利用率。IT负载包含所定义的计算设备，设施总边界还包括冷却、供配电等额外消耗。引用数字时必须说明究竟对应哪一层，不能把不同边界直接相除。</p></section><section class="reading-section" id="section-1"><h2>PUE连接的是同期间、同边界的能量</h2><p>PUE即电能使用效率，是同一期间、在一致边界下的设施总能耗除以IT设备能耗。假设这一年PUE为1.2，则按给定平均值，设施平均负载为60×1.2=72MW，额外平均负载为12MW。PUE是比值，不是有效AI工作的百分比，也不是模型准确率。</p><p>即使PUE下降，IT负载增长足够多时，总用电仍可能增加。它也不能单独描述用水、电网排放、硬件制造和计算结果是否有用。应分别比较能量、工作量与其他影响，不能把一项设施效率指标当成完整的可持续性评分。</p></section><section class="reading-section" id="section-2"><h2>完整计算一年的例子</h2><p>采用365天、8760小时，并假设该期间平均负载保持所述值。IT用电为60MW×8760h=525600MWh；设施用电为72MW×8760h=630720MWh，即630.72GWh。两者之比630720/525600=1.2，符合设定PUE。这里从假设逐步推出结果，没有把额定容量直接当作全年用电量。</p><p>若采用恰好一半长度的4380小时，并保持相同平均负载，则设施用电为315.36GWh。真实站点可能逐步投产、有停机、季节性冷却变化和负载波动，应使用分时测量或有依据的平均估计。还要注明实际期间：折算成年值，并不等于在尚未运行满一年时已经消耗了那些电。</p></section><section class="reading-section" id="section-3"><h2>产业证据有项目阶段与统计期间</h2><p>IEA于2026年10月14日发布的Powering Artificial Intelligence调查超过34个政策辖区，约覆盖全球90%数据中心容量。报告讨论接入队列里可能存在重复或投机项目，实际需求会随设施和负载上线逐步增加。因此不能把队列总额直接当作当前用电，或确定会建成的未来容量。</p><p>更新的World Energy Outlook2026于11月19日发布，用数据和情景讨论可能路径。报告年份不是每张图的测量年份，情景也不是已经发生的事实。引用应保留地区、期间、数据中心与AI范围、单位，以及实测、估计、公告还是预测的性质，不能拼接口径不同的数字制造精确趋势。</p></section><section class="reading-section" id="section-4"><h2>把计算选择连到实际影响</h2><p>AI推理需求取决于模型规模、硬件、利用率、输出长度、重试和真正验收的有效工作。某条件下每Token能耗，不能未经证据就移植到另一条件。当地电网容量与社区影响还取决于何时、何地用电，不只取决于全年全球总量；工程师、运营方、电力机构和公共部门都参与这些选择。</p><p>NREL设计指南注明2024年7月修订，网址目录里的2025并不是修订日期。本课630.72GWh是合成计算，不是IEA对某地区的估计，也不是AI足迹实测。长期能力是沿单位、边界、假设和日期追踪，让技术与需求变化时，产业主张仍可理解和核对。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>定义边界</h3><p>IT容量100MW，假设平均IT负载60MW。</p></div><div class="worked-step"><h3>应用同口径PUE</h3><p>设施平均60×1.2=72MW。</p></div><div class="worked-step"><h3>按时间累计</h3><p>72MW×8760h=630720MWh=630.72GWh。</p></div><div class="worked-step"><h3>核对产业主张</h3><p>保留地区、期间、项目阶段，以及实测还是预测。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>MW与MWh可以混用。</h3><p>功率是速率，能量随时间累计。</p></div><div class="distinction"><h3>PUE下降保证总用电或排放下降。</h3><p>IT负载和其他统计边界可能独立改变。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>项目队列不是电表读数</h2><p>当前IEA报告区分不确定项目、实际负载和情景，当地影响取决于地点与时间。</p></div><div><p class="eyebrow">AI 应用</p><h2>有效工作影响能耗计算</h2><p>模型、硬件、输出、重试和验收结果都影响AI用电，单一通用每Token数字不足以说明。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>区分容量、功率和能量。</li><li>PUE必须配合同期间、同范围数据。</li><li>产业主张保留阶段、地区、日期和证据类型。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>MW</dt><dd>兆瓦，功率单位。</dd></div><div><dt>MWh</dt><dd>兆瓦时，能量单位。</dd></div><div><dt>PUE</dt><dd>同期间设施总能耗与IT设备能耗之比。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">IEA · Powering Artificial Intelligence</a><p>政策辖区范围、队列不确定性与需求逐步增加，不是站点能耗实测。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.iea.org/reports/world-energy-outlook-2026">IEA · World Energy Outlook 2026</a><p>较新、注明日期的情景能源展望；情景与原始数据期间应保留。</p><span>来源核对 2026-12-11</span></li><li><a href="https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf">NREL · Best Practices Guide for Energy-Efficient Data Center Design</a><p>2024年7月修订版定义年度PUE能量边界，网址目录年份不是发布日期。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.nist.gov/pml/owm/metric-si/si-units">NIST · SI Units</a><p>区分物理量并一致使用单位。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>保留权限范围的数据迁移，精确复算成本、成对计数和能源单位，并检查必须满足的符号化安全配置；全部使用明确的教学输入。</p><pre><code>152 fictional USD/day: self-host 18 managed 12
+152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate
+153 exported IDs: [&#x27;D1&#x27;, &#x27;D3&#x27;] live: [&#x27;D1&#x27;] tombstones: [&#x27;D3&#x27;]
+153 D1 acctA/Bob: policy 2 None
+153 D3 deleted content: None
+154 paired summary: {&#x27;n&#x27;: 20, &#x27;baseline&#x27;: 15, &#x27;candidate&#x27;: 18, &#x27;difference_pp&#x27;: 15.0, &#x27;relative_percent&#x27;: 20.0}
+154 conditional Wilson for candidate fraction: [0.698962, 0.972134] not a paired-difference interval
+155 synthetic average facility MW: 72.0
+155 IT/facility MWh: 525600 630720 facility GWh: 630.72
+155 half-year GWh: 315.36
+156 hypothetical lifetime + migration: 20 years; exceeds hypothetical10: True
+156 new/new =&gt; H
+156 old/new =&gt; reject
+156 new/old =&gt; reject
+156 old/old =&gt; reject
+Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Scoped metadata migration, paired statistics, energy units and policy models.&quot;&quot;&quot;
+from fractions import Fraction
+import json
+import math
+
+
+SOURCE=[dict(id=&#x27;D1&#x27;,version=2,text=&#x27;policy 2&#x27;,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=False),
+        dict(id=&#x27;D2&#x27;,version=1,text=&#x27;private Bob&#x27;,owner=&#x27;Bob&#x27;,allowed=[&#x27;Bob&#x27;],deleted=False),
+        dict(id=&#x27;D3&#x27;,version=3,owner=&#x27;Alice&#x27;,allowed=[&#x27;Alice&#x27;],deleted=True)]
+
+
+def export_owned(records,actor):
+    required={&#x27;id&#x27;,&#x27;version&#x27;,&#x27;owner&#x27;,&#x27;allowed&#x27;,&#x27;deleted&#x27;}
+    result=[]
+    for record in records:
+        if not required&lt;=set(record):raise ValueError(&#x27;Required identity/version/permission/deletion metadata missing&#x27;)
+        if record[&#x27;owner&#x27;]!=actor:continue
+        if type(record[&#x27;deleted&#x27;]) is not bool or type(record[&#x27;version&#x27;]) is not int or record[&#x27;version&#x27;]&lt;1:raise ValueError(&#x27;Invalid typed metadata&#x27;)
+        if actor not in record[&#x27;allowed&#x27;]:raise ValueError(&#x27;Actor outside the declared export policy&#x27;)
+        if not record[&#x27;deleted&#x27;] and &#x27;text&#x27; not in record:raise ValueError(&#x27;Live content missing&#x27;)
+        result.append(dict(record,allowed=list(record[&#x27;allowed&#x27;])))
+    return json.dumps(result,sort_keys=True,ensure_ascii=False)
+
+
+def import_mapped(payload,identities):
+    records=json.loads(payload);result=[]
+    for source in records:
+        if source[&#x27;owner&#x27;] not in identities or any(a not in identities for a in source[&#x27;allowed&#x27;]):
+            raise ValueError(&#x27;Explicit mapping required; do not silently drop or broaden permissions&#x27;)
+        record=dict(source,owner=identities[source[&#x27;owner&#x27;]],allowed=[identities[a] for a in source[&#x27;allowed&#x27;]])
+        result.append(record)
+    return result
+
+
+def read_record(records,identifier,actor):
+    for record in records:
+        if record[&#x27;id&#x27;]==identifier and not record[&#x27;deleted&#x27;] and actor in record[&#x27;allowed&#x27;]:return record[&#x27;text&#x27;]
+    return None
+
+
+def paired_summary(both=14,baseline_only=1,candidate_only=4,neither=1):
+    cells=(both,baseline_only,candidate_only,neither)
+    if any(type(x) is not int or x&lt;0 for x in cells) or sum(cells)==0:raise ValueError(&#x27;Nonnegative paired counts required&#x27;)
+    n=sum(cells);baseline=both+baseline_only;candidate=both+candidate_only
+    delta=Fraction(candidate-baseline,n)
+    return dict(n=n,baseline=baseline,candidate=candidate,
+                difference_pp=float(delta*100),
+                relative_percent=float(Fraction(candidate-baseline,baseline)*100) if baseline else None)
+
+
+def wilson(successes,n,z=1.96):
+    if n&lt;1 or not 0&lt;=successes&lt;=n:raise ValueError(&#x27;Valid successes and sample size required&#x27;)
+    p=successes/n;denominator=1+z*z/n
+    center=(p+z*z/(2*n))/denominator
+    half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/denominator
+    return max(0,center-half),min(1,center+half)
+
+
+def facility_energy(average_it_mw=60,pue=Fraction(6,5),hours=8760):
+    &quot;&quot;&quot;PUE is the matched-period facility/IT energy ratio, not an average of ratios.&quot;&quot;&quot;
+    if average_it_mw&lt;0 or pue&lt;1 or hours&lt;0:raise ValueError(&#x27;Invalid selected energy parameters&#x27;)
+    it_mwh=average_it_mw*hours;facility_mwh=it_mwh*pue
+    return dict(average_facility_mw=average_it_mw*pue,it_mwh=it_mwh,
+                facility_mwh=facility_mwh,facility_gwh=facility_mwh/1000)
+
+
+def profile_allowed(client,server,required=&#x27;H&#x27;):
+    return required if required in client and required in server else None
+
+
+def main():
+    self_host=dict(setup_amortized=1,compute=12,storage=3,review=2)
+    managed=dict(service=10,review=2)
+    print(&#x27;152 fictional USD/day: self-host&#x27;,sum(self_host.values()),&#x27;managed&#x27;,sum(managed.values()))
+    print(&#x27;152 scope: same supplied 1000-task/day scenario; component licenses and data rights remain separate&#x27;)
+    payload=export_owned(SOURCE,&#x27;Alice&#x27;);target=import_mapped(payload,{&#x27;Alice&#x27;:&#x27;acctA&#x27;})
+    print(&#x27;153 exported IDs:&#x27;,[d[&#x27;id&#x27;] for d in target],&#x27;live:&#x27;,[d[&#x27;id&#x27;] for d in target if not d[&#x27;deleted&#x27;]],&#x27;tombstones:&#x27;,[d[&#x27;id&#x27;] for d in target if d[&#x27;deleted&#x27;]])
+    print(&#x27;153 D1 acctA/Bob:&#x27;,read_record(target,&#x27;D1&#x27;,&#x27;acctA&#x27;),read_record(target,&#x27;D1&#x27;,&#x27;Bob&#x27;))
+    print(&#x27;153 D3 deleted content:&#x27;,read_record(target,&#x27;D3&#x27;,&#x27;acctA&#x27;))
+    print(&#x27;154 paired summary:&#x27;,paired_summary())
+    lower,upper=wilson(18,20)
+    print(&#x27;154 conditional Wilson for candidate fraction:&#x27;,f&#x27;[{lower:.6f}, {upper:.6f}]&#x27;,&#x27;not a paired-difference interval&#x27;)
+    values=facility_energy()
+    print(&#x27;155 synthetic average facility MW:&#x27;,float(values[&#x27;average_facility_mw&#x27;]))
+    print(&#x27;155 IT/facility MWh:&#x27;,values[&#x27;it_mwh&#x27;],int(values[&#x27;facility_mwh&#x27;]),&#x27;facility GWh:&#x27;,f&#x27;{float(values[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;155 half-year GWh:&#x27;,f&#x27;{float(facility_energy(hours=4380)[&quot;facility_gwh&quot;]):.2f}&#x27;)
+    print(&#x27;156 hypothetical lifetime + migration:&#x27;,15+5,&#x27;years; exceeds hypothetical10:&#x27;,15+5&gt;10)
+    old,new={&#x27;legacy&#x27;},{&#x27;legacy&#x27;,&#x27;H&#x27;}
+    for label,client,server in [(&#x27;new/new&#x27;,new,new),(&#x27;old/new&#x27;,old,new),(&#x27;new/old&#x27;,new,old),(&#x27;old/old&#x27;,old,old)]:
+        print(&#x27;156&#x27;,label,&#x27;=&gt;&#x27;,profile_allowed(client,server) or &#x27;reject&#x27;)
+    print(&#x27;Scope: fixed metadata, synthetic task counts, energy and symbolic profiles; no AI run, quantum forecast, legal clearance or crypto protocol&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/evidence-decisions">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-10-14 · AI用电需求与项目证据</p><h3>接入队列不等于运行中的耗电量</h3><p>IEA于10月14日发布的Powering Artificial Intelligence讨论超过34个政策辖区，约覆盖90%的已安装容量，并说明需求逐步增加、接入队列可能含投机或重复项目。</p><p><b>课程解读：</b>把容量换算为能量之前，先核对项目阶段、地区、期间、IT与设施边界及证据类型。11月19日较新的World Energy Outlook属于情景展望，不是对所有原始期间的新测量。</p><p class="metadata">2026年10月14日是报告发布日期，12月11日为核对日。报告日期与测量年份不同；本课未把全球预测或真实站点负载当作合成案例输入。</p><a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">IEA · 为人工智能供电</a><p class="metadata"><a href="../../../zh/lessons/155-ai-energy-industry-evidence/index.html">155</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/154-technology-statistics-uncertainty/index.html"><span>上一课</span><strong>技术统计：分母、样本与不确定性</strong></a><a href="../../../zh/lessons/156-post-quantum-migration-inventory/index.html"><span>下一课</span><strong>后量子密码迁移：资产清单与互操作</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/155.png?v=0.13.0" alt="假设IT容量100MW、平均IT负载60MW，PUE为1.2，则设施平均72MW，8760小时用电630.72GWh；另区分公告到运行的项目阶段。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.13.0 · 2026-12-11</span></footer></body></html>

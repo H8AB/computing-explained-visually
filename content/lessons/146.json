@@ -1,0 +1,305 @@
+{
+  "id": "146",
+  "unit_id": "T01-L5",
+  "slug": "quantum-error-correction-evidence",
+  "track": "T01",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L5",
+    "T12-L3"
+  ],
+  "prerequisites": [
+    "61",
+    "70"
+  ],
+  "original_title_zh": "怎样判断“突破了计算极限”",
+  "original_title_en": "Evaluating claims of breaking computational limits",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-146"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Quantum error correction, logical qubits and evidence",
+    "dek": "Trace a limited code before judging a broad quantum claim.",
+    "scenario": "A parity record can locate one bit flip, yet miss a phase error.",
+    "sections": [
+      {
+        "heading": "A logical qubit is encoded information, not three independent copies",
+        "paragraphs": [
+          "A physical qubit is a controllable quantum system; a logical qubit is information protected by an encoding and an error-correction procedure. For a deliberately restricted bit-flip example, encode α|0>+β|1> as α|000>+β|111>, with |α|²+|β|²=1. The amplitudes describe a coherent quantum state, not a classical choice already known to the observer.",
+          "This encoding does not produce |ψ>|ψ>|ψ>, which would clone an arbitrary unknown state. Directly measuring each data qubit would generally reveal a basis value and destroy the coherence being protected. Instead measure selected parity relationships, using suitable ancillas and circuits. We explain ideal parity outcomes; the offline model does not run a general quantum state simulator."
+        ]
+      },
+      {
+        "heading": "Syndromes identify one bit flip without revealing the logical value",
+        "paragraphs": [
+          "Choose parity checks Z1Z2 and Z2Z3, where a binary syndrome digit 1 denotes the check outcome −1 and 0 denotes +1. Under the assumption of at most one X bit flip, the syndrome mapping is no error 00, X1→10, X2→11, X3→01. Here qubit 1 is the leftmost written position and qubit 3 the rightmost.",
+          "For X2, the encoded state becomes α|010>+β|101>. Both parity relationships are odd, so the syndrome is 11 for either basis component. Applying X2 again restores α|000>+β|111> without learning α or β. The decoder uses a specified error model; the two syndrome bits are clues to an error class, not a complete description of arbitrary physical noise."
+        ]
+      },
+      {
+        "heading": "Two flips and phase errors show the limit",
+        "paragraphs": [
+          "If X1 and X2 both occur, the syndrome is 01, indistinguishable from a single X3 under this decoder. Applying the prescribed X3 then produces α|111>+β|000>, a logical bit flip rather than the original state. The same syndrome can therefore accompany different physical error patterns; choosing a likely pattern can still be wrong.",
+          "A phase flip Z1 instead produces α|000>−β|111> and leaves these parity outcomes 00. This code does not detect that relative-phase error. Real quantum protection must handle both bit and phase effects and faults during the correction itself. Repetition of a bit pattern is a useful partial mechanism, not a complete fault-tolerant quantum computer."
+        ]
+      },
+      {
+        "heading": "A simple probability result needs a narrow noise model",
+        "paragraphs": [
+          "Assume independent X errors with probability p on each data qubit and perfect encoding, checks, decoding and correction. This three-qubit decoder fails logically when two or three flips occur, with probability 3p²(1−p)+p³. At p=0.1, the value is 0.028, compared with a single unprotected bit-flip probability 0.1.",
+          "That calculation excludes phase noise, correlated errors, ancilla faults, gate faults and repeated correction cycles. It is not a measured threshold or a prediction of a device’s logical error rate. More physical qubits can help only under appropriate coding, noise and control conditions; physical count alone says little about a long computation’s reliability or universal gate performance."
+        ]
+      },
+      {
+        "heading": "Read current quantum-decoder claims with their evidence scope",
+        "paragraphs": [
+          "MIT’s December 1, 2026 institutional report describes SOGRAND decoding research with simulated comparisons and prospective hardware work. The linked Physical Review A article was published November 23; the report date is not the paper date. Google’s July 22 account separately connects learned control and error-detection data on a specified quantum system.",
+          "These developments make classical decoding speed, noise assumptions and logical error measurement central to quantum progress. They do not turn the restricted repetition example into either reported system, or establish that AI or quantum hardware solves all hard problems. Preserve whether evidence concerns simulation, memory storage, gates or a complete algorithm, along with discarded runs, cycle counts and real-time feedback requirements."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Quantum error correction, logical qubits and evidence",
+      "nodes": [
+        {
+          "label": "Encode",
+          "detail": "α|0>+β|1>→α|000>+β|111>; not cloning"
+        },
+        {
+          "label": "Check",
+          "detail": "Z1Z2, Z2Z3:00 none,10 X1,11 X2,01 X3"
+        },
+        {
+          "label": "Correct",
+          "detail": "X2 gives α|010>+β|101>; syndrome 11; X2 restores"
+        },
+        {
+          "label": "Limit",
+          "detail": "Z1 has syndrome 00; two X flips can mislead decoder"
+        }
+      ],
+      "caption": "Restricted three-qubit bit-flip code, ideal checks; neither general quantum simulation nor hardware threshold evidence.",
+      "alt": "Encode alpha|000>+beta|111>. Middle X2 produces alpha|010>+beta|101>; parity syndrome 11 identifies X2 under the single-X assumption and another X2 restores the state. X1X2 mimics X3 and yields a logical flip; Z1 phase error has syndrome 00. Independent X probability 0.1 with ideal correction gives logical X probability 0.028."
+    },
+    "walkthrough": [
+      {
+        "title": "Encode coherently",
+        "text": "Use α|000>+β|111>, not three independent copies of the unknown input."
+      },
+      {
+        "title": "Measure parity",
+        "text": "Z1Z2 and Z2Z3 outcomes encode 00,10,11,01;1 means outcome −1."
+      },
+      {
+        "title": "Correct X2",
+        "text": "Syndrome 11 identifies the middle bit flip under the selected single-error assumption."
+      },
+      {
+        "title": "Challenge the model",
+        "text": "Two flips or one phase error defeat this limited code;0.028 uses only independent X and perfect correction."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A logical qubit is a pile of cloned unknown states.",
+        "correction": "Encoding distributes coherent information without making independent copies."
+      },
+      {
+        "claim": "More physical qubits always mean a reliable algorithm.",
+        "correction": "Code, noise, logical operations and feedback determine the actual guarantee."
+      }
+    ],
+    "industry": {
+      "title": "Quantum systems",
+      "body": "Classical decoders, controls and operation faults matter alongside physical qubit counts."
+    },
+    "ai": {
+      "title": "Recent research evidence",
+      "body": "MIT’s December 1 report concerns simulated SOGRAND research; paper publication was November 23."
+    },
+    "takeaways": [
+      "Describe physical qubits, encoding and logical behavior separately.",
+      "A syndrome is meaningful under a stated error model.",
+      "Keep simulation, memory and complete-algorithm evidence distinct."
+    ],
+    "glossary": [
+      {
+        "term": "Syndrome",
+        "definition": "Parity-check outcomes used to infer an error class."
+      },
+      {
+        "term": "Logical qubit",
+        "definition": "Quantum information represented through an encoding and its correction rules."
+      },
+      {
+        "term": "Phase error",
+        "definition": "A relative-phase change that this bit-flip repetition code cannot detect."
+      }
+    ]
+  },
+  "zh": {
+    "title": "量子纠错、逻辑量子比特与证据",
+    "dek": "先跟踪有限纠错码，再判断宽泛量子主张。",
+    "scenario": "一组奇偶记录能定位单次比特翻转，却可能看不见相位错误。",
+    "sections": [
+      {
+        "heading": "逻辑量子比特是编码信息，不是三份独立复制",
+        "paragraphs": [
+          "物理量子比特是能够控制的量子系统；逻辑量子比特则是通过编码和纠错过程保护的信息。本课故意只考虑比特翻转，把α|0>+β|1>编码为α|000>+β|111>，且|α|²+|β|²=1。振幅描述相干量子状态，不是观察者已经知道某个经典值，再把它抄写三次。",
+          "这种编码不是把未知|ψ>变成|ψ>|ψ>|ψ>，后者会违反任意未知量子态不能克隆的限制。直接逐个测量数据量子比特，通常会暴露基值并破坏需要保护的相干性。因此改用辅助量子比特和相应线路，测量特定奇偶关系。本课解释理想结果，本地模型不是通用量子态模拟器。"
+        ]
+      },
+      {
+        "heading": "错误征兆指出单次翻转，不透露逻辑值",
+        "paragraphs": [
+          "选用Z1Z2与Z2Z3两个奇偶校验，把结果−1记为二进制1，+1记为0。假设最多发生一次X比特翻转，则无错误对应00，X1对应10，X2对应11，X3对应01。这里编号1表示书写中最左边的量子比特，3表示最右边；编号与征兆顺序必须固定。",
+          "若中间位置发生X2，编码状态变成α|010>+β|101>。两个基分量都让相邻奇偶关系为奇，因此征兆都是11；再施加X2，就恢复α|000>+β|111>，无需知道α或β。解码器依据选定错误模型作判断；两个征兆比特只描述某种错误类别，并不包含任意物理噪声的全部信息。"
+        ]
+      },
+      {
+        "heading": "两次翻转和相位错误说明限制",
+        "paragraphs": [
+          "如果X1与X2同时发生，征兆为01，与一次X3完全相同。按单次错误规则施加X3后，结果却变成α|111>+β|000>，发生逻辑比特翻转，没有恢复原状态。同一征兆可以对应不同物理错误组合；选择最可能的组合，并不保证每次都选对。",
+          "另一个反例是相位翻转Z1，它把状态变成α|000>−β|111>，两个奇偶校验仍是00。本码不能发现这种相对相位错误。完整量子保护还要处理比特、相位以及纠错操作本身的故障。因此重复码提供的是部分机制，不能把它说成一台已经解决所有错误的容错量子计算机。"
+        ]
+      },
+      {
+        "heading": "简单概率结论依赖很窄的噪声模型",
+        "paragraphs": [
+          "假设每个数据位置独立地以概率p发生X错误，编码、校验、解码和纠正本身完全可靠。那么两次或三次翻转会造成逻辑失败，概率为3p²(1−p)+p³。取p=0.1，得到0.028，小于单个未保护位置的翻转概率0.1。这里可以枚举所有翻转组合复算，而不需要实际量子硬件。",
+          "这个计算排除了相位噪声、相关错误、辅助比特和门故障，也没有模拟多轮纠错。它不是设备测得的逻辑错误率，更不是阈值证明。更多物理量子比特只有在编码、噪声和控制条件合适时才可能提高可靠性；仅报告物理数量，无法说明长计算或通用逻辑门的真实质量。"
+        ]
+      },
+      {
+        "heading": "核对当前量子解码研究的证据范围",
+        "paragraphs": [
+          "MIT于2026年12月1日发布的机构报道，介绍SOGRAND解码研究的模拟比较与未来硬件方向。链接的Physical Review A论文发表于11月23日，报道日不等于论文日。Google在7月22日的另一份资料，则把学习型控制和特定量子系统的错误检测数据联系起来。",
+          "这些发展说明，经典解码速度、噪声假设和逻辑错误测量都是量子进展的重要部分，却不会让本课简化重复码等同于这些研究系统，也不能证明AI或量子硬件解决了所有难题。阅读主张时，应明确它是在模拟、保存量子信息、运行逻辑门，还是完成算法，并记录是否丢弃运行、纠错轮数和实时反馈条件。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "量子纠错、逻辑量子比特与证据",
+      "nodes": [
+        {
+          "label": "编码",
+          "detail": "α|0>+β|1>→α|000>+β|111>，不是克隆"
+        },
+        {
+          "label": "校验",
+          "detail": "Z1Z2、Z2Z3：00无，10为X1，11为X2，01为X3"
+        },
+        {
+          "label": "纠正",
+          "detail": "X2产生α|010>+β|101>，征兆11，再施X2恢复"
+        },
+        {
+          "label": "限制",
+          "detail": "Z1征兆00；两次翻转可能误导解码"
+        }
+      ],
+      "caption": "三量子比特的受限翻转码，理想校验；不是通用量子仿真或硬件阈值证据。",
+      "alt": "编码α|000>+β|111>遇中间X2变为α|010>+β|101>，在单X假设下，征兆11指出中间错误，再施X2恢复。X1X2会伪装成X3并导致逻辑翻转，Z1相位错误则征兆00。独立X概率0.1、理想操作下逻辑X概率为0.028。"
+    },
+    "walkthrough": [
+      {
+        "title": "相干编码",
+        "text": "使用α|000>+β|111>，不是给未知输入制作三份独立复制。"
+      },
+      {
+        "title": "测量奇偶",
+        "text": "按Z1Z2、Z2Z3得到00、10、11或01；1代表校验结果−1。"
+      },
+      {
+        "title": "纠正X2",
+        "text": "在指定单错误假设下，征兆11定位中间比特翻转。"
+      },
+      {
+        "title": "核对反例",
+        "text": "两次翻转或相位错误可击败本码；0.028只适用于独立X与完美纠正。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "逻辑量子比特就是几份克隆的未知态。",
+        "correction": "编码分布相干信息，不产生独立复制。"
+      },
+      {
+        "claim": "物理量子比特更多，算法就一定可靠。",
+        "correction": "编码、噪声、逻辑操作和反馈共同决定保证。"
+      }
+    ],
+    "industry": {
+      "title": "量子系统",
+      "body": "除了物理数量，还要核对经典解码、控制和操作故障。"
+    },
+    "ai": {
+      "title": "最新研究证据",
+      "body": "MIT12月1日报道的是SOGRAND模拟研究，论文11月23日发表。"
+    },
+    "takeaways": [
+      "分别说明物理比特、编码与逻辑行为。",
+      "征兆含义依赖明确错误模型。",
+      "区分模拟、量子存储与完整算法证据。"
+    ],
+    "glossary": [
+      {
+        "term": "错误征兆",
+        "definition": "用于推断错误类别的奇偶校验结果。"
+      },
+      {
+        "term": "逻辑量子比特",
+        "definition": "通过编码及纠正规则表示的量子信息。"
+      },
+      {
+        "term": "相位错误",
+        "definition": "本比特翻转重复码无法检测的相对相位改变。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ibm-repetition",
+      "title": "IBM Quantum repetition codes",
+      "url": "https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/correcting-quantum-errors/repetition-codes",
+      "supports": "Restricted coherent repetition encoding, parity syndromes, bit/phase limits and independent-flip probability.",
+      "supports_zh": "受限相干重复编码、奇偶征兆、比特相位限制与独立翻转概率。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "mit-sogrand",
+      "title": "MIT SOGRAND report",
+      "url": "https://news.mit.edu/2026/new-study-improves-error-correction-in-quantum-systems-1201",
+      "supports": "December 1,2026 institutional report describes simulation scope and prospective hardware work; no performance multiplier adopted.",
+      "supports_zh": "2026年12月1日机构报道说明模拟及未来硬件方向，不采用性能倍数。",
+      "checked": "2026-12-11",
+      "published_at": "2026-12-01"
+    },
+    {
+      "id": "aps-sogrand",
+      "title": "Efficient soft-output guessing for enhanced quantum Tanner code decoding",
+      "url": "https://journals.aps.org/pra/abstract/10.1103/hnds-fvry",
+      "supports": "Public abstract and bibliographic page identify publication November 23,2026 and Tanner-code decoding scope; full paywalled text not accessed.",
+      "supports_zh": "公开摘要和书目信息确认2026年11月23日发表及Tanner码解码范围，未访问付费全文。",
+      "checked": "2026-12-11",
+      "published_at": "2026-11-23"
+    },
+    {
+      "id": "google-qec",
+      "title": "Google learning from quantum errors",
+      "url": "https://research.google/blog/towards-a-quantum-computer-that-learns-from-its-errors/",
+      "supports": "July 22,2026 primary account separates decoding and learned control; not reproduced or ranked here.",
+      "supports_zh": "2026年7月22日一手资料区分解码与学习控制，本项目未复现或排名。",
+      "checked": "2026-12-11",
+      "published_at": "2026-07-22"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

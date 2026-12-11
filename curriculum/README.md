@@ -39,3 +39,7 @@ original. No university endorsement or degree equivalence is implied.
 第三期按原规划继续相册与知识助手案例，包含硬件/系统、图形/交互、生成模型和
 数据/检索治理 12 个单元，累计发布 36/72 单元。信息充实度是长期要求：分层解释，
 保留完整机制、条件、因果过程、必要术语、例外和取舍，不为易懂而过度简化。
+
+Seasons 10–13 add 48 topic articles within the original units. The 72 canonical units, 12 case articles and 72 deep dives are counted separately; there are 156 primary articles in total. Each primary unit still has at most three articles.
+
+第十至十三期在原单元内增加48篇专题；72个基础单元、12篇综合案例和72篇专题详解分开统计，累计156篇主文章，各主归属单元最多三篇。

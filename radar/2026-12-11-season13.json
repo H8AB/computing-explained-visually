@@ -1,0 +1,362 @@
+{
+  "season": 13,
+  "verified_at": "2026-12-11",
+  "review_due_at": "2027-01-11",
+  "notes": [
+    {
+      "id": "s13-topic-145",
+      "lesson_ids": [
+        "145"
+      ],
+      "source": "Anthropic · Agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "published": "2026-12-07",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI assistance and optimization guarantees",
+        "title": "AI assistance and optimization guarantees",
+        "body": "The dated vendor playbook recommends considering deterministic code or an operations-research solver for suitable tasks.",
+        "implication": "Verify a proposed solution and distinguish feasible, proven-optimal and timed-out outcomes; empirical AI progress does not settle P versus NP.",
+        "limit": "Vendor practice account, not a complexity theorem; the Clay official page still labels P versus NP unsolved. The four-vertex mapping is original and not a new completeness proof."
+      },
+      "zh": {
+        "category": "AI辅助与优化保证",
+        "title": "AI辅助与优化保证",
+        "body": "这份厂商方法有明确发布日期，建议对适合的任务考虑确定性代码或运筹求解器。",
+        "implication": "核对候选结果，并区分可行、证明最优和超时；AI实测进展不会自动解决P与NP。",
+        "limit": "厂商实践，不是复杂度定理；Clay官方仍标P与NP未解决。四顶点转换为原创例子，并非新的完全性证明。"
+      }
+    },
+    {
+      "id": "s13-topic-146",
+      "lesson_ids": [
+        "146"
+      ],
+      "source": "MIT · SOGRAND quantum-decoding report",
+      "url": "https://news.mit.edu/2026/new-study-improves-error-correction-in-quantum-systems-1201",
+      "published": "2026-12-01",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "Quantum error-correction evidence",
+        "title": "Quantum error-correction evidence",
+        "body": "MIT reports simulated SOGRAND decoding work and prospective hardware; the linked public Physical Review A abstract identifies November 23 paper publication.",
+        "implication": "Track code, noise, decoding, physical operations and the measured logical task; the restricted repetition example corrects a single X error but misses phase errors.",
+        "limit": "Report date is not paper date; full paywalled paper not accessed, no improvement multiplier adopted, and no hardware experiment or full quantum simulator run."
+      },
+      "zh": {
+        "category": "量子纠错证据",
+        "title": "量子纠错证据",
+        "body": "MIT报道SOGRAND模拟解码与未来硬件方向；链接的Physical Review A公开摘要显示论文11月23日发表。",
+        "implication": "同时追踪编码、噪声、解码、物理操作与逻辑任务；受限重复码能纠正单次X，却看不见相位错误。",
+        "limit": "报道日不等于论文日；未访问付费全文、不采用提升倍数，也未运行硬件实验或完整量子模拟。"
+      }
+    },
+    {
+      "id": "s13-topic-147",
+      "lesson_ids": [
+        "147"
+      ],
+      "source": "Microsoft · Vector query filters",
+      "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-filters",
+      "published": null,
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI retrieval and filter placement",
+        "title": "AI retrieval and filter placement",
+        "body": "The observed guide distinguishes preFilter, postFilter and preview strictPostFilter in its HNSW service and discusses selectivity, recall and latency.",
+        "implication": "Define exact reference neighbors inside the same permitted corpus, metric and embedding version before comparing candidate budgets or filter ordering.",
+        "limit": "April 27 is a document-update date, not first publication; provider modes are not universal. The offline example uses explicit subsets, not HNSW or a service latency benchmark."
+      },
+      "zh": {
+        "category": "AI检索与过滤位置",
+        "title": "AI检索与过滤位置",
+        "body": "观察到的指南在其HNSW服务中区分前置、后置和预览严格后置过滤，并讨论选择性、召回与延迟。",
+        "implication": "先在相同的允许访问范围、度量和嵌入版本内定义精确参照，再比较候选预算与过滤顺序。",
+        "limit": "4月27日是文档更新日，不是首次发布日；厂商模式并非通则。本例只用明确子集，不实现HNSW或测量服务延迟。"
+      },
+      "publication_date_status": "unknown",
+      "document_updated_at": "2026-04-27"
+    },
+    {
+      "id": "s13-topic-148",
+      "lesson_ids": [
+        "148"
+      ],
+      "source": "W3C · CSS Color4 December7 Candidate Recommendation Draft",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261207/",
+      "published": "2026-12-07",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI images and explicit color pipelines",
+        "title": "AI images and explicit color pipelines",
+        "body": "The dated W3C Candidate Recommendation Draft specifies color representations and sRGB conversion; source-over algebra is checked separately.",
+        "implication": "Generated photos and cutouts still require a named sampling filter, working space, alpha convention and output profile; new pixels do not prove original-scene detail.",
+        "limit": "A Candidate Recommendation Draft is a work in progress, not final W3C endorsement; the selected linear-light calculation is not every browser default, and GPT colors are illustrative only."
+      },
+      "zh": {
+        "category": "AI图像与明确颜色路径",
+        "title": "AI图像与明确颜色路径",
+        "body": "有日期的W3C候选推荐草案说明颜色表示与sRGB转换，source-over代数另行核对。",
+        "implication": "生成照片和抠图仍需说明采样滤波、工作空间、透明度和输出配置；新增像素不能证明原场景细节。",
+        "limit": "候选推荐草案仍在推进，不是最终W3C认可；选定线性计算不是所有浏览器默认，GPT色块仅示意。"
+      }
+    },
+    {
+      "source": "NVIDIA — AI animation and RTX tools update",
+      "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools-2/",
+      "published": "2026-11-24",
+      "en": {
+        "category": "Graphics and contemporary AI tools",
+        "title": "AI-assisted graphics work still needs inspectable geometry",
+        "body": "The November 24 developer update discusses graphics inspection and AI-assisted tooling, including the Nsight Graphics 2026.4 workflow.",
+        "implication": "Keep camera conventions, projected coordinates and depth tests inspectable when AI helps investigate a rendering issue.",
+        "limit": "Provider publication observed December 11. This lesson adopts no speed or image-quality claims and its +z camera and direct camera-z depth buffer are explicitly toy conventions."
+      },
+      "zh": {
+        "category": "图形与当代AI工具",
+        "title": "AI辅助图形工作仍需要可检查的几何信息",
+        "body": "11月24日开发者更新介绍图形检查与AI辅助工具，包括Nsight Graphics 2026.4相关工作流。",
+        "implication": "AI参与排查渲染问题时，仍应保存可检查的相机约定、投影坐标与深度测试。",
+        "limit": "12月11日观察厂商文章，不采用速度或画质宣传。本课朝+z的相机和直接保存相机z的深度缓冲均为明确教学约定。"
+      },
+      "id": "s13-topic-149",
+      "lesson_ids": [
+        "149"
+      ],
+      "source_zh": "NVIDIA — AI animation and RTX tools update",
+      "publication_date_status": "dated provider release or update",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_publication"
+    },
+    {
+      "source": "OpenAI — Guardrails and human review",
+      "url": "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals",
+      "published": null,
+      "en": {
+        "category": "Human control in AI interfaces",
+        "title": "Review needs to stay tied to the action that executes",
+        "body": "Current primary guidance describes validation and human review near tools and control state that can be resumed.",
+        "implication": "Show actual scope and consequence, recheck the relevant state at execution, and preserve the retained originals and conflict checks required for undo.",
+        "limit": "Documentation observed December 11; first publication unknown. The versioned photo model is synthetic. No participant study, behavioral improvement or WCAG conformance was measured."
+      },
+      "zh": {
+        "category": "AI界面中的用户控制",
+        "title": "审阅应与真正执行的动作对应",
+        "body": "当前一手指南讨论工具附近的校验、人工审阅与可恢复的控制状态。",
+        "implication": "展示实际范围和后果，在执行时重新核对状态，并保留撤销所需的原件和冲突检查。",
+        "limit": "12月11日观察文档，首次发布日期未知。照片版本模型为合成示例，未做参与者研究、行为效果测量或WCAG符合性验证。"
+      },
+      "id": "s13-topic-150",
+      "lesson_ids": [
+        "150"
+      ],
+      "source_zh": "OpenAI — Guardrails and human review",
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_documentation"
+    },
+    {
+      "source": "OpenAI API changelog — November 19, 2026",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "published": "2026-11-19",
+      "en": {
+        "category": "Realtime voice AI",
+        "title": "Voice releases leave turn control and cancellation as separate responsibilities",
+        "body": "The November 19 changelog entry introduces GPT-Live-1.1 and standby functionality, with provider descriptions of voice and transcription changes.",
+        "implication": "Assess speech quality, transcription, turn timing and authorized tool completion separately; bind played-audio history and late-chunk handling to response identity.",
+        "limit": "Release entry observed December 11. Its claims are not independently reproduced here. The 600 ms latency and 660 ms played duration are fixed synthetic timestamps, not service measurements. Transport ownership differs."
+      },
+      "zh": {
+        "category": "实时语音AI",
+        "title": "语音更新仍需要单独管理轮次和取消",
+        "body": "11月19日更新记录发布GPT-Live-1.1与待机功能，并给出厂商对发音和转写变化的描述。",
+        "implication": "分别检查语音质量、转写、轮次时间与获准工具任务，并按响应身份管理已播历史和迟到片段。",
+        "limit": "12月11日观察发布条目，未独立复现其效果。600毫秒延迟与660毫秒已播时长来自固定合成时间戳，不是服务实测；不同传输的管理责任也不同。"
+      },
+      "id": "s13-topic-151",
+      "lesson_ids": [
+        "151"
+      ],
+      "source_zh": "OpenAI API changelog — November 19, 2026",
+      "publication_date_status": "dated provider release or update",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_publication"
+    },
+    {
+      "source": "Black Forest Labs — FLUX 3 Image Klein release",
+      "url": "https://bfl.ai/blog/flux-3-image-klein",
+      "published": "2026-10-15",
+      "en": {
+        "category": "Model openness and operations",
+        "title": "Open-weight announcements still require component-specific terms",
+        "body": "The October 15 FLUX 3 Image Klein announcement uses open-weights wording and names the FLUX Kommunity License.",
+        "implication": "Keep the exact component inventory, license text and source version alongside deployment and operating-cost assumptions, and review changes on upgrade.",
+        "limit": "Provider publication observed December 11. The announcement alone is not a full legal-scope or OSI-compliance assessment. Package A/B and US$18 versus US$12 daily budgets are fictional, not vendor prices or legal clearance."
+      },
+      "zh": {
+        "category": "模型开放与运营",
+        "title": "开放权重发布仍要逐组件核对条款",
+        "body": "10月15日FLUX 3 Image Klein发布采用开放权重表述，并注明FLUX Kommunity License。",
+        "implication": "部署时保留准确组件清单、许可文本和来源版本，同时记录运营费用假设，并在升级时重新核对。",
+        "limit": "12月11日观察厂商发布。单篇文章不构成完整法律范围或OSI符合性判断。软件包A/B和每日18与12美元预算均为虚构，不是厂商价格或法律结论。"
+      },
+      "id": "s13-topic-152",
+      "lesson_ids": [
+        "152"
+      ],
+      "source_zh": "Black Forest Labs — FLUX 3 Image Klein release",
+      "publication_date_status": "dated provider release or update",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_provider_publication"
+    },
+    {
+      "id": "s13-topic-153",
+      "lesson_ids": [
+        "153"
+      ],
+      "source": "MCP · Draft Architecture Overview",
+      "source_zh": "MCP · 架构概览草案",
+      "url": "https://modelcontextprotocol.io/docs/draft/learn/architecture",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_project_draft_documentation",
+      "en": {
+        "category": "AI context protocols and application migration",
+        "title": "Context exchange is not a complete application export",
+        "body": "The observed MCP architecture draft explicitly focuses on context exchange without defining how an AI application uses models or manages its complete state.",
+        "implication": "A migration contract still needs field semantics, identity mapping, authorization, deletion state and behavioral checks; rebuild model-dependent indexes from authorized source records.",
+        "limit": "Observed December 11, 2026; first publication unknown. Explicit draft documentation, not a complete application portability standard or evidence that a real migration succeeded."
+      },
+      "zh": {
+        "category": "AI上下文协议与应用迁移",
+        "title": "交换上下文不等于完整导出应用",
+        "body": "所核对MCP架构草案明确聚焦上下文交换，不规定AI应用如何使用模型或管理完整状态。",
+        "implication": "迁移仍须约定字段含义、身份映射、授权、删除状态与行为检查，再从有权使用的源记录重建模型相关索引。",
+        "limit": "2026年12月11日为观察日，首次发布日期未知。这是明确标注的草案，不是完整应用可迁移标准，也不是实际迁移成功的证据。"
+      }
+    },
+    {
+      "id": "s13-topic-154",
+      "lesson_ids": [
+        "154"
+      ],
+      "source": "METR · Task-completion time horizons",
+      "source_zh": "METR · 任务完成时间跨度",
+      "url": "https://metr.org/time-horizons/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_research_project_documentation",
+      "en": {
+        "category": "AI benchmark statistics and maintenance status",
+        "title": "Read the denominator and the update status",
+        "body": "The observed METR time-horizon page says it is no longer actively updated and identifies September 8, 2026 as its last update. Its method relates completion probability to human-expert task duration.",
+        "implication": "Retain task version, grading, resource budget, pairing and sampling assumptions alongside a score; do not present an archived methodology page as a live frontier ranking.",
+        "limit": "Observed December 11, 2026; page last updated September 8; first publication unknown. The lesson’s 20 synthetic outcomes are unrelated to METR measurements."
+      },
+      "zh": {
+        "category": "AI基准统计与维护状态",
+        "title": "既看分母，也看更新状态",
+        "body": "所核对METR时间跨度页面明确说明不再持续更新，最后更新于2026年9月8日；其方法联系完成概率与人类专家任务时长。",
+        "implication": "分数应同时保留任务版本、评分、资源预算、配对关系和抽样假设；不能把停止维护的方法页面当作实时前沿排名。",
+        "limit": "2026年12月11日为观察日，页面最后更新为9月8日，首次发布日期未知。本课20项合成结果与METR实测无关。"
+      },
+      "document_updated_at": "2026-09-08"
+    },
+    {
+      "id": "s13-topic-155",
+      "lesson_ids": [
+        "155"
+      ],
+      "source": "IEA · Powering Artificial Intelligence",
+      "source_zh": "IEA · 为人工智能供电",
+      "url": "https://www.iea.org/reports/powering-artificial-intelligence/executive-summary",
+      "published": "2026-10-14",
+      "publication_date_status": "known",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_institutional_report",
+      "en": {
+        "category": "AI electricity demand and project evidence",
+        "title": "A connection queue is not operating electricity use",
+        "body": "IEA’s October 14 Powering Artificial Intelligence report discusses more than 34 policy jurisdictions representing roughly 90% of installed capacity, gradual demand ramp-up and connection queues that can include speculative or duplicate projects.",
+        "implication": "Read stage, region, period, IT/facility boundary and evidence type before converting capacity into energy. The newer November 19 World Energy Outlook is scenario-based, not a new measurement of every underlying period.",
+        "limit": "Published October 14, 2026; checked December 11. Report publication dates differ from underlying measurement years; no global forecast or measured site load is adopted as this lesson’s synthetic fixture."
+      },
+      "zh": {
+        "category": "AI用电需求与项目证据",
+        "title": "接入队列不等于运行中的耗电量",
+        "body": "IEA于10月14日发布的Powering Artificial Intelligence讨论超过34个政策辖区，约覆盖90%的已安装容量，并说明需求逐步增加、接入队列可能含投机或重复项目。",
+        "implication": "把容量换算为能量之前，先核对项目阶段、地区、期间、IT与设施边界及证据类型。11月19日较新的World Energy Outlook属于情景展望，不是对所有原始期间的新测量。",
+        "limit": "2026年10月14日是报告发布日期，12月11日为核对日。报告日期与测量年份不同；本课未把全球预测或真实站点负载当作合成案例输入。"
+      }
+    },
+    {
+      "id": "s13-topic-156",
+      "lesson_ids": [
+        "156"
+      ],
+      "source": "NIST · Implications of Recent Research on Cryptographic Security",
+      "source_zh": "NIST · 最新密码研究影响声明",
+      "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+      "published": "2026-12-03",
+      "publication_date_status": "known",
+      "date_kind": "publication",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_institutional_statement",
+      "en": {
+        "category": "Post-quantum migration and December guidance",
+        "title": "Accelerate applicable migration without inventing a deadline",
+        "body": "NIST’s December 3 statement retains confidence in its PQC standards and says a more aggressive deprecation timeline will be released. Singapore CSA’s December 4 advisory says the cited research poses no current practical threat to standard ML-KEM or ML-DSA and leaves its own recommendations unchanged.",
+        "implication": "Inventory cryptographic roles and dependencies, then test an approved deployment profile against the applicable institution’s policy. Keep pending revisions and differing jurisdictions visible rather than merging them into a global deadline.",
+        "limit": "NIST statement published December 3 and CSA advisory December 4, 2026; checked December 11. Provider AI research does not establish that all cryptography is broken or that a practical quantum attack already exists."
+      },
+      "zh": {
+        "category": "后量子迁移与12月机构指引",
+        "title": "按适用指引加快迁移，不臆造期限",
+        "body": "NIST于12月3日保留对PQC标准的信心，并表示更严格的停用时间表将另行发布。新加坡CSA于12月4日称所述研究当前不构成标准ML-KEM或ML-DSA的实用威胁，自身建议不变。",
+        "implication": "清点密码用途与依赖，再按适用机构政策测试获审查的部署配置；保留修订待发布和辖区差异，不能拼成全球统一期限。",
+        "limit": "NIST声明2026年12月3日发布，CSA公告12月4日发布，12月11日核对。有关AI研究不意味着全部密码已被攻破，也不证明已有实用量子攻击。"
+      }
+    }
+  ]
+}

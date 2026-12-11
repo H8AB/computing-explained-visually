@@ -1,0 +1,119 @@
+{
+  "117": {
+    "fixture": {
+      "A": {
+        "threshold": 5000,
+        "shipping": 500
+      },
+      "B": {
+        "parent": "A",
+        "threshold": 6000
+      },
+      "C": {
+        "parent": "A",
+        "threshold": 4000,
+        "guide_threshold": 4000
+      }
+    },
+    "expected": {
+      "M": {
+        "parents": [
+          "B",
+          "C"
+        ],
+        "threshold": 6000,
+        "guide_threshold": 6000
+      },
+      "totals": {
+        "5999": 6499,
+        "6000": 6000,
+        "6001": 6001
+      }
+    },
+    "assumptions": [
+      "integer cents,fictional prices",
+      "positive boundary inputs;empty0returns0;rejectboolnegativefractional",
+      "parent edges child→parent"
+    ],
+    "counterexample": "Guide can merge cleanly with4000 while code resolves6000."
+  },
+  "118": {
+    "fixture": {
+      "threshold": 6000,
+      "shipping": 500,
+      "inputs": [
+        5999,
+        6000,
+        6001,
+        0
+      ]
+    },
+    "expected": [
+      6499,
+      6000,
+      6001,
+      0
+    ],
+    "mutant": {
+      "condition": ">6000",
+      "input": 6000,
+      "actual": 6500,
+      "expected": 6000
+    },
+    "property_scope": "Positive valid integer subtotals only: shipping∈{0,500};shipping0 iff subtotal>=6000.",
+    "reject": [
+      "bool",
+      "negative",
+      "noninteger"
+    ],
+    "counterexample": "Total is not monotonic:5999→6499 but6000→6000."
+  },
+  "119": {
+    "fixture": {
+      "accepted": [
+        "A",
+        "C1",
+        "schema1"
+      ],
+      "candidate": [
+        "B",
+        "C2",
+        "schema1"
+      ],
+      "canary_requests": 100,
+      "failed": 8,
+      "gate_max_fraction": 0.02
+    },
+    "expected": {
+      "failure_fraction": 0.08,
+      "promote": false,
+      "active": [
+        "A",
+        "C1",
+        "schema1"
+      ]
+    },
+    "assumptions": [
+      "Synthetic gate and traffic,notrealcanary",
+      "Bothappversionscompatiblewithschema1",
+      "digestcomputedfromactualartifactbytes"
+    ],
+    "counterexample": "A+C2 can retain a configuration defect; code rollback does not undo data or external effects."
+  },
+  "120": {
+    "fixture": {
+      "R0_condition": ">6000",
+      "R1_condition": ">=6000",
+      "task": "Inclusive6000threshold,preserveinputcontract"
+    },
+    "expected": {
+      "R0_6000": 6500,
+      "R1_5999": 6499,
+      "R1_6000": 6000,
+      "R1_6001": 6001,
+      "R1_0": 0
+    },
+    "counterexample": "Changing expected6000to6500 hides failure and violates task.",
+    "scope": "Deterministic executionfixture,noAIcall;reviewexactrevision,diff,toolresult;rejectboolnegativefractional."
+  }
+}

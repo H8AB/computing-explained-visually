@@ -1,0 +1,362 @@
+{
+  "season": 10,
+  "verified_at": "2026-12-10",
+  "review_due_at": "2027-01-10",
+  "notes": [
+    {
+      "id": "s10-topic-109",
+      "lesson_ids": [
+        "109"
+      ],
+      "source": "OpenAI · Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Coding agents and shared state",
+        "title": "Coding agents and shared state",
+        "body": "Current guidance separates sandbox, approval and network controls.",
+        "implication": "Code inside an allowed process can still corrupt shared in-memory state; review aliases and update ownership.",
+        "limit": "Observation on December 10, not an announced release; no agent accuracy or universal security guarantee is inferred."
+      },
+      "zh": {
+        "category": "编程智能体与共享状态",
+        "title": "编程智能体与共享状态",
+        "body": "当前指南分别说明沙箱、审批和网络控制。",
+        "implication": "获准运行的程序仍可能修改错误的共享内存状态，因此还须审查引用与更新归属。",
+        "limit": "12月10日为观察日，不是产品首发日；不推断智能体准确率或普遍安全性。"
+      }
+    },
+    {
+      "id": "s10-topic-110",
+      "lesson_ids": [
+        "110"
+      ],
+      "source": "OpenAI · Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI file automation",
+        "title": "AI file automation",
+        "body": "The observed guide treats writable resources and network permissions as explicit execution controls.",
+        "implication": "A permitted output path still needs complete validation, staging and a defined replacement boundary.",
+        "limit": "Documentation observation only; no live agent run, power-loss test or cross-platform durability guarantee."
+      },
+      "zh": {
+        "category": "AI文件自动化",
+        "title": "AI文件自动化",
+        "body": "观察到的指南把可写资源与网络权限列为明确的执行控制。",
+        "implication": "即使目标路径允许写入，仍须完整校验、生成候选文件并确定替换边界。",
+        "limit": "仅观察文档；未运行真实智能体、模拟断电或保证所有平台持久性。"
+      }
+    },
+    {
+      "id": "s10-topic-111",
+      "lesson_ids": [
+        "111"
+      ],
+      "source": "OpenAI · Agent approvals and security",
+      "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI refactoring and pure calculations",
+        "title": "AI refactoring and pure calculations",
+        "body": "Current execution controls define where a coding tool can act.",
+        "implication": "Pure calculation contracts answer a separate question: whether repeated explicit inputs produce the same result without hidden mutations.",
+        "limit": "Observed December 10; no speed, cost or generated-code quality claim is adopted."
+      },
+      "zh": {
+        "category": "AI重构与纯计算",
+        "title": "AI重构与纯计算",
+        "body": "当前执行控制明确编程工具可以操作哪些资源。",
+        "implication": "纯计算约定解决另一问题：相同明确输入是否得到相同结果，且不隐藏修改外部状态。",
+        "limit": "12月10日为观察日；不采用速度、成本或生成代码质量主张。"
+      }
+    },
+    {
+      "id": "s10-topic-112",
+      "lesson_ids": [
+        "112"
+      ],
+      "source": "Anthropic · Enterprise agent deployment playbook",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "published": "2026-12-07",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_vendor_practice_report",
+      "en": {
+        "category": "Coding agents and supply-chain evidence",
+        "title": "Coding agents and supply-chain evidence",
+        "body": "The December 7, 2026 playbook describes acceptance criteria, evaluations and go-live sign-off for enterprise agents.",
+        "implication": "Review generated code against a written contract, independent expected results and actual execution evidence; dependency provenance remains a separate concern.",
+        "limit": "Vendor-reported practice, not independent measured quality; this lesson runs no agent benchmark, package install or compliance certification."
+      },
+      "zh": {
+        "category": "编程智能体与供应链证据",
+        "title": "编程智能体与供应链证据",
+        "body": "2026年12月7日部署方法介绍企业智能体的验收条件、评估和上线确认。",
+        "implication": "对照明确约定、独立预期结果和实际执行证据审查生成代码；依赖来源另行核对。",
+        "limit": "厂商实践报告，不是独立质量测量；本课不运行智能体基准、安装软件包或进行标准认证。"
+      }
+    },
+    {
+      "id": "s10-topic-113",
+      "lesson_ids": [
+        "113"
+      ],
+      "source": "Ray Serve configuration",
+      "source_zh": "Ray Serve configuration",
+      "url": "https://docs.ray.io/en/latest/serve/configure-serve-deployment.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Algorithms in current AI systems",
+        "title": "Queue limits and ordering solve different problems",
+        "body": "Current Ray Serve documentation separately configures queued requests and ongoing requests.",
+        "implication": "A heap can order waiting AI photo jobs, but admission, concurrency, authorization and fairness remain separate policies.",
+        "limit": "Rolling provider documentation observed December 10. This lesson does not implement its scheduler or claim universal priority support."
+      },
+      "zh": {
+        "category": "当代AI系统中的算法",
+        "title": "排队上限与排序解决不同问题",
+        "body": "当前Ray Serve文档分别配置排队请求和处理中请求的上限。",
+        "implication": "堆可以安排AI相册任务的等待顺序，但接入量、并发、权限和公平性仍需要分别设计。",
+        "limit": "12月10日观察滚动更新的厂商文档。本课不实现其调度器，也不主张所有系统都支持同样的优先级。"
+      }
+    },
+    {
+      "id": "s10-topic-114",
+      "lesson_ids": [
+        "114"
+      ],
+      "source": "Microsoft GraphRAG documentation",
+      "source_zh": "Microsoft GraphRAG documentation",
+      "url": "https://microsoft.github.io/graphrag/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Algorithms in current AI systems",
+        "title": "A graph relationship is not automatically a route cost",
+        "body": "Current GraphRAG documentation describes extracting relationships, organizing communities and generating summaries.",
+        "implication": "Graph-based AI retrieval needs provenance, permissions and answer evaluation independently of a shortest-path computation.",
+        "limit": "Documentation observed December 10; first publication date not inferred. No model or retrieval-quality benchmark was run."
+      },
+      "zh": {
+        "category": "当代AI系统中的算法",
+        "title": "图中的关系未必是路径成本",
+        "body": "当前GraphRAG文档介绍关系提取、社区组织和摘要生成。",
+        "implication": "基于图的AI检索仍需分别核对来源、权限和回答质量，不能由最短路径计算代替。",
+        "limit": "12月10日观察文档，不据此推定首发日。未运行模型或检索质量基准。"
+      }
+    },
+    {
+      "id": "s10-topic-115",
+      "lesson_ids": [
+        "115"
+      ],
+      "source": "Google Cloud · AlphaEvolve availability",
+      "source_zh": "Google Cloud · AlphaEvolve availability",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/alphaevolve-is-available-for-everyone",
+      "published": "2026-07-10",
+      "publication_date_status": "dated provider publication",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_announcement",
+      "en": {
+        "category": "Algorithms in current AI systems",
+        "title": "Code optimization needs an evaluator with explicit boundaries",
+        "body": "The provider announcement describes an AI service for code optimization and algorithm discovery.",
+        "implication": "Keep correctness cases, workload and timing boundaries fixed when evaluating generated algorithm changes.",
+        "limit": "Provider announcement, checked December 10; no speed claim, service invocation or general superiority conclusion is adopted."
+      },
+      "zh": {
+        "category": "当代AI系统中的算法",
+        "title": "代码优化需要边界清楚的评估器",
+        "body": "厂商发布介绍用于代码优化与算法发现的AI服务。",
+        "implication": "评估生成的算法变更时，固定正确性用例、工作负载与计时范围。",
+        "limit": "厂商发布于7月10日，12月10日核对；不采用速度宣传、不调用服务，也不推断通用优势。"
+      }
+    },
+    {
+      "id": "s10-topic-116",
+      "lesson_ids": [
+        "116"
+      ],
+      "source": "Google DeepMind · AlphaEvolve impact",
+      "source_zh": "Google DeepMind · AlphaEvolve impact",
+      "url": "https://deepmind.google/blog/alphaevolve-impact/",
+      "published": "2026-05-07",
+      "publication_date_status": "dated provider publication",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_announcement",
+      "en": {
+        "category": "Algorithms in current AI systems",
+        "title": "Evaluated candidates and universal guarantees are different evidence",
+        "body": "The provider account describes algorithm candidates generated and evaluated across several applications.",
+        "implication": "A heuristic candidate for AI scheduling still needs the exact objective, feasibility conditions and an appropriate correctness argument.",
+        "limit": "Checked December 10; provider examples are not independently reproduced here and do not prove an arbitrary greedy rule."
+      },
+      "zh": {
+        "category": "当代AI系统中的算法",
+        "title": "候选通过评估，不等于普遍保证",
+        "body": "厂商资料介绍在若干应用中生成并评估算法候选。",
+        "implication": "为AI调度生成启发式候选，仍须明确目标、可行条件与相应正确性依据。",
+        "limit": "12月10日核对；未独立复现厂商案例，也不据此证明任意贪心规则。"
+      }
+    },
+    {
+      "id": "s10-topic-117",
+      "lesson_ids": [
+        "117"
+      ],
+      "source": "Claude Code · Worktrees",
+      "source_zh": "Claude Code · 工作树文档",
+      "url": "https://code.claude.com/docs/en/worktrees",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Git integration and AI worktrees",
+        "title": "Separate edits still require a coherent merge",
+        "body": "The current Claude Code worktree guide describes separate working directories sharing repository history.",
+        "implication": "Review the merged requirement,exact revision and boundary behavior,even when parallel file edits were isolated.",
+        "limit": "Observed December10,2026;first publication unknown. Provider workflow,not evidence that worktrees remove semantic conflicts or provide full sandboxing."
+      },
+      "zh": {
+        "category": "Git整合与AI工作树",
+        "title": "文件分开修改，合并含义仍需一致",
+        "body": "当前Claude Code工作树指南介绍分别检出文件、共享仓库历史的方式。",
+        "implication": "即使文件修改已隔开，仍要核对合并后的需求、准确版本和边界行为。",
+        "limit": "2026年12月10日为观察日，首次发布日期未知。提供方流程说明不能证明工作树消除了语义冲突或提供完整沙箱。"
+      }
+    },
+    {
+      "id": "s10-topic-118",
+      "lesson_ids": [
+        "118"
+      ],
+      "source": "Hypothesis · Quickstart",
+      "source_zh": "Hypothesis · 快速入门",
+      "url": "https://hypothesis.readthedocs.io/en/latest/quickstart.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "Property-based checks and AI-generated tests",
+        "title": "Input generation does not justify the property",
+        "body": "The observed Hypothesis quickstart describes generated inputs for stated test properties.",
+        "implication": "Keep independently derived boundary results and review the property itself when AI prepares both implementation and checks.",
+        "limit": "Observed December10,2026;documentation publication unknown. No Hypothesis benchmark,model run or claim that generated tests are independent verification."
+      },
+      "zh": {
+        "category": "性质检查与AI生成测试",
+        "title": "生成输入不能证明性质正确",
+        "body": "所核对Hypothesis快速入门介绍了根据测试性质生成输入。",
+        "implication": "AI同时准备实现与检查时，仍要独立推算边界结果，并审查性质本身。",
+        "limit": "2026年12月10日为观察日，文档首次发布日期未知。不宣称工具基准、模型运行或生成测试构成独立验证。"
+      }
+    },
+    {
+      "id": "s10-topic-119",
+      "lesson_ids": [
+        "119"
+      ],
+      "source": "SLSA v1.2 · Verifying artifacts",
+      "source_zh": "SLSA v1.2 · 产物验证",
+      "url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_technical_specification",
+      "en": {
+        "category": "Supply-chain evidence and AI delivery",
+        "title": "Verify origin and behavior with separate evidence",
+        "body": "The approved SLSA v1.2 page describes verification against expected builder and build parameters.",
+        "implication": "Track the tested artifact,configuration and schema expectations together;origin evidence complements application acceptance checks.",
+        "limit": "Observed December10,2026;first publication date not identified. Specification scope does not prove correctness,security or SLSA certification of this teaching model."
+      },
+      "zh": {
+        "category": "供应链证据与AI交付",
+        "title": "来源与行为要分别验证",
+        "body": "已批准SLSA v1.2页面说明依据预期构建者和构建参数验证产物来源。",
+        "implication": "一起记录测过的产物、配置与数据要求，让来源证据补充应用验收。",
+        "limit": "2026年12月10日核对，未确定首次发布日期。规范范围不能证明教学模型正确、安全或通过SLSA认证。"
+      }
+    },
+    {
+      "id": "s10-topic-120",
+      "lesson_ids": [
+        "120"
+      ],
+      "source": "Anthropic · Enterprise agent deployment playbook",
+      "source_zh": "Anthropic · 企业智能体部署方法",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "published": "2026-12-07",
+      "publication_date_status": "known",
+      "date_kind": "publication",
+      "observed_at": "2026-12-10",
+      "verified_at": "2026-12-10",
+      "review_due_at": "2027-01-10",
+      "evidence_type": "primary_provider_documentation",
+      "en": {
+        "category": "December2026 agent-delivery practice",
+        "title": "Production decisions need acceptance evidence and an owner",
+        "body": "The December7 enterprise playbook describes acceptance criteria,evaluation,sign-off and continuing ownership.",
+        "implication": "Review exact changes,observable tool results and task authority rather than treating an agent’s success message as sufficient evidence.",
+        "limit": "Provider deployment methodology published December7,2026 and checked December10. Not independent reliability evidence or a run of its product;November23ClaudeShip announcement is a separate provider source."
+      },
+      "zh": {
+        "category": "2026年12月的智能体交付实践",
+        "title": "交付决策需要验收证据与负责人",
+        "body": "12月7日企业部署方法介绍验收条件、评测、批准和持续负责。",
+        "implication": "核对准确改动、工具结果和任务授权，不能把智能体成功回复当成充分证据。",
+        "limit": "提供方方法发表于2026年12月7日，12月10日核对；不是独立可靠性证据，也未运行其产品。11月23日Claude Ship公告另作提供方资料。"
+      }
+    }
+  ]
+}

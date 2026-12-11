@@ -1,0 +1,294 @@
+{
+  "id": "147",
+  "unit_id": "T03-L5",
+  "slug": "vector-search-recall-latency",
+  "track": "T03",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T03-L5",
+    "T07-L4"
+  ],
+  "prerequisites": [
+    "34",
+    "62"
+  ],
+  "original_title_zh": "AI 检索为什么也需要算法",
+  "original_title_en": "Why AI retrieval also needs algorithms",
+  "season": 13,
+  "poster_revision": "0.13.0",
+  "current_context_ids": [
+    "s13-topic-147"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Vector search recall, latency and filtering",
+    "dek": "Define the reference set, then compare candidates and costs.",
+    "scenario": "An AI search returns fewer useful results after an access filter.",
+    "sections": [
+      {
+        "heading": "Define the retrieval task before measuring recall",
+        "paragraphs": [
+          "Vector search ranks stored numeric representations against a query using a selected distance or similarity. The metric, embedding model version, authorized corpus and tie policy help define what the answer means. A shorter distance does not establish that a document is factually correct, relevant to every interpretation of the question, or permitted for the requesting user.",
+          "Our original two-dimensional example uses query q=(0,0) and points A=(1,0), B=(0,2), C=(3,0), D=(0,4), E=(5,0), F=(0,6). Use squared Euclidean distance, so scores are respectively 1,4,9,16,25 and 36, with lower better. Squaring preserves Euclidean ranking here and avoids unnecessary square-root rounding; it is not interchangeable with every other metric."
+        ]
+      },
+      {
+        "heading": "Compare an exact oracle with a selected candidate budget",
+        "paragraphs": [
+          "Exact search evaluates all six points and returns top 2={A, B}. A deliberately restricted candidate search visits only A, C and D. Its three distance evaluations select {A, C}; A matches the exact answer while B was never considered. Recall@2 is |{A, C}∩{A, B}|/2=1/2, or 50%.",
+          "The visited subset illustrates a search budget, not a working HNSW or inverted-file index. Real approximate nearest-neighbor systems use structured candidate generation and parameters affecting memory, build cost, recall and latency. Faiss documents exact flat indexes and several approximate alternatives; the tiny budget example neither reproduces their behavior nor predicts which one wins on a real workload."
+        ]
+      },
+      {
+        "heading": "A filter changes the ground-truth answer",
+        "paragraphs": [
+          "Now permit only B, C, E and F. The correct exact top 2 over that allowed corpus is {B, C}, with squared distances 4 and 9. Applying the filter to the entire corpus before choosing results gives that answer. If the system instead takes unfiltered exact top 2={A, B} and then removes unauthorized A, it returns only B.",
+          "That global-top 2-then-filter path has recall 1/2 against the authorized reference and returns fewer than two results. It differs from filtering our earlier approximate {A, C}, which would leave C. Keep these paths separate when explaining a failure. A metadata filter is effective authorization only when its identity and grants come from a trusted enforcement path."
+        ]
+      },
+      {
+        "heading": "Fewer distance evaluations are not a latency benchmark",
+        "paragraphs": [
+          "Three compared with six distance calculations is a work-count reduction, not evidence of a twofold speedup. Index traversal, filter checks, memory access, network transfer, reranking and queueing also consume resources. A useful benchmark fixes the data and query distribution, records build/update costs, and reports tail latency alongside retrieval quality and memory use.",
+          "Ground truth must use the same metric, embedding version, filter and k as the candidate result. Changes in permissions or data may require recomputation. Recall@k evaluates candidate inclusion, not answer citation support or generated-text correctness. An assistant can retrieve both nearest records and still produce an incorrect conclusion; measure those later stages separately."
+        ]
+      },
+      {
+        "heading": "Current AI search exposes filter-placement tradeoffs",
+        "paragraphs": [
+          "The observed Microsoft vector-query guide distinguishes preFilter, postFilter and preview strictPostFilter behavior. It describes how filter selectivity and placement can affect recall, latency and throughput in its HNSW-based service. The page’s April 27, 2026 update date is different from our December 11 observation date; preview status must remain attached to the relevant mode.",
+          "This supports a general question for AI knowledge systems: over which permitted candidate set was the nearest-neighbor reference defined, and where might a relevant item have been excluded? The offline reproduction uses fixed vectors and explicit subsets only. It does not build an ANN index, call a hosted search service, compute embeddings or claim measured production latency or universal recall guarantees."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Vector search recall, latency and filtering",
+      "nodes": [
+        {
+          "label": "Exact reference",
+          "detail": "Squared distances 1,4,9,16,25,36; top 2 A, B"
+        },
+        {
+          "label": "Candidate budget",
+          "detail": "Visit A, C, D; return A, C; Recall@2=50%"
+        },
+        {
+          "label": "Allowed corpus",
+          "detail": "B, C, E, F; correct authorized top 2 B, C"
+        },
+        {
+          "label": "Filter placement",
+          "detail": "Global exact A, B then filter→B only; counts are not latency"
+        }
+      ],
+      "caption": "Fixed Euclidean-squared vectors and explicit candidate subsets; no ANN index, embedding call or timing benchmark.",
+      "alt": "Query (0,0) ranks A(1,0), B(0,2), C(3,0), D(0,4), E(5,0) and F(0,6) by squared distances 1,4,9,16,25,36. Exact top 2 are A,B; visiting only A,C,D returns A,C with 50% recall. Allowed B,C,E,F gives reference B,C; filtering global exact A,B afterward leaves B only."
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the oracle",
+        "text": "Use squared Euclidean distance and all six vectors; top 2={A, B}."
+      },
+      {
+        "title": "Limit candidates",
+        "text": "Evaluate only A, C, D; return {A, C}; one of two reference items found."
+      },
+      {
+        "title": "Change the corpus",
+        "text": "Allow only B, C, E, F; the correct reference becomes {B, C}."
+      },
+      {
+        "title": "Compare ordering",
+        "text": "Unfiltered exact {A, B} then filter returns {B}; three distance counts do not prove lower wall-clock latency."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "ANN recall measures generated-answer correctness.",
+        "correction": "It measures inclusion against a selected retrieval reference."
+      },
+      {
+        "claim": "Postfiltering the global top k always returns k allowed results.",
+        "correction": "Excluded items can leave a short list and hide valid alternatives."
+      }
+    ],
+    "industry": {
+      "title": "Search engineering",
+      "body": "Build cost, memory, update behavior and tail latency matter alongside recall."
+    },
+    "ai": {
+      "title": "Current filter modes",
+      "body": "Microsoft distinguishes prefilter, postfilter and preview strict postfilter, with scoped tradeoffs."
+    },
+    "takeaways": [
+      "Match the metric, data version, filter and k in the reference.",
+      "Separate candidate recall from final-answer quality.",
+      "Measure actual latency rather than infer it from one work count."
+    ],
+    "glossary": [
+      {
+        "term": "ANN",
+        "definition": "Approximate nearest-neighbor search using a selected candidate-generation method."
+      },
+      {
+        "term": "Recall@k",
+        "definition": "Fraction of the exact reference top k recovered in the result."
+      },
+      {
+        "term": "Filter selectivity",
+        "definition": "How much of the candidate population remains after filtering."
+      }
+    ]
+  },
+  "zh": {
+    "title": "向量检索的召回率、延迟与过滤",
+    "dek": "先定义参照集合，再比较候选与成本。",
+    "scenario": "AI检索加上访问过滤后，为什么返回的有效资料反而不足？",
+    "sections": [
+      {
+        "heading": "先定义检索任务，再测召回率",
+        "paragraphs": [
+          "向量检索把查询与已存储的数值表示进行比较，按指定距离或相似度排序。度量方式、嵌入模型版本、用户有权访问的数据范围和并列处理规则，共同决定正确答案的含义。距离更近，并不能证明文档事实正确、符合问题的所有解释，或请求者已经获得访问权限。",
+          "本课原创二维例子取q=(0,0)，点为A=(1,0)、B=(0,2)、C=(3,0)、D=(0,4)、E=(5,0)、F=(0,6)。使用欧氏距离平方，依次得到1、4、9、16、25、36，越小越近。本例平方与欧氏距离排序一致，并避免开方舍入；这不表示它能随意替换所有其他相似度。"
+        ]
+      },
+      {
+        "heading": "把精确结果与有限候选比较",
+        "paragraphs": [
+          "精确查找计算全部六个点，前两名为{A,B}。另一个故意限制的候选查找只访问A、C、D，算三次距离后得到{A,C}。其中A命中精确答案，B从未进入候选，因此Recall@2=|{A,C}∩{A,B}|/2=1/2，即50%。先说清参照答案，才能解释“召回”到底漏了什么。",
+          "这个访问子集用于展示搜索预算，并没有实现HNSW图或倒排文件索引。真实近似最近邻系统会用结构化方式产生候选，不同参数影响内存、构建成本、召回和延迟。Faiss文档介绍精确平面索引与多种近似方法，但本小例子既没有复现它们，也不能预测某种方法在真实数据上必定更好。"
+        ]
+      },
+      {
+        "heading": "过滤条件会改变正确答案集合",
+        "paragraphs": [
+          "现在只允许B、C、E、F。正确参照应在用户有权访问的数据中重新计算，前两名是{B,C}，平方距离为4和9。先过滤完整数据，再选结果可得到这组答案；若先取未过滤的精确前两名{A,B}，之后删除无权的A，便只剩B，虽然允许访问的C本来可以补足结果。",
+          "这条“全局先取两名再过滤”路径，相对允许范围内精确参照的召回为1/2，而且返回不足两条。它不同于把前面近似结果{A,C}再过滤，后者只剩C；讲解失败时不能混为一谈。元数据过滤只有依赖可信身份和授权、并真正处于执行边界时，才能承担访问控制。"
+        ]
+      },
+      {
+        "heading": "距离计算少，不等于测得延迟更低",
+        "paragraphs": [
+          "三次相对六次距离计算，只说明本模型某类工作量减少，不能证明速度提高一倍。索引遍历、权限过滤、内存访问、网络、重排与排队都会消耗资源。合理基准应固定数据和查询分布，记录索引构建及更新成本，并同时报告尾部延迟、检索质量和内存，而不是只挑一个平均数字。",
+          "参照结果与候选结果必须使用相同度量、嵌入版本、过滤条件和k。权限或数据变化后，参照可能也要重算。Recall@k评估的是候选是否入选，不是引用是否真正支持回答，更不是生成文字是否正确。助手即使取回最接近的两条资料，仍可能得出错误结论，后续阶段要分别测量。"
+        ]
+      },
+      {
+        "heading": "当前AI搜索把过滤位置的取舍显式化",
+        "paragraphs": [
+          "核对的Microsoft向量查询指南区分preFilter、postFilter，以及预览中的strictPostFilter，并说明其HNSW服务中，过滤选择性与位置怎样影响召回、延迟和吞吐。页面更新日为2026年4月27日，与本次12月11日核对日不同；预览标记也应随相应模式一起保留，不能把它说成所有服务通用规则。",
+          "这提示AI知识系统中的一个具体问题：最近邻参照是在什么允许访问的候选范围内定义的，相关资料又可能在哪一步被排除？本地复算只使用固定向量和明确子集，没有构建近似索引、调用托管服务或计算嵌入，也不声称真实生产延迟或普遍召回保证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "向量检索的召回率、延迟与过滤",
+      "nodes": [
+        {
+          "label": "精确参照",
+          "detail": "距离平方1、4、9、16、25、36，前两名A、B"
+        },
+        {
+          "label": "候选预算",
+          "detail": "只访问A、C、D，返回A、C，召回50%"
+        },
+        {
+          "label": "允许访问的范围",
+          "detail": "B、C、E、F内，正确前两名为B、C"
+        },
+        {
+          "label": "过滤位置",
+          "detail": "先全局A、B再过滤只剩B，计算次数不是延迟"
+        }
+      ],
+      "caption": "固定欧氏距离平方向量与明确候选子集，不构建近似索引、不调用嵌入，也不测耗时。",
+      "alt": "查询(0,0)，A至F分别为(1,0)、(0,2)、(3,0)、(0,4)、(5,0)、(0,6)，距离平方1、4、9、16、25、36。精确前两名A、B，候选A、C、D返回A、C，召回50%。仅允许检索B、C、E、F时，精确前两名是B、C；全局A、B后过滤只剩B。"
+    },
+    "walkthrough": [
+      {
+        "title": "固定参照",
+        "text": "使用欧氏距离平方和全部六点，前两名为{A,B}。"
+      },
+      {
+        "title": "限制候选",
+        "text": "只计算A、C、D，返回{A,C}，命中两项参照中的一项。"
+      },
+      {
+        "title": "改变范围",
+        "text": "只允许B、C、E、F后，正确参照改为{B,C}。"
+      },
+      {
+        "title": "比较顺序",
+        "text": "先全局精确{A,B}再过滤只剩{B}；三次距离计算不证明真实耗时更低。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "近似检索召回率表示回答正确率。",
+        "correction": "它只比较选定检索参照中的记录是否入选。"
+      },
+      {
+        "claim": "全局前k项再过滤，仍一定有k项。",
+        "correction": "移除记录后可能不足k项，并丢掉本可使用的候选。"
+      }
+    ],
+    "industry": {
+      "title": "搜索工程",
+      "body": "除召回外，还要看构建、内存、更新与尾部延迟。"
+    },
+    "ai": {
+      "title": "当前过滤模式",
+      "body": "Microsoft分别说明前置、后置及预览中的严格后置过滤取舍。"
+    },
+    "takeaways": [
+      "统一度量、版本、过滤和k。",
+      "区分候选召回与最终回答质量。",
+      "真实测量延迟，不从单项计数直接推断。"
+    ],
+    "glossary": [
+      {
+        "term": "近似最近邻",
+        "definition": "用指定候选生成方法近似寻找最近记录。"
+      },
+      {
+        "term": "Recall@k",
+        "definition": "结果找回精确前k项参照的比例。"
+      },
+      {
+        "term": "过滤选择性",
+        "definition": "过滤后候选总体还保留多少。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "faiss-docs",
+      "title": "Faiss documentation",
+      "url": "https://faiss.ai/",
+      "supports": "Exact and approximate similarity-search scope; offline model is not Faiss execution.",
+      "supports_zh": "精确近似相似度搜索范围，离线模型不运行Faiss。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "faiss-indexes",
+      "title": "Faiss index reference",
+      "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+      "supports": "FlatL2 exhaustive search versus approximate index families and parameters.",
+      "supports_zh": "FlatL2穷举搜索与近似索引及参数区别。",
+      "checked": "2026-12-11"
+    },
+    {
+      "id": "ms-vector-filter",
+      "title": "Microsoft vector-query filtering",
+      "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-filters",
+      "supports": "April 27,2026 document update distinguishes preFilter, postFilter and preview strictPostFilter; observed December 11.",
+      "supports_zh": "2026年4月27日更新区分前置、后置与预览严格后置过滤；12月11日核对。",
+      "checked": "2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

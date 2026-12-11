@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished1024x1536 portrait illustrated teaching poster. Cream paper, navy typography, teal/orange accents, crisp clear arrows, elegant editorial teaching design. Four legible mechanism panels with complete margins. Render only requested content, no invented diagrams/code/examples/numeric claims. Keep all numbers, arrow directions, identities and assumptions exact. No exercises or logos. For English edition use ENGLISH ONLY, no Chinese. For Chinese edition use Chinese explanation with required English technical identifiers, no translated English duplicates. 标题：向量检索的召回率、延迟与过滤
+副标题：先确定过滤条件下的正确结果，再评价检索。
+第1区“精确距离平方参照”：q=(0,0)。表 编号|坐标|距离平方，A|(1,0)|1，B|(0,2)|4，C|(3,0)|9，D|(0,4)|16，E|(5,0)|25，F|(0,6)|36。'精确前两名：A、B。'使用表格或坐标卡，不画散点图或坐标轴。
+第2区“限制候选预算”：访问A、C、D→返回A、C；精确参照A、B→交集A。'Recall@2=1/2=50%。'成本卡'精确：计算6次距离''候选：计算3次距离'。'次数减少，不能证明延迟降低一半。'
+第3区“过滤改变参照”：允许B、C、E、F→过滤条件下的精确前两名B、C。另一路径'先全局精确A、B→移除A→只剩B'。'相对允许结果B、C，召回50%，且不足2条。'不要混同上一部分的近似A、C路径。
+第4区“AI检索取舍”：四个资源图标'召回 / 尾部延迟 / 内存 / 更新成本'。'当前Microsoft指南：前置、后置，以及预览中的严格后置过滤。''参照需统一度量、嵌入版本、过滤和k。''检索召回率不是生成回答正确率。'
+页脚：'固定向量与明确访问子集，不实现HNSW或IVF，不调用嵌入，也不测生产耗时。'  这一张是中文版本，不要加入英文译文；保留指定技术标识和公式，措辞自然顺畅。

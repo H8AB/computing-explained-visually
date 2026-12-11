@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE polished original educational infographic poster, exact1024x1536portrait, fully opaque. Audience curious general readers, substantial accurate mechanisms. Style consistent with Computing, Explained Visually: warm cream paper, deepnavy typography, restrained orange/teal accents, precise arrows, meaningful illustrated objects and generous margins. Integrated text+diagram teaching, not a wall of text, no decorative stock art. All text exclusively natural simplified Chinese except code/technical identifiers. Main title VERBATIM: “软件测试：边界、性质与预期结果”. It may wrap cleanly across2–3 lines; no clipped letters, no title paraphrase.
+丰富的购物测试图解，包含收据、门槛数轴和反例放大。规则卡：“商品小计用整数分”；“低于6000：运费500”；“达到6000：运费0”。三张边界收据写“5999→6499”“6000→6000”“6001→6001”，数轴突出6000。并排条件门：正确“subtotal >=6000”在6000得到6000，错误“subtotal >6000”在6000得到6500。另画独立的需求手算依据，标签“预期结果来自需求”，不要表示AI与自己一致就可靠。反例：小计5999→6000，总付款6499→6000，标注“付款总额并非一直递增”。把AI写代码与生成测试画进主流程，两者可能共享同一误解，再由独立规则核对拦截。页脚“覆盖率说明执行过，不证明正确。性质本身也要有依据。金额为教学假设，单位：整数分。”
+All numbers, operators, units, node labels and arrows must be exact. Keep every footer visible, ample bottom margin. No exercises, quizzes, logos, website UI, watermark, placeholder or detached news card. Explain current AI context within the mechanism.
+
+范围说明仅用中文：“图示为正小计订单；空订单0返回0”。拒绝布尔值、负数和非整数。不要添加英文解释句。
+
+Do not add a500-cent drop assertion:6499→6000decreases by499. All piecewise rules and code snippets apply topositive subtotals;empty0isexplicitseparatecase.
