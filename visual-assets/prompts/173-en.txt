@@ -1,0 +1,10 @@
+Use case: scientific-educational. Create one original integrated educational poster exactly1024×1536 portrait. Cream paper/navy/teal/orange editorial illustration, friendly accurate diagrams and people,48px safe margins, readable text, no watermark. Exact title "Process states, I/O waits and multitasking". Subtitle "Waiting for data is different from waiting for a CPU."
+Top scene: a knowledge-assistant retrieval job A waits for data while report job B uses ONE CPU. Clear model input card "One ideal CPU · no switch cost · nonpreemptive FCFS bursts · A wins initial tie". "A: CPU1 → I/O2 → CPU2; B: CPU2. Both ready at0. Units are illustrative."
+Four numbered mechanism sections:
+1 "Ready is not running". State graph: Ready→Running labeled"selected"; Running→Blocked labeled"request I/O"; Blocked→Ready labeled"I/O completes"; Running→Finished labeled"done". No direct Blocked→Running arrow.
+2 "Run A, then let I/O proceed". "A uses CPU0–1; A blocked1–3". "B ready-waits0–1". Explain separate wait reasons through queue versus I/O-device illustrations.
+3 "Fill the CPU timeline". Draw EXACTLY FIVE equal-width cells with boundaries0,1,2,3,4,5 above them. CPU row labels across cells: A | B | B | A | A. Beneath, A I/O row has cells idle | I/O | I/O | idle | idle, visually separate from CPU. Bracket B cells1–3 "B finishes at3"; bracket lastA cells3–5 "A finishes at5". "One CPU burst at a time; I/O overlaps B."
+4 "Count each kind of time". Small clear table A ready-wait0, blocked2, completion5; B ready-wait1, blocked0, completion3. "CPU busy:5/5 units". Side comparison "No I/O overlap: batch ends7. With overlap:5. CPU work remains5."
+Integrate the AI retrieval worker beside I/O lane and an operations engineer tracing the wait reason, caption "For AI pipelines, inspect CPU contention, network/storage waits and memory pressure separately."
+Footer "Deterministic teaching model, not a kernel trace or measured service speedup. Independent I/O and zero overhead are assumptions."
+Do not draw two CPUs or simultaneous CPU execution. Make all timeline cells and identity arrows exact.

@@ -1,0 +1,354 @@
+{
+  "169": {
+    "fixed_input": {
+      "arrival_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "service_ms": [
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    "process": {
+      "one_worker": {
+        "lanes": [
+          [
+            "A",
+            0,
+            50
+          ],
+          [
+            "B",
+            50,
+            100
+          ],
+          [
+            "C",
+            100,
+            150
+          ],
+          [
+            "D",
+            150,
+            200
+          ]
+        ],
+        "completion_ms": [
+          50,
+          100,
+          150,
+          200
+        ]
+      },
+      "two_workers": {
+        "lanes": {
+          "worker1": [
+            [
+              "A",
+              0,
+              50
+            ],
+            [
+              "C",
+              50,
+              100
+            ]
+          ],
+          "worker2": [
+            [
+              "B",
+              0,
+              50
+            ],
+            [
+              "D",
+              50,
+              100
+            ]
+          ]
+        },
+        "completion_ms": [
+          50,
+          50,
+          100,
+          100
+        ]
+      }
+    },
+    "result": {
+      "one_mean_ms": 125,
+      "two_mean_ms": 75,
+      "one_batch_requests_per_second": 20,
+      "two_batch_requests_per_second": 40
+    },
+    "assumptions": [
+      "independent identical jobs",
+      "zero overhead",
+      "no other bottleneck",
+      "finite-batch window ends on last completion"
+    ],
+    "counterexamples": [
+      "shared serial stage prevents ideal gain",
+      "service time stays50ms even when batch throughput doubles"
+    ],
+    "source_boundary": "Triton batching documentation is a separate related mechanism; no AI model, device benchmark or steady-state capacity measured."
+  },
+  "170": {
+    "fixed_input": "all bit triples(s,a,b)",
+    "function": "y=(not s and a) or(s and b)",
+    "process": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "result": "s0 selects a;s1 selects b",
+    "register_events": [
+      {
+        "event": "stable input",
+        "y": 1,
+        "Q": 0
+      },
+      {
+        "event": "clock edge",
+        "y": 1,
+        "Q": 1
+      },
+      {
+        "event": "input change",
+        "y": 0,
+        "Q": 1
+      },
+      {
+        "event": "next edge",
+        "y": 0,
+        "Q": 0
+      }
+    ],
+    "assumptions": [
+      "ideal stable Boolean inputs",
+      "edge-triggered storage",
+      "timing constraints assumed satisfied"
+    ],
+    "counterexamples": [
+      "mux input changes do not automatically change stored Q",
+      "instruction-level selection is not unique physical layout"
+    ],
+    "source_boundary": "No transistor/device timing simulation, setup/hold test, hardware run or AI experiment."
+  },
+  "171": {
+    "fixed_input": {
+      "addresses": [
+        0,
+        64,
+        0,
+        64
+      ],
+      "line_bytes": 16,
+      "total_lines": 4,
+      "cold_start": true,
+      "read_only": true
+    },
+    "process": {
+      "blocks": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "offsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "direct": {
+        "sets": 4,
+        "ways": 1,
+        "indices": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "hit": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "two_way_lru": {
+        "sets": 2,
+        "ways": 2,
+        "indices": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tags": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "hit": [
+          false,
+          false,
+          true,
+          true
+        ]
+      }
+    },
+    "result": {
+      "direct_misses": 4,
+      "two_way_misses": 2,
+      "data_capacity_bytes_each": 64
+    },
+    "assumptions": [
+      "metadata additional to64bytes",
+      "no writes/coherence",
+      "same access trace for both mappings"
+    ],
+    "separate_lru_run": {
+      "cold_start": true,
+      "byte_addresses": [
+        0,
+        64,
+        0,
+        128
+      ],
+      "blocks": [
+        0,
+        4,
+        0,
+        8
+      ],
+      "set0_recency_lru_to_mru_after_each_read": [
+        [
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "fourth_read_evicted_block": 4,
+      "final_set0_blocks": [
+        0,
+        8
+      ],
+      "maintainer_check": "test_lru_updates_recency_before_eviction"
+    },
+    "counterexamples": [
+      "unused sets do not prevent a direct-mapped conflict",
+      "tag changes when set count changes",
+      "LRU victim not selected in this fixed two-way trace"
+    ],
+    "source_boundary": "NVIDIA L2 policy is device-specific related documentation, not this cache implementation; no CPU/GPU timing."
+  },
+  "172": {
+    "fixed_input": {
+      "wafers": 20,
+      "gross_dies_per_wafer": 200,
+      "die_yield": 0.8,
+      "good_dies_per_package": 4,
+      "assembly_yield": 0.9,
+      "wafer_cost_usd": 10000,
+      "assembly_cost_per_attempt_usd": 50
+    },
+    "process": [
+      "20*200=4000gross dies",
+      "4000*.8=3200good dies",
+      "3200/4=800attempts",
+      "800*.9=720expected good packages",
+      "20*10000+800*50=240000USD"
+    ],
+    "result": {
+      "good_dies": 3200,
+      "assembly_attempts": 800,
+      "expected_good_packages": 720,
+      "total_cost_usd": 240000,
+      "cost_per_expected_good_package_usd": "1000/3",
+      "cost_rounded_usd": 333.33,
+      "separate_capacity_attempts": 500,
+      "separate_expected_good_packages": 450
+    },
+    "assumptions": [
+      "all quantities/costs fictional",
+      "assigned aggregate ratios",
+      "no complementary-component shortage in uncapped model",
+      "omits rework/binning/correlation/inventory"
+    ],
+    "counterexamples": [
+      "500attempt cap prevents using all good dies immediately",
+      "capped unit cost needs added inventory allocation assumptions",
+      "ratio to expected output is not necessarily expectation of random realized unit-cost ratio"
+    ],
+    "source_boundary": "Vendor process descriptions and dated earnings commentary do not supply actual product yields, prices, capacity forecasts or investment advice."
+  }
+}

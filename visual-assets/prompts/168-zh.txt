@@ -1,0 +1,11 @@
+Use case: scientific-educational. Create one finished original integrated teaching poster, portrait exactly 1024×1536 pixels. This is core educational content, not a decorative cover. Warm cream paper, dark navy highly legible typography, teal and orange accents; hand-drawn editorial illustration with tidy arrows, generous 50px safety margins, coherent reading order. No logos, no watermark, no separate contemporary-connection card, no code screenshot or wall of prose. All essential knowledge must appear in the art. Main title VERBATIM, may wrap without changing words: “向量嵌入、距离度量与相似性”. Language: Simplified Chinese. Carefully typeset all requested mathematics, labels, arrows and identities. Use compact labels and diagrams, with at least half the poster devoted to meaningful illustrations.
+副标题“同一组向量，三种不同排序。”
+主图是清楚的二维向量方向示意图，原点左下。主图不要数值刻度，必须标注“方向示意，长度不按比例”；近原点放大图则准确标出0、1、2坐标。q=(1,0)、A=(2,0)、B=(10,10)、C=(1,1)。用局部放大图准确区分q、A、C；B与C必须位于同一条45度射线上。坐标仅为虚构数值，不命名语义。原点连向量箭头，青绿角弧与橙色长度标记说明角度和大小，不可画错点位置。
+三行醒目比较，列为A、B、C，数值与顺序准确：
+“点积：越大越靠前”分数“2 | 10 | 1”，排序“B→A→C”；
+“余弦：越大越靠前”分数“1 | 1/√2 | 1/√2”，排序“A→B→C”；
+“平方L2：越小越靠前”分数“1 | 181 | 1”，排序“A→C→B”。注明“平局按ID升序”。
+公式区“点积=Σ qᵢxᵢ”“余弦=点积/(||q|| ||x||)”“平方L2=Σ(qᵢ−xᵢ)²”。归一化弧线把向量放到单位圆上：A与q同向，B和C重合。文字“非零向量：归一化后点积=余弦”“单位向量：平方L2=2−2点积”；警示“零范数：拒绝或明确约定”。
+下部把知识助手检索文档融入主流程，文档经过分数行，再核对证据。文字“度量要匹配嵌入模型；相似分不证明真实”。页脚“虚构坐标 · 不调用模型，不作相关性基准 · 核对2026-12-11”。
+Do not invent extra numerical claims. Preserve every stated condition and result. Main title must match verbatim. Crisp educational final, not draft.
+Mandatory exact integrated case label: “AI知识助手” prominently above the lower retrieval process.

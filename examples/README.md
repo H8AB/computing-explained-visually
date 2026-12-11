@@ -84,3 +84,16 @@ The optional versioned-delivery example needs Git 2.28+. The database-policy-mod
 - Season 12: [security-evidence](security-evidence/README.md) — Actual SHA-256 and SQLite recovery replay, with explicit TLS and tool-policy models; no encryption implementation, physical recovery or AI execution. / 实际SHA-256与SQLite恢复重放，配合明确的TLS条件和工具授权模型；不实现加密、不进行物理恢复或AI运行。
 - Season 13: [graphics-interaction](graphics-interaction/README.md) — Exact projection and sample coordinates, version-bound photo undo and a synthetic voice-interruption controller; no renderer, audio capture or AI service. / 精确复算投影与采样点、绑定版本的照片撤销和语音打断控制模型；不运行渲染器、音频采集或AI服务。
 - Season 13: [evidence-decisions](evidence-decisions/README.md) — Scoped metadata migration and exact cost, paired-count and energy calculations, with symbolic required security profiles; supplied teaching inputs only. / 保留权限范围的数据迁移，精确复算成本、成对计数和能源单位，并检查必须满足的符号化安全配置；全部使用明确的教学输入。
+
+## Seasons 14–15 / 第十四至十五期
+
+Six standard-library teaching examples with fixed inputs and complete output. The time-zone example requires installed IANA time-zone data, as documented in its README. Numerical models are separated from actual Python subprocess and SQLite transaction demonstrations; no AI API or hardware benchmark is run.
+
+六组标准库示例提供固定输入和完整输出。时区示例需要环境中已安装IANA时区数据，详见其说明；数值模型与实际Python子进程、SQLite事务演示分开标明，不运行AI接口或硬件基准测试。
+
+- Season 14: [specifications-and-languages](specifications-and-languages/README.md) — Actual text counting, integer-contract and DFA traces; a finite symbolic diagonal argument is not a universal analyzer. / 实际文本计数、整数契约与自动机轨迹；有限对角论证不冒充通用程序分析器。
+- Season 14: [states-programs-time](states-programs-time/README.md) — Ideal amplitude math, fixed trusted Python execution, short-circuit order checks and system IANA time zones. / 理想振幅计算、固定可信Python运行、短路求值检查与系统IANA时区规则。
+- Season 14: [dependencies-and-search](dependencies-and-search/README.md) — Fictional local dependency artifacts, assigned operation counts, exact graph searches and toy vector metrics. / 虚构本地依赖、指定操作计数、固定图搜索与二维向量指标。
+- Season 15: [hardware-resources-and-yield](hardware-resources-and-yield/README.md) — Ideal request queues, digital logic and equal-capacity cache traces with fictional yield/cost ratios. / 理想请求队列、数字逻辑与同容量缓存轨迹，良率和成本全部虚构。
+- Season 15: [processes-and-resource-boundaries](processes-and-resource-boundaries/README.md) — Fixed scheduling/resource models plus actual fixed trusted subprocess I/O and separate environment snapshots. / 固定调度与资源模型，配合真实固定可信子进程输入输出及环境副本。
+- Season 15: [checkpoints-and-network-state](checkpoints-and-network-state/README.md) — Exact momentum state, packet arithmetic, real sequential SQLite dedup transactions and region-policy snapshots. / 精确动量状态、报文字节计算、实际顺序SQLite幂等事务与区域策略快照。

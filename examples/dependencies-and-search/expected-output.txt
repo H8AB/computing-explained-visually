@@ -1,0 +1,13 @@
+165 teaching_B1 : One-version environment conflict for teaching_C
+165 teaching_B2 closure: {'app': '1', 'teaching_A': '1', 'teaching_B': '2', 'teaching_C': '1'}
+165 teaching_B3 : One-version environment conflict for teaching_C
+165 locked fictional artifact records: [{'name': 'app', 'version': '1', 'sha256': 'c4c6de3f73764a2ac1b0e5f9c8eb337cc93678e1b13e36810107e57f6687e717'}, {'name': 'teaching_A', 'version': '1', 'sha256': '05e52977521fc49413f776830893fa8e9d431ce42b9502a22f6a697c9b4bb3c8'}, {'name': 'teaching_B', 'version': '2', 'sha256': 'cd20d2a49446a4c0116b8fac7069d8082148b8869872f346c09a00cf9630ba31'}, {'name': 'teaching_C', 'version': '1', 'sha256': '762c86b95667730a2c2d1b7df72d0d28e5e3c40e7c42d510f0e9074032c4fd0d'}]
+166 n 8 assigned f=2n+40: 56 g=nlog2n: 24
+166 n 32 assigned f=2n+40: 104 g=nlog2n: 160
+166 uniform successful linear search: counts [1, 2, 3, 4, 5, 6, 7, 8] total 36 mean 4.5 worst/absent 8
+167 A* consistent {'path': ('S', 'A', 'G'), 'cost': 4, 'expanded': ['S', 'A', 'G']}
+167 Dijkstra {'path': ('S', 'A', 'G'), 'cost': 4, 'expanded': ['S', 'B', 'A', 'G']}
+167 A* bad h {'path': ('S', 'B', 'G'), 'cost': 6, 'expanded': ['S', 'B', 'G']}
+168 scores: {'A': {'dot': 2, 'cosine': 1.0, 'squared_l2': 1}, 'B': {'dot': 10, 'cosine': 0.707107, 'squared_l2': 181}, 'C': {'dot': 1, 'cosine': 0.707107, 'squared_l2': 1}}
+168 rankings with ID ties: {'dot': ['B', 'A', 'C'], 'cosine': ['A', 'B', 'C'], 'squared_l2': ['A', 'C', 'B']}
+Scope: local fictional artifact bytes, assigned counts, one fixed directed graph and supplied vectors; no package installation, model embedding call, map service or performance benchmark

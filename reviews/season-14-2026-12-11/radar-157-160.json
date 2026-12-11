@@ -1,0 +1,130 @@
+{
+  "season": 14,
+  "verified_at": "2026-12-11",
+  "notes": [
+    {
+      "id": "s14-topic-157",
+      "lesson_ids": [
+        "157"
+      ],
+      "source": "OpenAI · tiktoken official repository",
+      "url": "https://github.com/openai/tiktoken",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Token units in AI pipelines",
+        "title": "Token units in AI pipelines",
+        "body": "The current official repository describes a BPE tokenizer used with models.",
+        "implication": "Name the representation and segmentation rule before reporting input size or token budgets.",
+        "limit": "Observed implementation documentation; publication/update dates unknown. No tokenizer execution or model-token count was inferred."
+      },
+      "zh": {
+        "category": "AI流程中的词元单位",
+        "title": "AI流程中的词元单位",
+        "body": "当前官方仓库说明用于模型的BPE分词器。",
+        "implication": "报告输入规模或词元预算前，应说明表示与切分规则。",
+        "limit": "观察到的实现文档；发布与更新日未知。未运行分词器，也未推断模型词元数。"
+      }
+    },
+    {
+      "id": "s14-topic-158",
+      "lesson_ids": [
+        "158"
+      ],
+      "source": "OpenAI · Structured model outputs guide",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Structure and semantic program contracts",
+        "title": "Structure and semantic program contracts",
+        "body": "The current guide distinguishes schema adherence from business rules, incomplete responses, refusals and API errors.",
+        "implication": "Generated integer fields still need arithmetic relationships, error behavior and termination checked separately.",
+        "limit": "Vendor technical documentation, not an independent reliability benchmark or proof of generated code. Publication/update dates unknown."
+      },
+      "zh": {
+        "category": "结构与语义契约",
+        "title": "结构与语义契约",
+        "body": "当前指南区分结构遵循与业务规则，并讨论不完整响应、拒绝和API错误。",
+        "implication": "生成整数字段后，仍要分别核对数量关系、错误行为和终止性。",
+        "limit": "厂商技术文档，不是独立可靠性基准或生成代码证明；发布与更新日未知。"
+      }
+    },
+    {
+      "id": "s14-topic-159",
+      "lesson_ids": [
+        "159"
+      ],
+      "source": "Google · RE2 official repository",
+      "url": "https://github.com/google/re2",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Regex engines and constrained matching",
+        "title": "Regex engines and constrained matching",
+        "body": "The observed RE2 documentation specifies resource-oriented design and unsupported features including backreferences.",
+        "implication": "Review the actual pattern language and full-match versus search mode for AI-proposed log filters.",
+        "limit": "Engine-specific documentation, not a guarantee for all regex libraries or a production/AI benchmark; dates unknown."
+      },
+      "zh": {
+        "category": "正则引擎与受限匹配",
+        "title": "正则引擎与受限匹配",
+        "body": "观察到的RE2文档说明资源约束设计及反向引用等不支持的功能。",
+        "implication": "对AI建议的日志过滤模式，应核对实际语言以及完整匹配和搜索方式。",
+        "limit": "引擎专属文档，不代表所有正则库，也不是生产或AI基准；发布与更新日未知。"
+      }
+    },
+    {
+      "id": "s14-topic-160",
+      "lesson_ids": [
+        "160"
+      ],
+      "source": "GitHub · CodeQL data-flow documentation",
+      "url": "https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Scoped analysis of generated code",
+        "title": "Scoped analysis of generated code",
+        "body": "The current guide discusses runtime targets, unavailable code and scaling difficulties, distinguishing local and global data flow.",
+        "implication": "Record modeled properties and limitations; useful static analysis does not promise a universal total halting decider.",
+        "limit": "Technical documentation, publication/update dates unknown; no CodeQL execution or AI analyzer benchmark performed."
+      },
+      "zh": {
+        "category": "生成代码的有范围分析",
+        "title": "生成代码的有范围分析",
+        "body": "当前指南讨论运行时目标、不可见代码与规模困难，并区分局部和全局数据流。",
+        "implication": "记录模型、性质与边界；实用静态分析不承诺通用总停机判定器。",
+        "limit": "技术文档，发布与更新日未知；没有运行CodeQL或AI分析器基准。"
+      }
+    }
+  ]
+}

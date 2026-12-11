@@ -1,0 +1,375 @@
+{
+  "season": 14,
+  "verified_at": "2026-12-11",
+  "review_due_at": "2027-01-11",
+  "notes": [
+    {
+      "id": "s14-topic-157",
+      "lesson_ids": [
+        "157"
+      ],
+      "source": "OpenAI · tiktoken official repository",
+      "url": "https://github.com/openai/tiktoken",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Token units in AI pipelines",
+        "title": "Token units in AI pipelines",
+        "body": "The current official repository describes a BPE tokenizer used with models.",
+        "implication": "Name the representation and segmentation rule before reporting input size or token budgets.",
+        "limit": "Observed implementation documentation; publication/update dates unknown. No tokenizer execution or model-token count was inferred."
+      },
+      "zh": {
+        "category": "AI流程中的词元单位",
+        "title": "AI流程中的词元单位",
+        "body": "当前官方仓库说明用于模型的BPE分词器。",
+        "implication": "报告输入规模或词元预算前，应说明表示与切分规则。",
+        "limit": "观察到的实现文档；发布与更新日未知。未运行分词器，也未推断模型词元数。"
+      }
+    },
+    {
+      "id": "s14-topic-158",
+      "lesson_ids": [
+        "158"
+      ],
+      "source": "OpenAI · Structured model outputs guide",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Structure and semantic program contracts",
+        "title": "Structure and semantic program contracts",
+        "body": "The current guide distinguishes schema adherence from business rules, incomplete responses, refusals and API errors.",
+        "implication": "Generated integer fields still need arithmetic relationships, error behavior and termination checked separately.",
+        "limit": "Vendor technical documentation, not an independent reliability benchmark or proof of generated code. Publication/update dates unknown."
+      },
+      "zh": {
+        "category": "结构与语义契约",
+        "title": "结构与语义契约",
+        "body": "当前指南区分结构遵循与业务规则，并讨论不完整响应、拒绝和API错误。",
+        "implication": "生成整数字段后，仍要分别核对数量关系、错误行为和终止性。",
+        "limit": "厂商技术文档，不是独立可靠性基准或生成代码证明；发布与更新日未知。"
+      }
+    },
+    {
+      "id": "s14-topic-159",
+      "lesson_ids": [
+        "159"
+      ],
+      "source": "Google · RE2 official repository",
+      "url": "https://github.com/google/re2",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Regex engines and constrained matching",
+        "title": "Regex engines and constrained matching",
+        "body": "The observed RE2 documentation specifies resource-oriented design and unsupported features including backreferences.",
+        "implication": "Review the actual pattern language and full-match versus search mode for AI-proposed log filters.",
+        "limit": "Engine-specific documentation, not a guarantee for all regex libraries or a production/AI benchmark; dates unknown."
+      },
+      "zh": {
+        "category": "正则引擎与受限匹配",
+        "title": "正则引擎与受限匹配",
+        "body": "观察到的RE2文档说明资源约束设计及反向引用等不支持的功能。",
+        "implication": "对AI建议的日志过滤模式，应核对实际语言以及完整匹配和搜索方式。",
+        "limit": "引擎专属文档，不代表所有正则库，也不是生产或AI基准；发布与更新日未知。"
+      }
+    },
+    {
+      "id": "s14-topic-160",
+      "lesson_ids": [
+        "160"
+      ],
+      "source": "GitHub · CodeQL data-flow documentation",
+      "url": "https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Scoped analysis of generated code",
+        "title": "Scoped analysis of generated code",
+        "body": "The current guide discusses runtime targets, unavailable code and scaling difficulties, distinguishing local and global data flow.",
+        "implication": "Record modeled properties and limitations; useful static analysis does not promise a universal total halting decider.",
+        "limit": "Technical documentation, publication/update dates unknown; no CodeQL execution or AI analyzer benchmark performed."
+      },
+      "zh": {
+        "category": "生成代码的有范围分析",
+        "title": "生成代码的有范围分析",
+        "body": "当前指南讨论运行时目标、不可见代码与规模困难，并区分局部和全局数据流。",
+        "implication": "记录模型、性质与边界；实用静态分析不承诺通用总停机判定器。",
+        "limit": "技术文档，发布与更新日未知；没有运行CodeQL或AI分析器基准。"
+      }
+    },
+    {
+      "id": "s14-topic-161",
+      "lesson_ids": [
+        "161"
+      ],
+      "source": "IBM Qiskit — HGate",
+      "source_zh": "IBM Qiskit — HGate",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Quantum circuits and AI evidence",
+        "title": "Gate definitions remain distinct from advantage evidence",
+        "body": "Current primary documentation defines the Hadamard operation used in the ideal circuit.",
+        "implication": "For quantum-AI proposals, compare a specified task and include preparation, errors, readout and classical processing.",
+        "limit": "Documentation observed December 11; publication unknown. This is ideal state-vector arithmetic, with no quantum device, algorithmic-speedup benchmark or cryptographic-break claim."
+      },
+      "zh": {
+        "category": "量子电路与AI证据",
+        "title": "量子门定义不同于加速证据",
+        "body": "当前一手文档定义了理想电路中使用的哈达玛运算。",
+        "implication": "评价量子AI时，应明确任务，并计入制备、误差处理、读出与经典处理。",
+        "limit": "12月11日观察文档，发布日期未知。本例是理想振幅运算，没有量子设备、算法测速或实际密码破解证据。"
+      }
+    },
+    {
+      "id": "s14-topic-162",
+      "lesson_ids": [
+        "162"
+      ],
+      "source": "Python — ast",
+      "source_zh": "Python — ast",
+      "url": "https://docs.python.org/3/library/ast.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI-assisted programming",
+        "title": "Source inspection and execution checks answer different questions",
+        "body": "The current ast documentation describes parsing source into a tree and compiling a tree into a code object.",
+        "implication": "Review AI-written text at the grammar, runtime and requirements layers; preserve the actual implementation and inputs.",
+        "limit": "Primary documentation observed December 11, publication unknown. Only the fixed trusted addition program executes; native and JIT paths are conceptual, not measured or unified across implementations."
+      },
+      "zh": {
+        "category": "AI辅助编程",
+        "title": "源码审阅与执行检查回答不同问题",
+        "body": "当前ast文档说明从源码解析语法树，再编译为代码对象。",
+        "implication": "从语法、运行时和需求三个层面检查AI代码，保留实际实现与输入。",
+        "limit": "12月11日观察一手文档，发布日期未知。只执行固定可信加法程序；原生与即时编译路径为概念说明，不是实测，也不统一各实现。"
+      }
+    },
+    {
+      "id": "s14-topic-163",
+      "lesson_ids": [
+        "163"
+      ],
+      "source": "Python — Expressions",
+      "source_zh": "Python — Expressions",
+      "url": "https://docs.python.org/3/reference/expressions.html#boolean-operations",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Automation control flow",
+        "title": "A generated guard still needs its evaluation order checked",
+        "body": "Python documents left-first short-circuit behavior for and. This is directly relevant to order filters produced with AI assistance.",
+        "implication": "Place the validated positive-count guard before division and inspect paths for zero-item rows.",
+        "limit": "Documentation observed December 11; publication unknown. Three supplied integer-cent records are not a model-quality benchmark or general data validator, and operator semantics do not automatically transfer to other languages."
+      },
+      "zh": {
+        "category": "自动化控制流",
+        "title": "生成的保护条件仍需检查求值顺序",
+        "body": "Python文档规定and先求左边并短路，这直接关系到AI辅助生成的订单筛选器。",
+        "implication": "把正件数保护放在除法前，检查零件数记录经过的路径。",
+        "limit": "12月11日观察文档，发布日期未知。三条整数分教学记录不是模型质量测试或通用数据校验，运算语义也不能自动推广到其他语言。"
+      }
+    },
+    {
+      "id": "s14-topic-164",
+      "lesson_ids": [
+        "164"
+      ],
+      "source": "IANA — Time Zones",
+      "source_zh": "IANA — Time Zones",
+      "url": "https://www.iana.org/time-zones",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "International AI automation",
+        "title": "Civil-time rules are maintained operational data",
+        "body": "The observed IANA page describes updates driven by political changes to boundaries, offsets and daylight-saving rules.",
+        "implication": "Resolve the reporting zone and local ambiguity before AI-assisted grouping or scheduling; retain the original UTC instant.",
+        "limit": "Page observed December 11; original publication unknown. We do not equate the current website release with the host tzdb version. Conversions use available rules and UTC subtraction, not repeated wall-label subtraction."
+      },
+      "zh": {
+        "category": "跨时区AI自动化",
+        "title": "民用时间规则是需维护的运行数据",
+        "body": "观察到的IANA页面说明，边界、偏移和夏令时的政治决策会引起规则更新。",
+        "implication": "AI辅助分组或排程前，应确定业务时区并处理歧义，保留原始UTC时刻。",
+        "limit": "12月11日观察页面，原始发布日期未知。不把网站当前版本当作宿主数据库版本；本例使用可用规则转换并按UTC相减，不减重复墙上标签。"
+      }
+    },
+    {
+      "id": "s14-topic-165",
+      "lesson_ids": [
+        "165"
+      ],
+      "linkedlesson": "165",
+      "source": "GitHub Copilot Agents application card",
+      "url": "https://docs.github.com/en/copilot/responsible-use/agents",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI code changes and dependency evidence",
+        "title": "AI code changes and dependency evidence",
+        "body": "The currently observed vendor application card describes code-changing agents and cautions about inaccurate or insecure generated code.",
+        "implication": "Review the dependency graph, lockfile diff and exact artifacts in an AI-assisted contribution; reproducible output requires more than locking libraries.",
+        "limit": "Vendor guidance, not independent security validation. The offline example uses fictional local artifacts and checks only constraint consistency and recorded byte digests."
+      },
+      "zh": {
+        "category": "AI代码变更与依赖证据",
+        "title": "AI代码变更与依赖证据",
+        "body": "本次观察的厂商应用说明介绍会修改代码的智能体，并提醒生成代码可能不准确或不安全。",
+        "implication": "AI辅助贡献也要检查依赖图、锁文件差异和精确制品；输出可重复还需要固定库以外的条件。",
+        "limit": "厂商指南，不是独立安全验证。离线例子只使用虚构本地制品，仅检查约束一致与记录的字节摘要。"
+      }
+    },
+    {
+      "id": "s14-topic-166",
+      "lesson_ids": [
+        "166"
+      ],
+      "linkedlesson": "166",
+      "source": "Google ML Crash Course: Production ML systems",
+      "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": "2025-08-25",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI performance needs a workload and system boundary",
+        "title": "AI performance needs a workload and system boundary",
+        "body": "The maintained production-ML guide includes serving, process management and monitoring around model code.",
+        "implication": "A complexity label for index search does not predict whole-assistant latency; state input size, finite constants, distribution and measurement scope.",
+        "limit": "Document update date is not original publication. The lesson compares assigned operation counts, not timings, and adopts no vendor performance percentage."
+      },
+      "zh": {
+        "category": "AI性能需要工作负载与系统边界",
+        "title": "AI性能需要工作负载与系统边界",
+        "body": "维护中的生产ML指南把服务、过程管理和监控放在模型代码周围。",
+        "implication": "索引搜索的复杂度标签不能预测整个助手的延迟；应说明规模、有限常数、分布与测量范围。",
+        "limit": "文档更新日不是首次发布日期。本课比较指定操作次数，不测耗时，也不采用厂商性能百分比。"
+      }
+    },
+    {
+      "id": "s14-topic-167",
+      "lesson_ids": [
+        "167"
+      ],
+      "linkedlesson": "167",
+      "source": "Nav2 Smac planner maintainer documentation",
+      "url": "https://api.nav2.org/nav2-jazzy/html/md_nav2_smac_planner_README.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "Classical search in robot AI",
+        "title": "Classical search in robot AI",
+        "body": "Maintainer documentation describes A*-based planners for different robot shapes and motion models.",
+        "implication": "Carry admissibility, consistency, stopping rules and physical feasibility into any claim about a route; learned estimates need explicit guarantees too.",
+        "limit": "Documentation of an implementation, not an independent robot safety test. No timing multiplier or hardware result is adopted; the example is a four-node graph."
+      },
+      "zh": {
+        "category": "机器人AI中的经典搜索",
+        "title": "机器人AI中的经典搜索",
+        "body": "维护者文档介绍了面向不同机器人外形和运动模型的A*系列规划器。",
+        "implication": "路线结论需要带上可采纳性、一致性、停止规则和物理可行性；学出的估计也需要明确保证。",
+        "limit": "这是实现文档，不是独立机器人安全实验。不采用计时倍数或硬件结果；本例仅四节点图。"
+      }
+    },
+    {
+      "id": "s14-topic-168",
+      "lesson_ids": [
+        "168"
+      ],
+      "linkedlesson": "168",
+      "source": "Faiss: MetricType and distances",
+      "url": "https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": "2024-12-03",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "Embedding retrieval requires an explicit metric",
+        "title": "Embedding retrieval requires an explicit metric",
+        "body": "The observed Faiss documentation distinguishes inner product, normalized cosine and squared-L2 output; current embedding guides describe vector search.",
+        "implication": "Match the model, preprocessing, normalization and index score; evaluate retrieval relevance separately from geometric arithmetic and AI answer truth.",
+        "limit": "Page edit date is not first publication. Invented coordinates do not measure semantics, relevance, model quality or approximate-index recall."
+      },
+      "zh": {
+        "category": "嵌入检索需要明确度量",
+        "title": "嵌入检索需要明确度量",
+        "body": "观察的Faiss文档区分内积、归一化余弦和平方L2输出；当前嵌入指南介绍向量搜索。",
+        "implication": "匹配模型、预处理、归一化和索引打分；检索相关性、几何算术与AI回答真实性分别评价。",
+        "limit": "页面编辑日不是首次发布日。虚构坐标不测语义、相关性、模型质量或近似索引召回。"
+      }
+    }
+  ]
+}

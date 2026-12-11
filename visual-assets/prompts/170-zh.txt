@@ -1,0 +1,6 @@
+Use case: scientific-educational. Original 1024×1536 PNG portrait integrated technical poster. Cream paper/navy/teal/orange, precise warm hand-drawn electronic bench, transistor zoom, correct gate network and storage register. Clear labels with no decorative wrong wiring. Teach real mechanism, not text wall. No logos/watermark or detached contemporary card. 主标题精确“晶体管、逻辑门与数字电路”。副标题“组合逻辑选择当前值，寄存器在指定时钟边沿保存值”。
+1“物理开关支撑数字抽象”：人物观察MOS晶体管概念开关，不画成实测截面。三端标“栅极”“源极”“漏极”；注明“理想nMOS开关示意”；栅极控制电压连到概念开关。旁边0/1电压范围条标“用电压范围表示比特”“有效高电平”“有效低电平”，不得发明具体电压阈值。橙色提示“真实器件有延迟和噪声；本图使用理想逻辑”。
+2“构造二选一多路选择器”：大公式“y = (NOT s AND a) OR (s AND b)”。用一个清晰MUX符号表示选择：a从左上端口进入，b从左下端口进入，s从独立底部端口进入，y从右侧输出。三根输入线互不连接。上方精确公式解释NOT、AND、OR如何组合；不额外画复杂门级线路。标签“s=0 → y=a”“s=1 → y=b”。旁边完整真值表，表头“s a b | y”，八行精确“0 0 0 | 0”“0 0 1 | 0”“0 1 0 | 1”“0 1 1 | 1”“1 0 0 | 0”“1 0 1 | 1”“1 1 0 | 0”“1 1 1 | 1”。
+3“组合输出不是已存状态”：多路选择器的y进入独立寄存器的D输入，输出Q，时钟三角输入单独标“指定时钟边沿”。标签“输入稳定后，y经过传播才稳定”“Q只在指定边沿更新”。突出“只改变a、b、s，不会自动更新Q”。
+4“AI加速器也要选择并保存数据”：画AI芯片数据通路，两条数值线经选择逻辑和寄存器。文字“选择逻辑决定数据路径，寄存器保留状态”“GPU选择指令规定行为，不对应唯一晶体管布局”。页脚“核对全部八种布尔输入；未做晶体管时序或硬件模拟”。
+所有表值、线路、标题准确，不暗示瞬时物理开关或真实芯片基准。

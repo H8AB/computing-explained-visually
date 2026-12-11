@@ -1,0 +1,304 @@
+{
+  "id": "157",
+  "unit_id": "T01-L0",
+  "slug": "computational-problems-input-size",
+  "track": "T01",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L0",
+    "T01-L1"
+  ],
+  "prerequisites": [
+    "02",
+    "05"
+  ],
+  "original_title_zh": "计算机究竟在“计算”什么",
+  "original_title_en": "What does a computer compute?",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-157"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Computational problems: inputs, outputs and input size",
+    "dek": "A task is a rule for admissible inputs and required outputs; a message is one instance.",
+    "scenario": "A knowledge assistant must count the tokens in a short message before preparing a report.",
+    "sections": [
+      {
+        "heading": "Define what the computer is being asked to produce",
+        "paragraphs": [
+          "A computational problem describes a family of possible inputs and the outputs that count as correct. An instance is one particular input. Our task is to split a supplied ASCII message at whitespace, preserve letter case and count how many times each resulting token occurs. The required output is a mapping from each distinct token to a nonnegative integer count, rather than a summary of what the message means.",
+          "The instance is the exact string red blue red, with two single spaces and no newline. Its required map is red:2 and blue:1. A procedure is the sequence of steps used to obtain that map. Different procedures may solve the same problem, while changing the splitting rule or merging upper and lower case changes the specified problem. Correctness is always relative to that specification."
+        ]
+      },
+      {
+        "heading": "Representation makes input size measurable",
+        "paragraphs": [
+          "Represent this instance as ASCII bytes. There are twelve bytes: three letters, one space, four letters, one space and three letters. After whitespace splitting there are three tokens. These are two useful measures of the same instance, not competing answers to a question with no unit. Let n mean encoded byte count and m mean token count; here n=12 and m=3.",
+          "A machine must receive some finite encoding, and a size claim should name that encoding. Character count, byte count and token count can differ for other texts, especially outside ASCII. A huge integer represented in binary also has a different encoded length from its numerical value. Resource estimates become misleading when they quietly replace one size measure with another or ignore the cost of reading the representation."
+        ]
+      },
+      {
+        "heading": "Follow every state change in the counter",
+        "paragraphs": [
+          "Start with an empty map. Reading red creates red:1. Reading blue leaves the red entry alone and creates blue:1. Reading the last red increases only that entry, producing red:2 and blue:1. After each prefix, the map records exactly the occurrences already read. This prefix property explains the complete result once every token has been consumed, rather than merely checking that the final numbers look plausible.",
+          "There are three token visits in this instance. That does not imply every implementation takes exactly three CPU instructions or a constant time per token: splitting, storing strings and looking up keys also require work. A representation-aware analysis may consider the total text length and a particular dictionary implementation. The offline trace demonstrates these finite state updates; it is not an elapsed-time benchmark or a general dictionary performance theorem."
+        ]
+      },
+      {
+        "heading": "Boundary cases expose the meaning of the task",
+        "paragraphs": [
+          "The counterexample Red red has two distinct keys, each with count one, because this contract is case-sensitive. If a product instead needs case folding, punctuation removal or language-aware segmentation, those rules must be added explicitly and their consequences checked. For an empty message the same rule yields no tokens and an empty map. A count of all tokens and a count of distinct tokens also answer different questions.",
+          "A text counter knows only the representation and the chosen rules. It does not establish that a purchase mentioned in a message occurred, that a source is trustworthy or that the user intended the supplied spelling. This distinction matters in business reports: mechanically correct aggregation can faithfully summarize incorrect or incomplete input. Input validation and factual verification serve separate purposes and need their own evidence."
+        ]
+      },
+      {
+        "heading": "AI workflows still depend on a precise problem boundary",
+        "paragraphs": [
+          "The OpenAI tiktoken repository, observed on December 11, 2026, describes a byte-pair-encoding tokenizer for model inputs. It illustrates a current engineering reason to distinguish a model token from our whitespace token. We do not run that tokenizer here, assign an invented model-token count or assume every model uses the same encoding. A token budget only becomes meaningful after naming the model and tokenizer rules.",
+          "For a knowledge assistant, deterministic counting can be a small tool inside a larger process: receive the exact message, apply a documented rule, return counts and then interpret them with provenance. The tool contract should remain readable even when AI generates the calling code. The current repository is implementation evidence, not evidence that this counting model predicts AI factual accuracy, end-to-end cost or every language-processing task."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Computational problems: inputs, outputs and input size",
+      "nodes": [
+        {
+          "label": "Task",
+          "detail": "Case-sensitive whitespace token counts"
+        },
+        {
+          "label": "Instance",
+          "detail": "ASCII red blue red; no newline"
+        },
+        {
+          "label": "Size",
+          "detail": "12 encoded bytes; 3 tokens"
+        },
+        {
+          "label": "Output",
+          "detail": "red:2; blue:1"
+        }
+      ],
+      "caption": "The representation, trace and counterexample belong to one fixed task.",
+      "alt": "A message red blue red occupies twelve ASCII byte cells. Three token tiles pass through an initially empty map, yielding red:1, then red:1 blue:1, then red:2 blue:1. A separate Red red message keeps two keys. An AI tokenizer is shown as a different procedure."
+    },
+    "walkthrough": [
+      {
+        "title": "Specify",
+        "text": "Accept an ASCII message; split at whitespace and preserve case."
+      },
+      {
+        "title": "Measure",
+        "text": "The exact no-newline input red blue red has 12 bytes and 3 tokens."
+      },
+      {
+        "title": "Update",
+        "text": "Trace {} → {red:1} → {red:1, blue:1} → {red:2, blue:1}."
+      },
+      {
+        "title": "Check the boundary",
+        "text": "Red red returns {Red:1, red:1}; counting does not verify the message’s claims."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An input’s size is simply its numerical value or its word count.",
+        "correction": "Name the encoding and unit; bytes, characters, token counts and numeric magnitude differ."
+      },
+      {
+        "claim": "A correct output means the input statements are true.",
+        "correction": "The counting contract checks occurrences, not factual claims or source quality."
+      }
+    ],
+    "industry": {
+      "title": "Reliable report pipelines",
+      "body": "Keep input bytes, transformation rules and output meaning traceable so correct arithmetic is not mistaken for verified business facts."
+    },
+    "ai": {
+      "title": "Model token budgets",
+      "body": "Model tokenizers may use subword units. Their token counts require a named encoding, unlike this fixed whitespace example."
+    },
+    "takeaways": [
+      "Separate task, instance, representation and procedure.",
+      "State the input-size unit before discussing cost.",
+      "Check correctness against an explicit output contract."
+    ],
+    "glossary": [
+      {
+        "term": "Instance",
+        "definition": "One particular encoded input to a problem."
+      },
+      {
+        "term": "Representation",
+        "definition": "A finite encoding used to supply data to a machine."
+      },
+      {
+        "term": "Token",
+        "definition": "A unit created by a specified segmentation rule."
+      }
+    ]
+  },
+  "zh": {
+    "title": "计算问题的输入、输出与问题规模",
+    "dek": "计算任务规定允许的输入和合格输出；一条消息只是其中一个实例。",
+    "scenario": "知识助手先按明确规则统计消息，再把结果写入报告。",
+    "sections": [
+      {
+        "heading": "先说明希望计算机产出什么",
+        "paragraphs": [
+          "计算问题描述一整类可能输入，以及哪些输出才算正确；实例是其中一个具体输入。本课的任务是：把给定ASCII消息按空白切分，保留大小写，统计每个词项出现的次数。输出应是“不同词项到非负整数次数”的映射，而不是消息摘要。这样，读者可以用同一套要求判断不同实现，不必猜作者想表达什么。",
+          "固定实例是red blue red，两个单空格，没有换行。合格输出为red:2、blue:1。算法或程序则规定怎样得到这个结果：同一任务可以有不同计算过程。若把大小写合并，或者换一种切分规则，就改变了任务规格。正确性总是相对于已说明的要求，不能脱离要求单独判断。"
+        ]
+      },
+      {
+        "heading": "先选表示方式，才能量出输入规模",
+        "paragraphs": [
+          "这个实例采用ASCII字节表示：三个字母、一个空格、四个字母、一个空格、三个字母，共12字节；按空白切分后有3个词项。这是同一输入的两种规模指标，并不是互相矛盾的答案。用n表示编码字节数、m表示词项数，本例n=12、m=3。说“输入变大”时，需要说明究竟是哪一个量在增长。",
+          "计算机接收的是有限编码。换成其他文本后，字符数、字节数和词元数可能不同，尤其不能把ASCII例子的关系推广到所有语言。一个很大的整数，其二进制编码长度也不同于整数本身的数值。讨论时间或内存代价时，若悄悄更换规模单位，或者忽略读取输入表示的工作，就会得到误导性的结论。"
+        ]
+      },
+      {
+        "heading": "逐步跟踪计数器的状态变化",
+        "paragraphs": [
+          "开始时映射为空。读到red，建立red:1；读到blue，不改变red，只增加blue:1；再次读到red，只把对应次数改成2，最终得到red:2、blue:1。每次读完一个前缀，映射都恰好记录已经读过的次数。因此当所有词项都读完，这个前缀性质就解释了最终结果，而不是仅凭数字看起来合理来确认。",
+          "本例发生三次词项访问，但这不代表只执行三条CPU指令，也不承诺每次访问花费完全相同的时间。切分文本、保存字符串、查找键都需要工作，分析时还要结合完整文本长度和字典的具体实现。离线示例展示有限的状态更新，不进行实际耗时测量，也不据此证明所有字典都有同一性能。"
+        ]
+      },
+      {
+        "heading": "用边界和反例查清任务含义",
+        "paragraphs": [
+          "反例Red red产生两个不同的键，次数各为1，因为本课要求区分大小写。如果产品需要大小写折叠、删除标点或按某种语言分词，就应把规则明确加入规格，并检查改变后的结果。空消息按同一规则得到空映射；“所有词项总数”和“不同词项个数”也不是同一个问题，不能因为都叫计数就混用。",
+          "计数程序只认识给定表示与规则。它不会证明消息提到的交易真的发生，不会证明来源可信，也不知道拼写是否符合发送者原意。在业务报告中，正确聚合可能忠实地汇总错误或缺失的资料。因此输入格式检查、计算正确性和事实核实分别解决不同问题，每项都应说明自己的证据边界。"
+        ]
+      },
+      {
+        "heading": "AI流程仍要明确计算边界",
+        "paragraphs": [
+          "2026年12月11日观察的OpenAI tiktoken官方仓库说明，它为模型提供字节对编码分词器。这是当下工程中区分“模型词元”和本课“空白切分词项”的具体理由。本课不运行该分词器，不虚构这句话的模型词元数，也不假定所有模型使用同一种编码。讨论模型预算，应先说明模型与分词规则。",
+          "知识助手可以把确定性计数作为较大流程中的小工具：接收精确消息，按已记录规则转换，返回次数，再结合来源解释。即使调用代码由AI生成，工具契约仍应让人看懂和检查。当前仓库是实现资料，不证明本课计数模型可以预测AI事实准确性、端到端成本或所有语言处理任务。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "计算问题的输入、输出与问题规模",
+      "nodes": [
+        {
+          "label": "任务",
+          "detail": "区分大小写，按空白切分后计数"
+        },
+        {
+          "label": "实例",
+          "detail": "ASCII消息red blue red，无换行"
+        },
+        {
+          "label": "规模",
+          "detail": "12个编码字节，3个词项"
+        },
+        {
+          "label": "输出",
+          "detail": "red:2，blue:1"
+        }
+      ],
+      "caption": "输入表示、状态轨迹和反例共同限定同一任务。",
+      "alt": "消息red blue red对应十二个ASCII字节格。三个词项积木进入空映射，依次得到red:1、red:1与blue:1、red:2与blue:1。反例Red red保留两个键；模型分词器被标为另一种计算过程。"
+    },
+    "walkthrough": [
+      {
+        "title": "定义规则",
+        "text": "输入ASCII消息，按空白切分并保留大小写。"
+      },
+      {
+        "title": "量出规模",
+        "text": "red blue red无换行，编码共12字节，切成3个词项。"
+      },
+      {
+        "title": "逐项更新",
+        "text": "{} → {red:1} → {red:1, blue:1} → {red:2, blue:1}。"
+      },
+      {
+        "title": "检查边界",
+        "text": "Red red得到{Red:1, red:1}；计数不验证消息事实。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "输入规模就是数字值或字数。",
+        "correction": "必须说明编码和单位；字节、字符、词项与数值大小不是一回事。"
+      },
+      {
+        "claim": "计算结果正确就代表输入陈述属实。",
+        "correction": "本契约只核对出现次数，不核对事实与来源质量。"
+      }
+    ],
+    "industry": {
+      "title": "可靠报告流程",
+      "body": "保留输入、转换规则和输出含义，才能区分算得对与事实可信。"
+    },
+    "ai": {
+      "title": "模型词元预算",
+      "body": "模型可采用子词单位，计算预算前要确认编码，不能照搬空白切分计数。"
+    },
+    "takeaways": [
+      "区分任务、实例、表示与过程。",
+      "讨论代价前先说明规模单位。",
+      "依据明确输出契约检查结果。"
+    ],
+    "glossary": [
+      {
+        "term": "实例",
+        "definition": "某个计算问题的一份具体编码输入。"
+      },
+      {
+        "term": "表示",
+        "definition": "把数据交给机器的有限编码方式。"
+      },
+      {
+        "term": "词项",
+        "definition": "按指定切分规则产生的单位。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "mit-foundations",
+      "title": "MIT 6.045J course description",
+      "url": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/",
+      "supports": "Computational models and problems; source course taught Spring 2011, not a newly published performance result.",
+      "supports_zh": "计算模型与问题范围；课程为2011年春季，不是近期性能结果。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null,
+      "source_version": "Course taught Spring 2011; page publication unknown"
+    },
+    {
+      "id": "python-text",
+      "title": "Python built-in types: strings and splitting",
+      "url": "https://docs.python.org/3/library/stdtypes.html#str.split",
+      "supports": "Specified splitting and text representation; fixed ASCII counts are original fixture arithmetic.",
+      "supports_zh": "字符串切分及表示；ASCII计数为原创固定实例。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "tiktoken",
+      "title": "OpenAI tiktoken official repository",
+      "url": "https://github.com/openai/tiktoken",
+      "supports": "Observed current BPE tokenizer implementation; no model run or token count is inferred.",
+      "supports_zh": "观察到的BPE分词实现；不推断实际模型运行或词元数。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

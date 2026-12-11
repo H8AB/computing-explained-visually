@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create ONE original finished integrated teaching poster, portrait EXACTLY1024×1536 pixels. Warm cream paper, navy crisp highly legible typography, teal/orange accents, hand-drawn editorial illustration with clear mechanism arrows, generous50px safe margins and logical top-to-bottom reading. At least half the area is meaningful illustration; not a wall of prose, code frame or cover. Make title exactly VERBATIM, allow wrapping but change no words: “模型检查点、训练状态与故障恢复”. Language:Simplified Chinese. Integrate current AI/industry context directly into the mechanism illustration; no detached contemporary-connection card. No real logos, watermark, certification seal or unrequested claims. Check every numeral, minus sign, unit, arrowhead and identity.
+副标题“恢复训练过程，不只是恢复权重。”
+主体是一条清楚的训练时间线与有分隔仓的检查点行李箱。准确公式“先v=0.9v+g，再w=w−0.1v”；初值“w₀=1，v₀=0”；“学习率0.1 · 动量0.9”；“预设梯度：[2，−1]”。第一次更新醒目写“g=2→v=2→w=0.8”。在此边界保存箱内三格“w=0.8”“v=2”“next_step=1”，注明“下一梯度：−1”。闪电表示中断，再分为两条恢复路径。
+青绿完整状态路径：“恢复w=0.8、v=2”→“g=−1”→“v=0.9×2−1=0.8”→“w=0.8−0.1×0.8=0.72”，标“与不中断结果相同”。橙色只恢复权重路径：“恢复w=0.8；v重置为0”→“g=−1”→“v=−1”→“w=0.8−0.1×(−1)=0.9”，标“轨迹已经改变”。两路不可交换结果。
+下半幅把AI训练工作机器的拼图共同放入一个完整检查点箱，明确标题“AI训练需要一致快照”。标签“模型＋优化器＋进度”，小标签“随机数状态”“数据游标”“调度器”“代码/版本”。完整箱上有完成标记，半写入破箱打叉。文字“磁盘上有文件，不等于检查点可用”。天平“保存更频繁：丢失工作更少 ↔ I/O与存储开销更多”。
+页脚“两次标量更新 · 无权重衰减/阻尼/Nesterov · 不作真实训练基准 · 核对2026-12-11”。
+Preserve all stated assumptions and boundaries, use diagrams and short precise labels, keep main title verbatim. Finished publication-quality educational art.

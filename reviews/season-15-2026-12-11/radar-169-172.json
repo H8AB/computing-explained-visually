@@ -1,0 +1,131 @@
+{
+  "season": 15,
+  "verified_at": "2026-12-11",
+  "notes": [
+    {
+      "id": "s15-topic-169",
+      "lesson_ids": [
+        "169"
+      ],
+      "source": "NVIDIA · Triton batchers guide",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI batching and latency budgets",
+        "title": "AI batching and latency budgets",
+        "body": "Observed documentation describes stateless dynamic batching and optional scheduler delay.",
+        "implication": "Report queueing and completion latency alongside throughput; batching is not identical to adding independent workers.",
+        "limit": "Vendor technical guidance, publication/update dates unknown; no universal speedup or measured AI workload is inferred."
+      },
+      "zh": {
+        "category": "AI批处理与延迟预算",
+        "title": "AI批处理与延迟预算",
+        "body": "观察到的文档说明无状态动态批处理与可选调度等待。",
+        "implication": "同时报告排队、完成延迟与吞吐；批处理不同于增加独立工作者。",
+        "limit": "厂商工程指南，发布与更新日未知；不推断普遍提速或AI实测负载。"
+      }
+    },
+    {
+      "id": "s15-topic-170",
+      "lesson_ids": [
+        "170"
+      ],
+      "source": "NVIDIA · PTX ISA 9.5 selp",
+      "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#comparison-and-selection-instructions-selp",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Conditional selection in accelerator software",
+        "title": "Conditional selection in accelerator software",
+        "body": "The observed PTX ISA describes predicate-based selection between source values.",
+        "implication": "Read the instruction-specific convention; Boolean selection behavior does not identify a unique transistor layout.",
+        "limit": "ISA 9.5 observed; publication/update dates unknown. No instruction or transistor simulation was run."
+      },
+      "zh": {
+        "category": "加速器软件中的条件选择",
+        "title": "加速器软件中的条件选择",
+        "body": "观察到的PTX指令集说明按谓词选择源数值。",
+        "implication": "核对指令自己的选择方向；布尔行为不指定唯一晶体管布局。",
+        "limit": "观察版本ISA9.5，发布与更新日未知；未执行指令或晶体管模拟。"
+      }
+    },
+    {
+      "id": "s15-topic-171",
+      "lesson_ids": [
+        "171"
+      ],
+      "source": "NVIDIA · CUDA L2 Cache Control",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/l2-cache-control.html",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Data residency in shared GPU caches",
+        "title": "Data residency in shared GPU caches",
+        "body": "The current guide explains persistence/streaming properties and competition for a finite shared L2 set-aside on supported devices.",
+        "implication": "Reuse depends on residency and competing working sets, beyond total cache capacity alone.",
+        "limit": "Device-specific technical documentation, dates unknown; not proof of our exact mapping/LRU in real GPUs or a speed benchmark."
+      },
+      "zh": {
+        "category": "共享GPU缓存的数据驻留",
+        "title": "共享GPU缓存的数据驻留",
+        "body": "当前指南说明受支持设备的保留与流式属性，以及对有限共享L2预留区的竞争。",
+        "implication": "复用取决于驻留和竞争工作集，不能只看总容量。",
+        "limit": "设备专属文档，日期未知；不证明真实GPU采用本例映射/LRU，也不是速度基准。"
+      }
+    },
+    {
+      "id": "s15-topic-172",
+      "lesson_ids": [
+        "172"
+      ],
+      "source": "TSMC · October 15, 2026 earnings-call transcript",
+      "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "earnings_call_event_and_transcript_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "company_statement_and_forward_guidance",
+      "en": {
+        "category": "AI packaging and supply evidence",
+        "title": "AI packaging and supply evidence",
+        "body": "The company-hosted transcript of the October 15 event discusses advanced-packaging directions and competition.",
+        "implication": "Separate wafer, good-die, assembly and package quantities before interpreting current AI supply claims.",
+        "limit": "Company statements/roadmaps are not independently verified product yield or delivery. Event date known; exact transcript publication/update dates unknown. Fictional ratios/costs are not sourced from the call."
+      },
+      "zh": {
+        "category": "AI封装与供应证据",
+        "title": "AI封装与供应证据",
+        "body": "官网托管的10月15日电话会记录讨论先进封装方向与竞争。",
+        "implication": "解释当前AI供应主张前，分清晶圆、合格裸片、组装与封装数量。",
+        "limit": "厂商陈述与路线图不是独立核实的产品良率或交付。事件日已知，记录发布更新日未知；虚构比例和成本不取自电话会。"
+      },
+      "event_at": "2026-10-15"
+    }
+  ]
+}

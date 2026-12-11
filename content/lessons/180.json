@@ -1,0 +1,326 @@
+{
+  "id": "180",
+  "unit_id": "T06-L5",
+  "slug": "cross-region-routing-failover",
+  "track": "T06",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T06-L5",
+    "T06-L4"
+  ],
+  "prerequisites": [
+    "55",
+    "65"
+  ],
+  "original_title_zh": "实时 AI 与全球服务怎样部署",
+  "original_title_en": "Deploying real-time AI and global services",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-180"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Cross-region routing, data location and failover",
+    "dek": "Filter by permission and freshness before comparing regional latency.",
+    "scenario": "A knowledge assistant must keep serving through a regional failure while respecting tenant policy.",
+    "sections": [
+      {
+        "heading": "The nearest server may not be eligible",
+        "paragraphs": [
+          "A global knowledge assistant could serve a request from several regions. Routing chooses where a request is sent, but the fastest destination may violate the tenant's declared data-handling policy or lack current evidence. Treat eligibility as a constraint before optimizing performance. The trusted tenant policy in our model allows R1 and R2 and forbids R3. These are fictional regions, not actual countries, providers or legal categories.",
+          "Assign current synthetic latencies R1=40ms, R2=70ms and R3=20ms. When both permitted regions are healthy and current, choose R1. R3 remains ineligible despite its smaller number. A policy supplied through an untrusted prompt must not override the authenticated tenant configuration. Our numbers are inputs to a finite selector, not network measurements, service-level promises or estimates for any real deployment."
+        ]
+      },
+      {
+        "heading": "Failover needs both health and suitable data",
+        "paragraphs": [
+          "Failover means moving work to another destination when the current one cannot serve it. If R1 fails, R2 is a candidate only if it remains permitted, healthy and has data_version at least the required 8. With version 8, it can serve under the stated freshness contract. With version 7, it must be rejected. A healthy endpoint can still hold evidence that is too old for the task.",
+          "If no allowed healthy destination has sufficiently current data, this model fails closed: it refuses the operation rather than silently selecting forbidden R3 or presenting stale evidence. That is a chosen requirement, not the only possible design. Another application might explicitly support a clearly labeled degraded mode. Such behavior needs its own agreed policy; an outage should not quietly create new permissions or weaker evidence requirements."
+        ]
+      },
+      {
+        "heading": "Data location has several separate meanings",
+        "paragraphs": [
+          "The ingress or routing destination is only one location. Data at rest has a storage location; inference has a processing location; logs, backups and support access may have their own boundaries. A diagram that draws a request entering R1 does not prove every copy and every person involved stays there. Map these flows and responsibilities separately, including retrieved documents that are added to a model prompt.",
+          "Microsoft's observed Foundry documentation explicitly distinguishes storage at rest from processing locations for different deployment types. Its change log includes a November 2026 monitoring update, illustrating that data-handling descriptions evolve. We use the document to show why scopes and dates matter, not to decide whether any real provider, contract or geography satisfies a user's legal obligations. Provider statements are not independent traffic measurements or a legal analysis."
+        ]
+      },
+      {
+        "heading": "Preference mechanisms do not enforce every constraint",
+        "paragraphs": [
+          "AWS Route53 latency-routing documentation describes DNS answers selected using latency data and notes that latency changes over time. DNS caches and already established connections can delay a change in where traffic goes. An application selector, a DNS policy and a load balancer operate at different points. A diagram should say which component checks tenant eligibility and which merely prefers a destination.",
+          "Kubernetes topology-aware routing is another documented preference mechanism, favoring nearby endpoints under conditions and falling back when hints are unsuitable. A locality preference is not by itself a hard data-location boundary. State replication, authentication, current configuration and actual request paths require their own controls and observations. Adding a second region does not automatically replicate every dependency or make failover immediate and correct."
+        ]
+      },
+      {
+        "heading": "An AI answer depends on the evidence that moved with it",
+        "paragraphs": [
+          "For a knowledge assistant, failing over the model endpoint while leaving retrieval behind can change which documents support an answer. The system must check both the serving destination and the version and access rights of its evidence. A newer model does not compensate for a stale or unauthorized document. Keep the answer's source trace so an operator can explain which region and data version actually served it.",
+          "Our offline selector checks eligibility, health, minimum version and the synthetic latency ranking in that order. It makes no network requests, moves no customer data and measures no provider reliability. It proves a small policy decision: R1 first, allowed current R2 on failure, otherwise refusal. The broader routing, storage, processing and logging discussion identifies separate engineering questions; it does not claim a residency certification or a universal regional rule."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Cross-region routing, data location and failover",
+      "nodes": [
+        {
+          "label": "1 · Apply trusted eligibility",
+          "detail": "Allowed R1, R2; forbidden R3. Reject R3 before ranking even though 20ms is fastest."
+        },
+        {
+          "label": "2 · Rank healthy current candidates",
+          "detail": "Synthetic R1=40ms, R2=70ms; both satisfy required version 8 → select R1."
+        },
+        {
+          "label": "3 · Recheck on failure",
+          "detail": "R1 fails: R2 with v8 can serve; R2 with v7 is rejected as stale."
+        },
+        {
+          "label": "4 · Refuse when constraints cannot hold",
+          "detail": "No allowed healthy current region → fail closed. Routing, storage, processing, logs/backups and access are separate scopes."
+        }
+      ],
+      "caption": "Synthetic offline teaching model; see assumptions.",
+      "alt": "A policy gate excludes faster R3, chooses allowed current R1 at 40ms, then allows R2 at 70ms only with version 8; stale version 7 or no eligible destination leads to refusal."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Apply trusted eligibility",
+        "text": "Allowed R1, R2; forbidden R3. Reject R3 before ranking even though 20ms is fastest."
+      },
+      {
+        "title": "2 · Rank healthy current candidates",
+        "text": "Synthetic R1=40ms, R2=70ms; both satisfy required version 8 → select R1."
+      },
+      {
+        "title": "3 · Recheck on failure",
+        "text": "R1 fails: R2 with v8 can serve; R2 with v7 is rejected as stale."
+      },
+      {
+        "title": "4 · Refuse when constraints cannot hold",
+        "text": "No allowed healthy current region → fail closed. Routing, storage, processing, logs/backups and access are separate scopes."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The fastest region should always win.",
+        "correction": "A forbidden or stale region is ineligible before latency ranking."
+      },
+      {
+        "claim": "Routing to one region proves all data stays there.",
+        "correction": "Storage, processing, logs/backups and support access have separate scopes."
+      },
+      {
+        "claim": "Two regions guarantee correct immediate failover.",
+        "correction": "Dependencies, replicated state, health detection, caches and policy still matter."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Global services separate destination preferences from hard eligibility and recovery requirements."
+    },
+    "ai": {
+      "title": "AI in practice",
+      "body": "An AI assistant must fail over both the serving path and suitable authorized evidence."
+    },
+    "takeaways": [
+      "Constrain before optimizing.",
+      "Recheck health and data freshness.",
+      "Map each data-location scope separately."
+    ],
+    "glossary": [
+      {
+        "term": "Failover",
+        "definition": "Moving work when the serving destination cannot continue."
+      },
+      {
+        "term": "Eligibility",
+        "definition": "Conditions a destination must satisfy before ranking."
+      },
+      {
+        "term": "Data at rest",
+        "definition": "Data saved in storage, distinct from active processing."
+      },
+      {
+        "term": "Fail closed",
+        "definition": "Refuse when required constraints cannot be satisfied."
+      }
+    ]
+  },
+  "zh": {
+    "title": "跨区域路由、数据位置与故障切换",
+    "dek": "先检查权限与新鲜度，再比较区域延迟。",
+    "scenario": "知识助手遇到区域故障，仍需遵守租户策略并使用合适证据。",
+    "sections": [
+      {
+        "heading": "最近的服务器，也可能没有资格接单",
+        "paragraphs": [
+          "全球知识助手可以由多个区域提供服务。路由决定请求送到哪里，但最快目的地可能违反租户声明的数据处理策略，也可能缺少当前证据。应先把资格当作约束，再在合格候选中优化性能。本例可信租户策略只允许R1、R2，禁止R3。这些都是虚构区域，不代表实际国家、厂商，也不代表任何法律分类。",
+          "当前教学延迟设为R1=40毫秒、R2=70毫秒、R3=20毫秒。当两个允许区域都健康且数据满足要求时，选择R1。R3即使数字更小，也仍不合格。不可信提示词不能覆盖认证租户配置。这里的延迟只是有限选择器的输入，不是网络实测、服务等级承诺，也不是对任何真实部署的速度估计。资格筛选与性能排名的顺序不能颠倒。"
+        ]
+      },
+      {
+        "heading": "故障切换还需要可用且合适的数据",
+        "paragraphs": [
+          "故障切换，就是当前目的地不能服务时，把工作移到另一个目的地。R1故障后，R2只有在仍被允许、健康，且data_version至少达到要求的8时，才是可选对象。版本8符合这份新鲜度约定；版本7必须拒绝。端点健康只说明部分运行状态，不表示它持有的知识证据已经足够新。",
+          "如果所有允许且健康的目的地都没有足够新的数据，本例采用fail closed策略：必要条件无法满足就拒绝操作，不偷偷选禁止的R3，也不拿陈旧证据冒充当前事实。这是明确选定的要求，不是所有应用唯一可能的设计。另一些应用可以约定有明显提示的降级模式，但必须事先定义；故障不能悄悄变成新增权限或降低证据要求的理由。"
+        ]
+      },
+      {
+        "heading": "数据位置有几个不同含义",
+        "paragraphs": [
+          "入口或路由目的地只是一种位置。静态保存的数据有存储位置，推理有处理位置，日志、备份和支持人员访问也可能各有边界。图上画请求进入R1，不证明所有副本和参与人员都留在R1。应分别画出数据流和责任，包括被检索出来、加入模型提示词的文档；只看模型端点会漏掉重要环节。",
+          "本次观察的Microsoft Foundry文档明确区分不同部署类型的数据静态存储与处理位置。变更日志还列有2026年11月监控更新，说明数据处理说明会演变。我们用这份一手资料解释为什么要区分范围与日期，不据此判断某个真实厂商、合同或地理区域是否满足用户法律义务。厂商声明也不等于独立流量测量或法律分析。"
+        ]
+      },
+      {
+        "heading": "偏好机制不能代替所有硬约束",
+        "paragraphs": [
+          "AWS Route53延迟路由文档介绍依据延迟数据选择DNS应答，并提醒延迟会随时间变化。DNS缓存与已经建立的连接，可能让目的地切换不能立刻生效。应用选择器、DNS策略和负载均衡器作用在不同位置。图中应说明哪个组件检查租户资格，哪个组件只是偏好某个目的地，不能让一个“自动路由”标签替代完整机制。",
+          "Kubernetes拓扑感知路由是另一个有文档的偏好机制：在条件合适时偏向附近端点，提示不适用时可能回退。因此就近偏好本身不是强制数据位置边界。状态复制、身份验证、当前配置和真实请求路径，都需要各自控制与观察。增加第二个区域，不会自动复制所有依赖，也不会自动让故障切换立即且正确地完成。"
+        ]
+      },
+      {
+        "heading": "AI回答依赖随之而来的证据",
+        "paragraphs": [
+          "知识助手若只切换模型端点，却没有正确处理检索，回答所依据的文档可能随之改变。系统应同时检查服务目的地，以及证据的版本和访问权限。较新的模型不能弥补陈旧或未获授权的文档。保留回答的来源轨迹，才能让运行人员解释：实际由哪个区域、哪一版数据支持了这次回答，而不是只知道入口连接成功。",
+          "本课离线选择器依次检查资格、健康、最低版本，再比较教学延迟；不发网络请求、不移动客户数据，也不测厂商可靠性。它证明的小决策是：先R1，故障后只有合格且当前的R2可以接替，否则拒绝。关于路由、存储、处理和日志的讨论是在区分不同工程问题，不是数据驻留认证，也不是适用于所有地区的统一规则。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "跨区域路由、数据位置与故障切换",
+      "nodes": [
+        {
+          "label": "1 · 应用可信资格策略",
+          "detail": "允许R1、R2，禁止R3；R3即使20毫秒最快，也先排除。"
+        },
+        {
+          "label": "2 · 比较健康且当前的候选",
+          "detail": "教学延迟R1=40毫秒、R2=70毫秒；都满足要求版本8时选R1。"
+        },
+        {
+          "label": "3 · 故障后重新核对",
+          "detail": "R1故障；R2为v8可接替，为v7则因陈旧被拒绝。"
+        },
+        {
+          "label": "4 · 条件不能满足时拒绝",
+          "detail": "没有允许、健康且当前区域→条件无法满足时拒绝；路由、存储、处理、日志/备份和访问属于不同范围。"
+        }
+      ],
+      "caption": "离线教学模型；请结合假设阅读。",
+      "alt": "策略门先排除更快的R3，选择允许且当前的R1，延迟40毫秒；故障后仅v8的R2可接替，v7陈旧或没有合格目的地时拒绝。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 应用可信资格策略",
+        "text": "允许R1、R2，禁止R3；R3即使20毫秒最快，也先排除。"
+      },
+      {
+        "title": "2 · 比较健康且当前的候选",
+        "text": "教学延迟R1=40毫秒、R2=70毫秒；都满足要求版本8时选R1。"
+      },
+      {
+        "title": "3 · 故障后重新核对",
+        "text": "R1故障；R2为v8可接替，为v7则因陈旧被拒绝。"
+      },
+      {
+        "title": "4 · 条件不能满足时拒绝",
+        "text": "没有允许、健康且当前区域→条件无法满足时拒绝；路由、存储、处理、日志/备份和访问属于不同范围。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "最快的区域应该永远胜出。",
+        "correction": "禁止或陈旧的区域在延迟排名之前就没有资格。"
+      },
+      {
+        "claim": "路由到某区域就说明所有数据都在那里。",
+        "correction": "存储、处理、日志/备份与支持访问各有范围。"
+      },
+      {
+        "claim": "两个区域就保证立即且正确切换。",
+        "correction": "依赖、复制状态、健康检测、缓存和策略仍会影响结果。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "全球服务区分目的地偏好、硬资格约束与恢复要求。"
+    },
+    "ai": {
+      "title": "AI应用",
+      "body": "AI助手切换时要同时考虑服务路径与合适且获授权的证据。"
+    },
+    "takeaways": [
+      "先约束，再优化。",
+      "重新核对健康与新鲜度。",
+      "分别画出各类数据位置范围。"
+    ],
+    "glossary": [
+      {
+        "term": "故障切换",
+        "definition": "当前服务目的地无法继续时移动工作。"
+      },
+      {
+        "term": "资格条件",
+        "definition": "排名前必须满足的要求。"
+      },
+      {
+        "term": "静态存储数据",
+        "definition": "保存在存储中的数据，区别于活动处理。"
+      },
+      {
+        "term": "fail closed",
+        "definition": "必要约束无法满足时拒绝。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "azure-data",
+      "title": "Microsoft Foundry: Data, privacy and security",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+      "supports": "Vendor distinguishes storage, processing and monitoring; no legal/residency conclusion adopted.",
+      "supports_zh": "厂商区分存储、处理与监控；不推导法律或驻留合规结论。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": "2026-11-17",
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11",
+      "date_note": "Latest visible change-log entry2026-11-17; page footer separately says last updated2026-06-05. Neither treated as first publication."
+    },
+    {
+      "id": "route53-latency",
+      "title": "AWS Route53: Latency-based routing",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+      "supports": "DNS routing uses changing latency data; not a hard tenant eligibility mechanism.",
+      "supports_zh": "DNS路由使用变化的延迟数据；不是租户资格硬约束机制。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "k8s-topology",
+      "title": "Kubernetes: Topology Aware Routing",
+      "url": "https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/",
+      "supports": "Topology hints are preference mechanisms with documented fallback conditions.",
+      "supports_zh": "拓扑提示是有回退条件的偏好机制。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": "2026-10-12",
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

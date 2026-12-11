@@ -1,0 +1,6 @@
+Use case: scientific-educational. Original integrated educational poster, exactly 1024×1536 PNG portrait. Cream paper, navy text, teal state/progress highlights, orange rejection/warnings. Warm editorial hand-drawn characters, text scanner, letter tiles and a state-memory dial, professionally legible typography. Images must explain scanning and remembered suffixes; not a text wall or only abstract boxes. No logos, watermark or detached contemporary card. 主标题精确：“正则表达式、自动机与文本匹配”。副标题“完整识别以abb结尾的字符串”。
+第1区“1. 写清语言规则”：人物把a/b字母带送入扫描器。表达式“(a|b)*abb”。标签“字母表：{a,b}”“完整匹配：整个字符串必须以abb结尾”“从状态0开始，仅状态3接受”。字符c被挡在入口外，标“字母表外：拒绝”。
+第2区“2. 只记住相关后缀”：一个四位置状态记忆转盘，写“0：无相关后缀”“1：a”“2：ab”“3：abb”。解释“保留既是已读后缀、又是abb前缀的最长部分”。旁边完整转移表必须精确：表头“状态 | 读a | 读b”，四行“0 | 1 | 0”“1 | 1 | 2”“2 | 1 | 3”“3 | 1 | 0”。只有状态3用双圈；不额外画易混淆的转移图箭头。
+第3区“3. 读完每个字符，再判断”：上排四块字母a,a,b,b，下方对应轨迹“0 → 1 → 1 → 2 → 3”，青绿结果“aabb：接受”。下排a,b,b,a，对应“0 → 1 → 2 → 3 → 1”，橙色结果“abba：拒绝”。说明“中途到过3还不够，必须检查最终状态”。
+第4区“4. 在AI工作流中明确匹配含义”：开发者检查AI建议的模式，旁边是日志扫描器。abba字母带内突出前三个abb，注“子串搜索可成功，完整匹配却失败”。另注“固定DFA：每个字符一次转移”。橙色提示“反向引用与不同引擎，需另外分析”。页脚“语法匹配不证明业务事实；须说明匹配方式和引擎”。
+所有数学、字母、表格、标题与轨迹准确。

@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="干涉能改变测量结果；是否真正加速，要把整个任务算清楚。"><meta name="color-scheme" content="light"><title>量子电路、测量与算法加速的条件 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.15.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/161-quantum-circuits-measurement/index.html"><meta property="og:title" content="量子电路、测量与算法加速的条件"><meta property="og:description" content="干涉能改变测量结果；是否真正加速，要把整个任务算清楚。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/161.png"><script defer src="../../../assets/site.js?v=0.15.0"></script></head><body data-lang="zh" data-lesson="161"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/161-quantum-circuits-measurement/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/161-quantum-circuits-measurement/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 14 期 / 161 · 专题详解 · T01-L5 · <a href="../../../posters/zh/161.png?v=0.14.0" data-open-poster>点图放大</a></p><h1>量子电路、测量与算法加速的条件</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/49-fast-hard-and-impossible/index.html">49 · 计算复杂度与可计算性</a> · <a href="../../../zh/lessons/61-computational-limits-and-quantum-computing/index.html">61 · 计算极限与量子计算</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/161.png?v=0.14.0" data-open-poster><img src="../../../posters/zh/161.png?v=0.14.0" alt="两条理想电路从零态出发。H后接H回到零；中间插入Z改变相对符号，最后H得到一。提前测量会使最终结果变为各一半。" width="1024" height="1536" fetchpriority="high"></a><figcaption>干涉能改变测量结果；是否真正加速，要把整个任务算清楚。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/161.png?v=0.14.0" download="161-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>知识助手团队看到“量子AI能同时算出所有答案”的宣传。一条只有一个量子比特的电路，能揭示这句话省略了什么。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/61-computational-limits-and-quantum-computing/index.html">计算极限与量子计算</a> · <a href="../../../zh/lessons/49-fast-hard-and-impossible/index.html">计算复杂度与可计算性</a></p><section class="reading-section" id="section-0"><h2>量子态不是一张可以直接读出的答案表</h2><p>普通比特取0或1。理想纯量子比特用两个复数振幅α、β描述，满足|α|²+|β|²=1。按计算基测量时，只得到一个经典结果：得到0的概率为|α|²，得到1的概率为|β|²。振幅是预测实验结果的数学量，一次读数不会同时交出两个振幅，更不是把所有候选答案打印出来。</p><p>本例只用实数振幅和理想量子门，从|0⟩=(1,0)开始，逐步计算状态变化。它没有运行量子硬件，没有测量耗时，也没有模拟大型量子系统。把例子缩到可以完全核对，是为了看清机制，而不是用一个小电路替产业性能下结论。</p></section><section class="reading-section" id="section-1"><h2>H门怎样合并振幅</h2><p>哈达玛门H把(a,b)变成((a+b)/√2,(a−b)/√2)。对(1,0)施加H，得到(1/√2,1/√2)，记作|+⟩。此时立即测量，0和1各有一半概率。不过，概率相等并不意味着状态信息已经说完；两个振幅之间的相对符号，会影响下一次运算。</p><p>在中间不测量，再施加一次H。0对应的振幅是(1/√2+1/√2)/√2=1；1对应的振幅是(1/√2−1/√2)/√2=0。前者相加，后者抵消，这就是本例的干涉。因此|0⟩→H→|+⟩→H→|0⟩，在理想模型中最终测得0的概率为1。</p></section><section class="reading-section" id="section-2"><h2>相位翻转怎样改变结果</h2><p>Z门保持0对应的振幅，把1对应的振幅变号。在两个H门之间插入Z，便把|+⟩变成|−⟩=(1/√2,−1/√2)。直接按计算基测量这两个状态，仍然都是0和1各一半，因为振幅取模平方后，正负号不再显现。差别要等后续运算重新合并振幅时才出现。</p><p>最后一个H让0对应的贡献抵消，让1对应的贡献相加，于是|0⟩→H→|+⟩→Z→|−⟩→H→|1⟩，最终得到1的概率为1。相位翻转没有改变中途直接测量的概率，却改变了之后能观察到的结果。因此必须一起说明制备状态、门的顺序和测量方式，不能只看某一时刻的概率。</p></section><section class="reading-section" id="section-3"><h2>为什么测量时机很重要</h2><p>如果在第一个H之后马上测量，结果为0或1，各占一半，测量后的状态分别是|0⟩或|1⟩。对这两种状态中的任意一种再施加H，然后测量，结果都是各一半。把这两个分支合起来，也不会恢复未测量H–H电路中必得0的结果。中间测量已经改变了后续实验的条件。</p><p>这里假设理想投影测量，并且没有保留可逆转测量相互作用的相干量子记录。真实设备还会有制备误差、门误差、噪声和读出误差。重复运行可以估计结果分布，却不会使一次测量读出所有答案，也不会自动消除准备输入或输出结果所需的成本。</p></section><section class="reading-section" id="section-4"><h2>从电路机制走向加速证据</h2><p>有用的量子算法，要针对明确的问题安排运算，使需要的信息能以可说明的成功概率被提取。判断加速，必须给出输入规模、经典比较方法；若假设能调用某种预言机，也要说明其访问成本。状态制备、逻辑门、纠错或误差处理、重复测量及经典后处理都应纳入比较。这个单比特恒等式没有比较这些性能。</p><p>评价量子机器学习与AI工作流时也一样：把经典数据装入量子态可能很贵，输出大量经典结果也要花时间。当前Qiskit官方文档支持这里的门与测量定义，不构成该电路加速知识助手的证据。有日期、有任务范围的基准只能支持相应范围的结论，不能证明通用加速、解决不可判定问题，或证明已经能实际破解现代密码。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>制备已知状态</h3><p>输入为精确的理想振幅(1,0)。</p></div><div class="worked-step"><h3>建立相干振幅</h3><p>H得到(1/√2,1/√2)；此时直接测量，各有一半概率。</p></div><div class="worked-step"><h3>比较两条序列</h3><p>不插Z，最后H得到(1,0)；插Z则得到(0,1)。</p></div><div class="worked-step"><h3>检查测量边界</h3><p>中间先按计算基测量，再施加H，最终各有一半概率。这是概率推演，不是加速实验。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>一个量子比特可以同时读出所有答案。</h3><p>一次计算基测量只返回一个结果；算法必须让需要的信息能从测量中提取。</p></div><div class="distinction"><h3>看到干涉，就证明获得了实际加速。</h3><p>还需完整算法、明确成本、成功条件和合适的经典基线。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>产业情境</h2><p>量子工程必须让制备、相干控制、误差管理与读出符合目标电路。硬件质量和算法复杂度回答的是不同问题，不能相互替代。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI联系</h2><p>判断量子AI主张时，应检查数据加载、任务和输出规模、经典基线与误差假设。本例不推断模型质量或服务响应时间。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>振幅先相加或抵消，再取模平方得到概率。</li><li>相对相位可以改变后续测量分布。</li><li>判断算法加速，必须核算完整任务。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>振幅</dt><dd>取模平方后用于计算结果概率的带符号或复数数值。</dd></div><div><dt>干涉</dt><dd>通向同一后续结果的振幅相加或抵消。</dd></div><div><dt>测量基</dt><dd>用来定义可区分测量结果的一组状态。</dd></div><div><dt>量子加速</dt><dd>针对指定任务，相对明确经典比较方法减少资源需求。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate">IBM Qiskit HGate</a><p>哈达玛矩阵与基变换。</p><span>来源核对 2026-12-11</span></li><li><a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ZGate">IBM Qiskit ZGate</a><p>相位翻转矩阵。</p><span>来源核对 2026-12-11</span></li><li><a href="https://quantum.cloud.ibm.com/docs/en/qiskit/specify-observables-pauli">IBM — Specify observables in the Pauli basis</a><p>计算基测量与基变换。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>理想振幅计算、固定可信Python运行、短路求值检查与系统IANA时区规则。</p><pre><code>161 H then H probabilities: [1.0, 0.0]
+161 H then Z then H probabilities: [0.0, 1.0]
+161 measure after first H then H: exact mixture probabilities [0.5, 0.5]
+162 actual fixed Python run: {&#x27;expression_type&#x27;: &#x27;BinOp&#x27;, &#x27;operator_type&#x27;: &#x27;Add&#x27;, &#x27;stdout&#x27;: &#x27;12\n&#x27;, &#x27;values&#x27;: (7, 5)}
+163 trace: [{&#x27;id&#x27;: &#x27;A&#x27;, &#x27;count&#x27;: 0, &#x27;total_cents&#x27;: 0, &#x27;average_cents&#x27;: None, &#x27;qualifies&#x27;: False}, {&#x27;id&#x27;: &#x27;B&#x27;, &#x27;count&#x27;: 2, &#x27;total_cents&#x27;: 1200, &#x27;average_cents&#x27;: 600, &#x27;qualifies&#x27;: True}, {&#x27;id&#x27;: &#x27;C&#x27;, &#x27;count&#x27;: 3, &#x27;total_cents&#x27;: 1200, &#x27;average_cents&#x27;: 400, &#x27;qualifies&#x27;: False}] selected: [&#x27;B&#x27;]
+163 reversed guard: ZeroDivisionError
+164 aware time cases: {&#x27;shanghai&#x27;: &#x27;2026-12-12T07:30:00+08:00&#x27;, &#x27;new_york&#x27;: [&#x27;2026-11-01T01:30:00-04:00&#x27;, &#x27;2026-11-01T01:30:00-05:00&#x27;], &#x27;folds&#x27;: [0, 1], &#x27;utc_elapsed_seconds&#x27;: 3600, &#x27;same_wall_label&#x27;: True}
+Scope: ideal numerical state vectors and fixed trusted source; supplied orders; host IANA time-zone data. No quantum device, AI, arbitrary-code sandbox or performance benchmark
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Ideal two-amplitude math, trusted fixed source, short-circuiting and aware times.&quot;&quot;&quot;
+import ast,contextlib,io,math
+from datetime import datetime,timezone
+from zoneinfo import ZoneInfo
+
+
+H=((1/math.sqrt(2),1/math.sqrt(2)),(1/math.sqrt(2),-1/math.sqrt(2)))
+Z=((1,0),(0,-1))
+def gate(matrix,state):return tuple(sum(row[j]*state[j] for j in range(2)) for row in matrix)
+def probabilities(state):return tuple(abs(a)**2 for a in state)
+def observed_then_H():
+    first=probabilities(gate(H,(1,0)))
+    return tuple(sum(first[j]*probabilities(gate(H,tuple(int(i==j) for i in range(2))))[k] for j in range(2)) for k in range(2))
+
+
+FIXED_SOURCE=&#x27;a=7\nb=5\nprint(a+b)\n&#x27;
+def execute_fixed_source():
+    tree=ast.parse(FIXED_SOURCE);compiled=compile(tree,&#x27;&lt;fixed-teaching-source&gt;&#x27;,&#x27;exec&#x27;);out=io.StringIO();space={&#x27;__builtins__&#x27;:{&#x27;print&#x27;:print}}
+    with contextlib.redirect_stdout(out):exec(compiled,space)
+    add=tree.body[2].value.args[0]
+    return dict(expression_type=type(add).__name__,operator_type=type(add.op).__name__,stdout=out.getvalue(),values=(space[&#x27;a&#x27;],space[&#x27;b&#x27;]))
+
+
+ORDERS=[(&#x27;A&#x27;,0,0),(&#x27;B&#x27;,2,1200),(&#x27;C&#x27;,3,1200)]
+def select_orders(rows):
+    selected=[];trace=[]
+    for name,count,total in rows:
+        if type(count) is not int or type(total) is not int or count&lt;0 or total&lt;0:raise ValueError(&#x27;Nonnegative integer teaching fields required&#x27;)
+        positive=count&gt;0;average=total//count if positive else None
+        qualifies=positive and average&gt;=500
+        if qualifies:selected.append(name)
+        trace.append(dict(id=name,count=count,total_cents=total,average_cents=average,qualifies=qualifies))
+    return selected,trace
+
+
+def timezone_cases():
+    shanghai=ZoneInfo(&#x27;Asia/Shanghai&#x27;);new_york=ZoneInfo(&#x27;America/New_York&#x27;)
+    late=datetime(2026,12,11,23,30,tzinfo=timezone.utc)
+    before=datetime(2026,11,1,5,30,tzinfo=timezone.utc);after=datetime(2026,11,1,6,30,tzinfo=timezone.utc)
+    a,b=before.astimezone(new_york),after.astimezone(new_york)
+    return dict(shanghai=late.astimezone(shanghai).isoformat(),new_york=[a.isoformat(),b.isoformat()],folds=[a.fold,b.fold],utc_elapsed_seconds=int((after-before).total_seconds()),same_wall_label=a.strftime(&#x27;%Y-%m-%d %H:%M&#x27;)==b.strftime(&#x27;%Y-%m-%d %H:%M&#x27;))
+
+
+def main():
+    zero=(1,0);plus=gate(H,zero)
+    print(&#x27;161 H then H probabilities:&#x27;,[round(x,6) for x in probabilities(gate(H,plus))])
+    print(&#x27;161 H then Z then H probabilities:&#x27;,[round(x,6) for x in probabilities(gate(H,gate(Z,plus)))])
+    print(&#x27;161 measure after first H then H: exact mixture probabilities&#x27;,[round(x,6) for x in observed_then_H()])
+    print(&#x27;162 actual fixed Python run:&#x27;,execute_fixed_source())
+    selected,trace=select_orders(ORDERS);print(&#x27;163 trace:&#x27;,trace,&#x27;selected:&#x27;,selected)
+    try:
+        count,total=0,0
+        result=total//count&gt;=500 and count&gt;0
+    except ZeroDivisionError:print(&#x27;163 reversed guard: ZeroDivisionError&#x27;)
+    print(&#x27;164 aware time cases:&#x27;,timezone_cases())
+    print(&#x27;Scope: ideal numerical state vectors and fixed trusted source; supplied orders; host IANA time-zone data. No quantum device, AI, arbitrary-code sandbox or performance benchmark&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/states-programs-time">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-11 · 量子电路与AI证据</p><h3>量子门定义不同于加速证据</h3><p>当前一手文档定义了理想电路中使用的哈达玛运算。</p><p><b>课程解读：</b>评价量子AI时，应明确任务，并计入制备、误差处理、读出与经典处理。</p><p class="metadata">12月11日观察文档，发布日期未知。本例是理想振幅运算，没有量子设备、算法测速或实际密码破解证据。</p><a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate">IBM Qiskit — HGate</a><p class="metadata"><a href="../../../zh/lessons/161-quantum-circuits-measurement/index.html">161</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/160-halting-problem-program-analysis/index.html"><span>上一课</span><strong>可计算性、停机问题与程序分析边界</strong></a><a href="../../../zh/lessons/162-source-code-running-program/index.html"><span>下一课</span><strong>代码如何变成运行中的程序</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/161.png?v=0.14.0" alt="两条理想电路从零态出发。H后接H回到零；中间插入Z改变相对符号，最后H得到一。提前测量会使最终结果变为各一半。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.15.0 · 2026-12-12</span></footer></body></html>

@@ -1,0 +1,338 @@
+{
+  "id": "178",
+  "unit_id": "T06-L0",
+  "slug": "packets-routing-hop-forwarding",
+  "track": "T06",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T06-L0",
+    "T06-L1"
+  ],
+  "prerequisites": [
+    "08",
+    "17"
+  ],
+  "original_title_zh": "一条消息怎样到达朋友手机",
+  "original_title_en": "A message’s journey",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-178"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Network packets, routing and hop-by-hop forwarding",
+    "dek": "Follow 2000 TCP-stream bytes through segmentation, sequence numbers and two routers.",
+    "scenario": "An AI answer appears gradually while bytes cross several network layers.",
+    "sections": [
+      {
+        "heading": "A visible message is not one network packet",
+        "paragraphs": [
+          "A friend receives a message, or an AI assistant reveals an answer a little at a time. Those visible pieces belong to the application. A network stack carries data through several representations: application records, a TCP byte stream, TCP segments, IP packets and link frames. Their boundaries need not coincide. One user action can span many packets, and one application read can combine data sent in different segments.",
+          "Our example starts with exactly 2000 bytes already handed to TCP. It does not equate this with 2000 plaintext business bytes: TLS records and application framing can add bytes before TCP sees them. We use IPv4 over a path with an effective MTU of 1500 bytes, a 20-byte IPv4 header and a 20-byte TCP header, both without options. Link-layer overhead is excluded from this MTU arithmetic."
+        ]
+      },
+      {
+        "heading": "Size the transport segments before sending",
+        "paragraphs": [
+          "MTU means the maximum IP-packet size allowed by the modeled link. Subtracting the two headers leaves 1500−20−20=1460 bytes of TCP data per full segment. Split the fixed stream into 1460 bytes and the remaining 540 bytes. Encapsulating each segment gives IP-packet lengths 1500 and 580 bytes. Both fit, so the model does not need IP fragmentation.",
+          "TCP segmentation and IP fragmentation are different operations. Here the sender's TCP builds two transport segments from the stream. IPv4 fragmentation would divide an IP datagram into IP fragments under its own rules. Options, tunnels, different path MTUs and IPv6 change relevant details. A real sender must respect the connection's segment-size and path constraints; our two-packet partition is a declared teaching choice, not a universal pattern for every 2000-byte send."
+        ]
+      },
+      {
+        "heading": "Sequence numbers track bytes, not display chunks",
+        "paragraphs": [
+          "Assume the handshake is complete and the first data byte has sequence number 1000. The first segment covers bytes 1000 through 2459, so the next begins at 2460. Its 540 bytes cover 2460 through 2999, leaving next sequence 3000. These symbolic numbers make byte ranges visible; they do not show actual traffic or a packet capture. The handshake and control flags are outside this displayed arithmetic.",
+          "TCP's receiver uses sequence information to provide an ordered byte stream despite losses and reordering. Retransmission can send bytes again, while the application still receives the intended stream abstraction. This transport reliability does not prove that an application action happened once or that a remote business response was saved. That separate ambiguity motivates request identity and deduplication at the application layer."
+        ]
+      },
+      {
+        "heading": "Each router chooses a next hop",
+        "paragraphs": [
+          "The sender transmits a frame toward its next hop. A router removes the incoming link wrapper, consults its forwarding information and creates an outgoing wrapper toward the next hop. In this no-NAT, no-tunnel model, endpoint IP addresses stay the same while link destination addresses change. The IP header itself is not entirely unchanged: forwarding updates TTL and the IPv4 header checksum as required.",
+          "Set the initial IPv4 TTL to 64. Two forwarding routers each decrement it once, producing 63 and then 62; the destination receives 62 and is not counted as a third forwarding router. Despite the historical name Time to Live, this is a forwarding budget, not a prediction that delivery takes 64 seconds. IPv6 uses the separate term Hop Limit. A depleted budget prevents a packet from circulating indefinitely."
+        ]
+      },
+      {
+        "heading": "Streaming AI still crosses these boundaries",
+        "paragraphs": [
+          "OpenAI's currently observed streaming guide documents semantic events delivered with server-sent events over HTTP. Those events describe model output, not TCP-packet boundaries. A renderer must parse the application protocol and handle partial data rather than assume one network read equals one event or token. This is a specific vendor interface example, not a claim that every AI service uses the same transport.",
+          "For diagnosis, keep the layers separate: a model may generate slowly, a server may buffer, or the network may delay or retransmit bytes. Watching characters appear does not identify which layer dominates. Our offline calculation checks header lengths, segment byte ranges and TTL changes only. It sends no packets, captures no traffic, calls no AI service and measures no latency or throughput."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Network packets, routing and hop-by-hop forwarding",
+      "nodes": [
+        {
+          "label": "1 · Fix the packet budget",
+          "detail": "2000 TCP-stream bytes; MTU 1500; IPv4 header 20B + TCP header 20B, no options. TLS/framing/link overhead excluded."
+        },
+        {
+          "label": "2 · Segment the stream",
+          "detail": "Payload 1460B and 540B → IP-packet lengths 1500B and 580B. This is TCP segmentation, not IP fragmentation."
+        },
+        {
+          "label": "3 · Track byte sequence",
+          "detail": "After handshake: first seq 1000, second seq 2460, next seq 3000."
+        },
+        {
+          "label": "4 · Forward across two routers",
+          "detail": "TTL 64→63→62 at destination. Next-hop link destination changes; endpoint IPs stay in this no-NAT model."
+        }
+      ],
+      "caption": "Synthetic offline teaching model; see assumptions.",
+      "alt": "Two TCP payloads of 1460 and 540 bytes become 1500- and 580-byte IPv4 packets; two routers change TTL 64 to 63 to 62 and replace link wrappers while endpoint IPs stay."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Fix the packet budget",
+        "text": "2000 TCP-stream bytes; MTU 1500; IPv4 header 20B + TCP header 20B, no options. TLS/framing/link overhead excluded."
+      },
+      {
+        "title": "2 · Segment the stream",
+        "text": "Payload 1460B and 540B → IP-packet lengths 1500B and 580B. This is TCP segmentation, not IP fragmentation."
+      },
+      {
+        "title": "3 · Track byte sequence",
+        "text": "After handshake: first seq 1000, second seq 2460, next seq 3000."
+      },
+      {
+        "title": "4 · Forward across two routers",
+        "text": "TTL 64→63→62 at destination. Next-hop link destination changes; endpoint IPs stay in this no-NAT model."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Each visible token is one network packet.",
+        "correction": "Application events, reads, TCP segments and IP packets have different boundaries."
+      },
+      {
+        "claim": "TTL 64 means 64 seconds of delivery time.",
+        "correction": "It is a forwarding budget; the two modeled routers decrement it to 62."
+      },
+      {
+        "claim": "Splitting this stream is IP fragmentation.",
+        "correction": "TCP creates segments whose IP packets already fit the MTU."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Network diagnosis separates application buffering, transport behavior and hop forwarding."
+    },
+    "ai": {
+      "title": "AI in practice",
+      "body": "Semantic AI streaming events must be parsed independently of packet/read boundaries."
+    },
+    "takeaways": [
+      "Keep representation boundaries separate.",
+      "Distinguish data length from packet length.",
+      "Treat TTL as a hop budget, not a stopwatch."
+    ],
+    "glossary": [
+      {
+        "term": "MTU",
+        "definition": "Maximum IP-packet size on the modeled link."
+      },
+      {
+        "term": "TCP segment",
+        "definition": "A transport header with a portion of the byte stream."
+      },
+      {
+        "term": "IP fragmentation",
+        "definition": "Splitting an IP datagram into IP fragments."
+      },
+      {
+        "term": "Next hop",
+        "definition": "The next link-level recipient selected by forwarding."
+      }
+    ]
+  },
+  "zh": {
+    "title": "网络分包、路由与逐跳转发",
+    "dek": "跟随2000字节TCP流，经过分段、序号与两个路由器。",
+    "scenario": "AI回答逐渐显示，同时字节经过多个网络层次。",
+    "sections": [
+      {
+        "heading": "屏幕上的一条消息，不等于一个网络包",
+        "paragraphs": [
+          "朋友收到消息，或者AI助手逐渐显示回答，屏幕上看到的片段属于应用层。网络栈会把数据放进不同表示：应用记录、TCP字节流、TCP段、IP包以及链路帧。这些边界不必重合。一次用户操作可能跨越很多包；一次应用读取，也可能合并来自不同TCP段的数据。认识这些层次，才能避免把“收到了一个片段”误解成“收到了完整业务消息”。",
+          "本例从已经交给TCP的2000字节开始，不把它无条件当作2000字节明文业务内容，因为TLS记录与应用封装在交给TCP之前还可能增加字节。路径采用IPv4，有效MTU为1500字节；IPv4首部20字节、TCP首部20字节，都不带选项。这里的MTU算术不计链路层额外开销，所有数字都属于明确的教学假设。"
+        ]
+      },
+      {
+        "heading": "先确定TCP段能装多少数据",
+        "paragraphs": [
+          "MTU表示模型链路允许的最大IP包长度。扣除两个首部，满段最多承载1500−20−20=1460字节TCP数据。将指定的2000字节流分成1460与剩余540字节，加上首部后，两个IP包分别长1500与580字节。它们都能通过，因此这个模型不需要IP分片。数据长度与整个包长度是两种量，不能把1460直接标成IP包大小。",
+          "TCP分段与IP分片是不同操作。本例是发送端TCP把字节流组织成两个传输层段；IPv4分片则是在另一套规则下把一个IP数据报拆成多个IP片段。选项、隧道、不同路径MTU和IPv6都会改变相关细节。真实发送端要遵守连接的段大小与路径限制；本例选定两包划分，不表示任意一次2000字节发送都必然生成相同包序列。"
+        ]
+      },
+      {
+        "heading": "序号追踪字节，不追踪屏幕片段",
+        "paragraphs": [
+          "假定握手已经完成，第一个数据字节序号为1000。第一段覆盖1000至2459，因此第二段从2460开始；它的540字节覆盖2460至2999，下一个序号就是3000。这些符号数值是为了看清字节区间，不是真实流量或抓包记录。握手过程和控制标志不在这段展示的算术范围内，也没有偷偷把它们消耗的序号算进数据长度。",
+          "TCP接收端利用序号，在丢失与乱序的网络之上提供有序字节流。重传可能让某些字节再次发送，但应用面对的仍是预期的流抽象。这种传输可靠性不证明某项业务只发生一次，也不证明远端业务结果已经保存。应用层仍可能遇到“请求已成功、回复却丢失”的不确定性，因此需要请求身份与去重等独立机制。"
+        ]
+      },
+      {
+        "heading": "路由器每次只决定下一跳",
+        "paragraphs": [
+          "发送端先把帧交给下一跳。路由器拆掉收到的链路包装，查转发信息，再为下一跳创建新的链路包装。本例没有NAT或隧道，所以端点IP地址保持不变，链路目标地址逐跳变化。不能说整个IP首部都不变，因为转发时TTL以及相应IPv4首部校验和仍需按规则更新。端到端身份与每段链路的送达对象因此要分开看。",
+          "初始IPv4 TTL设为64。两个转发路由器各减一次，依次成为63、62；目的端收到62，不作为第三个转发路由器再减一次。虽然历史名称叫生存时间，这里用作转发预算，不是预言包会在64秒内送达。IPv6另用跳数限制Hop Limit这个名称。预算耗尽可以阻止包在循环路径里无限转发，却不等于测量了真实经过时间。"
+        ]
+      },
+      {
+        "heading": "AI流式输出仍然跨越这些边界",
+        "paragraphs": [
+          "本次观察的OpenAI流式响应指南介绍了通过HTTP上的服务器发送事件SSE传递语义事件。这些事件描述模型输出，不是TCP包边界。界面程序应解析应用协议、处理不完整数据，而不能假定一次网络读取就对应一个事件或一个词元。这是特定厂商接口的文档例子，不说明所有AI服务都使用同一种传输方式。",
+          "排查卡顿时，应分清模型生成慢、服务器缓冲，以及网络延迟或重传。仅凭字符逐渐出现，不能判断哪个层次主导等待。本课离线计算只检查首部长度、分段字节区间和TTL变化；不会发送网络包、抓取流量、调用AI服务，也不测延迟或吞吐量。把表示边界说清楚，才有可能在真实系统里选择合适的观察位置。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "网络分包、路由与逐跳转发",
+      "nodes": [
+        {
+          "label": "1 · 固定包大小预算",
+          "detail": "2000字节TCP数据流，MTU1500；IPv4首部20B＋TCP首部20B，无选项；不计TLS/业务封装/链路额外开销。"
+        },
+        {
+          "label": "2 · 将流组织成段",
+          "detail": "数据1460B与540B→IP包1500B与580B；这是TCP分段，不是IP分片。"
+        },
+        {
+          "label": "3 · 追踪字节序号",
+          "detail": "握手后：首段序号1000，第二段2460，下一个3000。"
+        },
+        {
+          "label": "4 · 经过两个转发路由器",
+          "detail": "TTL64→63→62，到目的端为62；无NAT模型中端点IP不变，下一跳链路目标变化。"
+        }
+      ],
+      "caption": "离线教学模型；请结合假设阅读。",
+      "alt": "1460与540字节TCP数据封装为1500与580字节IPv4包；两个路由器把TTL从64减到63再到62，并更换链路包装，端点IP保持不变。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 固定包大小预算",
+        "text": "2000字节TCP数据流，MTU1500；IPv4首部20B＋TCP首部20B，无选项；不计TLS/业务封装/链路额外开销。"
+      },
+      {
+        "title": "2 · 将流组织成段",
+        "text": "数据1460B与540B→IP包1500B与580B；这是TCP分段，不是IP分片。"
+      },
+      {
+        "title": "3 · 追踪字节序号",
+        "text": "握手后：首段序号1000，第二段2460，下一个3000。"
+      },
+      {
+        "title": "4 · 经过两个转发路由器",
+        "text": "TTL64→63→62，到目的端为62；无NAT模型中端点IP不变，下一跳链路目标变化。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "每个可见词元就是一个网络包。",
+        "correction": "应用事件、读取、TCP段与IP包具有不同边界。"
+      },
+      {
+        "claim": "TTL64表示64秒送达时间。",
+        "correction": "它是转发预算；本例两个路由器把它减到62。"
+      },
+      {
+        "claim": "这里把流拆开就是IP分片。",
+        "correction": "TCP先分段，封装后的IP包已经符合MTU。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "网络诊断要分清应用缓冲、传输行为与逐跳转发。"
+    },
+    "ai": {
+      "title": "AI应用",
+      "body": "AI语义流事件的解析不能依赖包或读取边界。"
+    },
+    "takeaways": [
+      "分清各层表示边界。",
+      "区分数据长度与包长度。",
+      "TTL是转发预算，不是秒表。"
+    ],
+    "glossary": [
+      {
+        "term": "MTU",
+        "definition": "模型链路允许的最大IP包大小。"
+      },
+      {
+        "term": "TCP段",
+        "definition": "传输层首部加上一段字节流数据。"
+      },
+      {
+        "term": "IP分片",
+        "definition": "把IP数据报拆成多个IP片段。"
+      },
+      {
+        "term": "下一跳",
+        "definition": "转发所选择的下一个链路接收者。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "rfc9293",
+      "title": "IETF RFC9293: TCP",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+      "supports": "Byte streams, segments, sequence numbers and sizing.",
+      "supports_zh": "字节流、分段、序号与大小。",
+      "checked": "2026-12-11",
+      "published_at": "2022-08",
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "rfc791",
+      "title": "IETF RFC791: Internet Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc791.html",
+      "supports": "IPv4 header fields and distinct IP fragmentation mechanism.",
+      "supports_zh": "IPv4首部字段与独立IP分片机制。",
+      "checked": "2026-12-11",
+      "published_at": "1981-09",
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "rfc1812",
+      "title": "IETF RFC1812: IPv4 Router Requirements",
+      "url": "https://www.rfc-editor.org/rfc/rfc1812.html",
+      "supports": "Forwarding and TTL-decrement requirements; TTL does not predict elapsed seconds.",
+      "supports_zh": "转发与TTL递减要求；TTL不预测经过秒数。",
+      "checked": "2026-12-11",
+      "published_at": "1995-06",
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "openai-stream",
+      "title": "OpenAI: Streaming API responses",
+      "url": "https://developers.openai.com/api/docs/guides/streaming-responses",
+      "supports": "Current documented semantic events over HTTP/SSE; not packet boundaries.",
+      "supports_zh": "当前文档中的HTTP/SSE语义事件，不是包边界。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

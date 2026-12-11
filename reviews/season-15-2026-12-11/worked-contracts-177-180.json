@@ -1,0 +1,217 @@
+{
+  "177": {
+    "inputs": {
+      "w0": 1,
+      "v0": 0,
+      "learning_rate": 0.1,
+      "momentum": 0.9,
+      "gradients": [
+        2,
+        -1
+      ],
+      "formula": "v=.9v+g; w=w−.1v"
+    },
+    "trace": [
+      {
+        "step": 0,
+        "g": 2,
+        "v": 2,
+        "w": 0.8
+      },
+      {
+        "checkpoint": {
+          "w": 0.8,
+          "v": 2,
+          "next_step": 1
+        }
+      },
+      {
+        "step": 1,
+        "g": -1,
+        "v": 0.8,
+        "w": 0.72
+      },
+      {
+        "weight_only": {
+          "w_restored": 0.8,
+          "v_reset": 0,
+          "next_g": -1,
+          "next_v": -1,
+          "next_w": 0.9
+        }
+      }
+    ],
+    "expected": {
+      "uninterrupted": 0.72,
+      "full_resume": 0.72,
+      "weight_only_resume": 0.9
+    },
+    "assumptions": [
+      "predetermined scalar gradients, no real loss/model/training",
+      "no weight decay,dampening,Nesterov",
+      "next_step1 is zero-based index of next gradient",
+      "fullcheckpoint sufficient only for fixed process; RNG,data,scheduler,versions matter generally"
+    ],
+    "counterexample": "Weight-only restore discards momentum and changes next result0.72→0.9.",
+    "evidence_scope": "Two exact scalar updates and local structured checkpoint; no framework training,distributed snapshot benchmark,hardware recovery or production reproducibility claim."
+  },
+  "178": {
+    "inputs": {
+      "tcp_stream_bytes": 2000,
+      "ip_version": 4,
+      "mtu_bytes": 1500,
+      "ipv4_header_bytes": 20,
+      "tcp_header_bytes": 20,
+      "options": false,
+      "initial_sequence": 1000,
+      "initial_ttl": 64,
+      "forwarding_routers": 2
+    },
+    "trace": [
+      {
+        "payload": 1460,
+        "ip_packet": 1500,
+        "sequence": 1000,
+        "byte_range": [
+          1000,
+          2459
+        ]
+      },
+      {
+        "payload": 540,
+        "ip_packet": 580,
+        "sequence": 2460,
+        "byte_range": [
+          2460,
+          2999
+        ]
+      },
+      {
+        "next_sequence": 3000
+      },
+      {
+        "ttl": [
+          64,
+          63,
+          62
+        ],
+        "destination_receives": 62
+      }
+    ],
+    "expected": {
+      "payloads": [
+        1460,
+        540
+      ],
+      "ip_lengths": [
+        1500,
+        580
+      ],
+      "sequences": [
+        1000,
+        2460
+      ],
+      "next_sequence": 3000,
+      "destination_ttl": 62
+    },
+    "assumptions": [
+      "already-handed-toTCP stream bytes, not automatically plaintext business bytes",
+      "TLS/application framing/link overhead excluded",
+      "post-handshake symbolic sequence arithmetic,noNAT/tunnel",
+      "each modeled forwarding router decrements once; destination not a forwarding hop",
+      "TCPsegmentation,notIPfragmentation"
+    ],
+    "counterexample": "Visible token/event/read boundaries need not equal segment/packet boundaries; TTL64 does not promise64seconds.",
+    "evidence_scope": "Finite byte-length,sequence,TTL model; no traffic capture,real network or AI request,latency/throughput measurement."
+  },
+  "179": {
+    "inputs": {
+      "trusted_actors": [
+        "Alice",
+        "Bob"
+      ],
+      "key": "K",
+      "amount_cny_cents": 1200,
+      "changed_amount": 1300,
+      "alice_expiry_minute": 30,
+      "retry_times": [
+        0,
+        5,
+        6,
+        31
+      ],
+      "protocol": "server-issued keys with retained issuance/expiry history"
+    },
+    "trace": [
+      "Alice0/K/1200→order1",
+      "Alice5/K/1200→returnorder1",
+      "Alice6/K/1300→rejectmismatch",
+      "Bob/K/1200→order2(separateactor)",
+      "Alice31/K→rejectexpired",
+      "injectedprecommitfailure→rollbacktoyorderandledger",
+      "separateunsafeprune+reissue+reaccept→extraorder"
+    ],
+    "expected": {
+      "alice_first": "order1",
+      "alice_replay": "order1",
+      "changed_payload": "rejected",
+      "bob": "order2",
+      "expired": "rejected",
+      "transaction_failure": "rolled back"
+    },
+    "assumptions": [
+      "trusted already-authenticated actor supplied to finite model; no real authentication or payment",
+      "amounts inCNYcents1200=12yuan",
+      "ledger and order coordinated in local in-memorySQLite transaction with uniqueactor/key",
+      "known expired/unknown issued keys rejected according to this explicit policy",
+      "history needed to identify oldreplay; no universalretention"
+    ],
+    "counterexample": "Deleting allhistory then accepting a reissued key asnew can duplicate; finite window not unlimited exactly-once effect.",
+    "evidence_scope": "Local finite ledger/replay/mismatch/scope/expiry/rollback checks; no concurrent,durable crash,externalpayment or universalidempotency guarantee."
+  },
+  "180": {
+    "inputs": {
+      "allowed_regions": [
+        "R1",
+        "R2"
+      ],
+      "forbidden_regions": [
+        "R3"
+      ],
+      "latency_ms": {
+        "R1": 40,
+        "R2": 70,
+        "R3": 20
+      },
+      "required_data_version": 8,
+      "initial_versions": {
+        "R1": 8,
+        "R2": 8,
+        "R3": 8
+      }
+    },
+    "trace": [
+      "filtertrustedpolicy→R1,R2",
+      "healthy/currentR1v8andR2v8→chooseR1(40<70)",
+      "R1fails,R2v8healthy→R2",
+      "R1fails,R2v7→rejectstale",
+      "noallowedhealthycurrent→refuse; neverR3"
+    ],
+    "expected": {
+      "normal": "R1",
+      "r1_failed_r2_v8": "R2",
+      "r1_failed_r2_v7": "refused",
+      "no_eligible": "refused",
+      "forbidden_fastest": "never selected"
+    },
+    "assumptions": [
+      "syntheticlatencies,fictionalregions,trustworthytenantpolicy",
+      "eligibilityandminversionbeforelatency",
+      "no automatic permission expansiononfailure",
+      "routing/storage/processing/logs/backups/support separate scopes",
+      "no universal residency law/providerSLAclaim"
+    ],
+    "counterexample": "FasterforbiddenR3cannotwin;healthybutstaleR2v7cannotanswerunderrequired8.",
+    "evidence_scope": "Finite eligibility/health/version/latency selector; no customerdata movement,network test,provider timing,legalopinion or residencycertification."
+  }
+}

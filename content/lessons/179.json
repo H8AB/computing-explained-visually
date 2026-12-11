@@ -1,0 +1,326 @@
+{
+  "id": "179",
+  "unit_id": "T06-L3",
+  "slug": "idempotency-keys-retention",
+  "track": "T06",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T06-L3",
+    "T07-L2"
+  ],
+  "prerequisites": [
+    "20",
+    "22"
+  ],
+  "original_title_zh": "观察一次服务失败",
+  "original_title_en": "Observe a service failure",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-179"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Idempotency keys, request identity and deduplication retention",
+    "dek": "A request ledger makes the actor, payload and expiry policy part of the guarantee.",
+    "scenario": "A shopping assistant times out after submitting an order and must decide how to retry.",
+    "sections": [
+      {
+        "heading": "A timeout leaves the outcome uncertain",
+        "paragraphs": [
+          "A shopping assistant asks a service to create an order. The service may commit the order and then lose the response. From the client's timeout alone, it cannot distinguish that case from a request that never reached the service. Retrying with a new identity can create a second order. Transport reliability and a persuasive AI explanation do not resolve this application-level ambiguity.",
+          "An idempotent operation has the same intended effect when repeated as when applied once, under its defined conditions. An idempotency key can help a service recognize retries of one logical request. It needs a complete contract: who owns the key, which operation and payload it identifies, how records are committed, and how long recognition remains possible. A string in an HTTP header is not by itself that contract."
+        ]
+      },
+      {
+        "heading": "Identity includes the trusted actor and the request",
+        "paragraphs": [
+          "In our fictional service, Alice and Bob are assumed already authenticated, and each key is scoped by trusted actor identity. At minute 0, Alice submits server-issued key K with an amount of 1200 CNY cents, meaning 12 yuan, and creates order1. The service records the actor, key, request fingerprint and result. The amount is a synthetic order field, not an actual charge or a payment-provider integration.",
+          "At minute 5 Alice repeats K with the same amount and receives order1 again. At minute 6 she sends K with amount 1300; the service rejects the payload mismatch instead of silently returning an unrelated success or creating another order. Bob can use the same textual K in his own scope and create order2. His authenticated actor identity differs, so those two ledger identities are not the same request."
+        ]
+      },
+      {
+        "heading": "Commit the effect and recognition record together",
+        "paragraphs": [
+          "The service must coordinate creating an order with remembering that it was created. Otherwise a crash between those steps can leave an effect without its deduplication record, or a success record without the effect. The local example uses an in-memory SQLite transaction and a unique actor/key constraint. Injecting a failure before commit rolls back both the toy order and its ledger entry.",
+          "That finite test does not establish concurrent behavior, crash-durable storage or atomicity with an external payment system. Real effects in another service require a wider protocol and reconciliation strategy. Request fingerprints also need a defined representation: equivalent fields should not accidentally look different, and changed intent must not reuse an old identity. Keep authorization separate from deduplication; recognizing a key does not grant its caller permission."
+        ]
+      },
+      {
+        "heading": "Retention limits recognition, not the meaning of the word",
+        "paragraphs": [
+          "This teaching protocol retains a record that Alice's issued key expires at minute 30. A retry at minute 31 is rejected as expired. It is a deliberate server-issued-key and retained-history policy, not an industry-wide retention rule. The expired marker or verifiable issuance record is still available. If all identifying history were lost, the server could not magically recognize an arbitrarily late replay of the old request.",
+          "A separate unsafe counterexample deletes the old record and accepts a reissued key as new; replaying the request can then create an extra order. This shows why a finite deduplication window does not imply an unlimited exactly-once effect guarantee. Retention trades storage and privacy requirements against the supported retry horizon. Clients need an expiry response and a way to inspect the prior result rather than blindly manufacture a fresh key."
+        ]
+      },
+      {
+        "heading": "AI tools inherit the service contract",
+        "paragraphs": [
+          "Stripe's current documentation distinguishes its API v1 and API v2 retry behavior and specifies a retention policy for API v1. AWS's Builders' Library discusses client request identities, late arrivals and changed intent. These are provider-specific designs, not permission to copy one retention number into every service. Our thirty-minute rejection policy differs deliberately from a service that may treat a removed key as a new request.",
+          "The MCP specification documents tools that language models can call in external systems. An AI assistant repeating a tool call after uncertainty must preserve logical request identity and respect the server's authorization and retry contract; tool metadata alone cannot enforce the business effect. Our offline ledger checks replay, mismatch, actor scope, expiry and rollback. It makes no real order, charges no money and claims no universal exactly-once or indefinite deduplication guarantee."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Idempotency keys, request identity and deduplication retention",
+      "nodes": [
+        {
+          "label": "1 · Create once in Alice’s scope",
+          "detail": "Minute 0: trusted Alice + issued K + amount 1200 CNY cents → order1."
+        },
+        {
+          "label": "2 · Replay or reject changed intent",
+          "detail": "Minute 5 same payload→order1. Minute 6 amount 1300 with K→reject mismatch."
+        },
+        {
+          "label": "3 · Separate actors",
+          "detail": "Trusted Bob + same textual K→order2; actor/key identity is different."
+        },
+        {
+          "label": "4 · Apply the stated expiry policy",
+          "detail": "Known Alice K expires at 30; retry at 31→reject. Unsafe prune-and-reaccept can duplicate."
+        }
+      ],
+      "caption": "Synthetic offline teaching model; see assumptions.",
+      "alt": "A timeline shows Alice’s order1 replayed at minute 5, a changed amount rejected at6, Bob’s separate order2, and Alice’s known expired key rejected at31 under the stated 30-minute policy."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Create once in Alice’s scope",
+        "text": "Minute 0: trusted Alice + issued K + amount 1200 CNY cents → order1."
+      },
+      {
+        "title": "2 · Replay or reject changed intent",
+        "text": "Minute 5 same payload→order1. Minute 6 amount 1300 with K→reject mismatch."
+      },
+      {
+        "title": "3 · Separate actors",
+        "text": "Trusted Bob + same textual K→order2; actor/key identity is different."
+      },
+      {
+        "title": "4 · Apply the stated expiry policy",
+        "text": "Known Alice K expires at 30; retry at 31→reject. Unsafe prune-and-reaccept can duplicate."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A random key makes every retry safe forever.",
+        "correction": "Recognition requires a defined scope, consistent records and a supported retry horizon."
+      },
+      {
+        "claim": "Same textual key always means same request.",
+        "correction": "Trusted actor, operation and payload determine the intended identity."
+      },
+      {
+        "claim": "Thirty minutes is a universal idempotency rule.",
+        "correction": "It is this teaching protocol’s explicit rejection policy, supported by retained issuance history."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Service teams coordinate effect records, replay responses and retention policies."
+    },
+    "ai": {
+      "title": "AI in practice",
+      "body": "AI tools need stable logical identities across retries; generated descriptions do not enforce deduplication."
+    },
+    "takeaways": [
+      "Define actor and request identity.",
+      "Coordinate the effect and ledger.",
+      "State the supported retry horizon."
+    ],
+    "glossary": [
+      {
+        "term": "Idempotent",
+        "definition": "Repeated application has the same intended effect under defined conditions."
+      },
+      {
+        "term": "Idempotency key",
+        "definition": "An identifier used to recognize a logical request."
+      },
+      {
+        "term": "Deduplication ledger",
+        "definition": "Records used to recognize completed requests and replay their results."
+      },
+      {
+        "term": "Retention",
+        "definition": "How long required recognition information remains available."
+      }
+    ]
+  },
+  "zh": {
+    "title": "幂等键、请求身份与去重保留期限",
+    "dek": "请求台账把用户、参数与到期策略都纳入保证。",
+    "scenario": "购物助手提交订单后超时，需要决定怎样重试。",
+    "sections": [
+      {
+        "heading": "超时之后，结果仍可能不确定",
+        "paragraphs": [
+          "购物助手请求服务创建订单，服务可能已经提交订单，却在返回结果时断线。客户端仅凭超时，无法区分“已经成功但回复丢失”和“请求根本没到”。此时若换一个新身份重试，就可能产生第二单。TCP可靠传输不能解决这项业务歧义，AI给出很肯定的说明也不能代替远端实际状态。重试需要知道的，不只是请求有没有发出。",
+          "幂等操作指在明确条件下，重复应用与应用一次具有相同的预期效果。幂等键可以帮助服务识别同一逻辑请求的重试，但需要完整约定：键属于谁、标识哪项操作与参数、记录如何提交、识别能力保留多久。仅仅在HTTP首部放一个字符串，并不会自动实现这些机制，更不能自动得到无限期的业务效果只发生一次保证。"
+        ]
+      },
+      {
+        "heading": "身份包含可信用户，也包含具体请求",
+        "paragraphs": [
+          "本例假定Alice和Bob的身份已经过验证，再按可信用户划分键的范围。第0分钟，Alice使用服务端签发的K提交金额1200分，即12元，创建order1。服务记录用户、键、请求指纹与结果。金额是教学订单字段，不会实际扣款，也没有接入支付服务。不能根据用户自己随意填写的名字建立隔离边界，应使用已经认证的身份。",
+          "第5分钟，Alice用相同K和金额重试，返回已有order1；第6分钟改成1300分仍用K，服务拒绝参数不匹配，而不是悄悄返回无关成功或另建订单。Bob在自己的用户范围使用同样的文字K，可以创建order2，因为认证身份不同，台账里的请求身份也不同。键的字符串相同，与整个请求身份相同，是两个不同判断。"
+        ]
+      },
+      {
+        "heading": "效果与识别记录要协调提交",
+        "paragraphs": [
+          "服务必须协调“创建订单”与“记住订单已经创建”。否则两步之间崩溃，可能留下有效订单却没有去重记录，也可能留下成功记录却没有实际效果。配套离线例子使用内存SQLite事务，并为用户与键设置唯一约束。提交之前注入失败时，教学订单和台账条目一起回滚，让读者看到协调边界为什么重要。",
+          "这项有限检查没有证明并发请求的全部行为、崩溃后的持久恢复，也没有证明与外部支付系统原子提交。效果若发生在另一个服务，还需要更广的协议与对账策略。请求指纹也要有明确表示规则，避免相同字段因编码不同被误判，又要防止改变意图后继续复用旧身份。授权与去重仍然分开：识别到一个键，并不赋予调用者操作权限。"
+        ]
+      },
+      {
+        "heading": "保留期限约束识别能力",
+        "paragraphs": [
+          "本课协议保留了Alice所获K在第30分钟到期的记录，因此第31分钟重试会被明确拒绝。这是选定的“服务端签发＋保留历史”策略，不是整个行业统一的保留时间。拒绝之所以可行，是因为过期标记或可验证的签发记录仍然存在。如果所有识别历史都消失，服务端不能凭空识别任意晚到的旧请求重放。",
+          "另一个刻意不安全的反例先删除旧记录，再把重新签发的键当成新请求接受，重放就可能创建额外订单。这说明有限去重窗口不等于无限期效果只发生一次保证。保留期限需要权衡存储、隐私要求与支持的重试时间范围；客户端也需要明确的过期响应和查询既有结果的方法，而不是遇到不确定性就盲目换键。"
+        ]
+      },
+      {
+        "heading": "AI调用工具，同样继承服务约定",
+        "paragraphs": [
+          "本次核对的Stripe文档区分APIv1与APIv2的重试行为，并为APIv1说明保留策略；AWS Builders' Library讨论客户端请求身份、迟到请求和意图变化。这些都是特定服务的设计，不能把某个保留数字抄成所有系统的通则。本例30分钟后拒绝，与删除旧键后可能把它当新请求的服务有意不同。",
+          "MCP规范介绍语言模型可以调用、连接外部系统的工具。AI助手在结果不明时再次调用，仍应保留逻辑请求身份，并遵守服务的授权与重试约定；工具元数据本身不能强制业务效果。本课离线台账只检查重放、参数冲突、用户范围、到期和回滚，不创建真实订单、不付款，也不声称普遍实现效果恰好一次或无限期去重。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "幂等键、请求身份与去重保留期限",
+      "nodes": [
+        {
+          "label": "1 · 在Alice范围内创建",
+          "detail": "第0分钟：可信Alice＋签发K＋金额1200分→order1。"
+        },
+        {
+          "label": "2 · 重放或拒绝意图变化",
+          "detail": "第5分钟相同参数→order1；第6分钟同K改1300分→拒绝不匹配。"
+        },
+        {
+          "label": "3 · 分开用户范围",
+          "detail": "可信Bob用同样文字K→order2；用户/键身份不同。"
+        },
+        {
+          "label": "4 · 执行明确到期策略",
+          "detail": "已知AliceK第30分钟到期，第31分钟重试→拒绝；删历史后重新接受可能重复。"
+        }
+      ],
+      "caption": "离线教学模型；请结合假设阅读。",
+      "alt": "时间线显示Alice的order1在第5分钟重放，第6分钟改金额被拒绝，Bob有独立order2；在本课30分钟到期策略下，Alice已知过期键在第31分钟被拒绝。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 在Alice范围内创建",
+        "text": "第0分钟：可信Alice＋签发K＋金额1200分→order1。"
+      },
+      {
+        "title": "2 · 重放或拒绝意图变化",
+        "text": "第5分钟相同参数→order1；第6分钟同K改1300分→拒绝不匹配。"
+      },
+      {
+        "title": "3 · 分开用户范围",
+        "text": "可信Bob用同样文字K→order2；用户/键身份不同。"
+      },
+      {
+        "title": "4 · 执行明确到期策略",
+        "text": "已知AliceK第30分钟到期，第31分钟重试→拒绝；删历史后重新接受可能重复。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "随机键让任何重试永远安全。",
+        "correction": "识别需要明确范围、一致记录与支持的重试期限。"
+      },
+      {
+        "claim": "文字键相同就一定是同一请求。",
+        "correction": "可信用户、操作和参数共同确定预期身份。"
+      },
+      {
+        "claim": "30分钟是通用幂等规则。",
+        "correction": "它只是本课保留签发历史后明确拒绝的教学协议。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "服务团队协调业务效果、重放结果与保留策略。"
+    },
+    "ai": {
+      "title": "AI应用",
+      "body": "AI工具重试需要稳定逻辑身份；生成的说明不能强制去重。"
+    },
+    "takeaways": [
+      "定义用户与请求身份。",
+      "协调效果与台账。",
+      "说明支持的重试期限。"
+    ],
+    "glossary": [
+      {
+        "term": "幂等",
+        "definition": "明确条件下，重复应用具有相同预期效果。"
+      },
+      {
+        "term": "幂等键",
+        "definition": "用于识别一次逻辑请求的标识。"
+      },
+      {
+        "term": "去重台账",
+        "definition": "用于识别已完成请求并重放结果的记录。"
+      },
+      {
+        "term": "保留期限",
+        "definition": "识别所需信息可以保留多久。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "stripe-idempotency",
+      "title": "Stripe: Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "supports": "Provider-specific retry/result/retention semantics; APIv1 andv2 distinguished.",
+      "supports_zh": "厂商特定重试、结果与保留语义，区分APIv1/v2。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "aws-idempotency",
+      "title": "AWS Builders’ Library: Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "supports": "Client request identity, late arrivals and changed intent.",
+      "supports_zh": "客户端请求身份、迟到请求与意图变化。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "mcp-tools",
+      "title": "MCP specification: Tools",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "supports": "Language-model tools interact with external systems; annotations need trust.",
+      "supports_zh": "语言模型工具与外部系统交互，注解需要可信来源。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11",
+      "source_version": "2025-11-25 specification"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

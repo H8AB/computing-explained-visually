@@ -1,0 +1,226 @@
+{
+  "173": {
+    "inputs": {
+      "CPU_count": 1,
+      "policy": "nonpreemptive FCFS ready CPU bursts; A wins initial tie",
+      "A": [
+        "CPU1",
+        "I/O2",
+        "CPU2"
+      ],
+      "B": [
+        "CPU2"
+      ]
+    },
+    "trace": [
+      [
+        0,
+        1,
+        "A"
+      ],
+      [
+        1,
+        3,
+        "B"
+      ],
+      [
+        3,
+        5,
+        "A"
+      ]
+    ],
+    "result": {
+      "completion": {
+        "B": 3,
+        "A": 5
+      },
+      "ready_wait": {
+        "A": 0,
+        "B": 1
+      },
+      "A_blocked": 2,
+      "CPU_busy": 5,
+      "makespan": 5,
+      "serial_no_overlap_makespan": 7
+    },
+    "assumptions": [
+      "One idealCPU; no context switch overhead.",
+      "Both ready0, independent I/O; no other bottleneck."
+    ],
+    "counterexample": "If both jobs continuously requireCPU there is no I/O interval to fill with this mechanism.",
+    "source_boundary": "Conceptual state/scheduler distinction; supplied schedule is not a realOS trace or service measurement.",
+    "lesson_id": "173",
+    "offline_example": "examples/processes-and-resource-boundaries",
+    "source_urls": [
+      "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html",
+      "https://man7.org/linux/man-pages/man7/sched.7.html",
+      "https://man7.org/linux/man-pages/man2/read.2.html"
+    ]
+  },
+  "174": {
+    "inputs": {
+      "trusted_records": "invoice 7\ninvoice 5\n",
+      "shell": false,
+      "environment": {
+        "DEMO_MODE": "before"
+      },
+      "timeout_seconds": 2
+    },
+    "trace": [
+      "launch supplied fixed child via explicit argv",
+      "communicate records and close stdin forEOF",
+      "child validates,adds7+5,prints12",
+      "capture stdout,stderr,exit status"
+    ],
+    "result": {
+      "valid": {
+        "stdout": "12\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "invalid": {
+        "stdout": "",
+        "stderr": "invalid invoice record\n",
+        "exit_code": 2
+      },
+      "environment": {
+        "child_values": [
+          "before",
+          "changed"
+        ],
+        "parent_value": "before"
+      }
+    },
+    "assumptions": [
+      "Fixed trusted child source, no external/user program.",
+      "Only public minimal environment, not copied credentials.",
+      "Stream framing supplied by text line reader."
+    ],
+    "counterexample": "Leaving the writer open can make an EOF-based reader keep waiting; pipe reads do not inherently preserve line boundaries.",
+    "source_boundary": "Actual local fixed subprocess execution; no network, arbitrary-code boundary or strict real-time deadline experiment.",
+    "lesson_id": "174",
+    "offline_example": "examples/processes-and-resource-boundaries",
+    "source_urls": [
+      "https://docs.python.org/3/library/subprocess.html",
+      "https://man7.org/linux/man-pages/man7/pipe.7.html",
+      "https://man7.org/linux/man-pages/man2/execve.2.html"
+    ]
+  },
+  "175": {
+    "inputs": {
+      "priorities": "H>M>L",
+      "CPU_count": 1,
+      "arrivals": {
+        "L": 0,
+        "H": 1,
+        "M": 2
+      },
+      "work": {
+        "L": 3,
+        "H": 1,
+        "M": 4
+      },
+      "lock": "L owns initially; H blocks immediately at1; M does not use lock"
+    },
+    "trace": {
+      "without": [
+        [
+          0,
+          2,
+          "L"
+        ],
+        [
+          2,
+          6,
+          "M"
+        ],
+        [
+          6,
+          7,
+          "L"
+        ],
+        [
+          7,
+          8,
+          "H"
+        ]
+      ],
+      "with": [
+        [
+          0,
+          3,
+          "L"
+        ],
+        [
+          3,
+          4,
+          "H"
+        ],
+        [
+          4,
+          8,
+          "M"
+        ]
+      ]
+    },
+    "result": {
+      "H_lock_wait_without": 6,
+      "H_lock_wait_with": 2,
+      "H_completion_without": 8,
+      "H_completion_with": 4,
+      "total_CPU_work_both": 8,
+      "batch_end_both": 8
+    },
+    "assumptions": [
+      "Preemptive fixed priorities, zero overhead.",
+      "H immediate blocking costs no CPU in this model.",
+      "Owner temporary boost begins at1 and is removed upon unlock3."
+    ],
+    "counterexample": "A two-lock dependency cycle can still deadlock; inheritance does not bound arbitrary critical-section work or I/O.",
+    "source_boundary": "Deterministic tick-derived symbolic scheduler; no native thread-priority experiment or hardware latency guarantee.",
+    "lesson_id": "175",
+    "offline_example": "examples/processes-and-resource-boundaries",
+    "source_urls": [
+      "https://docs.kernel.org/locking/rt-mutex.html",
+      "https://docs.kernel.org/locking/pi-futex.html",
+      "https://man7.org/linux/man-pages/man7/sched.7.html"
+    ]
+  },
+  "176": {
+    "inputs": {
+      "cpu.max": "200000 100000",
+      "cpu_units": "microseconds",
+      "runnable_threads": 4,
+      "memory_limit_mib": 512,
+      "charged_unreclaimable_mib": 480,
+      "additional_mib": 64
+    },
+    "trace": [
+      "CPU quota/period200000/100000=2 nominal CPU-equivalents",
+      "480+64=544>512→deny",
+      "denied request leaves480 charged",
+      "boundary counterexample480+32=512→admit"
+    ],
+    "result": {
+      "nominal_CPU_equivalents": 2,
+      "proposed_mib": 544,
+      "admitted": false,
+      "charged_after_mib": 480,
+      "limit_bytes": 536870912
+    },
+    "assumptions": [
+      "Sharedhostkernel; namespace views, cgroups, credentials andseccomp have distinct roles.",
+      "No-reclaim teaching policy: already charged480MiB is unreclaimable, no swap/relief.",
+      "512MiB is readable units, not a literal complete control-file command."
+    ],
+    "counterexample": "Quota does not reserve cores; actual kernel allocation can invoke reclaim/OOM rather than follow this teaching denial policy.",
+    "source_boundary": "Current kernel documentation supports controls; offline arithmetic/policy only. No Docker, privileges, cgroup configuration or complete sandbox validation.",
+    "lesson_id": "176",
+    "offline_example": "examples/processes-and-resource-boundaries",
+    "source_urls": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+      "https://man7.org/linux/man-pages/man2/seccomp.2.html"
+    ]
+  }
+}

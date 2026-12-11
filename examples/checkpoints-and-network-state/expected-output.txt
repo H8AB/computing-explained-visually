@@ -1,0 +1,14 @@
+177 full-run states: [{'next_step': 1, 'w': 0.8, 'v': 2.0}, {'next_step': 2, 'w': 0.72, 'v': 0.8}]
+177 full checkpoint resumed w: 0.72 weight-only resumed w: 0.9
+178 TCP supplied-stream segments: [{'sequence': 1000, 'payload_bytes': 1460, 'ip_packet_bytes': 1500}, {'sequence': 2460, 'payload_bytes': 540, 'ip_packet_bytes': 580}] next sequence: 3000
+178 IPv4 forwarding: ([{'link': 'source→R1', 'destination_ip': '198.51.100.20', 'next_hop': 'R1', 'ttl': 64}, {'link': 'R1→R2', 'destination_ip': '198.51.100.20', 'next_hop': 'R2', 'ttl': 63}, {'link': 'R2→destination', 'destination_ip': '198.51.100.20', 'next_hop': 'destination', 'ttl': 62}], None)
+179 Alice first: (1, True)
+179 Alice retry: (1, False)
+179 changed payload: rejected
+179 Bob separate actor: (2, True)
+179 known expired key: rejected; order count: 2
+179 separate unsafe prune/reaccept contract: order count 2
+180 allowed/current healthy route: R1
+180 R1 failure route: R2
+180 stale remaining allowed region: None (fail closed)
+Scope: predetermined gradients, packet arithmetic, sequential in-memory SQL and ordered policy snapshots; no AI training, actual payment, packet capture, network timing or residency-law certification

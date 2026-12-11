@@ -1,0 +1,252 @@
+{
+  "review_type": "Second AI content and visual cross-check",
+  "reviewer": "AI second reviewer /root/seasons14_15_a, separate from authors of173–176",
+  "reviewed_at": "2026-12-11T22:40:33.176738+08:00",
+  "status": "passed",
+  "scope": {
+    "lesson_ids": [
+      "173",
+      "174",
+      "175",
+      "176"
+    ],
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "selected_posters": 8
+  },
+  "limitations": [
+    "AI second review, not independent human expert certification or learner validation.",
+    "All 8 final PNGs actually displayed with view_image; this reviewer did not generate or edit these 8 images.",
+    "Read both complete bilingual editions and supporting fields, checked 11 unique primary-source pages and relevant technical sections, and re-read the final author/root copyedits.",
+    "No real kernel scheduling, Docker/cgroup changes, external/network tool execution, AI model run or security/performance certification."
+  ],
+  "semantic_hash_contract": {
+    "fields": [
+      "id",
+      "unit_id",
+      "slug",
+      "prerequisites",
+      "en",
+      "zh",
+      "sources"
+    ],
+    "serialization": "json.dumps({k: lesson[k] for k in fields}, sort_keys=True, ensure_ascii=False).encode('utf-8') using Python default separators; no trailing newline"
+  },
+  "lesson_fingerprints": {
+    "173": {
+      "path": "work/season15-staging/173-176/content/lessons/173.json",
+      "file_sha256": "f46b4acbde7155a18ac0efbfdba5fd376973e9e72357c6a23e1c3796c936bc72",
+      "semantic_sha256": "926f0d38fa3cdd841651b55dd27a6ffe42a3b00f83573e88fd208ee739531aba"
+    },
+    "174": {
+      "path": "work/season15-staging/173-176/content/lessons/174.json",
+      "file_sha256": "4a2b7e110c64e921f4b56b6bb7901cf3777d644723ac38bcdf952fca72622a8a",
+      "semantic_sha256": "ca10afb2d22e4a0c54e9e9a37e4d48ee757d0bdbe31473ee6acb517772b46d33"
+    },
+    "175": {
+      "path": "work/season15-staging/173-176/content/lessons/175.json",
+      "file_sha256": "d809a69c6f979e973218ac95634e1d32dedb6bd2be3d3f7c630af9006d37cf3e",
+      "semantic_sha256": "9f1e21af0d9e137d886efa5219ee2010fb3d1cdc2205e47577e117f2b0f7b5c5"
+    },
+    "176": {
+      "path": "work/season15-staging/173-176/content/lessons/176.json",
+      "file_sha256": "888f24ded95a99ff4983e2f303ae989c0efc0b1da9f500c2de943a0077b8b7eb",
+      "semantic_sha256": "1bf99c91e3d72c2d8d2498cb13672c86a19adb5d120d61e3df490d57e8264c41"
+    }
+  },
+  "artifacts": [
+    {
+      "lesson_id": "173",
+      "language": "en",
+      "path": "work/season15-staging/173-176/visual-assets/en/173.png",
+      "sha256": "7cc7660b9c8a1b48e1d14509f06a466ab1f43a1fe6d3431865df0ffd55db5cff",
+      "inspection": "Actually displayed final EN poster with view_image. Ready→running, running→blocked, blocked→ready and running→finished semantics align with the model. CPU lane A0–1/B1–3/A3–5 and independent I/O1–3 are distinct; B completion 3/A5, A ready-wait 0/B1, blocked 2/0 and busy 5/5 correct. No two-core or measured performance claim.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "lesson_id": "173",
+      "language": "zh",
+      "path": "work/season15-staging/173-176/visual-assets/zh/173.png",
+      "sha256": "a1bc1d376d21fc3c123fe3b7fb34116551884c59e20aa7e7c5699e40544dfa42",
+      "inspection": "Actually displayed final ZH poster with view_image. The corrected I/O-completion arrow returns blocked to ready. All five equal time cells, both completions, ready/blocked table and serial 7 versus overlap 5 are correct. Retrieval/report illustrations integrate AI context without claiming a measured service gain.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "lesson_id": "174",
+      "language": "en",
+      "path": "work/season15-staging/173-176/visual-assets/en/174.png",
+      "sha256": "22222b17bf66f145bdf92057397e296dac68df546b80b2a6781890dab310e4dc",
+      "inspection": "Actually displayed final EN poster with view_image. stdin arrow goes parent→child; stdout/stderr/status return child→parent. Two exact invoice lines sum 7+5=12, EOF closes finite input, stdout 12 plus newline/stderr empty/exit 0, invalid diagnostic and exit 2 are correct. Byte chunks invo|ice 7\\n|invo|ice 5\\n reconstruct lines; no backward environment mutation.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "lesson_id": "174",
+      "language": "zh",
+      "path": "work/season15-staging/173-176/visual-assets/zh/174.png",
+      "sha256": "c953cfc94605bb16af9d452640805f0f98d3827f3114539390b0896b6d144de0",
+      "inspection": "Actually displayed final ZH poster with view_image. Explicit argv/shell=False, invoice 7/invoice 5 with newline, communicate closing the writer, separate valid/failure channels, reconstructed-line byte-stream scene and before→changed child environment all align. Timeout is limited operational waiting, not a hard real-time or arbitrary-code sandbox claim.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "lesson_id": "175",
+      "language": "en",
+      "path": "work/season15-staging/173-176/visual-assets/en/175.png",
+      "sha256": "faa16020e1c2ed066c9bddd2bb4b612fc72bb77fb85a78e717ca7dfbd27266c0",
+      "inspection": "Actually displayed final EN poster with view_image. H waits on L-owned lock; M explicitly has no lock. All 8 equal time cells per schedule match L0–2/M2–6/L6–7/H7–8 and L0–3/H3–4/M4–8. Boost shading starts 1 and ends 3; H waits 6 versus 2, finishes 8 versus 4; work and batch remain 8. Deadlock counterexample is kept separate.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "lesson_id": "175",
+      "language": "zh",
+      "path": "work/season15-staging/173-176/visual-assets/zh/175.png",
+      "sha256": "03f16541499f4b6ac67d9a70d5ec93f1bf14b809c07ddda4e9171bfb99b71db6",
+      "inspection": "Actually displayed final ZH poster with view_image. M has no lock-dependency arrow; H waits and L owns. Both time axes, unlock 7/3, boost 1–3, H wait 1–7/1–3, equal totalwork 8 and batchend 8 are consistent. The two-lock cycle explains a remaining limit rather than implying inheritance removes deadlock.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "lesson_id": "176",
+      "language": "en",
+      "path": "work/season15-staging/173-176/visual-assets/en/176.png",
+      "sha256": "39fcbac74046e35fc20668529f7bdb7a504a99b310efde2289209bfb47c410c2",
+      "inspection": "Actually displayed final EN poster with view_image. Containers and system calls share one host kernel; namespaces, cgroup accounting and credentials/seccomp are distinct. Quota 200000/100000 microseconds gives 2 CPU equivalents, explicitly not reserved cores. Four runnable threads may throttle. No-reclaim 480+64=544>512 denial and 480+32=512 fit are scoped teaching policy.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "lesson_id": "176",
+      "language": "zh",
+      "path": "work/season15-staging/173-176/visual-assets/zh/176.png",
+      "sha256": "d0f7d31213f418ffc3128b5d16669604f370d067be13e59d7a2498b08b99bbcd",
+      "inspection": "Actually displayed final ZH poster with view_image. Shared host kernel and distinct view/resource/permission roles are explicit. CPU quota/period ratio and not-exclusive 2 core caveat are correct. Both memory branches retain units/assumptions, and the footer denies any Docker/privilege/kernel-test/sandbox-validation claim. Process IDs and networks are schematic examples, not a host snapshot.",
+      "inspection_tool": "view_image",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    }
+  ],
+  "lesson_checks": {
+    "173": {
+      "text": "Read both complete language editions, supporting fields and final copyedits. One ideal CPU; both initially ready, A wins tie; nonpreemptive FCFS bursts and independent I/O explicitly supplied. Ready-wait is distinct from blocked waiting.",
+      "fixture": "CPU A0–1,B1–3,A3–5; A I/O1–3. Completion B3,A5; ready wait A0,B1; A blocked 2; busy 5/5; no-overlap comparison 7.",
+      "sources": "Consulted proc_pid_stat, sched and read primary manual pages. The course FSM is explicitly a minimal model, not a literal full kernel-state taxonomy or universal scheduling policy. Documentation version is not claimed as host kernel version.",
+      "scope": "AI retrieval and background reports are application context; no actual assistant latency, OS tracing or two-core execution measured.",
+      "findings": []
+    },
+    "174": {
+      "text": "Read both complete language editions and final diagram-node corrections. Exact invoice-record spacing and newlines retained; explicit argv, fixed trusted child, no shell, minimal public environment, EOF, stream framing and failure/status contract explained.",
+      "fixture": "Actual valid child stdout 12\\n, stderr empty, exit 0. Invalid input stdout empty, stderr invalid invoice record\\n, exit 2. Separate actual child sees before then changed while parent supplied value stays before.",
+      "sources": "Consulted Python subprocess, pipe(7) and execve(2), including communicate, timeout/cleanup limitations, finite pipe buffering and byte-stream semantics. Public documentation version is distinguished from host runtime.",
+      "scope": "The 2 s timeout bounds the small failure wait, not arbitrary process creation/cleanup or hard deadlines. Pipe/environment behavior does not prove an arbitrary-code sandbox.",
+      "findings": [
+        "Author restored spaces in invoice 7/invoice 5 and stdout/exit text; root final radar spacing was re-read."
+      ]
+    },
+    "175": {
+      "text": "Read both complete language editions and final copyedits. The H>M>L preemptive single-CPU model, owner/waiter distinction, temporary effective-priority boost, total-work conservation and remaining deadlock/long-critical-section limits are explicit.",
+      "fixture": "Without:L0–2,M2–6,L6–7,H7–8, H wait 7−1=6. With:L0–3,H3–4,M4–8, H wait 3−1=2. Boost starts 1; unlock/removal 3. Both total work and batchend 8; H completion 8 versus 4.",
+      "sources": "Consulted RT-mutex and PI-futex official kernel documentation and sched(7). Owner boosting, dependency-chain propagation and readjustment are described; availability is not generalized to every mutex/configuration.",
+      "scope": "Symbolic scheduler only. No native thread-priority modification, inference benchmark or hard-real-time deadline guarantee.",
+      "findings": [
+        "Author clarified Chinese priority-inversion glossary subject; root polished final timing labels and radar limit sentence; re-read changes."
+      ]
+    },
+    "176": {
+      "text": "Read both complete language editions and final alt correction. Namespaces provide views, cgroups account/control resources, credentials/capabilities and seccomp supply distinct controls; Linux containers share host kernel.",
+      "fixture": "cpu.max=200000 100000 microseconds→nominal 2 CPU equivalents, not 2 reserved cores;4 runnablethreads may throttle.512 MiB=536870912 B. No-reclaim 480+64=544>512 denies and retains 480; separate 480+32=512 admits.",
+      "sources": "Consulted cgroup-v2 cpu.max and memory.max sections, namespaces(7) and seccomp(2). Real reclaim/OOM/allocation behavior has documented details beyond the no-reclaim teaching admission policy. Original October 2015 document date is not labeled the latest update.",
+      "scope": "Readable 512 MiB notation explicitly is not a literal complete control-file command. No Docker, cgroup/privilege mutation, kernel behavior experiment or complete sandbox validation.",
+      "findings": []
+    }
+  },
+  "shape_and_counts": {
+    "173": {
+      "en": {
+        "section_words": 605,
+        "section_characters": 3651
+      },
+      "zh": {
+        "section_words": 10,
+        "section_characters": 1123
+      }
+    },
+    "174": {
+      "en": {
+        "section_words": 612,
+        "section_characters": 3957
+      },
+      "zh": {
+        "section_words": 14,
+        "section_characters": 1191
+      }
+    },
+    "175": {
+      "en": {
+        "section_words": 610,
+        "section_characters": 3734
+      },
+      "zh": {
+        "section_words": 11,
+        "section_characters": 1105
+      }
+    },
+    "176": {
+      "en": {
+        "section_words": 637,
+        "section_characters": 4328
+      },
+      "zh": {
+        "section_words": 19,
+        "section_characters": 1337
+      }
+    }
+  },
+  "offline_validation": {
+    "path": "work/season15-staging/root/examples/processes-and-resource-boundaries",
+    "commands": [
+      "python3 demo.py",
+      "python3 -m unittest discover -s . -v"
+    ],
+    "executed_by_reviewer": true,
+    "result": "demo stdout matched all supplied traces and contracts; all 6 maintainer checks passed.",
+    "actual_execution_boundary": "Fixed trusted subprocess records and environment snapshot actually executed; schedulers and resource controls are deterministic finite models only."
+  },
+  "archive_and_prompt_integrity": "Each final PNG hash matches metadata; required 1024 x1536 dimensions; all referenced prompts/correction prompts/archived prior PNGs exist in final manifest, with archived hashes verified.",
+  "radar_check": "Exactly 1 bilingual linked record per lesson. Unknown first publication retained as null, observed 2026-12-11 and review_due2027-01-11; original cgroup 2015 month distinguished from update date. Current documentation is not benchmark evidence.",
+  "resolved_findings": [
+    "174 exact record-label spacing and 175 Chinese glossary wording corrected by author and re-read.",
+    "Root corrected final EN timing/alt/radar spacing and unknown-status copy notes; source byte hashes below are the frozen final stage."
+  ],
+  "unresolved_findings": [],
+  "independent_human_review": false,
+  "learner_validation": false
+}

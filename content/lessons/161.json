@@ -1,0 +1,311 @@
+{
+  "id": "161",
+  "unit_id": "T01-L5",
+  "slug": "quantum-circuits-measurement",
+  "track": "T01",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L5",
+    "T01-L4"
+  ],
+  "prerequisites": [
+    "49",
+    "61"
+  ],
+  "original_title_zh": "怎样判断“突破了计算极限”",
+  "original_title_en": "Evaluating claims of breaking computational limits",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-161"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Quantum circuits, measurement and conditions for speedup",
+    "dek": "Interference changes an outcome; useful speedup requires a much larger accounting.",
+    "scenario": "A knowledge-assistant team sees a claim that quantum AI evaluates every answer at once. A one-qubit circuit reveals what that slogan leaves out.",
+    "sections": [
+      {
+        "heading": "A qubit is a state, not a readable list",
+        "paragraphs": [
+          "An ordinary bit has a value of zero or one. An ideal pure qubit is described by two complex probability amplitudes, α and β, with |α|²+|β|²=1. Measuring in the computational basis produces one classical outcome: zero with probability |α|² and one with probability |β|². The amplitudes describe predictions for an experiment; a single readout does not reveal both numbers.",
+          "Our worked example uses only real amplitudes and exact ideal gates. Start with |0⟩, represented by (1,0). No quantum device is operated, no elapsed time is measured, and no large state is simulated. This deliberately small calculation lets us inspect every change and separate the mathematical mechanism from claims about an industrial machine."
+        ]
+      },
+      {
+        "heading": "How H combines amplitudes",
+        "paragraphs": [
+          "The Hadamard gate H maps amplitudes (a,b) to ((a+b)/√2,(a−b)/√2). Applying H to (1,0) gives (1/√2,1/√2), called |+⟩. A measurement here would return zero and one with equal probability. Equal probabilities alone do not describe everything about the state: the relative signs also matter for the next gate.",
+          "Apply H again without an intervening measurement. The zero amplitude becomes (1/√2+1/√2)/√2=1, while the one amplitude becomes (1/√2−1/√2)/√2=0. Contributions add for one outcome and cancel for the other. Thus |0⟩→H→|+⟩→H→|0⟩ predicts zero with probability one in this ideal model."
+        ]
+      },
+      {
+        "heading": "What a phase flip changes",
+        "paragraphs": [
+          "The Z gate leaves the zero amplitude unchanged and reverses the sign of the one amplitude. Between the two H gates it turns |+⟩ into |−⟩=(1/√2,−1/√2). Direct computational-basis measurement of either state is still fifty-fifty, because squaring the magnitude removes that sign. The distinction appears when another operation combines the amplitudes.",
+          "Now the final H makes the zero amplitude cancel and the one amplitude add: |0⟩→H→|+⟩→Z→|−⟩→H→|1⟩. The predicted probability of one is exactly one. A phase flip has changed a later observable result without changing the earlier measurement probabilities. Interference therefore depends on the prepared state, gate sequence and measurement basis together."
+        ]
+      },
+      {
+        "heading": "Why measurement timing matters",
+        "paragraphs": [
+          "Suppose instead we measure immediately after the first H. The outcome is zero or one, each with probability one half, and the corresponding post-measurement state is |0⟩ or |1⟩. Applying H to either of these states and measuring again gives a fifty-fifty distribution. Averaging those branches does not restore the deterministic zero of the unmeasured H–H circuit.",
+          "This comparison assumes ideal projective measurement and retains no coherent quantum record that could reverse the measurement interaction. Real devices introduce noise, imperfect state preparation, gate errors and readout errors. Repeated shots estimate an outcome distribution; more shots do not make every individual readout expose all candidate answers or remove an algorithm’s input and output costs."
+        ]
+      },
+      {
+        "heading": "From a circuit to an advantage claim",
+        "paragraphs": [
+          "A useful quantum algorithm arranges operations so that information about a specified problem can be extracted with a justified success probability. Evaluating advantage requires a defined input family and a classical comparison, including oracle access if one is assumed. State preparation, logical gates, error control, measurement repetitions and classical postprocessing belong in the accounting. A two-gate identity demonstrates none of those performance comparisons.",
+          "The same discipline applies to quantum machine-learning claims used in an AI workflow. Loading a classical dataset may be costly; returning a large classical answer also takes work. Current Qiskit documentation supplies gate and measurement definitions, not evidence that this toy circuit accelerates an assistant. A narrow, dated benchmark may support a narrow claim; it cannot establish universal speedup, solve undecidable problems or demonstrate a practical cryptographic break."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Quantum circuits, measurement and conditions for speedup",
+      "nodes": [
+        {
+          "label": "Prepare",
+          "detail": "|0⟩ = (1,0)"
+        },
+        {
+          "label": "Combine",
+          "detail": "H: |+⟩"
+        },
+        {
+          "label": "Choose phase",
+          "detail": "identity or Z"
+        },
+        {
+          "label": "Read out",
+          "detail": "HH → 0; HZH → 1"
+        }
+      ],
+      "caption": "Interference changes an outcome; useful speedup requires a much larger accounting.",
+      "alt": "Two ideal quantum circuits start in zero. H followed by H returns zero; inserting Z reverses a relative sign and the final H returns one. An early measurement removes this deterministic contrast."
+    },
+    "walkthrough": [
+      {
+        "title": "Prepare a known state",
+        "text": "Use the exact ideal input (1,0)."
+      },
+      {
+        "title": "Create coherent amplitudes",
+        "text": "H gives (1/√2,1/√2); immediate readout would be 50/50."
+      },
+      {
+        "title": "Compare two sequences",
+        "text": "Without Z, the final H yields (1,0); with Z it yields (0,1)."
+      },
+      {
+        "title": "Test the measurement boundary",
+        "text": "An intervening computational-basis measurement makes the subsequent H readout 50/50. This is a probability calculation, not a benchmark."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A qubit lets us read every answer simultaneously.",
+        "correction": "One computational-basis measurement returns one outcome; amplitudes must be shaped so the needed information is recoverable."
+      },
+      {
+        "claim": "Any interference proves useful speedup.",
+        "correction": "Advantage needs a complete algorithm, defined costs and a suitable classical baseline."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Quantum engineering must keep state preparation, coherent control, error management and readout consistent with the intended circuit. Hardware quality and algorithmic complexity answer different questions."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "For proposed quantum AI, inspect data loading, the task and output size, classical baselines and error assumptions. The toy calculation makes no claim about model quality or service latency."
+    },
+    "takeaways": [
+      "Amplitudes combine before their squared magnitudes become probabilities.",
+      "Relative phase can change later measurement statistics.",
+      "Count the complete task before claiming an algorithmic advantage."
+    ],
+    "glossary": [
+      {
+        "term": "Amplitude",
+        "definition": "A signed or complex number whose squared magnitude contributes to an outcome probability."
+      },
+      {
+        "term": "Interference",
+        "definition": "Addition or cancellation of amplitudes for a later outcome."
+      },
+      {
+        "term": "Measurement basis",
+        "definition": "The set of distinguishable states used to define the measurement outcomes."
+      },
+      {
+        "term": "Quantum speedup",
+        "definition": "A task-specific reduction in resource requirements relative to a stated classical comparison."
+      }
+    ]
+  },
+  "zh": {
+    "title": "量子电路、测量与算法加速的条件",
+    "dek": "干涉能改变测量结果；是否真正加速，要把整个任务算清楚。",
+    "scenario": "知识助手团队看到“量子AI能同时算出所有答案”的宣传。一条只有一个量子比特的电路，能揭示这句话省略了什么。",
+    "sections": [
+      {
+        "heading": "量子态不是一张可以直接读出的答案表",
+        "paragraphs": [
+          "普通比特取0或1。理想纯量子比特用两个复数振幅α、β描述，满足|α|²+|β|²=1。按计算基测量时，只得到一个经典结果：得到0的概率为|α|²，得到1的概率为|β|²。振幅是预测实验结果的数学量，一次读数不会同时交出两个振幅，更不是把所有候选答案打印出来。",
+          "本例只用实数振幅和理想量子门，从|0⟩=(1,0)开始，逐步计算状态变化。它没有运行量子硬件，没有测量耗时，也没有模拟大型量子系统。把例子缩到可以完全核对，是为了看清机制，而不是用一个小电路替产业性能下结论。"
+        ]
+      },
+      {
+        "heading": "H门怎样合并振幅",
+        "paragraphs": [
+          "哈达玛门H把(a,b)变成((a+b)/√2,(a−b)/√2)。对(1,0)施加H，得到(1/√2,1/√2)，记作|+⟩。此时立即测量，0和1各有一半概率。不过，概率相等并不意味着状态信息已经说完；两个振幅之间的相对符号，会影响下一次运算。",
+          "在中间不测量，再施加一次H。0对应的振幅是(1/√2+1/√2)/√2=1；1对应的振幅是(1/√2−1/√2)/√2=0。前者相加，后者抵消，这就是本例的干涉。因此|0⟩→H→|+⟩→H→|0⟩，在理想模型中最终测得0的概率为1。"
+        ]
+      },
+      {
+        "heading": "相位翻转怎样改变结果",
+        "paragraphs": [
+          "Z门保持0对应的振幅，把1对应的振幅变号。在两个H门之间插入Z，便把|+⟩变成|−⟩=(1/√2,−1/√2)。直接按计算基测量这两个状态，仍然都是0和1各一半，因为振幅取模平方后，正负号不再显现。差别要等后续运算重新合并振幅时才出现。",
+          "最后一个H让0对应的贡献抵消，让1对应的贡献相加，于是|0⟩→H→|+⟩→Z→|−⟩→H→|1⟩，最终得到1的概率为1。相位翻转没有改变中途直接测量的概率，却改变了之后能观察到的结果。因此必须一起说明制备状态、门的顺序和测量方式，不能只看某一时刻的概率。"
+        ]
+      },
+      {
+        "heading": "为什么测量时机很重要",
+        "paragraphs": [
+          "如果在第一个H之后马上测量，结果为0或1，各占一半，测量后的状态分别是|0⟩或|1⟩。对这两种状态中的任意一种再施加H，然后测量，结果都是各一半。把这两个分支合起来，也不会恢复未测量H–H电路中必得0的结果。中间测量已经改变了后续实验的条件。",
+          "这里假设理想投影测量，并且没有保留可逆转测量相互作用的相干量子记录。真实设备还会有制备误差、门误差、噪声和读出误差。重复运行可以估计结果分布，却不会使一次测量读出所有答案，也不会自动消除准备输入或输出结果所需的成本。"
+        ]
+      },
+      {
+        "heading": "从电路机制走向加速证据",
+        "paragraphs": [
+          "有用的量子算法，要针对明确的问题安排运算，使需要的信息能以可说明的成功概率被提取。判断加速，必须给出输入规模、经典比较方法；若假设能调用某种预言机，也要说明其访问成本。状态制备、逻辑门、纠错或误差处理、重复测量及经典后处理都应纳入比较。这个单比特恒等式没有比较这些性能。",
+          "评价量子机器学习与AI工作流时也一样：把经典数据装入量子态可能很贵，输出大量经典结果也要花时间。当前Qiskit官方文档支持这里的门与测量定义，不构成该电路加速知识助手的证据。有日期、有任务范围的基准只能支持相应范围的结论，不能证明通用加速、解决不可判定问题，或证明已经能实际破解现代密码。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "量子电路、测量与算法加速的条件",
+      "nodes": [
+        {
+          "label": "制备",
+          "detail": "|0⟩ = (1,0)"
+        },
+        {
+          "label": "合并",
+          "detail": "H得到|+⟩"
+        },
+        {
+          "label": "改变相位",
+          "detail": "不加Z或加Z"
+        },
+        {
+          "label": "读出",
+          "detail": "HH得0；HZH得1"
+        }
+      ],
+      "caption": "干涉能改变测量结果；是否真正加速，要把整个任务算清楚。",
+      "alt": "两条理想电路从零态出发。H后接H回到零；中间插入Z改变相对符号，最后H得到一。提前测量会使最终结果变为各一半。"
+    },
+    "walkthrough": [
+      {
+        "title": "制备已知状态",
+        "text": "输入为精确的理想振幅(1,0)。"
+      },
+      {
+        "title": "建立相干振幅",
+        "text": "H得到(1/√2,1/√2)；此时直接测量，各有一半概率。"
+      },
+      {
+        "title": "比较两条序列",
+        "text": "不插Z，最后H得到(1,0)；插Z则得到(0,1)。"
+      },
+      {
+        "title": "检查测量边界",
+        "text": "中间先按计算基测量，再施加H，最终各有一半概率。这是概率推演，不是加速实验。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "一个量子比特可以同时读出所有答案。",
+        "correction": "一次计算基测量只返回一个结果；算法必须让需要的信息能从测量中提取。"
+      },
+      {
+        "claim": "看到干涉，就证明获得了实际加速。",
+        "correction": "还需完整算法、明确成本、成功条件和合适的经典基线。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "量子工程必须让制备、相干控制、误差管理与读出符合目标电路。硬件质量和算法复杂度回答的是不同问题，不能相互替代。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "判断量子AI主张时，应检查数据加载、任务和输出规模、经典基线与误差假设。本例不推断模型质量或服务响应时间。"
+    },
+    "takeaways": [
+      "振幅先相加或抵消，再取模平方得到概率。",
+      "相对相位可以改变后续测量分布。",
+      "判断算法加速，必须核算完整任务。"
+    ],
+    "glossary": [
+      {
+        "term": "振幅",
+        "definition": "取模平方后用于计算结果概率的带符号或复数数值。"
+      },
+      {
+        "term": "干涉",
+        "definition": "通向同一后续结果的振幅相加或抵消。"
+      },
+      {
+        "term": "测量基",
+        "definition": "用来定义可区分测量结果的一组状态。"
+      },
+      {
+        "term": "量子加速",
+        "definition": "针对指定任务，相对明确经典比较方法减少资源需求。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "h",
+      "title": "IBM Qiskit HGate",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate",
+      "supports": "Hadamard matrix and basis change.",
+      "supports_zh": "哈达玛矩阵与基变换。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "z",
+      "title": "IBM Qiskit ZGate",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ZGate",
+      "supports": "Phase flip matrix.",
+      "supports_zh": "相位翻转矩阵。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "measurement",
+      "title": "IBM — Specify observables in the Pauli basis",
+      "url": "https://quantum.cloud.ibm.com/docs/en/qiskit/specify-observables-pauli",
+      "supports": "Computational-basis measurement and basis transformations.",
+      "supports_zh": "计算基测量与基变换。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

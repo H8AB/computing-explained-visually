@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="等待数据与等待CPU，是两种不同状态。"><meta name="color-scheme" content="light"><title>进程状态、I/O等待与多任务处理 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.15.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/173-process-states-io-multitasking/index.html"><meta property="og:title" content="进程状态、I/O等待与多任务处理"><meta property="og:description" content="等待数据与等待CPU，是两种不同状态。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/173.png"><script defer src="../../../assets/site.js?v=0.15.0"></script></head><body data-lang="zh" data-lesson="173"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/173-process-states-io-multitasking/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/173-process-states-io-multitasking/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 15 期 / 173 · 专题详解 · T05-L0 · <a href="../../../posters/zh/173.png?v=0.15.0" data-open-poster>点图放大</a></p><h1>进程状态、I/O等待与多任务处理</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/25-from-switches-to-a-computer/index.html">25 · 计算机硬件组成</a> · <a href="../../../zh/lessons/27-music-and-work-at-once/index.html">27 · 操作系统的多任务处理</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/173.png?v=0.15.0" data-open-poster><img src="../../../posters/zh/173.png?v=0.15.0" alt="一颗CPU先运行A的0到1，再运行B的1到3，最后运行A的3到5。A的I/O与B的执行重叠，另行区分阻塞与就绪等待。" width="1024" height="1536" fetchpriority="high"></a><figcaption>等待数据与等待CPU，是两种不同状态。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/173.png?v=0.15.0" download="173-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>知识助手检索资料时，另一项任务处理购物报表。一颗CPU也能利用某个任务等待I/O的时间，推进另一项独立工作。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/27-music-and-work-at-once/index.html">操作系统的多任务处理</a> · <a href="../../../zh/lessons/25-from-switches-to-a-computer/index.html">计算机硬件组成</a></p><section class="reading-section" id="section-0"><h2>就绪不等于正在运行</h2><p>进程是程序运行起来以后，连同执行状态和资源形成的整体。最小调度模型可区分就绪、运行、阻塞和完成。就绪表示只要分到CPU就能执行；运行表示当前正在执行；阻塞表示必须等某个事件，例如I/O完成，单纯再给CPU时间也无法使它前进。</p><p>本例只有一个理想CPU，切换开销为零。A与B在时间0同时就绪，平局时先选A。CPU执行段不被抢占，按就绪队列先来先服务。A依次需要CPU1单位、I/O2单位、CPU2单位；B只需要一段CPU2单位。以下数字都是给定模型的时间单位，不是机器实测。</p></section><section class="reading-section" id="section-1"><h2>阻塞让出执行机会</h2><p>时间0到1，A运行。B已经就绪却未被选中，因此积累1单位就绪等待。到时间1，A发出I/O请求，进入阻塞，直到时间3。此时A不是排队争取CPU，而是在等所需的I/O事件；这一区别决定了应该怎样解释它的耗时。</p><p>调度器可以让B在1到3运行，同时A的I/O在另一种资源上推进。它们是不同资源上的活动重叠，不是两个CPU执行段在同一颗CPU上同时运行。本例假设I/O能独立推进，也没有其他瓶颈阻止B工作；真实设备、队列和锁可能增加本例未包含的依赖。</p></section><section class="reading-section" id="section-2"><h2>跟完五个时间单位的调度</h2><p>到时间3，B完成自己的2单位CPU工作，A的I/O也恰好完成。A从阻塞回到就绪，并马上运行余下的CPU段3到5。完整CPU时间线为A0–1、B1–3、A3–5。B在3完成，A在5完成。A的就绪等待总计为0，B为1。</p><p>CPU工作量是1+2+2=5单位，在长5单位的窗口内一直忙碌，因此本模型忙碌比例为5/5。A另有2单位阻塞时间。如果把这2单位也算成就绪队列等待，就会把资源依赖与调度争用混淆，进而错误解释A为什么经过5单位才结束。</p></section><section class="reading-section" id="section-3"><h2>区分资源重叠与增加CPU</h2><p>作一个明确的串行对照：先让A连同I/O全部完成，再开始B。这样A仍在5完成，B到7才完成。允许B利用A的阻塞区间后，整批结束时间由7降到5，但CPU总工作仍为5，没有任何一条算术指令变快，也没有凭空增加第二颗CPU。</p><p>结论依赖给定执行段、独立I/O、就绪顺序和零切换开销。如果两项任务都持续需要CPU，这种I/O重叠机会就消失了；若切换、共享存储或同步成本很高，收益也可能减小。时间线模型解释机制，不能冒充真实操作系统测量或稳定运行的服务容量。</p></section><section class="reading-section" id="section-4"><h2>先查清为什么等待</h2><p>生产环境中，“应用很慢”还不是调度诊断。可运行任务可能在等CPU，阻塞任务可能在等存储、网络响应或锁，同一任务也会在这些状态间转换。查清等待原因和所在队列，才知道增加CPU、缩短I/O，还是改变并发程度，可能真正解决问题。</p><p>AI服务常把检索、预处理与模型执行组合起来，这些状态区分同样有用。I/O等待可能给独立工作让出机会，但更多并发也会占用内存，甚至压垮共享后端。本课观察的进程与调度官方资料支持这些区别；给定时间线是确定性教学模型，不是助手延迟实测，也不是内核跟踪记录。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>确定模型</h3><p>一颗CPU，同时就绪时先选A，非抢占先来先服务，无切换开销。</p></div><div class="worked-step"><h3>A运行后阻塞</h3><p>A用CPU0–1，等I/O 1–3；B就绪等待0–1。</p></div><div class="worked-step"><h3>利用I/O区间</h3><p>B运行1–3，结束时A的I/O也完成。</p></div><div class="worked-step"><h3>恢复A并比较</h3><p>A运行3–5；整批5结束，不重叠则为7，CPU工作均为5。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>阻塞就是在就绪队列等CPU。</h3><p>阻塞要等事件；就绪等待要等调度器分配CPU。</p></div><div class="distinction"><h3>两个任务都在推进，就一定用了两颗CPU。</h3><p>A的I/O独立推进时，一颗CPU可以执行B。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>产业情境</h2><p>运维团队在调整容量或并发之前，应先区分CPU争用、存储、网络与同步等待。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI联系</h2><p>检索和模型服务可以重叠独立工作，但额外并发也可能增加内存占用与共享数据服务的负担。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>就绪、运行、阻塞对应不同限制。</li><li>一颗CPU也能与独立I/O重叠工作。</li><li>五单位时间线是模型，不是服务实测。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>就绪</dt><dd>调度器选中后即可执行。</dd></div><div><dt>阻塞</dt><dd>必须等待所需事件后才能继续。</dd></div><div><dt>CPU执行段</dt><dd>两次其他事件之间连续请求CPU执行的一段工作。</dd></div><div><dt>先来先服务</dt><dd>本模型按就绪先后安排CPU执行段。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html">Linux manual — proc_pid_stat</a><p>任务状态的区分。</p><span>来源核对 2026-12-11</span></li><li><a href="https://man7.org/linux/man-pages/man7/sched.7.html">Linux manual — sched</a><p>可运行任务调度与策略区分，不把教学策略当作通用内核策略。</p><span>来源核对 2026-12-11</span></li><li><a href="https://man7.org/linux/man-pages/man2/read.2.html">Linux manual — read</a><p>读取I/O与阻塞接口。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>固定调度与资源模型，配合真实固定可信子进程输入输出及环境副本。</p><pre><code>173 ideal FCFS CPU bursts: {&#x27;segments&#x27;: [(0, 1, &#x27;A&#x27;), (1, 3, &#x27;B&#x27;), (3, 5, &#x27;A&#x27;)], &#x27;completion&#x27;: {&#x27;B&#x27;: 3, &#x27;A&#x27;: 5}, &#x27;ready_wait&#x27;: {&#x27;A&#x27;: 0, &#x27;B&#x27;: 1}, &#x27;total_cpu&#x27;: 5, &#x27;makespan&#x27;: 5}
+174 actual valid child: {&#x27;stdout&#x27;: &#x27;12\n&#x27;, &#x27;stderr&#x27;: &#x27;&#x27;, &#x27;exit_code&#x27;: 0}
+174 actual invalid child: {&#x27;stdout&#x27;: &#x27;&#x27;, &#x27;stderr&#x27;: &#x27;invalid invoice record\n&#x27;, &#x27;exit_code&#x27;: 2}
+174 actual child environment snapshot: {&#x27;child_values&#x27;: [&#x27;before&#x27;, &#x27;changed&#x27;], &#x27;parent_value&#x27;: &#x27;before&#x27;}
+175 inheritance False : {&#x27;segments&#x27;: [(0, 2, &#x27;L&#x27;), (2, 6, &#x27;M&#x27;), (6, 7, &#x27;L&#x27;), (7, 8, &#x27;H&#x27;)], &#x27;completion&#x27;: {&#x27;M&#x27;: 6, &#x27;L&#x27;: 7, &#x27;H&#x27;: 8}, &#x27;H_lock_wait&#x27;: 6}
+175 inheritance True : {&#x27;segments&#x27;: [(0, 3, &#x27;L&#x27;), (3, 4, &#x27;H&#x27;), (4, 8, &#x27;M&#x27;)], &#x27;completion&#x27;: {&#x27;L&#x27;: 3, &#x27;H&#x27;: 4, &#x27;M&#x27;: 8}, &#x27;H_lock_wait&#x27;: 2}
+176 nominal quota CPU-equivalent: 2 not reserved cores; runnable threads: 4
+176 unreclaimable charged memory policy: {&#x27;proposed_mib&#x27;: 544, &#x27;admitted&#x27;: False, &#x27;charged_after_mib&#x27;: 480}
+Scope: supplied ideal scheduler timelines and resource policies, plus fixed trusted subprocesses; no kernel scheduling, Docker/cgroup configuration, real-time deadline or complete sandbox validation
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Fixed scheduler models, actual isolated child I/O and explicit resource policies.&quot;&quot;&quot;
+from collections import deque
+from fractions import Fraction as F
+import subprocess,sys
+
+
+def io_schedule():
+    # Nonpreemptive CPU bursts, FCFS ready queue, one ideal CPU; I/O overlaps CPU.
+    ready=deque([(&#x27;A&#x27;,1,0),(&#x27;B&#x27;,2,0)]);time=0;blocked=[];segments=[];completion={};wait={&#x27;A&#x27;:0,&#x27;B&#x27;:0}
+    while ready or blocked:
+        for until,name,cpu in sorted(blocked):
+            if until&lt;=time:ready.append((name,cpu,until))
+        blocked=[x for x in blocked if x[0]&gt;time]
+        if not ready:time=min(x[0] for x in blocked);continue
+        name,cpu,ready_at=ready.popleft();wait[name]+=time-ready_at;segments.append((time,time+cpu,name));time+=cpu
+        if name==&#x27;A&#x27; and len([x for x in segments if x[2]==&#x27;A&#x27;])==1:blocked.append((time+2,&#x27;A&#x27;,2))
+        else:completion[name]=time
+    return dict(segments=segments,completion=completion,ready_wait=wait,total_cpu=5,makespan=time)
+
+
+CHILD=&#x27;&#x27;&#x27;import sys
+total=0
+for line in sys.stdin:
+    parts=line.split()
+    if len(parts)!=2 or parts[0]!=&#x27;invoice&#x27; or not parts[1].isascii() or not parts[1].isdigit() or len(parts[1])&gt;6:
+        print(&#x27;invalid invoice record&#x27;,file=sys.stderr)
+        raise SystemExit(2)
+    total+=int(parts[1])
+print(total)
+&#x27;&#x27;&#x27;
+def run_child(data):
+    result=subprocess.run([sys.executable,&#x27;-c&#x27;,CHILD],input=data,text=True,capture_output=True,env={&#x27;DEMO_MODE&#x27;:&#x27;before&#x27;},timeout=2)
+    return dict(stdout=result.stdout,stderr=result.stderr,exit_code=result.returncode)
+
+
+def environment_snapshot():
+    parent={&#x27;DEMO_MODE&#x27;:&#x27;before&#x27;}
+    code=&quot;import os; print(os.environ[&#x27;DEMO_MODE&#x27;]); os.environ[&#x27;DEMO_MODE&#x27;]=&#x27;changed&#x27;; print(os.environ[&#x27;DEMO_MODE&#x27;])&quot;
+    child=subprocess.run([sys.executable,&#x27;-c&#x27;,code],text=True,capture_output=True,env=dict(parent),timeout=2,check=True)
+    return dict(child_values=child.stdout.splitlines(),parent_value=parent[&#x27;DEMO_MODE&#x27;])
+
+
+def priority_schedule(inherit):
+    remaining={&#x27;L&#x27;:3,&#x27;M&#x27;:4,&#x27;H&#x27;:1};arrivals={&#x27;L&#x27;:0,&#x27;H&#x27;:1,&#x27;M&#x27;:2};priority={&#x27;L&#x27;:1,&#x27;M&#x27;:2,&#x27;H&#x27;:3};slots=[];complete={};time=0
+    while any(remaining.values()):
+        candidates=[name for name in remaining if remaining[name]&gt;0 and arrivals[name]&lt;=time and (name!=&#x27;H&#x27; or remaining[&#x27;L&#x27;]==0)]
+        effective=dict(priority)
+        if inherit and arrivals[&#x27;H&#x27;]&lt;=time and remaining[&#x27;H&#x27;] and remaining[&#x27;L&#x27;]:effective[&#x27;L&#x27;]=priority[&#x27;H&#x27;]
+        name=max(candidates,key=lambda n:effective[n]);slots.append(name);remaining[name]-=1;time+=1
+        if remaining[name]==0:complete[name]=time
+    segments=[]
+    for at,name in enumerate(slots):
+        if segments and segments[-1][2]==name:segments[-1]=(segments[-1][0],at+1,name)
+        else:segments.append((at,at+1,name))
+    return dict(segments=segments,completion=complete,H_lock_wait=complete[&#x27;L&#x27;]-arrivals[&#x27;H&#x27;])
+
+
+def quota_equivalent(quota_us=200000,period_us=100000):
+    if quota_us&lt;0 or period_us&lt;=0:raise ValueError(&#x27;Selected positive-period finite quota required&#x27;)
+    return F(quota_us,period_us)
+
+
+def memory_admit(charged_mib=480,additional_mib=64,limit_mib=512):
+    if min(charged_mib,additional_mib,limit_mib)&lt;0:raise ValueError(&#x27;Nonnegative supplied memory accounting required&#x27;)
+    proposed=charged_mib+additional_mib
+    return dict(proposed_mib=proposed,admitted=proposed&lt;=limit_mib,charged_after_mib=proposed if proposed&lt;=limit_mib else charged_mib)
+
+
+def main():
+    print(&#x27;173 ideal FCFS CPU bursts:&#x27;,io_schedule())
+    print(&#x27;174 actual valid child:&#x27;,run_child(&#x27;invoice 7\ninvoice 5\n&#x27;))
+    print(&#x27;174 actual invalid child:&#x27;,run_child(&#x27;bad\n&#x27;))
+    print(&#x27;174 actual child environment snapshot:&#x27;,environment_snapshot())
+    for inherit in [False,True]:print(&#x27;175 inheritance&#x27;,inherit,&#x27;:&#x27;,priority_schedule(inherit))
+    print(&#x27;176 nominal quota CPU-equivalent:&#x27;,int(quota_equivalent()),&#x27;not reserved cores; runnable threads:&#x27;,4)
+    print(&#x27;176 unreclaimable charged memory policy:&#x27;,memory_admit())
+    print(&#x27;Scope: supplied ideal scheduler timelines and resource policies, plus fixed trusted subprocesses; no kernel scheduling, Docker/cgroup configuration, real-time deadline or complete sandbox validation&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/processes-and-resource-boundaries">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-11 · AI流水线中的调度</p><h3>并发服务仍需区分等待原因</h3><p>当前文档区分可运行任务调度、其他资源等待与具体策略。</p><p><b>课程解读：</b>排查检索与模型流水线时，应分别跟踪就绪、CPU执行和阻塞I/O。</p><p class="metadata">12月11日观察，首次发布日期未知。本例是单CPU、非抢占先来先服务、独立I/O与零开销模型，不是内核跟踪、吞吐测试或AI延迟实测。</p><a href="https://man7.org/linux/man-pages/man7/sched.7.html">Linux manual — sched</a><p class="metadata"><a href="../../../zh/lessons/173-process-states-io-multitasking/index.html">173</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/172-chip-manufacturing-yield-supply/index.html"><span>上一课</span><strong>AI芯片制造、良率与供应链证据</strong></a><a href="../../../zh/lessons/174-process-launch-stdio-pipes/index.html"><span>下一课</span><strong>进程创建、标准输入输出与管道</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/173.png?v=0.15.0" alt="一颗CPU先运行A的0到1，再运行B的1到3，最后运行A的3到5。A的I/O与B的执行重叠，另行区分阻塞与就绪等待。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.15.0 · 2026-12-12</span></footer></body></html>

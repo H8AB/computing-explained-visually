@@ -1,0 +1,378 @@
+{
+  "season": 15,
+  "verified_at": "2026-12-11",
+  "review_due_at": "2027-01-11",
+  "notes": [
+    {
+      "id": "s15-topic-169",
+      "lesson_ids": [
+        "169"
+      ],
+      "source": "NVIDIA · Triton batchers guide",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI batching and latency budgets",
+        "title": "AI batching and latency budgets",
+        "body": "Observed documentation describes stateless dynamic batching and optional scheduler delay.",
+        "implication": "Report queueing and completion latency alongside throughput; batching is not identical to adding independent workers.",
+        "limit": "Vendor technical guidance, publication/update dates unknown; no universal speedup or measured AI workload is inferred."
+      },
+      "zh": {
+        "category": "AI批处理与延迟预算",
+        "title": "AI批处理与延迟预算",
+        "body": "观察到的文档说明无状态动态批处理与可选调度等待。",
+        "implication": "同时报告排队、完成延迟与吞吐；批处理不同于增加独立工作者。",
+        "limit": "厂商工程指南，发布与更新日未知；不推断普遍提速或AI实测负载。"
+      }
+    },
+    {
+      "id": "s15-topic-170",
+      "lesson_ids": [
+        "170"
+      ],
+      "source": "NVIDIA · PTX ISA 9.5 selp",
+      "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#comparison-and-selection-instructions-selp",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Conditional selection in accelerator software",
+        "title": "Conditional selection in accelerator software",
+        "body": "The observed PTX ISA describes predicate-based selection between source values.",
+        "implication": "Read the instruction-specific convention; Boolean selection behavior does not identify a unique transistor layout.",
+        "limit": "ISA 9.5 observed; publication/update dates unknown. No instruction or transistor simulation was run."
+      },
+      "zh": {
+        "category": "加速器软件中的条件选择",
+        "title": "加速器软件中的条件选择",
+        "body": "观察到的PTX指令集说明按谓词选择源数值。",
+        "implication": "核对指令自己的选择方向；布尔行为不指定唯一晶体管布局。",
+        "limit": "观察版本ISA9.5，发布与更新日未知；未执行指令或晶体管模拟。"
+      }
+    },
+    {
+      "id": "s15-topic-171",
+      "lesson_ids": [
+        "171"
+      ],
+      "source": "NVIDIA · CUDA L2 Cache Control",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/l2-cache-control.html",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Data residency in shared GPU caches",
+        "title": "Data residency in shared GPU caches",
+        "body": "The current guide explains persistence/streaming properties and competition for a finite shared L2 set-aside on supported devices.",
+        "implication": "Reuse depends on residency and competing working sets, beyond total cache capacity alone.",
+        "limit": "Device-specific technical documentation, dates unknown; not proof of our exact mapping/LRU in real GPUs or a speed benchmark."
+      },
+      "zh": {
+        "category": "共享GPU缓存的数据驻留",
+        "title": "共享GPU缓存的数据驻留",
+        "body": "当前指南说明受支持设备的保留与流式属性，以及对有限共享L2预留区的竞争。",
+        "implication": "复用取决于驻留和竞争工作集，不能只看总容量。",
+        "limit": "设备专属文档，日期未知；不证明真实GPU采用本例映射/LRU，也不是速度基准。"
+      }
+    },
+    {
+      "id": "s15-topic-172",
+      "lesson_ids": [
+        "172"
+      ],
+      "source": "TSMC · October 15, 2026 earnings-call transcript",
+      "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "earnings_call_event_and_transcript_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "company_statement_and_forward_guidance",
+      "en": {
+        "category": "AI packaging and supply evidence",
+        "title": "AI packaging and supply evidence",
+        "body": "The company-hosted transcript of the October 15 event discusses advanced-packaging directions and competition.",
+        "implication": "Separate wafer, good-die, assembly and package quantities before interpreting current AI supply claims.",
+        "limit": "Company statements/roadmaps are not independently verified product yield or delivery. Event date known; exact transcript publication/update dates unknown. Fictional ratios/costs are not sourced from the call."
+      },
+      "zh": {
+        "category": "AI封装与供应证据",
+        "title": "AI封装与供应证据",
+        "body": "官网托管的10月15日电话会记录讨论先进封装方向与竞争。",
+        "implication": "解释当前AI供应主张前，分清晶圆、合格裸片、组装与封装数量。",
+        "limit": "厂商陈述与路线图不是独立核实的产品良率或交付。事件日已知，记录发布更新日未知；虚构比例和成本不取自电话会。"
+      },
+      "event_at": "2026-10-15"
+    },
+    {
+      "id": "s15-topic-173",
+      "lesson_ids": [
+        "173"
+      ],
+      "source": "Linux manual — sched",
+      "source_zh": "Linux manual — sched",
+      "url": "https://man7.org/linux/man-pages/man7/sched.7.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Scheduling in AI pipelines",
+        "title": "Wait reasons remain distinct in concurrent services",
+        "body": "Current documentation distinguishes runnable scheduling from other resource waits and policy-specific behavior.",
+        "implication": "Trace readiness, CPU execution and blocked I/O separately when investigating retrieval and model-service pipelines.",
+        "limit": "Observed December 11, first publication unknown. This is a one-CPU nonpreemptive FCFS teaching model with independent I/O and zero overhead, not a kernel trace, throughput test or measured AI latency."
+      },
+      "zh": {
+        "category": "AI流水线中的调度",
+        "title": "并发服务仍需区分等待原因",
+        "body": "当前文档区分可运行任务调度、其他资源等待与具体策略。",
+        "implication": "排查检索与模型流水线时，应分别跟踪就绪、CPU执行和阻塞I/O。",
+        "limit": "12月11日观察，首次发布日期未知。本例是单CPU、非抢占先来先服务、独立I/O与零开销模型，不是内核跟踪、吞吐测试或AI延迟实测。"
+      }
+    },
+    {
+      "id": "s15-topic-174",
+      "lesson_ids": [
+        "174"
+      ],
+      "source": "Python — subprocess",
+      "source_zh": "Python — subprocess",
+      "url": "https://docs.python.org/3/library/subprocess.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI tool execution",
+        "title": "A tool result includes streams and completion status",
+        "body": "The current subprocess interface documents argument vectors, pipes, environment configuration and captured return status.",
+        "implication": "Keep model suggestions separate from the selected executable and validate the actual input/output/status contract.",
+        "limit": "Documentation observed December 11; publication unknown. Only fixed trusted children run, with public minimal environment values, no shell or network. The 2 s communication timeout is not a hard-real-time bound or arbitrary-code sandbox."
+      },
+      "zh": {
+        "category": "AI工具执行",
+        "title": "工具结果包含输出流与完成状态",
+        "body": "当前subprocess接口说明参数列表、管道、环境配置与返回状态捕获。",
+        "implication": "把模型建议与实际可执行程序选择分开，核对真实输入、输出和状态契约。",
+        "limit": "12月11日观察文档，发布日期未知。只运行固定可信子进程，环境仅含公开最小值，不用shell或网络；2秒通信超时不是硬实时上界或任意代码沙箱。"
+      }
+    },
+    {
+      "id": "s15-topic-175",
+      "lesson_ids": [
+        "175"
+      ],
+      "source": "Linux kernel — RT-mutex subsystem with PI support",
+      "source_zh": "Linux kernel — RT-mutex subsystem with PI support",
+      "url": "https://docs.kernel.org/locking/rt-mutex.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Priority dependencies in AI services",
+        "title": "A high-priority waiter still needs its lock owner to progress",
+        "body": "Current kernel documentation describes owner priority boosting, propagation and removal for PI-aware mutexes.",
+        "implication": "Inspect shared metadata and background-indexing dependencies instead of treating priority labels as response-time guarantees.",
+        "limit": "Observed December 11; publication unknown. Availability depends on lock type and configuration. Waits of 6 and 2 time units are outputs of a deterministic model. No native-priority execution or latency measurement was performed; inheritance does not eliminate deadlock."
+      },
+      "zh": {
+        "category": "AI服务的优先级依赖",
+        "title": "高优先级等待者仍需持锁者前进",
+        "body": "当前内核文档说明支持继承的互斥锁如何提升持锁者、传播并恢复优先级。",
+        "implication": "检查共享元数据与后台索引依赖，不把优先级标签当成响应时间保证。",
+        "limit": "12月11日观察，发布日期未知。是否可用取决于锁类型和配置；6与2单位等锁时间来自确定模型，不是原生优先级运行或延迟基准，继承不能消除死锁。"
+      }
+    },
+    {
+      "id": "s15-topic-176",
+      "lesson_ids": [
+        "176"
+      ],
+      "source": "Linux kernel — Control Group v2",
+      "source_zh": "Linux kernel — Control Group v2",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-01-11",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "AI container operations",
+        "title": "Shared-kernel isolation and resource budgets answer different questions",
+        "body": "The current kernel documentation defines CPU quota/period and memory controls with reclaim and OOM details.",
+        "implication": "For AI workers, keep namespace views, cgroup budgets and privilege/system-call policies distinct, and measure workload needs separately.",
+        "limit": "Observed December 11; the page carries an original October 2015 document date, not a known latest-update date. We assume no host version. The example calculates quota and a no-reclaim admission policy without Docker, cgroup changes or sandbox validation."
+      },
+      "zh": {
+        "category": "AI容器运维",
+        "title": "共享内核隔离与资源预算回答不同问题",
+        "body": "当前内核文档定义CPU配额周期、内存控制及回收与OOM细节。",
+        "implication": "管理AI工作进程时，区分命名空间视图、cgroup预算及权限与系统调用策略，另行实测工作负载。",
+        "limit": "12月11日观察，页面标注2015年10月原始文档日期，并非已知最新更新日；不假设宿主版本。本例只算配额及不可回收准入策略，没有Docker、cgroup修改或沙箱验证。"
+      }
+    },
+    {
+      "id": "s15-topic-177",
+      "lesson_ids": [
+        "177"
+      ],
+      "linkedlesson": "177",
+      "source": "PyTorch: Saving and Loading Models",
+      "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+      "published": "2018-08-29",
+      "publication_date_status": "known",
+      "document_updated_at": "2025-06-26",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI training recovery needs process state",
+        "title": "AI training recovery needs process state",
+        "body": "The currently observed official tutorial distinguishes model weights from optimizer and progress state; distributed checkpoint documentation extends coordination to distributed workloads.",
+        "implication": "Define a recovery target and a consistent boundary; preserve the state that determines the next update, then compare recovery against a reference.",
+        "limit": "Tutorial creation/update dates are not installed software versions. Two supplied scalar gradients demonstrate 0.72 versus 0.9; no framework run, real training or hardware recovery measurement is claimed."
+      },
+      "zh": {
+        "category": "AI训练恢复需要过程状态",
+        "title": "AI训练恢复需要过程状态",
+        "body": "本次观察的官方教程区分模型权重与优化器、进度状态；分布式检查点文档进一步讨论多进程协调。",
+        "implication": "明确恢复目标与一致边界，保存决定下一次更新的状态，再对照参照轨迹。",
+        "limit": "教程创建/更新日不代表安装软件版本。两项指定标量梯度演示0.72与0.9；未运行框架、真实训练或硬件恢复测量。"
+      }
+    },
+    {
+      "id": "s15-topic-178",
+      "lesson_ids": [
+        "178"
+      ],
+      "linkedlesson": "178",
+      "source": "OpenAI: Streaming API responses",
+      "url": "https://developers.openai.com/api/docs/guides/streaming-responses",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI streaming events and transport boundaries",
+        "title": "AI streaming events and transport boundaries",
+        "body": "The observed vendor guide documents typed semantic events over HTTP/SSE rather than identifying events with network packets.",
+        "implication": "Parse application framing across arbitrary reads; separate visible model output, byte streams, segments, IP packets and link wrappers when diagnosing delays.",
+        "limit": "One vendor interface, not every AI transport. The example starts at 2000 bytes already handed to TCP and excludes TLS/framing/link overhead; no traffic capture or timing result."
+      },
+      "zh": {
+        "category": "AI流式事件与传输边界",
+        "title": "AI流式事件与传输边界",
+        "body": "本次观察的厂商指南介绍HTTP/SSE上的有类型语义事件，没有把事件等同网络包。",
+        "implication": "跨任意读取解析应用封装；排查延迟时分清可见模型输出、字节流、段、IP包和链路包装。",
+        "limit": "这是一个厂商接口，不代表所有AI传输。本例从交给TCP的2000字节开始，不计TLS/封装/链路开销；无抓包或计时结果。"
+      }
+    },
+    {
+      "id": "s15-topic-179",
+      "lesson_ids": [
+        "179"
+      ],
+      "linkedlesson": "179",
+      "source": "Stripe: Idempotent requests; MCP Tools specification",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI tool retries need service-defined request identity",
+        "title": "AI tool retries need service-defined request identity",
+        "body": "Current Stripe documentation differentiates API v1 and v2 retry behavior; MCP documents language-model tools that interact with external services.",
+        "implication": "Preserve actor-scoped identity and payload across retries, coordinate effects with recognition records and state the retry horizon rather than promising unlimited deduplication.",
+        "limit": "Provider policies differ. The lesson uses a fictional server-issued 30-minute rejection policy with retained history, unlike treating a removed key as new. In-memory SQLite checks are not concurrent/crash-durable/external-payment guarantees."
+      },
+      "zh": {
+        "category": "AI工具重试需要服务定义的请求身份",
+        "title": "AI工具重试需要服务定义的请求身份",
+        "body": "当前Stripe文档区分APIv1/v2重试行为；MCP介绍与外部服务交互的语言模型工具。",
+        "implication": "重试保留用户范围内身份与参数，协调效果和识别记录，并说明重试期限，不承诺无限去重。",
+        "limit": "服务策略不同。本例是保留历史的服务端签发30分钟拒绝策略，不同于删除键后视为新请求。内存SQLite检查不是并发、持久崩溃或外部付款保证。"
+      },
+      "source_version": "MCP 2025-11-25; Stripe API v1/v2 distinguished"
+    },
+    {
+      "id": "s15-topic-180",
+      "lesson_ids": [
+        "180"
+      ],
+      "linkedlesson": "180",
+      "source": "Microsoft Foundry: Data, privacy and security",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": "2026-11-17",
+      "date_kind": "documentation_update_observation",
+      "observed_at": "2026-12-11",
+      "verified_at": "2026-12-11",
+      "review_due_at": "2027-03-11",
+      "evidence_type": "primary_research_or_technical_documentation",
+      "en": {
+        "category": "AI data location spans distinct operational scopes",
+        "title": "AI data location spans distinct operational scopes",
+        "body": "The observed provider document distinguishes data at rest, processing and monitoring, with a visible November 17 change-log entry; locality-routing documentation separately describes preferences and fallback.",
+        "implication": "Check tenant permission and evidence freshness before latency ranking, then map routing, storage, inference, logs/backups and support access separately.",
+        "limit": "Provider documentation is not an independent measurement or legal opinion. Page footer separately shows June 5 while change log shows November 17; neither is assumed first publication. R1/R2/R3 and 40/70/20ms are synthetic, not a real SLA or residency finding."
+      },
+      "zh": {
+        "category": "AI数据位置涉及不同运行范围",
+        "title": "AI数据位置涉及不同运行范围",
+        "body": "观察的厂商文档区分静态存储、处理与监控，并有11月17日变更日志；就近路由文档另行说明偏好与回退。",
+        "implication": "先检查租户权限和证据新鲜度，再排延迟；分别核对路由、存储、推理、日志备份与支持访问。",
+        "limit": "厂商文档不是独立测量或法律意见。页脚另示6月5日，变更日志为11月17日；都不视为首次发布。R1/R2/R3与40/70/20毫秒为虚构输入，不是真实SLA或驻留结论。"
+      },
+      "document_footer_updated_at": "2026-06-05"
+    }
+  ]
+}

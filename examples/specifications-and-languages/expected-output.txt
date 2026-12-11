@@ -1,0 +1,11 @@
+157 ASCII fixture: {'bytes': 12, 'tokens': 3, 'counts': {'red': 2, 'blue': 1}, 'trace': [{'red': 1}, {'red': 1, 'blue': 1}, {'red': 2, 'blue': 1}]}
+157 case-sensitive counterexample: {'Red': 1, 'red': 1}
+158 subtraction states (q,r): [(0, 17), (1, 12), (2, 7), (3, 2)]
+158 postcondition: True result: (3, 2)
+158 group sizes: [4, 4, 3, 3, 3] sum: 17
+158 zero divisor: rejected before execution
+159 'aabb' states: [0, 1, 1, 2, 3] full match: True
+159 'abba' states: [0, 1, 2, 3, 1] full match: False
+159 '' states: [0] full match: False
+160 finite symbolic diagonal cases: [{'assumed_prediction': True, 'defined_D_halts': False, 'prediction_correct': False}, {'assumed_prediction': False, 'defined_D_halts': True, 'prediction_correct': False}]
+Scope: actual fixed text, integer loop and finite automaton; diagonal table is a logical argument, not a universal program analyzer or an infinite-loop experiment

@@ -1,0 +1,46 @@
+{
+  "reason": "Final text and evidence copyedits; example code and selected art unchanged. Full211 Python test executions had already passed.",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/check_content.py"
+      ],
+      "exit_code": 0,
+      "output": "180 lessons × 2 languages: complete, aligned, ordered, sourced; worked examples verified.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_curriculum.py"
+      ],
+      "exit_code": 0,
+      "output": "72/72 original units + 12 case articles + 96 deep dives: mapping, prerequisites and dated industry/society/AI context verified.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_visuals.py"
+      ],
+      "exit_code": 0,
+      "output": "360 high-resolution GPT-generated bilingual posters; prompts and review records present.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build.py"
+      ],
+      "exit_code": 0,
+      "output": "Built 360 poster-led lessons, season galleries and curriculum maps.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Generated site matches all source files.\n"
+    }
+  ]
+}

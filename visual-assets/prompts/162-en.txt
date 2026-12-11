@@ -1,0 +1,12 @@
+Use case: scientific-educational. Create one original 1024×1536 portrait educational poster in cream paper, navy ink, teal/orange accents. Friendly precise editorial illustration, 48px safe margins, all text legible. Integrated graphics carry the mechanism, not a wall of text or a code-box substitute. No watermark.
+Exact title: "From source code to a running program". Subtitle: "Text → structure → execution → observable output".
+A shopping assistant and developer follow this trusted fixed three-line Python program, shown as a small input slip: "a = 7" / "b = 5" / "print(a + b)". It is not arbitrary user code.
+Four main numbered steps:
+1 "Read source". A file icon containing the three exact lines. "A language defines meaning; an implementation realizes it."
+2 "Parse structure". A real small AST illustration: Module with children Assign a←7, Assign b←5, Call print; under Call a child Add whose children are Name a and Name b. Label "AST: relationships, not execution". No spurious edges between the assignments.
+3 "Compile for this runtime". The tree flows to a code-object icon, then to a Python-runtime engine. Label "Code object ≠ raw source ≠ running process". No specific bytecode opcodes.
+4 "Run and capture". Runtime namespace a:7, b:5; arrows feed an addition node 7+5=12; print feeds stdout paper "12" and label "then newline". "Actual fixed-program result: 12".
+Lower third contrasts two implementation paths with distinct parallel lanes: "Typical native path" → "compile" → "object files" → "link" → "load" → "process"; "Interpreter / JIT path" → "intermediate form" → "runtime" → "process". CPU and OS below support both lanes. Caption "Stages differ by language implementation; some are combined or omitted."
+Integrate an AI coding-assistant suggestion bubble beside the developer reviewing source, and three small inspection marks along the path: "grammar", "runtime behavior", "requirement". Caption "AI-written text still needs the right environment and behavioral checks."
+Footer: "Trusted fixed source only. Parse success and normal exit do not prove arbitrary code correct."
+Maintain correct AST parent-child structure and all values. No universal compiler pipeline, no direct source-to-CPU claim, no performance numbers.

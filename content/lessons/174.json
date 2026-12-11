@@ -1,0 +1,314 @@
+{
+  "id": "174",
+  "unit_id": "T05-L1",
+  "slug": "process-launch-stdio-pipes",
+  "track": "T05",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L1",
+    "T02-L3"
+  ],
+  "prerequisites": [
+    "12",
+    "28"
+  ],
+  "original_title_zh": "进程、线程与文件是什么",
+  "original_title_en": "Processes, threads and files",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-174"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Process creation, standard I/O and pipes",
+    "dek": "A parent supplies bytes and configuration; the child returns output and a status.",
+    "scenario": "A reporting tool delegates a fixed invoice sum to a small trusted child process. Pipes let the two programs communicate without turning the input records into shell commands.",
+    "sections": [
+      {
+        "heading": "Launching creates an execution boundary",
+        "paragraphs": [
+          "A parent process can launch another program as a child and connect channels for communication. The child has its own execution state; it is not just a function call sharing all of the parent’s variables. Process creation mechanisms differ across operating systems, but a launch interface still needs a program, arguments, configuration and a way to collect completion information.",
+          "Our actual offline example launches only a fixed trusted Python child, using an explicit argument vector and shell=False. The executable and child source are supplied by the project, not by user records or a generated command string. Two text records, invoice 7 and invoice 5, are data sent to the child’s input stream. No network operation or external code is involved."
+        ]
+      },
+      {
+        "heading": "Standard streams have distinct roles",
+        "paragraphs": [
+          "Standard input, standard output and standard error are conventional channels. Here the parent connects three pipes: it writes records to the child’s stdin, reads successful output from stdout and captures diagnostics from stderr. Separating the latter two makes a machine-readable total easier to distinguish from an error explanation. The streams do not themselves establish that the calculation is correct.",
+          "A pipe carries a byte stream rather than a sequence of application messages. One write need not correspond to one read, and a chunk boundary need not match a line boundary. The child’s text-line reader provides the record framing in this example. Its validator accepts the supplied invoice format and rejects invalid records instead of silently interpreting them as a different task."
+        ]
+      },
+      {
+        "heading": "End of input is an event",
+        "paragraphs": [
+          "The child reads records until end of file, sums the two values, then prints the total. Sending the two lines is insufficient if the input remains open and the reader is still waiting for another line. The parent’s communication operation supplies the input and closes its writing end, allowing the child to observe EOF and finish this finite input.",
+          "For the valid case, the child emits exactly 12 and a newline to stdout, emits nothing to stderr and exits with code zero. The parent captures all three facts. A two-second timeout bounds the communication failure path in this small example; it is an operational timeout, not a proof that arbitrary process startup or cleanup always completes within a strict real-time deadline."
+        ]
+      },
+      {
+        "heading": "Output and exit status belong together",
+        "paragraphs": [
+          "An invalid record follows another complete path: the child writes invalid invoice record followed by a newline to stderr, produces no success total on stdout and exits with code two. The parent must examine that status before treating output as a valid result. A child that printed something has not necessarily succeeded, and empty stderr alone would not prove its answer correct either.",
+          "Pipe buffers are finite. A larger program can deadlock if one process waits for termination while the other blocks writing a full stream that nobody drains. The subprocess communication interface is used here to manage the small supplied inputs and captured streams together. Production tools additionally need output-size policies, cancellation and cleanup suited to their workload. None of this turns a pipe into an arbitrary-code security boundary."
+        ]
+      },
+      {
+        "heading": "The environment is a supplied snapshot",
+        "paragraphs": [
+          "The example passes a minimal explicit environment containing a public DEMO_MODE teaching value rather than copying credentials from the user’s environment. A separate fixed child observes the value before, changes its own environment to changed, and reports the two values. The parent’s supplied configuration remains before. Updating a child’s environment does not reach backward and mutate that parent configuration.",
+          "AI tool runners use the same boundaries when delegating work. Record the actual program and arguments, allowed configuration, input protocol, stdout, stderr and exit status. The official subprocess and Unix interface documents observed for this lesson support the communication mechanism. A fixed trusted child producing twelve does not establish the safety or correctness of other programs, shell expansions or model-suggested tools."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Process creation, standard I/O and pipes",
+      "nodes": [
+        {
+          "label": "Launch",
+          "detail": "Explicit argv; no shell"
+        },
+        {
+          "label": "Send",
+          "detail": "stdin: invoice 7, invoice 5, EOF (each record ends with a newline)"
+        },
+        {
+          "label": "Receive",
+          "detail": "stdout: 12 plus newline; stderr empty"
+        },
+        {
+          "label": "Inspect",
+          "detail": "exit 0; invalid record exits 2"
+        }
+      ],
+      "caption": "A parent supplies bytes and configuration; the child returns output and a status.",
+      "alt": "A parent launches a fixed child with explicit arguments, sends two invoice lines through stdin and closes it for EOF. Separate arrows return total twelve, empty stderr and exit zero; an invalid record has exit two."
+    },
+    "walkthrough": [
+      {
+        "title": "Launch the fixed child",
+        "text": "Use explicit program arguments and a minimal public DEMO_MODE environment, without a shell."
+      },
+      {
+        "title": "Supply finite input",
+        "text": "Send invoice 7 and invoice 5 as separate newline-terminated records; close stdin through communicate so EOF arrives."
+      },
+      {
+        "title": "Collect the valid result",
+        "text": "stdout is 12 plus newline, stderr is empty and exit status is 0; a 2 s timeout bounds the failure path."
+      },
+      {
+        "title": "Follow failure and configuration",
+        "text": "An invalid record gives stderr diagnostic and exit 2. A child environment change leaves the parent’s supplied value unchanged."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Each pipe read receives one complete written line.",
+        "correction": "Pipes are byte streams; a text reader or protocol must reconstruct records."
+      },
+      {
+        "claim": "Any text on stdout means the tool succeeded.",
+        "correction": "Check exit status and the result contract; diagnostic and output channels have different roles."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Batch tools and service workers need explicit process inputs, finite-output handling and completion status. A launch is also a resource lifecycle that needs cleanup."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "An AI tool runner must keep model text separate from executable program selection and inspect the actual result contract. This fixed example evaluates no arbitrary generated code."
+    },
+    "takeaways": [
+      "Program arguments and input data are different channels.",
+      "EOF lets this finite record reader finish.",
+      "Capture stdout, stderr and exit status together."
+    ],
+    "glossary": [
+      {
+        "term": "Parent process",
+        "definition": "The process that launches and supervises another process."
+      },
+      {
+        "term": "Standard streams",
+        "definition": "Conventional stdin, stdout and stderr channels for input, results and diagnostics."
+      },
+      {
+        "term": "EOF",
+        "definition": "End of file: the stream has no further input from its closed writers."
+      },
+      {
+        "term": "Exit status",
+        "definition": "A completion code interpreted under the program’s contract."
+      }
+    ]
+  },
+  "zh": {
+    "title": "进程创建、标准输入输出与管道",
+    "dek": "父进程提供数据与配置，子进程返回输出和完成状态。",
+    "scenario": "报表工具把固定的账单求和交给可信子进程。管道让两个程序通信，而不把输入记录当成shell命令。",
+    "sections": [
+      {
+        "heading": "启动另一个执行实体",
+        "paragraphs": [
+          "父进程可以启动一个子程序，并为双方连接通信通道。子进程有自己的执行状态，不是一个共享父进程全部变量的普通函数调用。不同操作系统的创建机制有差别，但启动接口都要明确程序、参数、配置，以及怎样取得完成信息，才能把任务交代清楚。",
+          "本课实际离线示例只启动项目提供的固定可信Python子程序，使用显式参数列表，并关闭shell。执行文件和子程序源码不是从用户记录或生成命令字符串中选出的。invoice 7与invoice 5这两行是送入输入流的数据，不涉及网络或外部代码。"
+        ]
+      },
+      {
+        "heading": "标准流承担不同角色",
+        "paragraphs": [
+          "标准输入、标准输出和标准错误是约定俗成的通道。父进程在本例连接三个管道：向子进程stdin写记录，从stdout取成功结果，从stderr收集诊断。把结果与诊断分开，便于下游读取总额，但通道本身不会证明计算正确，含义仍要由程序契约说明。",
+          "管道传递字节流，并不天然保留应用消息边界。一次写入不保证对应一次读取，读取片段也不保证恰好是一整行。本例由子程序的文本行读取器完成记录划分，再验证给定invoice格式；遇到非法记录就拒绝，而不是悄悄把它解释成另一个任务。"
+        ]
+      },
+      {
+        "heading": "输入结束也是一个事件",
+        "paragraphs": [
+          "子程序持续读取记录，直到输入结束，再对两个值求和并打印。只发两行还不够：若写入端一直开着，读取器可能仍在等下一行。父进程的通信操作提供数据后关闭写入端，使子进程看到EOF，也就是没有后续输入，才能结束这批有限记录。",
+          "合法路径的完整结果是：stdout恰好为12和换行，stderr为空，退出码为0，父进程同时捕获这三项。本例的通信超时设为2秒，用于限制小型任务的失败等待；它不是硬实时承诺，不能证明任意系统上的创建与清理都必定在严格两秒内完成。"
+        ]
+      },
+      {
+        "heading": "输出要和退出状态一起读",
+        "paragraphs": [
+          "非法记录也有完整路径：子进程向stderr写入invalid invoice record和换行，stdout不输出成功总额，并以退出码2结束。父进程应先读状态，再决定是否按成功结果使用输出。打印过文字不等于成功，stderr为空也不能单独证明答案正确，必须按约定解释。",
+          "管道缓冲有限。较大的程序如果一边等退出、另一边被写满的流卡住而没人读取，就可能死锁。本例使用subprocess通信接口共同处理给定小输入与输出。生产工具还要按工作负载设置输出大小、取消与清理策略；管道并不因此变成任意代码的安全隔离边界。"
+        ]
+      },
+      {
+        "heading": "环境是明确提供的副本",
+        "paragraphs": [
+          "示例显式传入最小环境，只含公开的DEMO_MODE教学值，不复制用户凭据。另一个固定子进程先看到before，再把自己的环境改为changed，并报告两次值；父进程原先提供的配置仍是before。子进程改自己的环境，不会反向修改父进程那份配置。",
+          "AI工具运行器委派任务时，也需要这些边界：记录实际程序与参数、允许的配置、输入协议、stdout、stderr和退出状态。本课观察的subprocess与Unix接口文档支持通信机制；一个固定子程序算出12，不代表其他程序、shell展开或模型建议工具也正确或安全。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "进程创建、标准输入输出与管道",
+      "nodes": [
+        {
+          "label": "启动",
+          "detail": "显式参数，不用shell"
+        },
+        {
+          "label": "发送",
+          "detail": "invoice 7、invoice 5与EOF（各行以换行结束）"
+        },
+        {
+          "label": "接收",
+          "detail": "stdout为12和换行；stderr空"
+        },
+        {
+          "label": "判断",
+          "detail": "成功退出0；非法记录退出2"
+        }
+      ],
+      "caption": "父进程提供数据与配置，子进程返回输出和完成状态。",
+      "alt": "父进程用显式参数启动固定子程序，经stdin发送两行账单后关闭写端。独立箭头返回总数12、空stderr和退出0；非法记录则退出2。"
+    },
+    "walkthrough": [
+      {
+        "title": "启动固定子进程",
+        "text": "显式选择程序参数，传入最小公开DEMO_MODE配置，不使用shell。"
+      },
+      {
+        "title": "提供有限输入",
+        "text": "发送两行invoice 7和invoice 5，通信操作关闭stdin写端以送达EOF。"
+      },
+      {
+        "title": "收齐合法结果",
+        "text": "stdout为12和换行，stderr空，退出0；2秒超时限制失败路径等待。"
+      },
+      {
+        "title": "跟踪失败与配置",
+        "text": "非法记录给诊断并退出2；子进程改变环境不修改父配置。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "管道每次读取都会得到一整行。",
+        "correction": "管道是字节流，需要文本读取器或协议重新拼出记录。"
+      },
+      {
+        "claim": "stdout有内容就说明工具成功。",
+        "correction": "还要检查退出状态和结果契约，并区分输出与诊断。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "批处理工具与服务工作进程需要明确输入、有限输出处理和完成状态。启动进程也意味着管理资源生命周期与清理。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "AI工具运行器应把模型文字与可执行程序选择分开，并核对实际结果契约。本例没有评价任意生成代码。"
+    },
+    "takeaways": [
+      "程序参数与输入数据走不同通道。",
+      "EOF让有限记录读取器结束。",
+      "一起捕获stdout、stderr和退出状态。"
+    ],
+    "glossary": [
+      {
+        "term": "父进程",
+        "definition": "启动并监督另一个进程的进程。"
+      },
+      {
+        "term": "标准流",
+        "definition": "stdin、stdout、stderr这三种输入、结果和诊断通道。"
+      },
+      {
+        "term": "EOF",
+        "definition": "输入结束，已关闭的写入端不再提供数据。"
+      },
+      {
+        "term": "退出状态",
+        "definition": "按程序契约解释的完成代码。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "subprocess",
+      "title": "Python — subprocess",
+      "url": "https://docs.python.org/3/library/subprocess.html",
+      "supports": "Explicit argv, communication, environment, status and timeout interfaces.",
+      "supports_zh": "显式参数、通信、环境、状态和超时接口。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Python 3.15.3 documentation observed; not a claim about the offline host runtime"
+    },
+    {
+      "id": "pipe",
+      "title": "Linux manual — pipe",
+      "url": "https://man7.org/linux/man-pages/man7/pipe.7.html",
+      "supports": "Byte-stream pipes, EOF and finite buffering.",
+      "supports_zh": "字节流管道、EOF和有限缓冲。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Linux man-pages 6.19 (HTML documentation snapshot; not host kernel version)"
+    },
+    {
+      "id": "exec",
+      "title": "Linux manual — execve",
+      "url": "https://man7.org/linux/man-pages/man2/execve.2.html",
+      "supports": "Executable arguments and environment as separate launch inputs.",
+      "supports_zh": "执行参数与环境是不同启动输入。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Linux man-pages 6.19 (HTML documentation snapshot; not host kernel version)"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

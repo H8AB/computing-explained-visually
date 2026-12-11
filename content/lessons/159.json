@@ -1,0 +1,311 @@
+{
+  "id": "159",
+  "unit_id": "T01-L3",
+  "slug": "regular-expressions-automata",
+  "track": "T01",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L3",
+    "T02-L1"
+  ],
+  "prerequisites": [
+    "06",
+    "38"
+  ],
+  "original_title_zh": "亲手造一个规则世界",
+  "original_title_en": "Build a small rule-based world",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-159"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Regular expressions, automata and text matching",
+    "dek": "A finite automaton remembers exactly the prefix information needed to recognize a regular language.",
+    "scenario": "A log-processing tool must accept a whole a/b string only when it ends in abb.",
+    "sections": [
+      {
+        "heading": "Specify a language and a matching mode",
+        "paragraphs": [
+          "A formal language is a set of strings over a specified alphabet. Here the alphabet is {a,b}, and the language consists of strings ending in abb. The regular expression (a|b)*abb means zero or more a/b characters followed by a, then b, then b. We ask for a full match: the entire supplied string must belong to that language, with no unconsumed characters at either end.",
+          "This is not the same question as searching for a matching substring. The input abba contains the substring abb, but the whole string ends in bba, so it fails our full-match rule. The character c is outside the alphabet and is rejected by our model. Encoding, letter case, normalization and matching mode must be specified before a pattern becomes a reliable interface contract."
+        ]
+      },
+      {
+        "heading": "Four states retain the useful history",
+        "paragraphs": [
+          "A deterministic finite automaton has a finite set of states, a start state, accepting states and one next state for each state and alphabet symbol. Our state records the longest suffix of the text already read that is also a prefix of abb. State 0 records no nonempty relevant suffix; states 1,2,3 record a,ab,abb respectively. Start at 0, and accept only if the final state is 3.",
+          "The transition table is complete: from 0, a→1 and b→0; from 1, a→1 and b→2; from 2, a→1 and b→3; from 3, a→1 and b→0. For example, another a after ab leaves a as the useful suffix, while b after abb leaves no nonempty prefix of abb. The automaton discards irrelevant history without forgetting information needed for a future decision."
+        ]
+      },
+      {
+        "heading": "Trace acceptance and a tempting rejection",
+        "paragraphs": [
+          "For aabb, the states are 0→1→1→2→3. The first a begins the target prefix, the next a restarts that prefix, and the final two b characters complete abb. Because all four characters have been consumed and the final state is 3, the string is accepted. The state number is a summary of the scanned prefix, not an index into a fixed input string.",
+          "For abba, the states are 0→1→2→3→1. Reaching state 3 after the third character does not end a full-match scan: the final a must also be processed and changes the state to 1. The string is rejected. This counterexample explains why stopping at the first accepting state silently changes full matching into a different procedure. An empty input stays in state 0 and is rejected as well."
+        ]
+      },
+      {
+        "heading": "Separate regular languages from every feature called regex",
+        "paragraphs": [
+          "For this fixed DFA, scanning an input of length n takes one table transition per character and uses a constant-size current-state variable. Constructing an automaton from a different pattern has its own cost, and larger pattern families may require more states. This finite scan does not establish a linear-time guarantee for every library operation, every changing pattern or every feature marketed as a regular expression.",
+          "The official RE2 project documents a deliberate tradeoff: it avoids features such as backreferences while aiming to bound matching resource use. Other engines may support richer syntax and use backtracking, with different performance risks. A developer must check the chosen engine’s actual semantics and supported features. Our program models the four-state machine directly; it neither benchmarks RE2 nor tests a pathological backtracking pattern."
+        ]
+      },
+      {
+        "heading": "AI-generated patterns need the same boundary checks",
+        "paragraphs": [
+          "The RE2 repository and syntax reference were observed on December 11, 2026; no unknown publication date is replaced by the observation date. Their current engineering relevance is concrete: a log or extraction service must choose which patterns it accepts and how input size affects its resource budget. A familiar-looking expression is insufficient evidence that its engine, mode and failure behavior match the service contract.",
+          "An AI assistant may suggest a pattern for invoice identifiers or retrieved text. Review the language it describes, test complete and partial matches separately and retain counterexamples. Syntax recognition still does not prove that an invoice exists, a citation supports a claim or a user is authorized. The fixed offline DFA and independent suffix checks support this language example only; no AI accuracy, parser-security guarantee or production traffic result is claimed."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Regular expressions, automata and text matching",
+      "nodes": [
+        {
+          "label": "Language",
+          "detail": "Whole strings over {a,b} ending in abb"
+        },
+        {
+          "label": "Memory",
+          "detail": "0:none; 1:a; 2:ab; 3:abb"
+        },
+        {
+          "label": "Accept",
+          "detail": "aabb:0→1→1→2→3"
+        },
+        {
+          "label": "Reject",
+          "detail": "abba:0→1→2→3→1"
+        }
+      ],
+      "caption": "Only final state 3 accepts; substring search asks a different question.",
+      "alt": "A text scanner and four-position suffix dial accompany the complete DFA transition table. The aabb letter tiles reach final state 3 and accept. The abba tiles visit state 3 but finish in state 1 and reject, while its initial abb substring is highlighted separately. A c tile is rejected outside the alphabet."
+    },
+    "walkthrough": [
+      {
+        "title": "Set the contract",
+        "text": "Use alphabet {a,b}; full-match (a|b)*abb; start0, accepting state3 only."
+      },
+      {
+        "title": "Define transitions",
+        "text": "Rows (a,b) for states0,1,2,3 are (1,0),(1,2),(1,3),(1,0)."
+      },
+      {
+        "title": "Read the positive case",
+        "text": "aabb follows0→1→1→2→3 and accepts after the final character."
+      },
+      {
+        "title": "Read the counterexample",
+        "text": "abba follows0→1→2→3→1 and rejects; c is outside the alphabet."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Visiting an accepting state at any point proves a full match.",
+        "correction": "Only the state after consuming the entire input decides a full match."
+      },
+      {
+        "claim": "Every regex engine has the same features and linear scan cost.",
+        "correction": "The fixed DFA guarantee does not extend to backreferences, arbitrary engine choices or pattern construction."
+      }
+    ],
+    "industry": {
+      "title": "Log-processing contracts",
+      "body": "Choose a supported pattern language, input limit and matching mode before accepting untrusted text."
+    },
+    "ai": {
+      "title": "AI-proposed patterns",
+      "body": "Review the actual recognized language and engine; formatting checks do not establish business truth."
+    },
+    "takeaways": [
+      "Name the alphabet and matching mode.",
+      "A finite state stores only the history relevant to future decisions.",
+      "Keep fixed-DFA costs separate from broader regex engine claims."
+    ],
+    "glossary": [
+      {
+        "term": "Formal language",
+        "definition": "A set of strings over an alphabet."
+      },
+      {
+        "term": "DFA",
+        "definition": "A deterministic finite automaton with one transition per state and alphabet symbol."
+      },
+      {
+        "term": "Full match",
+        "definition": "Acceptance of an entire input string."
+      },
+      {
+        "term": "Backreference",
+        "definition": "A pattern feature referring to text matched earlier; outside this DFA model."
+      }
+    ]
+  },
+  "zh": {
+    "title": "正则表达式、自动机与文本匹配",
+    "dek": "有限自动机只保留识别规则所需的前缀信息，不必记住全部输入。",
+    "scenario": "日志工具只接受字母a、b组成且以abb结尾的完整字符串。",
+    "sections": [
+      {
+        "heading": "先定义语言和匹配方式",
+        "paragraphs": [
+          "形式语言是指定字母表上某些字符串组成的集合。本课字母表为{a,b}，目标语言是所有以abb结尾的字符串。正则表达式(a|b)*abb表示先出现零个或多个a、b，再接a、b、b。本课使用完整匹配：给定字符串整体必须属于这个集合，不能有未消费的前后字符。",
+          "完整匹配与搜索子串不同。abba内部确实出现abb，但整体结尾为bba，所以不满足本课规则。字符c不在字母表内，模型直接拒绝。实际接口还要说明编码、大小写、规范化与匹配方式；仅贴一条熟悉的正则表达式，无法保证所有调用方理解的是同一个任务。"
+        ]
+      },
+      {
+        "heading": "四个状态保存有用的历史",
+        "paragraphs": [
+          "确定性有限自动机包含有限状态、起始状态、接受状态，以及每个状态遇到每个字母后的唯一转移。本例记住“已经读过的后缀中，同时也是abb前缀的最长部分”：状态0没有非空相关后缀，1记住a，2记住ab，3记住abb。从0开始，只有读完后处于3才接受，不需要保留整段文本。",
+          "完整转移表是：0读a到1、读b到0；1读a到1、读b到2；2读a到1、读b到3；3读a到1、读b到0。例如ab后再来a，相关后缀变回a；abb后再来b，就没有非空后缀能充当abb的前缀。这样既丢掉无关历史，又没有丢掉未来判断真正需要的信息。"
+        ]
+      },
+      {
+        "heading": "把接受与容易误判的拒绝都走完",
+        "paragraphs": [
+          "aabb的轨迹是0→1→1→2→3：第一个a开始目标前缀，第二个a重新留下前缀a，末尾两个b完成abb。四个字符全部读完，最终状态是3，因此接受。状态编号表示已读前缀的摘要，不是某一条输入中的固定字符位置，换一个输入仍可使用同一转移表。",
+          "abba的轨迹是0→1→2→3→1。第三个字符后虽到过3，完整匹配仍必须处理最后一个a，于是终点变成1并拒绝。这说明“第一次到接受状态就停止”会悄悄改变任务含义，无法用来判断整个字符串。空输入也停留在起始状态0，因此不属于这个至少需要三个字符的语言。"
+        ]
+      },
+      {
+        "heading": "正则语言不等于所有叫regex的功能",
+        "paragraphs": [
+          "对于这个已经固定的DFA，长度为n的输入需要每字符一次表转移，当前状态变量大小固定。但把另一条模式构造成自动机有额外代价，更大的模式集合可能需要更多状态。不能据此声称所有正则库操作、不断变化的模式，以及所有名为正则表达式的扩展功能都具有相同开销。",
+          "RE2官方项目明确做出一种取舍：不支持反向引用等功能，以约束匹配资源使用。其他引擎可能接受更丰富的语法，采用回溯并具有不同性能风险。工程人员应核对实际引擎支持什么、怎样匹配。本课直接实现四状态机器，没有对RE2做基准测试，也没有运行可能导致灾难性回溯的模式。"
+        ]
+      },
+      {
+        "heading": "AI生成的模式仍要检查边界",
+        "paragraphs": [
+          "RE2官方仓库和语法文档于2026年12月11日观察，未知的发布日期没有被观察日期冒充。这些当前工程资料说明了实际选择：日志或提取服务必须规定允许哪些模式，以及输入规模如何影响资源预算。表达式看起来熟悉，并不能证明引擎、匹配方式与失败行为符合服务契约。",
+          "AI助手可能为发票编号或检索文本建议模式，使用者仍要检查它实际描述的语言，分别核对完整匹配和子串搜索，并保留反例。语法识别不证明发票真实存在，不证明引用支持结论，也不证明调用者有权限。离线DFA及独立后缀核对只支持这个有限语言例子，不构成AI准确率、解析器安全或生产流量保证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "正则表达式、自动机与文本匹配",
+      "nodes": [
+        {
+          "label": "语言",
+          "detail": "{a,b}上以abb结尾的完整字符串"
+        },
+        {
+          "label": "记忆",
+          "detail": "0:无；1:a；2:ab；3:abb"
+        },
+        {
+          "label": "接受",
+          "detail": "aabb：0→1→1→2→3"
+        },
+        {
+          "label": "拒绝",
+          "detail": "abba：0→1→2→3→1"
+        }
+      ],
+      "caption": "完整读取后只有状态3接受；子串搜索回答另一个问题。",
+      "alt": "文本扫描器与四状态后缀转盘旁展示完整转移表。aabb最终进入3而接受；abba虽然中途进入3，终点却是1而拒绝。其开头abb被单独突出为可搜索子串；字母c被挡在字母表外。"
+    },
+    "walkthrough": [
+      {
+        "title": "规定契约",
+        "text": "字母表{a,b}，完整匹配(a|b)*abb；从0开始，只接受3。"
+      },
+      {
+        "title": "写全转移",
+        "text": "状态0、1、2、3的(a,b)转移分别为(1,0)、(1,2)、(1,3)、(1,0)。"
+      },
+      {
+        "title": "走完正例",
+        "text": "aabb经历0→1→1→2→3，读完后接受。"
+      },
+      {
+        "title": "检查反例",
+        "text": "abba经历0→1→2→3→1而拒绝；c在字母表外。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "中途到过接受状态就算完整匹配。",
+        "correction": "必须消费全部输入后，再由最终状态判断。"
+      },
+      {
+        "claim": "所有正则引擎功能和扫描代价相同。",
+        "correction": "固定DFA结论不包括反向引用、任意引擎和模式构造代价。"
+      }
+    ],
+    "industry": {
+      "title": "日志处理契约",
+      "body": "接受外部文本前，先确定支持的模式语言、输入上限和匹配方式。"
+    },
+    "ai": {
+      "title": "AI建议的模式",
+      "body": "核对识别集合与实际引擎；格式匹配不等于业务事实验证。"
+    },
+    "takeaways": [
+      "先说明字母表与匹配方式。",
+      "有限状态只保存未来判断需要的历史。",
+      "区分固定DFA扫描与更广泛的正则引擎结论。"
+    ],
+    "glossary": [
+      {
+        "term": "形式语言",
+        "definition": "给定字母表上的字符串集合。"
+      },
+      {
+        "term": "DFA",
+        "definition": "每个状态遇到每个字母都只有一个后继的有限自动机。"
+      },
+      {
+        "term": "完整匹配",
+        "definition": "检查整个输入字符串是否被接受。"
+      },
+      {
+        "term": "反向引用",
+        "definition": "引用先前匹配文本的模式功能，不属于本课DFA模型。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "mit-dfa",
+      "title": "MIT 6.045J finite automata lecture",
+      "url": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/resources/mit6_045js11_lec03/",
+      "supports": "DFA states, transition functions and recognized languages; four-state fixture original.",
+      "supports_zh": "状态、转移函数与识别语言；四状态例子原创。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "python-fullmatch",
+      "title": "Python re documentation",
+      "url": "https://docs.python.org/3/library/re.html#re.fullmatch",
+      "supports": "Distinction between fullmatch and search; does not assert DFA complexity for Python re.",
+      "supports_zh": "完整匹配与搜索的区别；不声称Python re都按DFA复杂度执行。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "re2-official",
+      "title": "Google RE2 official repository and syntax",
+      "url": "https://github.com/google/re2",
+      "supports": "Current engine design, bounded matching and unsupported backreferences; observed source, no benchmark.",
+      "supports_zh": "当前引擎设计、资源边界与不支持反向引用；观察资料而非基准。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

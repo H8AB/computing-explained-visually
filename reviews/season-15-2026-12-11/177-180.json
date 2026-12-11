@@ -1,0 +1,253 @@
+{
+  "scope": [
+    "177",
+    "178",
+    "179",
+    "180"
+  ],
+  "status": "author-checked-ready-for-second-review",
+  "reviewer": "AI-assisted author; no independent human expert/learner validation",
+  "date": "2026-12-11",
+  "checks": [
+    "5 sections×2 full paragraphs each language;≥450EN sectionwords/≥850ZH sectioncharacters",
+    "4process steps,3takeaways,≥2misconceptions,terms,naturalalt,industry/AI,≥3primarysources",
+    "Exact fixedtitle/slug/unit/prereqs",
+    "Fixedrootfixturesmatched,noAI/API/network/payment/trainingbenchmark",
+    "All8 selected actualPNG opened withview_image aftersaving and inspected",
+    "Built-inGPTimage_gen only,oneimagepercall;localizedcorrectionsarchivedwithprompts"
+  ],
+  "visual_notes": {
+    "177": {
+      "en": "Inspected actual selected PNG: exact title; formula v=.9v+g then w=w−.1v; fixed gradients2,−1; firstw.8/v2; checkpoint next_step1; full-state.72 vs reset-v.9; correct branch arrows; complete/partial snapshots and AI training context; no real benchmark claim.",
+      "zh": "实际逐项看图：完整标题、先v后w公式、预设梯度2/−1、首次w0.8/v2、next_step1、完整恢复0.72与重置v后0.9、分支箭头、一致快照和AI行业情境。局部GPT把提示残留改为自然句“遗漏动量，下一步就不同”，旧图保留。"
+    },
+    "178": {
+      "en": "Inspected exact title,2000 TCP-stream bytes,20B+20B headers,MTU1500,1460/540 data and1500/580 packets,post-handshake sequences1000/2460/next3000,ranges1000–2459/2460–2999,segmentation versus fragmentation,TTL64→63→62,two routers,changing link wrappers and unchanged endpoint IPs in no-NAT model; AI events versus packets and overhead exclusions.",
+      "zh": "实际逐项看图：标题、2000字节TCP数据流、两首部20B、MTU1500、数据1460/540与包1500/580、握手后序号1000/2460/下一个3000及两个字节区间、TCP分段不是IP分片、两路由器TTL64→63→62、链路目标改变与无NAT端点IP不变、AI事件边界与额外开销排除。"
+    },
+    "179": {
+      "en": "Inspected title,actor identities,synthetic CNY cents conversion,all4ledger rows,expiry0/30/31 and retained-issuance condition,unsafe history-loss counterexample,local/external atomicity separation and integrated AI retries. Built-in localized edit replaced tick labels with natural minute labels; all numbers preserved.",
+      "zh": "实际逐项看图：标题、可信用户、1200分=12元、四行台账结果、0/30/31到期轨迹、保留已知到期记录条件、删历史反例、本地事务与外部付款边界及AI重试。局部GPT修复用户/键K/相同参数的标签归属，旧图保留。"
+    },
+    "180": {
+      "en": "Inspected exact title,policy allowsR1/R2 excludesfasterR3,synthetic40/70/20ms,requiredversion8,R1chosen,R1failure/R2v8serve/v7reject,noallowedcurrent→refuse; routing/storage/processing/logs/backups/support distinct scopes; AI evidence version/access/source trace. Local edit clarified human+assistant identity and dashed data/access-flow legend.",
+      "zh": "实际逐项看图：标题、先策略后排名、40/70/20毫秒为教学输入、R3禁止、要求≥8、R1优先、故障后R2v8可服务/v7拒绝及无合格目标时拒绝。首版R3箭头穿过屏障和底部串行范围已用局部GPT修正：箭头止于拒绝R3；主请求仅入口→推理→答案，存储/检索、日志备份和获授权支持访问分别标示。"
+    }
+  },
+  "corrections": [
+    "ENword/number spacing polished;180ZHfailclosed explained naturally",
+    "179trustedactors explicitly assumed already authenticated",
+    "177ZHpromptinstruction residue replaced with teaching sentence",
+    "179ENtimeline labelstick→minutes",
+    "179ZHkeyK/payload identity clarified",
+    "180ZHforbiddenroute arrowremoved and separate scopeflows rebuilt",
+    "180ENactor identity and data/access-flow legend clarified",
+    "177 momentum glossary explicitly describes exponentially weighted gradients in both languages."
+  ],
+  "content_sha256": {
+    "177": "9396fb3895677e4487ad223bfa6a0f8dd3eb5c6d295acfa41debd45adfb33b44",
+    "178": "adf12e5f284143ec28c890cd1fe0aa1fcfd9de01d7e22484675d197c16564209",
+    "179": "a7ba4d0c36d1e40c345d078966b287c44438e4ad3470692b231278c9cd58a95f",
+    "180": "8f4f9dd629ae584d04d653ba2a9b79af13ba7baa5cfa1cc99b6ea9a1fff17c62"
+  },
+  "sources": [
+    {
+      "lesson_id": "177",
+      "sources": [
+        {
+          "id": "pytorch-saving",
+          "title": "PyTorch: Saving and Loading Models",
+          "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+          "supports": "Model/optimizer state and distinctions between inference and resuming.",
+          "supports_zh": "模型/优化器状态与推理、续训区别。",
+          "checked": "2026-12-11",
+          "published_at": "2018-08-29",
+          "document_updated_at": "2025-06-26",
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "pytorch-sgd",
+          "title": "PyTorch: SGD",
+          "url": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.SGD.html",
+          "supports": "Momentum update semantics; teaching formula fixes excluded options explicitly.",
+          "supports_zh": "动量更新语义；教学公式明确排除其他选项。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11",
+          "source_version": "2.15 documentation; not installed or executed"
+        },
+        {
+          "id": "pytorch-dcp",
+          "title": "PyTorch: Distributed Checkpoint",
+          "url": "https://docs.pytorch.org/docs/2.15/distributed.checkpoint.html",
+          "supports": "Current documented checkpoint coordination and storage mechanisms.",
+          "supports_zh": "当前文档中的检查点协调与存储机制。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11",
+          "source_version": "2.15 documentation; not installed or executed"
+        }
+      ]
+    },
+    {
+      "lesson_id": "178",
+      "sources": [
+        {
+          "id": "rfc9293",
+          "title": "IETF RFC9293: TCP",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+          "supports": "Byte streams, segments, sequence numbers and sizing.",
+          "supports_zh": "字节流、分段、序号与大小。",
+          "checked": "2026-12-11",
+          "published_at": "2022-08",
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "rfc791",
+          "title": "IETF RFC791: Internet Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc791.html",
+          "supports": "IPv4 header fields and distinct IP fragmentation mechanism.",
+          "supports_zh": "IPv4首部字段与独立IP分片机制。",
+          "checked": "2026-12-11",
+          "published_at": "1981-09",
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "rfc1812",
+          "title": "IETF RFC1812: IPv4 Router Requirements",
+          "url": "https://www.rfc-editor.org/rfc/rfc1812.html",
+          "supports": "Forwarding and TTL-decrement requirements; TTL does not predict elapsed seconds.",
+          "supports_zh": "转发与TTL递减要求；TTL不预测经过秒数。",
+          "checked": "2026-12-11",
+          "published_at": "1995-06",
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "openai-stream",
+          "title": "OpenAI: Streaming API responses",
+          "url": "https://developers.openai.com/api/docs/guides/streaming-responses",
+          "supports": "Current documented semantic events over HTTP/SSE; not packet boundaries.",
+          "supports_zh": "当前文档中的HTTP/SSE语义事件，不是包边界。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        }
+      ]
+    },
+    {
+      "lesson_id": "179",
+      "sources": [
+        {
+          "id": "stripe-idempotency",
+          "title": "Stripe: Idempotent requests",
+          "url": "https://docs.stripe.com/api/idempotent_requests",
+          "supports": "Provider-specific retry/result/retention semantics; APIv1 andv2 distinguished.",
+          "supports_zh": "厂商特定重试、结果与保留语义，区分APIv1/v2。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "aws-idempotency",
+          "title": "AWS Builders’ Library: Making retries safe with idempotent APIs",
+          "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+          "supports": "Client request identity, late arrivals and changed intent.",
+          "supports_zh": "客户端请求身份、迟到请求与意图变化。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "mcp-tools",
+          "title": "MCP specification: Tools",
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+          "supports": "Language-model tools interact with external systems; annotations need trust.",
+          "supports_zh": "语言模型工具与外部系统交互，注解需要可信来源。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11",
+          "source_version": "2025-11-25 specification"
+        }
+      ]
+    },
+    {
+      "lesson_id": "180",
+      "sources": [
+        {
+          "id": "azure-data",
+          "title": "Microsoft Foundry: Data, privacy and security",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+          "supports": "Vendor distinguishes storage, processing and monitoring; no legal/residency conclusion adopted.",
+          "supports_zh": "厂商区分存储、处理与监控；不推导法律或驻留合规结论。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": "2026-11-17",
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11",
+          "date_note": "Latest visible change-log entry2026-11-17; page footer separately says last updated2026-06-05. Neither treated as first publication."
+        },
+        {
+          "id": "route53-latency",
+          "title": "AWS Route53: Latency-based routing",
+          "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+          "supports": "DNS routing uses changing latency data; not a hard tenant eligibility mechanism.",
+          "supports_zh": "DNS路由使用变化的延迟数据；不是租户资格硬约束机制。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "k8s-topology",
+          "title": "Kubernetes: Topology Aware Routing",
+          "url": "https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/",
+          "supports": "Topology hints are preference mechanisms with documented fallback conditions.",
+          "supports_zh": "拓扑提示是有回退条件的偏好机制。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": "2026-10-12",
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "AuthorAI-assisted inspection,notindependenthumanexpertorlearnerstudy.",
+    "Root owns actualofflineexampleexecution,repo/build/browser/deploymentchecks.",
+    "No framework training,realnetworktraffic,realorders/payments,providerbenchmarkorlegaljudgment."
+  ]
+}

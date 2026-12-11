@@ -1,0 +1,41 @@
+{
+  "lesson_id": "171",
+  "language": "zh",
+  "path": "visual-assets/zh/171.png",
+  "mode": "built-in image_gen",
+  "generated_at": "2026-12-11",
+  "prompt_path": "visual-assets/prompts/171-zh.txt",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "3ff5e0655550316e64351ff3034663a11ac47d93d6a67c03889aebcfc7162361",
+  "review_status": "passed",
+  "review_notes": "Original scientific-educational poster. No independent human expert review, learner study, external model evaluation or hardware benchmark is claimed. Root used built-in GPT to replace the literal victim wording with clear Chinese: LRU chooses a replacement only on a miss in a full set; this two-way trace needs none. Root actually inspected the final PNG, checking all byte addresses, 16-byte lines, equal four-line capacity, tag1 versus tag2, MMMM/MMHH, arithmetic and unchanged arrow semantics. Original selected PNG and exact correction prompt retained.",
+  "correction_prompt_paths": [
+    "visual-assets/prompts/171-zh-correction-owner-01.txt"
+  ],
+  "prior_versions": [
+    {
+      "lesson_id": "171",
+      "language": "zh",
+      "path": "visual-assets/zh/171.png",
+      "mode": "built-in image_gen",
+      "generated_at": "2026-12-11",
+      "prompt_path": "visual-assets/prompts/171-zh.txt",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "869af12d568ca22c008ef238a9e954d8d3e0f2d8e539dc471500d4f160d61241",
+      "review_status": "passed",
+      "review_notes": "Viewed EN/ZH separately with view_image. Checked read addresses0/64/0/64, block0/4/0/4, offsets0, same4x16=64-byte data capacity, direct4set tags0/1 andMMMM, two-way2set tags0/2 andMMHH. Direct shelf labels depict alternate occupancy, explicitly not simultaneous. LRU-capable model selects no two-way victim in the main trace; added a separate fresh0/64/0/128 run where a hit on0 refreshes recency and block8 evicts4, retaining0/8; matches existing maintainer check. No universal associativity speedup or hardware timing claimed. AI-assisted author inspection; no independent human expert or learner validation is claimed.",
+      "reviewed_at": "2026-12-11",
+      "review_tool": "view_image",
+      "archived_path": "visual-assets/drafts/171-zh-869af12d.png"
+    }
+  ],
+  "revised_at": "2026-12-11",
+  "revised_by": "AI root assistant",
+  "reviewed_at": "2026-12-11"
+}

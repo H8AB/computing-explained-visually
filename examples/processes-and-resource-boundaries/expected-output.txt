@@ -1,0 +1,9 @@
+173 ideal FCFS CPU bursts: {'segments': [(0, 1, 'A'), (1, 3, 'B'), (3, 5, 'A')], 'completion': {'B': 3, 'A': 5}, 'ready_wait': {'A': 0, 'B': 1}, 'total_cpu': 5, 'makespan': 5}
+174 actual valid child: {'stdout': '12\n', 'stderr': '', 'exit_code': 0}
+174 actual invalid child: {'stdout': '', 'stderr': 'invalid invoice record\n', 'exit_code': 2}
+174 actual child environment snapshot: {'child_values': ['before', 'changed'], 'parent_value': 'before'}
+175 inheritance False : {'segments': [(0, 2, 'L'), (2, 6, 'M'), (6, 7, 'L'), (7, 8, 'H')], 'completion': {'M': 6, 'L': 7, 'H': 8}, 'H_lock_wait': 6}
+175 inheritance True : {'segments': [(0, 3, 'L'), (3, 4, 'H'), (4, 8, 'M')], 'completion': {'L': 3, 'H': 4, 'M': 8}, 'H_lock_wait': 2}
+176 nominal quota CPU-equivalent: 2 not reserved cores; runnable threads: 4
+176 unreclaimable charged memory policy: {'proposed_mib': 544, 'admitted': False, 'charged_after_mib': 480}
+Scope: supplied ideal scheduler timelines and resource policies, plus fixed trusted subprocesses; no kernel scheduling, Docker/cgroup configuration, real-time deadline or complete sandbox validation

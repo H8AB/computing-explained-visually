@@ -1,0 +1,314 @@
+{
+  "id": "176",
+  "unit_id": "T05-L4",
+  "slug": "containers-isolation-resource-limits",
+  "track": "T05",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L4",
+    "T10-L2"
+  ],
+  "prerequisites": [
+    "46",
+    "54"
+  ],
+  "original_title_zh": "虚拟机、容器与系统可靠性",
+  "original_title_en": "Virtual machines, containers and reliability",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-176"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Container isolation, resource limits and the shared kernel",
+    "dek": "Containers combine several boundaries while continuing to share a host kernel.",
+    "scenario": "An AI team runs an inference worker beside a data-preparation worker. Separate process views and resource budgets help manage them, but do not turn each container into a separate machine.",
+    "sections": [
+      {
+        "heading": "A container is not another kernel",
+        "paragraphs": [
+          "A Linux container typically runs ordinary host processes with a configured view of resources and a set of operating limits. Its image packages application files and dependencies, but the running processes still make system calls to the host kernel. Two containers on the same host do not acquire two independent kernels merely because their filesystems and process listings look different.",
+          "A virtual machine follows a different architecture by providing virtual hardware on which a guest kernel can run. That distinction affects compatibility, startup and isolation tradeoffs. Neither the word container nor the word virtual machine supplies a complete security conclusion by itself: configuration, privileges, exposed interfaces, updates and the threat model still matter. The illustration focuses on the shared-kernel container case."
+        ]
+      },
+      {
+        "heading": "Separate the jobs of each boundary",
+        "paragraphs": [
+          "Namespaces provide different views of resources such as process identifiers, mount points or networks. A process can see an isolated-looking instance while the kernel implements the underlying objects. Cgroups organize processes for accounting and resource control. Seeing a different process list and consuming a limited CPU budget are therefore different mechanisms, even when a container manager configures both together.",
+          "Credentials and capabilities govern privileges, while seccomp can filter system calls under a defined policy. These add distinct boundaries; they do not follow automatically from a CPU or memory limit. A shared-kernel vulnerability, excessive privilege or an exposed host interface can still matter. We show the roles separately so that “isolated” does not hide the question of what is isolated from what."
+        ]
+      },
+      {
+        "heading": "Translate a CPU quota into time",
+        "paragraphs": [
+          "Consider the supplied cgroup-v2 setting cpu.max=200000 100000, whose numbers are quota and period in microseconds. It nominally permits 200000 microseconds of aggregated CPU execution within each 100000-microsecond period. The ratio is two CPU-equivalents: two CPU-seconds of execution budget per second, under the controller’s accounting rules. It is a time budget, not a reservation of two named cores.",
+          "Four runnable threads can compete to use that aggregate budget and may be throttled after it is consumed. Available processors, parent-group limits, scheduling and contention influence when execution actually occurs. The setting does not ensure equal service per thread, reserve exclusive hardware or establish a measured inference throughput. CPU affinity and allocation guarantees are separate questions from this quota calculation."
+        ]
+      },
+      {
+        "heading": "Follow an explicit memory policy",
+        "paragraphs": [
+          "The memory example expresses the memory.max limit as 512 MiB, equal to 536,870,912 bytes; this is a readable unit notation, not a complete command to write into a cgroup control file. It starts with 480 MiB already charged. For this teaching policy, that charged memory is explicitly unreclaimable and there is no swap or other relief. An additional 64 MiB would require 480+64=544 MiB, exceeding the limit by 32 MiB. The model denies that request and leaves the charged amount at 480 MiB.",
+          "As a boundary comparison, an additional 32 MiB would bring the same model exactly to 512 MiB and is admitted. Real kernel behavior is more involved: accounting categories, reclaim, swap, allocation context and OOM decisions can affect the outcome. The model’s denial is not a claim that Linux always rejects an allocation in precisely this way, nor that all memory shown in a monitoring tool is charged identically."
+        ]
+      },
+      {
+        "heading": "Use the boundary that matches the risk",
+        "paragraphs": [
+          "For an AI workload, separate the application’s resource needs from the boundary’s guarantees. Model weights, working buffers and concurrency can pressure memory, while a CPU quota can limit preprocessing even when accelerators exist elsewhere. A useful capacity plan requires workload measurements and correctly scoped controller settings, not a conversion from “two CPU-equivalents” into an assumed number of guaranteed requests per second.",
+          "The Linux kernel and manual documentation observed for this lesson describes current namespaces, cgroup-v2 controls and seccomp interfaces. Our offline example only calculates the quota ratio and evaluates a no-reclaim memory admission policy. It launches no Docker containers, changes no host configuration and validates no complete sandbox. Keeping these limits explicit makes the example useful for interpreting real deployments without pretending to have tested their isolation."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Container isolation, resource limits and the shared kernel",
+      "nodes": [
+        {
+          "label": "Shared kernel",
+          "detail": "Container A and B use one host kernel"
+        },
+        {
+          "label": "Separate roles",
+          "detail": "namespaces; cgroups; credentials/seccomp"
+        },
+        {
+          "label": "CPU budget",
+          "detail": "200000/100000=2 CPU-equivalents"
+        },
+        {
+          "label": "Memory policy",
+          "detail": "480+64=544>512 MiB → deny"
+        }
+      ],
+      "caption": "Containers combine several boundaries while continuing to share a host kernel.",
+      "alt": "Two containers connect to one shared host kernel. Separate labels explain namespace views, cgroup budgets and privilege filters. CPU quota is two equivalents, while a no-reclaim memory policy denies 544 MiB against 512 MiB."
+    },
+    "walkthrough": [
+      {
+        "title": "Draw the real boundary",
+        "text": "Both containers share the host kernel; namespaces change views and cgroups control/account resources."
+      },
+      {
+        "title": "Read the CPU units",
+        "text": "200000 microseconds quota per 100000-microsecond period is nominally 2 CPU-equivalents, not 2 reserved cores."
+      },
+      {
+        "title": "Apply the stated memory assumptions",
+        "text": "With 480 MiB already charged and unreclaimable, another 64 needs 544, above 512; deny and retain 480."
+      },
+      {
+        "title": "Check the boundary and limits",
+        "text": "Another 32 fits exactly 512 in this policy. Real reclaim/OOM behavior requires a more detailed model and actual environment evidence."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A CPU quota of two means two exclusive cores are reserved.",
+        "correction": "It specifies aggregate CPU-time budget; exclusivity, affinity and actual service are separate."
+      },
+      {
+        "claim": "A container has its own kernel and is therefore a complete sandbox.",
+        "correction": "Containers share the host kernel, and effective isolation depends on several configured boundaries."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Container platforms combine process views, resource controls and privilege policies. Capacity and security decisions need the relevant boundary and workload evidence."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "Inference and preprocessing workers can have different resource bottlenecks. Limits help manage contention but do not prove model latency, throughput or arbitrary-code isolation."
+    },
+    "takeaways": [
+      "Containers share a kernel even when resource views differ.",
+      "CPU quota is an aggregate time budget, not reserved cores.",
+      "Memory outcomes depend on reclaim and policy assumptions."
+    ],
+    "glossary": [
+      {
+        "term": "Namespace",
+        "definition": "A kernel mechanism providing an isolated view of a category of resources."
+      },
+      {
+        "term": "Cgroup",
+        "definition": "A process grouping used for resource accounting and control."
+      },
+      {
+        "term": "CPU quota",
+        "definition": "A limit on aggregate CPU execution time over a stated period."
+      },
+      {
+        "term": "MiB",
+        "definition": "A binary memory unit equal to 1048576 bytes."
+      }
+    ]
+  },
+  "zh": {
+    "title": "容器隔离、资源限制与共享内核",
+    "dek": "容器组合多种边界，但仍然共享宿主内核。",
+    "scenario": "AI团队把推理工作进程与数据准备工作进程放在同一台主机。不同资源视图和预算便于管理，却不会把每个容器变成独立计算机。",
+    "sections": [
+      {
+        "heading": "容器没有另起一套内核",
+        "paragraphs": [
+          "Linux容器通常是带有资源视图和运行限制的普通宿主进程。镜像打包应用文件与依赖，但运行中的进程仍通过系统调用使用宿主内核。同机两个容器即使看到不同文件系统和进程列表，也不会因此各得到一个独立内核。看起来像独立环境，与底层架构完全分开，是不同事情。",
+          "虚拟机采用另一种结构：提供虚拟硬件，让客户机内核在其上运行。这会影响兼容性、启动与隔离取舍。不过“容器”或“虚拟机”这个名称，都不能独自给出完整安全结论；配置、权限、暴露接口、更新状态与威胁模型仍然重要。本图聚焦共享内核的容器情形。"
+        ]
+      },
+      {
+        "heading": "分清每种边界各做什么",
+        "paragraphs": [
+          "命名空间让进程看到不同的资源视图，例如进程编号、挂载点或网络。视图看似隔离，底层对象仍由内核实现。cgroup则把进程分组，用于资源计量和控制。因此“看到不同进程列表”与“受到CPU时间预算约束”是不同机制，即使容器管理器把它们一起配置。",
+          "凭据和能力控制权限，seccomp则可按指定策略过滤系统调用，它们提供的边界也不等于CPU或内存限制。共享内核漏洞、过高权限、暴露的宿主接口仍可能影响隔离。把角色分开，才能进一步追问“隔离的是哪种资源、隔离了谁与谁”，而不是把“已隔离”当作万能结论。"
+        ]
+      },
+      {
+        "heading": "把CPU配额换成时间预算",
+        "paragraphs": [
+          "看给定cgroup-v2设置cpu.max=200000 100000，两个数分别是配额与周期，单位为微秒。名义含义是每100000微秒周期，允许组内合计200000微秒CPU执行。比例等于2个CPU等效量，也就是每秒合计2个CPU秒的执行预算，具体受控制器计量规则约束。它不是预留两个指定核心。",
+          "如果有4个可运行线程，它们会争用这份合计预算，用尽后可能被节流（暂缓执行）。可用处理器、父组限制、调度与争用都会影响何时真正获得执行。这个设置不保证各线程平均分配，不保证独占硬件，也不证明实测推理吞吐；CPU亲和性与分配保证是另外的问题。"
+        ]
+      },
+      {
+        "heading": "跟踪明确的内存策略",
+        "paragraphs": [
+          "内存例子把memory.max限制写成便于阅读的512 MiB，等于536870912字节；这不是可照抄写入cgroup控制文件的完整命令。已有480 MiB计入用量。为使模型边界明确，假设这些已计入的用量不可回收，也没有交换或其他缓解。再申请64 MiB就需要480+64=544 MiB，比限制多32 MiB。教学策略因此拒绝请求，已计入的用量仍保持480 MiB。",
+          "作边界对照，再申请32 MiB则恰好到512 MiB，在同一模型中允许。真实内核更加复杂：计量类别、回收、交换、分配上下文与OOM决策都可能改变结果。本模型的拒绝，不是说Linux总会以完全相同方式拒绝一次分配，也不代表监控工具显示的全部内存都按同一口径计入。"
+        ]
+      },
+      {
+        "heading": "用与风险相符的边界作判断",
+        "paragraphs": [
+          "对于AI工作负载，应把应用需要多少资源，与边界实际保证什么分开。模型权重、工作缓冲和并发可能增加内存压力；即便其他地方有加速器，CPU配额也可能限制预处理。容量规划需要实测工作负载和范围正确的控制设置，不能把“2个CPU等效量”直接换算成假定有保证的每秒请求数。",
+          "本课观察的Linux内核与手册文档说明当前命名空间、cgroup-v2控制和seccomp接口。离线示例只算配额比例，并评估不可回收内存的准入策略；没有启动Docker，没有修改宿主配置，也没有验证完整安全沙箱。明确这些边界，才能用教学模型理解真实部署，而不冒充已测试其隔离效果。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "容器隔离、资源限制与共享内核",
+      "nodes": [
+        {
+          "label": "共享内核",
+          "detail": "容器A与B使用同一宿主内核"
+        },
+        {
+          "label": "不同角色",
+          "detail": "命名空间、cgroup、凭据与seccomp"
+        },
+        {
+          "label": "CPU预算",
+          "detail": "200000/100000=2个CPU等效量"
+        },
+        {
+          "label": "内存策略",
+          "detail": "480+64=544>512 MiB，拒绝"
+        }
+      ],
+      "caption": "容器组合多种边界，但仍然共享宿主内核。",
+      "alt": "两个容器连到同一宿主内核，分别标注命名空间视图、cgroup预算及权限过滤。CPU配额为2个等效量；不可回收内存模型拒绝超过512 MiB的544 MiB请求。"
+    },
+    "walkthrough": [
+      {
+        "title": "画清真实边界",
+        "text": "两个容器共享宿主内核；命名空间改变视图，cgroup计量并控制资源。"
+      },
+      {
+        "title": "读懂CPU单位",
+        "text": "每100000微秒给200000微秒配额，名义上是2个CPU等效量，不是预留2核。"
+      },
+      {
+        "title": "采用给定内存假设",
+        "text": "已有480 MiB计入用量且不可回收，再要64需544，超过512，拒绝后仍为480。"
+      },
+      {
+        "title": "检查边界与限制",
+        "text": "再要32在本模型恰好到512；真实回收与OOM需更详细模型和环境证据。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "CPU配额为2，就预留了两个独占核心。",
+        "correction": "它规定合计CPU时间预算；独占、亲和性与实际服务需要另行说明。"
+      },
+      {
+        "claim": "容器有自己的内核，所以就是完整安全沙箱。",
+        "correction": "容器共享宿主内核，实际隔离依赖多种边界的具体配置。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "容器平台组合资源视图、资源控制和权限策略。容量与安全决策都要核对相关边界，并结合工作负载证据。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "推理与预处理可能受不同资源限制。设置限制有助管理争用，但不证明模型延迟、吞吐或任意代码隔离。"
+    },
+    "takeaways": [
+      "资源视图不同，容器仍共享内核。",
+      "CPU配额是合计时间预算，不是预留核心。",
+      "内存结果依赖回收与策略假设。"
+    ],
+    "glossary": [
+      {
+        "term": "命名空间",
+        "definition": "为一类资源提供隔离视图的内核机制。"
+      },
+      {
+        "term": "cgroup",
+        "definition": "用于资源计量和控制的进程分组。"
+      },
+      {
+        "term": "CPU配额",
+        "definition": "在指定周期内对合计CPU执行时间的限制。"
+      },
+      {
+        "term": "MiB",
+        "definition": "二进制内存单位，1 MiB等于1048576字节。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cgroup",
+      "title": "Linux kernel — Control Group v2",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "supports": "CPU quota/period and memory limits, accounting and reclaim behavior.",
+      "supports_zh": "CPU配额周期与内存限制、计量及回收行为。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Unversioned current kernel documentation observed on 2026-12-11; not host kernel version"
+    },
+    {
+      "id": "namespaces",
+      "title": "Linux manual — namespaces",
+      "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+      "supports": "Isolated resource views and container use.",
+      "supports_zh": "资源隔离视图与容器用途。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Linux man-pages 6.19 (HTML documentation snapshot; not host kernel version)"
+    },
+    {
+      "id": "seccomp",
+      "title": "Linux manual — seccomp",
+      "url": "https://man7.org/linux/man-pages/man2/seccomp.2.html",
+      "supports": "Separate system-call filtering mechanism.",
+      "supports_zh": "独立的系统调用过滤机制。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Linux man-pages 6.19 (HTML documentation snapshot; not host kernel version)"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

@@ -1,0 +1,140 @@
+{
+  "161": {
+    "inputs": {
+      "initial_amplitudes": [
+        1,
+        0
+      ],
+      "gates": [
+        "H",
+        "Z"
+      ],
+      "measurement_basis": "computational"
+    },
+    "trace": [
+      "(1,0)→H→(1/√2,1/√2)→H→(1,0)",
+      "(1,0)→H→(1/√2,1/√2)→Z→(1/√2,−1/√2)→H→(0,1)"
+    ],
+    "result": {
+      "HH_P0": 1,
+      "HZH_P1": 1,
+      "early_measurement_then_H_P0": 0.5,
+      "early_measurement_then_H_P1": 0.5
+    },
+    "assumptions": [
+      "Ideal normalized pure-state gates; exact defined matrices evaluated numerically by root demo.",
+      "Computational-basis projective measurement; no reversible coherent record retained."
+    ],
+    "counterexample": "Measure after the firstH: subsequentH measurement is50/50, not deterministic0.",
+    "source_boundary": "Gate/matrix docs support operations. No hardware, quantum performance or practical cryptographic experiment.",
+    "lesson_id": "161",
+    "offline_example": "examples/states-programs-time",
+    "source_urls": [
+      "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.HGate",
+      "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.ZGate",
+      "https://quantum.cloud.ibm.com/docs/en/qiskit/specify-observables-pauli"
+    ]
+  },
+  "162": {
+    "inputs": {
+      "trusted_fixed_source": "a=7\nb=5\nprint(a+b)\n"
+    },
+    "trace": [
+      "parse→Module(two Assign statements, Expr Call with BinOp Add)",
+      "compile AST→code object",
+      "exec with captured stdout: a7,b5,addition12,print"
+    ],
+    "result": {
+      "stdout": "12\n"
+    },
+    "assumptions": [
+      "Only supplied trusted source executes.",
+      "Exact bytecode is implementation-dependent and not frozen."
+    ],
+    "counterexample": "A valid syntax tree can still use an undefined name or compute an incorrect bill.",
+    "source_boundary": "Python AST/compile execution path is actual; native compile/link/load and JIT lanes are conceptual comparisons.",
+    "lesson_id": "162",
+    "offline_example": "examples/states-programs-time",
+    "source_urls": [
+      "https://docs.python.org/3/library/ast.html",
+      "https://docs.python.org/3/library/functions.html#compile",
+      "https://clang.llvm.org/docs/Toolchain.html"
+    ]
+  },
+  "163": {
+    "inputs": {
+      "rows": [
+        [
+          "A",
+          0,
+          0
+        ],
+        [
+          "B",
+          2,
+          1200
+        ],
+        [
+          "C",
+          3,
+          1200
+        ]
+      ],
+      "amount_unit": "CNY cents",
+      "predicate": "count>0 and total//count>=500"
+    },
+    "trace": [
+      "A:false guard→skip division→[]",
+      "B:1200//2=600≥500→[B]",
+      "C:1200//3=400<500→[B]"
+    ],
+    "result": {
+      "selected": [
+        "B"
+      ]
+    },
+    "assumptions": [
+      "Valid nonnegative integer fields.",
+      "Python left-first short-circuit and; floor division."
+    ],
+    "counterexample": "Reversed operands attempt0//0 onA and raise ZeroDivisionError.",
+    "source_boundary": "Official language semantics; no arbitrary-input validator or AI benchmark.",
+    "lesson_id": "163",
+    "offline_example": "examples/states-programs-time",
+    "source_urls": [
+      "https://docs.python.org/3/reference/expressions.html#boolean-operations",
+      "https://docs.python.org/3/tutorial/controlflow.html",
+      "https://docs.python.org/3/library/stdtypes.html"
+    ]
+  },
+  "164": {
+    "inputs": {
+      "utc_shanghai": "2026-12-11T23:30:00Z",
+      "utc_new_york": [
+        "2026-11-01T05:30:00Z",
+        "2026-11-01T06:30:00Z"
+      ]
+    },
+    "trace": [
+      "UTC23:30→Shanghai2026-12-12T07:30:00+08:00",
+      "UTC05:30→NewYork01:30−04 fold0",
+      "UTC06:30→NewYork01:30−05 fold1"
+    ],
+    "result": {
+      "utc_elapsed_seconds": 3600
+    },
+    "assumptions": [
+      "Available IANA rule data; no host tzdb version invented.",
+      "Elapsed difference computed in UTC; report day uses named Shanghai policy."
+    ],
+    "counterexample": "The bare repeated NewYork01:30 label cannot identify one of the two instants; same-zone local subtraction is unsuitable for this elapsed comparison.",
+    "source_boundary": "IANA maintenance and Python conversion/fold semantics, not timeless future rules or scheduler performance.",
+    "lesson_id": "164",
+    "offline_example": "examples/states-programs-time",
+    "source_urls": [
+      "https://docs.python.org/3/library/zoneinfo.html",
+      "https://peps.python.org/pep-0495/",
+      "https://www.iana.org/time-zones"
+    ]
+  }
+}

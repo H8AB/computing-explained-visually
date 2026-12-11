@@ -1,0 +1,7 @@
+Use case: scientific-educational. Create one finished original integrated teaching poster, portrait exactly 1024×1536 pixels. This is core educational content, not a decorative cover. Warm cream paper, dark navy highly legible typography, teal and orange accents; hand-drawn editorial illustration with tidy arrows, generous 50px safety margins, coherent reading order. No logos, no watermark, no separate contemporary-connection card, no code screenshot or wall of prose. All essential knowledge must appear in the art. Main title VERBATIM, may wrap without changing words: “A*路径搜索、启发函数与最优性”. Language: Simplified Chinese. Carefully typeset all requested mathematics, labels, arrows and identities. Use compact labels and diagrams, with at least half the poster devoted to meaningful illustrations.
+副标题“已付成本，加上有依据的剩余成本估计。”
+主图占半页：有向菱形图，左S，中上A，中下B，右G。严格只有四条箭头：S→A标2，S→B标1，A→G标2，B→G标5。节点旁分别写S h=3、A h=2、B h=4、G h=0。青绿色强调S→A→G“成本4”，橙色细线标另一路“成本6”。全部是虚构成本，不加公里或秒。
+公式“f=g+h”；解释“g：目前最好已付成本”“h：估计剩余成本”。开放集合流程：“展开S：A的2+2=4；B的1+4=5”→“选择A：G的4+0=4”→“选择G：总成本4”。文字“A*选择S、A、G；Dijkstra令h=0，选择S、B、A、G”。
+反例区明确写“另起一次运行：错误h(A)=100，其余h=0”。显示A f=102、B f=1，再到G f=6；“选择S、B、G，返回成本6”“首次取出终点就停，失去最优保证”。条件条“边成本非负 · 取出终点才停，不是一发现就停 · 一致性：h(u)≤边成本+h(v)”。列出“3≤2+2；3≤1+4；2≤2；4≤5”。
+底部将送货机器人与路径图融为案例，文字“机器人AI规划还需运动与碰撞约束；学出的估计也需要有效下界”。页脚“虚构有向图 · 不作机器人或路由基准测量 · 核对2026-12-11”。
+Do not invent extra numerical claims. Preserve every stated condition and result. Main title must match verbatim. Crisp educational final, not draft.

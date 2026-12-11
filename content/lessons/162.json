@@ -1,0 +1,311 @@
+{
+  "id": "162",
+  "unit_id": "T02-L0",
+  "slug": "source-code-running-program",
+  "track": "T02",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T02-L0",
+    "T04-L1"
+  ],
+  "prerequisites": [
+    "03",
+    "25"
+  ],
+  "original_title_zh": "程序怎样把想法变成动作",
+  "original_title_en": "From intent to a program",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-162"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "From source code to a running program",
+    "dek": "Source text needs a language implementation and an execution environment.",
+    "scenario": "A shopping assistant suggests a tiny addition program. We follow trusted fixed text all the way to the printed result, then compare implementation paths.",
+    "sections": [
+      {
+        "heading": "Source text expresses instructions",
+        "paragraphs": [
+          "A program written in a language such as Python begins as text. A language defines the meaning of names, operations and statements; an implementation supplies machinery that realizes those rules. The source is neither the processor nor a running process. A file sitting on a disk cannot print anything until an execution path gives its instructions effect.",
+          "The complete input here is fixed and trusted: a=7, b=5, then print(a+b), on three lines. Its intended output is the text 12 followed by a newline. We do not accept a user-supplied program, download dependencies or run an AI-generated suggestion. Keeping the source fixed makes this a trace of one program rather than an execution service."
+        ]
+      },
+      {
+        "heading": "Parsing reveals structure",
+        "paragraphs": [
+          "Parsing checks whether the text follows the language grammar and builds a structured representation. Python’s ast.parse returns an abstract syntax tree: two assignments followed by a call whose argument is an addition expression. The tree preserves which operation belongs inside which statement; it is more informative than treating the file as an unstructured sequence of characters.",
+          "A syntactically valid tree does not establish that the program meets its purpose. A misspelled name can parse successfully and still fail when execution tries to find its value. A wrong arithmetic operator can be legal yet compute the wrong bill. Syntax, runtime behavior and the user’s specification therefore require separate checks, even for a very small automation."
+        ]
+      },
+      {
+        "heading": "Compilation produces another representation",
+        "paragraphs": [
+          "The documented compile operation can turn this tree into a Python code object. That is a representation the Python execution machinery can consume, not a promise that the three source lines have become three processor instructions. Implementations may use bytecode, interpreter loops, specialization, just-in-time compilation or combinations of these techniques. Their exact intermediate operations can change between versions.",
+          "A native toolchain follows a different typical route: a compiler translates source toward object code, an assembler may create object files, a linker resolves references, and a loader prepares an executable and libraries in a process. Some stages are combined or omitted in specific systems. We show these as distinct implementation paths rather than imposing one universal pipeline on every language."
+        ]
+      },
+      {
+        "heading": "Execution needs a live environment",
+        "paragraphs": [
+          "For this fixed example, execution creates bindings a=7 and b=5 in a namespace. Looking up those bindings supplies the two integer operands of addition. The resulting value 12 becomes an argument to print. The output stream then receives characters representing that value and a newline. Capturing standard output lets the offline example compare the actual text with the intended text.",
+          "The runtime provides objects, function calls, exceptions and interfaces to the operating system. Below it, native instructions still execute on hardware, and the operating system schedules the process and manages resources. These layers explain how a high-level operation can work without implying that the CPU understands Python syntax or that every language has the same memory and startup behavior."
+        ]
+      },
+      {
+        "heading": "Different paths, shared responsibilities",
+        "paragraphs": [
+          "When a build fails, identifying the layer narrows the investigation. A parse error points to source structure; an unresolved symbol in a native build points elsewhere; a runtime exception occurs after execution begins. A program can also finish normally with a wrong result. Preserving source, implementation version, inputs and output gives a more useful record than merely saying that compilation succeeded.",
+          "AI coding assistants make this separation more valuable because plausible text can still be invalid or incorrect. Inspect the proposed change and its execution context, then verify behavior against a specification. The official Python and Clang documents observed for this lesson describe mechanisms and toolchain roles. Our result 12 establishes only the behavior of the supplied addition program, not the correctness or safety of arbitrary generated code."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "From source code to a running program",
+      "nodes": [
+        {
+          "label": "Source",
+          "detail": "a=7; b=5; print(a+b)"
+        },
+        {
+          "label": "AST",
+          "detail": "assign, assign, call(add)"
+        },
+        {
+          "label": "Code object",
+          "detail": "compile the fixed tree"
+        },
+        {
+          "label": "Execution",
+          "detail": "stdout: 12\\n"
+        }
+      ],
+      "caption": "Source text needs a language implementation and an execution environment.",
+      "alt": "A fixed three-line Python program is parsed to an AST, compiled to a code object and executed to print twelve. Separate lanes show native compile, link and load and interpreter or JIT execution paths."
+    },
+    "walkthrough": [
+      {
+        "title": "Read fixed source",
+        "text": "Only the three trusted supplied statements are used."
+      },
+      {
+        "title": "Parse structure",
+        "text": "The AST contains two assignments and a print call with an addition argument."
+      },
+      {
+        "title": "Compile for this runtime",
+        "text": "A code object is produced; exact bytecode is deliberately not frozen."
+      },
+      {
+        "title": "Execute and capture",
+        "text": "Bindings 7 and 5 produce 12; captured stdout is exactly 12 plus newline."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Parsing successfully proves that a program is correct.",
+        "correction": "Parsing checks grammar; names, runtime behavior and requirements need separate evidence."
+      },
+      {
+        "claim": "All languages compile directly from source to CPU instructions.",
+        "correction": "Native, interpreter and JIT implementations use different paths and intermediate forms."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Developers and operations teams need to identify whether a failure belongs to source, build, linking, loading or execution. Stages and tools vary with the implementation."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "AI-generated code still passes through a language implementation and runtime. Successful execution of one fixed example does not validate other code or its permissions."
+    },
+    "takeaways": [
+      "Source, intermediate representation and process are different things.",
+      "A runtime turns language operations into observable effects.",
+      "Check the output against the requirement, not just whether a stage succeeds."
+    ],
+    "glossary": [
+      {
+        "term": "AST",
+        "definition": "An abstract syntax tree representing the structural relationships of source constructs."
+      },
+      {
+        "term": "Code object",
+        "definition": "A compiled representation consumed by Python execution machinery."
+      },
+      {
+        "term": "Linker",
+        "definition": "A tool that resolves and combines object-code references in a native toolchain."
+      },
+      {
+        "term": "Runtime",
+        "definition": "The execution support that implements language operations and system interaction."
+      }
+    ]
+  },
+  "zh": {
+    "title": "代码如何变成运行中的程序",
+    "dek": "代码文本要经过语言实现和运行环境，才会产生实际动作。",
+    "scenario": "购物助手建议了一段加法程序。我们只沿用固定、可信的三行代码，追踪它怎样打印12，再区分不同语言实现的路径。",
+    "sections": [
+      {
+        "heading": "源代码表达指令",
+        "paragraphs": [
+          "用Python等语言写程序，首先得到的是文本。语言规定名字、运算和语句的含义；语言实现提供实现这些规则的机制。源文件既不是处理器，也不是正在运行的进程。文件躺在磁盘上不会自行打印结果，必须有执行路径让文字所表达的动作发生。",
+          "本例的完整输入是三行固定可信的代码：a=7、b=5、print(a+b)。预期输出为字符12和一个换行。本例不接收外部代码、不下载依赖，也不执行AI临时生成的建议。固定输入使我们能逐步核对一个程序，而不是开放一个任意代码执行服务。"
+        ]
+      },
+      {
+        "heading": "解析让结构显现出来",
+        "paragraphs": [
+          "解析检查文本是否符合语言语法，并建立结构化表示。Python的ast.parse返回抽象语法树：先是两次赋值，再是一个函数调用，调用参数中含有加法表达式。树能清楚说明哪项运算属于哪条语句，比把文件只看成一串字符更适合进一步分析。",
+          "但语法树合法，并不等于程序符合需求。名字拼错可能仍能解析，直到运行时查找才出错；把加号误写成减号也可能完全合法，却算错账。因此语法、运行行为和业务规格是三个不同层面的检查，小型自动化也不能把它们混在一起。"
+        ]
+      },
+      {
+        "heading": "编译产生另一种表示",
+        "paragraphs": [
+          "文档中的compile操作能把这棵树变成Python代码对象，交给对应执行机制使用。这并不承诺三行源代码恰好变成三条处理器指令。不同实现可能采用字节码、解释器循环、特化、即时编译或多种技术结合，具体中间操作也可能随版本改变，因此本课不固定某个版本的字节码清单。",
+          "原生工具链是另一条典型路径：编译器把源代码逐步翻译到目标代码，汇编器可能生成目标文件，链接器解析引用并组合文件，加载器为进程准备可执行文件与库。有些系统会合并或省略阶段。图中用不同路径说明这些差别，不能强迫所有语言都经过完全相同的流水线。"
+        ]
+      },
+      {
+        "heading": "执行需要正在运行的环境",
+        "paragraphs": [
+          "执行固定示例时，命名空间先建立a=7和b=5两个绑定。读取这两个名字得到整数操作数，相加得到12，再把结果作为参数交给print。输出流接收表示该数值的字符和换行。离线示例捕获标准输出，便能把实际文本与预期的12加换行逐字比较。",
+          "运行时负责对象、函数调用、异常和与操作系统交互的接口。更底层仍有原生机器指令在硬件上执行，操作系统负责调度进程和管理资源。这些层次解释了高级运算如何落实，也提醒我们：CPU并不直接理解Python语法，各语言的内存管理与启动过程也不完全相同。"
+        ]
+      },
+      {
+        "heading": "路径不同，验证责任仍在",
+        "paragraphs": [
+          "程序失败时，先找到发生问题的层次：解析错误涉及源代码结构，原生构建中未解析的符号涉及另一阶段，运行异常则发生在执行开始以后。程序也可能正常结束却给出错误结果。保存源码、实现版本、输入和输出，比只记一句“编译成功”更能帮助后续排查。",
+          "AI编程助手让这种区分更有价值，因为看起来合理的文字仍可能非法或有错。应检查修改与执行环境，再用规格核对行为。本课观察的Python与Clang官方文档支持机制与工具角色；输出12只说明这段固定加法程序的行为，不能推断任意生成代码的正确性或安全性。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "代码如何变成运行中的程序",
+      "nodes": [
+        {
+          "label": "源代码",
+          "detail": "a=7；b=5；print(a+b)"
+        },
+        {
+          "label": "语法树",
+          "detail": "赋值、赋值、调用内含加法"
+        },
+        {
+          "label": "代码对象",
+          "detail": "编译固定的树"
+        },
+        {
+          "label": "执行",
+          "detail": "标准输出：12和换行"
+        }
+      ],
+      "caption": "代码文本要经过语言实现和运行环境，才会产生实际动作。",
+      "alt": "固定三行Python代码经过解析、编译为代码对象和执行，最终输出12。另用两条路径区分原生编译链接加载与解释器或即时编译执行。"
+    },
+    "walkthrough": [
+      {
+        "title": "读取固定源码",
+        "text": "仅使用给定的三条可信语句。"
+      },
+      {
+        "title": "解析结构",
+        "text": "语法树含两次赋值和一个以加法结果为参数的print调用。"
+      },
+      {
+        "title": "为对应运行时编译",
+        "text": "生成代码对象，不固定可能随实现变化的精确字节码。"
+      },
+      {
+        "title": "执行并捕获输出",
+        "text": "7与5相加得12，标准输出恰好为12和换行。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "能够解析，就证明程序正确。",
+        "correction": "解析只检查语法；名字、运行行为和需求还要分别核对。"
+      },
+      {
+        "claim": "所有语言都从源码直接变成CPU指令。",
+        "correction": "原生编译、解释执行与即时编译有不同路径和中间表示。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "开发与运维团队需区分源代码、构建、链接、加载和执行阶段的问题；具体阶段与工具取决于所用实现。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "AI生成代码仍要由语言实现和运行时执行。一个固定示例成功，不能验证其他代码，也不能自动授予执行权限。"
+    },
+    "takeaways": [
+      "源代码、中间表示和进程是不同对象。",
+      "运行时使语言操作产生可观察效果。",
+      "核对输出是否符合需求，而不只看某阶段是否成功。"
+    ],
+    "glossary": [
+      {
+        "term": "抽象语法树",
+        "definition": "表示源码构造之间结构关系的树。"
+      },
+      {
+        "term": "代码对象",
+        "definition": "Python执行机制使用的一种编译结果。"
+      },
+      {
+        "term": "链接器",
+        "definition": "在原生工具链中解析并组合目标代码引用的工具。"
+      },
+      {
+        "term": "运行时",
+        "definition": "实现语言操作及系统交互所需的执行支持。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ast",
+      "title": "Python — ast",
+      "url": "https://docs.python.org/3/library/ast.html",
+      "supports": "AST parsing and compilation.",
+      "supports_zh": "语法树解析与编译。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "compile",
+      "title": "Python — Built-in functions",
+      "url": "https://docs.python.org/3/library/functions.html#compile",
+      "supports": "Compile and execution interfaces.",
+      "supports_zh": "编译与执行接口。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "clang",
+      "title": "Clang — Assembling a Complete Toolchain",
+      "url": "https://clang.llvm.org/docs/Toolchain.html",
+      "supports": "Roles of native compilation, assembly and linking.",
+      "supports_zh": "原生编译、汇编与链接的角色。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

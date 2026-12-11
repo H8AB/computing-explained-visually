@@ -1,0 +1,327 @@
+{
+  "id": "177",
+  "unit_id": "T05-L5",
+  "slug": "model-checkpoints-training-recovery",
+  "track": "T05",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L5",
+    "T09-L4"
+  ],
+  "prerequisites": [
+    "57",
+    "64"
+  ],
+  "original_title_zh": "AI 任务如何改变系统需求",
+  "original_title_en": "How AI workloads change system requirements",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-177"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Model checkpoints, training state and failure recovery",
+    "dek": "A two-update example shows why saving weights alone can change the next step.",
+    "scenario": "A training job stops after its first completed update.",
+    "sections": [
+      {
+        "heading": "Recover the process, not just its latest answer",
+        "paragraphs": [
+          "An interrupted training job has more to remember than its model's weights. Weights are numbers used to make predictions, while training is an evolving process that updates them. A checkpoint is a saved collection of state from which that process can continue. An inference export and a restart checkpoint may contain different things because making predictions and reproducing the next training update are different requirements.",
+          "Use a scalar teaching process with weight w=1 and momentum buffer v=0. The learning rate is 0.1 and the momentum coefficient is 0.9. For each supplied gradient g, first compute v=0.9v+g, then w=w−0.1v. Momentum retains information from previous updates. We deliberately exclude weight decay, dampening and Nesterov variants. Gradients [2,−1] are predetermined inputs, not results of training a real model."
+        ]
+      },
+      {
+        "heading": "Follow the uninterrupted reference trajectory",
+        "paragraphs": [
+          "For the first gradient, g=2, the buffer becomes v=0.9×0+2=2 and the weight becomes w=1−0.1×2=0.8. This is a precise update boundary: both numbers describe the state after the same completed step. Saving w after the update but v before it would create a combination that never existed in the uninterrupted process.",
+          "For the next gradient, g=−1, the buffer becomes v=0.9×2−1=0.8. The weight then becomes w=0.8−0.1×0.8=0.72. This uninterrupted result is the reference for recovery. The buffer's name velocity is only an analogy here; no physical time or speed unit is attached to it. The order of the two assignments matters because the new buffer determines this step's weight change."
+        ]
+      },
+      {
+        "heading": "Compare a full restart with a weight-only restart",
+        "paragraphs": [
+          "At the first boundary, save w=0.8, v=2 and next_step=1. The cursor uses zero-based indexing: entry one of [2,−1] is the next gradient −1. Restoring all three values therefore resumes the same update and finishes at w=0.72. The cursor prevents repeating the already consumed gradient or skipping the next one. Saved configuration must also agree with the update rule.",
+          "A weight-only restoration instead starts with w=0.8 and resets v to zero. Applying the same next gradient gives v=−1 and w=0.8−0.1×(−1)=0.9. The restoration loaded the correct weight but changed the process. Weight-only loading can be appropriate for a new fine-tuning run or inference; it simply should not be presented as exact continuation of this momentum trajectory."
+        ]
+      },
+      {
+        "heading": "A usable checkpoint is complete, consistent and recoverable",
+        "paragraphs": [
+          "Real training can also depend on optimizer state, learning-rate scheduler, random-number-generator state, data order or cursor, preprocessing, code and library versions. Distributed training may split state across workers. All saved pieces must describe a compatible logical boundary. PyTorch's maintained saving tutorial explicitly distinguishes model and optimizer state, while its distributed-checkpoint documentation discusses coordinated storage. These sources document mechanisms, not a guarantee for every application configuration.",
+          "A file existing on disk does not prove that a checkpoint finished writing or that recovery works. Systems may write a new version, verify required pieces and publish a completion marker only when that version is usable. Retain an earlier complete version for interrupted writes. Asynchronous saving can reduce pauses but must still capture a consistent snapshot and consume memory and bandwidth. More frequent saves reduce lost work while increasing these costs."
+        ]
+      },
+      {
+        "heading": "Current AI training makes state management visible",
+        "paragraphs": [
+          "Maintained PyTorch documentation treats checkpointing as part of running and resuming AI workloads, including distributed ones. The practical question is not merely whether a model file can be opened: can the next intended update be reconstructed with the promised data and numerical conditions? Define whether recovery means functional continuation, similar learning behavior or bitwise identical results; different hardware and nondeterministic operations can prevent the strongest claim.",
+          "Our offline example performs only two scalar updates with supplied gradients and a local structured checkpoint. It demonstrates the causal difference between 0.72 and 0.9 without installing a framework, training a network or measuring recovery performance. The toy checkpoint is sufficient only for its stated fixed process. General lists of additional state are engineering considerations, not evidence that this lesson has validated a production training system."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Model checkpoints, training state and failure recovery",
+      "nodes": [
+        {
+          "label": "1 · Define the update",
+          "detail": "w₀=1, v₀=0; v=0.9v+g, then w=w−0.1v. Fixed gradients [2,−1]."
+        },
+        {
+          "label": "2 · Complete the first update",
+          "detail": "g=2 → v=2, w=0.8. Save (w=0.8,v=2,next_step=1)."
+        },
+        {
+          "label": "3 · Restore the full state",
+          "detail": "Next g=−1 → v=0.8; w=0.72, matching uninterrupted execution."
+        },
+        {
+          "label": "4 · Restore only weights",
+          "detail": "Reset v=0; next g=−1 → v=−1; w=0.9. This is a changed trajectory."
+        }
+      ],
+      "caption": "Synthetic offline teaching model; see assumptions.",
+      "alt": "A trajectory reaches w=0.8 and v=2. Restoring both gives w=0.72; restoring only the weight and resetting v=0 gives w=0.9."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Define the update",
+        "text": "w₀=1, v₀=0; v=0.9v+g, then w=w−0.1v. Fixed gradients [2,−1]."
+      },
+      {
+        "title": "2 · Complete the first update",
+        "text": "g=2 → v=2, w=0.8. Save (w=0.8,v=2,next_step=1)."
+      },
+      {
+        "title": "3 · Restore the full state",
+        "text": "Next g=−1 → v=0.8; w=0.72, matching uninterrupted execution."
+      },
+      {
+        "title": "4 · Restore only weights",
+        "text": "Reset v=0; next g=−1 → v=−1; w=0.9. This is a changed trajectory."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The same saved weight always resumes the same training.",
+        "correction": "Momentum and other process state can change the next update."
+      },
+      {
+        "claim": "A file on disk proves recovery works.",
+        "correction": "The snapshot must be complete, consistent and tested against its recovery goal."
+      },
+      {
+        "claim": "Our scalar result proves production training reproducibility.",
+        "correction": "It proves only a fixed two-gradient arithmetic trajectory."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "AI infrastructure trades checkpoint overhead against lost work and recovery requirements."
+    },
+    "ai": {
+      "title": "AI in practice",
+      "body": "Distributed training increases the need to coordinate model, optimizer and progress state."
+    },
+    "takeaways": [
+      "Save the state required by the recovery goal.",
+      "Capture one consistent update boundary.",
+      "Compare recovery with an uninterrupted reference."
+    ],
+    "glossary": [
+      {
+        "term": "Checkpoint",
+        "definition": "Saved process state intended for recovery."
+      },
+      {
+        "term": "Momentum buffer",
+        "definition": "Optimizer state accumulating exponentially weighted gradients."
+      },
+      {
+        "term": "Cursor",
+        "definition": "Position of the next input or step."
+      },
+      {
+        "term": "Consistent snapshot",
+        "definition": "Pieces that belong to one compatible logical state."
+      }
+    ]
+  },
+  "zh": {
+    "title": "模型检查点、训练状态与故障恢复",
+    "dek": "两次更新说明：只保存权重，可能改变下一步。",
+    "scenario": "训练任务在第一步完成后中断。",
+    "sections": [
+      {
+        "heading": "恢复的是过程，不只是最后一个答案",
+        "paragraphs": [
+          "训练任务中断后，要记住的不只有模型权重。权重是用于产生预测的数值；训练则是不断修改这些数值的过程。检查点就是一组保存下来的状态，用来让过程继续执行。用于推理的模型导出文件，与用于续训的检查点，内容可能不同，因为“能够预测”和“能够还原下一次训练更新”是两个不同要求。先说清恢复目标，才知道必须保存什么。",
+          "本例只有一个标量权重w，初值1，动量缓冲v初值0；学习率为0.1，动量系数为0.9。每次给定梯度g后，先算v=0.9v+g，再算w=w−0.1v。动量保留过去更新的信息。本例不包含权重衰减、阻尼或Nesterov变体，梯度序列[2,−1]也是预先指定的输入，不是实际训练模型算出来的结果。"
+        ]
+      },
+      {
+        "heading": "先跟完不中断时的参照轨迹",
+        "paragraphs": [
+          "第一个梯度g=2，使缓冲变成v=0.9×0+2=2，权重变成w=1−0.1×2=0.8。这是明确的更新边界：两个数都属于同一个已完成步骤之后的状态。如果权重保存的是更新后、缓冲保存的却是更新前，就会拼出一组在原过程里从未同时存在的数值。检查点的一致性因此与保存哪些字段同样重要。",
+          "下一次g=−1，得到v=0.9×2−1=0.8，再得到w=0.8−0.1×0.8=0.72。这个不中断的结果，就是恢复路径要对照的参照。缓冲有时叫速度，但这里没有物理时间或速度单位。两次赋值的次序也有意义：本步权重使用的是刚算出的新缓冲，不能随意交换更新顺序后仍声称算法相同。"
+        ]
+      },
+      {
+        "heading": "完整恢复与只恢复权重有什么差别",
+        "paragraphs": [
+          "在第一步之后保存w=0.8、v=2、next_step=1。游标采用从0开始的索引，所以[2,−1]中索引1指向下一个梯度−1。恢复这三项，就能继续相同更新并得到w=0.72。游标防止把已经使用的梯度重复计算，也防止跳过下一项。保存的配置还必须与更新公式相符，不能悄悄换掉学习率或动量系数。",
+          "如果只恢复w=0.8，却把v重置为0，同一个下一梯度会使v=−1，随后w=0.8−0.1×(−1)=0.9。权重文件没有读错，但过程已经改变。只载入权重可以用于推理，也可以有意开始新一轮微调；需要避免的是，把这种新起点称为原有动量轨迹的精确续训。0.72与0.9的差异正来自被遗漏的状态。"
+        ]
+      },
+      {
+        "heading": "检查点要完整、一致，而且确实能恢复",
+        "paragraphs": [
+          "真实训练还可能依赖优化器状态、学习率调度器、随机数生成器状态、数据次序或游标、预处理、代码与库版本；分布式训练又可能把状态拆到多个工作进程。所有片段都要属于兼容的逻辑边界。PyTorch保存教程区分模型与优化器状态，分布式检查点文档讨论协调存储；这些一手资料介绍机制，不是对每一种应用配置的恢复保证。",
+          "磁盘上有文件，不说明写入已经完成，也不说明恢复经过检验。系统可以先写新版本，检查必要片段，确认可用后才发布完成标记，并保留上一份完整版本应对写入中断。异步保存能减少停顿，但仍要抓到一致快照，也会占用内存和带宽。更频繁保存减少可能丢失的工作量，同时增加这些成本，不能只看一个文件大小作决定。"
+        ]
+      },
+      {
+        "heading": "当前AI训练让状态管理成为显性问题",
+        "paragraphs": [
+          "维护中的PyTorch文档把检查点作为运行和恢复AI任务的一部分，也覆盖分布式场景。工程问题不只是模型文件能否打开，而是：下一次预期更新能否在承诺的数据和数值条件下被重建？应区分功能上继续、学习行为近似以及逐位相同的结果。不同硬件或非确定性操作，都可能阻止最强的一致性要求成立。",
+          "本课离线例子只用指定梯度做两次标量更新，并保存本地结构化检查点；不安装训练框架，不训练神经网络，也不测恢复性能。它能清楚说明0.72与0.9的因果差异，但这组简单字段只对固定教学过程足够。正文列出的其他状态是工程考虑因素，不表示本课已经验证了某个生产训练系统的恢复方案。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "模型检查点、训练状态与故障恢复",
+      "nodes": [
+        {
+          "label": "1 · 定义更新规则",
+          "detail": "w₀=1、v₀=0；先v=0.9v+g，再w=w−0.1v；梯度固定为[2,−1]。"
+        },
+        {
+          "label": "2 · 完成第一次更新",
+          "detail": "g=2→v=2、w=0.8；保存w=0.8、v=2、next_step=1。"
+        },
+        {
+          "label": "3 · 恢复完整状态",
+          "detail": "下一g=−1→v=0.8、w=0.72，与不中断结果相同。"
+        },
+        {
+          "label": "4 · 只恢复权重",
+          "detail": "重置v=0；下一g=−1→v=−1、w=0.9，轨迹已经改变。"
+        }
+      ],
+      "caption": "离线教学模型；请结合假设阅读。",
+      "alt": "训练轨迹到达w=0.8、v=2后分支：完整恢复得到w=0.72；只恢复权重并重置v=0，则得到w=0.9。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 定义更新规则",
+        "text": "w₀=1、v₀=0；先v=0.9v+g，再w=w−0.1v；梯度固定为[2,−1]。"
+      },
+      {
+        "title": "2 · 完成第一次更新",
+        "text": "g=2→v=2、w=0.8；保存w=0.8、v=2、next_step=1。"
+      },
+      {
+        "title": "3 · 恢复完整状态",
+        "text": "下一g=−1→v=0.8、w=0.72，与不中断结果相同。"
+      },
+      {
+        "title": "4 · 只恢复权重",
+        "text": "重置v=0；下一g=−1→v=−1、w=0.9，轨迹已经改变。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "恢复相同权重就一定续上相同训练。",
+        "correction": "动量等过程状态会影响下一次更新。"
+      },
+      {
+        "claim": "磁盘上有文件就证明能恢复。",
+        "correction": "快照还要完整、一致，并按恢复目标检验。"
+      },
+      {
+        "claim": "标量结果证明生产训练可重复。",
+        "correction": "它只证明固定两项梯度的算术轨迹。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "AI基础设施需要权衡检查点开销、丢失工作量与恢复要求。"
+    },
+    "ai": {
+      "title": "AI应用",
+      "body": "分布式训练更需要协调模型、优化器与进度状态。"
+    },
+    "takeaways": [
+      "按恢复目标保存必要状态。",
+      "捕获一致的更新边界。",
+      "对照不中断的参照轨迹。"
+    ],
+    "glossary": [
+      {
+        "term": "检查点",
+        "definition": "用于恢复的过程状态记录。"
+      },
+      {
+        "term": "动量缓冲",
+        "definition": "按衰减系数积累历次梯度的优化器状态。"
+      },
+      {
+        "term": "游标",
+        "definition": "下一个输入或步骤的位置。"
+      },
+      {
+        "term": "一致快照",
+        "definition": "属于同一兼容逻辑状态的各个片段。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "pytorch-saving",
+      "title": "PyTorch: Saving and Loading Models",
+      "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+      "supports": "Model/optimizer state and distinctions between inference and resuming.",
+      "supports_zh": "模型/优化器状态与推理、续训区别。",
+      "checked": "2026-12-11",
+      "published_at": "2018-08-29",
+      "document_updated_at": "2025-06-26",
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "pytorch-sgd",
+      "title": "PyTorch: SGD",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.SGD.html",
+      "supports": "Momentum update semantics; teaching formula fixes excluded options explicitly.",
+      "supports_zh": "动量更新语义；教学公式明确排除其他选项。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11",
+      "source_version": "2.15 documentation; not installed or executed"
+    },
+    {
+      "id": "pytorch-dcp",
+      "title": "PyTorch: Distributed Checkpoint",
+      "url": "https://docs.pytorch.org/docs/2.15/distributed.checkpoint.html",
+      "supports": "Current documented checkpoint coordination and storage mechanisms.",
+      "supports_zh": "当前文档中的检查点协调与存储机制。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11",
+      "source_version": "2.15 documentation; not installed or executed"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

@@ -1,0 +1,311 @@
+{
+  "id": "164",
+  "unit_id": "T02-L3",
+  "slug": "dates-times-time-zones",
+  "track": "T02",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T02-L3",
+    "T07-L3"
+  ],
+  "prerequisites": [
+    "12",
+    "21"
+  ],
+  "original_title_zh": "做一个生活自动化工具",
+  "original_title_en": "A small tool for everyday work",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-164"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Dates, times and time zones in data automation",
+    "dek": "A local clock label is not always a unique instant.",
+    "scenario": "A knowledge assistant merges worldwide activity logs and prepares a Shanghai daily report. The same record can belong to a different calendar date after conversion.",
+    "sections": [
+      {
+        "heading": "Separate instants from local labels",
+        "paragraphs": [
+          "A date such as December 12 identifies a calendar day under some convention. A local date and time such as 01:30 names a position on a local clock, but may be ambiguous or nonexistent when civil rules change. An instant identifies one point on a common timeline. These are different data meanings, even when software represents them with similar-looking strings.",
+          "UTC supplies the shared reference used in this example. An offset such as +08:00 tells how the displayed local clock relates to UTC at that instant. A zone identifier such as Asia/Shanghai refers to a collection of historical and current rules, not merely one permanent offset. Future scheduling therefore needs more context than copying today’s offset into every record."
+        ]
+      },
+      {
+        "heading": "Convert an instant without moving it",
+        "paragraphs": [
+          "Start with the aware UTC instant 2026-12-11T23:30:00Z. Converting it through the available IANA rules for Asia/Shanghai yields 2026-12-12T07:30:00+08:00. Eight hours have been added to the displayed clock and the calendar date has advanced. The instant itself has not changed: these are two representations of the same event.",
+          "If a reporting task assigns events to Shanghai calendar days, this event belongs to December 12, even though the UTC date is December 11. That assignment is a business policy. A pipeline should name the reporting zone explicitly before grouping by date, preserve the original instant, and avoid silently relying on the computer’s default zone or a reader’s location."
+        ]
+      },
+      {
+        "heading": "A clock can repeat its labels",
+        "paragraphs": [
+          "Consider two supplied UTC instants on November 1, 2026: 05:30Z and 06:30Z. Under the available America/New_York rules they both display 01:30. The first has offset −04:00 and fold=0; the second has offset −05:00 and fold=1. The offset changed during the fall-back transition, so the wall clock repeated an hour.",
+          "A bare string containing only the local date and 01:30 cannot identify which event occurred. Python’s fold distinguishes the earlier and later occurrence when a local label is repeated. Converting from an unambiguous UTC instant can set that distinction correctly. During other transitions, local labels can be skipped entirely, which requires a separate policy for accepting, rejecting or adjusting scheduled input."
+        ]
+      },
+      {
+        "heading": "Compute elapsed time on the timeline",
+        "paragraphs": [
+          "To calculate elapsed time for the two events, subtract their UTC instants: 06:30Z minus 05:30Z is 3600 seconds. Subtracting only the equal wall-clock labels would misleadingly suggest zero. In Python, arithmetic on datetimes sharing a zone object also has wall-time semantics in relevant cases, so explicitly normalize to UTC for this elapsed-time comparison rather than relying on a local subtraction.",
+          "Elapsed duration and calendar scheduling answer different questions. A recurring local appointment can aim to stay at the same wall-clock hour while its UTC offset changes. A timeout or performance duration is often better measured with a monotonic clock that is not adjusted like a civil clock. The example is a timestamp conversion and UTC difference, not an operating-system timing benchmark."
+        ]
+      },
+      {
+        "heading": "Preserve the policy behind automation",
+        "paragraphs": [
+          "An automation should record the original aware timestamp, intended reporting or scheduling zone, conversion policy and data version when available. Python zoneinfo uses system IANA data or an installed tzdata package, so behavior depends on available rule data. This project does not invent a host tzdb version or install data automatically. Missing zone data should surface as a clear environment failure.",
+          "The IANA service observed on December 11 describes ongoing updates when political decisions change civil-time rules. That makes date handling a current operational concern for AI assistants that summarize international logs or schedule actions. Model-generated text such as “tomorrow morning” still needs a resolved date, zone and ambiguity policy. Our exact supplied conversions do not prove that all future rules will remain unchanged or that every scheduler handles them correctly."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Dates, times and time zones in data automation",
+      "nodes": [
+        {
+          "label": "UTC input",
+          "detail": "2026-12-11 23:30Z"
+        },
+        {
+          "label": "Shanghai display",
+          "detail": "2026-12-12 07:30 +08:00"
+        },
+        {
+          "label": "Repeated New York label",
+          "detail": "01:30 −04:00 / 01:30 −05:00"
+        },
+        {
+          "label": "Elapsed time",
+          "detail": "UTC difference = 3600 s"
+        }
+      ],
+      "caption": "A local clock label is not always a unique instant.",
+      "alt": "A UTC event converts to the next Shanghai calendar day. Two distinct UTC events convert to the same New York 01:30 label with different offsets and fold values; the UTC timeline shows one hour between them."
+    },
+    "walkthrough": [
+      {
+        "title": "Identify an instant",
+        "text": "Parse 2026-12-11T23:30:00Z with explicit UTC awareness."
+      },
+      {
+        "title": "Convert for the report",
+        "text": "Asia/Shanghai gives December 12 at 07:30+08:00; use that date only under the stated reporting policy."
+      },
+      {
+        "title": "Inspect the repeated label",
+        "text": "05:30Z maps to 01:30−04 fold0; 06:30Z maps to 01:30−05 fold1 in New York."
+      },
+      {
+        "title": "Compute the duration",
+        "text": "Subtract the two UTC instants to get 3600 seconds, retaining offsets and fold for interpretation."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The same local clock label always means the same instant.",
+        "correction": "Fall-back transitions can repeat a label; an offset or another disambiguation is required."
+      },
+      {
+        "claim": "A time-zone name is just a permanent UTC offset.",
+        "correction": "It refers to rules that can change over dates and through political decisions."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "International reporting needs a named business zone and an explicit ambiguity policy. Civil-time data is an operational dependency whose update state matters."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "AI assistants interpreting natural-language dates must resolve the relevant date, zone and repeated or missing local times before an automation acts."
+    },
+    "takeaways": [
+      "Keep the original instant and the intended local-time policy.",
+      "Use UTC differences for this elapsed-time calculation.",
+      "Treat IANA rules as maintained data, not timeless constants."
+    ],
+    "glossary": [
+      {
+        "term": "UTC instant",
+        "definition": "One unambiguous point on the timeline expressed relative to UTC."
+      },
+      {
+        "term": "UTC offset",
+        "definition": "The difference between local clock display and UTC at a particular instant."
+      },
+      {
+        "term": "IANA zone",
+        "definition": "A named set of civil-time rules for a location."
+      },
+      {
+        "term": "Fold",
+        "definition": "The earlier or later occurrence of a repeated local date-time label."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数据自动化的日期、时间与时区",
+    "dek": "本地钟表上的同一个标签，未必对应唯一时刻。",
+    "scenario": "知识助手合并全球活动日志，为上海团队生成日报。换一个时区，同一条记录的日期就可能改变。",
+    "sections": [
+      {
+        "heading": "把时刻和本地标签分开",
+        "paragraphs": [
+          "“12月12日”是某种日历约定下的一天；“凌晨1点30分”是本地钟表标签，在民用时间规则调整时，可能重复出现，甚至根本不存在。“时刻”则指统一时间线上的一个点。即使软件都用相似的字符串保存它们，这几种数据的含义也不同，不能只看文字长相就当作同一类量。",
+          "本例用UTC作为共同参照。+08:00这样的偏移说明某一时刻本地显示相对UTC差多少；Asia/Shanghai这样的时区标识则对应一组历史与现行规则，而不只是永久固定的数字。安排未来任务时，不能把今天看到的偏移无条件复制到所有日期。"
+        ]
+      },
+      {
+        "heading": "转换表示，不移动事件",
+        "paragraphs": [
+          "从带明确UTC时区信息的时刻2026-12-11T23:30:00Z出发，通过环境中可用的IANA规则转换到Asia/Shanghai，得到2026-12-12T07:30:00+08:00。显示的钟点加了八小时，日期跨到下一天，但事件没有被挪动：两个表示指向同一时刻。",
+          "若日报按上海日历日归类，该事件属于12月12日，虽然其UTC日期还是12月11日。这是明确的业务规则。流水线应先指定报表时区，再按当地日期分组，并保留原始时刻。依赖机器默认时区或读者所在地，会让同一份数据在不同环境中产生不同日报。"
+        ]
+      },
+      {
+        "heading": "钟表可能重复显示同一时间",
+        "paragraphs": [
+          "再看2026年11月1日两个给定UTC时刻：05:30Z和06:30Z。按可用的America/New_York规则，它们都显示为当地01:30。前者偏移为−04:00、fold=0，后者偏移为−05:00、fold=1。秋季回拨期间偏移改变，使钟表重复经过一段小时标签。",
+          "如果只保存当地日期和01:30这个裸字符串，就无法知道是哪一次。Python的fold用于区分重复标签中较早与较晚的一次；从明确的UTC时刻转换时，可以正确设置这种区别。另一些转换会直接跳过某些本地标签，对这类预约输入，应另行规定拒绝、接受或调整策略。"
+        ]
+      },
+      {
+        "heading": "沿统一时间线计算间隔",
+        "paragraphs": [
+          "计算这两个事件实际相隔多久，应减去其UTC时刻：06:30Z减05:30Z等于3600秒。只减两个相同的墙上钟表标签，会误以为没有间隔。Python中某些共享同一时区对象的日期时间运算也具有墙上时间语义，因此本例明确先转成UTC再相减，不依赖本地对象的直接减法。",
+          "经过时长与日历排程回答不同问题。每周本地同一钟点的会议，可能随着偏移变化而改变UTC钟点；超时或性能耗时通常更适合使用不随民用时钟校正而跳动的单调时钟。本例只验证时间戳转换与UTC差值，不是操作系统计时性能测试。"
+        ]
+      },
+      {
+        "heading": "保存自动化背后的时间规则",
+        "paragraphs": [
+          "自动化应记录原始的带时区时间戳、预定报表或排程时区、转换策略，以及能够获得的数据版本。Python的zoneinfo使用系统IANA数据，或已安装的tzdata包，所以结果依赖环境中的规则。本项目不会虚构宿主时区数据库版本，也不自动安装数据；缺少时区数据时，应明确暴露环境失败。",
+          "12月11日观察的IANA服务说明，政治决策改变民用时间规则后，数据库会持续更新。这与AI助手汇总跨国日志、安排任务直接相关。“明天上午”这样的模型输出，仍要落到明确日期、时区和歧义处理策略，才能执行。给定转换正确，不代表未来所有规则永远不变，也不代表任意排程器都能正确处理。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "数据自动化的日期、时间与时区",
+      "nodes": [
+        {
+          "label": "UTC输入",
+          "detail": "12月11日23:30Z"
+        },
+        {
+          "label": "上海显示",
+          "detail": "12月12日07:30 +08:00"
+        },
+        {
+          "label": "纽约重复标签",
+          "detail": "01:30 −04:00／01:30 −05:00"
+        },
+        {
+          "label": "实际间隔",
+          "detail": "UTC相减=3600秒"
+        }
+      ],
+      "caption": "本地钟表上的同一个标签，未必对应唯一时刻。",
+      "alt": "一条UTC事件转换到上海后日期进到次日。纽约两个不同UTC事件都显示01:30，但偏移与fold不同；统一UTC时间线上相隔一小时。"
+    },
+    "walkthrough": [
+      {
+        "title": "识别时刻",
+        "text": "将2026-12-11T23:30:00Z解析为明确UTC时间。"
+      },
+      {
+        "title": "按报表时区转换",
+        "text": "上海为12月12日07:30+08:00，按给定日报规则使用这个日期。"
+      },
+      {
+        "title": "检查重复标签",
+        "text": "纽约05:30Z映射为01:30−04、fold0；06:30Z映射为01:30−05、fold1。"
+      },
+      {
+        "title": "计算间隔",
+        "text": "两个UTC时刻相减得3600秒，同时保留偏移与fold以便解释。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "相同本地时间标签一定是同一时刻。",
+        "correction": "回拨可能重复标签，需要偏移或其他消歧信息。"
+      },
+      {
+        "claim": "时区名称就是一个永久UTC偏移。",
+        "correction": "它指向随日期和政治决策而变化的规则。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "跨国报表需要明确业务时区与歧义策略。民用时间规则是需要维护的运行依赖，更新状态会影响结果。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "AI助手解释自然语言日期时，必须在动作执行前确定日期、时区，并处理重复或缺失的本地时间。"
+    },
+    "takeaways": [
+      "保留原始时刻和预定的本地时间规则。",
+      "本例用UTC差值计算经过时长。",
+      "IANA规则是持续维护的数据，不是永恒常量。"
+    ],
+    "glossary": [
+      {
+        "term": "UTC时刻",
+        "definition": "以UTC为参照表达的唯一时间点。"
+      },
+      {
+        "term": "UTC偏移",
+        "definition": "某一时刻本地钟表与UTC的显示差。"
+      },
+      {
+        "term": "IANA时区",
+        "definition": "某个地区的一组具名民用时间规则。"
+      },
+      {
+        "term": "fold",
+        "definition": "重复本地时间标签中较早或较晚的一次。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "zoneinfo",
+      "title": "Python — zoneinfo",
+      "url": "https://docs.python.org/3/library/zoneinfo.html",
+      "supports": "IANA data sources and fold-aware conversion.",
+      "supports_zh": "IANA数据来源及带fold转换。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    },
+    {
+      "id": "fold",
+      "title": "PEP 495 — Local Time Disambiguation",
+      "url": "https://peps.python.org/pep-0495/",
+      "supports": "Repeated local-time labels and arithmetic semantics.",
+      "supports_zh": "重复本地标签与运算语义。",
+      "checked": "2026-12-11",
+      "published_at": "2015-08-02",
+      "observed_at": "2026-12-11",
+      "publication_date_status": "dated primary source"
+    },
+    {
+      "id": "iana",
+      "title": "IANA — Time Zones",
+      "url": "https://www.iana.org/time-zones",
+      "supports": "Civil-time rules are maintained as political rules change.",
+      "supports_zh": "民用时间数据随政治规则改变而维护。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

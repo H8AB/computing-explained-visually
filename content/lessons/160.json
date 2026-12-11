@@ -1,0 +1,311 @@
+{
+  "id": "160",
+  "unit_id": "T01-L4",
+  "slug": "halting-problem-program-analysis",
+  "track": "T01",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T01-L4",
+    "T01-L3"
+  ],
+  "prerequisites": [
+    "38",
+    "49"
+  ],
+  "original_title_zh": "快、难、做不到是三回事",
+  "original_title_en": "Fast, difficult and impossible are different",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-160"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Computability, the halting problem and limits of program analysis",
+    "dek": "A universal, always-correct halting decider is impossible; useful restricted analysis remains possible.",
+    "scenario": "A reviewer wants a tool that always says whether any generated program will finish on any input.",
+    "sections": [
+      {
+        "heading": "Distinguish an unsolved run from an undecidable task",
+        "paragraphs": [
+          "A program halts on an input if its execution eventually stops after a finite number of steps. The halting problem asks for an algorithm that receives an arbitrary program P and input x and decides whether that run halts. The proposed algorithm must itself finish and answer correctly on every pair. Undecidability denies the existence of that total general decision procedure; it is stronger than saying that today’s computers are too slow.",
+          "Many individual programs have straightforward termination proofs, and many other problems are decidable but expensive. Those categories should not be merged. A time limit reports that a run did not finish within the chosen budget; it does not generally establish that the run will never finish. Conversely, observing a particular execution terminate proves that execution terminated, not that every possible input to the program terminates."
+        ]
+      },
+      {
+        "heading": "Assume a perfect decider, then define its opposite",
+        "paragraphs": [
+          "For a proof by contradiction, assume a total correct algorithm H(P,x) returns halt or does-not-halt for every program and input. Programs can be encoded as data, so an encoded program can also be passed as input. Define a new program D(p): consult H(p,p); if H predicts halting, loop forever; if H predicts nonhalting, halt. This definition relies on the assumed H, not on a tool we actually possess.",
+          "Now ask H about D applied to its own encoding, H(D,D). This is a valid instance under the assumption that H handles every program/input pair. The construction deliberately chooses the opposite behavior after reading H’s prediction. It is not a circular experiment to be executed until it breaks. It is a finite logical argument showing that the assumption cannot consistently describe a real total algorithm."
+        ]
+      },
+      {
+        "heading": "Both possible predictions contradict correctness",
+        "paragraphs": [
+          "If H(D,D) predicts halt, the definition of D chooses an endless loop, contradicting the prediction. If H(D,D) predicts does-not-halt, D immediately halts, again contradicting the prediction. These exhaust the two permitted answers. Therefore the supposed total, correct H cannot exist. The contradiction targets the universal promise, rather than identifying one particular software implementation bug.",
+          "The offline example renders these two cases as a finite table only. It does not implement H, run D or launch an infinite loop. That table makes the proof’s branch structure inspectable, but the observed table output is not empirical proof of undecidability. The mathematical conclusion depends on the general assumption and self-application construction, which are explained separately from what the executable example actually does."
+        ]
+      },
+      {
+        "heading": "Engineering tools can weaken a promise productively",
+        "paragraphs": [
+          "A practical analyzer can restrict its language or input family, require supplied invariants, return unknown or conservatively approximate possible behavior. Bounded model checking can decide whether a failure occurs within a stated finite bound without deciding every unbounded execution. A finite-state deterministic model with fixed input can also be explored until a terminal state or a repeated full configuration is reached. These restricted claims do not contradict the theorem.",
+          "Soundness and completeness must name the property and model. For example, an overapproximation of possible data-flow paths can include infeasible paths, producing alerts that need review. Dropping difficult paths may instead miss real behavior. An unknown answer is sometimes the honest consequence of resource limits or insufficient proof information, not a discovered nontermination bug. Real systems also involve libraries, concurrency and environments beyond a tiny mathematical model."
+        ]
+      },
+      {
+        "heading": "AI-generated code does not remove analysis boundaries",
+        "paragraphs": [
+          "CodeQL’s current data-flow documentation, observed December 11, 2026, explains why computing possible flows is challenging: runtime targets, unavailable code and scale require modeling choices. Its local/global distinction is practical evidence about scope and cost, not a claim to decide arbitrary program behavior. The official Dafny termination tutorial similarly uses decreasing measures and provides explicit ways to omit a termination obligation.",
+          "An AI assistant can help propose a loop invariant, reduce a case or explain an alert, but a confident explanation does not create the impossible universal decider. For a release review, record accepted inputs, assumed libraries, analysis scope, proof obligations, time budget and unresolved results. Useful automation becomes more trustworthy when its promise is precise. This lesson neither benchmarks an AI analyzer nor concludes that all verification, testing or program analysis is futile."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Computability, the halting problem and limits of program analysis",
+      "nodes": [
+        {
+          "label": "Assume",
+          "detail": "H(P,x) always finishes and predicts correctly"
+        },
+        {
+          "label": "Construct",
+          "detail": "D(p) loops if H(p,p) says halt; otherwise halts"
+        },
+        {
+          "label": "Case one",
+          "detail": "H(D,D)=halt ⇒ D(D) loops: contradiction"
+        },
+        {
+          "label": "Case two",
+          "detail": "H(D,D)=nonhalt ⇒ D(D) halts: contradiction"
+        }
+      ],
+      "caption": "Finite symbolic proof, with no execution of an infinite loop or universal tester.",
+      "alt": "A reviewer examines a hypothetical all-program halting machine. A program-description card feeds D its own encoding. Two illustrated branches pair a halt prediction with looping behavior and a nonhalt prediction with stopping behavior, each marked contradiction. Real analysis tools below have explicit restricted scope and an unknown result."
+    },
+    "walkthrough": [
+      {
+        "title": "State the impossible promise",
+        "text": "Assume H(P,x) is total and correct for every encoded program/input pair."
+      },
+      {
+        "title": "Define a diagonal program",
+        "text": "D(p) loops after a halt prediction by H(p,p), and halts after a nonhalt prediction."
+      },
+      {
+        "title": "Apply the two-case argument",
+        "text": "For H(D,D), halt predicts looping and nonhalt predicts halting. Both contradict correctness."
+      },
+      {
+        "title": "Retain useful weaker tools",
+        "text": "Restrict models, prove selected cases or allow unknown; a timeout alone does not prove nontermination."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Undecidability means no individual program can be shown to terminate.",
+        "correction": "Many individual cases and restricted families admit proofs; the impossible promise is total correctness for all programs and inputs."
+      },
+      {
+        "claim": "A timeout proves an infinite loop.",
+        "correction": "It shows only that the execution exceeded that finite budget unless a separate argument establishes nontermination."
+      }
+    ],
+    "industry": {
+      "title": "Scoped release evidence",
+      "body": "Report model, property, libraries, budgets and unknowns so analysis output has a clear meaning."
+    },
+    "ai": {
+      "title": "AI code review",
+      "body": "Generated explanations and suggested invariants remain candidates for checked evidence, with the same universal limits."
+    },
+    "takeaways": [
+      "Separate undecidable, computationally expensive and merely unobserved outcomes.",
+      "The diagonal contradiction defeats a universal total decider.",
+      "Useful analysis survives through explicit restrictions and honest unknowns."
+    ],
+    "glossary": [
+      {
+        "term": "Decider",
+        "definition": "An algorithm that always halts and answers its stated decision question correctly."
+      },
+      {
+        "term": "Undecidable",
+        "definition": "No total correct algorithm exists for the full specified decision problem."
+      },
+      {
+        "term": "Soundness",
+        "definition": "For a safety-property analysis: if the tool certifies the property, it holds for every execution allowed by the stated model. The tool may still return unknown or conservative alerts."
+      },
+      {
+        "term": "Overapproximation",
+        "definition": "A modeled behavior set that includes every actual modeled behavior and may include extra possibilities."
+      }
+    ]
+  },
+  "zh": {
+    "title": "可计算性、停机问题与程序分析边界",
+    "dek": "任意程序的通用、必定正确停机判定器不存在；有范围的实用分析仍然可行。",
+    "scenario": "代码审阅者希望有工具，对任何AI生成程序和任何输入都能准确判断是否结束。",
+    "sections": [
+      {
+        "heading": "区分尚未跑完与根本不可判定",
+        "paragraphs": [
+          "程序在某个输入上停机，表示它经过有限步骤后结束。停机问题要求算法接收任意程序P和输入x，判断这次执行是否会结束，而且判定算法自身必须总能结束，对每一对输入都回答正确。不可判定否定的是这种通用且完全的算法承诺，比“现在电脑不够快”更强，不能靠加机器直接解决。",
+          "许多具体程序很容易证明终止；另一些问题能够判定，只是计算代价很大。这些类别应分开。超时只说明在规定预算内尚未完成，一般不能推出永不结束；观察某次运行成功退出，也只证明这次执行结束，不能自动推广为该程序在所有可能输入上都结束。"
+        ]
+      },
+      {
+        "heading": "先假设完美判定器，再构造反向行为",
+        "paragraphs": [
+          "反证法先假设存在总能结束且正确的H(P,x)，为所有程序与输入返回“停机”或“不停机”。程序本身可以编码为数据，因此也能作为另一个程序的输入。定义D(p)：先问H(p,p)；若预测停机，就永远循环；若预测不停机，就立刻结束。这个定义依赖假设中的H，不代表我们真的拥有这样的工具。",
+          "接着询问H(D,D)，也就是把D自己的编码交给D。在“H覆盖所有程序和输入”的假设下，这必然也是有效问题。D刻意在收到预测后做相反的事。它不是需要一直运行、等到出错的循环实验，而是一个有限的逻辑构造，用来检查完美判定器的承诺能否自洽。"
+        ]
+      },
+      {
+        "heading": "两个可能答案都产生矛盾",
+        "paragraphs": [
+          "如果H(D,D)预测停机，D的定义就选择永远循环，与预测矛盾；如果预测不停机，D便立即结束，同样矛盾。这两个分支已经覆盖允许的全部答案，所以假设的总正确H不存在。被推翻的是覆盖所有程序与输入的普遍承诺，不是某个软件版本碰巧写错了一行代码。",
+          "离线示例只把这两种情况渲染为有限表格，不实现H，不运行D，更不启动无限循环。表格让分支关系可检查，但输出这张表本身不是不可判定性的实验证明。数学结论来自一般假设与自应用构造，必须与程序实际做过的有限展示清楚分开。"
+        ]
+      },
+      {
+        "heading": "工程工具可以有意义地缩小承诺",
+        "paragraphs": [
+          "实用分析器可以限制语言或输入族，要求提供不变量，返回“未知”，或者保守近似可能行为。有界模型检查可以判断有限步数内是否出现失败，却不因此解决所有无界执行。对固定输入的有限状态确定性模型，也可探索到终止状态或重复完整配置。这些受限结论都不违背停机问题的定理。",
+          "可靠性与完备性必须说明针对什么性质和模型。例如扩大可能数据流集合的分析会包含不可行路径，带来需审阅的告警；若直接丢弃困难路径，又可能漏掉真实行为。“未知”有时是预算不足或缺少证明信息的诚实结果，不能改写成已经发现死循环。真实系统还涉及库、并发和环境，不等于一个小型数学模型。"
+        ]
+      },
+      {
+        "heading": "AI写代码也不会消除分析边界",
+        "paragraphs": [
+          "2026年12月11日观察的CodeQL数据流官方文档解释：运行时调用目标、不完整代码和程序规模都要求建模选择，局部与全局分析也有范围和成本差异。这是实用工具的工程证据，不是能够判定任意程序行为的宣称。Dafny终止性指南同样使用递减度量，并提供显式跳过终止性义务的方式。",
+          "AI助手可以建议不变量、缩减案例或解释告警，但自信的说明不能创造不存在的通用判定器。发布审阅应记录接受的输入、假定的库、分析性质、证明义务、时间预算以及未解决结果。把承诺说准会让自动化更可信。本课没有评测AI分析器，也不由定理推出验证、测试或程序分析全都没有价值。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "可计算性、停机问题与程序分析边界",
+      "nodes": [
+        {
+          "label": "假设",
+          "detail": "H(P,x)总能结束并正确预测"
+        },
+        {
+          "label": "构造",
+          "detail": "D(p)在H(p,p)说停机时循环，否则停机"
+        },
+        {
+          "label": "第一种",
+          "detail": "H(D,D)说停机⇒D(D)循环，矛盾"
+        },
+        {
+          "label": "第二种",
+          "detail": "H(D,D)说不停机⇒D(D)停机，矛盾"
+        }
+      ],
+      "caption": "仅做有限符号论证，不运行死循环或冒充通用判定器。",
+      "alt": "审阅者检查假想的通用停机机器，程序卡片让D接收自己的编码。两个分支分别显示停机预测导致循环、不停机预测导致结束，均标记矛盾。下方真实分析工具标明有限范围并允许未知结果。"
+    },
+    "walkthrough": [
+      {
+        "title": "说明承诺",
+        "text": "假设H(P,x)对所有程序编码与输入都终止且回答正确。"
+      },
+      {
+        "title": "定义反向程序",
+        "text": "D(p)根据H(p,p)反向行动：预测停机则循环，否则结束。"
+      },
+      {
+        "title": "分情况论证",
+        "text": "H(D,D)的两种预测都与D实际定义相反，因此矛盾。"
+      },
+      {
+        "title": "保留有用工具",
+        "text": "缩小模型、证明具体情况或允许未知；超时本身不证明永不结束。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "不可判定表示任何具体程序都无法证明终止。",
+        "correction": "许多个例和受限输入族可以证明；不存在的是覆盖任意程序与输入的总正确判定器。"
+      },
+      {
+        "claim": "超时就证明程序死循环。",
+        "correction": "除非另有论证，超时仅说明超过某个有限时间预算。"
+      }
+    ],
+    "industry": {
+      "title": "有范围的发布证据",
+      "body": "写明模型、性质、依赖、预算与未知，分析结论才有准确含义。"
+    },
+    "ai": {
+      "title": "AI代码审阅",
+      "body": "生成的说明和不变量只是候选，需要核对证据，并遵守相同的通用边界。"
+    },
+    "takeaways": [
+      "区分不可判定、代价很高与尚未观察完成。",
+      "对角反证推翻通用总判定器。",
+      "通过明确限制和诚实的未知，保留实用分析。"
+    ],
+    "glossary": [
+      {
+        "term": "判定器",
+        "definition": "总能结束，并正确回答指定判定问题的算法。"
+      },
+      {
+        "term": "不可判定",
+        "definition": "针对完整问题范围，不存在总能结束且正确的算法。"
+      },
+      {
+        "term": "可靠性",
+        "definition": "在安全性质分析中，若工具确认某性质成立，该性质就在声明模型允许的所有执行中成立；工具仍可能返回未知或保守告警。"
+      },
+      {
+        "term": "过近似",
+        "definition": "包含所有实际建模行为，也可能包含额外可能性的行为集合。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "mit-decidability",
+      "title": "MIT 6.045J decidability lecture",
+      "url": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/resources/mit6_045js11_lec07/",
+      "supports": "Decidable versus recognizable languages and halting reasoning; finite table is project illustration.",
+      "supports_zh": "可判定、可识别语言与停机论证；有限表格为项目原创展示。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "codeql-flow",
+      "title": "CodeQL About data flow analysis",
+      "url": "https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/",
+      "supports": "Current documentation on possible data flow, modeling difficulties and local/global scope; no universal decider claim.",
+      "supports_zh": "当前可能数据流、建模困难及局部全局范围；不宣称通用判定。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "dafny-termination",
+      "title": "Dafny Termination tutorial",
+      "url": "https://dafny.org/latest/OnlineTutorial/Termination",
+      "supports": "Decreasing measures and explicit termination opt-out illustrate useful restricted reasoning.",
+      "supports_zh": "递减度量和显式跳过终止义务，说明受限推理仍有用。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

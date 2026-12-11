@@ -1,0 +1,9 @@
+169 workers 1 completions ms [50, 100, 150, 200] batch req/s 20 mean latency ms 125
+169 workers 2 completions ms [50, 50, 100, 100] batch req/s 40 mean latency ms 75
+170 mux truth rows s,a,b,y: [(0, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 1), (0, 1, 1, 1), (1, 0, 0, 0), (1, 0, 1, 1), (1, 1, 0, 0), (1, 1, 1, 1)]
+170 register events: [{'event': 'stable input', 'combinational': 1, 'stored': 0}, {'event': 'clock edge', 'combinational': 1, 'stored': 1}, {'event': 'input change', 'combinational': 0, 'stored': 1}, {'event': 'next edge', 'combinational': 0, 'stored': 0}]
+171 ways 1 equal total lines4, line bytes16: [{'address': 0, 'block': 0, 'set': 0, 'tag': 0, 'offset': 0, 'hit': False, 'evicted': None, 'set_lru_to_mru': [0]}, {'address': 64, 'block': 4, 'set': 0, 'tag': 1, 'offset': 0, 'hit': False, 'evicted': 0, 'set_lru_to_mru': [4]}, {'address': 0, 'block': 0, 'set': 0, 'tag': 0, 'offset': 0, 'hit': False, 'evicted': 4, 'set_lru_to_mru': [0]}, {'address': 64, 'block': 4, 'set': 0, 'tag': 1, 'offset': 0, 'hit': False, 'evicted': 0, 'set_lru_to_mru': [4]}] misses 4
+171 ways 2 equal total lines4, line bytes16: [{'address': 0, 'block': 0, 'set': 0, 'tag': 0, 'offset': 0, 'hit': False, 'evicted': None, 'set_lru_to_mru': [0]}, {'address': 64, 'block': 4, 'set': 0, 'tag': 2, 'offset': 0, 'hit': False, 'evicted': None, 'set_lru_to_mru': [0, 4]}, {'address': 0, 'block': 0, 'set': 0, 'tag': 0, 'offset': 0, 'hit': True, 'evicted': None, 'set_lru_to_mru': [4, 0]}, {'address': 64, 'block': 4, 'set': 0, 'tag': 2, 'offset': 0, 'hit': True, 'evicted': None, 'set_lru_to_mru': [0, 4]}] misses 2
+172 supplied cohort good dies 3200 attempts 800 expected good 720 USD total 240000 expected USD/good 333.333333
+172 separate capacity500 attempts: expected good 450
+Scope: ideal independent jobs, stable digital inputs, cold read-only cache models and fictional yield/cost ratios; no device, foundry, vendor price or production performance measurements

@@ -1,0 +1,314 @@
+{
+  "id": "173",
+  "unit_id": "T05-L0",
+  "slug": "process-states-io-multitasking",
+  "track": "T05",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T05-L0",
+    "T04-L1"
+  ],
+  "prerequisites": [
+    "25",
+    "27"
+  ],
+  "original_title_zh": "为什么能一边听歌一边工作",
+  "original_title_en": "Why music can play while you work",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-173"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Process states, I/O waits and multitasking",
+    "dek": "Waiting for data and waiting for a CPU are different states.",
+    "scenario": "A knowledge assistant retrieves material while another job processes a shopping report. One CPU can make progress on both by using time when a job is waiting for I/O.",
+    "sections": [
+      {
+        "heading": "A process can be ready without running",
+        "paragraphs": [
+          "A process is a running program together with its execution state and resources. For a minimal scheduling model, distinguish ready, running, blocked and finished. Ready means the task could execute if given the CPU. Running means it currently executes. Blocked means progress requires an event, such as an I/O completion, so allocating CPU time alone cannot advance it.",
+          "This model uses one ideal CPU and zero context-switch overhead. Both A and B are ready at time zero, and the tie goes to A. CPU bursts are nonpreemptive and follow first-come, first-served ready-queue order. A needs one CPU unit, then two I/O units, then two CPU units. B needs a single two-unit CPU burst."
+        ]
+      },
+      {
+        "heading": "Blocking releases the opportunity to run",
+        "paragraphs": [
+          "From time zero to one, A runs. B is ready but has not been selected, so B accumulates one unit of ready-queue waiting. At time one, A requests I/O and becomes blocked until time three. It is not waiting for a share of the CPU during that interval: it is waiting for the required I/O event.",
+          "The scheduler can now run B from one to three while A’s I/O proceeds. These are overlapping activities using different resources, not two CPU bursts executing simultaneously on one CPU. The supplied model assumes the I/O service can proceed independently and that no other bottleneck prevents B from doing its work. Real devices, queues and locks may add dependencies that this example omits."
+        ]
+      },
+      {
+        "heading": "Follow the complete five-unit schedule",
+        "paragraphs": [
+          "At time three, B has finished its two CPU units, and A’s I/O has completed. A becomes ready and can immediately run its remaining two-unit burst from three to five. The complete CPU timeline is A: 0–1, B1–3, A3–5. B completes at three; A completes at five. A’s total ready waiting is zero and B’s is one.",
+          "The CPU performs one plus two plus two equals five units of work in a five-unit window, so its busy fraction is five out of five in this ideal schedule. A spends two units blocked. Counting those two as ready waiting would confuse a resource dependency with scheduling contention and lead to the wrong explanation of why A took five elapsed units to finish."
+        ]
+      },
+      {
+        "heading": "Separate useful overlap from more CPUs",
+        "paragraphs": [
+          "For a deliberately serial comparison, finish A including its I/O before starting B. A then completes at five and B at seven. Allowing B to use A’s blocked interval reduces this batch’s elapsed completion time from seven to five. The amount of CPU work remains five; no individual arithmetic operation has become faster and no second CPU has appeared.",
+          "This comparison depends on the exact supplied bursts, independent I/O, ready order and zero overhead. If both jobs need the CPU continuously, this particular opportunity for overlap disappears. If switching, shared storage or synchronization costs dominate, the elapsed improvement may shrink. A timeline model explains a mechanism; it does not substitute for measurements of a real operating system or steady-state service capacity."
+        ]
+      },
+      {
+        "heading": "Diagnose the reason for waiting",
+        "paragraphs": [
+          "In production, “the application is slow” is not a scheduling diagnosis. A runnable task can wait for CPU, a blocked task can wait for storage, a network response or a lock, and a task can alternate between these states. Investigating the wait reason and queue helps identify whether adding CPU capacity, reducing I/O delay or changing concurrency could address the actual cause.",
+          "AI services commonly combine retrieval, preprocessing and model execution, so the same state distinctions help interpret their behavior. An I/O wait can be an opportunity to run independent work, but overlapping requests also consume memory and may overload shared backends. The official process and scheduling references observed for this lesson support these distinctions. Our schedule is a deterministic teaching model, not a measured assistant latency or a kernel trace."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Process states, I/O waits and multitasking",
+      "nodes": [
+        {
+          "label": "Ready",
+          "detail": "A and B can run at t=0"
+        },
+        {
+          "label": "Running / blocked",
+          "detail": "A: 0–1; A I/O 1–3"
+        },
+        {
+          "label": "Overlap",
+          "detail": "B runs 1–3 during A I/O"
+        },
+        {
+          "label": "Finish",
+          "detail": "B at 3; A runs 3–5"
+        }
+      ],
+      "caption": "Waiting for data and waiting for a CPU are different states.",
+      "alt": "One CPU runs A from zero to one, B from one to three, then A from three to five. A’s I/O overlaps B’s execution; separate lanes show blocked time and ready waiting."
+    },
+    "walkthrough": [
+      {
+        "title": "Set the model",
+        "text": "One CPU; A wins the initial tie; nonpreemptive FCFS bursts; no switching overhead."
+      },
+      {
+        "title": "Run A then block it",
+        "text": "A uses 0–1 and waits for I/O 1–3; B was ready-waiting 0–1."
+      },
+      {
+        "title": "Use the I/O interval",
+        "text": "B executes 1–3 and finishes exactly as A’s I/O completes."
+      },
+      {
+        "title": "Resume A and compare",
+        "text": "A executes 3–5. Batch completion is 5 versus 7 with no I/O overlap; CPU work stays 5."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Blocked time is the same as ready-queue waiting.",
+        "correction": "A blocked task needs an event; a ready task needs CPU selection."
+      },
+      {
+        "claim": "Two tasks making progress proves two CPU cores.",
+        "correction": "One CPU can execute B while A’s independent I/O proceeds."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Operations teams distinguish CPU contention from storage, network and synchronization waits before changing capacity or concurrency."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "Retrieval and model-serving pipelines can overlap independent work, but extra concurrency can also pressure memory and shared data services."
+    },
+    "takeaways": [
+      "Ready, running and blocked describe different constraints.",
+      "One CPU can overlap execution with independent I/O.",
+      "This five-unit schedule is a model, not measured service performance."
+    ],
+    "glossary": [
+      {
+        "term": "Ready",
+        "definition": "Able to execute when selected by the scheduler."
+      },
+      {
+        "term": "Blocked",
+        "definition": "Unable to proceed until a required event occurs."
+      },
+      {
+        "term": "CPU burst",
+        "definition": "A continuous interval of requested CPU execution between other events."
+      },
+      {
+        "term": "FCFS",
+        "definition": "First-come, first-served order for ready CPU bursts in this model."
+      }
+    ]
+  },
+  "zh": {
+    "title": "进程状态、I/O等待与多任务处理",
+    "dek": "等待数据与等待CPU，是两种不同状态。",
+    "scenario": "知识助手检索资料时，另一项任务处理购物报表。一颗CPU也能利用某个任务等待I/O的时间，推进另一项独立工作。",
+    "sections": [
+      {
+        "heading": "就绪不等于正在运行",
+        "paragraphs": [
+          "进程是程序运行起来以后，连同执行状态和资源形成的整体。最小调度模型可区分就绪、运行、阻塞和完成。就绪表示只要分到CPU就能执行；运行表示当前正在执行；阻塞表示必须等某个事件，例如I/O完成，单纯再给CPU时间也无法使它前进。",
+          "本例只有一个理想CPU，切换开销为零。A与B在时间0同时就绪，平局时先选A。CPU执行段不被抢占，按就绪队列先来先服务。A依次需要CPU1单位、I/O2单位、CPU2单位；B只需要一段CPU2单位。以下数字都是给定模型的时间单位，不是机器实测。"
+        ]
+      },
+      {
+        "heading": "阻塞让出执行机会",
+        "paragraphs": [
+          "时间0到1，A运行。B已经就绪却未被选中，因此积累1单位就绪等待。到时间1，A发出I/O请求，进入阻塞，直到时间3。此时A不是排队争取CPU，而是在等所需的I/O事件；这一区别决定了应该怎样解释它的耗时。",
+          "调度器可以让B在1到3运行，同时A的I/O在另一种资源上推进。它们是不同资源上的活动重叠，不是两个CPU执行段在同一颗CPU上同时运行。本例假设I/O能独立推进，也没有其他瓶颈阻止B工作；真实设备、队列和锁可能增加本例未包含的依赖。"
+        ]
+      },
+      {
+        "heading": "跟完五个时间单位的调度",
+        "paragraphs": [
+          "到时间3，B完成自己的2单位CPU工作，A的I/O也恰好完成。A从阻塞回到就绪，并马上运行余下的CPU段3到5。完整CPU时间线为A0–1、B1–3、A3–5。B在3完成，A在5完成。A的就绪等待总计为0，B为1。",
+          "CPU工作量是1+2+2=5单位，在长5单位的窗口内一直忙碌，因此本模型忙碌比例为5/5。A另有2单位阻塞时间。如果把这2单位也算成就绪队列等待，就会把资源依赖与调度争用混淆，进而错误解释A为什么经过5单位才结束。"
+        ]
+      },
+      {
+        "heading": "区分资源重叠与增加CPU",
+        "paragraphs": [
+          "作一个明确的串行对照：先让A连同I/O全部完成，再开始B。这样A仍在5完成，B到7才完成。允许B利用A的阻塞区间后，整批结束时间由7降到5，但CPU总工作仍为5，没有任何一条算术指令变快，也没有凭空增加第二颗CPU。",
+          "结论依赖给定执行段、独立I/O、就绪顺序和零切换开销。如果两项任务都持续需要CPU，这种I/O重叠机会就消失了；若切换、共享存储或同步成本很高，收益也可能减小。时间线模型解释机制，不能冒充真实操作系统测量或稳定运行的服务容量。"
+        ]
+      },
+      {
+        "heading": "先查清为什么等待",
+        "paragraphs": [
+          "生产环境中，“应用很慢”还不是调度诊断。可运行任务可能在等CPU，阻塞任务可能在等存储、网络响应或锁，同一任务也会在这些状态间转换。查清等待原因和所在队列，才知道增加CPU、缩短I/O，还是改变并发程度，可能真正解决问题。",
+          "AI服务常把检索、预处理与模型执行组合起来，这些状态区分同样有用。I/O等待可能给独立工作让出机会，但更多并发也会占用内存，甚至压垮共享后端。本课观察的进程与调度官方资料支持这些区别；给定时间线是确定性教学模型，不是助手延迟实测，也不是内核跟踪记录。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "进程状态、I/O等待与多任务处理",
+      "nodes": [
+        {
+          "label": "就绪",
+          "detail": "A、B在0都能运行"
+        },
+        {
+          "label": "运行与阻塞",
+          "detail": "A运行0–1，I/O 1–3"
+        },
+        {
+          "label": "利用重叠",
+          "detail": "A等I/O时B运行1–3"
+        },
+        {
+          "label": "结束",
+          "detail": "B在3完成，A运行3–5"
+        }
+      ],
+      "caption": "等待数据与等待CPU，是两种不同状态。",
+      "alt": "一颗CPU先运行A的0到1，再运行B的1到3，最后运行A的3到5。A的I/O与B的执行重叠，另行区分阻塞与就绪等待。"
+    },
+    "walkthrough": [
+      {
+        "title": "确定模型",
+        "text": "一颗CPU，同时就绪时先选A，非抢占先来先服务，无切换开销。"
+      },
+      {
+        "title": "A运行后阻塞",
+        "text": "A用CPU0–1，等I/O 1–3；B就绪等待0–1。"
+      },
+      {
+        "title": "利用I/O区间",
+        "text": "B运行1–3，结束时A的I/O也完成。"
+      },
+      {
+        "title": "恢复A并比较",
+        "text": "A运行3–5；整批5结束，不重叠则为7，CPU工作均为5。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "阻塞就是在就绪队列等CPU。",
+        "correction": "阻塞要等事件；就绪等待要等调度器分配CPU。"
+      },
+      {
+        "claim": "两个任务都在推进，就一定用了两颗CPU。",
+        "correction": "A的I/O独立推进时，一颗CPU可以执行B。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "运维团队在调整容量或并发之前，应先区分CPU争用、存储、网络与同步等待。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "检索和模型服务可以重叠独立工作，但额外并发也可能增加内存占用与共享数据服务的负担。"
+    },
+    "takeaways": [
+      "就绪、运行、阻塞对应不同限制。",
+      "一颗CPU也能与独立I/O重叠工作。",
+      "五单位时间线是模型，不是服务实测。"
+    ],
+    "glossary": [
+      {
+        "term": "就绪",
+        "definition": "调度器选中后即可执行。"
+      },
+      {
+        "term": "阻塞",
+        "definition": "必须等待所需事件后才能继续。"
+      },
+      {
+        "term": "CPU执行段",
+        "definition": "两次其他事件之间连续请求CPU执行的一段工作。"
+      },
+      {
+        "term": "先来先服务",
+        "definition": "本模型按就绪先后安排CPU执行段。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "proc",
+      "title": "Linux manual — proc_pid_stat",
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html",
+      "supports": "Reported task-state distinctions.",
+      "supports_zh": "任务状态的区分。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Linux man-pages 6.19 (HTML documentation snapshot; not host kernel version)"
+    },
+    {
+      "id": "sched",
+      "title": "Linux manual — sched",
+      "url": "https://man7.org/linux/man-pages/man7/sched.7.html",
+      "supports": "Runnable scheduling and policy distinctions, not this toy policy as a universal kernel policy.",
+      "supports_zh": "可运行任务调度与策略区分，不把教学策略当作通用内核策略。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Linux man-pages 6.19 (HTML documentation snapshot; not host kernel version)"
+    },
+    {
+      "id": "read",
+      "title": "Linux manual — read",
+      "url": "https://man7.org/linux/man-pages/man2/read.2.html",
+      "supports": "I/O reading and blocking interfaces.",
+      "supports_zh": "读取I/O与阻塞接口。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "publication_date_status": "unknown",
+      "source_version": "Linux man-pages 6.19 (HTML documentation snapshot; not host kernel version)"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

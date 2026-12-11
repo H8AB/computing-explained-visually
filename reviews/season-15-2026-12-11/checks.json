@@ -1,0 +1,163 @@
+{
+  "checked_at": "2026-12-11",
+  "python_maintainer_tests": 211,
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/check_content.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.13,
+      "output": "180 lessons × 2 languages: complete, aligned, ordered, sourced; worked examples verified.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_curriculum.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.09,
+      "output": "72/72 original units + 12 case articles + 96 deep dives: mapping, prerequisites and dated industry/society/AI context verified.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_depth_review.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.06,
+      "output": "24-lesson review records verified; current-revision artwork checks: False\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_title_language_review.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.03,
+      "output": "48 bilingual title/language review records checked; current artwork checks: False.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_visuals.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.41,
+      "output": "360 high-resolution GPT-generated bilingual posters; prompts and review records present.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "examples/bill-analyzer",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04,
+      "output": "test_bad_input_does_not_create_output (test_analyze.AnalyzerChecks) ... ok\ntest_complete_example (test_analyze.AnalyzerChecks) ... ok\ntest_existing_output_is_preserved (test_analyze.AnalyzerChecks) ... ok\ntest_input_cannot_be_output (test_analyze.AnalyzerChecks) ... ok\ntest_invalid_date_or_missing_category (test_analyze.AnalyzerChecks) ... ok\ntest_total_limit_is_enforced_before_output (test_analyze.AnalyzerChecks) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "examples/order-store",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04,
+      "output": "test_conflicts_duplicates_and_bad_columns_are_not_silently_cleaned (test_report.OrderStoreChecks) ... ok\ntest_historical_prices_and_grouping (test_report.OrderStoreChecks) ... ok\ntest_import_does_not_commit_or_rollback_caller_transaction (test_report.OrderStoreChecks) ... ok\ntest_integer_cents_and_nonnull_identity_are_enforced (test_report.OrderStoreChecks) ... ok\ntest_invalid_second_row_rolls_back_entire_file (test_report.OrderStoreChecks) ... ok\ntest_reject_invalid_references_and_quantities (test_report.OrderStoreChecks) ... ok\ntest_transaction_rolls_back_as_a_unit (test_report.OrderStoreChecks) ... ok\ntest_whitespace_cleaning_and_multiple_order_lines (test_report.OrderStoreChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.007s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "examples/retry-service",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.11,
+      "output": "test_committed_order_survives_lost_response_without_duplicate (test_demo.RetryServiceChecks) ... ok\ntest_invalid_request_has_no_side_effect (test_demo.RetryServiceChecks) ... ok\ntest_real_timeout_does_not_imply_uncommitted_order (test_demo.RetryServiceChecks) ... ok\ntest_reused_key_with_changed_input_is_rejected (test_demo.RetryServiceChecks) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 2.060s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "examples/source-assistant",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.05,
+      "output": "test_deleted_and_old_records_never_rank (test_assistant.SourceAssistantTests) ... ok\ntest_routing_cannot_grant_access (test_assistant.SourceAssistantTests) ... ok\ntest_separate_fixed_bilingual_cases (test_assistant.SourceAssistantTests) ... ok\ntest_update_delete_and_permission_change_take_effect_next_request (test_assistant.SourceAssistantTests) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_examples.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.73,
+      "output": "33 complete examples linked from 111 lessons: recorded outputs and maintainer tests passed.\ntest_acceptance_is_only_at_end (test_world.WorldTests) ... ok\ntest_bounded_language_agreement (test_world.WorldTests) ... ok\ntest_complete_success_trace (test_world.WorldTests) ... ok\ntest_input_errors (test_world.WorldTests) ... ok\ntest_sink_and_repeated_pay (test_world.WorldTests) ... ok\ntest_total_deterministic_table (test_world.WorldTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\ntest_all_three_node_graphs_against_independent_oracle (test_planner.PlannerTests) ... ok\ntest_bfs_and_dijkstra_agree_on_all_three_node_unit_graphs (test_planner.PlannerTests) ... ok\ntest_invalid_graphs_and_weights (test_planner.PlannerTests) ... ok\ntest_known_fixture (test_planner.PlannerTests) ... ok\ntest_stale_heap_and_target_discovery (test_planner.PlannerTests) ... ok\ntest_unreachable_identity_and_zero_cycle (test_planner.PlannerTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.035s\n\nOK\ntest_cache_trace_conflicts_and_spatial_reuse (test_cpu.CPUTests) ... ok\ntest_exact_architectural_trace (test_cpu.CPUTests) ... ok\ntest_limits_and_halted_state (test_cpu.CPUTests) ... ok\ntest_overflow_does_not_wrap (test_cpu.CPUTests) ... ok\ntest_rejected_step_preserves_state (test_cpu.CPUTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_conservation_and_large_quantum (test_scheduling.SchedulingTests) ... ok\ntest_fcfs_reference (test_scheduling.SchedulingTests) ... ok\ntest_invalid_inputs (test_scheduling.SchedulingTests) ... ok\ntest_observations_have_units_not_speed_claims (test_scheduling.SchedulingTests) ... ok\ntest_queue_exactly_once_in_this_run_and_shutdown (test_scheduling.SchedulingTests) ... ok\ntest_rr_reference (test_scheduling.SchedulingTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\ntest_logs_never_copy_request_material (test_service.DeliveryTests) ... ok\ntest_manifest_does_not_accept_arbitrary_file_names (test_service.DeliveryTests) ... ok\ntest_package_hashes_detect_change_and_refuse_overwrite (test_service.DeliveryTests) ... ok\ntest_packaged_service_runs_from_a_fresh_location (test_service.DeliveryTests) ... ok\ntest_real_http_release_selection_and_rollback (test_service.DeliveryTests) ... ok\ntest_unknown_release_rejected_without_state_change (test_service.DeliveryTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.087s\n\nOK\ntest_dependency_review_is_explicit_not_a_vulnerability_scan (test_check.SecurityFixtureTests) ... ok\ntest_owner_read_returns_only_needed_fields (test_check.SecurityFixtureTests) ... ok\ntest_redaction_removes_both_mock_values (test_check.SecurityFixtureTests) ... ok\ntest_restore_bytes_meaning_and_no_overwrite (test_check.SecurityFixtureTests) ... ok\ntest_tamper_fails_before_creating_restore_target (test_check.SecurityFixtureTests) ... ok\ntest_unknown_resource_is_not_an_existence_oracle (test_check.SecurityFixtureTests) ... ok\ntest_wrong_owner_role_and_export_are_denied (test_check.SecurityFixtureTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\ntest_empty_zero_and_oversized (test_optimize.SelectionTests) ... ok\ntest_independent_subset_oracle_on_small_instances (test_optimize.SelectionTests) ... ok\ntest_known_greedy_counterexample (test_optimize.SelectionTests) ... ok\ntest_one_item_cannot_be_reused (test_optimize.SelectionTests) ... ok\ntest_oracle_bound_and_input_not_mutated (test_optimize.SelectionTests) ... ok\ntest_rejects_ambiguous_input (test_optimize.SelectionTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.006s\n\nOK\ntest_amdahl_serial_and_parallel_extremes (test_metrics.MetricsTests) ... ok\ntest_different_bottlenecks (test_metrics.MetricsTests) ... ok\ntest_invalid_denominators_and_counts (test_metrics.MetricsTests) ... ok\ntest_invalid_latency_samples (test_metrics.MetricsTests) ... ok\ntest_percentile_is_defined_and_order_independent (test_metrics.MetricsTests) ... ok\ntest_slo_exact_fraction_and_no_traffic (test_metrics.MetricsTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\ntest_lost_ack_is_retried_without_duplicate_copy (test_message.MessageTests) ... ok\ntest_outbox_failure_rolls_back_message (test_message.MessageTests) ... ok\ntest_recipient_event_is_needed_for_read (test_message.MessageTests) ... ok\ntest_retry_after_restart_retains_one_message (test_message.MessageTests) ... ok\ntest_same_key_changed_payload_rejected (test_message.MessageTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nOK\ntest_bad_amount_rejected_before_reservation (test_shop.ShopTests) ... ok\ntest_confirmation_requires_boolean_true (test_shop.ShopTests) ... ok\ntest_last_stock_has_one_buyer_across_connections (test_shop.ShopTests) ... ok\ntest_order_insert_failure_rolls_back_reservation (test_shop.ShopTests) ... ok\ntest_payment_timeout_reconciled_after_restart (test_shop.ShopTests) ... ok\ntest_refund_needs_confirmation_budget_and_same_payload (test_shop.ShopTests) ... ok\ntest_simultaneous_buyers_cannot_oversell (test_shop.ShopTests) ... ok\ntest_synthetic_cost_includes_manual_work (test_shop.ShopTests) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.022s\n\nOK\ntest_access_deletion_and_restore (test_photo.PhotoTests) ... ok\ntest_all_byte_values_roundtrip_srgb (test_photo.PhotoTests) ... ok\ntest_crop_bounds (test_photo.PhotoTests) ... ok\ntest_light_average_differs_from_encoded_average (test_photo.PhotoTests) ... ok\ntest_orientation_then_crop_and_no_source_mutation (test_photo.PhotoTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_approved_write_replay_persists_and_stale_write_fails (test_assistant.AssistantTests) ... ok\ntest_confirmation_requires_boolean_true (test_assistant.AssistantTests) ... ok\ntest_delete_rechecked_before_return (test_assistant.AssistantTests) ... ok\ntest_permissions_before_scoring (test_assistant.AssistantTests) ... ok\ntest_quote_cache_reuse_never_skips_live_permission_check (test_assistant.AssistantTests) ... ok\ntest_revoked_audience_rechecked (test_assistant.AssistantTests) ... ok\ntest_unknown_and_unconfirmed_are_rejected (test_assistant.AssistantTests) ... ok\ntest_updated_version_changes_answer (test_assistant.AssistantTests) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.021s\n\nOK\ntest_decimal_input_and_binary_approximation (test_represent.RepresentationTests) ... ok\ntest_fixed_width_model_and_python_distinction (test_represent.RepresentationTests) ... ok\ntest_lower_bound_against_library_and_partition (test_represent.RepresentationTests) ... ok\ntest_protocol_against_independent_language_description (test_represent.RepresentationTests) ... ok\ntest_utf8_roundtrip_and_normalization (test_represent.RepresentationTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nOK\ntest_hash_collision_resize_and_missing_key (test_programs.ProgramTests) ... ok\ntest_hash_updates_are_not_insertions (test_programs.ProgramTests) ... ok\ntest_invalid_language_and_size_limit (test_programs.ProgramTests) ... ok\ntest_precedence_and_parentheses (test_programs.ProgramTests) ... ok\ntest_scope_recursion_and_mutable_alias (test_programs.ProgramTests) ... ok\ntest_semantics_beyond_the_surface_type (test_programs.ProgramTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\ntest_cache_locality_and_conflict (test_models.ModelsTests) ... ok\ntest_edit_against_independent_graph_oracle (test_models.ModelsTests) ... ok\ntest_lru_replacement_and_empty_frames (test_models.ModelsTests) ... ok\ntest_stability_and_permutation (test_models.ModelsTests) ... ok\ntest_translation_boundaries_and_permissions (test_models.ModelsTests) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\ntest_dns_ttl_and_record_key (test_systems.SystemsTests) ... ok\ntest_event_watermark_dedup_and_late_window_policy (test_systems.SystemsTests) ... ok\ntest_http_304_retains_body_and_expired_change_replaces_it (test_systems.SystemsTests) ... ok\ntest_index_preserves_results_and_deterministic_tie_order (test_systems.SystemsTests) ... ok\ntest_partial_write_counterexample_and_partition (test_systems.SystemsTests) ... ok\ntest_sql_join_cardinality_null_and_aggregation (test_systems.SystemsTests) ... ok\ntest_successful_quorum_intersections_under_stated_conditions (test_systems.SystemsTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\ntest_attention_mask_prefix_and_cached_last_query (test_numerics.NumericalTests) ... ok\ntest_cost_denominator_quality_and_review_sensitivity (test_numerics.NumericalTests) ... ok\ntest_gradient_against_finite_difference (test_numerics.NumericalTests) ... ok\ntest_kv_dimensions_and_legacy_weight_counts_are_distinct (test_numerics.NumericalTests) ... ok\ntest_quantization_clipping_and_exact_errors (test_numerics.NumericalTests) ... ok\ntest_weight_metadata_and_partial_packing (test_numerics.NumericalTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\ntest_alias_graph_scope (test_models.TeachingMechanisms) ... ok\ntest_csv_boundaries_and_quoted_ids (test_models.TeachingMechanisms) ... ok\ntest_greedy_count_objective_against_all_subsets (test_models.TeachingMechanisms) ... ok\ntest_heap_ties_do_not_compare_payloads (test_models.TeachingMechanisms) ... ok\ntest_real_file_failures_preserve_source_and_report (test_models.TeachingMechanisms) ... ok\ntest_search_agrees_with_independent_enumeration (test_models.TeachingMechanisms) ... ok\ntest_shipping_contract_boundary_not_monotonic (test_models.TeachingMechanisms) ... ok\ntest_shortest_path_against_exhaustive_simple_paths (test_models.TeachingMechanisms) ... ok\ntest_sort_properties_find_distinct_faults (test_models.TeachingMechanisms) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.002s\n\nOK\ntest_actual_merge_parents_and_semantic_resolution (test_delivery.DeliveryChecks) ... ok\ntest_gate_window_and_boundary (test_delivery.DeliveryChecks) ... ok\ntest_oracle_kills_boundary_mutation (test_delivery.DeliveryChecks) ... ok\ntest_rollback_requires_configuration_and_schema (test_delivery.DeliveryChecks) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.121s\n\nOK\ntest_cost_change_preserves_instruction_semantics (test_hardware.HardwareChecks) ... ok\ntest_full_adder_against_all_four_bit_integer_sums (test_hardware.HardwareChecks) ... ok\ntest_load_stall_and_arithmetic_forwarding (test_hardware.HardwareChecks) ... ok\ntest_roofline_bound_uses_units_and_both_constraints (test_hardware.HardwareChecks) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\ntest_backpressure_retains_exactly_one_pending_item (test_systems.CoordinationChecks) ... ok\ntest_blocked_producer_resumes_and_close_wakes_waiter (test_systems.CoordinationChecks) ... ok\ntest_directory_sync_cannot_substitute_for_data_sync_in_model (test_systems.CoordinationChecks) ... ok\ntest_duplicate_offset_survives_original_close (test_systems.CoordinationChecks) ... ok\ntest_interleaving_distinguishes_read_modify_write_from_lock (test_systems.CoordinationChecks) ... ok\ntest_sync_protocol_keeps_complete_content_for_both_namespace_outcomes (test_systems.CoordinationChecks) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\ntest_batch_admission_preserves_work_but_removes_idle_slot (test_transport.ServingChecks) ... ok\ntest_budget_and_deadline_are_independent (test_transport.ServingChecks) ... ok\ntest_full_buffer_signals_retry_without_dropping_existing_chunks (test_transport.ServingChecks) ... ok\ntest_generation_identity_sequence_and_terminal_state (test_transport.ServingChecks) ... ok\ntest_stream_independence_does_not_remove_within_stream_order (test_transport.ServingChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_base_rate_counts_and_separate_bin_oracles (test_database_models.DatabasePolicyChecks) ... ok\ntest_integrity_and_sql_null_rules_on_actual_engine (test_database_models.DatabasePolicyChecks) ... ok\ntest_permissions_apply_before_ranking_and_before_cache_reuse (test_database_models.DatabasePolicyChecks) ... ok\ntest_statement_abort_does_not_undo_prior_statement (test_database_models.DatabasePolicyChecks) ... ok\ntest_transaction_guard_prevents_third_order_after_two_units (test_database_models.DatabasePolicyChecks) ... ok\ntest_wal_snapshot_and_explicit_rollback_results (test_database_models.DatabasePolicyChecks) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.006s\n\nOK\ntest_denials_consume_shared_budget_when_cases_are_not_independent (test_ai_models.AIMechanismChecks) ... ok\ntest_retrieval_known_labels_and_macro_denominators (test_ai_models.AIMechanismChecks) ... ok\ntest_scalar_reconstruction_distinguishes_supplied_oracle_from_wrong_estimate (test_ai_models.AIMechanismChecks) ... ok\ntest_timeout_and_unauthorized_success_remain_in_denominator (test_ai_models.AIMechanismChecks) ... ok\ntest_tool_schema_scope_and_observation_authority (test_ai_models.AIMechanismChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_archive_gap_rolls_back_partial_sqlite_replay (test_evidence.EvidenceChecks) ... ok\ntest_document_text_cannot_grant_an_action_or_record (test_evidence.EvidenceChecks) ... ok\ntest_endpoint_identity_requires_all_declared_predicates (test_evidence.EvidenceChecks) ... ok\ntest_hashes_against_recorded_full_reference_values (test_evidence.EvidenceChecks) ... ok\ntest_loss_window_and_outage_are_distinct_from_objectives (test_evidence.EvidenceChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK\ntest_center_coverage_and_outside_counterexample (test_interaction.InteractionChecks) ... ok\ntest_cleanup_and_conflicts_prevent_blind_undo (test_interaction.InteractionChecks) ... ok\ntest_item_relative_truncation_and_late_response_rejection (test_interaction.InteractionChecks) ... ok\ntest_projection_matches_independent_exact_vertices (test_interaction.InteractionChecks) ... ok\ntest_stale_confirmation_changes_nothing_and_undo_is_once_only (test_interaction.InteractionChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_energy_units_and_same_period_ratio (test_decisions.DecisionChecks) ... ok\ntest_migration_keeps_scope_versions_permissions_and_tombstone (test_decisions.DecisionChecks) ... ok\ntest_paired_cells_and_denominators (test_decisions.DecisionChecks) ... ok\ntest_required_profile_never_falls_back (test_decisions.DecisionChecks) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\ntest_dfa_against_independent_suffix_property (test_specifications.SpecificationChecks) ... ok\ntest_division_invariant_decrease_and_independent_result (test_specifications.SpecificationChecks) ... ok\ntest_preconditions_reject_before_loop (test_specifications.SpecificationChecks) ... ok\ntest_representation_and_case_policy (test_specifications.SpecificationChecks) ... ok\ntest_symbolic_table_covers_both_assumed_answers (test_specifications.SpecificationChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nOK\ntest_fixed_source_is_parsed_compiled_and_executed (test_states_time.StatesTimeChecks) ... ok\ntest_interference_restores_basis_and_phase_changes_output (test_states_time.StatesTimeChecks) ... ok\ntest_intermediate_measurement_has_different_mixture (test_states_time.StatesTimeChecks) ... ok\ntest_short_circuit_and_threshold_boundaries (test_states_time.StatesTimeChecks) ... ok\ntest_time_zone_offsets_folds_and_utc_elapsed (test_states_time.StatesTimeChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_assigned_counts_and_distribution_denominators (test_dependencies_search.DependencySearchChecks) ... ok\ntest_bad_heuristic_can_stop_at_wrong_first_goal (test_dependencies_search.DependencySearchChecks) ... ok\ntest_dependency_conflict_and_complete_pinned_closure (test_dependencies_search.DependencySearchChecks) ... ok\ntest_distinct_metrics_and_zero_norm_convention (test_dependencies_search.DependencySearchChecks) ... ok\ntest_graph_optimum_independent_path_oracle_and_consistency (test_dependencies_search.DependencySearchChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_completion_clocks_and_finite_batch_denominators (test_hardware_resources.HardwareResourceChecks) ... ok\ntest_lru_updates_recency_before_eviction (test_hardware_resources.HardwareResourceChecks) ... ok\ntest_mux_exhaustive_truth_table_and_register_storage (test_hardware_resources.HardwareResourceChecks) ... ok\ntest_same_capacity_different_mapping_and_hits (test_hardware_resources.HardwareResourceChecks) ... ok\ntest_yield_and_cost_conservation_and_separate_bottleneck (test_hardware_resources.HardwareResourceChecks) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\ntest_child_environment_change_does_not_mutate_parent_configuration (test_process_boundaries.ProcessBoundaryChecks) ... ok\ntest_invalid_child_input_has_distinct_exit_and_no_success_output (test_process_boundaries.ProcessBoundaryChecks) ... ok\ntest_io_blocking_differs_from_ready_wait (test_process_boundaries.ProcessBoundaryChecks) ... ok\ntest_priority_inheritance_changes_inversion_not_total_cpu_work (test_process_boundaries.ProcessBoundaryChecks) ... ok\ntest_quota_units_and_memory_limit_boundaries (test_process_boundaries.ProcessBoundaryChecks) ... ok\ntest_real_child_reads_to_eof_and_reports_exact_result (test_process_boundaries.ProcessBoundaryChecks) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.155s\n\nOK\ntest_full_checkpoint_matches_uninterrupted_momentum_state (test_checkpoint_network.CheckpointNetworkChecks) ... ok\ntest_hop_budget_and_end_destination_are_separate (test_checkpoint_network.CheckpointNetworkChecks) ... ok\ntest_pruning_then_reaccepting_drops_original_guarantee (test_checkpoint_network.CheckpointNetworkChecks) ... ok\ntest_real_sql_actor_payload_expiration_and_retry_contract (test_checkpoint_network.CheckpointNetworkChecks) ... ok\ntest_region_scope_health_and_required_data_version (test_checkpoint_network.CheckpointNetworkChecks) ... ok\ntest_segment_lengths_and_byte_sequence_conservation (test_checkpoint_network.CheckpointNetworkChecks) ... ok\ntest_sql_failure_rolls_back_order_and_dedup_together (test_checkpoint_network.CheckpointNetworkChecks) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "command": [
+        "node",
+        "examples/pixel-viewer/test_model.mjs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.03,
+      "output": "Triangle translation, three inclusive center samples and bounded state changes passed.\n"
+    },
+    {
+      "command": [
+        "node",
+        "examples/accessible-workflow/test_model.mjs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.02,
+      "output": "PASS preview, explicit confirmation, commit5 and undo6\nPASS cancelled generation ignores late output\nPASS stale confirmed apply preserves concurrent edit\nPASS undo cannot overwrite a later edit\nPASS duplicate commit is not applied twice\nPASS old-job completion cannot replace the current job\nPASS cancelled later preview preserves earlier supported undo\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.49,
+      "output": "Built 360 poster-led lessons, season galleries and curriculum maps.\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/build.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.37,
+      "output": "Generated site matches all source files.\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.78,
+      "output": ""
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "id": "167",
+  "unit_id": "T03-L3",
+  "slug": "astar-heuristics-optimality",
+  "track": "T03",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T03-L3",
+    "T03-L2"
+  ],
+  "prerequisites": [
+    "39",
+    "40"
+  ],
+  "original_title_zh": "做一个可测量的路线规划器",
+  "original_title_en": "A measurable route planner",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-167"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "A* search, heuristics and optimality",
+    "dek": "Trace a correct four-node search and a concrete heuristic that returns the wrong route.",
+    "scenario": "A robot chooses between two modeled routes to one destination.",
+    "sections": [
+      {
+        "heading": "A route is optimal only for a stated model",
+        "paragraphs": [
+          "A delivery robot must choose a route, but shortest has meaning only after we define states, allowed moves and edge costs. Our directed graph has four states: S, A, B and goal G. The only edges are S→A with cost 2, S→B with cost 1, A→G with cost 2 and B→G with cost 5. These synthetic costs are nonnegative and are not measured travel times.",
+          "There are two complete routes: S→A→G costs 4 and S→B→G costs 6. Searching means discovering a route using the graph's rules. A frontier, also called the open set, holds discovered candidates that have not yet been expanded. Expanding a state examines its outgoing edges. We count popping the goal as a selected expansion for the displayed traces and stop when that goal is selected, not merely discovered."
+        ]
+      },
+      {
+        "heading": "Combine cost paid with a defensible estimate",
+        "paragraphs": [
+          "For a discovered state n, g(n) is the best known cost paid from S to reach it. A heuristic h(n) estimates the remaining cost to G. A* ranks candidates by f(n)=g(n)+h(n). It therefore considers both the work already paid and the work still expected. Greedy search based only on h can ignore an expensive prefix; Dijkstra's algorithm is the special case h=0.",
+          "Choose h(S)=3, h(A)=2, h(B)=4 and h(G)=0. Admissible means never overestimating the true cheapest remaining cost. Consistent means h(u)≤cost(u,v)+h(v) on every edge. Here 3≤2+2, 3≤1+4, 2≤2+0 and 4≤5+0. These checks make consistency visible. A stronger estimate can reduce unnecessary exploration, but computing it also costs work."
+        ]
+      },
+      {
+        "heading": "Follow the open set instead of guessing the path",
+        "paragraphs": [
+          "Start with S at g=0 and f=3. After S is selected, A enters with g=2,f=4, and B with g=1,f=5. A is selected next because 4 is smaller than 5. Its outgoing edge discovers G with g=4,f=4. G now outranks B, so selecting G returns S→A→G with total cost 4. The displayed selection sequence is S,A,G.",
+          "In a fresh Dijkstra run on the same graph, S is followed by B because its paid cost is 1. G is first discovered at cost 6. A at cost 2 is then selected and improves G to cost 4. Finally G is selected, giving sequence S,B,A,G and the same optimum. Updating best costs and ignoring stale frontier entries are part of the algorithm, not optional bookkeeping."
+        ]
+      },
+      {
+        "heading": "An optimistic-looking label can lose the guarantee",
+        "paragraphs": [
+          "Now start over with h(S)=0, h(A)=100, h(B)=0 and h(G)=0. After selecting S, B has f=1 while A has f=102. B discovers G with f=6, which is selected before A. A first-goal stopping rule returns S→B→G at cost 6 even though cost 4 exists. The estimate at A is inadmissible because the real remaining cost is only 2.",
+          "This counterexample does not say all inadmissible heuristics fail on every input. It shows why the earlier guarantee needs conditions. In general graph search, admissibility alone may require reopening states when a better path appears; consistency supports the usual closed-set implementation without reopening. Negative edges, changing costs or an unsafe stopping condition require additional reasoning. Heuristic quality cannot be assessed just by how confident its number looks."
+        ]
+      },
+      {
+        "heading": "Robot planning connects classical AI to current systems",
+        "paragraphs": [
+          "Nav2's current Smac planner documentation describes A*-based planning for different robot shapes and motion models. That is a concrete contemporary use of classical AI search. It also illustrates why a point graph is only a foundation: real planners account for footprint, feasible motion, obstacles, cost maps and stopping budgets. We cite the maintained project documentation as implementation evidence, not as an independent safety certificate or a universal latency result.",
+          "A learned model could propose a remaining-cost estimate, but learned does not itself mean admissible or consistent. To preserve an optimality claim, establish a valid bound for the actual state space and cost definition, or state clearly that the method is heuristic without that guarantee. Our offline graph demonstrates arithmetic and failure conditions only. It neither navigates a robot nor evaluates any learned model, real map or production routing service."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "A* search, heuristics and optimality",
+      "nodes": [
+        {
+          "label": "1 · Define graph and h",
+          "detail": "S→A:2; S→B:1; A→G:2; B→G:5. h(S,A,B,G)=(3,2,4,0)."
+        },
+        {
+          "label": "2 · Expand S",
+          "detail": "A: g2+h2=f4; B: g1+h4=f5. Select A."
+        },
+        {
+          "label": "3 · Select the goal",
+          "detail": "A discovers G: g4+h0=f4. Select G before B; path S→A→G costs 4."
+        },
+        {
+          "label": "4 · Run the bad-h counterexample",
+          "detail": "Fresh h(A)=100, other h=0: S,B,G selected; first-goal stop returns cost 6, losing optimality."
+        }
+      ],
+      "caption": "Synthetic offline teaching model; see assumptions.",
+      "alt": "A directed diamond graph marks edge costs 2,1,2,5; the good heuristic selects S,A,G at cost four, while a fresh run with h(A)=100 selects S,B,G at cost six."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Define graph and h",
+        "text": "S→A:2; S→B:1; A→G:2; B→G:5. h(S,A,B,G)=(3,2,4,0)."
+      },
+      {
+        "title": "2 · Expand S",
+        "text": "A: g2+h2=f4; B: g1+h4=f5. Select A."
+      },
+      {
+        "title": "3 · Select the goal",
+        "text": "A discovers G: g4+h0=f4. Select G before B; path S→A→G costs 4."
+      },
+      {
+        "title": "4 · Run the bad-h counterexample",
+        "text": "Fresh h(A)=100, other h=0: S,B,G selected; first-goal stop returns cost 6, losing optimality."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A* is optimal with any confident estimate.",
+        "correction": "Its guarantee needs the stated heuristic and graph-search conditions."
+      },
+      {
+        "claim": "Stop as soon as G is discovered.",
+        "correction": "The displayed rule stops when the best frontier candidate G is selected."
+      },
+      {
+        "claim": "A learned heuristic automatically preserves optimality.",
+        "correction": "Admissibility and consistency require evidence for the actual cost model."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Robot planners add collision and motion constraints around search."
+    },
+    "ai": {
+      "title": "AI in practice",
+      "body": "Classical AI planning remains relevant; learning an estimate does not prove its lower-bound property."
+    },
+    "takeaways": [
+      "Keep g, h and f distinct.",
+      "Check the heuristic conditions.",
+      "State stopping and reopening rules."
+    ],
+    "glossary": [
+      {
+        "term": "Frontier",
+        "definition": "Discovered candidates awaiting selection."
+      },
+      {
+        "term": "Admissible heuristic",
+        "definition": "Never overestimates cheapest remaining cost."
+      },
+      {
+        "term": "Consistent heuristic",
+        "definition": "h(u)≤cost(u,v)+h(v) for every edge."
+      },
+      {
+        "term": "Expansion",
+        "definition": "Inspecting a selected state’s outgoing edges."
+      }
+    ]
+  },
+  "zh": {
+    "title": "A*路径搜索、启发函数与最优性",
+    "dek": "跟随四节点搜索，再看一个确实返回较差路线的估计。",
+    "scenario": "机器人在同一目的地的两条模型路线之间选择。",
+    "sections": [
+      {
+        "heading": "最优路线要先有明确模型",
+        "paragraphs": [
+          "送货机器人要选路，但“最短”只有在状态、允许动作和边的成本确定之后才有意义。本课有向图只有四个状态：起点S、A、B和终点G。边只有S→A成本2、S→B成本1、A→G成本2、B→G成本5。这些数值非负，都是教学设定，不是实测路程或行驶时间。箭头表示允许的方向，不能沿着箭头反向走。",
+          "完整路线只有两条：S→A→G成本4，S→B→G成本6。搜索是在图的规则内逐步发现路线。已经发现、尚未展开的候选状态放在前沿，也叫开放集合；展开一个状态，就是检查它的出边。本图的轨迹把终点被取出也算一次选择，并在终点被选中时停止，而不是一看到终点就立刻停止。这个时机直接影响正确性。"
+        ]
+      },
+      {
+        "heading": "把已付成本与可靠估计相加",
+        "paragraphs": [
+          "对已发现的状态n，g(n)表示目前知道的、从S到达它的最好成本；启发函数h(n)估计从它到G还要多少成本。A*用f(n)=g(n)+h(n)排序候选，所以既考虑已经付出的代价，也考虑剩余代价。只看h的贪心搜索会忽略昂贵前缀；把所有h设为0，则退化为按已付成本排序的Dijkstra算法。",
+          "本例取h(S)=3、h(A)=2、h(B)=4、h(G)=0。“可采纳”指从不高估真正最小剩余成本；“一致”指每条边都满足h(u)≤边成本+h(v)。逐条检查为3≤2+2、3≤1+4、2≤2+0、4≤5+0。这样读者能看到条件确实成立，而不只是相信一个标签。较强估计可能减少探索，但计算估计本身也需要成本。"
+        ]
+      },
+      {
+        "heading": "顺着开放集合看完整过程",
+        "paragraphs": [
+          "起点S的g=0、f=3。选中S后，A进入开放集合，g=2、f=4；B进入，g=1、f=5。因为4小于5，下一步选A。展开A发现G，g=4、f=4。此时G排在B前面，取出G后返回S→A→G，总成本4，显示的选择顺序为S、A、G。路径记录还应保留前驱，才能从终点还原实际路线。",
+          "另起一次Dijkstra运行，同一张图先选S，再因已付成本1较小而选B，首次发现G的成本是6。接着选成本2的A，把G改进为成本4，最后选G。顺序是S、B、A、G，最优结果相同。更新已知最好成本、丢弃优先队列中失效的旧条目，是算法的一部分，不能为了画面简单而把这些必要步骤省去。"
+        ]
+      },
+      {
+        "heading": "不可靠估计会失去保证",
+        "paragraphs": [
+          "重新开始，把h(S)设为0、h(A)设为100、h(B)和h(G)都设为0。展开S后，B的f=1，A的f=102；选B后得到f=6的G，它会在A之前被取出。按首次取出终点即停止的规则，就返回成本6的S→B→G，尽管成本4的路线仍存在。A的真实剩余成本只有2，所以100是高估，违反可采纳条件。",
+          "这个反例不表示所有不满足条件的估计都会在每个输入上失败，而是说明保证为什么需要前提。一般图搜索中，只有可采纳性时，发现更好路径可能还需要重新打开状态；一致性支持通常的不重开关闭集合实现。负边、变化中的成本和不合适的停止规则，也都需要额外推理。估计看起来有多自信，不能代替边界检查。"
+        ]
+      },
+      {
+        "heading": "当前机器人系统仍在使用经典AI搜索",
+        "paragraphs": [
+          "本次核对的Nav2 Smac官方文档介绍了用于不同机器人外形和运动模型的A*系列规划器。这是经典AI搜索的具体当代应用，也提醒我们：点状图只是基础，真实规划还要考虑占地轮廓、可行动作、障碍、成本地图和搜索预算。这里引用维护中的项目文档作为实现证据，不把它当成独立安全认证，也不把示例计时扩大为通用延迟结论。",
+          "学习模型可以提出剩余成本估计，但“学出来的”不等于可采纳或一致。若要保留最优性结论，就应针对实际状态空间和成本定义建立有效下界；否则必须说明方法只是没有相同保证的启发式。本课离线图只演示算术和失败条件，不会驾驶机器人，也不评价任何学习模型、真实地图或生产路由服务的性能。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "A*路径搜索、启发函数与最优性",
+      "nodes": [
+        {
+          "label": "1 · 定义图与h",
+          "detail": "S→A:2，S→B:1，A→G:2，B→G:5；h(S,A,B,G)=(3,2,4,0)。"
+        },
+        {
+          "label": "2 · 展开S",
+          "detail": "A为g2+h2=f4，B为g1+h4=f5，选择A。"
+        },
+        {
+          "label": "3 · 选择终点",
+          "detail": "A发现G：g4+h0=f4；先于B取出G，S→A→G成本4。"
+        },
+        {
+          "label": "4 · 重新运行错误估计反例",
+          "detail": "h(A)=100，其余h=0；选S、B、G，首次取出终点就停得到成本6，失去最优性。"
+        }
+      ],
+      "caption": "离线教学模型；请结合假设阅读。",
+      "alt": "有向菱形图标注2、1、2、5的边成本，正确估计选择S、A、G得成本4；另一次h(A)=100的运行选择S、B、G得成本6。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 定义图与h",
+        "text": "S→A:2，S→B:1，A→G:2，B→G:5；h(S,A,B,G)=(3,2,4,0)。"
+      },
+      {
+        "title": "2 · 展开S",
+        "text": "A为g2+h2=f4，B为g1+h4=f5，选择A。"
+      },
+      {
+        "title": "3 · 选择终点",
+        "text": "A发现G：g4+h0=f4；先于B取出G，S→A→G成本4。"
+      },
+      {
+        "title": "4 · 重新运行错误估计反例",
+        "text": "h(A)=100，其余h=0；选S、B、G，首次取出终点就停得到成本6，失去最优性。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "估计足够自信，A*就一定最优。",
+        "correction": "保证依赖明确的启发函数与图搜索条件。"
+      },
+      {
+        "claim": "一发现G就可以停。",
+        "correction": "本例是在G作为最佳前沿候选被取出时停止。"
+      },
+      {
+        "claim": "学习得到的启发函数自动保持最优性。",
+        "correction": "实际成本模型上的可采纳与一致条件仍需证据。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "机器人规划在搜索之外还要加入碰撞与运动约束。"
+    },
+    "ai": {
+      "title": "AI应用",
+      "body": "经典AI规划仍然重要；学出估计不等于证明它是下界。"
+    },
+    "takeaways": [
+      "分清g、h与f。",
+      "逐条检查启发函数条件。",
+      "说明停止与重开规则。"
+    ],
+    "glossary": [
+      {
+        "term": "前沿",
+        "definition": "已发现、等待选择的候选状态。"
+      },
+      {
+        "term": "可采纳启发函数",
+        "definition": "不高估最小剩余成本。"
+      },
+      {
+        "term": "一致启发函数",
+        "definition": "每条边都满足h(u)≤边成本+h(v)。"
+      },
+      {
+        "term": "展开",
+        "definition": "检查选中状态的出边。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "berkeley-astar",
+      "title": "UC Berkeley CS188: Informed Search",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html",
+      "supports": "A* scoring, admissibility and consistency conditions.",
+      "supports_zh": "A*排序、可采纳性与一致性条件。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "nav2-smac",
+      "title": "Nav2: Smac Planner",
+      "url": "https://api.nav2.org/nav2-jazzy/html/md_nav2_smac_planner_README.html",
+      "supports": "Maintainer documentation of A*-based robot planners; no performance figures adopted.",
+      "supports_zh": "维护者介绍机器人A*规划器；不采用性能数字。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "nav2-tuning",
+      "title": "Nav2 rolling: Tuning Guide",
+      "url": "https://docs.nav2.org/rolling/configuration_and_development/tuning_guide/",
+      "supports": "Planner selection depends on robot shape, movement model and environment.",
+      "supports_zh": "规划器选择依赖机器人外形、运动模型与环境。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

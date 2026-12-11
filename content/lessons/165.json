@@ -1,0 +1,317 @@
+{
+  "id": "165",
+  "unit_id": "T02-L5",
+  "slug": "dependencies-lockfiles-reproducible-builds",
+  "track": "T02",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T02-L5",
+    "T08-L2"
+  ],
+  "prerequisites": [
+    "44",
+    "51"
+  ],
+  "original_title_zh": "AI 写代码后，人还负责什么",
+  "original_title_en": "Human responsibilities when AI writes code",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-165"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Code dependencies, lockfiles and reproducible builds",
+    "dek": "Follow a fictional dependency conflict, then separate locked inputs from identical outputs.",
+    "scenario": "An AI-assisted shopping app builds on one machine but fails on another.",
+    "sections": [
+      {
+        "heading": "A program includes the code it brings along",
+        "paragraphs": [
+          "A shopping assistant may contain only a few files of its own, yet call libraries that call other libraries. A dependency is code or another input needed by a component. A direct dependency is named by the application; a transitive dependency is reached through another component. The useful object to inspect is therefore a graph, not simply the application's visible source files.",
+          "Our fictional application app1 requires teaching_A1 and teaching_B1. A1 requires teaching_C1, while B1 requires teaching_C2. In this deliberately restricted environment, exactly one version of C may be installed. Following every requirement exposes a contradiction: no single C satisfies both branches. Real package managers differ in whether they permit multiple versions, so this example is a constraint model, not a description of every ecosystem."
+        ]
+      },
+      {
+        "heading": "Resolve the whole graph before recording it",
+        "paragraphs": [
+          "Change the application to use teaching_B2, whose requirement is teaching_C1. The selected set is now app1, A1, B2 and C1. This complete reachable set is called the dependency closure. Every outgoing requirement from a selected component must lead to an allowed selected component. Choosing a plausible version at the first level is insufficient if its children contradict another branch.",
+          "A manifest usually expresses desired dependencies and acceptable versions. A lockfile records a concrete resolution, often including the selected versions, locations and integrity values. These are different jobs: a range allows future choices, whereas a lock preserves a particular choice. If an unlocked future B3 requires C2, resolving again can recreate our conflict even though the application's own source has not changed."
+        ]
+      },
+      {
+        "heading": "Names identify packages; digests identify bytes",
+        "paragraphs": [
+          "The lesson's offline example uses small, local fictional artifacts rather than downloading or installing packages. A cryptographic digest is a fixed-size fingerprint computed from all the artifact bytes. Store the full digest alongside each selected artifact and compare it before use. A changed byte should fail this integrity check. A shortened label in a diagram is only a label, not a sufficient verification value.",
+          "An integrity match answers whether the bytes match the recorded bytes under the hash's assumptions. It does not establish who created them, whether they are harmless, whether their behavior matches a specification, or whether a vulnerability exists. Provenance, review, testing and updates answer different questions. A perfectly locked malicious package remains malicious, and a deliberately reviewed update may appropriately change both the lockfile and recorded digest."
+        ]
+      },
+      {
+        "heading": "Repeat an environment, then compare the build output",
+        "paragraphs": [
+          "A reproducible build has a stricter target: given the specified source, build environment and instructions, another party can recreate identical specified artifacts, bit for bit. Pinning dependencies removes one source of variation. Compiler version, operating system, build flags, locale, file order, paths and timestamps may still alter output. Record the relevant inputs and compare the resulting artifact digests rather than assuming the lockfile proves the final result.",
+          "Reproducibility also has a scope. An application can install the same dependency tree without producing identical executables; a deterministic teaching computation can repeat without reproducing a production release. Keeping a known environment supports investigation and rollback, while routinely freezing everything forever can preserve vulnerabilities. The engineering task is to make intentional changes reviewable and their effects attributable, not to prevent all changes."
+        ]
+      },
+      {
+        "heading": "AI-written code still needs an accountable build",
+        "paragraphs": [
+          "GitHub's current Copilot application card describes agentic code changes and warns that generated code can be inaccurate or insecure. That makes dependency changes part of reviewing an AI-assisted contribution: inspect new packages, their transitive requirements and the lockfile diff, then run appropriate checks. The observed documentation is vendor guidance about its own tools, not independent evidence that any generated change is safe.",
+          "For a knowledge assistant, a successful local demonstration does not prove that another machine will install the same libraries or build the same artifact. Preserve source revision, resolution, artifact identities and relevant environment settings together. Our graph calculation proves only that the fictional selected requirements are consistent and that local bytes match recorded digests; it makes no claim about real package security, licensing, network registries or production reproducibility."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Code dependencies, lockfiles and reproducible builds",
+      "nodes": [
+        {
+          "label": "1 · Find the conflict",
+          "detail": "app1 → A1 → C1; app1 → B1 → C2. One C version is allowed, so this selection fails."
+        },
+        {
+          "label": "2 · Select a consistent closure",
+          "detail": "Replace B1 with B2 → C1. Select app1 / A1 / B2 / C1 and check every requirement."
+        },
+        {
+          "label": "3 · Record the exact inputs",
+          "detail": "Keep the resolution and full artifact digests. Compare the local fictional bytes before use."
+        },
+        {
+          "label": "4 · Check the actual claim",
+          "detail": "An unlocked B3 → C2 breaks this closure. A lock does not fix compiler, OS, settings or time."
+        }
+      ],
+      "caption": "Synthetic offline teaching model; see assumptions.",
+      "alt": "A dependency graph exposes C1 versus C2, then converges on C1 after B2 is selected; a lock and fingerprint lead to a separate output comparison."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Find the conflict",
+        "text": "app1 → A1 → C1; app1 → B1 → C2. One C version is allowed, so this selection fails."
+      },
+      {
+        "title": "2 · Select a consistent closure",
+        "text": "Replace B1 with B2 → C1. Select app1 / A1 / B2 / C1 and check every requirement."
+      },
+      {
+        "title": "3 · Record the exact inputs",
+        "text": "Keep the resolution and full artifact digests. Compare the local fictional bytes before use."
+      },
+      {
+        "title": "4 · Check the actual claim",
+        "text": "An unlocked B3 → C2 breaks this closure. A lock does not fix compiler, OS, settings or time."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A lockfile proves the package is safe.",
+        "correction": "It records selected inputs; safety and correctness require other evidence."
+      },
+      {
+        "claim": "Same source and lock guarantee an identical binary.",
+        "correction": "Relevant toolchain, environment and instructions must also be controlled and outputs compared."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Build teams use dependency records to explain release changes and rollbacks."
+    },
+    "ai": {
+      "title": "AI in practice",
+      "body": "AI-generated dependency additions need the same graph, artifact and behavior review as other code."
+    },
+    "takeaways": [
+      "Resolve transitive requirements.",
+      "Verify full artifact identities.",
+      "Measure the reproducibility claim at its stated scope."
+    ],
+    "glossary": [
+      {
+        "term": "Dependency closure",
+        "definition": "All components reachable through requirements."
+      },
+      {
+        "term": "Lockfile",
+        "definition": "A record of a concrete dependency resolution."
+      },
+      {
+        "term": "Digest",
+        "definition": "A fingerprint calculated from exact bytes."
+      },
+      {
+        "term": "Reproducible build",
+        "definition": "Specified inputs recreate bitwise identical specified artifacts."
+      }
+    ]
+  },
+  "zh": {
+    "title": "代码依赖、锁文件与可重复构建",
+    "dek": "跟随一次虚构依赖冲突，分清固定输入与得到相同输出。",
+    "scenario": "AI辅助购物应用在一台机器能构建，换一台却失败。",
+    "sections": [
+      {
+        "heading": "程序也包含它带进来的代码",
+        "paragraphs": [
+          "购物助手自身也许只有几个源文件，却会调用库，而库还会调用别的库。依赖，就是某个组件运行或构建时需要的代码或其他输入。应用直接列出的库叫直接依赖；沿着库继续找到的库叫间接依赖。因此，审查程序不能只盯着自己写的文件，还要顺着依赖关系检查整张图。图中的箭头表示“需要”，不是数据传输方向，也不是谁先执行。",
+          "教学应用app1需要teaching_A1和teaching_B1，图上简写为A1和B1。A1需要teaching_C1，B1却需要teaching_C2。本例明确规定同一个环境只能放一个C版本，于是两条分支无法同时满足。真实包管理器有不同的安装布局，有些允许多个版本共存；这里讲的是一个有边界的约束模型，不能把它说成所有生态都会发生的冲突。"
+        ]
+      },
+      {
+        "heading": "先解决整张图，再把选择记下来",
+        "paragraphs": [
+          "把B1换成teaching_B2，因为B2也要求C1。此时选定的集合是app1、A1、B2、C1：每个被选组件提出的要求，都能在集合中找到满足条件的对象。顺着所有依赖箭头可以到达的完整集合，叫依赖闭包。第一层看起来合适还不够，下一级依赖的要求也必须与其他分支兼容，否则只是把问题藏到了下一层。",
+          "依赖清单通常描述想要什么、允许哪些版本；锁文件记录这次实际解析出的选择，常包含版本、下载位置和完整性信息。前者允许以后再选，后者保存一次具体选择。假如没有固定B版本，将来出现的B3改为需要C2，再次解析就可能重新产生冲突，即使应用自己的源代码一个字也没改。变更审查因此需要同时看清单、锁文件和间接依赖。"
+        ]
+      },
+      {
+        "heading": "包名说明对象，摘要核对字节",
+        "paragraphs": [
+          "配套离线例子只使用本地虚构的小文件，不会下载或安装任何软件包。密码学摘要是根据文件全部字节算出的固定长度指纹。为每个选定制品保存完整摘要，使用前重新计算并比较，可以发现字节与记录是否一致。图中的版本简称只是阅读标签，不能拿一个缩写冒充足够的完整性校验值。",
+          "摘要一致，只能在所用散列算法的假设下说明字节与记录相符。它不证明作者身份，不证明没有恶意行为，也不证明程序符合需求或不存在漏洞。来源证明、代码审查、行为测试和漏洞更新分别回答其他问题。把恶意包锁得再准确，它仍可能有害；经过审查的必要升级，则应该合理地同时改变锁文件和摘要。"
+        ]
+      },
+      {
+        "heading": "重复环境之后，还要比较构建结果",
+        "paragraphs": [
+          "可重复构建的目标更严格：使用明确规定的源代码、构建环境和指令，其他参与者能重新得到逐位相同的指定制品。锁住依赖只消除了一类变化。编译器版本、操作系统、构建选项、地区设置、文件顺序、路径和时间戳，都可能影响输出。应该记录相关输入，并真正比较输出摘要，不能把锁文件当成最终产物一致的证明。",
+          "可重复性也需要声明范围。装出相同依赖树，不等于生成相同可执行文件；一个确定性的教学计算能重跑，也不等于复现了生产发布。保存已知环境有利于排错和回退，但永远冻结所有版本也可能保留已知漏洞。工程上要做到的是，让有意更新可审查、结果变化可归因，而不是把任何更新都视为错误。"
+        ]
+      },
+      {
+        "heading": "AI写了代码，构建仍要有人负责",
+        "paragraphs": [
+          "本次核对的GitHub Copilot官方应用说明介绍了能修改代码的智能体，并明确提醒生成代码可能不准确或不安全。这使依赖变更成为AI辅助贡献审查的一部分：检查新增包、间接要求和锁文件差异，再执行适当检查。这是厂商对自身工具的使用说明，不是独立实验，也不能据此宣称某次AI修改已经安全。",
+          "对知识助手而言，一台机器上的演示成功，并不说明另一台机器会装出相同的库或构建出相同制品。源代码修订、依赖解析结果、制品身份和相关环境设置应一起保存。本课实际能证明的，只是虚构选择的依赖要求一致、本地字节与所记摘要相符；它不评价真实包的安全、许可、网络仓库，也不声称完成了生产系统的可重复构建认证。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "代码依赖、锁文件与可重复构建",
+      "nodes": [
+        {
+          "label": "1 · 找到冲突",
+          "detail": "app1→A1→C1，app1→B1→C2；只允许一个C版本，因此选择失败。"
+        },
+        {
+          "label": "2 · 得到一致闭包",
+          "detail": "改用B2→C1，选定app1、A1、B2、C1，再检查所有要求。"
+        },
+        {
+          "label": "3 · 记录精确输入",
+          "detail": "保存解析结果和制品完整摘要，使用前核对本地虚构文件字节。"
+        },
+        {
+          "label": "4 · 检查结论范围",
+          "detail": "未固定的未来B3→C2会破坏闭包；锁文件也不会固定编译器、系统、选项和时间。"
+        }
+      ],
+      "caption": "离线教学模型；请结合假设阅读。",
+      "alt": "依赖图显示C1与C2的冲突，改用B2后汇合到C1；锁文件与字节指纹之后，另有构建输出比较。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 找到冲突",
+        "text": "app1→A1→C1，app1→B1→C2；只允许一个C版本，因此选择失败。"
+      },
+      {
+        "title": "2 · 得到一致闭包",
+        "text": "改用B2→C1，选定app1、A1、B2、C1，再检查所有要求。"
+      },
+      {
+        "title": "3 · 记录精确输入",
+        "text": "保存解析结果和制品完整摘要，使用前核对本地虚构文件字节。"
+      },
+      {
+        "title": "4 · 检查结论范围",
+        "text": "未固定的未来B3→C2会破坏闭包；锁文件也不会固定编译器、系统、选项和时间。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "有锁文件就证明软件安全。",
+        "correction": "锁文件记录输入选择；安全与正确性需要其他证据。"
+      },
+      {
+        "claim": "同样源代码和锁文件必然生成相同二进制。",
+        "correction": "还要控制相关工具链、环境与指令，并比较输出。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "构建团队利用依赖记录解释发布变化与回退。"
+    },
+    "ai": {
+      "title": "AI应用",
+      "body": "AI新增依赖也需要检查依赖图、制品字节和实际行为。"
+    },
+    "takeaways": [
+      "检查完整间接依赖。",
+      "核对完整制品摘要。",
+      "按声明范围验证可重复性。"
+    ],
+    "glossary": [
+      {
+        "term": "依赖闭包",
+        "definition": "顺着要求可以到达的全部组件。"
+      },
+      {
+        "term": "锁文件",
+        "definition": "一次具体依赖解析结果的记录。"
+      },
+      {
+        "term": "摘要",
+        "definition": "由精确字节计算的指纹。"
+      },
+      {
+        "term": "可重复构建",
+        "definition": "指定输入可再次生成逐位一致的指定制品。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "npm-lock",
+      "title": "npm package-lock.json",
+      "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "supports": "Concrete dependency trees and integrity fields.",
+      "supports_zh": "具体依赖树与完整性字段。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "repro-def",
+      "title": "Reproducible Builds: Definitions",
+      "url": "https://reproducible-builds.org/docs/definition/",
+      "supports": "Bitwise output reproducibility requires specified source, environment and instructions.",
+      "supports_zh": "逐位一致需要明确源代码、环境与指令。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "copilot-card",
+      "title": "GitHub Copilot Agents application card",
+      "url": "https://docs.github.com/en/copilot/responsible-use/agents",
+      "supports": "Vendor guidance: generated changes need review and testing; no independent safety evaluation is inferred.",
+      "supports_zh": "厂商说明：生成的修改需要审查和测试；不推导独立安全结论。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

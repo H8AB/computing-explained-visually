@@ -1,0 +1,11 @@
+Use case: scientific-educational.
+Create one original integrated Chinese teaching poster, exactly 1024×1536 portrait. Match the established course's cream paper, navy lettering, teal/orange highlights, friendly editorial illustrations and accurate computing diagrams. Readable Chinese type,48px safe margin,no watermark. All visible prose in Chinese except exact technical identifiers and units. The mechanism, numeric example and AI application must live in the graphic.
+Exact main title: "容器隔离、资源限制与共享内核"
+Subtitle: "分开运行视图与资源预算，看清共享边界。"
+顶部场景：工程师让AI编程工具工作进程运行在容器A，报表进程运行在容器B。两组进程各自分开，下方只有一个共同基础“宿主Linux内核”，再下方为硬件。明确标“容器共享宿主内核”，不要给每个容器画独立内核。
+第一部分“隔离看见的内容”：两组各有进程编号、文件系统挂载和网络视图。用明确图标展示“命名空间：隔离视图”。两组系统调用箭头必须连接同一个宿主内核。不要用绝对安全的围墙代替机制，不承诺一切都被隔离。
+第二部分“限制资源使用”：单独画cgroup资源计量与控制闸门，和命名空间区别开。精确输入“cpu.max = 200000 100000”，解释“配额／周期，单位为微秒”。精确公式“200000 ÷ 100000 = 2个CPU的时间预算”。四个线程图标标“4个可运行线程”，进入同一个预算闸门。字幕“限制CPU时间，不是独占2个核心；线程可能被节流。”不要画两颗分配给容器的专属核心。
+第三部分“检查一次内存请求”：输入“memory.max = 512 MiB”。既有内存块标“已计入480 MiB，本模型中不可回收”，请求块标“再申请64 MiB”。精确算式“480 + 64 = 544 MiB > 512 MiB”，箭头连到红色决定“教学策略：拒绝”。另设独立较小请求“再申请32 MiB → 512 MiB：可容纳”。明确标“教学假设：不回收已有内存”。补充“真实Linux的回收与内存不足处理取决于配置和工作负载”。不要宣称真实内核必然干净地拒绝这次申请。
+第四部分“AI工具需要组合不同边界”：AI工具进程请求文件和网络动作，经过明确标注的“身份凭据与权限”“seccomp：系统调用过滤”“资源控制”三项不同控制。工程师逐项核对；互相不能替代。字幕“有命名空间和配额，不等于已经证明沙箱安全。”图中仍然保持一个共享宿主内核。
+页脚“固定资源模型 · 不运行Docker或修改权限 · 内核文档观察日期2026-12-11”。
+必须保证所有数值、单位和箭头连接正确。不要练习、营销性能或安全承诺。每个流程放在独立部分，避免标签串接到错误控制上。

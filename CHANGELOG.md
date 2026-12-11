@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.0 — 2026-12-12
+
+- Publish only seasons 14–15: 24 bilingual topic articles (157–180) and 48 new built-in GPT teaching posters.
+- Expand program specifications, text matching, computability, quantum-state reasoning, programming, time zones, dependencies, complexity, search and embeddings; then hardware, process scheduling, containers, checkpoints and networks.
+- Retain the original 72-unit curriculum and its maximum of three primary articles per unit; preserve all 156 previous bilingual sources, 312 selected posters and existing URLs.
+- Add six complete offline examples with fixed inputs, recorded actual output and 33 meaningful maintainer checks. No reader exercises or AI account is needed.
+- Archive dated primary evidence, exact image prompts, drafts and corrections, selected-art inspections, text review and release validation.
+
+
 ## 0.13.0 — 2026-12-11
 
 - Publish seasons 10–13 together: 48 bilingual topic articles (109–156) and 96 new built-in GPT teaching posters.

@@ -1,0 +1,317 @@
+{
+  "id": "166",
+  "unit_id": "T03-L0",
+  "slug": "asymptotic-complexity-input-distributions",
+  "track": "T03",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T03-L0",
+    "T01-L4"
+  ],
+  "prerequisites": [
+    "13",
+    "49"
+  ],
+  "original_title_zh": "同一件事为什么有不同快慢",
+  "original_title_en": "Why can the same task take different amounts of time?",
+  "season": 14,
+  "poster_revision": "0.14.0",
+  "current_context_ids": [
+    "s14-topic-166"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Asymptotic complexity, constants and input distributions",
+    "dek": "Compare exact finite counts, long-run growth and an average that depends on its inputs.",
+    "scenario": "A knowledge assistant grows from a tiny document folder to a large collection.",
+    "sections": [
+      {
+        "heading": "Define what is being counted",
+        "paragraphs": [
+          "A search feature feels slow, but saying that one algorithm is linear does not tell us how many milliseconds a user waits. We must first define input size and a cost model. Here n is the number of items and the unit is one assigned elementary operation. We compare mathematical operation counts, not measured processor time, energy, network latency or a benchmark of a real search product.",
+          "Consider two assigned models: f(n)=2n+40 and g(n)=n log2(n). The forty operations in f represent a fixed setup cost; its remaining work grows by two operations per item. The logarithm in g is base two. Restricting our displayed inputs to powers of two keeps the arithmetic exact. These formulas describe the models as given, not every program that receives those complexity labels."
+        ]
+      },
+      {
+        "heading": "Finite inputs can reverse the ranking",
+        "paragraphs": [
+          "At n=8, f uses 2×8+40=56 operations, while g uses 8×3=24. At this size, g wins. At n=32, f uses 104 and g uses 32×5=160, so f wins. The output requirement is assumed identical. A comparison that uses different accuracy targets or omits one method's setup would answer a different question and could make a misleading winner.",
+          "As n increases without bound, n grows more slowly than n log2(n); eventually f remains smaller. Asymptotic analysis studies this large-input behavior. Big O expresses an upper growth bound beyond some threshold, up to a constant multiplier; it is not an exact running time or necessarily a tight description. Theta expresses a matching upper and lower growth order when that stronger claim is justified."
+        ]
+      },
+      {
+        "heading": "Average cost needs a probability model",
+        "paragraphs": [
+          "Now search an unsorted list of eight items from left to right, stopping at the first match. For a successful search, positions one through eight require one through eight comparisons. If all eight target positions are equally likely, the total is 36 and the mean is 36/8=4.5 comparisons. This is an expectation over the stated distribution, not a promise for an individual request.",
+          "The worst successful request requires eight comparisons, and an absent target also requires eight. A workload concentrated near the front can have a smaller average; a different distribution can make it larger. Saying average without specifying successful versus unsuccessful requests and their probabilities hides the mechanism behind the number. Worst-case bounds protect against difficult inputs but do not predict the whole observed latency distribution."
+        ]
+      },
+      {
+        "heading": "Measure the system around the algorithm",
+        "paragraphs": [
+          "Princeton's algorithm-analysis material separates models of growth from empirical measurements. On real machines, cache misses, vectorized instructions, memory allocation and scheduling change the time per operation. For a service, preprocessing, transfers and queues add further costs. A careful measurement states the implementation, hardware, input sizes, data distribution, warm-up and metric. A count model can explain a trend without predicting these external costs.",
+          "Google's production-machine-learning guidance likewise presents serving and monitoring as parts of a larger system. For an AI knowledge assistant, searching an index is only one stage before ranking, prompt assembly and model execution. Improving its asymptotic growth may matter at scale while having little visible effect on a small collection dominated by fixed setup or another stage. Identify the bottleneck before assigning credit."
+        ]
+      },
+      {
+        "heading": "Use theory and evidence for different decisions",
+        "paragraphs": [
+          "Growth analysis helps choose structures that remain feasible when a collection becomes much larger. Exact finite counts help compare the small inputs actually used today. Representative measurements test whether the chosen model explains the implementation. None replaces the others. If a vendor reports a faster AI retrieval system, ask about collection size, recall target and workload before treating the result as evidence about an entire complexity class.",
+          "Our offline calculation can reproduce 56 versus 24, 104 versus 160 and the 4.5-comparison mean exactly. It does not time any algorithm or run an AI model. The contemporary connection is an engineering inference from documented production-system responsibilities: size, constants and input distribution all affect which optimization is useful. It is not a new performance result, a universal crossover point or an industry speed ranking."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Asymptotic complexity, constants and input distributions",
+      "nodes": [
+        {
+          "label": "1 · Fix the cost unit",
+          "detail": "n counts items; the output task is held constant; each assigned operation has equal model cost."
+        },
+        {
+          "label": "2 · Evaluate n=8",
+          "detail": "f=2×8+40=56; g=8×log2(8)=24. g is smaller here."
+        },
+        {
+          "label": "3 · Evaluate n=32",
+          "detail": "f=104; g=32×5=160. f is smaller here and eventually grows more slowly."
+        },
+        {
+          "label": "4 · Specify the average",
+          "detail": "Successful uniform search in 8 slots: (1+…+8)/8=36/8=4.5 comparisons; worst or absent=8."
+        }
+      ],
+      "caption": "Synthetic offline teaching model; see assumptions.",
+      "alt": "Two exact count comparisons reverse the winner between sizes eight and thirty-two, beside eight search positions whose comparison counts sum to thirty-six."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Fix the cost unit",
+        "text": "n counts items; the output task is held constant; each assigned operation has equal model cost."
+      },
+      {
+        "title": "2 · Evaluate n=8",
+        "text": "f=2×8+40=56; g=8×log2(8)=24. g is smaller here."
+      },
+      {
+        "title": "3 · Evaluate n=32",
+        "text": "f=104; g=32×5=160. f is smaller here and eventually grows more slowly."
+      },
+      {
+        "title": "4 · Specify the average",
+        "text": "Successful uniform search in 8 slots: (1+…+8)/8=36/8=4.5 comparisons; worst or absent=8."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "O(n) always beats O(n log n).",
+        "correction": "Big O gives only an upper bound and may be loose; the labels alone do not identify tight growth orders. Compare concrete costs or sufficiently tight bounds, and account for constants at finite sizes."
+      },
+      {
+        "claim": "Average search costs 4.5 comparisons everywhere.",
+        "correction": "That number requires eight equally likely successful positions; absent targets cost eight here."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Capacity planning needs stated scales, output requirements and measured workloads."
+    },
+    "ai": {
+      "title": "AI in practice",
+      "body": "AI retrieval pipelines contain queues, search, ranking and inference; a growth label describes only the modeled stage."
+    },
+    "takeaways": [
+      "Define n and the cost unit.",
+      "Keep finite counts and growth bounds distinct.",
+      "State the distribution behind an average."
+    ],
+    "glossary": [
+      {
+        "term": "Asymptotic analysis",
+        "definition": "Growth behavior as input size becomes large."
+      },
+      {
+        "term": "Big O",
+        "definition": "An eventual upper bound up to a constant factor."
+      },
+      {
+        "term": "Expected cost",
+        "definition": "A probability-weighted average under a stated distribution."
+      },
+      {
+        "term": "Constant cost",
+        "definition": "Work independent of n in the chosen model."
+      }
+    ]
+  },
+  "zh": {
+    "title": "渐近复杂度、常数与输入分布",
+    "dek": "比较有限规模次数、长期增长，以及取决于输入的平均值。",
+    "scenario": "知识助手从小资料夹成长为大型文档集合。",
+    "sections": [
+      {
+        "heading": "先说清楚数的是什么",
+        "paragraphs": [
+          "搜索功能让人觉得慢，但说某个算法是线性的，并不能直接算出用户要等多少毫秒。首先要定义输入规模和成本模型。本例把n定义为项目个数，把一次指定的基本操作作为计数单位。我们比较的是数学上的操作次数，不是处理器实测时间、耗电、网络延迟，也不是某款真实搜索产品的性能基准。没有这层约定，两个“更快”可能说的根本不是同一个指标。",
+          "两种指定模型分别是f(n)=2n+40和g(n)=n log2(n)。f里的40表示固定准备开销，剩下的部分每增加一个项目就多两次操作；g里的对数以2为底。图中只展示2的幂次规模，让算术保持精确。这些公式只描述给定模型，不代表所有标着同类复杂度的程序都具有相同常数、相同步骤或相同实际速度。"
+        ]
+      },
+      {
+        "heading": "有限规模下，排名会翻转",
+        "paragraphs": [
+          "n=8时，f需要2×8+40=56次操作，g需要8×3=24次，g在这个规模占优。n=32时，f需要104次，g需要32×5=160次，变成f占优。比较假定两者完成相同任务、满足相同输出要求。如果一种方法漏算准备成本，或者允许更低准确率，那么它回答的是另一个问题，不能把结果直接当作公平排名。",
+          "当n无限增大时，n比n log2(n)增长慢，f最终会持续小于g。渐近分析研究的就是这种大规模行为。大O表示：超过某个规模后，可以用一个常数倍的函数作为上界；它不是精确耗时，也不一定是紧确描述。若同时有匹配的上下界，才可以使用更强的Theta增长阶表述。省去常数有助于看趋势，但常数不会因此从现实消失。"
+        ]
+      },
+      {
+        "heading": "平均值必须说明概率分布",
+        "paragraphs": [
+          "现在考虑从左到右搜索一个未排序的八项列表，首次匹配就停止。成功目标在第1至第8个位置时，分别需要1至8次比较。如果八个位置等可能，总次数为36，平均次数就是36/8=4.5。这是针对指定概率分布的期望值，不表示每次请求都恰好进行四次半比较，也不表示真实用户一定按这个分布搜索。",
+          "最坏的成功请求需要八次比较，目标不存在时也要比较八次。如果请求大多命中前部，平均值会降低；如果更偏向后部，就会提高。只说“平均”却不交代成功、失败各占多少以及位置概率，就把数值的原因藏起来了。最坏情况上界可以约束困难输入，但不能独自预测服务的完整延迟分布，更不能代替面向真实请求的测量。"
+        ]
+      },
+      {
+        "heading": "算法之外的系统也要测量",
+        "paragraphs": [
+          "普林斯顿的算法分析材料区分增长模型与经验测量。真实机器中，缓存未命中、向量化指令、内存分配和调度，会改变一次操作的耗时；服务还可能多出预处理、传输和排队成本。可靠测量应说明实现、硬件、输入规模、数据分布、预热方式与指标。操作计数可以解释某种趋势，但不能凭空预测这些外部成本。",
+          "Google关于生产机器学习系统的文档也把服务基础设施和监控放在更大系统中。知识助手的索引搜索只是重排、整理上下文、执行模型之前的一步。增长阶更好的搜索在大规模时可能很重要，但小资料库若由固定准备或其他环节主导，用户未必感觉明显变快。因此应先定位瓶颈，再把改善归因给具体机制。"
+        ]
+      },
+      {
+        "heading": "让理论与证据分别回答合适的问题",
+        "paragraphs": [
+          "增长分析帮助选择资料库扩大后仍算得动的数据结构；有限规模的精确计数帮助比较今天实际使用的小输入；有代表性的测量检验模型是否解释了实现。三者相互支持，却不能互相替代。看到厂商宣称AI检索更快，要继续问集合大小、召回目标和请求分布，不能把一个配置的成绩扩展成整个复杂度类别的优劣结论。",
+          "离线例子能精确重算56对24、104对160，以及平均4.5次比较。它没有给算法计时，也没有运行AI模型。当代联系是依据生产系统文档提出的工程判断：规模、常数和输入分布共同影响优化是否有价值。这不是新的性能实验，不是通用交叉规模，更不是产业速度排行榜；把证据范围写清楚，才方便读者将方法迁移到自己的问题。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "渐近复杂度、常数与输入分布",
+      "nodes": [
+        {
+          "label": "1 · 固定计数单位",
+          "detail": "n是项目数，输出任务相同，每次指定基本操作在模型中成本相同。"
+        },
+        {
+          "label": "2 · 代入n=8",
+          "detail": "f=2×8+40=56，g=8×log2(8)=24；此时g较小。"
+        },
+        {
+          "label": "3 · 代入n=32",
+          "detail": "f=104，g=32×5=160；此时f较小，最终增长也更慢。"
+        },
+        {
+          "label": "4 · 交代平均的条件",
+          "detail": "八位置等可能且成功：36/8=4.5次比较；最坏或目标不存在为8次。"
+        }
+      ],
+      "caption": "离线教学模型；请结合假设阅读。",
+      "alt": "n为八与三十二时两组精确次数比较显示胜者翻转，旁边八个搜索位置的比较次数合计三十六。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 固定计数单位",
+        "text": "n是项目数，输出任务相同，每次指定基本操作在模型中成本相同。"
+      },
+      {
+        "title": "2 · 代入n=8",
+        "text": "f=2×8+40=56，g=8×log2(8)=24；此时g较小。"
+      },
+      {
+        "title": "3 · 代入n=32",
+        "text": "f=104，g=32×5=160；此时f较小，最终增长也更慢。"
+      },
+      {
+        "title": "4 · 交代平均的条件",
+        "text": "八位置等可能且成功：36/8=4.5次比较；最坏或目标不存在为8次。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "O(n)在所有规模都胜过O(n log n)。",
+        "correction": "大O只给上界，可能并不紧确；标签本身不能确定紧确增长阶。应比较具体成本或足够紧确的增长界，有限规模还要计入常数与准备开销。"
+      },
+      {
+        "claim": "搜索的平均成本永远是4.5次。",
+        "correction": "它只适用于本例八个等可能的成功位置；目标不存在需要八次。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "容量规划需要明确规模、输出要求和实测工作负载。"
+    },
+    "ai": {
+      "title": "AI应用",
+      "body": "AI检索链路还包括排队、重排与推理；增长标签只描述所建模环节。"
+    },
+    "takeaways": [
+      "定义n与计数单位。",
+      "区分有限次数与增长界。",
+      "说明平均值的输入分布。"
+    ],
+    "glossary": [
+      {
+        "term": "渐近分析",
+        "definition": "输入规模变大时的增长行为。"
+      },
+      {
+        "term": "大O",
+        "definition": "忽略常数倍的最终上界。"
+      },
+      {
+        "term": "期望成本",
+        "definition": "指定分布下按概率加权的平均成本。"
+      },
+      {
+        "term": "常数成本",
+        "definition": "选定模型中与n无关的工作量。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "princeton-analysis",
+      "title": "Princeton: Analysis of Algorithms",
+      "url": "https://introcs.cs.princeton.edu/java/41analysis/index.php",
+      "supports": "Growth orders, cost models and empirical testing.",
+      "supports_zh": "增长阶、成本模型与经验检验。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "princeton-slides",
+      "title": "Princeton COS226 spring 2025: Analysis of Algorithms",
+      "url": "https://www.cs.princeton.edu/courses/archive/spring25/cos226/lectures/14AnalysisOfAlgorithms.pdf",
+      "supports": "Separates mathematical frequency/cost models from measured observations.",
+      "supports_zh": "区分数学计数与实测观察。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    },
+    {
+      "id": "google-production",
+      "title": "Google ML Crash Course: Production ML systems",
+      "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+      "supports": "Current documented production responsibilities extend beyond model code; no numerical benchmark adopted.",
+      "supports_zh": "生产职责超出模型代码；不采用文档中的数量性经验作为本课基准。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "document_updated_at": "2025-08-25",
+      "observed_at": "2026-12-11",
+      "evidence_type": "primary technical documentation",
+      "review_due": "2027-03-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

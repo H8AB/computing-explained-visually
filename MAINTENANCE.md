@@ -53,3 +53,9 @@ Season 11 (published with 0.13.0) source checks: 2026-12-10. Dated evidence: `ra
 Season 12 (published with 0.13.0) source checks: 2026-12-11. Dated evidence: `radar/2026-12-11-season12.json`; current-context review due 2027-01-11; durable explanations due for review 2027-06-11, or sooner after a known error. Review scope: `reviews/season-12-2026-12-11/`.
 
 Season 13 (published with 0.13.0) source checks: 2026-12-11. Dated evidence: `radar/2026-12-11-season13.json`; current-context review due 2027-01-11; durable explanations due for review 2027-06-11, or sooner after a known error. Review scope: `reviews/season-13-2026-12-11/`.
+
+Season 14 (published with 0.15.0) source checks: 2026-12-11. Dated evidence: `radar/2026-12-11-season14.json`; current-context review due 2027-01-11; durable explanations due 2027-06-11, or sooner after a known error. Review scope: `reviews/season-14-2026-12-11/`.
+
+Season 15 (published with 0.15.0) source checks: 2026-12-11. Dated evidence: `radar/2026-12-11-season15.json`; current-context review due 2027-01-11; durable explanations due 2027-06-11, or sooner after a known error. Review scope: `reviews/season-15-2026-12-11/`.
+
+Seasons 14–15 publication crossed Shanghai midnight: released 2026-12-12 with source observations retained at 2026-12-11. Final verification is in `reviews/season-14-2026-12-12/` and `reviews/season-15-2026-12-12/`; prior-day author and initial-check records remain archived.

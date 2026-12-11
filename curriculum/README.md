@@ -43,3 +43,7 @@ original. No university endorsement or degree equivalence is implied.
 Seasons 10–13 add 48 topic articles within the original units. The 72 canonical units, 12 case articles and 72 deep dives are counted separately; there are 156 primary articles in total. Each primary unit still has at most three articles.
 
 第十至十三期在原单元内增加48篇专题；72个基础单元、12篇综合案例和72篇专题详解分开统计，累计156篇主文章，各主归属单元最多三篇。
+
+Seasons 14–15 add 24 topic articles within the original units. The 72 canonical units, 12 case articles and 96 deep dives are counted separately; there are 180 primary articles in total. Each primary unit still has at most three articles.
+
+第十四至十五期在原单元内增加24篇专题；72个基础单元、12篇综合案例和96篇专题详解分开统计，累计180篇主文章，各主归属单元最多三篇。

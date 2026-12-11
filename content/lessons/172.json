@@ -1,0 +1,313 @@
+{
+  "id": "172",
+  "unit_id": "T04-L5",
+  "slug": "chip-manufacturing-yield-supply",
+  "track": "T04",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T04-L5",
+    "T12-L3"
+  ],
+  "prerequisites": [
+    "63",
+    "70"
+  ],
+  "original_title_zh": "一颗 AI 芯片背后的产业链",
+  "original_title_en": "The industry chain behind an AI chip",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-172"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "AI chip manufacturing, yield and supply-chain evidence",
+    "dek": "Wafer output, good dies, assembly attempts and good packages are different quantities; identify each denominator.",
+    "scenario": "A fictional AI-chip supply plan has enough tested dies but may still be constrained by assembly capacity.",
+    "sections": [
+      {
+        "heading": "From a design to a tested physical product",
+        "paragraphs": [
+          "A chip supply chain includes design tools and intellectual property, manufacturing equipment and materials, wafer fabrication, die testing, packaging and final test. A die is one piece of processed silicon; a package protects and connects one or more dies to a system. AI accelerators may combine logic and memory through advanced packaging, so a wafer is not a finished accelerator and a good die is not automatically a shippable package.",
+          "Yield is a ratio whose numerator, denominator and acceptance criteria must be named. Die yield can mean the fraction of candidate dies meeting specified tests, while assembly yield concerns accepted packages among assembly attempts. Performance bins and reliability screening can introduce additional categories. Our teaching model assigns aggregate ratios and omits those categories; it does not extract confidential process yield from a press release or treat all products as interchangeable."
+        ]
+      },
+      {
+        "heading": "Carry units through the fictional cohort",
+        "paragraphs": [
+          "Supply twenty wafers with two hundred gross candidate dies per wafer. Multiplication gives 20×200=4,000 gross dies. The assigned die yield is eighty percent, giving 4,000×0.8=3,200 good dies in the model. The gross-die count is a supplied assumption, not a geometric calculation from wafer diameter, die area or edge losses. Every quantity and price in this example is fictional.",
+          "Each attempted package requires four good dies, so 3,200/4=800 assembly attempts when there is enough assembly capacity and no missing complementary component. With an assigned ninety-percent assembly yield, the expected number of good packages is 800×0.9=720. Do not multiply eighty and ninety percent and call the result a count: the four-die conversion and the units between stages are essential."
+        ]
+      },
+      {
+        "heading": "Account for failed attempts before computing an average cost",
+        "paragraphs": [
+          "Assign a wafer cost of USD 10,000 and an assembly cost of USD 50 per attempted package. Wafer cost is 20×10,000=USD 200,000; assembly cost is 800×50=USD 40,000. The model spends USD 240,000 across the cohort, including attempts that fail assembly. Dividing by 720 expected good packages gives USD 1000/3, approximately USD 333.33 per expected good package. This is a modeled average, not a quoted market price.",
+          "A realized batch may produce a different count, so the ratio to expected output is not automatically the expected value of a random realized cost ratio. We have not specified a distribution or confidence interval. Design expenditure, masks, memory, substrates, test equipment, energy, financing, rework and inventory are omitted unless included in the assigned aggregate costs. This restricted accounting is useful only when the missing scope stays visible."
+        ]
+      },
+      {
+        "heading": "A bottleneck can occur after good dies exist",
+        "paragraphs": [
+          "Now hold the same supplied inputs but cap assembly at five hundred attempts. Good-die supply could support eight hundred attempts, yet the actual allowed attempts are limited to five hundred. The expected accepted output is 500×0.9=450 good packages. Increasing wafer supply alone does not remove this assembly cap. Other stages, such as memory, substrate supply, testing or power delivery, can similarly limit a real system.",
+          "We intentionally do not compute a cost per good package for the capped case. Doing so requires assumptions about unused dies, inventory value, committed wafer costs and accounting allocation, rather than simply reusing the uncapped denominator. Correlated defects, package rework, binning and changing yields can also break a naïve model. A higher reported wafer capacity therefore does not by itself establish proportional finished-product availability."
+        ]
+      },
+      {
+        "heading": "Judge current AI supply-chain claims by their evidence",
+        "paragraphs": [
+          "TSMC’s October 15, 2026 earnings-call transcript, hosted by the company and observed December 11, discusses advanced-packaging directions and competitive offerings. Its official packaging page describes coordination with substrate, memory and material suppliers. These sources connect the durable multi-stage model to current AI infrastructure, but company commentary and roadmaps are not independent measurements of a particular product’s yield, available output or future delivery.",
+          "Intel’s February 19, 2025 assembly-and-test explainer describes mounting dies, packaging and testing before shipment. Use such primary process descriptions to understand what a supply claim actually counts. For each current claim record product, process, date, stage, region, units and whether it is measured history or forward guidance. None of these sources supplies our fictional yields or prices, and no foundry experiment, market forecast or investment recommendation is performed here."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI chip manufacturing, yield and supply-chain evidence",
+      "nodes": [
+        {
+          "label": "Wafer stage",
+          "detail": "20 wafers×200 gross dies×80%=3,200 good dies"
+        },
+        {
+          "label": "Assembly stage",
+          "detail": "4 dies/package→800 attempts×90%=720 expected good packages"
+        },
+        {
+          "label": "Cost",
+          "detail": "USD 200,000+USD 40,000=USD 240,000; /720≈USD 333.33"
+        },
+        {
+          "label": "Capacity",
+          "detail": "500 attempt cap×90%=450 expected good packages"
+        }
+      ],
+      "caption": "All ratios and costs are synthetic; assembly and die yields have different denominators.",
+      "alt": "Representative wafers feed die testing, yielding 3,200 good dies from 4,000 candidates. One package visibly contains four dies. Eight hundred assembly attempts at 90 percent give 720 expected good packages. A ledger totals 240,000 USD and divides by 720. A separate 500-attempt cap gives 450 expected packages and no capped-case unit cost. AI packaging also needs memory, substrates and testing."
+    },
+    "walkthrough": [
+      {
+        "title": "Count candidate dies",
+        "text": "20 wafers×200 gross dies/wafer=4,000; assigned 80% die yield gives 3,200 good dies."
+      },
+      {
+        "title": "Convert to packages",
+        "text": "Four good dies per package support 800 attempts; 90% assembly yield gives 720 expected good packages."
+      },
+      {
+        "title": "Track costs",
+        "text": "20×USD 10,000+800×USD 50=USD 240,000; divide by 720 for approximately USD 333.33 per expected good package."
+      },
+      {
+        "title": "Apply a separate capacity cap",
+        "text": "500 assembly attempts permit 450 expected good packages. A capped-case cost ratio needs additional inventory assumptions."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "An eighty-percent die yield means eighty percent of finished systems ship.",
+        "correction": "A die ratio is only one stage; package conversion, assembly yield and complementary components also matter."
+      },
+      {
+        "claim": "More wafer capacity guarantees proportionally more AI accelerators.",
+        "correction": "Downstream assembly, memory, substrates, tests and other constraints can bind first."
+      }
+    ],
+    "industry": {
+      "title": "Supply claims with units",
+      "body": "Separate wafers, dies, packages and systems, and distinguish measured production from forecasts and promotional roadmaps."
+    },
+    "ai": {
+      "title": "AI infrastructure bottlenecks",
+      "body": "Compute availability depends on coordinated logic, memory, packaging, test and system supply, beyond a single process-node label."
+    },
+    "takeaways": [
+      "Name yield numerators, denominators and acceptance criteria.",
+      "Carry units through die-to-package conversion and failed-attempt costs.",
+      "Treat capacity, yield and current supply evidence as distinct claims."
+    ],
+    "glossary": [
+      {
+        "term": "Die",
+        "definition": "A processed silicon piece containing a circuit."
+      },
+      {
+        "term": "Package",
+        "definition": "A protective and interconnecting assembly containing one or more dies."
+      },
+      {
+        "term": "Yield",
+        "definition": "Accepted output divided by candidate or attempted output at a named stage."
+      },
+      {
+        "term": "Bottleneck",
+        "definition": "A stage whose capacity limits the achievable system output."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI芯片制造、良率与供应链证据",
+    "dek": "晶圆、合格裸片、组装尝试和合格封装是不同数量，良率必须说明分子与分母。",
+    "scenario": "虚构AI芯片计划已有足够合格裸片，却仍可能受组装产能限制。",
+    "sections": [
+      {
+        "heading": "设计要经过多个阶段才成为物理产品",
+        "paragraphs": [
+          "芯片供应链包括设计工具与知识产权、制造设备和材料、晶圆加工、裸片测试、封装及最终测试。裸片是加工后的一块硅，封装为一个或多个裸片提供保护与系统连接。AI加速器可通过先进封装整合逻辑和存储，因此晶圆不是成品加速器，合格裸片也不自动等于可以交付的合格封装。",
+          "良率是比值，必须说明分子、分母和验收条件。裸片良率可表示满足规定测试的裸片占候选裸片的比例；组装良率则是合格封装占组装尝试的比例。性能分档和可靠性筛选还可能增加类别。本课直接指定聚合比例并略去这些分类，不从新闻稿推断保密制程良率，也不把所有芯片产品当成相同物品。"
+        ]
+      },
+      {
+        "heading": "沿虚构批次逐步保留单位",
+        "paragraphs": [
+          "给定20片晶圆，每片有200个候选裸片，先得20×200=4,000个候选裸片。教学裸片良率设为80%，模型得到4,000×0.8=3,200个合格裸片。200是输入假设，不是根据晶圆直径、裸片面积和边缘损失做出的几何计算。本例的数量、良率与美元成本全部虚构，不能当作任何厂商数据。",
+          "每次封装尝试需要4个合格裸片，在组装能力充足且其他元件不缺时，可尝试3,200/4=800次。再设组装良率90%，预期合格封装数为800×0.9=720个。不能只把80%和90%相乘就当作产量，两个阶段之间还有“4个裸片换一次封装尝试”的单位转换。"
+        ]
+      },
+      {
+        "heading": "先计入失败尝试，再求平均成本",
+        "paragraphs": [
+          "设每片晶圆成本10,000美元，每次组装尝试50美元。晶圆花费20×10,000=200,000美元，组装花费800×50=40,000美元，合计240,000美元，其中已经包含失败的组装尝试。除以预期720个合格封装，得到1000/3，约333.33美元/预期合格封装。这是模型平均值，不是市场报价。",
+          "实际批次可能产出不同数量，因此“成本除以预期产量”也不自动等于随机实际单位成本的期望。本课没有给出概率分布或置信区间。设计、掩膜、存储器、基板、测试设备、能源、融资、返工与库存成本，除非已包含于指定聚合成本，否则都被略去。只有保留这些口径，简化账本才有解释价值。"
+        ]
+      },
+      {
+        "heading": "合格裸片之后仍可能出现瓶颈",
+        "paragraphs": [
+          "保持相同输入，但把组装能力限制为500次。裸片供给本来能支持800次，真正允许的尝试数却只能是500，因此预期合格封装为500×0.9=450个。单纯增加晶圆供给不能解除组装上限。真实系统也可能受存储器、基板、测试或供电限制，不能只盯着最前面的制造阶段。",
+          "本课刻意不计算受限情形的单位成本，因为必须额外决定未使用裸片如何入库存、库存价值如何分摊，以及已承诺晶圆成本如何计入；不能直接照搬无约束批次的分母。缺陷相关性、返工、性能分档和良率变化也可能使简单模型失效。因此报告晶圆产能增长，并不直接证明成品供给按相同比例增长。"
+        ]
+      },
+      {
+        "heading": "用证据范围判断当前AI供应链主张",
+        "paragraphs": [
+          "台积电官网托管的2026年10月15日财报电话会记录讨论先进封装方向和竞争方案，本课于12月11日观察；其官方封装服务页还说明与基板、存储和材料供应商的协作。这些资料把多阶段基础模型连接到当前AI基础设施，但厂商陈述与路线图不是特定产品良率、可交付产量或未来交期的独立测量。",
+          "Intel于2025年2月19日的组装测试说明，介绍裸片安装、封装及出货前测试。可以用这类原始流程资料理解供应主张到底在数什么。对近期主张应记录产品、工艺、日期、阶段、地区、单位，并区分历史实测与未来指引。上述资料都不提供本例虚构良率或价格，本课不做晶圆实验、市场预测或投资建议。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI芯片制造、良率与供应链证据",
+      "nodes": [
+        {
+          "label": "晶圆阶段",
+          "detail": "20片×每片200候选裸片×80%=3,200合格裸片"
+        },
+        {
+          "label": "组装阶段",
+          "detail": "每封装4裸片，800尝试×90%=预期720合格封装"
+        },
+        {
+          "label": "成本",
+          "detail": "200,000+40,000=240,000美元；除720约333.33"
+        },
+        {
+          "label": "产能限制",
+          "detail": "500次上限×90%=预期450合格封装"
+        }
+      ],
+      "caption": "全部良率与成本虚构；裸片和组装良率采用不同分母。",
+      "alt": "代表性晶圆经测试，从4,000候选裸片得到3,200合格裸片。一个封装清楚含四个裸片；800次组装以90%良率得到预期720个合格封装。账本合计240,000美元并除以720。独立500次上限得到预期450个，不计算受限单位成本。AI封装还需存储器、基板和测试。"
+    },
+    "walkthrough": [
+      {
+        "title": "算候选裸片",
+        "text": "20片×200个/片=4,000；设80%良率，得3,200合格裸片。"
+      },
+      {
+        "title": "换算封装",
+        "text": "每次需4个合格裸片，可做800次尝试；90%组装良率得预期720个。"
+      },
+      {
+        "title": "保留成本口径",
+        "text": "20×10,000+800×50=240,000美元；除720约333.33美元/预期合格封装。"
+      },
+      {
+        "title": "另加产能上限",
+        "text": "500次尝试得到预期450个；受限成本比还需要库存分配假设。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "裸片良率80%就是最终系统交付80%。",
+        "correction": "裸片只是一个阶段，还需换算封装并考虑组装良率和配套元件。"
+      },
+      {
+        "claim": "晶圆产能增加，AI加速器必按比例增加。",
+        "correction": "组装、存储器、基板、测试等下游约束可能先成为瓶颈。"
+      }
+    ],
+    "industry": {
+      "title": "带单位的供应主张",
+      "body": "分清晶圆、裸片、封装与系统，并区分实测生产、预测和路线图。"
+    },
+    "ai": {
+      "title": "AI基础设施瓶颈",
+      "body": "可用算力依赖逻辑、存储、封装、测试和系统的协同供给，超出单个节点名称。"
+    },
+    "takeaways": [
+      "说明良率分子、分母与验收条件。",
+      "保留裸片到封装转换及失败尝试成本。",
+      "区分产能、良率和当前供应证据。"
+    ],
+    "glossary": [
+      {
+        "term": "裸片",
+        "definition": "包含电路的加工后硅片单元。"
+      },
+      {
+        "term": "封装",
+        "definition": "保护并连接一个或多个裸片的组件。"
+      },
+      {
+        "term": "良率",
+        "definition": "指定阶段内合格输出与候选或尝试数量之比。"
+      },
+      {
+        "term": "瓶颈",
+        "definition": "限制整体可实现产出的产能阶段。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "tsmc-packaging",
+      "title": "TSMC Advanced Packaging Services",
+      "url": "https://www.tsmc.com/english/dedicatedFoundry/services/advanced-packaging",
+      "supports": "Multi-stage heterogeneous packaging and supplier collaboration; vendor process description.",
+      "supports_zh": "异构封装与供应商协作；厂商流程说明。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "intel-assembly",
+      "title": "Intel How Silicon Die Become Chip Packages",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/tech101/manufacturing/how-silicon-die-become-chip-packages.html",
+      "supports": "Assembly and test stages after wafer fabrication; no fictional yield or cost inputs drawn from it.",
+      "supports_zh": "晶圆制造后的组装测试阶段；不用于虚构良率或成本输入。",
+      "checked": "2026-12-11",
+      "published_at": "2025-02-19",
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "tsmc-3q26",
+      "title": "TSMC-hosted Q3 2026 earnings call transcript",
+      "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf",
+      "supports": "Dated company discussion of advanced-packaging directions and competition; forward statements not independently verified outcomes.",
+      "supports_zh": "有日期的厂商先进封装方向与竞争讨论；未来陈述不是独立核实的结果。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null,
+      "event_at": "2026-10-15",
+      "date_note": "Earnings-call event date; exact transcript publication/update date unknown."
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

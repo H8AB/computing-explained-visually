@@ -1,0 +1,311 @@
+{
+  "id": "169",
+  "unit_id": "T04-L0",
+  "slug": "latency-throughput-parallelism",
+  "track": "T04",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T04-L0",
+    "T08-L4"
+  ],
+  "prerequisites": [
+    "07",
+    "56"
+  ],
+  "original_title_zh": "手机为什么会快、卡、热",
+  "original_title_en": "Why devices get fast, slow, and hot",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-169"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Computer response time, throughput and parallelism",
+    "dek": "Measure a request’s completion time and a system’s output rate separately. Parallel workers can reduce queueing without shortening service.",
+    "scenario": "Four identical requests for a small knowledge-assistant tool arrive together at time zero.",
+    "sections": [
+      {
+        "heading": "One request and a stream of requests need different metrics",
+        "paragraphs": [
+          "Response time measures the interval from a request’s arrival to its completion at a stated boundary. In our model it equals queue waiting plus service time. Throughput measures completed requests per unit time over a stated observation window. A system may produce many results per second while a particular user waits a long time, so neither metric alone describes the entire experience.",
+          "Use milliseconds for time and requests per second for rate. Define what counts as arrival, completion and a successful request; include the same boundary when comparing systems. Real products may separate first response from full completion, or report latency percentiles rather than only a mean. Our example measures completion of four supplied requests and does not turn their finite-batch rate into a steady-state capacity estimate."
+        ]
+      },
+      {
+        "heading": "Trace one worker without hiding the queue",
+        "paragraphs": [
+          "All four requests A,B,C,D arrive at t=0. Each needs 50 ms of service on an ideal worker, which processes one request at a time. A runs from 0 to 50 ms, B from 50 to 100, C from 100 to 150 and D from 150 to 200. Their completion times, and therefore their response times, are 50,100,150,200 ms.",
+          "The mean response time is (50+100+150+200)/4=125 ms. The batch completes four requests during 0.200 seconds, so its observed batch rate is 4/0.200=20 requests/s. Request C illustrates the decomposition: it waits 100 ms, receives 50 ms of service and completes at 150 ms. Calling every request a 50 ms response would incorrectly erase waiting time."
+        ]
+      },
+      {
+        "heading": "Add a second worker and keep each service unchanged",
+        "paragraphs": [
+          "With two independent identical workers, A and B run simultaneously from 0 to 50 ms. C and D then run from 50 to 100. The completion list is 50,50,100,100 ms, giving mean latency (50+50+100+100)/4=75 ms. Four requests now finish in 0.100 seconds, so the finite-batch rate is 40 requests/s.",
+          "Each request still requires 50 ms of service; the faster batch results from overlapping independent work and reducing queueing. Worker 1 can handle A then C, while worker 2 handles B then D. This improvement depends on zero scheduling overhead, identical independent jobs and no other bottleneck. The model does not claim that dividing one inherently sequential request among two workers halves its execution time."
+        ]
+      },
+      {
+        "heading": "Parallelism depends on what resources can actually overlap",
+        "paragraphs": [
+          "Concurrency means several activities can be in progress; parallelism means work executes at the same time on suitable resources. A single processor can interleave tasks without running their instructions simultaneously. Conversely, two workers may contend for one database connection, memory bandwidth or lock and fail to achieve the ideal trace. Serialization and coordination can dominate even when more cores are available.",
+          "The counterexample is a shared stage that can serve only one request at a time: adding front-end workers cannot remove that stage’s limit. Resource utilization, queue length, errors and tail latency help explain the resulting behavior. Google’s SRE monitoring chapter distinguishes latency, traffic, errors and saturation because these observations answer different operational questions. No real CPU, network or server measurement is performed by our symbolic schedule."
+        ]
+      },
+      {
+        "heading": "AI serving makes the throughput–latency tradeoff visible",
+        "paragraphs": [
+          "NVIDIA Triton’s current batching guide, observed December 11, 2026, describes dynamically grouping stateless inference requests and a configurable scheduler delay. Waiting to form a batch can improve throughput in suitable workloads while consuming part of a request’s latency budget. This is vendor engineering documentation, not a universal speedup guarantee, and its mechanism is different from simply adding the second independent worker in our fixture.",
+          "A knowledge-assistant service should report its workload, arrival pattern, model, concurrency, batching policy and timing boundary before comparing rates. Short and long prompts can need unequal service times; a mean can hide a small group of very slow requests. The offline model isolates queueing arithmetic so the causal relation is visible. It does not run an AI model, benchmark an accelerator or establish sustainable production capacity."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Computer response time, throughput and parallelism",
+      "nodes": [
+        {
+          "label": "Arrival",
+          "detail": "A,B,C,D all at 0; service 50 ms each"
+        },
+        {
+          "label": "One worker",
+          "detail": "50,100,150,200 ms; mean 125 ms"
+        },
+        {
+          "label": "Two workers",
+          "detail": "50,50,100,100 ms; mean 75 ms"
+        },
+        {
+          "label": "Batch rates",
+          "detail": "20 versus 40 requests/s; stated finite windows"
+        }
+      ],
+      "caption": "Service time stays 50 ms while ideal parallel workers shorten waiting.",
+      "alt": "Four request cards arrive at zero. A single worker serves A,B,C,D in four adjacent fifty-millisecond blocks. Two workers serve A/B together then C/D together. Completion lists give means 125 and 75 milliseconds and finite-batch rates 20 and 40 requests per second. An AI batching queue illustrates a separate delay tradeoff."
+    },
+    "walkthrough": [
+      {
+        "title": "Supply the workload",
+        "text": "Four identical requests arrive at 0; each needs 50 ms of service."
+      },
+      {
+        "title": "Run one worker",
+        "text": "Completions 50/100/150/200 ms; mean 125 ms; four requests per 0.200 s gives 20 requests/s."
+      },
+      {
+        "title": "Run two workers",
+        "text": "Completions 50/50/100/100 ms; mean 75 ms; four per 0.100 s gives 40 requests/s."
+      },
+      {
+        "title": "Identify the cause",
+        "text": "Service remains 50 ms per job; reduced waiting and overlap explain this ideal finite-batch improvement."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Twice the throughput means each job’s service time halves.",
+        "correction": "Here service stays 50 ms; independent jobs overlap and queues shrink."
+      },
+      {
+        "claim": "A finite burst proves sustainable steady-state capacity.",
+        "correction": "Arrival process, observation window, bottlenecks and resource overhead must also be specified."
+      }
+    ],
+    "industry": {
+      "title": "Meaningful service reports",
+      "body": "State completion boundaries, workload and queueing conditions, and examine tails and saturation alongside the mean."
+    },
+    "ai": {
+      "title": "Inference batching",
+      "body": "Batch formation may add waiting to improve aggregate work rate; evaluate the actual latency budget."
+    },
+    "takeaways": [
+      "Separate response time, service time and throughput.",
+      "Show the arrival pattern and observation window.",
+      "Parallel gains depend on independence, resources and bottlenecks."
+    ],
+    "glossary": [
+      {
+        "term": "Response time",
+        "definition": "Arrival-to-completion interval at a stated system boundary."
+      },
+      {
+        "term": "Throughput",
+        "definition": "Completed work per time over a specified window."
+      },
+      {
+        "term": "Parallelism",
+        "definition": "Work executing simultaneously on suitable resources."
+      },
+      {
+        "term": "Queueing",
+        "definition": "Waiting for a resource before receiving service."
+      }
+    ]
+  },
+  "zh": {
+    "title": "计算机响应时间、吞吐量与并行性",
+    "dek": "单个请求等多久、系统每秒完成多少，要分别测量；并行可以减少排队而不缩短服务。",
+    "scenario": "知识助手的小工具同时收到四个相同请求，先用固定模型看清等待来自哪里。",
+    "sections": [
+      {
+        "heading": "单个请求与一串请求需要不同指标",
+        "paragraphs": [
+          "响应时间是在指定边界内，从请求到达到完成的间隔。本课模型把它分成排队等待和服务时间。吞吐量则是在指定观察窗口内，单位时间完成的请求数。系统每秒能产出很多结果时，某个用户仍可能等待很久，因此单靠一个指标无法完整描述体验，比较前必须说明正在回答哪个问题。",
+          "时间采用毫秒，速率采用请求/秒；到达、完成和成功请求的定义也要保持一致。实际产品可能区分首个响应与全部完成，还可能报告延迟百分位数。本例只计算四个给定请求的完成情况，不把有限批次的平均速率直接称为稳态容量，更不把服务时间当成用户实际等待的总时间。"
+        ]
+      },
+      {
+        "heading": "一个工作者的轨迹不能隐去排队",
+        "paragraphs": [
+          "A、B、C、D在t=0同时到达，每个在理想工作者上需要50毫秒服务，一次只处理一个。A运行0到50毫秒，B运行50到100，C运行100到150，D运行150到200。完成时刻依次为50、100、150、200毫秒；因为都在零时刻到达，这也就是各自的响应时间。",
+          "平均响应时间为(50+100+150+200)/4=125毫秒。本批在0.200秒内完成4个请求，因此吞吐量为4/0.200=20请求/秒。C最能说明分解关系：先排队100毫秒，再服务50毫秒，于150毫秒完成。若把四个请求的响应时间都写成50毫秒，就错误地删掉了等待。"
+        ]
+      },
+      {
+        "heading": "增加工作者，但每次服务保持不变",
+        "paragraphs": [
+          "使用两个相同且独立的工作者，A、B可以同时在0到50毫秒运行，C、D随后同时在50到100毫秒运行。完成列表变为50、50、100、100毫秒，平均延迟为75毫秒；4个请求在0.100秒完成，本批吞吐量为40请求/秒。工作者1先处理A再处理C，工作者2先处理B再处理D。",
+          "每个请求仍需要50毫秒服务。批次变快来自独立工作重叠，以及排队缩短，而不是每份工作本身变少。这个结果要求零调度开销、任务相同且独立、没有其他瓶颈。不能据此推断把一个本来必须顺序执行的请求交给两个工作者，就一定能把执行时间减半。"
+        ]
+      },
+      {
+        "heading": "能否并行取决于资源和共享阶段",
+        "paragraphs": [
+          "并发指多项活动可以处于推进之中；并行指合适资源上同时执行工作。单个处理器可以交错推进多个任务，而不同时执行它们的指令。反过来，两个工作者也可能争用同一个数据库连接、内存带宽或锁，无法实现理想轨迹。即使核心更多，串行阶段和协调开销仍可能决定总耗时。",
+          "反例是所有请求都必须经过只能逐个服务的共享阶段：增加前端工作者不能消除该阶段的上限。资源利用率、队列长度、错误和尾延迟可帮助解释实际行为。Google SRE监控章节区分延迟、流量、错误和饱和程度，因为它们回答不同运营问题。本课符号调度没有测量真实CPU、网络或服务器。"
+        ]
+      },
+      {
+        "heading": "AI服务让吞吐与延迟取舍更明显",
+        "paragraphs": [
+          "2026年12月11日观察的NVIDIA Triton批处理指南，说明可把无状态推理请求动态成批，并配置调度等待时间。等待凑批可能在适合的工作负载上提高吞吐量，同时消耗请求的延迟预算。这是厂商工程文档，不是普遍提速保证；它与本例直接增加第二个独立工作者的机制也不完全相同。",
+          "比较知识助手服务时，应记录负载、到达模式、模型、并发度、批处理策略和计时边界。长短提示可能需要不同服务时间，平均数也可能掩盖少数很慢的请求。离线模型刻意隔离排队算术，让因果清楚可见；它不运行AI，不做加速器基准，也不证明生产系统能够长期维持某个容量。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "计算机响应时间、吞吐量与并行性",
+      "nodes": [
+        {
+          "label": "到达",
+          "detail": "A/B/C/D均在0到达，每个服务50毫秒"
+        },
+        {
+          "label": "一个工作者",
+          "detail": "50/100/150/200毫秒完成，平均125"
+        },
+        {
+          "label": "两个工作者",
+          "detail": "50/50/100/100毫秒完成，平均75"
+        },
+        {
+          "label": "本批速率",
+          "detail": "指定窗口内20与40请求/秒"
+        }
+      ],
+      "caption": "每次服务仍为50毫秒，理想并行缩短的是排队。",
+      "alt": "四张请求卡在零时刻到达。一个工作者以四段50毫秒顺序处理；两个工作者先同时处理A/B，再同时处理C/D。完成列表得到125和75毫秒平均延迟，以及20和40请求/秒有限批次速率。AI凑批队列说明另一种等待取舍。"
+    },
+    "walkthrough": [
+      {
+        "title": "给定负载",
+        "text": "四个相同请求在0到达，每个服务50毫秒。"
+      },
+      {
+        "title": "单工作者",
+        "text": "50/100/150/200毫秒完成；平均125毫秒，4/0.200=20请求/秒。"
+      },
+      {
+        "title": "双工作者",
+        "text": "50/50/100/100毫秒完成；平均75毫秒，4/0.100=40请求/秒。"
+      },
+      {
+        "title": "解释原因",
+        "text": "每次服务仍为50毫秒；重叠执行和减少排队带来本批改进。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "吞吐翻倍表示每项工作服务时间减半。",
+        "correction": "本例服务仍为50毫秒，只是独立工作重叠、队列缩短。"
+      },
+      {
+        "claim": "一阵请求的平均速率就是稳态容量。",
+        "correction": "还要说明到达过程、窗口、瓶颈与资源开销。"
+      }
+    ],
+    "industry": {
+      "title": "有含义的服务报告",
+      "body": "说明完成边界、工作负载与排队条件，并结合尾延迟和饱和程度看平均数。"
+    },
+    "ai": {
+      "title": "推理批处理",
+      "body": "凑批可能增加等待以提高整体完成速率，应检查实际延迟预算。"
+    },
+    "takeaways": [
+      "区分响应时间、服务时间和吞吐量。",
+      "说明到达模式与观察窗口。",
+      "并行收益依赖独立性、资源与瓶颈。"
+    ],
+    "glossary": [
+      {
+        "term": "响应时间",
+        "definition": "指定系统边界内，从到达到完成的间隔。"
+      },
+      {
+        "term": "吞吐量",
+        "definition": "指定窗口内单位时间完成的工作数。"
+      },
+      {
+        "term": "并行",
+        "definition": "合适资源上的同时执行。"
+      },
+      {
+        "term": "排队",
+        "definition": "获得资源服务前的等待。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cs-performance",
+      "title": "Computation Structures: Performance Measures",
+      "url": "https://computationstructures.org/notes/performance/notes.html",
+      "supports": "Latency, throughput and engineering tradeoffs; fixture times are synthetic.",
+      "supports_zh": "延迟、吞吐量与工程取舍；实例时间均虚构。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "google-monitoring",
+      "title": "Google SRE: Monitoring Distributed Systems",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "supports": "Latency, traffic, errors, saturation and tail visibility; not measured here.",
+      "supports_zh": "延迟、流量、错误、饱和与尾部观察；本课未做实测。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "triton-batcher",
+      "title": "NVIDIA Triton Batchers guide",
+      "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html",
+      "supports": "Current stateless dynamic batching and scheduler delay tradeoffs; no universal throughput multiplier.",
+      "supports_zh": "当前无状态动态批处理与等待取舍；没有普遍吞吐倍数保证。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="跟随2000字节TCP流，经过分段、序号与两个路由器。"><meta name="color-scheme" content="light"><title>网络分包、路由与逐跳转发 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.15.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/178-packets-routing-hop-forwarding/index.html"><meta property="og:title" content="网络分包、路由与逐跳转发"><meta property="og:description" content="跟随2000字节TCP流，经过分段、序号与两个路由器。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/178.png"><script defer src="../../../assets/site.js?v=0.15.0"></script></head><body data-lang="zh" data-lesson="178"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/178-packets-routing-hop-forwarding/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/178-packets-routing-hop-forwarding/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 15 期 / 178 · 专题详解 · T06-L0 · <a href="../../../posters/zh/178.png?v=0.15.0" data-open-poster>点图放大</a></p><h1>网络分包、路由与逐跳转发</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/08-a-message-journey/index.html">08 · 网络消息的传输</a> · <a href="../../../zh/lessons/17-internet-addresses-and-rules/index.html">17 · 互联网地址与协议</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/178.png?v=0.15.0" data-open-poster><img src="../../../posters/zh/178.png?v=0.15.0" alt="1460与540字节TCP数据封装为1500与580字节IPv4包；两个路由器把TTL从64减到63再到62，并更换链路包装，端点IP保持不变。" width="1024" height="1536" fetchpriority="high"></a><figcaption>离线教学模型；请结合假设阅读。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/178.png?v=0.15.0" download="178-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-11 · 下次复核 2027-06-11</p><p>AI回答逐渐显示，同时字节经过多个网络层次。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/08-a-message-journey/index.html">网络消息的传输</a> · <a href="../../../zh/lessons/17-internet-addresses-and-rules/index.html">互联网地址与协议</a></p><section class="reading-section" id="section-0"><h2>屏幕上的一条消息，不等于一个网络包</h2><p>朋友收到消息，或者AI助手逐渐显示回答，屏幕上看到的片段属于应用层。网络栈会把数据放进不同表示：应用记录、TCP字节流、TCP段、IP包以及链路帧。这些边界不必重合。一次用户操作可能跨越很多包；一次应用读取，也可能合并来自不同TCP段的数据。认识这些层次，才能避免把“收到了一个片段”误解成“收到了完整业务消息”。</p><p>本例从已经交给TCP的2000字节开始，不把它无条件当作2000字节明文业务内容，因为TLS记录与应用封装在交给TCP之前还可能增加字节。路径采用IPv4，有效MTU为1500字节；IPv4首部20字节、TCP首部20字节，都不带选项。这里的MTU算术不计链路层额外开销，所有数字都属于明确的教学假设。</p></section><section class="reading-section" id="section-1"><h2>先确定TCP段能装多少数据</h2><p>MTU表示模型链路允许的最大IP包长度。扣除两个首部，满段最多承载1500−20−20=1460字节TCP数据。将指定的2000字节流分成1460与剩余540字节，加上首部后，两个IP包分别长1500与580字节。它们都能通过，因此这个模型不需要IP分片。数据长度与整个包长度是两种量，不能把1460直接标成IP包大小。</p><p>TCP分段与IP分片是不同操作。本例是发送端TCP把字节流组织成两个传输层段；IPv4分片则是在另一套规则下把一个IP数据报拆成多个IP片段。选项、隧道、不同路径MTU和IPv6都会改变相关细节。真实发送端要遵守连接的段大小与路径限制；本例选定两包划分，不表示任意一次2000字节发送都必然生成相同包序列。</p></section><section class="reading-section" id="section-2"><h2>序号追踪字节，不追踪屏幕片段</h2><p>假定握手已经完成，第一个数据字节序号为1000。第一段覆盖1000至2459，因此第二段从2460开始；它的540字节覆盖2460至2999，下一个序号就是3000。这些符号数值是为了看清字节区间，不是真实流量或抓包记录。握手过程和控制标志不在这段展示的算术范围内，也没有偷偷把它们消耗的序号算进数据长度。</p><p>TCP接收端利用序号，在丢失与乱序的网络之上提供有序字节流。重传可能让某些字节再次发送，但应用面对的仍是预期的流抽象。这种传输可靠性不证明某项业务只发生一次，也不证明远端业务结果已经保存。应用层仍可能遇到“请求已成功、回复却丢失”的不确定性，因此需要请求身份与去重等独立机制。</p></section><section class="reading-section" id="section-3"><h2>路由器每次只决定下一跳</h2><p>发送端先把帧交给下一跳。路由器拆掉收到的链路包装，查转发信息，再为下一跳创建新的链路包装。本例没有NAT或隧道，所以端点IP地址保持不变，链路目标地址逐跳变化。不能说整个IP首部都不变，因为转发时TTL以及相应IPv4首部校验和仍需按规则更新。端到端身份与每段链路的送达对象因此要分开看。</p><p>初始IPv4 TTL设为64。两个转发路由器各减一次，依次成为63、62；目的端收到62，不作为第三个转发路由器再减一次。虽然历史名称叫生存时间，这里用作转发预算，不是预言包会在64秒内送达。IPv6另用跳数限制Hop Limit这个名称。预算耗尽可以阻止包在循环路径里无限转发，却不等于测量了真实经过时间。</p></section><section class="reading-section" id="section-4"><h2>AI流式输出仍然跨越这些边界</h2><p>本次观察的OpenAI流式响应指南介绍了通过HTTP上的服务器发送事件SSE传递语义事件。这些事件描述模型输出，不是TCP包边界。界面程序应解析应用协议、处理不完整数据，而不能假定一次网络读取就对应一个事件或一个词元。这是特定厂商接口的文档例子，不说明所有AI服务都使用同一种传输方式。</p><p>排查卡顿时，应分清模型生成慢、服务器缓冲，以及网络延迟或重传。仅凭字符逐渐出现，不能判断哪个层次主导等待。本课离线计算只检查首部长度、分段字节区间和TTL变化；不会发送网络包、抓取流量、调用AI服务，也不测延迟或吞吐量。把表示边界说清楚，才有可能在真实系统里选择合适的观察位置。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>1 · 固定包大小预算</h3><p>2000字节TCP数据流，MTU1500；IPv4首部20B＋TCP首部20B，无选项；不计TLS/业务封装/链路额外开销。</p></div><div class="worked-step"><h3>2 · 将流组织成段</h3><p>数据1460B与540B→IP包1500B与580B；这是TCP分段，不是IP分片。</p></div><div class="worked-step"><h3>3 · 追踪字节序号</h3><p>握手后：首段序号1000，第二段2460，下一个3000。</p></div><div class="worked-step"><h3>4 · 经过两个转发路由器</h3><p>TTL64→63→62，到目的端为62；无NAT模型中端点IP不变，下一跳链路目标变化。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>每个可见词元就是一个网络包。</h3><p>应用事件、读取、TCP段与IP包具有不同边界。</p></div><div class="distinction"><h3>TTL64表示64秒送达时间。</h3><p>它是转发预算；本例两个路由器把它减到62。</p></div><div class="distinction"><h3>这里把流拆开就是IP分片。</h3><p>TCP先分段，封装后的IP包已经符合MTU。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>行业情境</h2><p>网络诊断要分清应用缓冲、传输行为与逐跳转发。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI应用</h2><p>AI语义流事件的解析不能依赖包或读取边界。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>分清各层表示边界。</li><li>区分数据长度与包长度。</li><li>TTL是转发预算，不是秒表。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>MTU</dt><dd>模型链路允许的最大IP包大小。</dd></div><div><dt>TCP段</dt><dd>传输层首部加上一段字节流数据。</dd></div><div><dt>IP分片</dt><dd>把IP数据报拆成多个IP片段。</dd></div><div><dt>下一跳</dt><dd>转发所选择的下一个链路接收者。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.rfc-editor.org/rfc/rfc9293.html">IETF RFC9293: TCP</a><p>字节流、分段、序号与大小。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc791.html">IETF RFC791: Internet Protocol</a><p>IPv4首部字段与独立IP分片机制。</p><span>来源核对 2026-12-11</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc1812.html">IETF RFC1812: IPv4 Router Requirements</a><p>转发与TTL递减要求；TTL不预测经过秒数。</p><span>来源核对 2026-12-11</span></li><li><a href="https://developers.openai.com/api/docs/guides/streaming-responses">OpenAI: Streaming API responses</a><p>当前文档中的HTTP/SSE语义事件，不是包边界。</p><span>来源核对 2026-12-11</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>精确动量状态、报文字节计算、实际顺序SQLite幂等事务与区域策略快照。</p><pre><code>177 full-run states: [{&#x27;next_step&#x27;: 1, &#x27;w&#x27;: 0.8, &#x27;v&#x27;: 2.0}, {&#x27;next_step&#x27;: 2, &#x27;w&#x27;: 0.72, &#x27;v&#x27;: 0.8}]
+177 full checkpoint resumed w: 0.72 weight-only resumed w: 0.9
+178 TCP supplied-stream segments: [{&#x27;sequence&#x27;: 1000, &#x27;payload_bytes&#x27;: 1460, &#x27;ip_packet_bytes&#x27;: 1500}, {&#x27;sequence&#x27;: 2460, &#x27;payload_bytes&#x27;: 540, &#x27;ip_packet_bytes&#x27;: 580}] next sequence: 3000
+178 IPv4 forwarding: ([{&#x27;link&#x27;: &#x27;source→R1&#x27;, &#x27;destination_ip&#x27;: &#x27;198.51.100.20&#x27;, &#x27;next_hop&#x27;: &#x27;R1&#x27;, &#x27;ttl&#x27;: 64}, {&#x27;link&#x27;: &#x27;R1→R2&#x27;, &#x27;destination_ip&#x27;: &#x27;198.51.100.20&#x27;, &#x27;next_hop&#x27;: &#x27;R2&#x27;, &#x27;ttl&#x27;: 63}, {&#x27;link&#x27;: &#x27;R2→destination&#x27;, &#x27;destination_ip&#x27;: &#x27;198.51.100.20&#x27;, &#x27;next_hop&#x27;: &#x27;destination&#x27;, &#x27;ttl&#x27;: 62}], None)
+179 Alice first: (1, True)
+179 Alice retry: (1, False)
+179 changed payload: rejected
+179 Bob separate actor: (2, True)
+179 known expired key: rejected; order count: 2
+179 separate unsafe prune/reaccept contract: order count 2
+180 allowed/current healthy route: R1
+180 R1 failure route: R2
+180 stale remaining allowed region: None (fail closed)
+Scope: predetermined gradients, packet arithmetic, sequential in-memory SQL and ordered policy snapshots; no AI training, actual payment, packet capture, network timing or residency-law certification
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Exact checkpoint state, fixed packet arithmetic, real in-memory SQL dedup and region policy.&quot;&quot;&quot;
+from fractions import Fraction as F
+from contextlib import closing
+import sqlite3
+
+
+def train(gradients,w=F(1),v=F(0),start_step=0):
+    trace=[]
+    for step,g in enumerate(gradients,start_step):
+        v=F(9,10)*v+F(g);w=w-F(1,10)*v;trace.append(dict(next_step=step+1,w=w,v=v))
+    return trace
+
+
+def segments(stream_bytes=2000,start_sequence=1000,mtu=1500):
+    # Only the declared IPv4/TCP no-options, no-wrap model; no TLS record overhead.
+    capacity=mtu-20-20
+    if stream_bytes&lt;0 or capacity&lt;=0:raise ValueError(&#x27;Nonnegative stream and space for selected headers required&#x27;)
+    result=[];offset=0
+    while offset&lt;stream_bytes:
+        amount=min(capacity,stream_bytes-offset);result.append(dict(sequence=start_sequence+offset,payload_bytes=amount,ip_packet_bytes=amount+40));offset+=amount
+    return result,start_sequence+offset
+
+
+def forward_path(ttl=64,destination=&#x27;198.51.100.20&#x27;):
+    trace=[dict(link=&#x27;source→R1&#x27;,destination_ip=destination,next_hop=&#x27;R1&#x27;,ttl=ttl)]
+    for router,next_hop in [(&#x27;R1&#x27;,&#x27;R2&#x27;),(&#x27;R2&#x27;,&#x27;destination&#x27;)]:
+        ttl-=1
+        if ttl&lt;=0:return trace,dict(dropped_at=router,reason=&#x27;hop budget exhausted&#x27;)
+        trace.append(dict(link=router+&#x27;→&#x27;+next_hop,destination_ip=destination,next_hop=next_hop,ttl=ttl))
+    return trace,None
+
+
+class Ledger:
+    def __init__(self):
+        self.db=sqlite3.connect(&#x27;:memory:&#x27;);self.db.execute(&#x27;PRAGMA foreign_keys=ON&#x27;)
+        self.db.executescript(&#x27;&#x27;&#x27;CREATE TABLE issued(actor TEXT,key TEXT,expires INTEGER,PRIMARY KEY(actor,key));
+        CREATE TABLE orders(id INTEGER PRIMARY KEY,actor TEXT,amount INTEGER CHECK(amount&gt;0));
+        CREATE TABLE dedup(actor TEXT,key TEXT,amount INTEGER,order_id INTEGER REFERENCES orders(id),PRIMARY KEY(actor,key),FOREIGN KEY(actor,key) REFERENCES issued(actor,key));&#x27;&#x27;&#x27;)
+        with self.db:self.db.executemany(&#x27;INSERT INTO issued VALUES(?,?,?)&#x27;,[(&#x27;Alice&#x27;,&#x27;K&#x27;,30),(&#x27;Bob&#x27;,&#x27;K&#x27;,30)])
+
+    def call(self,actor,key,amount,now,fail_after_order=False):
+        if type(amount) is not int or amount&lt;=0 or type(now) is not int or now&lt;0:raise ValueError(&#x27;Positive integer cents and nonnegative server minutes required&#x27;)
+        issued=self.db.execute(&#x27;SELECT expires FROM issued WHERE actor=? AND key=?&#x27;,(actor,key)).fetchone()
+        if issued is None or now&gt;=issued[0]:raise PermissionError(&#x27;Unknown or expired server-issued key&#x27;)
+        old=self.db.execute(&#x27;SELECT amount,order_id FROM dedup WHERE actor=? AND key=?&#x27;,(actor,key)).fetchone()
+        if old:
+            if old[0]!=amount:raise ValueError(&#x27;Same operation key has different request data&#x27;)
+            return old[1],False
+        with self.db:
+            order_id=self.db.execute(&#x27;INSERT INTO orders(actor,amount) VALUES(?,?)&#x27;,(actor,amount)).lastrowid
+            if fail_after_order:raise RuntimeError(&#x27;Injected before dedup marker&#x27;)
+            self.db.execute(&#x27;INSERT INTO dedup VALUES(?,?,?,?)&#x27;,(actor,key,amount,order_id))
+        return order_id,True
+
+    def unsafe_prune_and_reissue_same_key(self,actor,key,now):
+        &quot;&quot;&quot;Explicitly different unsafe protocol, for the fixed counterexample only.&quot;&quot;&quot;
+        with self.db:
+            self.db.execute(&#x27;DELETE FROM dedup WHERE actor=? AND key=?&#x27;,(actor,key))
+            self.db.execute(&#x27;DELETE FROM issued WHERE actor=? AND key=?&#x27;,(actor,key))
+            self.db.execute(&#x27;INSERT INTO issued VALUES(?,?,?)&#x27;,(actor,key,now+30))
+
+    def count(self):return self.db.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+    def close(self):self.db.close()
+
+
+REGIONS={&#x27;R1&#x27;:dict(healthy=True,version=8,latency_ms=40),&#x27;R2&#x27;:dict(healthy=True,version=8,latency_ms=70),&#x27;R3&#x27;:dict(healthy=True,version=8,latency_ms=20)}
+def choose_region(regions,allowed=(&#x27;R1&#x27;,&#x27;R2&#x27;),required_version=8):
+    eligible=[name for name,row in regions.items() if name in allowed and row[&#x27;healthy&#x27;] and row[&#x27;version&#x27;]&gt;=required_version]
+    return min(eligible,key=lambda name:(regions[name][&#x27;latency_ms&#x27;],name)) if eligible else None
+
+
+def main():
+    whole=train([2,-1]);checkpoint=train([2])[-1]
+    restored=train([-1],w=checkpoint[&#x27;w&#x27;],v=checkpoint[&#x27;v&#x27;],start_step=checkpoint[&#x27;next_step&#x27;])[-1]
+    weights_only=train([-1],w=checkpoint[&#x27;w&#x27;],v=F(0),start_step=1)[-1]
+    print(&#x27;177 full-run states:&#x27;,[{k:float(v) if k in [&#x27;w&#x27;,&#x27;v&#x27;] else v for k,v in row.items()} for row in whole])
+    print(&#x27;177 full checkpoint resumed w:&#x27;,float(restored[&#x27;w&#x27;]),&#x27;weight-only resumed w:&#x27;,float(weights_only[&#x27;w&#x27;]))
+    packets,next_sequence=segments();print(&#x27;178 TCP supplied-stream segments:&#x27;,packets,&#x27;next sequence:&#x27;,next_sequence)
+    print(&#x27;178 IPv4 forwarding:&#x27;,forward_path())
+    with closing(Ledger()) as ledger:
+        print(&#x27;179 Alice first:&#x27;,ledger.call(&#x27;Alice&#x27;,&#x27;K&#x27;,1200,0));print(&#x27;179 Alice retry:&#x27;,ledger.call(&#x27;Alice&#x27;,&#x27;K&#x27;,1200,5))
+        try:ledger.call(&#x27;Alice&#x27;,&#x27;K&#x27;,1300,6)
+        except ValueError:print(&#x27;179 changed payload: rejected&#x27;)
+        print(&#x27;179 Bob separate actor:&#x27;,ledger.call(&#x27;Bob&#x27;,&#x27;K&#x27;,1200,6))
+        try:ledger.call(&#x27;Alice&#x27;,&#x27;K&#x27;,1200,31)
+        except PermissionError:print(&#x27;179 known expired key: rejected; order count:&#x27;,ledger.count())
+    with closing(Ledger()) as unsafe:
+        unsafe.call(&#x27;Alice&#x27;,&#x27;K&#x27;,1200,0);unsafe.unsafe_prune_and_reissue_same_key(&#x27;Alice&#x27;,&#x27;K&#x27;,31);unsafe.call(&#x27;Alice&#x27;,&#x27;K&#x27;,1200,31)
+        print(&#x27;179 separate unsafe prune/reaccept contract: order count&#x27;,unsafe.count())
+    regions={k:dict(v) for k,v in REGIONS.items()};print(&#x27;180 allowed/current healthy route:&#x27;,choose_region(regions));regions[&#x27;R1&#x27;][&#x27;healthy&#x27;]=False;print(&#x27;180 R1 failure route:&#x27;,choose_region(regions));regions[&#x27;R2&#x27;][&#x27;version&#x27;]=7;print(&#x27;180 stale remaining allowed region:&#x27;,choose_region(regions),&#x27;(fail closed)&#x27;)
+    print(&#x27;Scope: predetermined gradients, packet arithmetic, sequential in-memory SQL and ordered policy snapshots; no AI training, actual payment, packet capture, network timing or residency-law certification&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:main()
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/checkpoints-and-network-state">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-11 · AI流式事件与传输边界</p><h3>AI流式事件与传输边界</h3><p>本次观察的厂商指南介绍HTTP/SSE上的有类型语义事件，没有把事件等同网络包。</p><p><b>课程解读：</b>跨任意读取解析应用封装；排查延迟时分清可见模型输出、字节流、段、IP包和链路包装。</p><p class="metadata">这是一个厂商接口，不代表所有AI传输。本例从交给TCP的2000字节开始，不计TLS/封装/链路开销；无抓包或计时结果。</p><a href="https://developers.openai.com/api/docs/guides/streaming-responses">OpenAI: Streaming API responses</a><p class="metadata"><a href="../../../zh/lessons/178-packets-routing-hop-forwarding/index.html">178</a> · 来源核对 2026-12-11 · 下次复核 2027-01-11</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/177-model-checkpoints-training-recovery/index.html"><span>上一课</span><strong>模型检查点、训练状态与故障恢复</strong></a><a href="../../../zh/lessons/179-idempotency-keys-retention/index.html"><span>下一课</span><strong>幂等键、请求身份与去重保留期限</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/178.png?v=0.15.0" alt="1460与540字节TCP数据封装为1500与580字节IPv4包；两个路由器把TTL从64减到63再到62，并更换链路包装，端点IP保持不变。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.15.0 · 2026-12-12</span></footer></body></html>

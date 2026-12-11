@@ -1,0 +1,323 @@
+{
+  "id": "170",
+  "unit_id": "T04-L1",
+  "slug": "logic-gates-digital-circuits",
+  "track": "T04",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T04-L1",
+    "T01-L1"
+  ],
+  "prerequisites": [
+    "05",
+    "25"
+  ],
+  "original_title_zh": "从开关到一台计算机",
+  "original_title_en": "From switches to a computer",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-170"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Transistors, logic gates and digital circuits",
+    "dek": "Digital circuits turn physical voltages into logical functions, then combine selection with stored state.",
+    "scenario": "A tiny data path chooses one of two values before a clocked register retains the chosen bit.",
+    "sections": [
+      {
+        "heading": "A bit is an abstraction implemented by physical signals",
+        "paragraphs": [
+          "A digital bit is a logical value, zero or one. An electronic circuit represents those values using specified voltage ranges; a wire is still a physical object with continuously changing voltage. Valid input and output ranges and noise margins allow one device to drive another reliably. The undefined region between valid ranges is not a useful third Boolean value, and switching does not occur instantaneously.",
+          "MOS transistors can be modeled as voltage-controlled switches: the gate voltage affects conduction between source and drain. In an ideal nMOS switch model, a sufficiently high gate enables conduction; pMOS devices have complementary behavior. CMOS combines these devices to implement gates such as an inverter. This explanation abstracts away transistor geometry, leakage, capacitance and detailed analog behavior; a logic truth table does not replace an electrical timing specification."
+        ]
+      },
+      {
+        "heading": "Logic gates compose a precise selection function",
+        "paragraphs": [
+          "NOT reverses a bit, AND returns one only when both inputs are one, and OR returns one when at least one input is one. A two-input multiplexer uses a selection bit s to choose data input a when s=0 and b when s=1. Its Boolean function is y=(NOT s AND a) OR (s AND b). The input names and selection convention are part of the specification.",
+          "When s=0, NOT s is one, so the first term becomes a and the second becomes zero; y=a. When s=1, the first term becomes zero and the second becomes b; y=b. This derivation explains why both data paths do not contribute simultaneously in the ideal stable-input model. A circuit implementation must still meet timing and electrical requirements while inputs change."
+        ]
+      },
+      {
+        "heading": "Check every Boolean input and keep the units straight",
+        "paragraphs": [
+          "The eight rows, written s,a,b→y, are 000→0,001→0,010→1,011→1,100→0,101→1,110→0,111→1. The first four copy a; the last four copy b. This exhaustive finite truth table checks the entire one-bit combinational function. It does not measure voltages, power or delay, and the digits in a row are three separate bits, not a decimal number.",
+          "For s=0,a=1,b=0 the output is one. Change s to one while keeping a and b fixed, and the stable output becomes zero. This is a counterexample to treating selection as ordinary OR of the data inputs. Wider multiplexers can select between multi-bit words using corresponding bit selections, but bus width, fan-out and implementation costs must be specified before drawing physical conclusions."
+        ]
+      },
+      {
+        "heading": "Combinational logic and storage do different jobs",
+        "paragraphs": [
+          "A combinational circuit’s stable output is determined by its current input values after the specified propagation delay. A clocked register retains a state value and updates only at its selected clock edge, assuming setup and hold requirements are met. Feed mux output y to register input D and call the stored output Q. Changing a,b or s can change y without immediately changing Q.",
+          "At a capturing edge, the register samples a stable y and later presents the stored result at Q. Until the next capturing edge it retains that result in the ideal model. A clock does not make arbitrary asynchronous inputs safe, and violations can cause timing uncertainty or metastability. The offline example separates a Boolean mux evaluation from an explicit edge-triggered state update; it is not a transistor or timing simulator."
+        ]
+      },
+      {
+        "heading": "AI accelerators still need selection and state",
+        "paragraphs": [
+          "AI arithmetic data paths combine operations with control that selects operands and registers that retain intermediate values. NVIDIA’s currently observed PTX ISA documents conditional value selection through selp. That is an instruction-level behavior contract, not a unique physical mux layout. Its predicate convention must be read from the instruction documentation rather than assumed identical to this lesson’s s=0-select-a convention.",
+          "The engineering connection is durable: arranging more arithmetic units is useful only if values arrive on the correct paths and remain valid when captured. Designers trade area, power, delay and clocking complexity, while software compilers map a higher-level operation to a target implementation. The December 11, 2026 documentation observation does not date a new transistor breakthrough. No GPU instruction, real chip, AI model or physical circuit is executed here."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Transistors, logic gates and digital circuits",
+      "nodes": [
+        {
+          "label": "Physical layer",
+          "detail": "Valid voltage ranges represent 0/1"
+        },
+        {
+          "label": "Selection",
+          "detail": "y=(NOT s AND a) OR(s AND b)"
+        },
+        {
+          "label": "Convention",
+          "detail": "s=0 selects a; s=1 selects b"
+        },
+        {
+          "label": "Storage",
+          "detail": "Q captures stable y only at a chosen clock edge"
+        }
+      ],
+      "caption": "The Boolean model separates selection behavior from physical timing and retained state.",
+      "alt": "A conceptual nMOS switch illustrates gate-controlled conduction and valid voltage ranges. A two-input mux with separate a,b,s inputs is paired with the exact Boolean formula and all eight truth-table rows. Its y output enters a clocked register with Q stored output. An AI data path reuses selection and register stages without claiming a transistor layout."
+    },
+    "walkthrough": [
+      {
+        "title": "Declare inputs",
+        "text": "s,a,b are single bits. The selected convention is s=0→a and s=1→b."
+      },
+      {
+        "title": "Derive the function",
+        "text": "Compute NOT s AND a, s AND b, then OR the two terms."
+      },
+      {
+        "title": "Check all rows",
+        "text": "000→0,001→0,010→1,011→1,100→0,101→1,110→0,111→1."
+      },
+      {
+        "title": "Separate storage",
+        "text": "A changed y is only captured into Q at the selected edge in the ideal register model."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A transistor is an instantaneous, perfect physical Boolean switch.",
+        "correction": "That is a model; physical voltage ranges, propagation, noise and device behavior still matter."
+      },
+      {
+        "claim": "Changing a mux input immediately changes a register’s stored value.",
+        "correction": "The combinational y may change, but clocked Q updates only at the specified capturing edge under timing assumptions."
+      }
+    ],
+    "industry": {
+      "title": "Digital design contracts",
+      "body": "A functional truth table, physical timing assumptions and clocked state semantics must agree."
+    },
+    "ai": {
+      "title": "Accelerator data paths",
+      "body": "Operand selection and retained intermediate state remain necessary around arithmetic; instruction semantics do not uniquely identify transistor layouts."
+    },
+    "takeaways": [
+      "Distinguish a logical bit from its physical signal representation.",
+      "Derive a mux and check every Boolean row.",
+      "Separate combinational output from clocked stored state."
+    ],
+    "glossary": [
+      {
+        "term": "CMOS",
+        "definition": "Complementary MOS device technology used to implement digital circuits."
+      },
+      {
+        "term": "Multiplexer",
+        "definition": "A circuit that selects one data input according to control inputs."
+      },
+      {
+        "term": "Propagation delay",
+        "definition": "A bound on settling time after valid inputs become stable."
+      },
+      {
+        "term": "Register",
+        "definition": "A state element that captures data at a specified clock edge."
+      }
+    ]
+  },
+  "zh": {
+    "title": "晶体管、逻辑门与数字电路",
+    "dek": "数字电路用物理电压实现逻辑函数，再把数据选择与状态保存组合起来。",
+    "scenario": "微型数据通路先在两个值之间选择，再由时钟控制寄存器保存。",
+    "sections": [
+      {
+        "heading": "比特是由物理信号实现的抽象",
+        "paragraphs": [
+          "数字比特是0或1的逻辑值，电子电路则用规定的电压范围表示它们；导线仍是电压连续变化的物理对象。输入输出有效范围与噪声容限，让前一级能够可靠驱动后一级。高低有效范围之间的未定义区域，不是可以随意使用的第三个布尔值；信号变化也不会瞬时完成。",
+          "MOS晶体管可近似为电压控制开关，栅极电压影响源极与漏极间的导通。理想nMOS模型中，足够高的栅极电平使其导通；pMOS具有互补行为。CMOS把这类器件组合成反相器等逻辑门。本课略去几何、漏电、电容和详细模拟特性，因此真值表不能替代真实电路的电气与时序规格。"
+        ]
+      },
+      {
+        "heading": "用逻辑门组合精确的选择函数",
+        "paragraphs": [
+          "NOT把比特取反，AND仅在两输入都为1时输出1，OR在至少一个输入为1时输出1。二选一多路选择器用控制位s，在s=0时选择数据a，在s=1时选择数据b。布尔函数是y=(NOT s AND a) OR (s AND b)。输入名称与选择约定都属于规格，不能凭图形外观猜测。",
+          "s=0时，NOT s为1，第一项等于a，第二项为0，所以y=a；s=1时，第一项为0，第二项等于b，所以y=b。这解释了理想稳定输入下，为何两条数据路径不会同时贡献。实际实现还要保证输入改变期间的电气与传播要求，不能把布尔推导当作没有延迟的物理现象。"
+        ]
+      },
+      {
+        "heading": "检查全部布尔输入，不混淆行的含义",
+        "paragraphs": [
+          "把一行写成s、a、b→y，八行依次为000→0、001→0、010→1、011→1、100→0、101→1、110→0、111→1。前四行复制a，后四行复制b。穷举真值表覆盖了这个单比特组合函数，但没有测量电压、功耗或延迟；行内三位是三个独立输入，也不是一个十进制数。",
+          "例如s=0、a=1、b=0时，输出为1；保持a、b不变，只把s改成1，稳定输出变为0。这是把选择器误解成a OR b的直接反例。多位选择器可逐位在两个数据字之间选择，但要进一步讨论真实电路，必须说明位宽、扇出和实现成本，不能无条件推广单比特图的物理结论。"
+        ]
+      },
+      {
+        "heading": "组合逻辑和存储承担不同工作",
+        "paragraphs": [
+          "组合电路的稳定输出由当前输入决定，但要经过规定的传播时间。时钟寄存器保留状态，只在指定时钟边沿更新，并要求满足建立与保持时间。把选择器输出y接到寄存器输入D，把已存输出称为Q，那么改变a、b或s可能改变y，却不会立即改变Q。",
+          "捕获边沿到来时，寄存器采样稳定的y，随后在Q呈现保存值；在理想模型中，到下次捕获前会继续保持。时钟不能自动让任意异步输入变安全，违反时序还可能产生不确定性或亚稳态。离线示例把布尔求值和显式边沿更新分开，不模拟晶体管、建立保持违规或真实传播时间。"
+        ]
+      },
+      {
+        "heading": "AI加速器同样需要选择与状态",
+        "paragraphs": [
+          "AI算术通路周围仍需要选择操作数的控制逻辑，以及保存中间结果的寄存器。当前观察的NVIDIA PTX指令集文档用selp规定条件数值选择。这是指令层的行为契约，不是唯一物理多路选择器布局；它的谓词方向也必须查文档，不能直接照搬本课s=0选a的命名约定。",
+          "底层联系在于：只有数据走到正确路径，并在捕获时保持有效，增加算术单元才有意义。设计者需要权衡面积、功耗、延迟和时钟复杂度，编译器再把高层操作映射到目标实现。2026年12月11日的文档观察不代表新晶体管突破；本课没有执行GPU指令、AI模型或真实电路。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "晶体管、逻辑门与数字电路",
+      "nodes": [
+        {
+          "label": "物理表示",
+          "detail": "有效电压范围表示0/1"
+        },
+        {
+          "label": "选择函数",
+          "detail": "y=(NOT s AND a) OR(s AND b)"
+        },
+        {
+          "label": "选择约定",
+          "detail": "s为0选a，s为1选b"
+        },
+        {
+          "label": "状态保存",
+          "detail": "Q仅在指定边沿捕获稳定y"
+        }
+      ],
+      "caption": "布尔功能、物理传播和保留状态属于不同层次。",
+      "alt": "理想nMOS开关说明栅极控制导通，有效电压范围表示比特。独立a、b、s输入的多路选择器旁有精确公式和八行真值表。y进入时钟寄存器，Q表示保存的输出。AI通路重用选择与寄存级，不声称唯一晶体管布局。"
+    },
+    "walkthrough": [
+      {
+        "title": "规定输入",
+        "text": "s、a、b为单比特，约定s=0选a、s=1选b。"
+      },
+      {
+        "title": "组合函数",
+        "text": "分别计算NOT s AND a及s AND b，再对两项OR。"
+      },
+      {
+        "title": "穷举八行",
+        "text": "000→0、001→0、010→1、011→1、100→0、101→1、110→0、111→1。"
+      },
+      {
+        "title": "区分存储",
+        "text": "变化的y只在指定边沿被捕获到Q，且依赖理想寄存器时序假设。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "晶体管在物理上就是瞬时完美布尔开关。",
+        "correction": "开关只是模型；电压范围、传播、噪声和器件行为仍有影响。"
+      },
+      {
+        "claim": "选择器输入一变，寄存器已存值立即改变。",
+        "correction": "y可能改变，但Q只在规定捕获边沿且满足时序时更新。"
+      }
+    ],
+    "industry": {
+      "title": "数字设计契约",
+      "body": "功能真值表、物理时序假设和状态语义需要相互一致。"
+    },
+    "ai": {
+      "title": "加速器数据通路",
+      "body": "算术周围仍有操作数选择与中间状态；指令语义不指定唯一晶体管布局。"
+    },
+    "takeaways": [
+      "区分逻辑比特与物理信号表示。",
+      "推导选择函数并检查全部布尔行。",
+      "分清组合输出与时钟保存的状态。"
+    ],
+    "glossary": [
+      {
+        "term": "CMOS",
+        "definition": "用互补MOS器件实现数字电路的技术。"
+      },
+      {
+        "term": "多路选择器",
+        "definition": "根据控制输入选择某一路数据的电路。"
+      },
+      {
+        "term": "传播延迟",
+        "definition": "输入稳定有效后，输出稳定所需时间的规定上界。"
+      },
+      {
+        "term": "寄存器",
+        "definition": "在规定时钟边沿捕获数据的状态元件。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cs-cmos",
+      "title": "Computation Structures: CMOS",
+      "url": "https://computationstructures.org/notes/cmos/notes.html",
+      "supports": "MOSFET voltage-controlled switching and CMOS abstraction; not real-device simulation.",
+      "supports_zh": "MOS电压控制开关与CMOS抽象；非器件实测。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "cs-combinational",
+      "title": "Computation Structures: Combinational Logic",
+      "url": "https://computationstructures.org/notes/combinational_logic/notes.html",
+      "supports": "Boolean functions, truth tables and compositional logic.",
+      "supports_zh": "布尔函数、真值表及组合逻辑。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "cs-sequential",
+      "title": "Computation Structures: Sequential Logic",
+      "url": "https://computationstructures.org/notes/sequential_logic/notes.html",
+      "supports": "Clocked state, sampling and timing assumptions.",
+      "supports_zh": "时钟状态、采样及时序假设。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "nvidia-ptx",
+      "title": "NVIDIA PTX ISA: selp",
+      "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#comparison-and-selection-instructions-selp",
+      "supports": "Observed ISA9.5 conditional selection semantics, not a transistor layout or a hardware run.",
+      "supports_zh": "观察到ISA9.5条件选择语义，不是晶体管布局或硬件运行。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null,
+      "source_version": "PTX ISA 9.5 observed on 2026-12-11"
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}

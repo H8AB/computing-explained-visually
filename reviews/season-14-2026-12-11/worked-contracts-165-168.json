@@ -1,0 +1,242 @@
+{
+  "165": {
+    "inputs": {
+      "requirements": {
+        "app1": [
+          "teaching_A1",
+          "teaching_B1"
+        ],
+        "teaching_A1": [
+          "teaching_C1"
+        ],
+        "teaching_B1": [
+          "teaching_C2"
+        ],
+        "teaching_B2": [
+          "teaching_C1"
+        ],
+        "teaching_B3": [
+          "teaching_C2"
+        ]
+      },
+      "one_version_per_package": true,
+      "artifacts": "local fictional ASCII bytes; root example stores full digests"
+    },
+    "trace": [
+      "app1→A1→C1 and app1→B1→C2 conflict",
+      "replace B1 with B2→C1",
+      "visit all selected requirements; consistent closure app1/A1/B2/C1",
+      "compare full artifact digests to local bytes"
+    ],
+    "expected": {
+      "initial": "conflict",
+      "closure": [
+        "app1",
+        "teaching_A1",
+        "teaching_B2",
+        "teaching_C1"
+      ]
+    },
+    "assumptions": [
+      "one C version in modeled environment",
+      "no real downloads/install",
+      "full byte identity is separate from safety and full reproducible output"
+    ],
+    "counterexample": "Unpinned future B3 requires C2 and recreates conflict. Compiler, OS, settings and timestamps may change build outputs despite a lock.",
+    "evidence_scope": "Finite constraint traversal and local byte-digest comparison; no package security, licensing or production reproducibility certification."
+  },
+  "166": {
+    "inputs": {
+      "f": "2*n+40",
+      "g": "n*log2(n)",
+      "sizes": [
+        8,
+        32
+      ],
+      "search_positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "distribution": "uniform conditional on success"
+    },
+    "trace": [
+      "n8:f56,g24",
+      "n32:f104,g160",
+      "comparison counts1,2,3,4,5,6,7,8 sum36",
+      "36/8=4.5; worst/absent8"
+    ],
+    "expected": {
+      "n8": {
+        "f": 56,
+        "g": 24
+      },
+      "n32": {
+        "f": 104,
+        "g": 160
+      },
+      "mean": 4.5,
+      "worst": 8,
+      "absent": 8
+    },
+    "assumptions": [
+      "assigned equal-cost operation model, not elapsed time",
+      "same task/output requirements",
+      "Big O is an upper bound and may be loose; exact formulas establish growth here"
+    ],
+    "counterexample": "At n8 the nlogn count is smaller; a front-heavy distribution changes the average; loose O labels alone cannot determine tight growth.",
+    "evidence_scope": "Exact arithmetic and finite expectation; no hardware, service or AI benchmark."
+  },
+  "167": {
+    "inputs": {
+      "edges": [
+        [
+          "S",
+          "A",
+          2
+        ],
+        [
+          "S",
+          "B",
+          1
+        ],
+        [
+          "A",
+          "G",
+          2
+        ],
+        [
+          "B",
+          "G",
+          5
+        ]
+      ],
+      "h": {
+        "S": 3,
+        "A": 2,
+        "B": 4,
+        "G": 0
+      },
+      "bad_h": {
+        "S": 0,
+        "A": 100,
+        "B": 0,
+        "G": 0
+      },
+      "tie_rule": "candidate ID",
+      "stop": "goal popped as best frontier candidate"
+    },
+    "trace": [
+      "S g0 f3",
+      "afterS:A g2 f4;B g1 f5",
+      "popA;G g4 f4",
+      "popG cost4; Dijkstra fresh:S,B,A,G"
+    ],
+    "expected": {
+      "astar_path": [
+        "S",
+        "A",
+        "G"
+      ],
+      "astar_cost": 4,
+      "astar_selected": [
+        "S",
+        "A",
+        "G"
+      ],
+      "dijkstra_selected": [
+        "S",
+        "B",
+        "A",
+        "G"
+      ],
+      "bad_path": [
+        "S",
+        "B",
+        "G"
+      ],
+      "bad_cost": 6
+    },
+    "assumptions": [
+      "directed nonnegative fixed graph",
+      "fresh run for each variant",
+      "best-g updates and stale-entry handling; reopening required for general inconsistent heuristics",
+      "consistent heuristic checks all4edges; zero goal estimate"
+    ],
+    "counterexample": "h(A)=100 overestimates remaining2; first-goal stopping returns6 despite optimum4.",
+    "evidence_scope": "Four-node symbolic route computation; no robot motion execution, map service, learned heuristic or performance benchmark."
+  },
+  "168": {
+    "inputs": {
+      "q": [
+        1,
+        0
+      ],
+      "vectors": {
+        "A": [
+          2,
+          0
+        ],
+        "B": [
+          10,
+          10
+        ],
+        "C": [
+          1,
+          1
+        ]
+      },
+      "ties": "candidate ID ascending"
+    },
+    "trace": [
+      "dot A2/B10/C1→B,A,C",
+      "cosine A1/B1sqrt2/C1sqrt2→A,B,C",
+      "squaredL2 A1/B181/C1→A,C,B",
+      "normalize nonzero vectors; normalized dot equals cosine; unit squaredL2=2−2dot"
+    ],
+    "expected": {
+      "dot": {
+        "A": 2,
+        "B": 10,
+        "C": 1
+      },
+      "dot_rank": [
+        "B",
+        "A",
+        "C"
+      ],
+      "cosine": {
+        "A": 1,
+        "B": "1/sqrt(2)",
+        "C": "1/sqrt(2)"
+      },
+      "cosine_rank": [
+        "A",
+        "B",
+        "C"
+      ],
+      "squared_l2": {
+        "A": 1,
+        "B": 181,
+        "C": 1
+      },
+      "squared_l2_rank": [
+        "A",
+        "C",
+        "B"
+      ]
+    },
+    "assumptions": [
+      "invented coordinates in one shared space",
+      "cosine/normalization reject zero norm unless explicit convention",
+      "larger dot/cosine and smaller L2 are preferable under their own contract"
+    ],
+    "counterexample": "B beatsA by raw dot but loses by cosine and L2; zero vector makes denominator zero.",
+    "evidence_scope": "Exact toy geometry, not measured embedding semantics/relevance, model evaluation or factuality guarantee."
+  }
+}

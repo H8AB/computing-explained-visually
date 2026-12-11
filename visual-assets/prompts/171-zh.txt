@@ -1,0 +1,6 @@
+Use case: scientific-educational. Original 1024×1536 PNG portrait integrated poster, cream paper/navy/teal/orange. Hand-drawn memory warehouse with tagged blocks, cache shelves, a CPU and AI developer. Technically precise placement and numeric tables; not a prose wall or only boxes. No logos/watermark or detached contemporary card. 主标题精确“内存访问、缓存映射与替换策略”。副标题“相同数据容量，也可能产生不同命中序列”。
+1“解码同样的四次读取”：CPU发出字节地址序列“0、64、0、64”。用16字节标尺画内存块。标签“行大小＝16字节”“块号＝地址 // 16”“偏移＝地址 mod 16”。结果“块号：0、4、0、4”“偏移：0、0、0、0”。共同条件“两个缓存均为4行×16字节＝64字节数据容量，初始为空”。
+2“直接映射：4组，每组1路”：四格缓存架分别标组0、组1、组2、组3，只突出组0。块0和块4都指向组0的唯一位置，轮流替换，不可同时放入。公式“组索引＝块号 mod 4；tag＝块号 // 4”。小表精确“块0 → 索引0，tag0”“块4 → 索引0，tag1”。结果序列“未命中、未命中、未命中、未命中”。注“其他组空着，两块仍互相挤出”。
+3“两路组相联：2组，每组2路”：缓存架两行组0、组1，每行恰好两格。组0同时保存“块0 / tag0”和“块4 / tag2”，组1为空。公式“组索引＝块号 mod 2；tag＝块号 // 2”。结果“未命中、未命中、命中、命中”。注“总共仍4行，只改变放置自由度”“LRU只在组满时选牺牲者，本轨迹无须选牺牲者”。
+4“AI内核也依赖数据复用”：开发者观察张量块重复读取和缓存路径。注“重复访问要受益，数据还得留在缓存中”“GPU L2保留提示共享有限空间，不会创造容量”。橙色边界“tag随映射变化；相联查找、面积与策略都有代价”。页脚“虚构只读模型：不测CPU/GPU时间，不含写入与一致性”。
+所有块号、标签、索引、命中和容量精确。

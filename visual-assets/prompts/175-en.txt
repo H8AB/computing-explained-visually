@@ -1,0 +1,10 @@
+Use case: scientific-educational. Original integrated teaching poster, exactly1024×1536 portrait. Cream/navy/teal/orange precise friendly editorial illustration; generous48px safe margins, clear text, no watermark. Exact title "Thread priority inversion and priority inheritance". Subtitle "Help the lock owner run so the urgent waiter can proceed."
+Top scene: H urgent AI-service task waits for a metadata lock owned by L maintenance; M unrelated work uses no lock. Labels H>M>L. A small lock icon clearly owned by L, H has a waiting arrow to it, not ownership.
+Four numbered teaching steps:
+1 "Define the model". OneCPU, preemptive fixed priorities, zero overhead. Arrival/work table: L arrives0,3CPU units while holding lock; H arrives1,immediately blocks on same lock,1CPU unit after acquisition; M arrives2,4CPU units,no lock.
+2 "Without inheritance". Draw EXACTLY EIGHT equal-width cells with shared boundary labels0,1,2,3,4,5,6,7,8. Row cells: L | L | M | M | M | M | L | H. Clearly bracket H lock wait from1 to7: "6 units". Unlock marker at7. Explanation "M preempts L at2 and delays the unlock."
+3 "With inheritance". Same8-cell scale and boundaries0…8. Row cells: L | L | L | H | M | M | M | M. H lock wait bracket1to3: "2 units". Unlock marker at3. A dependency arrow "H blocks at1 → L temporarily inherits H priority". Highlight L cells1–3 as boosted, L's0–1 unboosted. "At unlock, remove the temporary boost; H runs3–4."
+4 "Compare what changed". H lock wait6→2; H completion8→4; totalCPU work3+1+4=8 in BOTH runs; whole batch ends8 in BOTH runs. "No work disappears; order changes."
+Integrate ops engineer inspecting AI-serving/background-indexing lock dependency, caption "Priority labels alone do not reveal resource dependencies." Bottom visual limits show a two-lock wait cycle crossed as unresolved: "Inheritance does not eliminate deadlock, long critical sections or I/O delays."
+Footer "Symbolic scheduler model. No native thread-priority experiment, latency benchmark or hard deadline guarantee."
+Exact cells, arrival identities, lock ownership, wait intervals and unlock arrows are essential. No inconsistent bar lengths or simultaneity on one CPU.

@@ -1,0 +1,234 @@
+{
+  "scope": [
+    "165",
+    "166",
+    "167",
+    "168"
+  ],
+  "status": "author-checked-ready-for-second-review",
+  "reviewer": "AI-assisted author; no independent human expert/learner validation",
+  "date": "2026-12-11",
+  "content_checks": [
+    "5 sections ×2 paragraphs each language",
+    "English≥450 section words; Chinese≥850 section characters",
+    "4 process steps,3 takeaways,≥2 misconception corrections,terms,alt,industry/AI,3 primary sources",
+    "Titles,slugs,units and prerequisites match fixed contract",
+    "Numerical inputs/outputs match root fixtures",
+    "All8 actual selected PNGs opened with view_image and inspected after saving",
+    "Only built-in GPT image_gen used; one image per call; localized corrections preserve archived prior PNGs"
+  ],
+  "visual_notes": {
+    "165": {
+      "en": "Read title, dependency-arrow direction, single-version condition, C conflict, B2 closure, full-digest wording, byte-identity boundary, environment/output separation and integrated AI review. Short fingerprint labels are illustrative, not actual verification digests.",
+      "zh": "逐项检查标题、依赖箭头、单C版本前提、C冲突、B2闭包、完整摘要措辞、字节身份边界、环境与输出分离，以及融入流程的AI审查。图中摘要省略号为标签，不是实际校验摘要。"
+    },
+    "166": {
+      "en": "Read title, n=8 and n=32 exact arithmetic and winners, base-2 logarithm, comparison sequence1–8 and sum36/mean4.5, worst/absent8, Big O upper-bound label, distribution condition and integrated AI process. Initial draft lacked explicit AI label; built-in edit added it without changing mathematics.",
+      "zh": "逐项检查标题、n=8与32的次数和胜者、以2为底、1至8比较序列、合计36与平均4.5、最坏/不存在8次、大O上界、分布条件及AI流程。积木仅说明组成，不是精确比例图。"
+    },
+    "167": {
+      "en": "Read exact title, all four directed edge costs and h labels, f arithmetic, A* and Dijkstra selection sequences, fresh bad-h run and cost6, nonnegative/goal-selection/consistency conditions, checks3≤4/3≤5/2≤2/4≤5 and integrated robot-AI limits.",
+      "zh": "逐项检查完整标题、四条有向边成本与h、f算式、A*和Dijkstra选择次序、另起错误h反例与成本6、非负边/取出终点/一致性条件、四个不等式及机器人AI边界。"
+    },
+    "168": {
+      "en": "Read exact title, vectors, all dot/cosine/squared-L2 values and tie orders, normalization identities, zero-norm condition and integrated AI evidence checks. Initial large chart had inconsistent tick spacing; built-in localized edit removed numeric ticks and explicitly marked lengths not to scale. Near-origin inset carries correct coordinates; no geometric scale is claimed for schematic.",
+      "zh": "逐项检查标题、向量坐标、点积/余弦/平方L2数值与平局排序、归一化恒等式、零范数条件和AI证据核对。主方向图明确长度不按比例；局部坐标0/1/2位置与单位圆方向相符。"
+    }
+  },
+  "corrections": [
+    "166EN added explicit AI label using built-in edit",
+    "168EN removed inconsistent main chart tick scale and marked schematic; accurate inset preserved",
+    "166 misconception clarifies loose upper bounds;165 natural dependency wording;167 process heading naturalized",
+    "165EN softer digest statement after second AI review; local built-in edit checked",
+    "167EN bad-h graph now has4 explicit directed edges after second AI review; local built-in edit checked"
+  ],
+  "content_sha256": {
+    "165": "3f5a7af2febaa9f406b5b0218a15ed44c927146abd7c733f90594be5e5bfdb65",
+    "166": "8dd7ab6f0c59232656600a8e51045b5ea885a4f2a0ea97c68c276bdf08959f66",
+    "167": "46411c889d1d109dd3f79d4e8f3f69bdfe3c42afb5a7470dde5469d82b7431cc",
+    "168": "5cfb5bc603f6e65942da88f2e5ad6da058e5ba2a792b45155227109edf6901a2"
+  },
+  "sources": [
+    {
+      "lesson_id": "165",
+      "sources": [
+        {
+          "id": "npm-lock",
+          "title": "npm package-lock.json",
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+          "supports": "Concrete dependency trees and integrity fields.",
+          "supports_zh": "具体依赖树与完整性字段。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "repro-def",
+          "title": "Reproducible Builds: Definitions",
+          "url": "https://reproducible-builds.org/docs/definition/",
+          "supports": "Bitwise output reproducibility requires specified source, environment and instructions.",
+          "supports_zh": "逐位一致需要明确源代码、环境与指令。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "copilot-card",
+          "title": "GitHub Copilot Agents application card",
+          "url": "https://docs.github.com/en/copilot/responsible-use/agents",
+          "supports": "Vendor guidance: generated changes need review and testing; no independent safety evaluation is inferred.",
+          "supports_zh": "厂商说明：生成的修改需要审查和测试；不推导独立安全结论。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        }
+      ]
+    },
+    {
+      "lesson_id": "166",
+      "sources": [
+        {
+          "id": "princeton-analysis",
+          "title": "Princeton: Analysis of Algorithms",
+          "url": "https://introcs.cs.princeton.edu/java/41analysis/index.php",
+          "supports": "Growth orders, cost models and empirical testing.",
+          "supports_zh": "增长阶、成本模型与经验检验。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "princeton-slides",
+          "title": "Princeton COS226 spring 2025: Analysis of Algorithms",
+          "url": "https://www.cs.princeton.edu/courses/archive/spring25/cos226/lectures/14AnalysisOfAlgorithms.pdf",
+          "supports": "Separates mathematical frequency/cost models from measured observations.",
+          "supports_zh": "区分数学计数与实测观察。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "google-production",
+          "title": "Google ML Crash Course: Production ML systems",
+          "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+          "supports": "Current documented production responsibilities extend beyond model code; no numerical benchmark adopted.",
+          "supports_zh": "生产职责超出模型代码；不采用文档中的数量性经验作为本课基准。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": "2025-08-25",
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        }
+      ]
+    },
+    {
+      "lesson_id": "167",
+      "sources": [
+        {
+          "id": "berkeley-astar",
+          "title": "UC Berkeley CS188: Informed Search",
+          "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/informed.html",
+          "supports": "A* scoring, admissibility and consistency conditions.",
+          "supports_zh": "A*排序、可采纳性与一致性条件。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "nav2-smac",
+          "title": "Nav2: Smac Planner",
+          "url": "https://api.nav2.org/nav2-jazzy/html/md_nav2_smac_planner_README.html",
+          "supports": "Maintainer documentation of A*-based robot planners; no performance figures adopted.",
+          "supports_zh": "维护者介绍机器人A*规划器；不采用性能数字。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "nav2-tuning",
+          "title": "Nav2 rolling: Tuning Guide",
+          "url": "https://docs.nav2.org/rolling/configuration_and_development/tuning_guide/",
+          "supports": "Planner selection depends on robot shape, movement model and environment.",
+          "supports_zh": "规划器选择依赖机器人外形、运动模型与环境。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        }
+      ]
+    },
+    {
+      "lesson_id": "168",
+      "sources": [
+        {
+          "id": "faiss-metrics",
+          "title": "Faiss: MetricType and distances",
+          "url": "https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances",
+          "supports": "Inner product, cosine normalization and squared-L2 relationships.",
+          "supports_zh": "内积、余弦归一化与平方L2关系。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": "2024-12-03",
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "sbert-sim",
+          "title": "Sentence Transformers: Semantic Textual Similarity",
+          "url": "https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html",
+          "supports": "Multiple similarity functions are configurable for embedding comparison.",
+          "supports_zh": "嵌入比较可配置多种相似性函数。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        },
+        {
+          "id": "openai-embedding",
+          "title": "OpenAI: Vector embeddings",
+          "url": "https://developers.openai.com/api/docs/guides/embeddings",
+          "supports": "Vendor documentation of embedding representations and search use; no quality or price claim adopted.",
+          "supports_zh": "厂商介绍嵌入表示与搜索用途；不采用质量或价格主张。",
+          "checked": "2026-12-11",
+          "published_at": null,
+          "document_updated_at": null,
+          "observed_at": "2026-12-11",
+          "evidence_type": "primary technical documentation",
+          "review_due": "2027-03-11"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No real AI/API/network/package install/robot operation/performance or security benchmark performed by author.",
+    "Root owns executable offline examples and repository/build/deployment validation.",
+    "This is author inspection, with second AI-assisted review pending."
+  ]
+}

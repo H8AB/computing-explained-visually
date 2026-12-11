@@ -1,0 +1,11 @@
+Use case: scientific-educational. Original integrated teaching poster, exactly1024×1536 portrait. Cream paper/navy/teal/orange editorial illustration, friendly shop and AI-assistant context, precise diagrams, 48px safe margins, readable text, no watermark. Exact title "Branches, loops and short-circuit evaluation". Subtitle "Check the precondition before dividing."
+Top scene: a shop worker reviews an AI-suggested order filter. Small input table explicitly headed "Teaching inputs · totals in CNY cents": A count0 total0; B count2 total1200; C count3 total1200. Label "1200 cents = ¥12.00; threshold 500 cents = ¥5.00".
+Large numbered four-step visual process:
+1 "Start with []". Loop arrow visits A → B → C once in this order. "Valid nonnegative integer fields."
+2 "First check: count > 0". A reaches a decision diamond, takes a false branch to "skip A · no division". Draw no path from A into the division node. B and C take true paths forward.
+3 "Only then: total // count ≥ 500". Show B:1200//2=600 cents (¥6.00), true→keep B. C:1200//3=400 cents (¥4.00), false→skip C. Distinct arrows and identities.
+4 "Complete result: [B]". Result trace: [] after A → [B] after B → [B] after C.
+Small expression connecting guards: "count > 0 and total // count >= 500". Caption "Python and evaluates left first; false skips the right operand. // is floor division."
+Bottom contrasting failure path, orange caution: "Reversed order" followed by "total // count >= 500 and count > 0". On A draw "0 // 0 → division-by-zero exception" before the second check, with a stop sign. "Same logical ingredients, different executable behavior."
+Integrate AI assistant beside the guard inspection, dialogue "Which checks have already succeeded before this operation runs?". Final note "A guard is not full data validation. Other languages and operators may evaluate differently."
+No exercises, no performance benchmark. Mechanism must be taught with actual branches, skipped operation, loop order and results, not a text wall.

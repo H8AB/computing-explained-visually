@@ -1,0 +1,312 @@
+{
+  "id": "171",
+  "unit_id": "T04-L3",
+  "slug": "cache-mapping-replacement",
+  "track": "T04",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T04-L3",
+    "T04-L2"
+  ],
+  "prerequisites": [
+    "26",
+    "41"
+  ],
+  "original_title_zh": "给一台微型 CPU 做体检",
+  "original_title_en": "Inspecting a miniature CPU",
+  "season": 15,
+  "poster_revision": "0.15.0",
+  "current_context_ids": [
+    "s15-topic-171"
+  ],
+  "verified_at": "2026-12-11",
+  "minutes": 20,
+  "en": {
+    "title": "Memory accesses, cache mapping and replacement",
+    "dek": "A cache needs rules for placement, identification and replacement; capacity alone does not determine hits.",
+    "scenario": "An image or AI data-processing loop alternates two memory blocks that collide in one cache layout.",
+    "sections": [
+      {
+        "heading": "A memory access first identifies a whole cache line",
+        "paragraphs": [
+          "A hardware cache keeps copies of selected memory blocks near a processor. A hit finds the requested block already resident; a miss requires obtaining it from the next level under the chosen policy. Temporal locality means repeated data may be useful again soon, while spatial locality means nearby bytes may be used together. A finite cache exploits these patterns rather than storing all memory.",
+          "Our read-only model starts empty and uses four data lines, each sixteen bytes, for sixty-four bytes of data capacity. Metadata such as valid bits, tags and replacement state is additional. Byte addresses 0,64,0,64 refer to block numbers 0,4,0,4 because block=address//16. All four byte offsets are zero because offset=address mod 16. An address and a block number are different units."
+        ]
+      },
+      {
+        "heading": "Direct mapping forces a single destination",
+        "paragraphs": [
+          "The direct-mapped cache has four sets with one line each. For a block number B, index=B mod 4 and tag=B//4. The index selects the set, while a valid stored tag identifies which block occupies it; an offset selects a byte inside that block. Blocks 0 and 4 both map to index 0, but their tags are 0 and 1. Without checking the tag, the cache could confuse two different memory regions.",
+          "The first read of block 0 misses and fills set 0. Block 4 then misses and replaces it. The next block 0 misses and replaces block 4, and the final block 4 misses again. Outcomes are miss,miss,miss,miss even though sets 1,2,3 remain empty. After their initial compulsory misses, the continued misses illustrate a mapping conflict, not a lack of total capacity for these two blocks."
+        ]
+      },
+      {
+        "heading": "Associativity changes placement freedom, not data capacity",
+        "paragraphs": [
+          "Keep the same four data lines but organize them as two sets with two ways per set. Now index=B mod 2 and tag=B//2. Both blocks still select set 0, but their tags are 0 and 2 because the address partition changed. Each block can occupy either of that set’s two ways. The first two reads miss and fill separate ways, so the next two reads hit.",
+          "The outcome sequence is miss,miss,hit,hit: two misses and two hits, compared with four misses before. Do not copy the direct-mapped tag 1 onto block 4 in this organization; tags depend on how index bits are allocated. Both caches hold sixty-four bytes of data, and the benefit comes from allowing two colliding blocks to coexist. The example is not secretly comparing a larger cache with a smaller one."
+        ]
+      },
+      {
+        "heading": "Replacement policy matters when the selected set is full",
+        "paragraphs": [
+          "Placement says where a block may go; replacement says which resident line to evict when a miss needs a full set. Least recently used, or LRU, chooses the line accessed least recently within that set. The main fixture uses an LRU-capable two-way model, but after filling its two empty ways it only hits, so no victim is selected. In a separate fresh run from an empty two-way cache, read byte addresses 0,64,0,128, giving blocks 0,4,0,8. The first two fill set 0; reading block 0 again makes it most recent. Bringing in block 8 then evicts the least-recent block 4, leaving blocks 0 and 8. Direct mapping has no alternative victim once the index is fixed.",
+          "More associativity requires additional tag comparisons and can affect circuit area, power and hit latency; replacement metadata also has a cost. Different access patterns or policies can change which design wins. Writes, dirty-line writeback, coherence and multiple cache levels require further rules beyond our read trace. A lower miss count alone cannot establish an elapsed-time speedup without hit/miss costs and the rest of the workload."
+        ]
+      },
+      {
+        "heading": "AI data reuse still competes for limited residency",
+        "paragraphs": [
+          "NVIDIA’s current CUDA L2 cache-control guide, observed December 11, 2026, describes persisting and streaming access properties on supported devices. It also explains that concurrent kernels share the set-aside portion and that the benefit diminishes when requested persisting data exceeds it. This is device-specific implementation documentation, not evidence that every CPU or GPU implements our four-line mapping or exact LRU.",
+          "Tensor kernels can reuse data, yet a reuse helps only if the data is retained until needed. Layout, working-set size and competing accesses influence that residency. Software-level model key/value caches are a separate abstraction and must not be equated with this hardware cache. The offline program records offsets, indices, tags and contents for the fixed trace; it does not run a CPU/GPU benchmark, an AI model or a production cache profiler."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Memory accesses, cache mapping and replacement",
+      "nodes": [
+        {
+          "label": "Addresses",
+          "detail": "0,64,0,64 bytes → blocks 0,4,0,4; offset 0"
+        },
+        {
+          "label": "Direct",
+          "detail": "4 sets×1 way; block 4 index 0 tag 1"
+        },
+        {
+          "label": "Two-way",
+          "detail": "2 sets×2 ways; block 4 index 0 tag 2"
+        },
+        {
+          "label": "Outcomes",
+          "detail": "DirectMMMM; two-wayMMHH; same 64-byte data capacity"
+        }
+      ],
+      "caption": "The tag changes with the mapping; the fixed two-way trace never needs an LRU victim.",
+      "alt": "A CPU reads byte addresses 0,64,0,64, corresponding to blocks 0 and 4 with zero offsets. A four-set one-way shelf forces both blocks into set 0, giving four misses. A two-set two-way shelf retains block 0/tag 0 and block 4/tag 2 together in set 0, giving two misses then two hits. Both have four sixteen-byte data lines."
+    },
+    "walkthrough": [
+      {
+        "title": "Decode addresses",
+        "text": "With 16-byte lines, 0/64/0/64 become blocks 0/4/0/4 and offsets 0/0/0/0."
+      },
+      {
+        "title": "Apply direct mapping",
+        "text": "Four sets use index=B mod 4,tag=B//4; tags 0 and 1 collide at index 0: four misses."
+      },
+      {
+        "title": "Apply two-way mapping",
+        "text": "Two sets use index=B mod 2,tag=B//2; tags 0 and 2 coexist at index 0: miss,miss,hit,hit."
+      },
+      {
+        "title": "Interpret the limit",
+        "text": "Data capacity is unchanged; this trace needs no two-way LRU victim and supplies no hardware timing result."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Equal cache capacity guarantees equal hit rates.",
+        "correction": "Placement constraints can make blocks evict one another while other sets remain unused."
+      },
+      {
+        "claim": "A memory block keeps the same tag under every organization.",
+        "correction": "The tag is the address portion left after offset and index; changing the set count changes it."
+      }
+    ],
+    "industry": {
+      "title": "Memory-performance diagnosis",
+      "body": "Inspect access layout, mapping and policies alongside miss counts; include metadata and hardware costs in comparisons."
+    },
+    "ai": {
+      "title": "GPU data residency",
+      "body": "Current L2 persistence controls influence retention on supported devices but share finite resources with other work."
+    },
+    "takeaways": [
+      "Decode byte address into block, index, tag and offset.",
+      "Compare equal data capacity when isolating placement effects.",
+      "Separate placement, replacement and actual execution timing."
+    ],
+    "glossary": [
+      {
+        "term": "Cache line",
+        "definition": "The block-sized unit stored and transferred by this cache model."
+      },
+      {
+        "term": "Tag",
+        "definition": "Stored address information used with an index to identify a resident block."
+      },
+      {
+        "term": "Set associativity",
+        "definition": "The number of alternative lines available inside one indexed set."
+      },
+      {
+        "term": "LRU",
+        "definition": "A replacement policy that evicts the least recently accessed line in the selected set."
+      }
+    ]
+  },
+  "zh": {
+    "title": "内存访问、缓存映射与替换策略",
+    "dek": "缓存需要放置、识别与替换规则；只知道容量，无法确定是否命中。",
+    "scenario": "图像或AI数据循环交替读取两个块，观察它们在不同组织中会不会互相挤出。",
+    "sections": [
+      {
+        "heading": "一次访问先识别整条缓存行",
+        "paragraphs": [
+          "硬件缓存把部分内存块的副本留在处理器附近。命中表示所需块已驻留，未命中则要按规则从下一层取回。时间局部性指刚用过的数据可能很快再用，空间局部性指相邻字节可能一起使用。有限缓存利用这些模式，并不能把全部内存都留在高速空间。",
+          "本课只读模型从空缓存开始，共4条数据行，每行16字节，合计64字节数据容量；有效位、tag和替换状态等元数据另计。字节地址0、64、0、64，用块号=地址//16得到0、4、0、4；用偏移=地址mod16得到四次偏移都为0。地址与块号具有不同单位，不能直接当作同一编号。"
+        ]
+      },
+      {
+        "heading": "直接映射强制每块只有一个目的位置",
+        "paragraphs": [
+          "直接映射缓存有4组，每组1行。块号B对应组索引B mod4、tag为B//4。索引选择组，有效位与保存的tag共同识别该组装的是哪一块，偏移再选择块内字节。块0与块4都进入索引0，但tag分别为0和1；若只看索引、不比tag，就可能把不同内存区域误当成相同数据。",
+          "第一次读块0未命中并填入组0；接着块4未命中并替换它；再次读块0又未命中并挤出块4；最后块4仍未命中。结果是四次未命中，组1、2、3却始终空着。前两次首次访问之后持续发生的未命中，说明这是映射冲突，不是总容量连这两个块都装不下。"
+        ]
+      },
+      {
+        "heading": "相联度改变放置自由，不增加数据容量",
+        "paragraphs": [
+          "保持总共4条数据行，改成2组、每组2路。此时组索引为B mod2，tag为B//2。两块仍选择组0，但tag分别变成0和2，因为地址分区已经改变；每块可以放在组内任一路。前两次读取未命中，分别占用空路，后两次便能命中，不必互相替换。",
+          "结果为未命中、未命中、命中、命中，相比直接映射的四次未命中少了两次。不能把原来块4的tag1照抄过来，因为tag取决于分给索引多少位。两个缓存都只有64字节数据容量，改进来自允许冲突块共存，而不是偷偷把一个较大缓存与较小缓存比较。"
+        ]
+      },
+      {
+        "heading": "缓存组满后怎样选择替换对象",
+        "paragraphs": [
+          "放置规则回答能放哪里，替换规则回答未命中且目标组已满时挤出谁。最近最少使用策略LRU，在该组内选择最长时间没有被访问的一行。主轨迹的两路模型具备LRU记录，但装入两个空路后只发生命中，没有发生替换。另起一次空缓存运行，读取字节地址0、64、0、128，即块0、4、0、8：前两次填满组0，第三次访问块0把它变为最近使用，第四次装入块8时挤出最久未访问的块4，最终保留块0与8。直接映射的索引确定后则没有另一行可选。",
+          "相联度增加通常需要更多tag比较，可能影响面积、功耗和命中延迟，替换元数据也有成本。不同访问模式或策略可能改变优劣。写入、脏行回写、一致性和多级缓存都还需要额外规则。没有命中与未命中代价、其他工作和系统信息，单凭未命中次数降低不能证明真实运行加速。"
+        ]
+      },
+      {
+        "heading": "AI数据复用也要竞争有限驻留空间",
+        "paragraphs": [
+          "2026年12月11日观察的NVIDIA CUDA L2缓存控制指南，在受支持设备上区分持久与流式访问属性，并说明并发内核共享预留区；希望保留的数据超过该区容量时，收益会下降。这是设备专属工程资料，不说明每种CPU或GPU都采用本例四行映射，也不保证它们使用精确LRU。",
+          "张量内核重复访问数据时，只有数据到再次使用时仍在缓存里，复用才可能受益。布局、工作集大小和竞争访问都影响驻留。模型键值缓存属于另一层软件抽象，不能与此处硬件缓存混为一谈。离线程序记录固定轨迹的偏移、索引、tag和内容，不做CPU/GPU实测，不运行AI模型或生产缓存分析器。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "内存访问、缓存映射与替换策略",
+      "nodes": [
+        {
+          "label": "解码",
+          "detail": "字节地址0/64/0/64，块号0/4/0/4，偏移均0"
+        },
+        {
+          "label": "直接映射",
+          "detail": "4组×1路；块4索引0、tag1"
+        },
+        {
+          "label": "两路相联",
+          "detail": "2组×2路；块4索引0、tag2"
+        },
+        {
+          "label": "结果",
+          "detail": "直接全未命中；两路先两次未命中再两次命中"
+        }
+      ],
+      "caption": "tag随映射而变；本例两路轨迹不需要进行LRU替换。",
+      "alt": "CPU读取0、64、0、64字节地址，对应块0和4且偏移全为零。四组单路缓存强制两块争组0，产生四次未命中。两组两路缓存让块0/tag0和块4/tag2同存组0，结果两次未命中后两次命中。两者均为4条16字节数据行。"
+    },
+    "walkthrough": [
+      {
+        "title": "解码地址",
+        "text": "16字节行使地址0/64/0/64对应块0/4/0/4，偏移0/0/0/0。"
+      },
+      {
+        "title": "直接映射",
+        "text": "4组用索引B mod4、tag B//4；tag0和1争索引0，四次都未命中。"
+      },
+      {
+        "title": "两路映射",
+        "text": "2组用索引B mod2、tag B//2；tag0和2在索引0共存，结果未、未、中、中。"
+      },
+      {
+        "title": "解释边界",
+        "text": "数据容量相同；主轨迹没有触发两路缓存的LRU替换，也不提供硬件耗时。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "缓存容量一样，命中率就一样。",
+        "correction": "放置限制可使两个块互相挤出，而其他组保持空闲。"
+      },
+      {
+        "claim": "一个内存块在任何缓存中tag都相同。",
+        "correction": "tag是去掉偏移与索引后的地址部分，组数改变会影响它。"
+      }
+    ],
+    "industry": {
+      "title": "内存性能诊断",
+      "body": "把布局、映射、策略与未命中次数一起检查，并纳入元数据与硬件代价。"
+    },
+    "ai": {
+      "title": "GPU数据驻留",
+      "body": "受支持设备的L2保留控制影响驻留倾向，但与其他工作共享有限空间。"
+    },
+    "takeaways": [
+      "把字节地址解码为块号、索引、tag与偏移。",
+      "隔离放置效应时比较相同数据容量。",
+      "分清放置、替换与实际运行耗时。"
+    ],
+    "glossary": [
+      {
+        "term": "缓存行",
+        "definition": "本模型按块存放与传输的数据单位。"
+      },
+      {
+        "term": "tag",
+        "definition": "与索引配合、识别驻留块的地址信息。"
+      },
+      {
+        "term": "组相联度",
+        "definition": "一个索引组内可选择的缓存行数。"
+      },
+      {
+        "term": "LRU",
+        "definition": "在目标组中替换最长时间未访问行的策略。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "cornell-cache",
+      "title": "Cornell CS3410 Spring2026: Caches",
+      "url": "https://courses.cs.cornell.edu/cs3410/2026sp/notes/caches.html",
+      "supports": "Cache locality, mapping, tag/index/offset and associativity; source course version Spring2026.",
+      "supports_zh": "局部性、映射、tag/索引/偏移与相联；课程版本2026春季。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null,
+      "source_version": "Cornell CS3410 Spring2026 course notes; publication date unknown"
+    },
+    {
+      "id": "berkeley-cache",
+      "title": "UC Berkeley CS61C: Direct Mapped Cache",
+      "url": "https://notes.cs61c.org/content/caches-ii/direct-mapped/",
+      "supports": "Placement, identification, replacement and write policy distinctions.",
+      "supports_zh": "放置、识别、替换和写入策略的区分。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    },
+    {
+      "id": "cuda-l2",
+      "title": "NVIDIA CUDA Programming Guide: L2 Cache Control",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/l2-cache-control.html",
+      "supports": "Current supported-device persistence controls and shared limited set-aside capacity; not the fixture implementation.",
+      "supports_zh": "当前受支持设备保留控制与共享有限预留区；不是本例缓存实现。",
+      "checked": "2026-12-11",
+      "published_at": null,
+      "observed_at": "2026-12-11",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-11"
+}
