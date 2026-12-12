@@ -1,0 +1,103 @@
+{
+  "reviewer": "AI second reviewer /root/seasons16_17_a, distinct from author /root/seasons16_17_c",
+  "status": "passed",
+  "unresolved_findings": [],
+  "resolved_findings": [
+    {
+      "lesson_id": "202",
+      "finding": "Original poster grouped hidden user burdens and electricity/cooling use as external costs even though they can be private or priced.",
+      "resolution": "Root used targeted built-in GPT edits in both languages to distinguish user burdens, paid costs and unpriced impacts borne by others. Reviewer actually re-viewed both final PNGs and confirmed all numerical flags and causal flows were preserved."
+    },
+    {
+      "lesson_id": "201-204",
+      "finding": "English auxiliary, source and radar strings had several joined words/dates or missing spaces.",
+      "resolution": "With root authorization, reviewer inserted comma/semicolon and currency-label spaces, repaired is/balance/through/collection/shutdown/to plus digits, and formatted June 18, 2026. No logic, identifier or numerical value changed; numeric-token sequences were asserted equal. Final sources and radar were reread. Author finalizer was not rerun."
+    }
+  ],
+  "lesson_fingerprints": {
+    "201": {
+      "path": "work/season17-staging/201-204/content/lessons/201.json",
+      "file_sha256": "bffbf39b79cd6ad8fdfe6c9ab303c120ebdb7ab3e96c282e89dc002f2b49b035",
+      "semantic_sha256": "221f3b000252220a2d033cb5d6fc8bf14953284d9887696bd8b8b9faa1a3de58"
+    },
+    "202": {
+      "path": "work/season17-staging/201-204/content/lessons/202.json",
+      "file_sha256": "5b49231a31dc9881bc7a37dd7ead65e9e9fc968b369794fa8bb4d7cb2bc4549f",
+      "semantic_sha256": "15bceee9fd0896c5ceb0315305f893d132462d8188031bf2be312b979951361f"
+    },
+    "203": {
+      "path": "work/season17-staging/201-204/content/lessons/203.json",
+      "file_sha256": "f711cd4a1aebdc26816e3839e11ffdac66a89ffd94d6d08ca610406d5a6df8ac",
+      "semantic_sha256": "e0b3ec128403e7a9a51969f536f0f82d6a987c65e3a1a23cb87f9e919130424d"
+    },
+    "204": {
+      "path": "work/season17-staging/201-204/content/lessons/204.json",
+      "file_sha256": "4ba30062dc208c0e2095c288844d5a4d8cbd1e0d5a27a01408312f022f9b8beb",
+      "semantic_sha256": "25f961e5613d73dc564513ec4de453954669ca73aff72ba3788878ea0f068420"
+    }
+  },
+  "lesson_checks": {
+    "201": "Read both complete source editions and all supporting fields. Matched fictional CNY monthly revenue 100×20=2000, cost 1500+0.03Q, totals 1800/2100, surpluses +200/−100 and average costs 0.18/0.105 to root decimal output. Checked continuous balance 16,666⅔ versus maximum whole non-loss count 16,666, plus 16,667 cost 2000.01. Both final posters show consistent cost curves, units, alternate contracts outside the ledger and unequal AI cost drivers. No market price or financial forecast is claimed.",
+    "202": "Read both complete editions and viewed original plus both root-corrected final PNGs. Matched supplied baseline flags T/F/F/T and revised T/T/T/T; two versus four passes are fictional, not an audit. Checked equivalent controls, accessible names, focus, status, text resizing and low-bandwidth path, AI alternative-text verification and data minimization. Resolved poster conflation of hidden user burdens with externalities: private electricity may already be paid; external impacts concern costs borne by others and not fully priced. Energy, mix/location/time and emissions are separate from any measured footprint. WCAG version date independently verified.",
+    "203": "Read both complete editions and matched self-selected 8/10 versus 6/10 and separate assigned 16/20 versus 12/20, each with a 20-percentage-point gap. Checked confounding, missing counterfactual, random comparability in expectation rather than guaranteed exact balance, follow-up, interference and assignment versus actual use. The two fictional examples are never represented as an actual experiment or significance test. Independently verified Fed publication date and survey scope plus Census publication, page revision and collection dates.",
+    "204": "Read both complete editions and compared frozen T/T/T, candidate T/F/T blocked, repaired T/T/T eligible for independent gates, canary then promotion and post-retirement routing against root output. Checked schema/authorization/retention gates distinct from task cases, broader evidence limits, remote service lifecycle versus local build, approved available replacement or refusal and inability to revive shutdown service by rollback. Both final posters preserve these mechanisms. Independently verified current API lifecycle definitions and observed Evals API/dashboard shutdown date; no API or real model evaluation is claimed."
+  },
+  "artifacts": [
+    {
+      "lesson_id": "201",
+      "language": "en",
+      "path": "work/season17-staging/201-204/visual-assets/en/201.png",
+      "sha256": "454cd94388fc2060387a73d694c09eecf877b6a65cbec2b52ec9b15443db53e4",
+      "inspection": "Viewed final English PNG. All monthly amounts, request volumes, average costs, continuous balance and integer limit are correct. Revenue remains fixed as costs rise and average cost falls. Alternate subscription/usage/hybrid patterns are explicitly separate from the ledger; fictional CNY and excluded costs are stated."
+    },
+    {
+      "lesson_id": "201",
+      "language": "zh",
+      "path": "work/season17-staging/201-204/visual-assets/zh/201.png",
+      "sha256": "12ec400d9f6c1822bfdee434571460e61769a38de81e44cf2c0b2565fecd3d0a",
+      "inspection": "Viewed final Chinese PNG. Weekly sample sums to 10,000; both main table rows and cost/average-cost curves match. Continuous balance 16,666⅔ is distinguished from the largest whole non-loss count. AI length, retries, retrieval and human review are integrated; currency and synthetic-price boundary are clear."
+    },
+    {
+      "lesson_id": "202",
+      "language": "en",
+      "path": "work/season17-staging/201-204/visual-assets/en/202.png",
+      "sha256": "25ff5d893982ca446389b05fbc0bb3294879134f3dbfa84707022b442f1c2110",
+      "inspection": "Viewed original and root-corrected final English PNG. Corrected right panel distinguishes user burdens from possible unpriced effects on others and notes electricity/cooling may already be paid. Four flags and equivalent task paths are unchanged. Energy-to-emissions flow, concrete repairs, AI alt-text limits and no-certification/no-footprint boundaries remain clear."
+    },
+    {
+      "lesson_id": "202",
+      "language": "zh",
+      "path": "work/season17-staging/201-204/visual-assets/zh/202.png",
+      "sha256": "cf66efd3cee6181cc2149d578a53f934ab83fa8a5f59f613d352513336f3d949",
+      "inspection": "Viewed original and root-corrected final Chinese PNG. The user time burden is not automatically called an externality; paid energy and manufacturing costs are separated from unpriced effects borne by others. Price399 is explicitly a teaching example. Four flags, repair mechanisms, energy chain, AI and data-minimization tradeoffs remain intact."
+    },
+    {
+      "lesson_id": "203",
+      "language": "en",
+      "path": "work/season17-staging/201-204/visual-assets/en/203.png",
+      "sha256": "f77c8e1a0ee7a1213dd3138d251d4009dd769c65893650a26bbcbe10f98f0e6a",
+      "inspection": "Viewed final English PNG. Self-selected groups show8/10=80% and6/10=60%; a crossed causal claim and confounder arrows explain the limit. Separate assigned groups show16/20 and12/20 with a20-point sample contrast. Assignment-versus-use caveat, survey metadata, assumptions and no-real-study/significance boundary are visible."
+    },
+    {
+      "lesson_id": "203",
+      "language": "zh",
+      "path": "work/season17-staging/201-204/visual-assets/zh/203.png",
+      "sha256": "304967f2c894ea9c8f33e5f8a573a22ce4ac23df050afb5ff77086322b3dc986",
+      "inspection": "Viewed final Chinese PNG. Both20-point gaps use correct denominators. Skill/workload affect self-selection and outcome; random assignment is a separate design with stated outcome/follow-up/interference conditions. Assignment is distinguished from actual use. The survey table and AI decision application do not claim a real experiment."
+    },
+    {
+      "lesson_id": "204",
+      "language": "en",
+      "path": "work/season17-staging/201-204/visual-assets/en/204.png",
+      "sha256": "013a000a2f375223a38469be84c982248e3f5b8484b85863ff04470a0999b16c",
+      "inspection": "Viewed final English PNG. Active/deprecated/shutdown states, exact three-case vectors and blocked middle case are correct. All-pass repair only opens further gates. Canary and promotion are staged; old route is crossed after shutdown, approved available routes remain, and absence of such a route leads to refusal. Local build and remote lifecycle are distinct."
+    },
+    {
+      "lesson_id": "204",
+      "language": "zh",
+      "path": "work/season17-staging/201-204/visual-assets/zh/204.png",
+      "sha256": "eed1627bfa69c2e303e8bb5264fc9aabb48ae5c70d303043da32d17657cc493c",
+      "inspection": "Viewed final Chinese PNG. Old all-pass, candidate middle failure and repaired all-pass vectors match the fixture; task cases are limited evidence. Output/data/safety/capacity gates, small canary, promotion and available-approved fallback routes are clear. Shutdown blocks the old route and local code rollback cannot revive it; no live API/model benchmark is claimed."
+    }
+  ]
+}

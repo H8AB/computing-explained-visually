@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Next-token likelihood guides generation; it does not certify a factual claim."><meta name="color-scheme" content="light"><title>Language-model token probabilities and text generation · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/188-language-model-token-probabilities/index.html"><meta property="og:title" content="Language-model token probabilities and text generation"><meta property="og:description" content="Next-token likelihood guides generation; it does not certify a factual claim."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/188.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="en" data-lesson="188"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/188-language-model-token-probabilities/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/188-language-model-token-probabilities/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 16 / 188 · Deep dive · T09-L0 · <a href="../../../posters/en/188.png?v=0.16.0" data-open-poster>Enlarge</a></p><h1>Language-model token probabilities and text generation</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/04-how-ai-answers/index.html">04 · AI answers: rules, classification and generation</a> · <a href="../../../en/lessons/33-from-vectors-to-generative-models/index.html">33 · Neural networks and generative models</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/188.png?v=0.16.0" data-open-poster><img src="../../../posters/en/188.png?v=0.16.0" alt="Toy logits become probabilities, and a temperature of 2 flattens the distribution. At temperature 1, a draw of 0.65 selects B. After B changes the context, a new distribution and draw of 0.50 select EOS, leaving the visible output B." width="1024" height="1536" fetchpriority="high"></a><figcaption>Next-token likelihood guides generation; it does not certify a factual claim.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/188.png?v=0.16.0" download="188-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-12 · Next review 2027-06-12</p><p>A knowledge-assistant product separates decoding from evidence checking.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/04-how-ai-answers/index.html">AI answers: rules, classification and generation</a> · <a href="../../../en/lessons/33-from-vectors-to-generative-models/index.html">Neural networks and generative models</a></p><section class="reading-section" id="section-0"><h2>A token distribution is conditional on context</h2><p>A language model assigns scores to possible next tokens given the text already supplied. A token is an element of a tokenizer’s vocabulary, not necessarily a word. Our toy vocabulary contains only A, B and EOS, where EOS marks the end of a sequence. We supply synthetic logits ln 6, ln 3 and ln 1 rather than running a neural network or tokenizer.</p><p>Convert those scores using p_i=exp(z_i/T)/sum_j exp(z_j/T), with positive temperature T. At T=1 the weights are 6, 3, 1 and sum to 10, producing probabilities 0.6, 0.3, 0.1. Each number answers which next token is likely under this constructed context. It is not the probability that a sentence containing that token is true, useful or safe.</p></section><section class="reading-section" id="section-1"><h2>Temperature changes relative weights before selection</h2><p>At T=2 the weights become sqrt 6, sqrt 3 and 1. Normalizing produces approximately 0.472734, 0.334273, 0.192993, displayed as 0.473, 0.334, 0.193 in the poster. This flattens this particular distribution: A loses probability and the smaller alternatives gain it. Dividing probabilities themselves by two would not implement the stated formula; temperature acts on logits before normalization.</p><p>The ranking remains A above B above EOS for these logits at positive temperatures. Greedy decoding chooses the largest score, so its first choice is A; sampling can choose a lower-probability token. Temperature does not supply new evidence or correct a false premise. Real generation systems can add filters, constraints and other transformations, so record the actual decoding pipeline rather than attributing every difference to one parameter.</p></section><section class="reading-section" id="section-2"><h2>Sampling uses cumulative intervals and then changes context</h2><p>For the T=1 distribution, cumulative intervals are A:[0, 0.6), B:[0.6, 0.9), EOS:[0.9, 1). A fixed uniform draw u=0.65 falls in B’s interval, so append B to the context. This supplied draw makes the demonstration reproducible without pretending that B was the greedy choice. We use half-open intervals to give boundaries a precise interpretation.</p><p>The next distribution belongs to the new context and is supplied as A:0.1, B:0.2, EOS:0.7. Its cumulative intervals are [0, 0.1), [0.1, 0.3), [0.3, 1). The next draw u=0.50 falls in the EOS interval, so generation stops. The visible result is B; EOS is a control token rather than printed answer text. Reusing the first distribution would describe a different process.</p></section><section class="reading-section" id="section-3"><h2>Generation and learning answer different questions</h2><p>Training changes model parameters using examples and an objective; inference uses the resulting parameters and current context. This lesson supplies both distributions directly to isolate decoding. It does not demonstrate attention, gradient updates or a trained model’s generalization. A familiar-looking token sequence can be produced by many different underlying models, so a short trace does not identify the whole architecture.</p><p>For a full sequence, conditional probabilities combine along the selected path; individual high-probability tokens do not independently certify a factual conclusion. A knowledge assistant may retrieve sources or call a database before composing an answer, but source selection and verification are additional mechanisms. The model’s likelihood and the quality of evidence must be evaluated separately rather than collapsed into a single confidence-looking number.</p></section><section class="reading-section" id="section-4"><h2>Current products make decoding settings operational</h2><p>Hugging Face Transformers generation documentation, checked on December 12, 2026, describes greedy decoding, sampling and temperature among generation controls. The observed main documentation can change, so this lesson teaches the stable computation and records the source observation without freezing a product-version claim. No model is downloaded, evaluated or asked to generate the toy values.</p><p>In an AI product, record model identity, settings, relevant context and sampling information when investigating an output. A fixed seed alone need not guarantee identical text across versions or hardware. More variation may help creative exploration but does not prove factual reliability; lower variation also does not guarantee correctness. The poster connects token selection to a separate evidence-checking path for this reason.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Normalize</h3><p>Normalize logits ln 6, ln 3 and ln 1. At T = 1, obtain probabilities 0.6, 0.3 and 0.1.</p></div><div class="worked-step"><h3>Compare</h3><p>At T = 2, obtain approximately 0.472734, 0.334273 and 0.192993. Greedy decoding first selects A.</p></div><div class="worked-step"><h3>Sample and condition</h3><p>At T = 1, u = 0.65 selects B. Append B and use the new distribution 0.1, 0.2 and 0.7.</p></div><div class="worked-step"><h3>Stop</h3><p>The next draw, u = 0.50, lies in [0.3, 1), so it selects EOS. The visible output is B.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>A token probability is factual confidence.</h3><p>It is a conditional next-token probability under a model and decoding setup.</p></div><div class="distinction"><h3>Higher temperature provides more evidence.</h3><p>It changes selection weights; evidence requires other mechanisms.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>AI product settings</h2><p>Record the model and decoding controls when comparing outputs.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>Supported answers</h2><p>Retrieval, tools and source verification remain separate from token likelihood.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Normalize before selecting.</li><li>Recompute after appending a token.</li><li>Separate likelihood from truth.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Logit</dt><dd>An unnormalized score for a token.</dd></div><div><dt>Temperature</dt><dd>A positive scaling parameter applied before softmax.</dd></div><div><dt>EOS</dt><dd>A control token ending a sequence.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://huggingface.co/docs/transformers/main/en/main_classes/text_generation">Hugging Face Transformers generation</a><p>Observed greedy/sampling/temperature controls; main documentation, no model execution.</p><span>Source checked 2026-12-12</span></li><li><a href="https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.softmax.html">PyTorch — torch.nn.functional.softmax</a><p>Normalized exponential definition of softmax; the lesson computes a prescribed distribution without PyTorch or a trained model.</p><span>Source checked 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Actual SQLite schema migration and fixed interface, telemetry and token-distribution models.</p><pre><code>{
+  &quot;185&quot;: {
+    &quot;stale_stub_unit_result&quot;: {
+      &quot;status&quot;: &quot;paid&quot;,
+      &quot;amount_cents&quot;: 5000
+    },
+    &quot;provider_v2_with_v1_adapter&quot;: &quot;rejected missing status&quot;,
+    &quot;translated_v2_result&quot;: {
+      &quot;status&quot;: &quot;paid&quot;,
+      &quot;amount_cents&quot;: 5000
+    }
+  },
+  &quot;186&quot;: {
+    &quot;fallback_before_backfill&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;
+    ],
+    &quot;old_reader_before_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;transitional_reader_before_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;retired_code_fails_after_drop&quot;: [
+      &quot;old reader&quot;,
+      &quot;transitional fallback&quot;
+    ],
+    &quot;final_reader_after_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;dual_writer_after_drop&quot;: &quot;rejected retired name column&quot;,
+    &quot;final_writer_after_drop&quot;: &quot;Dee&quot;,
+    &quot;main_rows_after_rolled_back_probe&quot;: 3
+  },
+  &quot;187&quot;: {
+    &quot;error_fraction&quot;: 0.2,
+    &quot;nearest_rank_p95_ms&quot;: 1500,
+    &quot;trace_id&quot;: &quot;r5&quot;,
+    &quot;root_ms&quot;: 1500,
+    &quot;sequential_breakdown_ms&quot;: {
+      &quot;database&quot;: 100,
+      &quot;model&quot;: 1300,
+      &quot;other&quot;: 100
+    },
+    &quot;error_log_trace_id&quot;: &quot;r3&quot;,
+    &quot;production_measurement&quot;: false
+  },
+  &quot;188&quot;: {
+    &quot;T1_probabilities&quot;: [
+      0.6,
+      0.3,
+      0.1
+    ],
+    &quot;T2_probabilities&quot;: [
+      0.472734,
+      0.334273,
+      0.192993
+    ],
+    &quot;greedy_first&quot;: &quot;A&quot;,
+    &quot;sampled_steps&quot;: [
+      &quot;B&quot;,
+      &quot;EOS&quot;
+    ],
+    &quot;visible_output&quot;: &quot;B&quot;,
+    &quot;real_model&quot;: false
+  }
+}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;SQLite migration plus fixed interface, telemetry and next-token models.&quot;&quot;&quot;
+import json,math,sqlite3
+
+def payment_adapter(payload,version=1):
+    field=&#x27;status&#x27; if version==1 else &#x27;state&#x27;
+    if field not in payload or payload[field]!=&#x27;paid&#x27; or type(payload.get(&#x27;amount_cents&#x27;)) is not int:raise ValueError(&#x27;provider contract mismatch&#x27;)
+    return {&#x27;status&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:payload[&#x27;amount_cents&#x27;]}
+
+def contracts():
+    v1={&#x27;status&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:5000};v2={&#x27;state&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:5000}
+    try:payment_adapter(v2)
+    except ValueError:failure=&#x27;rejected missing status&#x27;
+    return {&#x27;stale_stub_unit_result&#x27;:payment_adapter(v1),&#x27;provider_v2_with_v1_adapter&#x27;:failure,&#x27;translated_v2_result&#x27;:payment_adapter(v2,2)}
+
+def migration():
+    db=sqlite3.connect(&#x27;:memory:&#x27;);db.execute(&#x27;CREATE TABLE users(id INTEGER PRIMARY KEY,name TEXT NOT NULL)&#x27;);db.executemany(&#x27;INSERT INTO users VALUES (?,?)&#x27;,[(1,&#x27;Ana&#x27;),(2,&#x27;Bo&#x27;)])
+    db.execute(&#x27;ALTER TABLE users ADD COLUMN display_name TEXT&#x27;)
+    fallback_before=[r[0] for r in db.execute(&#x27;SELECT COALESCE(display_name,name) FROM users ORDER BY id&#x27;)]
+    db.execute(&#x27;UPDATE users SET display_name=name&#x27;);db.execute(&#x27;INSERT INTO users VALUES (?,?,?)&#x27;,(3,&#x27;Cy&#x27;,&#x27;Cy&#x27;))
+    old=[r[0] for r in db.execute(&#x27;SELECT name FROM users ORDER BY id&#x27;)];transitional=[r[0] for r in db.execute(&#x27;SELECT COALESCE(display_name,name) FROM users ORDER BY id&#x27;)]
+    assert db.execute(&#x27;SELECT COUNT(*) FROM users WHERE display_name IS NULL&#x27;).fetchone()[0]==0
+    # Only after old writers/readers and fallback code retire, use display_name alone.
+    db.execute(&#x27;ALTER TABLE users DROP COLUMN name&#x27;)
+    failures=[]
+    for label,query in [(&#x27;old reader&#x27;,&#x27;SELECT name FROM users&#x27;),(&#x27;transitional fallback&#x27;,&#x27;SELECT COALESCE(display_name,name) FROM users&#x27;)]:
+        try:db.execute(query).fetchall()
+        except sqlite3.OperationalError:failures.append(label)
+    final=[r[0] for r in db.execute(&#x27;SELECT display_name FROM users ORDER BY id&#x27;)]
+    db.execute(&#x27;SAVEPOINT final_writer_probe&#x27;)
+    try:db.execute(&#x27;INSERT INTO users(id,name,display_name) VALUES (?,?,?)&#x27;,(4,&#x27;Dee&#x27;,&#x27;Dee&#x27;))
+    except sqlite3.OperationalError:dual_writer=&#x27;rejected retired name column&#x27;
+    db.execute(&#x27;INSERT INTO users(id,display_name) VALUES (?,?)&#x27;,(4,&#x27;Dee&#x27;))
+    new_write=db.execute(&#x27;SELECT display_name FROM users WHERE id=4&#x27;).fetchone()[0]
+    db.execute(&#x27;ROLLBACK TO final_writer_probe&#x27;);db.execute(&#x27;RELEASE final_writer_probe&#x27;)
+    remaining=db.execute(&#x27;SELECT COUNT(*) FROM users&#x27;).fetchone()[0];db.close()
+    return {&#x27;fallback_before_backfill&#x27;:fallback_before,&#x27;old_reader_before_drop&#x27;:old,&#x27;transitional_reader_before_drop&#x27;:transitional,&#x27;retired_code_fails_after_drop&#x27;:failures,&#x27;final_reader_after_drop&#x27;:final,&#x27;dual_writer_after_drop&#x27;:dual_writer,&#x27;final_writer_after_drop&#x27;:new_write,&#x27;main_rows_after_rolled_back_probe&#x27;:remaining}
+
+def summarize(durations,successes):
+    if not durations or len(durations)!=len(successes):raise ValueError(&#x27;paired nonempty observations required&#x27;)
+    ordered=sorted(durations);return {&#x27;error_fraction&#x27;:sum(not x for x in successes)/len(successes),&#x27;nearest_rank_p95_ms&#x27;:ordered[math.ceil(.95*len(ordered))-1]}
+
+def telemetry():
+    result=summarize([100,200,300,900,1500],[True,True,False,True,True]);result.update({&#x27;trace_id&#x27;:&#x27;r5&#x27;,&#x27;root_ms&#x27;:1500,&#x27;sequential_breakdown_ms&#x27;:{&#x27;database&#x27;:100,&#x27;model&#x27;:1300,&#x27;other&#x27;:100},&#x27;error_log_trace_id&#x27;:&#x27;r3&#x27;,&#x27;production_measurement&#x27;:False});return result
+
+def softmax(logits,temperature=1):
+    if temperature&lt;=0:raise ValueError(&#x27;positive temperature required&#x27;)
+    z=[x/temperature for x in logits];peak=max(z);w=[math.exp(x-peak) for x in z];return [x/sum(w) for x in w]
+
+def sample(probabilities,u):
+    if not 0&lt;=u&lt;1 or not math.isclose(sum(probabilities),1):raise ValueError(&#x27;normalized distribution and u in [0,1) required&#x27;)
+    total=0
+    for token,p in zip([&#x27;A&#x27;,&#x27;B&#x27;,&#x27;EOS&#x27;],probabilities):
+        total+=p
+        if u&lt;total:return token
+    raise ValueError(&#x27;invalid probabilities&#x27;)
+
+def generation():
+    logits=[math.log(6),math.log(3),0];p=softmax(logits);q=softmax(logits,2)
+    return {&#x27;T1_probabilities&#x27;:[round(x,6) for x in p],&#x27;T2_probabilities&#x27;:[round(x,6) for x in q],&#x27;greedy_first&#x27;:&#x27;A&#x27;,&#x27;sampled_steps&#x27;:[sample(p,.65),sample([.1,.2,.7],.50)],&#x27;visible_output&#x27;:&#x27;B&#x27;,&#x27;real_model&#x27;:False}
+
+def run():return {&#x27;185&#x27;:contracts(),&#x27;186&#x27;:migration(),&#x27;187&#x27;:telemetry(),&#x27;188&#x27;:generation()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/software-contracts-and-telemetry">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-12 · Operational decoding settings</p><h3>Operational decoding settings</h3><p>The observed generation guide documents greedy/sampling modes and temperature controls.</p><p><b>Course interpretation：</b>Record model, context and decoding settings, and keep factual evidence separate from token likelihood.</p><p class="metadata">Main documentation can change; toy logits and draws are synthetic, with no model download or execution.</p><a href="https://huggingface.co/docs/transformers/main/en/main_classes/text_generation">Hugging Face · Transformers Generation</a><p class="metadata"><a href="../../../en/lessons/188-language-model-token-probabilities/index.html">188</a> · Source checked 2026-12-12 · Next review 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/187-observability-metrics-logs-traces/index.html"><span>Previous lesson</span><strong>Observability: metrics, logs and distributed traces</strong></a><a href="../../../en/lessons/189-classification-thresholds-confusion-matrix/index.html"><span>Next lesson</span><strong>Classification thresholds, confusion matrices and calibration</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/188.png?v=0.16.0" alt="Toy logits become probabilities, and a temperature of 2 flattens the distribution. At temperature 1, a draw of 0.65 selects B. After B changes the context, a new distribution and draw of 0.50 select EOS, leaving the visible output B."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

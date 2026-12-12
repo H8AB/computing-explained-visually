@@ -1,0 +1,311 @@
+{
+  "id": "200",
+  "unit_id": "T12-L0",
+  "slug": "digital-service-value-chain",
+  "track": "T12",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L0",
+    "T04-L5"
+  ],
+  "prerequisites": [
+    "01",
+    "63"
+  ],
+  "original_title_zh": "一次点击背后有哪些行业",
+  "original_title_en": "The computing world behind a click",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-200"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "The digital-service value chain",
+    "dek": "Separate the request, payment and supply relationships behind an assistant.",
+    "scenario": "An organisation buys a knowledge assistant for its employees.",
+    "sections": [
+      {
+        "heading": "One service combines several organisations",
+        "paragraphs": [
+          "A worker asks a knowledge assistant for a policy explanation. The interface may look like one product, but delivering a useful answer combines application software, permitted documents, retrieval, a model service, networking and physical computing infrastructure. A value chain follows the activities and relationships that enable the service. It helps distinguish who uses a product, who pays for it, who operates it and who supplies underlying capabilities.",
+          "Our fictional organisation buys an application service for employees. The app operator manages the user interface and reliability, while a source-rights worker manages permitted material. A contracted model provider supplies generation. Some roles may belong to the same firm in reality, or several suppliers may share a role. The diagram separates responsibilities for explanation; it does not claim a universal corporate structure or assign market shares."
+        ]
+      },
+      {
+        "heading": "Follow the request without confusing a supply chain",
+        "paragraphs": [
+          "The user sends a question to the app. The app retrieves authorised source excerpts, then uses the model API to generate a draft with context. Results return through the app to the user. The poster shows retrieval and model calls as separate app dependencies, not a packet path through the entire industrial chain. The companion lists app, retrieval and model API as the involved runtime stages of the simplified normal route.",
+          "Below that request path, an amber dependency web describes how services are supplied. A model provider can rely on cloud or data-centre capacity; a data centre needs chips, networking, electricity and cooling. Chip design, manufacturing and equipment are further activities. A user request does not travel to a chip factory each time it runs. Installed hardware and previously trained models embody earlier production and investment."
+        ]
+      },
+      {
+        "heading": "Payment and value are different flows",
+        "paragraphs": [
+          "In the teaching contract, the organisation pays the app supplier, and the app supplier pays contracted providers. Those green payment arrows differ from the blue request and response arrows. Documents or telemetry can move under permissions that do not mirror invoice relationships. An employee may be a user while their employer is the customer, so a design that delights one party can still fail another party’s budget, compliance or workflow requirements.",
+          "Creating value means helping someone achieve a worthwhile outcome; capturing value means receiving payment or another benefit under a particular arrangement. Neither follows directly from being technically central in the diagram. Open-source components may create substantial value without a per-request licence payment, while support and hosting can be paid services. This lesson records roles and flows, not a monetary valuation or an investment recommendation."
+        ]
+      },
+      {
+        "heading": "An outage exposes the dependency boundary",
+        "paragraphs": [
+          "With retrieval and the model API available, the app can return a generated answer with source references. If the model API is unavailable but retrieval remains available, our approved degraded route returns source excerpts only. It explicitly tells the user that generation is unavailable. The fallback preserves some usefulness without pretending that excerpts are a newly generated answer or silently replacing the provider with an unreviewed service.",
+          "A replacement supplier must satisfy interface compatibility, data permissions, quality requirements and capacity needs. Two different app suppliers may share the same underlying cloud or model, so a second contract does not guarantee independent failure exposure. Caching, multiple providers and local execution can change dependencies, but each adds maintenance, consistency or resource costs. Responsibilities should be assigned before an incident rather than discovered during one."
+        ]
+      },
+      {
+        "heading": "AI demand connects software to physical constraints",
+        "paragraphs": [
+          "The observed OECD AI-stack material separates physical inputs, hardware, data, tooling, models and applications. IEA work connects AI infrastructure to electricity and wider energy systems. These primary sources support examining underlying dependencies; this lesson does not import their forecasts as a measurement of our fictional assistant. A useful diagram keeps material constraints visible without assuming every component has the same scarcity or bargaining power.",
+          "The offline example selects a normal or degraded service route from supplied availability flags. It sends no user request, moves no private document and measures no provider uptime, cost or market concentration. For an actual procurement decision, contracts, source permissions, operational evidence and substitution tests would need current inspection. The durable skill is reading the relationship between a useful service and the several activities needed to sustain it."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "The digital-service value chain",
+      "nodes": [
+        {
+          "label": "1 · Identify the customer",
+          "detail": "Organisation pays the app supplier; employees use the assistant."
+        },
+        {
+          "label": "2 · Trace the service",
+          "detail": "App retrieves permitted excerpts, calls model API, returns an answer."
+        },
+        {
+          "label": "3 · Separate dependencies",
+          "detail": "Cloud/chips/power support production; payment paths differ from request paths."
+        },
+        {
+          "label": "4 · Handle the outage",
+          "detail": "Model API unavailable → approved retrieval-only route; tell the user generation is unavailable."
+        }
+      ],
+      "caption": "Synthetic teaching model; see assumptions.",
+      "alt": "1 · Identify the customer: Organisation pays the app supplier; employees use the assistant.；2 · Trace the service: App retrieves permitted excerpts, calls model API, returns an answer.；3 · Separate dependencies: Cloud/chips/power support production; payment paths differ from request paths.；4 · Handle the outage: Model API unavailable → approved retrieval-only route; tell the user generation is unavailable."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Identify the customer",
+        "text": "Organisation pays the app supplier; employees use the assistant."
+      },
+      {
+        "title": "2 · Trace the service",
+        "text": "App retrieves permitted excerpts, calls model API, returns an answer."
+      },
+      {
+        "title": "3 · Separate dependencies",
+        "text": "Cloud/chips/power support production; payment paths differ from request paths."
+      },
+      {
+        "title": "4 · Handle the outage",
+        "text": "Model API unavailable → approved retrieval-only route; tell the user generation is unavailable."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Every request travels through chip manufacturing.",
+        "correction": "Manufacturing supplies installed hardware; it is not a runtime packet hop."
+      },
+      {
+        "claim": "Two suppliers always remove shared failure risk.",
+        "correction": "They may share cloud, model or infrastructure dependencies."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Procurement and operations depend on responsibilities beyond the interface."
+    },
+    "ai": {
+      "title": "AI in the mechanism",
+      "body": "AI generation connects app services to models and physical infrastructure."
+    },
+    "takeaways": [
+      "Distinguish user, payer and operator.",
+      "Label each arrow by its relationship.",
+      "Review substitutes and degraded routes."
+    ],
+    "glossary": [
+      {
+        "term": "Value chain",
+        "definition": "Activities and relationships contributing to a service."
+      },
+      {
+        "term": "Supply dependence",
+        "definition": "Reliance on another capability or resource."
+      },
+      {
+        "term": "Degraded service",
+        "definition": "A reduced, explicitly communicated service mode."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数字服务的产业分工与价值流",
+    "dek": "区分知识助手背后的请求、付款与供应关系。",
+    "scenario": "一个组织为员工购买知识助手。",
+    "sections": [
+      {
+        "heading": "一个服务往往由多个组织共同提供",
+        "paragraphs": [
+          "员工向知识助手询问政策，界面看起来像一个产品，但有用回答背后组合了应用软件、获准使用的文档、检索、模型服务、网络和实体计算设施。价值链跟踪使服务成为可能的活动与关系，帮助区分谁使用、谁付费、谁运营，以及谁供应底层能力。",
+          "本例的虚构组织购买面向员工的应用服务。应用运营者负责界面与可靠性，资料人员负责允许使用的内容，合同模型服务商负责生成。现实中几个角色可能属于同一公司，也可能一个角色由多家供应商承担。图中为解释责任而拆分角色，不声称行业有统一公司结构，也不分配市场份额。"
+        ]
+      },
+      {
+        "heading": "跟踪请求，但别把它误画成供应链",
+        "paragraphs": [
+          "用户把问题发给应用，应用检索获准使用的来源片段，再携带上下文调用模型API生成草稿，结果通过应用返回用户。图中检索和模型调用是应用的两项独立服务依赖，不是穿过整个产业链的网络包路线。配套程序把应用、检索与模型API列为简化正常路径涉及的运行阶段。",
+          "请求路径下方的琥珀色网络解释供应关系：模型提供商可依赖云或数据中心容量，数据中心又需要芯片、网络、电力与冷却，芯片设计、制造和设备属于更上游活动。每次请求并不会去一趟芯片工厂。已经安装的硬件与预先训练的模型，承载了更早发生的生产和投入。"
+        ]
+      },
+      {
+        "heading": "付款与价值形成不同的流",
+        "paragraphs": [
+          "教学合同中，组织向应用服务商付费，应用服务商向合同供应商付费。绿色付款箭头不同于蓝色请求与结果箭头，文档和遥测数据的权限关系也不一定与账单一致。员工是使用者，雇主可能才是付费客户；让一方满意的设计，仍可能不符合另一方的预算、合规或工作流程要求。",
+          "创造价值是帮助人们实现有意义的结果，获取价值则是在特定安排下得到付款或其他收益。两者都不能仅凭图中技术位置重要就推断。开源组件可以不收逐次许可费却创造大量价值，支持和托管也可能是收费服务。本课记录角色与流向，不对企业进行货币估值，也不提供投资判断。"
+        ]
+      },
+      {
+        "heading": "故障让依赖边界显现",
+        "paragraphs": [
+          "检索与模型API都可用时，应用能够返回带来源引用的生成回答。如果模型API不可用但检索可用，本例预先批准的降级路径只返回来源片段，并明确告知用户生成服务不可用。它保留部分用途，却不把片段冒充新生成回答，也不悄悄换成未经审查的其他服务商。",
+          "替代供应商必须满足接口兼容、数据权限、质量要求与容量条件。两家应用服务商也许依赖同一家云或模型，因此第二份合同不保证故障风险独立。缓存、多服务商与本地运行都能改变依赖，但也引入维护、一致性或资源成本。应在事故前分配责任，避免故障时才发现责任缺口。"
+        ]
+      },
+      {
+        "heading": "AI需求把软件与物理约束连接起来",
+        "paragraphs": [
+          "本次观察的OECD AI分层资料区分物理投入、硬件、数据、工具、模型和应用，IEA资料把AI基础设施与电力及能源系统相连。这些一手来源支持检查底层依赖，但本课没有把其中预测当作虚构助手的实测数据。有效的产业图应让实体约束可见，又不能假定每个部件同样稀缺或拥有相同议价能力。",
+          "离线例子根据给定可用状态选择正常或降级服务，不发送用户请求，不移动私有文档，也不测量供应商可用率、成本或市场集中度。实际采购还需检查当前合同、来源权限、运行证据与替代测试。这里长期有用的能力，是读懂服务价值与支撑它持续运行的多项活动之间的关系。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "数字服务的产业分工与价值流",
+      "nodes": [
+        {
+          "label": "1 · 识别客户与用户",
+          "detail": "组织向应用服务商付费，员工使用助手。"
+        },
+        {
+          "label": "2 · 跟踪服务",
+          "detail": "应用检索获准片段，调用模型API，再返回回答。"
+        },
+        {
+          "label": "3 · 分开依赖关系",
+          "detail": "云、芯片、电力支撑生产，付款路径不等于请求路径。"
+        },
+        {
+          "label": "4 · 处理故障",
+          "detail": "模型API不可用时走已批准的仅检索路径，告知生成服务不可用。"
+        }
+      ],
+      "caption": "教学模型，条件与限制见正文。",
+      "alt": "1 · 识别客户与用户: 组织向应用服务商付费，员工使用助手。；2 · 跟踪服务: 应用检索获准片段，调用模型API，再返回回答。；3 · 分开依赖关系: 云、芯片、电力支撑生产，付款路径不等于请求路径。；4 · 处理故障: 模型API不可用时走已批准的仅检索路径，告知生成服务不可用。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 识别客户与用户",
+        "text": "组织向应用服务商付费，员工使用助手。"
+      },
+      {
+        "title": "2 · 跟踪服务",
+        "text": "应用检索获准片段，调用模型API，再返回回答。"
+      },
+      {
+        "title": "3 · 分开依赖关系",
+        "text": "云、芯片、电力支撑生产，付款路径不等于请求路径。"
+      },
+      {
+        "title": "4 · 处理故障",
+        "text": "模型API不可用时走已批准的仅检索路径，告知生成服务不可用。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "每次请求都经过芯片制造工厂。",
+        "correction": "制造供应已经安装的硬件，不是运行时网络下一跳。"
+      },
+      {
+        "claim": "有两家供应商就消除了共同故障风险。",
+        "correction": "两者可能共用云、模型或基础设施。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "采购与运营涉及界面背后多方责任。"
+    },
+    "ai": {
+      "title": "机制中的AI",
+      "body": "AI生成把应用服务连接到模型与实体基础设施。"
+    },
+    "takeaways": [
+      "区分用户、付费者与运营者。",
+      "为每条箭头说明关系。",
+      "审查替代服务与降级路径。"
+    ],
+    "glossary": [
+      {
+        "term": "价值链",
+        "definition": "共同促成服务的活动与关系。"
+      },
+      {
+        "term": "供应依赖",
+        "definition": "对另一能力或资源的依赖。"
+      },
+      {
+        "term": "降级服务",
+        "definition": "明确告知用户的功能缩减模式。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "oecd-stack",
+      "title": "OECD: Securing AI compute",
+      "url": "https://www.oecd.org/en/publications/securing-ai-compute_7f96dc99-en/full-report.html",
+      "supports": "AI stack includes physical inputs, hardware, data, tooling, models and applications.",
+      "supports_zh": "AI分层包含物理投入、硬件、数据、工具、模型和应用。",
+      "checked": "2026-12-12",
+      "published_at": "2026-10-13",
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12",
+      "publication_date_status": "known",
+      "publication_date_source_url": "https://www.oecd.org/en/publications/securing-ai-compute_7f96dc99-en.html"
+    },
+    {
+      "id": "iea-ai",
+      "title": "IEA: Energy and AI",
+      "url": "https://www.iea.org/reports/energy-and-ai",
+      "supports": "AI infrastructure and electricity-system connections; projections not this app measurement.",
+      "supports_zh": "AI基础设施与电力系统连接；预测不是本应用实测。",
+      "checked": "2026-12-12",
+      "published_at": "2025-04-10",
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "oecd-markets",
+      "title": "OECD: Artificial Intelligence markets",
+      "url": "https://www.oecd.org/en/publications/artificial-intelligence-markets_d531d73f-en/full-report.html",
+      "supports": "Competition and dependence across AI market segments; no shares imported.",
+      "supports_zh": "AI不同市场环节的竞争与依赖；不引入份额。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

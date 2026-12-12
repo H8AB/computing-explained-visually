@@ -1,0 +1,292 @@
+{
+  "id": "181",
+  "unit_id": "T07-L0",
+  "slug": "database-records-history-truth",
+  "track": "T07",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T07-L0",
+    "T07-L1"
+  ],
+  "prerequisites": [
+    "09",
+    "19"
+  ],
+  "original_title_zh": "为什么订单不能只放在一个表格里",
+  "original_title_en": "When orders outgrow a spreadsheet",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-181"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Database records, data provenance and change history",
+    "dek": "A corrected order needs a current value and an explainable evidence trail.",
+    "scenario": "A retailer investigates a refund while an AI assistant prepares the sales report.",
+    "sections": [
+      {
+        "heading": "A record is a claim with an identity",
+        "paragraphs": [
+          "A database stores structured assertions about a world outside the database. In our synthetic retail example, order O42 initially has net_amount_cents=120 and currency=CNY, meaning CNY 1.20. The primary key distinguishes this order from other orders. It does not establish that the sale happened, that a receipt is genuine, or that its amount was entered correctly.",
+          "The first revision cites receipt-R7. Provenance records how a value was obtained: source documents, transformations, responsible actors and relevant times. These links make a claim inspectable. A foreign key can require a source identifier to exist in a source table, but cannot make the document truthful. Structural integrity and external verification answer different questions."
+        ]
+      },
+      {
+        "heading": "Append the correction without losing its cause",
+        "paragraphs": [
+          "A refund of 20 CNY cents changes the recorded net amount from 120 to 100 cents, or CNY 1.00. We append revision 2 with source refund-F2 and retain revision 1. The history key is the pair (order_id, revision), so O42 revision 1 and O42 revision 2 are distinct history rows rather than accidental duplicate orders.",
+          "The current view points to revision 2 and therefore returns 100. A report about the earlier recorded state can still inspect 120. This fixture uses append-only revisions to explain corrections; it is not a universal instruction to retain every personal datum forever. Retention, deletion rights and access policy must be designed for the actual organization and data."
+        ]
+      },
+      {
+        "heading": "Two times and one atomic update",
+        "paragraphs": [
+          "The refund becomes effective at 10:00 but is recorded at 10:05. These are different facts: business effective time answers when the change applies, while recorded time answers when the system learned it. An account reconstructed using present knowledge may differ from a report actually available at 10:02. The chosen time semantics must accompany an as-of query.",
+          "Appending the history row and updating the current pointer belong in one transaction: both succeed or neither does. Otherwise a crash could leave a current amount with no explaining revision. The offline implementation also rejects a stale revision update rather than silently overwriting a colleague’s correction. Identity tags such as clerk-3 record an actor; the tag alone is not authentication or a signature."
+        ]
+      },
+      {
+        "heading": "History, recovery and trust have separate boundaries",
+        "paragraphs": [
+          "An audit trail can explain a recorded change, but administrators with broad write access may still alter it unless controls protect that trail. Backups, restricted permissions and independent reconciliation serve different purposes. Recovering a deleted database from backup is different from answering who changed an amount, and neither operation automatically resolves a dispute with a customer.",
+          "A useful counterexample is a forged receipt faithfully imported and never modified. Every database constraint and history link could be internally consistent while the original claim remains false. Conversely, correcting an honest input mistake improves the current state without making the earlier state disappear. Review the source and the transformation rather than treating history length as a trust score."
+        ]
+      },
+      {
+        "heading": "AI reports need versioned evidence",
+        "paragraphs": [
+          "OpenAI’s File search guide, observed on December 12, 2026, describes retrieval from uploaded knowledge bases and file citations. It supplies a present-day reason to preserve stable source identities when assistants prepare reports. Our order example does not run that service: the assistant in the poster illustrates a report consumer that needs the current amount together with supporting revisions.",
+          "The assistant should distinguish the 100-cent current amount, the earlier 120-cent observation and the 20-cent refund. A citation helps a reader inspect evidence but does not prove that the source is authentic or current. W3C PROV supplies vocabulary for entities, activities and agents; our small schema is an original teaching model, not a complete implementation of that standard."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Database records, data provenance and change history",
+      "nodes": [
+        {
+          "label": "Order",
+          "detail": "O42; currency CNY"
+        },
+        {
+          "label": "Revision 1",
+          "detail": "120 cents; receipt-R7"
+        },
+        {
+          "label": "Revision 2",
+          "detail": "100 cents; refund-F2"
+        },
+        {
+          "label": "Two times",
+          "detail": "effective 10:00; recorded 10:05"
+        }
+      ],
+      "caption": "A corrected order needs a current value and an explainable evidence trail.",
+      "alt": "O42 records 120 cents from receipt-R7, then a 20-cent refund produces revision 2 at 100 cents. The refund is effective 10:00 and recorded 10:05. A transaction updates history and current together; an AI report links the current amount to both sources."
+    },
+    "walkthrough": [
+      {
+        "title": "Read the claim",
+        "text": "O42 revision 1 records 120 CNY cents from receipt-R7."
+      },
+      {
+        "title": "Apply refund",
+        "text": "Append revision 2 net 100 from refund-F2; refund amount 20."
+      },
+      {
+        "title": "Commit together",
+        "text": "Append history and update current atomically; reject stale revision."
+      },
+      {
+        "title": "Report with evidence",
+        "text": "Current 100; retain history 120, 100 and both source identifiers."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A database row proves a real transaction.",
+        "correction": "It records an assertion; source authentication and reconciliation remain separate."
+      },
+      {
+        "claim": "An audit trail replaces backups.",
+        "correction": "History explains changes, while backups support recovery from loss."
+      }
+    ],
+    "industry": {
+      "title": "Refund investigations",
+      "body": "Stable order and source identifiers connect customer support, finance and report versions."
+    },
+    "ai": {
+      "title": "Evidence for generated reports",
+      "body": "An assistant needs the selected revision and source links, not just an isolated number."
+    },
+    "takeaways": [
+      "Separate recorded claims from outside truth.",
+      "Keep source, actor and time semantics explicit.",
+      "Protect consistent updates and explain their limits."
+    ],
+    "glossary": [
+      {
+        "term": "Provenance",
+        "definition": "Information about sources and processes that produced a value."
+      },
+      {
+        "term": "Revision",
+        "definition": "An identified version of a recorded assertion."
+      },
+      {
+        "term": "Effective time",
+        "definition": "When a business fact applies, distinct from when it was entered."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数据库记录、数据来源与修改历史",
+    "dek": "订单更正后，既要说明当前金额，也要说明证据和修改过程。",
+    "scenario": "零售商核查退款争议，AI助手同时准备销售报表。",
+    "sections": [
+      {
+        "heading": "记录需要身份，也需要说明来源",
+        "paragraphs": [
+          "数据库保存的是对外部世界的结构化陈述。教学实例中，订单O42最初记录net_amount_cents=120、currency=CNY，即人民币1.20元。主键让这个订单与别的订单区分开，但不能单凭一行记录证明交易真的发生，也不能证明小票真实或录入无误。应先弄清“系统记了什么”，再讨论“外部事实是什么”。",
+          "版本1引用receipt-R7。数据来源信息还应说明转换过程、相关操作者与时间，让人能够追查某个值如何产生。外键可以要求来源编号确实存在于来源表，却不能使该文件自动可信。约束保证结构符合规则，外部核实检查证据与事实；这两类工作需要不同的依据。"
+        ]
+      },
+      {
+        "heading": "追加更正，让当前值与历史各司其职",
+        "paragraphs": [
+          "退款20分后，记录的订单净额从120分变为100分，即1.00元。本例追加版本2，来源为refund-F2，同时保留版本1。历史记录的唯一键是(order_id,revision)，因此O42的两个版本不是重复订单，而是对同一订单在不同记录阶段的陈述。金额单位一直是人民币分。",
+          "当前视图指向版本2，查询当前净额得到100；追查原先记录时，仍能看到120。本实例用只追加的版本历史解释更正，不把它当作无限期保存所有个人资料的通用政策。真实系统还需要根据资料性质安排保留期限、删除传播、访问权限和备份策略；来源可追溯不能代替这些决定。"
+        ]
+      },
+      {
+        "heading": "区分两种时间，并让更新一起完成",
+        "paragraphs": [
+          "退款在10:00生效，到10:05才录入。业务生效时间说明退款从何时适用；录入时间说明系统何时得知。现在回看10:02的业务状态，与在10:02当时能生成的报表，可能不是同一个问题。因此按时间还原数据前，必须说清使用哪一种时间，不能只给一个模糊的“时间戳”。",
+          "追加历史和更新当前指针要在同一事务中完成：全部成功，或全部不做。否则故障可能留下没有历史解释的当前值。离线实现还会拒绝拿旧版本覆盖新版本的修改，避免同事的更正被悄悄丢失。clerk-3这样的身份标签只是操作者记录，本身既不是身份认证，也不是数字签名。"
+        ]
+      },
+      {
+        "heading": "修改历史不能包办恢复与可信性",
+        "paragraphs": [
+          "修改账本可以解释记录怎样变化，但拥有广泛权限的管理员仍可能篡改它，因此还需保护历史的权限和审计流程。备份用于数据丢失后的恢复，来源核对用于检查外部证据，二者都与“谁在何时改了金额”不同。即使能恢复数据库，也不代表已经解决顾客关于交易真实性的争议。",
+          "反例是一张伪造小票被准确导入，以后再也没有修改。数据库约束与全部历史链接都可能内部一致，而最初陈述仍是假的。相反，纠正一次诚实的录入错误会改善当前状态，却不该伪装成原先从未出错。需要一起检查来源与转换过程，不能把历史记录多寡当成可信度评分。"
+        ]
+      },
+      {
+        "heading": "AI报表也要指明版本与证据",
+        "paragraphs": [
+          "2026年12月12日观察的OpenAI File search指南说明从已上传知识库检索并提供文件引用。这说明当下AI报表为何需要稳定的来源编号。本课没有运行该服务；图中的助手代表报表使用者：它既需要100分这个当前值，也需要能解释该值的两个版本与文件，不能只拿孤立数字生成结论。",
+          "助手应区分当前100分、原记录120分和20分退款。引用能帮助读者检查证据，但不能证明文件真实，也不能保证读到最新版本。W3C PROV用实体、活动和参与者描述来源关系；本课的小型表结构是原创教学模型，并非完整实现该标准。来源日期和检查日期在资料记录中分别保留。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "数据库记录、数据来源与修改历史",
+      "nodes": [
+        {
+          "label": "订单",
+          "detail": "O42；币种CNY"
+        },
+        {
+          "label": "版本1",
+          "detail": "120分；receipt-R7"
+        },
+        {
+          "label": "版本2",
+          "detail": "100分；refund-F2"
+        },
+        {
+          "label": "两种时间",
+          "detail": "生效10:00；录入10:05"
+        }
+      ],
+      "caption": "订单更正后，既要说明当前金额，也要说明证据和修改过程。",
+      "alt": "订单O42由小票记录120分，退款20分后版本2为100分。生效10:00、录入10:05。事务同时更新历史和当前值，AI报表连接两份来源。"
+    },
+    "walkthrough": [
+      {
+        "title": "读取陈述",
+        "text": "O42版本1由receipt-R7记录120分。"
+      },
+      {
+        "title": "记录退款",
+        "text": "退款20分，追加refund-F2支持的版本2，净额100分。"
+      },
+      {
+        "title": "一起提交",
+        "text": "历史与当前值原子更新，旧版本覆盖被拒绝。"
+      },
+      {
+        "title": "生成报表",
+        "text": "当前100分，历史保留120、100及两份来源。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "数据库中有一行，就证明交易发生。",
+        "correction": "记录的是陈述，仍需核对来源与外部事实。"
+      },
+      {
+        "claim": "有修改历史就不用备份。",
+        "correction": "历史解释修改，备份处理数据丢失后的恢复。"
+      }
+    ],
+    "industry": {
+      "title": "退款调查",
+      "body": "订单和来源编号把客服、财务与报表版本连接起来。"
+    },
+    "ai": {
+      "title": "AI报表证据",
+      "body": "生成报告时应带上选定版本与来源，而非只有一个金额。"
+    },
+    "takeaways": [
+      "区分系统记录与外部事实。",
+      "说明来源、操作者和时间含义。",
+      "保护一致更新，也说明证据边界。"
+    ],
+    "glossary": [
+      {
+        "term": "数据来源",
+        "definition": "产生某个值的来源和处理过程信息。"
+      },
+      {
+        "term": "版本",
+        "definition": "一条陈述的可识别历史状态。"
+      },
+      {
+        "term": "生效时间",
+        "definition": "业务事实从何时适用，与录入时间不同。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "prov",
+      "title": "W3C PROV Overview",
+      "url": "https://www.w3.org/TR/prov-overview/",
+      "supports": "Provenance vocabulary and scope; original teaching schema is not complete PROV.",
+      "supports_zh": "来源的概念与范围；小型实例不是完整PROV实现。",
+      "checked": "2026-12-12",
+      "published_at": "2013-04-30",
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "file-search",
+      "title": "OpenAI File search guide",
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "supports": "Observed retrieval and citation capability; no service run or source-authenticity guarantee.",
+      "supports_zh": "观察到检索与文件引用能力；没有运行服务，也不保证来源真实。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

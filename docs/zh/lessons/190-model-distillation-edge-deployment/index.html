@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="蒸馏通过训练传递行为，端侧效果仍取决于数据与目标设备。"><meta name="color-scheme" content="light"><title>模型蒸馏、端侧部署与能力取舍 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/190-model-distillation-edge-deployment/index.html"><meta property="og:title" content="模型蒸馏、端侧部署与能力取舍"><meta property="og:description" content="蒸馏通过训练传递行为，端侧效果仍取决于数据与目标设备。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/190.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="190"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/190-model-distillation-edge-deployment/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/190-model-distillation-edge-deployment/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 16 期 / 190 · 专题详解 · T09-L5 · <a href="../../../posters/zh/190.png?v=0.16.0" data-open-poster>点图放大</a></p><h1>模型蒸馏、端侧部署与能力取舍</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/53-compute-is-not-application-speed/index.html">53 · 计算性能与硬件瓶颈</a> · <a href="../../../zh/lessons/67-ai-progress-and-evaluation/index.html">67 · AI技术进展与评测证据</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/190.png?v=0.16.0" data-open-poster><img src="../../../posters/zh/190.png?v=0.16.0" alt="q=[.7,.2,.1]; s=[.6,.3,.1]; L=.828631；梯度[-.1,.1,0]; 质量、运行内存与设备限制" width="1024" height="1536" fetchpriority="high"></a><figcaption>蒸馏通过训练传递行为，端侧效果仍取决于数据与目标设备。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/190.png?v=0.16.0" download="190-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>相册与知识助手希望在手机上回答常见问题；不确定的情况可能需要拒答，或经允许后交给远端服务。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/67-ai-progress-and-evaluation/index.html">AI技术进展与评测证据</a> · <a href="../../../zh/lessons/53-compute-is-not-application-speed/index.html">计算性能与硬件瓶颈</a></p><section class="reading-section" id="section-0"><h2>学生向教师学习，不是把文件压小</h2><p>知识蒸馏是利用教师模型提供的信息训练学生模型。不同方法可以使用概率分布、生成的回答或中间表示。本课只取软目标分类损失，让读者看到目标分布怎样影响参数更新；它没有训练真实语言模型，也不能直接作为生产系统完整方案。是否采用较小架构，是另一个需要明确的设计选择。</p><p>设三类合成问题的教师分布q=[.7,.2,.1]，学生当前分布s=[.6,.3,.1]。如果只给“第1类正确”的硬标签，其他类别之间的相对可能性就被抹掉。软目标保留了这种分级关系，可能提供额外信号，但也可能传递教师的错误和偏差，不能把教师输出直接等同于事实。</p></section><section class="reading-section" id="section-1"><h2>跟完一次损失与梯度计算</h2><p>用自然对数定义软目标交叉熵L=−Σq_i ln(s_i)。代入得到−(.7 ln .6+.2 ln .3+.1 ln .1)，四舍五入为.828631纳特。两组概率各自总和都为1。这个数描述所选目标下的差异，不是测试准确率，更不能说明学生已获得教师的所有能力。 交叉熵包含教师分布自身的熵，因此两分布完全吻合时损失也未必为零，但梯度会归零。</p><p>当温度为1时，该损失对学生softmax前的logit求导，得到s−q=[−.1,+.1,0]。梯度下降是减去梯度，因此提高第1类、降低第2类的相对logit。提高温度可使分布更平缓，但实际蒸馏需一致处理教师和学生的温度与损失缩放；本课数值轨迹固定T=1，避免混用公式。</p></section><section class="reading-section" id="section-2"><h2>蒸馏与量化是两件事</h2><p>蒸馏改变训练方式，常用于让较小架构模仿指定行为；量化改变数值表示，例如用更少位保存某些权重。两种技术可以组合，却互不等价。蒸馏后的学生仍可使用float32，一个现有模型也可在没有教师训练的情况下做量化。把两者混叫“模型压缩”，容易掩盖质量变化的具体来源。</p><p>独立的存储算例有8个权重：float32每个4字节，共32字节；int8每个1字节，共8字节。这里没有计算缩放参数与元数据，也没有声称图中的学生只有8个权重。权重文件缩小不代表延迟必然下降，转换开销、不支持的算子、数据搬运与硬件内核都会影响结果。</p></section><section class="reading-section" id="section-3"><h2>把完整助手装进设备预算</h2><p>手机知识助手可先本地检索，再让学生模型生成回答；不确定时按规则拒答，或经允许使用云端。实际预算包括权重、临时激活、键值缓存及运行时开销。同一个模型文件，在更长上下文、更多并发或图像输入下，内存需求也可能变化，不能只看下载体积。</p><p>本地处理可减少网络传输，并支持离线使用，但应用存储、权限与备份仍需单独保护。较小学生可能在训练数据没有覆盖的罕见问题上失败。云端回退可增加覆盖，却带来连接、数据与成本依赖；产品应明确这些条件，不能一边回传请求，一边暗示所有处理都留在设备上。</p></section><section class="reading-section" id="section-4"><h2>用任务与设备证据评价能力取舍</h2><p>先用代表性任务检查质量，包括困难情形与不安全输出，再在目标设备测尾延迟、峰值内存、能耗与发热。与教师的一致率只能说明模仿程度；如果教师答错，一致仍然是错。许可、更新、离线失败方式与撤回故障模型的能力，也属于实际部署判断，不能只由一个排行榜分数替代。</p><p>早期蒸馏论文支持机制的历史来源；2026年12月12日观察的Google LiteRT-LM文档表明端侧执行仍是活跃产业方向，但没有证明本例的速度收益。本课没有下载或训练模型，也没有设备基准。可运行示例只核对损失、梯度与独立的存储算式，不能冒充真实AI能力测评。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>确定分布</h3><p>教师q与学生s各自总和为1，T=1。</p></div><div class="worked-step"><h3>计算损失</h3><p>−Σq ln s=.828631纳特。</p></div><div class="worked-step"><h3>解释梯度</h3><p>s−q=[−.1,.1,0]，下降更新须减去它。</p></div><div class="worked-step"><h3>检查独立表示</h3><p>8个float32权重32字节，对照int8的8字节，不含元数据。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>蒸馏就是量化。</h3><p>训练目标与数值表示是不同选择。</p></div><div class="distinction"><h3>文件小就保证助手更快。</h3><p>须在目标硬件与任务上测完整运行过程。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>产业情境</h2><p>端侧部署在连接、硬件限制、更新与运营成本之间取舍。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI联系</h2><p>学生近似训练信号覆盖的行为，可能继承错误并缺失能力。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>蒸馏通过训练传递行为，端侧效果仍取决于数据与目标设备。</li><li>端侧部署在连接、硬件限制、更新与运营成本之间取舍。</li><li>学生近似训练信号覆盖的行为，可能继承错误并缺失能力。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>蒸馏</dt><dd>使用教师模型提供的信息训练学生。</dd></div><div><dt>logit</dt><dd>softmax之前的分数，相对值决定类别概率。</dd></div><div><dt>量化</dt><dd>以受限数值格式表示模型中的数。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://arxiv.org/abs/1503.02531">Hinton, Vinyals and Dean — Distilling the Knowledge in a Neural Network</a><p>教师、学生与软目标方法的历史来源，不证明本课模型部署质量。</p><span>来源核对 2026-12-12</span></li><li><a href="https://developers.google.com/edge/litert-lm">Google AI Edge — LiteRT-LM</a><p>当前端侧部署生态，不转述厂商性能数字。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>固定分类、蒸馏、授权与网页请求防护示例。</p><pre><code>{
+  &quot;189&quot;: {
+    &quot;threshold_0.5&quot;: {
+      &quot;TP&quot;: 3,
+      &quot;FP&quot;: 1,
+      &quot;FN&quot;: 1,
+      &quot;TN&quot;: 3,
+      &quot;precision&quot;: 0.75,
+      &quot;recall&quot;: 0.75
+    },
+    &quot;threshold_0.7&quot;: {
+      &quot;TP&quot;: 2,
+      &quot;FP&quot;: 1,
+      &quot;FN&quot;: 2,
+      &quot;TN&quot;: 3,
+      &quot;precision&quot;: 0.6666666666666666,
+      &quot;recall&quot;: 0.5
+    },
+    &quot;brier&quot;: 0.175,
+    &quot;high_score_bin&quot;: {
+      &quot;size&quot;: 3,
+      &quot;mean_prediction&quot;: 0.8,
+      &quot;observed_positive_fraction&quot;: 0.6666666666666666
+    }
+  },
+  &quot;190&quot;: {
+    &quot;soft_target_cross_entropy_nats&quot;: 0.828631,
+    &quot;unit_temperature_logit_gradient&quot;: [
+      -0.1,
+      0.1,
+      0.0
+    ],
+    &quot;separate_storage_example&quot;: {
+      &quot;float32_weight_bytes&quot;: 32,
+      &quot;int8_weight_bytes&quot;: 8,
+      &quot;scale_metadata_excluded&quot;: true
+    },
+    &quot;trained_model_or_speed_measurement&quot;: false
+  },
+  &quot;191&quot;: [
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: true
+    },
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv8&quot;,
+      &quot;allowed&quot;: false
+    },
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;delete&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: false
+    },
+    {
+      &quot;user&quot;: &quot;admin&quot;,
+      &quot;action&quot;: &quot;delete&quot;,
+      &quot;record&quot;: &quot;inv8&quot;,
+      &quot;allowed&quot;: true
+    },
+    {
+      &quot;user&quot;: null,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: false
+    }
+  ],
+  &quot;192&quot;: {
+    &quot;valid&quot;: 200,
+    &quot;missing_token&quot;: 403,
+    &quot;wrong_origin&quot;: 403,
+    &quot;no_session&quot;: 401,
+    &quot;GET_mutation&quot;: 405,
+    &quot;fictional_cookie_flags&quot;: [
+      &quot;Secure&quot;,
+      &quot;HttpOnly&quot;,
+      &quot;SameSite=Lax&quot;
+    ]
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Finite, synthetic AI metrics and explicit authorization/request policies.&quot;&quot;&quot;
+import json,math
+SCORES=[.9,.8,.7,.6,.4,.3,.2,.1]
+LABELS=[1,1,0,1,0,1,0,0]
+
+def confusion(scores,labels,threshold):
+    if len(scores)!=len(labels) or not scores:raise ValueError(&#x27;paired nonempty data required&#x27;)
+    result=dict(TP=0,FP=0,FN=0,TN=0)
+    for score,label in zip(scores,labels):
+        key=(&#x27;TP&#x27; if label else &#x27;FP&#x27;) if score&gt;=threshold else (&#x27;FN&#x27; if label else &#x27;TN&#x27;);result[key]+=1
+    result[&#x27;precision&#x27;]=result[&#x27;TP&#x27;]/(result[&#x27;TP&#x27;]+result[&#x27;FP&#x27;]) if result[&#x27;TP&#x27;]+result[&#x27;FP&#x27;] else None
+    result[&#x27;recall&#x27;]=result[&#x27;TP&#x27;]/(result[&#x27;TP&#x27;]+result[&#x27;FN&#x27;]) if result[&#x27;TP&#x27;]+result[&#x27;FN&#x27;] else None
+    return result
+
+def classification():
+    high=[(p,y) for p,y in zip(SCORES,LABELS) if p&gt;=.7]
+    return {&#x27;threshold_0.5&#x27;:confusion(SCORES,LABELS,.5),&#x27;threshold_0.7&#x27;:confusion(SCORES,LABELS,.7),&#x27;brier&#x27;:round(sum((p-y)**2 for p,y in zip(SCORES,LABELS))/len(SCORES),6),&#x27;high_score_bin&#x27;:{&#x27;size&#x27;:len(high),&#x27;mean_prediction&#x27;:round(sum(p for p,y in high)/len(high),6),&#x27;observed_positive_fraction&#x27;:sum(y for p,y in high)/len(high)}}
+
+def distillation(teacher=(.7,.2,.1),student=(.6,.3,.1)):
+    if len(teacher)!=len(student) or not math.isclose(sum(teacher),1) or not math.isclose(sum(student),1) or any(p&lt;=0 for p in student):raise ValueError(&#x27;aligned normalized positive student probabilities required&#x27;)
+    return {&#x27;soft_target_cross_entropy_nats&#x27;:round(-sum(q*math.log(p) for q,p in zip(teacher,student)),6),&#x27;unit_temperature_logit_gradient&#x27;:[round(p-q,6) for q,p in zip(teacher,student)],&#x27;separate_storage_example&#x27;:{&#x27;float32_weight_bytes&#x27;:8*4,&#x27;int8_weight_bytes&#x27;:8,&#x27;scale_metadata_excluded&#x27;:True},&#x27;trained_model_or_speed_measurement&#x27;:False}
+
+def authorize(user,action,record):
+    owners={&#x27;inv7&#x27;:&#x27;alice&#x27;,&#x27;inv8&#x27;:&#x27;bob&#x27;}
+    if user not in [&#x27;alice&#x27;,&#x27;admin&#x27;] or record not in owners or action not in [&#x27;read&#x27;,&#x27;delete&#x27;]:return False
+    return user==&#x27;admin&#x27; or (action==&#x27;read&#x27; and owners[record]==user)
+
+def access():
+    cases=[(&#x27;alice&#x27;,&#x27;read&#x27;,&#x27;inv7&#x27;),(&#x27;alice&#x27;,&#x27;read&#x27;,&#x27;inv8&#x27;),(&#x27;alice&#x27;,&#x27;delete&#x27;,&#x27;inv7&#x27;),(&#x27;admin&#x27;,&#x27;delete&#x27;,&#x27;inv8&#x27;),(None,&#x27;read&#x27;,&#x27;inv7&#x27;)]
+    return [{&#x27;user&#x27;:u,&#x27;action&#x27;:a,&#x27;record&#x27;:r,&#x27;allowed&#x27;:authorize(u,a,r)} for u,a,r in cases]
+
+def profile_change(session,origin,token,method=&#x27;POST&#x27;):
+    if method!=&#x27;POST&#x27;:return 405
+    if session!=&#x27;sid_demo&#x27;:return 401
+    if origin!=&#x27;https://shop.example&#x27; or token!=&#x27;csrf_demo&#x27;:return 403
+    return 200
+
+def sessions():
+    return {&#x27;valid&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;missing_token&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,None),&#x27;wrong_origin&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://other.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;no_session&#x27;:profile_change(None,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;GET_mutation&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;,&#x27;GET&#x27;),&#x27;fictional_cookie_flags&#x27;:[&#x27;Secure&#x27;,&#x27;HttpOnly&#x27;,&#x27;SameSite=Lax&#x27;]}
+
+def run():return {&#x27;189&#x27;:classification(),&#x27;190&#x27;:distillation(),&#x27;191&#x27;:access(),&#x27;192&#x27;:sessions()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/model-decisions-and-web-access">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-12 · 端侧AI部署</p><h3>部署运行时不能消除训练与设备取舍</h3><p>当前LiteRT-LM文档介绍跨平台端侧模型执行，观察页面最后更新于2026-12-03。</p><p><b>课程解读：</b>区分学生训练与量化，并在目标设备测完整助手。</p><p class="metadata">首次发布日期未知，观察于2026-12-12。厂商运行时文档说明现实关联，不证明速度或能力；教学损失与存储算式不是训练或硬件基准。</p><a href="https://developers.google.com/edge/litert-lm">Google AI Edge — LiteRT-LM</a><p class="metadata"><a href="../../../zh/lessons/190-model-distillation-edge-deployment/index.html">190</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/189-classification-thresholds-confusion-matrix/index.html"><span>上一课</span><strong>分类阈值、混淆矩阵与概率校准</strong></a><a href="../../../zh/lessons/191-authentication-authorization-threat-models/index.html"><span>下一课</span><strong>身份认证、操作授权与威胁建模</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/190.png?v=0.16.0" alt="q=[.7,.2,.1]; s=[.6,.3,.1]; L=.828631；梯度[-.1,.1,0]; 质量、运行内存与设备限制"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

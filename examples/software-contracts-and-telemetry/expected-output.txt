@@ -1,0 +1,73 @@
+{
+  "185": {
+    "stale_stub_unit_result": {
+      "status": "paid",
+      "amount_cents": 5000
+    },
+    "provider_v2_with_v1_adapter": "rejected missing status",
+    "translated_v2_result": {
+      "status": "paid",
+      "amount_cents": 5000
+    }
+  },
+  "186": {
+    "fallback_before_backfill": [
+      "Ana",
+      "Bo"
+    ],
+    "old_reader_before_drop": [
+      "Ana",
+      "Bo",
+      "Cy"
+    ],
+    "transitional_reader_before_drop": [
+      "Ana",
+      "Bo",
+      "Cy"
+    ],
+    "retired_code_fails_after_drop": [
+      "old reader",
+      "transitional fallback"
+    ],
+    "final_reader_after_drop": [
+      "Ana",
+      "Bo",
+      "Cy"
+    ],
+    "dual_writer_after_drop": "rejected retired name column",
+    "final_writer_after_drop": "Dee",
+    "main_rows_after_rolled_back_probe": 3
+  },
+  "187": {
+    "error_fraction": 0.2,
+    "nearest_rank_p95_ms": 1500,
+    "trace_id": "r5",
+    "root_ms": 1500,
+    "sequential_breakdown_ms": {
+      "database": 100,
+      "model": 1300,
+      "other": 100
+    },
+    "error_log_trace_id": "r3",
+    "production_measurement": false
+  },
+  "188": {
+    "T1_probabilities": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "T2_probabilities": [
+      0.472734,
+      0.334273,
+      0.192993
+    ],
+    "greedy_first": "A",
+    "sampled_steps": [
+      "B",
+      "EOS"
+    ],
+    "visible_output": "B",
+    "real_model": false
+  }
+}

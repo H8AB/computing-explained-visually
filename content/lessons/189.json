@@ -1,0 +1,294 @@
+{
+  "id": "189",
+  "unit_id": "T09-L3",
+  "slug": "classification-thresholds-confusion-matrix",
+  "track": "T09",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T09-L3",
+    "T09-L1"
+  ],
+  "prerequisites": [
+    "24",
+    "36"
+  ],
+  "original_title_zh": "亲手验证一个 AI 工作流",
+  "original_title_en": "Following an AI workflow end to end",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-189"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Classification thresholds, confusion matrices and calibration",
+    "dek": "Turn a model score into a decision without confusing accuracy, recall and calibration.",
+    "scenario": "A shopping platform uses an AI model to flag messages for human review. Every unnecessary flag consumes attention, while a missed harmful message has a different cost.",
+    "sections": [
+      {
+        "heading": "A probability and a decision are different objects",
+        "paragraphs": [
+          "A binary classifier assigns a score p to a message; a decision rule turns that score into a flag. Here the positive class means needs review, and the rule is predict positive when p is greater than or equal to the threshold. The threshold is a policy choice, not an extra fact discovered about the message.",
+          "Our entire synthetic held-out dataset is p=[.9,.8,.7,.6,.4,.3,.2,.1] with true labels y=[1,1,0,1,0,1,0,0] in that order. Labels are assumed correct for this demonstration. There are four actual positives and four actual negatives. The examples calculate consequences of fixed predictions; they neither train a classifier nor measure a real moderation service."
+        ]
+      },
+      {
+        "heading": "Trace every cell of the confusion matrix",
+        "paragraphs": [
+          "At threshold .5 the first four messages are flagged. Scores .9, .8 and .6 are true positives; .7 is a false positive. The unflagged .3 message is a false negative. Scores .4, .2 and .1 are true negatives. With actual classes as rows and predicted classes as columns, the matrix is [[3,1],[1,3]].",
+          "Precision asks what fraction of flags were appropriate: TP/(TP+FP)=3/4. Recall asks what fraction of actual positives were caught: TP/(TP+FN)=3/4. Both happen to equal .75 here, but their denominators answer different questions. A reviewer sees precision among flagged items; a safety investigation needs recall among items that should have been flagged."
+        ]
+      },
+      {
+        "heading": "Changing the threshold changes the operating point",
+        "paragraphs": [
+          "Raise the threshold to .7, keeping equality positive. Now only .9, .8 and .7 are flagged. True positives fall to two, the false positive remains one, and the .6 message joins .3 as a missed positive. Thus TP=2, FP=1, FN=2 and TN=3. Precision becomes 2/3 and recall becomes 2/4.",
+          "This is a useful counterexample to the slogan that a higher threshold always improves precision. It reduces the flagged set, but the removed .6 case was correct. Recall cannot increase under this nested threshold rule on fixed scores, whereas precision can move either way. Different prevalence, label quality or traffic composition can also change observed metrics without a threshold change."
+        ]
+      },
+      {
+        "heading": "Check whether probability values match frequencies",
+        "paragraphs": [
+          "Calibration compares probability values with observed frequencies across comparable cases. In the high-score group .7, .8 and .9, average predicted probability is .8 but only two of three labels are positive. That difference describes this small bin; three examples cannot establish systematic overconfidence, nor does it justify replacing every score by two thirds.",
+          "The binary Brier score is the average squared probability error. Our eight squared errors are .01,.04,.49,.16,.16,.49,.04,.01; their sum is 1.40, giving .175. Brier score assesses more than calibration, so a lower value alone does not prove better calibration. Calibration fitting and threshold selection need data separate from the final evaluation to avoid optimistic reuse."
+        ]
+      },
+      {
+        "heading": "Choose a threshold for a real work queue",
+        "paragraphs": [
+          "A moderation team should connect false alarms, missed harms and reviewer capacity to an operating policy. Cost-sensitive decisions may use asymmetric loss; capacity may require prioritizing a queue. The eight examples have equal weight and omit severity, delayed labels and disagreement. They support exact arithmetic, not a claim that .5 is the best deployment threshold.",
+          "Current scikit-learn documentation, observed on December 12, 2026, distinguishes calibration and other probability-quality components. This remains relevant when AI classifiers triage messages, route assistant answers or decide when to abstain. Language-model token likelihood is not automatically a calibrated probability that an answer is true. Define the event, population and evaluation procedure before attaching a confidence label."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Classification thresholds, confusion matrices and calibration",
+      "nodes": [
+        {
+          "label": "Scores",
+          "detail": "Eight fixed probabilities and labels"
+        },
+        {
+          "label": "Decision",
+          "detail": "p≥.5 or p≥.7"
+        },
+        {
+          "label": "Outcome",
+          "detail": "Trace TP,FP,FN,TN"
+        },
+        {
+          "label": "Probability quality",
+          "detail": "Mean .8 versus 2/3; Brier .175"
+        }
+      ],
+      "caption": "Turn a model score into a decision without confusing accuracy, recall and calibration.",
+      "alt": "Eight fixed probabilities and labels; p≥.5 or p≥.7; Trace TP,FP,FN,TN; Mean .8 versus 2/3; Brier .175"
+    },
+    "walkthrough": [
+      {
+        "title": "Fix labels and predictions",
+        "text": "Four positives and four negatives; equality counts positive."
+      },
+      {
+        "title": "Threshold .5",
+        "text": "TP 3 FP 1 FN 1 TN 3; precision=recall=3/4."
+      },
+      {
+        "title": "Threshold .7",
+        "text": "TP 2 FP 1 FN 2 TN 3; precision 2/3 recall 1/2."
+      },
+      {
+        "title": "Inspect probability values",
+        "text": "High bin mean .8, positives 2/3; squared errors 1.4/8=.175."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Higher threshold always improves precision.",
+        "correction": "Here a correct .6 flag disappears and precision falls from 3/4 to 2/3."
+      },
+      {
+        "claim": "Brier score measures only calibration.",
+        "correction": "It also reflects other components of probability quality."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Review capacity and asymmetric failure costs determine the useful operating point."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "Use event-specific held-out labels when calibrating an AI triage or abstention policy."
+    },
+    "takeaways": [
+      "Turn a model score into a decision without confusing accuracy, recall and calibration.",
+      "Review capacity and asymmetric failure costs determine the useful operating point.",
+      "Use event-specific held-out labels when calibrating an AI triage or abstention policy."
+    ],
+    "glossary": [
+      {
+        "term": "Calibration",
+        "definition": "Agreement of predicted probabilities and empirical frequencies across comparable cases."
+      },
+      {
+        "term": "Precision",
+        "definition": "The fraction of predicted positives that are true positives."
+      },
+      {
+        "term": "Recall",
+        "definition": "The fraction of actual positives caught by the decision rule."
+      }
+    ]
+  },
+  "zh": {
+    "title": "分类阈值、混淆矩阵与概率校准",
+    "dek": "把模型分数变成操作决策，同时区分分类表现与概率是否可信。",
+    "scenario": "购物平台用AI标记需要人工复核的消息。误报占用审核注意力，漏报可能造成另一种损失；阈值由这些后果共同决定。",
+    "sections": [
+      {
+        "heading": "先区分概率与决策",
+        "paragraphs": [
+          "二分类模型为每条消息给出分数p，决策规则再把分数变成标记。本课规定正类表示“需要复核”，当p大于或等于阈值时判为正类。阈值是一项操作策略，不是模型又发现了一条关于消息的事实；同一个分数可以因业务后果不同而触发不同动作。",
+          "完整合成留出数据按顺序为p=[.9,.8,.7,.6,.4,.3,.2,.1]，真实标签y=[1,1,0,1,0,1,0,0]。本例假设标签正确，共四条真实正类与四条真实负类。以下只计算固定预测的后果，没有训练分类器，也没有测量真实消息审核系统。"
+        ]
+      },
+      {
+        "heading": "逐格追踪混淆矩阵",
+        "paragraphs": [
+          "阈值为.5时，前四条被标记。其中.9、.8、.6是真正类且被标记，得到TP=3；.7实际为负却被标记，得到FP=1。未标记的.3实际为正，得到FN=1；.4、.2、.1均正确放行，得到TN=3。以真实类别为行、预测类别为列，矩阵就是[[3,1],[1,3]]。",
+          "精确率问“被标记的消息中，有多少确实该标记”，为TP/(TP+FP)=3/4；召回率问“所有该标记的消息中，找到了多少”，为TP/(TP+FN)=3/4。两者在本例恰好同为.75，但分母不同。审核人员直接面对标记队列，而漏报调查必须寻找队列之外的真实正类。"
+        ]
+      },
+      {
+        "heading": "改变阈值就是改变工作点",
+        "paragraphs": [
+          "把阈值提高到.7，并保留等于阈值也判正的规则，只标记.9、.8、.7三条。真正类减少到两条，误标仍是一条；原本正确标出的.6现在与.3一起成为漏标。因此TP=2、FP=1、FN=2、TN=3，精确率变为2/3，召回率变为2/4。",
+          "这也反驳了“阈值越高，精确率必然越高”的口号。标记集合虽然缩小，移除的.6却恰好是正确标记。对固定分数采用这种嵌套阈值规则，提高阈值不会增加召回率，精确率则可能升也可能降。真实正类比例、标签质量或流量组成变化，也会使指标变化，不能一概归因于模型改进。"
+        ]
+      },
+      {
+        "heading": "概率数值要与群体频率对照",
+        "paragraphs": [
+          "校准比较的是同类情形中的预测概率与实际发生比例。在.7、.8、.9这一高分组，平均预测概率为.8，真实正类却为2/3。这只是三个样本构成的一个分组差异，既不能证明模型普遍过度自信，也不能据此把所有分数直接改成2/3；小样本不确定性与分组方式都影响结论。",
+          "二分类Brier分数是概率误差平方的平均值。八项依次为.01、.04、.49、.16、.16、.49、.04、.01，总和1.40，再除以8得到.175。它同时受校准以外的概率质量因素影响，单看分数下降不能认定校准改善。拟合校准器、选择阈值与最终评估应使用分开的数据，避免反复利用评估标签造成乐观结果。"
+        ]
+      },
+      {
+        "heading": "把指标接到实际审核责任",
+        "paragraphs": [
+          "审核团队需要结合误报成本、漏报损失与人工容量选择工作点。成本不对称时可定义不同损失；容量有限时还要考虑队列优先级。本例每条消息权重相同，没有表示危害严重程度、延迟标签或审核者分歧，因此只能支持这些精确算式，不能声称.5就是部署最优阈值。",
+          "2026年12月12日观察的scikit-learn文档仍强调校准与其他概率质量因素的区别。AI分类器用于消息筛查、助手答案路由与拒答决策时，这一区别依然关键。语言模型的词元概率不会自动成为“答案事实正确”的校准概率；先明确事件、总体和评估方法，才知道置信度标签到底表达什么。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "分类阈值、混淆矩阵与概率校准",
+      "nodes": [
+        {
+          "label": "分数",
+          "detail": "八组固定概率与标签"
+        },
+        {
+          "label": "决策",
+          "detail": "p≥.5或p≥.7"
+        },
+        {
+          "label": "结果",
+          "detail": "逐项归入TP、FP、FN、TN"
+        },
+        {
+          "label": "概率质量",
+          "detail": "均值.8对照2/3；Brier=.175"
+        }
+      ],
+      "caption": "把模型分数变成操作决策，同时区分分类表现与概率是否可信。",
+      "alt": "八组固定概率与标签; p≥.5或p≥.7; 逐项归入TP、FP、FN、TN; 均值.8对照2/3；Brier=.175"
+    },
+    "walkthrough": [
+      {
+        "title": "固定标签与预测",
+        "text": "四正四负，等于阈值也判正。"
+      },
+      {
+        "title": "阈值.5",
+        "text": "TP3、FP1、FN1、TN3；精确率和召回率均为3/4。"
+      },
+      {
+        "title": "阈值.7",
+        "text": "TP2、FP1、FN2、TN3；精确率2/3，召回率1/2。"
+      },
+      {
+        "title": "检查概率数值",
+        "text": "高分组均值.8，正类2/3；平方误差1.4/8=.175。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "阈值越高，精确率必然越高。",
+        "correction": "本例移除了正确的.6标记，精确率由3/4降至2/3。"
+      },
+      {
+        "claim": "Brier分数只衡量校准。",
+        "correction": "它也受到其他概率质量因素的影响。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "复核容量与不对称失败成本共同决定可用的工作点。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "校准AI筛查或拒答策略时，应使用明确事件对应的留出标签。"
+    },
+    "takeaways": [
+      "把模型分数变成操作决策，同时区分分类表现与概率是否可信。",
+      "复核容量与不对称失败成本共同决定可用的工作点。",
+      "校准AI筛查或拒答策略时，应使用明确事件对应的留出标签。"
+    ],
+    "glossary": [
+      {
+        "term": "校准",
+        "definition": "同类情形中预测概率与经验频率的吻合程度。"
+      },
+      {
+        "term": "精确率",
+        "definition": "预测正类中真实正类所占比例。"
+      },
+      {
+        "term": "召回率",
+        "definition": "真实正类中被规则找出的比例。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "calibration",
+      "title": "scikit-learn — Probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "supports": "Calibration curves and the limits of treating Brier score as calibration alone.",
+      "supports_zh": "校准曲线，以及不能把Brier分数当作单一校准指标的原因。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current primary documentation observed 2026-12-12"
+    },
+    {
+      "id": "classification-metrics",
+      "title": "scikit-learn — Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "supports": "Confusion-matrix counts and threshold-dependent classification metrics; fictional results are computed independently.",
+      "supports_zh": "混淆矩阵计数与阈值相关分类指标；虚构样本的结果由本课独立计算。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "scikit-learn 1.10.0 documentation observed 2026-12-12; no library model executed."
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

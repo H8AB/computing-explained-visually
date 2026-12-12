@@ -1,0 +1,375 @@
+{
+  "season": 16,
+  "verified_at": "2026-12-12",
+  "review_due_at": "2027-01-12",
+  "notes": [
+    {
+      "id": "s16-topic-181",
+      "lesson_ids": [
+        "181"
+      ],
+      "source": "OpenAI · File search",
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Versioned evidence in AI reports",
+        "title": "Versioned evidence in AI reports",
+        "body": "The observed guide describes retrieval from uploaded knowledge bases and file citations.",
+        "implication": "Preserve source identity and selected revisions when reporting corrected amounts.",
+        "limit": "Vendor capability documentation; citations do not establish authenticity, and no service was run."
+      },
+      "zh": {
+        "category": "AI报表中的版本化证据",
+        "title": "AI报表中的版本化证据",
+        "body": "观察到的指南说明从上传知识库检索并提供文件引用。",
+        "implication": "报告更正金额时保留来源身份与选定版本。",
+        "limit": "厂商能力文档；引用不证明真实性，本课没有运行服务。"
+      }
+    },
+    {
+      "id": "s16-topic-182",
+      "lesson_ids": [
+        "182"
+      ],
+      "source": "SQLite · SELECT and aggregate documentation",
+      "url": "https://sqlite.org/lang_select.html",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Checking AI-drafted report queries",
+        "title": "Checking AI-drafted report queries",
+        "body": "Current primary documentation specifies join preservation, filtering and non-NULL aggregate inputs.",
+        "implication": "Review expected rows, count units and missing amounts before using generated SQL in a dashboard.",
+        "limit": "Engine documentation, not AI accuracy evidence or a warehouse benchmark; publication/update dates unknown."
+      },
+      "zh": {
+        "category": "检查AI起草的报表查询",
+        "title": "检查AI起草的报表查询",
+        "body": "当前一手文档说明连接保留、筛选与聚合的非空输入规则。",
+        "implication": "销售看板使用生成SQL前核对预期行、计数单位与缺失金额。",
+        "limit": "引擎文档，不是AI准确性证据或数据仓库基准；发布与更新日未知。"
+      }
+    },
+    {
+      "id": "s16-topic-183",
+      "lesson_ids": [
+        "183"
+      ],
+      "source": "OpenAI · Structured Outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Business acceptance beyond output shape",
+        "title": "Business acceptance beyond output shape",
+        "body": "The current guide separates schema adherence from business validation and error handling.",
+        "implication": "Specify the delivery boundary and rejected inputs even when response fields fit a schema.",
+        "limit": "Vendor technical documentation; no coding model/API run and no business-correctness guarantee."
+      },
+      "zh": {
+        "category": "输出结构之外的业务验收",
+        "title": "输出结构之外的业务验收",
+        "body": "当前指南区分结构遵循、业务校验与错误处理。",
+        "implication": "即使响应字段符合结构，仍要约定运费边界与拒绝输入。",
+        "limit": "厂商技术文档；未运行编程模型或API，不保证业务正确。"
+      }
+    },
+    {
+      "id": "s16-topic-184",
+      "lesson_ids": [
+        "184"
+      ],
+      "source": "GitHub · Copilot code review",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Validating AI repair suggestions",
+        "title": "Validating AI repair suggestions",
+        "body": "Observed documentation states that AI feedback can miss issues or contain mistakes and requires validation.",
+        "implication": "Link a proposed repair to a reproducible failure and a new reviewed corrective commit.",
+        "limit": "Vendor workflow documentation; no Copilot execution, independent review or model benchmark performed."
+      },
+      "zh": {
+        "category": "验证AI修复建议",
+        "title": "验证AI修复建议",
+        "body": "观察到的文档说明AI反馈可能遗漏问题或出错，需要核实。",
+        "implication": "把修复建议连接到可重复失败和经过检查的新纠正提交。",
+        "limit": "厂商流程文档；未运行Copilot、独立审查或模型基准。"
+      }
+    },
+    {
+      "id": "s16-topic-185",
+      "lesson_ids": [
+        "185"
+      ],
+      "source": "Pact · Introduction",
+      "url": "https://docs.pact.io/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Shared interface expectations",
+        "title": "Shared interface expectations",
+        "body": "The observed project documentation describes contract tests for messages shared between applications.",
+        "implication": "A stale fake is not provider evidence; keep contract versions and provider samples aligned.",
+        "limit": "Project technical documentation; Pact was not executed and no payment reliability was measured."
+      },
+      "zh": {
+        "category": "共享接口预期",
+        "title": "共享接口预期",
+        "body": "观察到的项目文档描述应用之间共享消息的契约检查。",
+        "implication": "旧替身不能证明服务端行为，应同步契约版本与服务端样本。",
+        "limit": "项目技术文档；未执行Pact，也未测量支付可靠性。"
+      }
+    },
+    {
+      "id": "s16-topic-186",
+      "lesson_ids": [
+        "186"
+      ],
+      "source": "GitLab · Avoiding downtime in migrations",
+      "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Mixed-version schema compatibility",
+        "title": "Mixed-version schema compatibility",
+        "body": "The observed guidance discusses staged column changes and compatibility while application versions overlap.",
+        "implication": "Before contraction, move every active reader and writer away from the old column.",
+        "limit": "Primary project experience with framework/database assumptions; not a zero-downtime guarantee for this SQLite example."
+      },
+      "zh": {
+        "category": "新旧版本共存时的结构兼容",
+        "title": "新旧版本共存时的结构兼容",
+        "body": "观察到的指南讨论分阶段列变更与应用版本共存的兼容性。",
+        "implication": "收缩前，让全部活跃读写程序停止引用旧列。",
+        "limit": "带框架与数据库前提的项目一手经验，不保证本SQLite实例零停机。"
+      }
+    },
+    {
+      "id": "s16-topic-187",
+      "lesson_ids": [
+        "187"
+      ],
+      "source": "OpenTelemetry · Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Telemetry for AI-backed services",
+        "title": "Telemetry for AI-backed services",
+        "body": "The current signals guide distinguishes metrics, logs and traces; moved GenAI guidance points to a separate repository.",
+        "implication": "Preserve request identity, span relationships and the checked source version when investigating AI service behavior.",
+        "limit": "Documentation observation; no instrumentation, production measurement or model run."
+      },
+      "zh": {
+        "category": "AI服务的遥测证据",
+        "title": "AI服务的遥测证据",
+        "body": "当前信号指南区分指标、日志与追踪；迁移后的GenAI指南指向单独仓库。",
+        "implication": "分析AI服务时保留请求身份、跨度关系与核对的资料版本。",
+        "limit": "文档观察；未执行埋点、生产测量或模型调用。"
+      }
+    },
+    {
+      "id": "s16-topic-188",
+      "lesson_ids": [
+        "188"
+      ],
+      "source": "Hugging Face · Transformers Generation",
+      "url": "https://huggingface.co/docs/transformers/main/en/main_classes/text_generation",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Operational decoding settings",
+        "title": "Operational decoding settings",
+        "body": "The observed generation guide documents greedy/sampling modes and temperature controls.",
+        "implication": "Record model, context and decoding settings, and keep factual evidence separate from token likelihood.",
+        "limit": "Main documentation can change; toy logits and draws are synthetic, with no model download or execution."
+      },
+      "zh": {
+        "category": "解码设置成为工程条件",
+        "title": "解码设置成为工程条件",
+        "body": "观察到的生成指南说明贪心、采样方式与温度控制。",
+        "implication": "记录模型、上下文和解码设置，把事实证据与词元概率分开。",
+        "limit": "主分支文档会变化；分数与采样为合成数据，没有下载或运行模型。"
+      }
+    },
+    {
+      "id": "s16-topic-189",
+      "lesson_ids": [
+        "189"
+      ],
+      "source": "scikit-learn — Probability calibration",
+      "source_zh": "scikit-learn — Probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_technical_guidance",
+      "en": {
+        "category": "AI classification decisions",
+        "title": "Probability quality and decision thresholds need different checks",
+        "body": "The current calibration documentation distinguishes empirical reliability from other components of probability scoring.",
+        "implication": "Connect thresholds to review capacity and error costs; evaluate confidence on held-out event labels.",
+        "limit": "Observed documentation, first publication unknown. Eight synthetic cases are not a real-model evaluation; Brier score is not calibration alone."
+      },
+      "zh": {
+        "category": "AI分类决策",
+        "title": "概率质量与决策阈值需要分别检查",
+        "body": "当前校准文档区分经验可靠性与概率评分的其他组成因素。",
+        "implication": "把阈值连接到复核容量与错误成本，用留出事件标签评估置信度。",
+        "limit": "观察文档，首次发布日期未知。八条合成数据不是真实模型测评，Brier分数也不只衡量校准。"
+      }
+    },
+    {
+      "id": "s16-topic-190",
+      "lesson_ids": [
+        "190"
+      ],
+      "source": "Google AI Edge — LiteRT-LM",
+      "source_zh": "Google AI Edge — LiteRT-LM",
+      "url": "https://developers.google.com/edge/litert-lm",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_technical_guidance",
+      "en": {
+        "category": "On-device AI deployment",
+        "title": "A deployment runtime does not remove training and device tradeoffs",
+        "body": "Current LiteRT-LM documentation describes cross-platform on-device model execution; the observed page was last updated 2026-12-03.",
+        "implication": "Separate student training from quantization and measure the complete assistant on its target device.",
+        "limit": "Publication date unknown; observed 2026-12-12. Vendor runtime documentation establishes relevance, not a speed or capability result. Toy CE/storage arithmetic is not training or a hardware benchmark."
+      },
+      "zh": {
+        "category": "端侧AI部署",
+        "title": "部署运行时不能消除训练与设备取舍",
+        "body": "当前LiteRT-LM文档介绍跨平台端侧模型执行，观察页面最后更新于2026-12-03。",
+        "implication": "区分学生训练与量化，并在目标设备测完整助手。",
+        "limit": "首次发布日期未知，观察于2026-12-12。厂商运行时文档说明现实关联，不证明速度或能力；教学损失与存储算式不是训练或硬件基准。"
+      }
+    },
+    {
+      "id": "s16-topic-191",
+      "lesson_ids": [
+        "191"
+      ],
+      "source": "OWASP — Authorization Cheat Sheet",
+      "source_zh": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_technical_guidance",
+      "en": {
+        "category": "AI tool authorization",
+        "title": "A generated request cannot create its own privileges",
+        "body": "Current OWASP authorization and agent-security guidance connects default-deny checks and constrained tool access.",
+        "implication": "Apply trusted subject/action/resource policy to every web, API and assistant tool request.",
+        "limit": "Observed 2026-12-12; first publication unknown. Closed fictional policy only, no complete design or security certification."
+      },
+      "zh": {
+        "category": "AI工具授权",
+        "title": "生成请求不能创造自身权限",
+        "body": "当前OWASP授权与代理安全资料连接默认拒绝检查及受限工具访问。",
+        "implication": "对网页、API与助手工具请求都执行可信的主体、操作与资源策略。",
+        "limit": "观察于2026-12-12，首次发布日期未知。仅封闭虚构策略，不是完整设计或安全认证。"
+      }
+    },
+    {
+      "id": "s16-topic-192",
+      "lesson_ids": [
+        "192"
+      ],
+      "source": "OWASP — Cross-Site Request Forgery Prevention Cheat Sheet",
+      "source_zh": "OWASP — Cross-Site Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_technical_guidance",
+      "en": {
+        "category": "Browser sessions and AI assistants",
+        "title": "Ambient credentials require request defenses beyond a cookie flag",
+        "body": "Current OWASP guidance explains token, origin and SameSite roles along with cross-site-request limitations.",
+        "implication": "Keep authenticated session lookup separate from validation of a state-changing request, including assistant-driven browser actions.",
+        "limit": "Observed 2026-12-12; publication unknown. One explicit local origin+token policy, not a universal deployment recipe or browser exploit. GET never mutates."
+      },
+      "zh": {
+        "category": "浏览器会话与AI助手",
+        "title": "自动凭据需要Cookie属性以外的请求防护",
+        "body": "当前OWASP资料说明令牌、来源与SameSite职责及跨站请求条件。",
+        "implication": "把已认证会话查询与修改请求验证分开，AI驱动浏览器操作也适用。",
+        "limit": "观察于2026-12-12，发布日期未知。本地明确来源加令牌策略不是通用部署方案或浏览器攻击，GET绝不修改。"
+      }
+    }
+  ]
+}

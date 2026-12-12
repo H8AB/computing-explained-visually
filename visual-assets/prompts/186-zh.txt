@@ -1,0 +1,12 @@
+Use case: scientific-educational
+Asset type: original core teaching poster for a bilingual visual computer-science course, ZH edition.
+Generate a finished high-quality raster image exactly 1024×1536 pixels, portrait 2:3, opaque. The image itself must teach the mechanism through integrated diagrams and text. Use the existing course's warm pale paper background, dark navy crisp outlines, teal headings and arrows, orange caution accents, approachable editorial hand illustration. Large legible typography; generous spacing; disciplined four-panel vertical composition; no text clipping. Title at top must be exactly: “数据库结构变更与安全发布”. Main title directly names the computing subject. All teaching prose in 自然流畅的简体中文; retain required code/IDs verbatim. No bilingual mixture, no exercises, no QR codes, no fake logos. Render every quoted required value accurately. Keep symbols and arrows semantically precise.
+副标题：滚动发布期间，新旧程序可能共用同一个数据库。
+四个图文教学区，用兼容性时间线串联：
+1. 初始users表id,name两行1,Ana；2,Bo。旧读取器SELECT name正常。危险捷径“直接删name”让旧读取器报错“no such column: name”。AI迁移草稿要经过审查；本图不操作生产库。
+2. 扩展：保留name，新增可为空的display_name。回填后两行(1,Ana,Ana)、(2,Bo,Bo)。旧读取器读name，新读取器读COALESCE(display_name,name)，都输出Ana、Bo。明确空值时回退到旧列，不是拼接字符串。
+3. 迁移：所有仍在运行的写入者必须同步两列。双写新行(3,Cy,Cy)，新旧读取器都输出Ana、Bo、Cy。检查关口“回填核对完成；写入者全升级；旧读取器已退出；考虑回滚窗口”。标注“并发修改需要补齐；复制一次还不够”。
+4. 收缩：通过关口后，停止旧读取，新读取改为直接读display_name，再删name。新读取仍输出Ana、Bo、Cy。发布工程师与AI助手核对新旧代码和结构的兼容矩阵。行业说明“滚动发布需要共存期”。边界：“微型SQLite实例；生产锁、约束、分批执行与备份恢复需另行设计。”
+
+The flow and values are more important than decoration. Use meaningful people, source documents, database rows, timelines and interface artifacts, not a page of disconnected text cards. Include current AI/industry objects in the causal mechanism, not a detached contemporary-context box. Do not claim independent human review, learner study or a real AI benchmark.
+关键兼容细节：旧写入者也必须退出。COALESCE(display_name,name)仍引用name，删列后也会失败。必须先在所有实例部署最终读取SELECT display_name，再删除name；请把此关口明确画出。

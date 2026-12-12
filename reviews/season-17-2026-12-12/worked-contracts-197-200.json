@@ -1,0 +1,165 @@
+{
+  "197": {
+    "inputs": {
+      "task": [
+        "print A",
+        "register timer T",
+        "queue fulfilled-Promise reaction P",
+        "print B"
+      ],
+      "timestamps_ms": [
+        0,
+        16,
+        48
+      ],
+      "speed_px_per_s": 100,
+      "fixed_increment_px": 1.6
+    },
+    "trace": [
+      "finish task A,B",
+      "checkpoint P",
+      "later timerT",
+      "elapsed positions0,1.6,4.8",
+      "fixed increment positions0,1.6,3.2"
+    ],
+    "expected": {
+      "order": [
+        "A",
+        "B",
+        "P",
+        "T"
+      ],
+      "elapsed_positions_px": [
+        0,
+        1.6,
+        4.8
+      ],
+      "fixed_positions_px": [
+        0,
+        1.6,
+        3.2
+      ]
+    },
+    "assumptions": [
+      "one supplied task and one fulfilled-Promise reaction,no other work",
+      "timestamps synthetic; first timestamp origin",
+      "no guaranteed rendering after every task"
+    ],
+    "counterexample": "Fixed movement per callback loses distance when callbacks are irregular.",
+    "evidence_scope": "Python finite queue/timestamp model,no native browser/Node/render or AI benchmark."
+  },
+  "198": {
+    "inputs": {
+      "fictional": true,
+      "A": {
+        "terminal_seconds": [
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "success": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "B": {
+        "terminal_seconds": [
+          35,
+          45,
+          55,
+          65,
+          75
+        ],
+        "success": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    "trace": [
+      "A successful40,50,70→median50",
+      "B successful35,45,55,65→median50",
+      "A3/5=.6;B4/5=.8"
+    ],
+    "expected": {
+      "A_completion": 0.6,
+      "B_completion": 0.8,
+      "A_successful_median": 50,
+      "B_successful_median": 50
+    },
+    "assumptions": [
+      "fictional teaching data,no study run",
+      "same defined task and stopping rule",
+      "terminal time includes failed attempts",
+      "A/B label does not imply random allocation"
+    ],
+    "counterexample": "Equal successful medians coexist with different failure fractions;conditioning selects a subset.",
+    "evidence_scope": "Finite arithmetic only,no actual participants,confidence interval,significance or causal estimate."
+  },
+  "199": {
+    "inputs": {
+      "original_bytes": "photo-v1",
+      "edited_bytes": "photo-v2-ai-edit",
+      "tampered_bytes": "photo-v3-tampered",
+      "signature_valid": true,
+      "signer_trusted": true
+    },
+    "trace": [
+      "hash original matches original record",
+      "hash declared AIedit matches edited record",
+      "tamperedbytes with oldrecord mismatch",
+      "removedcredentials unknown"
+    ],
+    "expected": {
+      "original": "binding matches",
+      "edited": "binding matches",
+      "tampered": "mismatch",
+      "removed": "unknown",
+      "scene_truth": "not established"
+    },
+    "assumptions": [
+      "SHA256 actual strings,not image hashing or C2PA encoding",
+      "signature/trust booleans supplied,not implemented verification",
+      "symbolic posterH(v1)/H(v2) not arbitrary digest prefixes",
+      "fictional teaching signer"
+    ],
+    "counterexample": "A staged scene can have valid provenance;an old true family photo can lack credentials.",
+    "evidence_scope": "Local bytehash comparison and givenbooleans,noC2PA signer,certificatevalidation,realnewsverificationorcopyrightclearance."
+  },
+  "200": {
+    "inputs": {
+      "retrieval_available": true,
+      "model_available": [
+        true,
+        false
+      ],
+      "approved_retrieval_fallback": true
+    },
+    "trace": [
+      "app retrieves permitted excerpts",
+      "modelavailable→generated answer",
+      "modelunavailable/retrievalavailable→excerpts only",
+      "paymentflowandsupplydependenceseparate"
+    ],
+    "expected": {
+      "normal": "generated answer with source references",
+      "model_outage": "source excerpts only"
+    },
+    "assumptions": [
+      "fictionalroles and contract",
+      "approvedretrieval remainsavailable",
+      "appcallsretrievalthenmodel withcontext;notpacketroute via factories",
+      "nostatistics/marketshares"
+    ],
+    "counterexample": "Two appproviders can share one cloud/model;contractcount is not independentfailurecount.",
+    "evidence_scope": "Finite routing flags;no network,provider uptime,actualbilling,marketshareorfootprintmeasurement."
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "id": "204",
+  "unit_id": "T12-L5",
+  "slug": "ai-model-lifecycle-service-migration",
+  "track": "T12",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L5",
+    "T02-L5"
+  ],
+  "prerequisites": [
+    "51",
+    "72"
+  ],
+  "original_title_zh": "怎样阅读产业变化而不追风口",
+  "original_title_en": "Reading industry change without chasing hype",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-204"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "AI model lifecycles, service retirement and migration",
+    "dek": "Plan endpoint migration with frozen evidence, independent gates and a route that survives shutdown.",
+    "scenario": "A knowledge assistant depends on a model service with a retirement notice.",
+    "sections": [
+      {
+        "heading": "A remote service can end while local code still builds",
+        "paragraphs": [
+          "A knowledge assistant successfully builds from its source and locked dependencies, yet its configured model endpoint no longer accepts requests. Local reproducibility and remote service availability are separate properties. A model ID, API endpoint, hosted feature or product surface can have its own lifecycle. This article focuses on service retirement and migration, extending industry judgment rather than repeating dependency resolution or a package-build lesson.",
+          "The currently observed OpenAI API documentation distinguishes active, deprecated and shutdown states. Deprecated means a retirement has been announced while use continues until the stated shutdown; shutdown means standard API requests no longer work. Its API scope is distinct from ChatGPT or Codex notices. Those are one provider’s documented states, not a universal schedule or a guarantee that every service gives the same notice period."
+        ]
+      },
+      {
+        "heading": "Inventory the contract before choosing a replacement",
+        "paragraphs": [
+          "An operator needs an inventory of the exact model IDs, endpoints, features and accounts used by the application. The effective contract includes request parameters, output structure, tool calls, error behaviour, rate limits, data permissions and retention conditions. Replacing a name in configuration can leave hidden incompatibilities even when a basic request succeeds. Responsibility stays with the team delivering the user’s task, not merely with the party supplying the model.",
+          "Freeze representative inputs, expected properties, prompts and scoring rules before comparing candidates. A knowledge assistant should preserve source permissions and provide checkable evidence rather than only produce fluent prose. Keep a baseline and individual failure cases, not just an aggregate score. Real output variability can require repeated or distributional evaluation; our fixed Boolean snapshots omit that variability deliberately."
+        ]
+      },
+      {
+        "heading": "Trace the three supplied cases and separate gates",
+        "paragraphs": [
+          "The fictional old snapshot passes three cases: true, true, true. The candidate passes the first and third but fails the middle case, whose task concerns evidence citation for a private source. Its vector is true, false, true, so rollout is blocked. The repaired candidate has true, true, true and becomes eligible for the next checks. No live model produced these results; they are predefined teaching states.",
+          "Passing all three task cases is necessary in this toy policy but is not sufficient. Separate schema, authorisation and retention gates must each pass; a missing or false gate blocks the decision even with three successful cases. Safety, broader quality, capacity and cost also need appropriate evidence before a real rollout. Three cases cannot demonstrate general model quality or reveal every harmful failure."
+        ]
+      },
+      {
+        "heading": "Stage the switch and preserve an available route",
+        "paragraphs": [
+          "After required gates pass, a bounded canary sends a small, controlled share of appropriate traffic to the approved candidate. Define what counts as success and what triggers a stop. A successful canary permits promotion in the finite model. In reality, monitoring must connect failures to user tasks and privacy boundaries, and parallel comparison must not copy sensitive data to an unapproved destination merely to obtain an evaluation score.",
+          "Rollback to the old service works only while that service remains available and permitted. Once it shuts down, reverting application code cannot revive the remote endpoint. Route to an approved available replacement, or to an explicitly approved limited mode such as retrieval-only excerpts. If there is no approved available route, refuse rather than silently send data elsewhere. A fallback plan must therefore survive the actual retirement date."
+        ]
+      },
+      {
+        "heading": "Treat lifecycle evidence as something to revisit",
+        "paragraphs": [
+          "Provider documentation and notifications can change, so record observation dates and verify scope before a migration decision. The observed evaluation guide now discusses migrating away from the provider’s retired Evals API and dashboard, illustrating that evaluation infrastructure itself can have a lifecycle. Durable practice is preserving datasets, assertions and results in portable artifacts; it is not assuming any particular evaluation product will remain available indefinitely.",
+          "The companion applies fixed case vectors and policy gates, models a canary decision and selects an approved route after retirement. It calls no API, evaluates no real model and measures no production traffic. Its evidence is the correctness of a finite decision procedure under declared inputs. An actual migration still needs representative evaluation, contractual review, operational ownership and post-switch monitoring matched to the service being delivered."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI model lifecycles, service retirement and migration",
+      "nodes": [
+        {
+          "label": "1 · Inventory the remote contract",
+          "detail": "Model IDs/endpoints and policy scope; local build is a different concern."
+        },
+        {
+          "label": "2 · Compare frozen cases",
+          "detail": "Old T/T/T; candidate T/F/T blocks; fixed T/T/T only opens next gates."
+        },
+        {
+          "label": "3 · Require policy gates",
+          "detail": "Schema, authorisation, retention all true → canary; successful canary → promote."
+        },
+        {
+          "label": "4 · Respect availability",
+          "detail": "Retired old service cannot be revived by rollback; approved available replacement or refuse."
+        }
+      ],
+      "caption": "Synthetic teaching model; see assumptions.",
+      "alt": "1 · Inventory the remote contract: Model IDs/endpoints and policy scope; local build is a different concern.; 2 · Compare frozen cases: Old T/T/T; candidate T/F/T blocks; fixed T/T/T only opens next gates.; 3 · Require policy gates: Schema, authorisation, retention all true → canary; successful canary → promote.; 4 · Respect availability: Retired old service cannot be revived by rollback; approved available replacement or refuse."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Inventory the remote contract",
+        "text": "Model IDs/endpoints and policy scope; local build is a different concern."
+      },
+      {
+        "title": "2 · Compare frozen cases",
+        "text": "Old T/T/T; candidate T/F/T blocks; fixed T/T/T only opens next gates."
+      },
+      {
+        "title": "3 · Require policy gates",
+        "text": "Schema, authorisation, retention all true → canary; successful canary → promote."
+      },
+      {
+        "title": "4 · Respect availability",
+        "text": "Retired old service cannot be revived by rollback; approved available replacement or refuse."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A reproducible local build keeps a remote model available.",
+        "correction": "Build dependencies and hosted service lifecycle are separate."
+      },
+      {
+        "claim": "Three passing cases guarantee a safe migration.",
+        "correction": "Independent policy gates and broader evidence are still required."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Service owners must plan beyond the lifetime of a current vendor endpoint."
+    },
+    "ai": {
+      "title": "AI in the mechanism",
+      "body": "Model changes affect output contracts, source evidence and data-policy assumptions."
+    },
+    "takeaways": [
+      "Track exact service scope and dates.",
+      "Separate task cases from policy gates.",
+      "Keep fallback routes available and approved."
+    ],
+    "glossary": [
+      {
+        "term": "Deprecation",
+        "definition": "A provider notice that announces an intended retirement under its policy."
+      },
+      {
+        "term": "Canary",
+        "definition": "A bounded controlled rollout used before wider promotion."
+      },
+      {
+        "term": "Service retirement",
+        "definition": "End of availability of a defined hosted capability."
+      }
+    ]
+  },
+  "zh": {
+    "title": "AI模型生命周期、服务退役与迁移",
+    "dek": "用冻结证据、独立关卡与能够跨过关闭日的路径规划接口迁移。",
+    "scenario": "知识助手依赖一项已经发布退役通知的模型服务。",
+    "sections": [
+      {
+        "heading": "本地构建成功，远程服务仍可能结束",
+        "paragraphs": [
+          "知识助手可以用源码和锁定依赖成功构建，但配置的模型接口已经不再接受请求。本地可复现性与远程服务可用性是不同属性。模型ID、API接口、托管功能和产品界面各有生命周期。本课重点是服务退役与迁移，扩展产业判断，不重复依赖解析或软件包构建课程。",
+          "本次观察的OpenAI API文档区分可用、已公告退役和已关闭。已公告退役表示已经宣布结束服务，但在规定关闭日前仍可使用；已关闭表示标准API请求不再工作。API范围不同于ChatGPT或Codex通知。这是一个服务商的文档状态，不是全行业统一时间表，也不保证所有服务给出同样长的通知期。"
+        ]
+      },
+      {
+        "heading": "选择替代项前先清点契约",
+        "paragraphs": [
+          "运营者需要列清应用实际使用的模型ID、接口、功能和账户。有效契约不仅包括输入参数，还包括输出结构、工具调用、错误行为、速率限制、数据权限与保留条件。仅在配置里换个名字，即使简单请求成功，也可能留下隐藏不兼容。交付用户任务的团队仍负有责任，不能把责任全部转给模型提供方。",
+          "比较候选前，应冻结有代表性的输入、预期性质、提示与评分规则。知识助手既要维持来源权限，也要提供可核验证据，不能只生成流畅文字。保留基线与单项失败，不只看汇总分数。真实输出有变化，可能需要重复或分布评价；本课为了突出决策机制，刻意用固定布尔快照省略这种变化。"
+        ]
+      },
+      {
+        "heading": "跟踪三个给定案例，再检查独立关卡",
+        "paragraphs": [
+          "虚构旧版快照的三个案例全部通过，即真、真、真。候选版第一与第三例通过，中间涉及私有来源引用证据的任务失败，向量为真、假、真，因此阻止发布。修复候选为真、真、真，可以进入后续检查。这些结果不是实时模型产生，而是预先定义的教学状态。",
+          "在玩具政策里，三例全过是必要条件，却不是充分条件。结构、授权、保留策略三项独立关卡也必须全部通过；任何一项缺失或为假，都应阻止决策。现实发布前还要为安全、较广质量、容量与成本取得合适证据。三个案例不能证明总体模型质量，也不能发现每种有害失败。"
+        ]
+      },
+      {
+        "heading": "分阶段切换，并保留真正可用的路径",
+        "paragraphs": [
+          "必要关卡通过后，小流量验证把一小部分受控且适当的请求交给获准候选。应定义什么算成功、什么触发停止。有限模型中小流量验证成功后，才可正式切换。现实监控需要把失败与用户任务、隐私边界连接起来，不能仅为了评价分数，就把敏感资料复制到未获批准的目标。",
+          "旧服务仍然可用且获准时，回退才有意义。一旦旧服务关闭，撤回应用代码也不能使远程接口复活。应转向已获准且可用的替代服务，或明确批准的有限模式，例如只显示检索片段。没有获准且可用的路径时，应拒绝服务，不能暗中把数据送到别处。因此回退计划必须经得住真实退役日。"
+        ]
+      },
+      {
+        "heading": "把生命周期证据视为需要复查的对象",
+        "paragraphs": [
+          "服务商文档与通知会变化，迁移决策前应记录观察日期并核对范围。本次观察的评价指南已经讨论从退役的Evals API和控制台迁出，说明评价基础设施本身也有生命周期。长期方法是把数据集、断言与结果保存在可迁移文件中，而不是假定某个评价产品永远存在。",
+          "配套程序应用固定案例与政策关卡，模拟小流量决策，并在退役后选择获准路径。它没有调用API，没有评价真实模型，也没有测量生产流量。它提供的证据是在声明输入下，有限决策程序的结果正确。现实迁移仍需代表性评价、合同审查、运行责任与切换后监控，并与所交付的具体服务相符。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "AI模型生命周期、服务退役与迁移",
+      "nodes": [
+        {
+          "label": "1 · 清点远程契约",
+          "detail": "模型ID、接口与政策范围；本地构建是另一问题。"
+        },
+        {
+          "label": "2 · 比较冻结案例",
+          "detail": "旧版真/真/真；候选真/假/真阻止；修复全真仅进入下一关。"
+        },
+        {
+          "label": "3 · 要求政策关卡",
+          "detail": "结构、授权、保留全为真后才小流量验证；成功后正式切换。"
+        },
+        {
+          "label": "4 · 尊重实际可用性",
+          "detail": "旧服务退役后不能靠代码回退复活；选择获准且可用的替代，否则拒绝。"
+        }
+      ],
+      "caption": "教学模型，条件与限制见正文。",
+      "alt": "1 · 清点远程契约: 模型ID、接口与政策范围；本地构建是另一问题。；2 · 比较冻结案例: 旧版真/真/真；候选真/假/真阻止；修复全真仅进入下一关。；3 · 要求政策关卡: 结构、授权、保留全为真后才小流量验证；成功后正式切换。；4 · 尊重实际可用性: 旧服务退役后不能靠代码回退复活；选择获准且可用的替代，否则拒绝。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 清点远程契约",
+        "text": "模型ID、接口与政策范围；本地构建是另一问题。"
+      },
+      {
+        "title": "2 · 比较冻结案例",
+        "text": "旧版真/真/真；候选真/假/真阻止；修复全真仅进入下一关。"
+      },
+      {
+        "title": "3 · 要求政策关卡",
+        "text": "结构、授权、保留全为真后才小流量验证；成功后正式切换。"
+      },
+      {
+        "title": "4 · 尊重实际可用性",
+        "text": "旧服务退役后不能靠代码回退复活；选择获准且可用的替代，否则拒绝。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "本地构建可复现，就能让远程模型继续可用。",
+        "correction": "构建依赖与托管服务生命周期是两件事。"
+      },
+      {
+        "claim": "三个案例通过就保证迁移安全。",
+        "correction": "独立政策关卡与更广证据仍然必要。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "服务负责人需要考虑当前厂商接口结束后的持续交付。"
+    },
+    "ai": {
+      "title": "机制中的AI",
+      "body": "模型变化会影响输出契约、来源证据与数据政策假设。"
+    },
+    "takeaways": [
+      "跟踪精确服务范围和日期。",
+      "分开任务案例与政策关卡。",
+      "让替代路径保持可用且获准。"
+    ],
+    "glossary": [
+      {
+        "term": "公告退役",
+        "definition": "服务商按其政策宣布计划结束服务的通知状态。"
+      },
+      {
+        "term": "小流量验证",
+        "definition": "正式推广前进行的受控有限发布。"
+      },
+      {
+        "term": "服务退役",
+        "definition": "明确托管能力结束可用的过程。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "api-deprecations",
+      "title": "OpenAI API: Deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "supports": "Active/deprecated/shutdown states; API distinct from ChatGPT/Codex.",
+      "supports_zh": "可用、公告退役、关闭状态；API区别于ChatGPT/Codex。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "eval-migrate",
+      "title": "OpenAI: Migrate from OpenAI Evals",
+      "url": "https://developers.openai.com/api/docs/guides/evals",
+      "supports": "Observed guide records Evals API/dashboard shutdown 2026-11-30 and migration practices.",
+      "supports_zh": "观察指南记录Evals API/控制台于2026-11-30关闭及迁移方法。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "model-opt",
+      "title": "OpenAI: Model optimization",
+      "url": "https://developers.openai.com/api/docs/guides/model-optimization",
+      "supports": "Representative examples, baseline and comparison when changing prompts or snapshots.",
+      "supports_zh": "改变提示或快照时使用代表性样本、基线与比较。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

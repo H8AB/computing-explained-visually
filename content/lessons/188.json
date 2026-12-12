@@ -1,0 +1,293 @@
+{
+  "id": "188",
+  "unit_id": "T09-L0",
+  "slug": "language-model-token-probabilities",
+  "track": "T09",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T09-L0",
+    "T09-L2"
+  ],
+  "prerequisites": [
+    "04",
+    "33"
+  ],
+  "original_title_zh": "AI 是怎样参与一次回答的",
+  "original_title_en": "How AI produces an answer",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-188"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Language-model token probabilities and text generation",
+    "dek": "Next-token likelihood guides generation; it does not certify a factual claim.",
+    "scenario": "A knowledge-assistant product separates decoding from evidence checking.",
+    "sections": [
+      {
+        "heading": "A token distribution is conditional on context",
+        "paragraphs": [
+          "A language model assigns scores to possible next tokens given the text already supplied. A token is an element of a tokenizer’s vocabulary, not necessarily a word. Our toy vocabulary contains only A, B and EOS, where EOS marks the end of a sequence. We supply synthetic logits ln 6, ln 3 and ln 1 rather than running a neural network or tokenizer.",
+          "Convert those scores using p_i=exp(z_i/T)/sum_j exp(z_j/T), with positive temperature T. At T=1 the weights are 6, 3, 1 and sum to 10, producing probabilities 0.6, 0.3, 0.1. Each number answers which next token is likely under this constructed context. It is not the probability that a sentence containing that token is true, useful or safe."
+        ]
+      },
+      {
+        "heading": "Temperature changes relative weights before selection",
+        "paragraphs": [
+          "At T=2 the weights become sqrt 6, sqrt 3 and 1. Normalizing produces approximately 0.472734, 0.334273, 0.192993, displayed as 0.473, 0.334, 0.193 in the poster. This flattens this particular distribution: A loses probability and the smaller alternatives gain it. Dividing probabilities themselves by two would not implement the stated formula; temperature acts on logits before normalization.",
+          "The ranking remains A above B above EOS for these logits at positive temperatures. Greedy decoding chooses the largest score, so its first choice is A; sampling can choose a lower-probability token. Temperature does not supply new evidence or correct a false premise. Real generation systems can add filters, constraints and other transformations, so record the actual decoding pipeline rather than attributing every difference to one parameter."
+        ]
+      },
+      {
+        "heading": "Sampling uses cumulative intervals and then changes context",
+        "paragraphs": [
+          "For the T=1 distribution, cumulative intervals are A:[0, 0.6), B:[0.6, 0.9), EOS:[0.9, 1). A fixed uniform draw u=0.65 falls in B’s interval, so append B to the context. This supplied draw makes the demonstration reproducible without pretending that B was the greedy choice. We use half-open intervals to give boundaries a precise interpretation.",
+          "The next distribution belongs to the new context and is supplied as A:0.1, B:0.2, EOS:0.7. Its cumulative intervals are [0, 0.1), [0.1, 0.3), [0.3, 1). The next draw u=0.50 falls in the EOS interval, so generation stops. The visible result is B; EOS is a control token rather than printed answer text. Reusing the first distribution would describe a different process."
+        ]
+      },
+      {
+        "heading": "Generation and learning answer different questions",
+        "paragraphs": [
+          "Training changes model parameters using examples and an objective; inference uses the resulting parameters and current context. This lesson supplies both distributions directly to isolate decoding. It does not demonstrate attention, gradient updates or a trained model’s generalization. A familiar-looking token sequence can be produced by many different underlying models, so a short trace does not identify the whole architecture.",
+          "For a full sequence, conditional probabilities combine along the selected path; individual high-probability tokens do not independently certify a factual conclusion. A knowledge assistant may retrieve sources or call a database before composing an answer, but source selection and verification are additional mechanisms. The model’s likelihood and the quality of evidence must be evaluated separately rather than collapsed into a single confidence-looking number."
+        ]
+      },
+      {
+        "heading": "Current products make decoding settings operational",
+        "paragraphs": [
+          "Hugging Face Transformers generation documentation, checked on December 12, 2026, describes greedy decoding, sampling and temperature among generation controls. The observed main documentation can change, so this lesson teaches the stable computation and records the source observation without freezing a product-version claim. No model is downloaded, evaluated or asked to generate the toy values.",
+          "In an AI product, record model identity, settings, relevant context and sampling information when investigating an output. A fixed seed alone need not guarantee identical text across versions or hardware. More variation may help creative exploration but does not prove factual reliability; lower variation also does not guarantee correctness. The poster connects token selection to a separate evidence-checking path for this reason."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Language-model token probabilities and text generation",
+      "nodes": [
+        {
+          "label": "T = 1",
+          "detail": "Weights 6, 3 and 1 give probabilities 0.6, 0.3 and 0.1."
+        },
+        {
+          "label": "T = 2",
+          "detail": "Probabilities are approximately 0.473, 0.334 and 0.193."
+        },
+        {
+          "label": "Sample",
+          "detail": "The draw u = 0.65 selects B."
+        },
+        {
+          "label": "New context",
+          "detail": "The next draw u = 0.50 selects EOS; the visible output is B."
+        }
+      ],
+      "caption": "Next-token likelihood guides generation; it does not certify a factual claim.",
+      "alt": "Toy logits become probabilities, and a temperature of 2 flattens the distribution. At temperature 1, a draw of 0.65 selects B. After B changes the context, a new distribution and draw of 0.50 select EOS, leaving the visible output B."
+    },
+    "walkthrough": [
+      {
+        "title": "Normalize",
+        "text": "Normalize logits ln 6, ln 3 and ln 1. At T = 1, obtain probabilities 0.6, 0.3 and 0.1."
+      },
+      {
+        "title": "Compare",
+        "text": "At T = 2, obtain approximately 0.472734, 0.334273 and 0.192993. Greedy decoding first selects A."
+      },
+      {
+        "title": "Sample and condition",
+        "text": "At T = 1, u = 0.65 selects B. Append B and use the new distribution 0.1, 0.2 and 0.7."
+      },
+      {
+        "title": "Stop",
+        "text": "The next draw, u = 0.50, lies in [0.3, 1), so it selects EOS. The visible output is B."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A token probability is factual confidence.",
+        "correction": "It is a conditional next-token probability under a model and decoding setup."
+      },
+      {
+        "claim": "Higher temperature provides more evidence.",
+        "correction": "It changes selection weights; evidence requires other mechanisms."
+      }
+    ],
+    "industry": {
+      "title": "AI product settings",
+      "body": "Record the model and decoding controls when comparing outputs."
+    },
+    "ai": {
+      "title": "Supported answers",
+      "body": "Retrieval, tools and source verification remain separate from token likelihood."
+    },
+    "takeaways": [
+      "Normalize before selecting.",
+      "Recompute after appending a token.",
+      "Separate likelihood from truth."
+    ],
+    "glossary": [
+      {
+        "term": "Logit",
+        "definition": "An unnormalized score for a token."
+      },
+      {
+        "term": "Temperature",
+        "definition": "A positive scaling parameter applied before softmax."
+      },
+      {
+        "term": "EOS",
+        "definition": "A control token ending a sequence."
+      }
+    ]
+  },
+  "zh": {
+    "title": "语言模型的词元概率与文本生成",
+    "dek": "下个词元的可能性指导生成，不能认证陈述真实。",
+    "scenario": "知识助手产品把文本解码与依据核对分开。",
+    "sections": [
+      {
+        "heading": "词元分布以当前上下文为条件",
+        "paragraphs": [
+          "语言模型根据已经提供的上下文，给可能的下一个词元分配分数。词元是分词器词表中的单位，不一定等于一个词。本课玩具词表只有A、B、EOS，EOS表示序列结束。我们直接给出合成logits分数ln6、ln3、ln1，没有运行神经网络或真实分词器。",
+          "用正温度T计算p_i=exp(z_i/T)/sum_j exp(z_j/T)。T=1时，权重为6、3、1，总和10，因此概率为0.6、0.3、0.1。这些数字表示构造上下文中下一个词元的可能性，不表示含有该词元的整句话有多大概率真实、有用或安全。"
+        ]
+      },
+      {
+        "heading": "温度在选择前改变相对权重",
+        "paragraphs": [
+          "T=2时权重变成sqrt6、sqrt3、1，归一化后约为0.472734、0.334273、0.192993，海报四舍五入为0.473、0.334、0.193。本例分布变平，A概率下降，较小选项上升。不能把原概率简单除以二当成温度变化，因为公式先处理logits，再归一化。",
+          "对这组分数，正温度下排序仍为A、B、EOS。贪心策略选最大项，所以第一步选A；采样则可能选较小概率词元。温度不会引入事实证据，也不会纠正错误前提。真实生成系统还可加过滤或约束，应记录实际解码流程，不能把所有输出变化都归因于一个参数。"
+        ]
+      },
+      {
+        "heading": "累计区间决定选择，选择后更新上下文",
+        "paragraphs": [
+          "T=1时累计区间为A:[0,0.6)、B:[0.6,0.9)、EOS:[0.9,1)。固定均匀数u=0.65落在B区间，因此选B并追加到上下文。给定采样数让教学过程可重复，但不能把B说成贪心结果。采用左闭右开区间，也明确了数值恰好落在边界时怎样处理。",
+          "新上下文的下一步分布另行给定：A为0.1、B为0.2、EOS为0.7。累计区间依次是[0,0.1)、[0.1,0.3)、[0.3,1)。下一均匀数u=0.50落在EOS区间，停止生成。可见输出为B，EOS只是结束控制词元，不作为答案正文。继续使用原分布会是另一种过程。"
+        ]
+      },
+      {
+        "heading": "文本生成与模型训练不同",
+        "paragraphs": [
+          "训练用样本和目标改变参数，推理使用已有参数与当前上下文。本课直接提供两步分布，专门隔离解码机制，没有演示注意力、梯度更新或泛化。相似的短输出可以来自许多模型，单条轨迹不能识别整个架构，也不能借此证明真实模型具有什么能力。",
+          "完整序列概率沿所选路径组合条件概率；每个词元看起来常见，并不能分别保证整段事实结论。知识助手可以先检索来源或查询数据库再回答，但资料选择与核实是额外机制。词元可能性和证据质量需要分别评价，不能揉成一个看似精确的“可信度”。"
+        ]
+      },
+      {
+        "heading": "当下产品把解码设置变成工程条件",
+        "paragraphs": [
+          "2026年12月12日核对的Hugging Face Transformers生成文档介绍贪心、采样、温度等控制项。观察到的主分支文档会更新，因此本课保留资料观察日期，重点讲稳定计算，不固定某个产品版本的全部功能。没有下载模型、运行模型评测，也没有让模型生成这些玩具概率。",
+          "调查AI产品输出时，应记录模型身份、设置、相关上下文及采样信息。固定种子本身不保证跨版本、跨硬件得到完全相同文本。更多变化可能适合创作探索，却不能证明事实可靠；更少变化同样不保证正确。海报因此把词元选择与独立的依据核对流程连接起来。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "语言模型的词元概率与文本生成",
+      "nodes": [
+        {
+          "label": "T=1",
+          "detail": "权重6、3、1，概率.6、.3、.1"
+        },
+        {
+          "label": "T=2",
+          "detail": "约.473、.334、.193"
+        },
+        {
+          "label": "采样",
+          "detail": "u=.65选B"
+        },
+        {
+          "label": "新上下文",
+          "detail": "u=.50选EOS；可见B"
+        }
+      ],
+      "caption": "下个词元的可能性指导生成，不能认证陈述真实。",
+      "alt": "玩具分数转换为概率，T2变平。T1采样.65选B，更新分布后.50选EOS，最终只显示B。"
+    },
+    "walkthrough": [
+      {
+        "title": "归一化",
+        "text": "分数ln6、ln3、ln1；T1得到.6、.3、.1。"
+      },
+      {
+        "title": "比较",
+        "text": "T2约.472734、.334273、.192993；贪心首选A。"
+      },
+      {
+        "title": "采样更新",
+        "text": "u=.65选B；新分布.1、.2、.7。"
+      },
+      {
+        "title": "结束",
+        "text": "u=.50落在[.3,1)，选择EOS，可见输出B。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "词元概率就是事实置信度。",
+        "correction": "它是指定模型和解码设置下的条件词元概率。"
+      },
+      {
+        "claim": "温度越高，证据越多。",
+        "correction": "温度只改选择权重，证据需要其他机制。"
+      }
+    ],
+    "industry": {
+      "title": "AI产品设置",
+      "body": "比较输出时记录模型与解码条件。"
+    },
+    "ai": {
+      "title": "有依据的回答",
+      "body": "检索、工具和来源核实与词元概率不同。"
+    },
+    "takeaways": [
+      "先归一化，再选择。",
+      "追加词元后重新计算。",
+      "区分可能性与真实性。"
+    ],
+    "glossary": [
+      {
+        "term": "logit分数",
+        "definition": "某个词元未经归一化的分数。"
+      },
+      {
+        "term": "温度",
+        "definition": "softmax前使用的正缩放参数。"
+      },
+      {
+        "term": "EOS",
+        "definition": "表示序列结束的控制词元。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "hf-generation",
+      "title": "Hugging Face Transformers generation",
+      "url": "https://huggingface.co/docs/transformers/main/en/main_classes/text_generation",
+      "supports": "Observed greedy/sampling/temperature controls; main documentation, no model execution.",
+      "supports_zh": "观察到贪心、采样与温度设置；主分支文档，没有运行模型。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "softmax-definition",
+      "title": "PyTorch — torch.nn.functional.softmax",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.softmax.html",
+      "supports": "Normalized exponential definition of softmax; the lesson computes a prescribed distribution without PyTorch or a trained model.",
+      "supports_zh": "softmax的归一化指数定义；本课不用PyTorch或训练模型，只计算指定分布。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "PyTorch 2.15 documentation observed 2026-12-12; not an installed runtime claim."
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

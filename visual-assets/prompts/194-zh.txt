@@ -1,0 +1,8 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear original editorial illustrations and polished diagrams, readable generous spacing. Large direct computing title at top, numbered logical panels with a meaningful causal flow. Use only the requested language except math, code identifiers and source names. Exact title: "数据匿名化、重识别与差分隐私". No watermark. Content:
+副标题：删去姓名与量化隐私损失，解决的是不同问题。
+顶部表格注明“全部为虚构数据”，四列“姓名、邮编、年龄、情况”，准确四行“Ada|02139|29|哮喘；Ben|02140|41|糖尿病；Cy|02139|37|糖尿病；Di|02141|29|无”。第二投影只删姓名，外部信息“邮编02139+年龄29→唯一一行→哮喘”。“准标识符可用于重识别；换成假名不自动实现匿名”。
+中央差分隐私机制：相邻数据集D与D′只差新增一个人的记录；“糖尿病计数：D=2，D′=3”“每人贡献至多1，敏感度Δ=1”。“M(D)=计数(D)+Laplace(0,b)”“ε=1，b=Δ/ε=1”。画中心2和3、同尺度的重叠噪声曲线。共同输出z=2处“密度比f_D(2)/f_D′(2)=e”。“定义约束所有输出事件的概率比≤e^ε；单点密度计算只是说明，并非完整证明”。
+独立固定取值框“2+.4=2.4”“3−.2=2.8”。醒目注明“这些噪声是人为选定的合成示例，不是隐私发布实现；固定确定噪声不提供差分隐私保证”。“两次发布各用ε=1，在既定邻接与贡献假设下，基本组合ε≤2”。
+把AI训练数据分析团队画入主图，选择“汇总发布、贡献上限、隐私预算、可用性”。“差分隐私约束相邻输入下的输出分布，不是隐藏某一个噪声数字”。“噪声增大会损失可用性；不保证原数据准确，也不覆盖威胁模型之外的所有风险”。
+底注“NIST SP800-226，发布2025-03-06，核验2026-12-12。所有人物与数据虚构；无敏感数据、无部署的差分隐私机制、无隐私保证”。
+Keep arrows causally precise and all arithmetic exact. No decorative-only diagrams.

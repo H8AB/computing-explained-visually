@@ -1,0 +1,131 @@
+{
+  "season": 16,
+  "verified_at": "2026-12-12",
+  "review_due_at": "2027-03-12",
+  "notes": [
+    {
+      "id": "s16-topic-181",
+      "lesson_ids": [
+        "181"
+      ],
+      "source": "OpenAI · File search",
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Versioned evidence in AI reports",
+        "title": "Versioned evidence in AI reports",
+        "body": "The observed guide describes retrieval from uploaded knowledge bases and file citations.",
+        "implication": "Preserve source identity and selected revisions when reporting corrected amounts.",
+        "limit": "Vendor capability documentation; citations do not establish authenticity, and no service was run."
+      },
+      "zh": {
+        "category": "AI报表中的版本化证据",
+        "title": "AI报表中的版本化证据",
+        "body": "观察到的指南说明从上传知识库检索并提供文件引用。",
+        "implication": "报告更正金额时保留来源身份与选定版本。",
+        "limit": "厂商能力文档；引用不证明真实性，本课没有运行服务。"
+      }
+    },
+    {
+      "id": "s16-topic-182",
+      "lesson_ids": [
+        "182"
+      ],
+      "source": "SQLite · SELECT and aggregate documentation",
+      "url": "https://sqlite.org/lang_select.html",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Checking AI-drafted report queries",
+        "title": "Checking AI-drafted report queries",
+        "body": "Current primary documentation specifies join preservation, filtering and non-NULL aggregate inputs.",
+        "implication": "Review expected rows, count units and missing amounts before using generated SQL in a dashboard.",
+        "limit": "Engine documentation, not AI accuracy evidence or a warehouse benchmark; publication/update dates unknown."
+      },
+      "zh": {
+        "category": "检查AI起草的报表查询",
+        "title": "检查AI起草的报表查询",
+        "body": "当前一手文档说明连接保留、筛选与聚合的非空输入规则。",
+        "implication": "销售看板使用生成SQL前核对预期行、计数单位与缺失金额。",
+        "limit": "引擎文档，不是AI准确性证据或数据仓库基准；发布与更新日未知。"
+      }
+    },
+    {
+      "id": "s16-topic-183",
+      "lesson_ids": [
+        "183"
+      ],
+      "source": "OpenAI · Structured Outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Business acceptance beyond output shape",
+        "title": "Business acceptance beyond output shape",
+        "body": "The current guide separates schema adherence from business validation and error handling.",
+        "implication": "Specify the delivery boundary and rejected inputs even when response fields fit a schema.",
+        "limit": "Vendor technical documentation; no coding model/API run and no business-correctness guarantee."
+      },
+      "zh": {
+        "category": "输出结构之外的业务验收",
+        "title": "输出结构之外的业务验收",
+        "body": "当前指南区分结构遵循、业务校验与错误处理。",
+        "implication": "即使响应字段符合结构，仍要约定运费边界与拒绝输入。",
+        "limit": "厂商技术文档；未运行编程模型或API，不保证业务正确。"
+      }
+    },
+    {
+      "id": "s16-topic-184",
+      "lesson_ids": [
+        "184"
+      ],
+      "source": "GitHub · Copilot code review",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Validating AI repair suggestions",
+        "title": "Validating AI repair suggestions",
+        "body": "Observed documentation states that AI feedback can miss issues or contain mistakes and requires validation.",
+        "implication": "Link a proposed repair to a reproducible failure and a new reviewed corrective commit.",
+        "limit": "Vendor workflow documentation; no Copilot execution, independent review or model benchmark performed."
+      },
+      "zh": {
+        "category": "验证AI修复建议",
+        "title": "验证AI修复建议",
+        "body": "观察到的文档说明AI反馈可能遗漏问题或出错，需要核实。",
+        "implication": "把修复建议连接到可重复失败和经过检查的新纠正提交。",
+        "limit": "厂商流程文档；未运行Copilot、独立审查或模型基准。"
+      }
+    }
+  ]
+}

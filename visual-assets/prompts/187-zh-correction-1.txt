@@ -1,0 +1,1 @@
+Use case: scientific-educational. 只修改这张1024×1536中文可观测性教学海报第3区顶部的追踪标识。当前写有“追踪（trace_id=T-8842, request_id=r5）”，这与固定实例不一致。改成“追踪（trace_id=r5，request_id=r5）”。保持r3错误日志、r5缓慢成功、根跨度1500ms、db100ms、model1300ms、other100ms、错误率20%、最近秩p95=1500ms全部不变。保留原布局、标题、配色、所有其他文字和图形，不要加入新编号。输出严格1024×1536像素。

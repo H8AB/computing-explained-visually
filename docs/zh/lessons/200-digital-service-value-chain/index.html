@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="区分知识助手背后的请求、付款与供应关系。"><meta name="color-scheme" content="light"><title>数字服务的产业分工与价值流 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/200-digital-service-value-chain/index.html"><meta property="og:title" content="数字服务的产业分工与价值流"><meta property="og:description" content="区分知识助手背后的请求、付款与供应关系。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/200.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="200"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/200-digital-service-value-chain/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/200-digital-service-value-chain/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 17 期 / 200 · 专题详解 · T12-L0 · <a href="../../../posters/zh/200.png?v=0.17.0" data-open-poster>点图放大</a></p><h1>数字服务的产业分工与价值流</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/01-computing-world/index.html">01 · 计算机系统全景</a> · <a href="../../../zh/lessons/63-the-ai-chip-supply-chain/index.html">63 · AI 芯片产业链</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/200.png?v=0.17.0" data-open-poster><img src="../../../posters/zh/200.png?v=0.17.0" alt="1 · 识别客户与用户: 组织向应用服务商付费，员工使用助手。；2 · 跟踪服务: 应用检索获准片段，调用模型API，再返回回答。；3 · 分开依赖关系: 云、芯片、电力支撑生产，付款路径不等于请求路径。；4 · 处理故障: 模型API不可用时走已批准的仅检索路径，告知生成服务不可用。" width="1024" height="1536" fetchpriority="high"></a><figcaption>教学模型，条件与限制见正文。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/200.png?v=0.17.0" download="200-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>一个组织为员工购买知识助手。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/01-computing-world/index.html">计算机系统全景</a> · <a href="../../../zh/lessons/63-the-ai-chip-supply-chain/index.html">AI 芯片产业链</a></p><section class="reading-section" id="section-0"><h2>一个服务往往由多个组织共同提供</h2><p>员工向知识助手询问政策，界面看起来像一个产品，但有用回答背后组合了应用软件、获准使用的文档、检索、模型服务、网络和实体计算设施。价值链跟踪使服务成为可能的活动与关系，帮助区分谁使用、谁付费、谁运营，以及谁供应底层能力。</p><p>本例的虚构组织购买面向员工的应用服务。应用运营者负责界面与可靠性，资料人员负责允许使用的内容，合同模型服务商负责生成。现实中几个角色可能属于同一公司，也可能一个角色由多家供应商承担。图中为解释责任而拆分角色，不声称行业有统一公司结构，也不分配市场份额。</p></section><section class="reading-section" id="section-1"><h2>跟踪请求，但别把它误画成供应链</h2><p>用户把问题发给应用，应用检索获准使用的来源片段，再携带上下文调用模型API生成草稿，结果通过应用返回用户。图中检索和模型调用是应用的两项独立服务依赖，不是穿过整个产业链的网络包路线。配套程序把应用、检索与模型API列为简化正常路径涉及的运行阶段。</p><p>请求路径下方的琥珀色网络解释供应关系：模型提供商可依赖云或数据中心容量，数据中心又需要芯片、网络、电力与冷却，芯片设计、制造和设备属于更上游活动。每次请求并不会去一趟芯片工厂。已经安装的硬件与预先训练的模型，承载了更早发生的生产和投入。</p></section><section class="reading-section" id="section-2"><h2>付款与价值形成不同的流</h2><p>教学合同中，组织向应用服务商付费，应用服务商向合同供应商付费。绿色付款箭头不同于蓝色请求与结果箭头，文档和遥测数据的权限关系也不一定与账单一致。员工是使用者，雇主可能才是付费客户；让一方满意的设计，仍可能不符合另一方的预算、合规或工作流程要求。</p><p>创造价值是帮助人们实现有意义的结果，获取价值则是在特定安排下得到付款或其他收益。两者都不能仅凭图中技术位置重要就推断。开源组件可以不收逐次许可费却创造大量价值，支持和托管也可能是收费服务。本课记录角色与流向，不对企业进行货币估值，也不提供投资判断。</p></section><section class="reading-section" id="section-3"><h2>故障让依赖边界显现</h2><p>检索与模型API都可用时，应用能够返回带来源引用的生成回答。如果模型API不可用但检索可用，本例预先批准的降级路径只返回来源片段，并明确告知用户生成服务不可用。它保留部分用途，却不把片段冒充新生成回答，也不悄悄换成未经审查的其他服务商。</p><p>替代供应商必须满足接口兼容、数据权限、质量要求与容量条件。两家应用服务商也许依赖同一家云或模型，因此第二份合同不保证故障风险独立。缓存、多服务商与本地运行都能改变依赖，但也引入维护、一致性或资源成本。应在事故前分配责任，避免故障时才发现责任缺口。</p></section><section class="reading-section" id="section-4"><h2>AI需求把软件与物理约束连接起来</h2><p>本次观察的OECD AI分层资料区分物理投入、硬件、数据、工具、模型和应用，IEA资料把AI基础设施与电力及能源系统相连。这些一手来源支持检查底层依赖，但本课没有把其中预测当作虚构助手的实测数据。有效的产业图应让实体约束可见，又不能假定每个部件同样稀缺或拥有相同议价能力。</p><p>离线例子根据给定可用状态选择正常或降级服务，不发送用户请求，不移动私有文档，也不测量供应商可用率、成本或市场集中度。实际采购还需检查当前合同、来源权限、运行证据与替代测试。这里长期有用的能力，是读懂服务价值与支撑它持续运行的多项活动之间的关系。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>1 · 识别客户与用户</h3><p>组织向应用服务商付费，员工使用助手。</p></div><div class="worked-step"><h3>2 · 跟踪服务</h3><p>应用检索获准片段，调用模型API，再返回回答。</p></div><div class="worked-step"><h3>3 · 分开依赖关系</h3><p>云、芯片、电力支撑生产，付款路径不等于请求路径。</p></div><div class="worked-step"><h3>4 · 处理故障</h3><p>模型API不可用时走已批准的仅检索路径，告知生成服务不可用。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>每次请求都经过芯片制造工厂。</h3><p>制造供应已经安装的硬件，不是运行时网络下一跳。</p></div><div class="distinction"><h3>有两家供应商就消除了共同故障风险。</h3><p>两者可能共用云、模型或基础设施。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>行业情境</h2><p>采购与运营涉及界面背后多方责任。</p></div><div><p class="eyebrow">AI 应用</p><h2>机制中的AI</h2><p>AI生成把应用服务连接到模型与实体基础设施。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>区分用户、付费者与运营者。</li><li>为每条箭头说明关系。</li><li>审查替代服务与降级路径。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>价值链</dt><dd>共同促成服务的活动与关系。</dd></div><div><dt>供应依赖</dt><dd>对另一能力或资源的依赖。</dd></div><div><dt>降级服务</dt><dd>明确告知用户的功能缩减模式。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.oecd.org/en/publications/securing-ai-compute_7f96dc99-en/full-report.html">OECD: Securing AI compute</a><p>AI分层包含物理投入、硬件、数据、工具、模型和应用。</p><span>来源核对 2026-12-12</span></li><li><a href="https://www.iea.org/reports/energy-and-ai">IEA: Energy and AI</a><p>AI基础设施与电力系统连接；预测不是本应用实测。</p><span>来源核对 2026-12-12</span></li><li><a href="https://www.oecd.org/en/publications/artificial-intelligence-markets_d531d73f-en/full-report.html">OECD: Artificial Intelligence markets</a><p>AI不同市场环节的竞争与依赖；不引入份额。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>固定事件时序、可用性统计、来源证据与服务价值流。</p><pre><code>{
+  &quot;197&quot;: {
+    &quot;assigned_event_order&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;P&quot;,
+      &quot;T&quot;
+    ],
+    &quot;synthetic_timestamps_ms&quot;: [
+      0,
+      16,
+      48
+    ],
+    &quot;elapsed_time_positions_px&quot;: [
+      0.0,
+      1.6,
+      4.8
+    ],
+    &quot;fixed_per_callback_positions_px&quot;: [
+      0,
+      1.6,
+      3.2
+    ],
+    &quot;browser_or_render_measurement&quot;: false
+  },
+  &quot;198&quot;: {
+    &quot;fictional_A&quot;: {
+      &quot;success_count&quot;: 3,
+      &quot;attempt_count&quot;: 5,
+      &quot;success_fraction&quot;: 0.6,
+      &quot;successful_median_seconds&quot;: 50
+    },
+    &quot;fictional_B&quot;: {
+      &quot;success_count&quot;: 4,
+      &quot;attempt_count&quot;: 5,
+      &quot;success_fraction&quot;: 0.8,
+      &quot;successful_median_seconds&quot;: 50.0
+    },
+    &quot;actual_participant_study&quot;: false,
+    &quot;causal_or_significance_conclusion&quot;: false
+  },
+  &quot;199&quot;: {
+    &quot;original&quot;: &quot;byte binding matches supplied trusted record&quot;,
+    &quot;declared_AI_edit&quot;: &quot;byte binding matches supplied trusted record&quot;,
+    &quot;changed_bytes_old_record&quot;: &quot;byte binding mismatch&quot;,
+    &quot;removed_credentials&quot;: &quot;unknown: credentials absent&quot;,
+    &quot;signature_verification&quot;: &quot;supplied boolean, not implemented&quot;,
+    &quot;scene_truth&quot;: &quot;not established by byte binding&quot;
+  },
+  &quot;200&quot;: {
+    &quot;normal&quot;: {
+      &quot;mode&quot;: &quot;normal&quot;,
+      &quot;runtime_path&quot;: [
+        &quot;app&quot;,
+        &quot;retrieval&quot;,
+        &quot;model API&quot;
+      ],
+      &quot;answer&quot;: &quot;generated answer with source references&quot;
+    },
+    &quot;model_outage&quot;: {
+      &quot;mode&quot;: &quot;degraded&quot;,
+      &quot;runtime_path&quot;: [
+        &quot;app&quot;,
+        &quot;retrieval&quot;
+      ],
+      &quot;answer&quot;: &quot;source excerpts only&quot;
+    },
+    &quot;runtime_data_flow&quot;: [
+      &quot;user&quot;,
+      &quot;app&quot;,
+      &quot;retrieval&quot;,
+      &quot;model API&quot;
+    ],
+    &quot;payment_flow&quot;: [
+      &quot;subscriber pays app operator&quot;,
+      &quot;operator pays cloud/model provider&quot;
+    ],
+    &quot;supply_dependencies&quot;: [
+      &quot;chips&quot;,
+      &quot;cloud infrastructure&quot;,
+      &quot;electricity&quot;
+    ],
+    &quot;market_shares_or_measured_costs&quot;: null
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Assigned event/industry models, synthetic user data, SHA-256 byte binding.&quot;&quot;&quot;
+import hashlib,json,statistics
+from collections import deque
+
+def event_order():
+    log=[];micro=deque();timers=deque()
+    log.append(&#x27;A&#x27;);timers.append(lambda:log.append(&#x27;T&#x27;));micro.append(lambda:log.append(&#x27;P&#x27;));log.append(&#x27;B&#x27;)
+    while micro:micro.popleft()()
+    while timers:
+        timers.popleft()()
+        while micro:micro.popleft()()
+    return log
+
+def elapsed_positions(timestamps,speed=100):
+    if not timestamps or timestamps!=sorted(timestamps):raise ValueError(&#x27;ordered nonempty timestamps required&#x27;)
+    return [round(speed*(t-timestamps[0])/1000,6) for t in timestamps]
+
+def timing():
+    ts=[0,16,48];return {&#x27;assigned_event_order&#x27;:event_order(),&#x27;synthetic_timestamps_ms&#x27;:ts,&#x27;elapsed_time_positions_px&#x27;:elapsed_positions(ts),&#x27;fixed_per_callback_positions_px&#x27;:[0,1.6,3.2],&#x27;browser_or_render_measurement&#x27;:False}
+
+def summarize(times,successes):
+    if len(times)!=len(successes) or not times:raise ValueError(&#x27;paired nonempty observations required&#x27;)
+    successful=[t for t,s in zip(times,successes) if s]
+    return {&#x27;success_count&#x27;:len(successful),&#x27;attempt_count&#x27;:len(times),&#x27;success_fraction&#x27;:len(successful)/len(times),&#x27;successful_median_seconds&#x27;:statistics.median(successful) if successful else None}
+
+def usability():
+    return {&#x27;fictional_A&#x27;:summarize([40,50,60,70,80],[True,True,False,True,False]),&#x27;fictional_B&#x27;:summarize([35,45,55,65,75],[True,True,True,True,False]),&#x27;actual_participant_study&#x27;:False,&#x27;causal_or_significance_conclusion&#x27;:False}
+
+def digest(data):return hashlib.sha256(data).hexdigest()
+
+def provenance(data,manifest,signature_trusted):
+    if manifest is None:return &#x27;unknown: credentials absent&#x27;
+    if not signature_trusted:return &#x27;untrusted verification result&#x27;
+    return &#x27;byte binding matches supplied trusted record&#x27; if digest(data)==manifest[&#x27;sha256&#x27;] else &#x27;byte binding mismatch&#x27;
+
+def credentials():
+    original=b&#x27;photo-v1&#x27;;edited=b&#x27;photo-v2-ai-edit&#x27;;tampered=b&#x27;photo-v3-tampered&#x27;;m1={&#x27;sha256&#x27;:digest(original),&#x27;action&#x27;:&#x27;capture&#x27;};m2={&#x27;sha256&#x27;:digest(edited),&#x27;action&#x27;:&#x27;AI edit&#x27;}
+    return {&#x27;original&#x27;:provenance(original,m1,True),&#x27;declared_AI_edit&#x27;:provenance(edited,m2,True),&#x27;changed_bytes_old_record&#x27;:provenance(tampered,m2,True),&#x27;removed_credentials&#x27;:provenance(edited,None,False),&#x27;signature_verification&#x27;:&#x27;supplied boolean, not implemented&#x27;,&#x27;scene_truth&#x27;:&#x27;not established by byte binding&#x27;}
+
+def service_route(model_available,retrieval_available=True):
+    if not retrieval_available:return {&#x27;mode&#x27;:&#x27;unavailable&#x27;,&#x27;runtime_path&#x27;:[&#x27;app&#x27;],&#x27;answer&#x27;:&#x27;no supported answer&#x27;}
+    if not model_available:return {&#x27;mode&#x27;:&#x27;degraded&#x27;,&#x27;runtime_path&#x27;:[&#x27;app&#x27;,&#x27;retrieval&#x27;],&#x27;answer&#x27;:&#x27;source excerpts only&#x27;}
+    return {&#x27;mode&#x27;:&#x27;normal&#x27;,&#x27;runtime_path&#x27;:[&#x27;app&#x27;,&#x27;retrieval&#x27;,&#x27;model API&#x27;],&#x27;answer&#x27;:&#x27;generated answer with source references&#x27;}
+
+def value_chain():
+    return {&#x27;normal&#x27;:service_route(True),&#x27;model_outage&#x27;:service_route(False),&#x27;runtime_data_flow&#x27;:[&#x27;user&#x27;,&#x27;app&#x27;,&#x27;retrieval&#x27;,&#x27;model API&#x27;],&#x27;payment_flow&#x27;:[&#x27;subscriber pays app operator&#x27;,&#x27;operator pays cloud/model provider&#x27;],&#x27;supply_dependencies&#x27;:[&#x27;chips&#x27;,&#x27;cloud infrastructure&#x27;,&#x27;electricity&#x27;],&#x27;market_shares_or_measured_costs&#x27;:None}
+
+def run():return {&#x27;197&#x27;:timing(),&#x27;198&#x27;:usability(),&#x27;199&#x27;:credentials(),&#x27;200&#x27;:value_chain()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/interaction-provenance-value">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-10-13 · AI服务价值链跨越实体与数字层</p><h3>AI服务价值链跨越实体与数字层</h3><p>2026年10月13日发布的OECD政策简报，其AI分层表区分物理材料投入、硬件、数据、工具、模型和应用。</p><p><b>课程解读：</b>分别绘制运行数据、合同、付款与供应依赖，并审查共同故障风险。</p><p class="metadata">角色与路由为虚构，不引入份额、供应商可用率、成本或能源实测。</p><a href="https://www.oecd.org/en/publications/securing-ai-compute_7f96dc99-en/full-report.html">OECD: Securing AI compute</a><p class="metadata"><a href="../../../zh/lessons/200-digital-service-value-chain/index.html">200</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/199-content-credentials-digital-provenance/index.html"><span>上一课</span><strong>内容凭证、数字来源与真实性判断</strong></a><a href="../../../zh/lessons/201-software-pricing-unit-economics/index.html"><span>下一课</span><strong>软件订阅、按量计费与单位成本</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/200.png?v=0.17.0" alt="1 · 识别客户与用户: 组织向应用服务商付费，员工使用助手。；2 · 跟踪服务: 应用检索获准片段，调用模型API，再返回回答。；3 · 分开依赖关系: 云、芯片、电力支撑生产，付款路径不等于请求路径。；4 · 处理故障: 模型API不可用时走已批准的仅检索路径，告知生成服务不可用。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

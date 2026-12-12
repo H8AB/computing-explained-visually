@@ -1,0 +1,309 @@
+{
+  "id": "201",
+  "unit_id": "T12-L1",
+  "slug": "software-pricing-unit-economics",
+  "track": "T12",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L1",
+    "T08-L4"
+  ],
+  "prerequisites": [
+    "48",
+    "56"
+  ],
+  "original_title_zh": "技术产业怎样创造和获取价值",
+  "original_title_en": "How computing creates and captures value",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-201"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Software subscriptions, usage pricing and unit costs",
+    "dek": "Keep revenue, total cost and cost per request in the same fictional monthly ledger.",
+    "scenario": "A knowledge assistant serves more requests under fixed subscription revenue.",
+    "sections": [
+      {
+        "heading": "The invoice and the cost model answer different questions",
+        "paragraphs": [
+          "A small organisation sells subscriptions to an AI knowledge assistant. A subscription specifies what a customer pays for access during a period; usage pricing links the bill to a defined quantity. Neither tells us the provider’s cost automatically. We need a separate cost model whose quantities, currency and time window agree with the revenue calculation. This lesson uses fictional teaching prices in Chinese yuan, measured per month, rather than any real provider quotation.",
+          "Assume 100 subscribers each pay 20 yuan per month, producing revenue of 2000 yuan. Fixed monthly operating cost is 1500 yuan, and a deliberately uniform variable cost is 0.03 yuan for each request. Let Q be total requests during that month. Total cost is 1500+0.03Q, and the modeled surplus is 2000 minus total cost. Subscriber count stays fixed when we vary Q."
+        ]
+      },
+      {
+        "heading": "Trace two request volumes with the same revenue",
+        "paragraphs": [
+          "At 10,000 requests, variable cost is 300 yuan, total cost is 1800 yuan and surplus is positive 200 yuan. Dividing total cost by request count gives average cost of 0.18 yuan per request. At 20,000 requests, variable cost becomes 600 yuan and total cost 2100 yuan, so surplus becomes negative 100 yuan. Average cost nevertheless falls to 0.105 yuan per request.",
+          "The apparent paradox disappears when we keep denominators visible. Fixed cost is spread over more requests, lowering average cost, while each additional request still adds 0.03 yuan to total cost. Revenue in this particular model does not grow with requests. Lower average cost therefore does not guarantee a positive monthly surplus. Nor does adding users automatically repeat this result: subscriber growth could change revenue, support needs or capacity."
+        ]
+      },
+      {
+        "heading": "Distinguish continuous balance from whole requests",
+        "paragraphs": [
+          "Solving 1500+0.03Q=2000 gives Q equal to 16,666 and two thirds in a continuous model. Real request counts are whole numbers here. The maximum count without a loss is 16,666: cost is 1999.98 yuan and surplus is 0.02 yuan. At 16,667 requests, cost is 2000.01 yuan and surplus is negative 0.01 yuan. Calling 16,666 the exact break-even point would hide that distinction.",
+          "Average cost and marginal cost are also different. Average cost divides the total by all Q requests, whereas the modeled marginal cost of one extra request is 0.03 yuan while capacity remains unchanged. Real infrastructure often has steps: a new server or support shift can raise fixed cost after a threshold. The linear formula is useful for exposing assumptions, not for claiming that all software services have a smooth cost curve."
+        ]
+      },
+      {
+        "heading": "Pricing allocates uncertainty between parties",
+        "paragraphs": [
+          "A fixed subscription helps a buyer anticipate the bill but exposes the supplier to unexpectedly heavy usage unless the contract defines quotas or other limits. Usage pricing can align revenue with measured activity but makes spending less predictable for a customer. Hybrid plans combine a baseline allowance with overage. The poster’s comparison of these patterns is separate from the numerical subscription-only model; example overage labels do not add revenue to its ledger.",
+          "Metering must define what is billable: an attempted request, a successful task, input or output units, or another documented quantity. Retries, caching and partial failures make those definitions consequential. A clear invoice, spending cap and usage visibility help people control costs, but a cap may also interrupt service. A provider must distinguish internal cost accounting from customer billing rather than charge whatever a raw technical counter happens to record."
+        ]
+      },
+      {
+        "heading": "AI requests can have unequal resource demands",
+        "paragraphs": [
+          "Long input, long output, retrieval, retries and human review can all change the resources used by an assistant. A short request that requires multiple tool calls may cost more than a longer cached response. Current Stripe documentation describes subscription and metered pricing patterns; OpenAI cost guidance discusses controlling AI usage. Those sources illustrate mechanisms, while every monetary figure in our calculation remains a stated fictional assumption.",
+          "The companion performs decimal arithmetic on that finite ledger. It includes no real accounts, invoices, API usage or financial forecast. Taxes, customer acquisition, financing and capacity steps are excluded, so modeled surplus is not a claim about accounting profit or business viability. The practical lesson is to compare a billing promise with its cost drivers under explicit quantities and scenarios, then revisit the assumptions with appropriate real evidence."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Software subscriptions, usage pricing and unit costs",
+      "nodes": [
+        {
+          "label": "1 · Fix the monthly ledger",
+          "detail": "100 × ¥20 = ¥2000 revenue; fixed ¥1500; variable ¥0.03/request; all fictional CNY."
+        },
+        {
+          "label": "2 · 10,000 requests",
+          "detail": "Cost ¥1800; surplus +¥200; average ¥0.18/request."
+        },
+        {
+          "label": "3 · 20,000 requests",
+          "detail": "Cost ¥2100; surplus −¥100; average ¥0.105/request."
+        },
+        {
+          "label": "4 · Check the integer boundary",
+          "detail": "16,666 costs ¥1999.98; 16,667 costs ¥2000.01; continuous balance 16,666⅔."
+        }
+      ],
+      "caption": "Synthetic teaching model; see assumptions.",
+      "alt": "1 · Fix the monthly ledger: 100 × ¥20 = ¥2000 revenue; fixed ¥1500; variable ¥0.03/request; all fictional CNY.; 2 · 10,000 requests: Cost ¥1800; surplus +¥200; average ¥0.18/request.; 3 · 20,000 requests: Cost ¥2100; surplus −¥100; average ¥0.105/request.; 4 · Check the integer boundary: 16,666 costs ¥1999.98; 16,667 costs ¥2000.01; continuous balance 16,666⅔."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Fix the monthly ledger",
+        "text": "100 × ¥20 = ¥2000 revenue; fixed ¥1500; variable ¥0.03/request; all fictional CNY."
+      },
+      {
+        "title": "2 · 10,000 requests",
+        "text": "Cost ¥1800; surplus +¥200; average ¥0.18/request."
+      },
+      {
+        "title": "3 · 20,000 requests",
+        "text": "Cost ¥2100; surplus −¥100; average ¥0.105/request."
+      },
+      {
+        "title": "4 · Check the integer boundary",
+        "text": "16,666 costs ¥1999.98; 16,667 costs ¥2000.01; continuous balance 16,666⅔."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Falling average cost guarantees a monthly surplus.",
+        "correction": "Total cost can exceed fixed revenue while average cost falls."
+      },
+      {
+        "claim": "The exact balance is 16,666 requests.",
+        "correction": "Continuous balance is 16,666⅔; 16,666 leaves ¥0.02."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Pricing contracts allocate demand uncertainty and operating responsibility."
+    },
+    "ai": {
+      "title": "AI in the mechanism",
+      "body": "AI length, retries and tool use can make uniform cost assumptions inaccurate."
+    },
+    "takeaways": [
+      "Define currency, period and billing quantity.",
+      "Separate average and marginal cost.",
+      "Compare usage scenarios under fixed assumptions."
+    ],
+    "glossary": [
+      {
+        "term": "Fixed cost",
+        "definition": "Modeled cost that does not change with Q in this range."
+      },
+      {
+        "term": "Marginal cost",
+        "definition": "Additional cost from one more unit under stated conditions."
+      },
+      {
+        "term": "Usage meter",
+        "definition": "A defined record of billable activity."
+      }
+    ]
+  },
+  "zh": {
+    "title": "软件订阅、按量计费与单位成本",
+    "dek": "在同一份虚构月度台账里比较收入、总成本和每次成本。",
+    "scenario": "固定订阅收入下，知识助手处理更多请求。",
+    "sections": [
+      {
+        "heading": "账单与成本模型回答不同问题",
+        "paragraphs": [
+          "一个小组织出售AI知识助手订阅。订阅规定顾客在某段时间为访问权支付多少，按量计费则把账单与明确数量关联。两者都不能自动告诉我们提供方成本。还需要一份与收入计算使用相同数量、币种和时段的成本模型。本课全部价格是以人民币表示的虚构教学假设，按月计算，不引用现实供应商报价。",
+          "假设100位订阅者每人每月付20元，收入为2000元。每月固定运营成本1500元，变动成本刻意简化为每次请求统一0.03元。Q表示当月总请求数，总成本为1500+0.03Q，结余为2000减总成本。改变Q时，订阅人数与收入保持不变。"
+        ]
+      },
+      {
+        "heading": "在相同收入下跟踪两种请求量",
+        "paragraphs": [
+          "请求10000次时，变动成本300元，总成本1800元，结余为正200元。总成本除以请求数，平均每次成本0.18元。请求20000次时，变动成本600元，总成本2100元，结余变为负100元，但平均每次成本却降到0.105元。",
+          "看清分母后就没有矛盾：固定成本被更多请求分摊，所以平均成本下降；每多一次请求仍会增加0.03元总成本。本模型的收入并不随请求数增长，因此平均成本下降不能保证月度结余为正。用户数量增加也不会自动复制同一结果，因为订阅增长可能同时改变收入、支持需求与容量要求。"
+        ]
+      },
+      {
+        "heading": "连续收支平衡与整数请求数不同",
+        "paragraphs": [
+          "解1500+0.03Q=2000，连续模型得到Q为16666又三分之二。这里的实际请求数必须是整数，不亏损的最大请求数为16666，此时成本1999.98元、结余0.02元；16667次则成本2000.01元、结余负0.01元。把16666直接称为精确收支平衡点，会掩盖这个差别。",
+          "平均成本与边际成本也不同：前者用总成本除以全部Q次请求，后者在容量不变的假设下，是新增一次请求所增加的0.03元。真实设施常有台阶，例如超过阈值后需要增加服务器或支持班次。线性公式适合暴露假设，不代表所有软件服务都拥有平滑成本曲线。"
+        ]
+      },
+      {
+        "heading": "收费方式在双方之间分配不确定性",
+        "paragraphs": [
+          "固定订阅方便买方预估账单，但如果合同没有额度或其他限制，意外重度使用会让提供方承担成本风险。按量收费能把收入与计量活动联系起来，却使顾客支出更不稳定。混合方案结合基本额度与超额收费。图中对这些模式的比较独立于纯订阅数值模型，示例超额价格不会自动加入本例台账收入。",
+          "计量需要定义收费对象：尝试请求、成功任务、输入输出单位，还是其他合同约定数量。重试、缓存和部分失败会使定义产生实际影响。明细账单、支出上限和用量可见性帮助用户控制成本，但上限也可能中断服务。提供方应分清内部成本核算与顾客计费，而不是任由原始技术计数器决定收费。"
+        ]
+      },
+      {
+        "heading": "AI请求的资源消耗并不总相同",
+        "paragraphs": [
+          "较长输入、较长输出、检索、重试与人工复核，都可能改变助手消耗的资源。一个需要多次工具调用的短问题，也许比更长的缓存回答更贵。当前Stripe文档介绍订阅和计量模式，OpenAI成本指南讨论AI使用控制。这些资料解释机制，本课所有金额仍属于明确给定的虚构假设。",
+          "配套程序只对有限台账做十进制计算，没有真实账户、账单、API用量或财务预测。模型排除了税费、获客、融资与扩容台阶，因此结余不是会计利润或商业可行性的结论。实际有用的方法，是按明确数量与情景比较收费承诺和成本驱动因素，再用合适的真实证据复查假设。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "软件订阅、按量计费与单位成本",
+      "nodes": [
+        {
+          "label": "1 · 固定月度台账",
+          "detail": "100×20元=2000元收入；固定1500元；每次0.03元；均为虚构人民币价格。"
+        },
+        {
+          "label": "2 · 10000次请求",
+          "detail": "成本1800元；结余+200元；平均每次0.18元。"
+        },
+        {
+          "label": "3 · 20000次请求",
+          "detail": "成本2100元；结余−100元；平均每次0.105元。"
+        },
+        {
+          "label": "4 · 检查整数边界",
+          "detail": "16666次成本1999.98元；16667次成本2000.01元；连续平衡16666⅔。"
+        }
+      ],
+      "caption": "教学模型，条件与限制见正文。",
+      "alt": "1 · 固定月度台账: 100×20元=2000元收入；固定1500元；每次0.03元；均为虚构人民币价格。；2 · 10000次请求: 成本1800元；结余+200元；平均每次0.18元。；3 · 20000次请求: 成本2100元；结余−100元；平均每次0.105元。；4 · 检查整数边界: 16666次成本1999.98元；16667次成本2000.01元；连续平衡16666⅔。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 固定月度台账",
+        "text": "100×20元=2000元收入；固定1500元；每次0.03元；均为虚构人民币价格。"
+      },
+      {
+        "title": "2 · 10000次请求",
+        "text": "成本1800元；结余+200元；平均每次0.18元。"
+      },
+      {
+        "title": "3 · 20000次请求",
+        "text": "成本2100元；结余−100元；平均每次0.105元。"
+      },
+      {
+        "title": "4 · 检查整数边界",
+        "text": "16666次成本1999.98元；16667次成本2000.01元；连续平衡16666⅔。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "平均成本下降就保证月度结余为正。",
+        "correction": "平均成本下降时，总成本仍可能超过固定收入。"
+      },
+      {
+        "claim": "精确平衡点是16666次。",
+        "correction": "连续平衡点为16666⅔；16666次仍结余0.02元。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "收费合同分配需求不确定性和运行责任。"
+    },
+    "ai": {
+      "title": "机制中的AI",
+      "body": "AI长度、重试与工具调用会使统一成本假设失准。"
+    },
+    "takeaways": [
+      "明确币种、时段与计费数量。",
+      "分清平均成本和边际成本。",
+      "在固定假设下比较用量情景。"
+    ],
+    "glossary": [
+      {
+        "term": "固定成本",
+        "definition": "在本模型范围内不随Q变化的成本。"
+      },
+      {
+        "term": "边际成本",
+        "definition": "在给定条件下新增一单位所增加的成本。"
+      },
+      {
+        "term": "计量表",
+        "definition": "按明确定义记录可计费活动的机制。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "stripe-price",
+      "title": "Stripe: Recurring pricing models",
+      "url": "https://docs.stripe.com/products-prices/pricing-models",
+      "supports": "Flat rate, per-seat and usage-based patterns.",
+      "supports_zh": "固定费、按席位与按量模式。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "stripe-usage",
+      "title": "Stripe: Usage-based billing",
+      "url": "https://docs.stripe.com/billing/usage-based",
+      "supports": "Metering and defined billable usage.",
+      "supports_zh": "计量与明确的可计费使用量。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "ai-cost",
+      "title": "OpenAI: Cost optimization",
+      "url": "https://developers.openai.com/api/docs/guides/cost-optimization",
+      "supports": "AI usage and cost-control dimensions; no price quote imported.",
+      "supports_zh": "AI用量与成本控制维度；未引用实际价格。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

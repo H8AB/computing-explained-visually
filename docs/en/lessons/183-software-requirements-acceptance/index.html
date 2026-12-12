@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Observable outcomes turn a checkout intention into a reviewable contract."><meta name="color-scheme" content="light"><title>Software requirements, acceptance criteria and scope changes · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/183-software-requirements-acceptance/index.html"><meta property="og:title" content="Software requirements, acceptance criteria and scope changes"><meta property="og:description" content="Observable outcomes turn a checkout intention into a reviewable contract."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/183.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="en" data-lesson="183"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/183-software-requirements-acceptance/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/183-software-requirements-acceptance/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 16 / 183 · Deep dive · T08-L0 · <a href="../../../posters/en/183.png?v=0.16.0" data-open-poster>Enlarge</a></p><h1>Software requirements, acceptance criteria and scope changes</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/03-from-intent-to-program/index.html">03 · Programs, algorithms and runtime environments</a> · <a href="../../../en/lessons/15-a-feature-needs-a-team/index.html">15 · The software development process</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/183.png?v=0.16.0" data-open-poster><img src="../../../posters/en/183.png?v=0.16.0" alt="The team agrees a delivery rule, follows 4999 to 5499 and 5000 to 5000, rejects 0, and records a voucher decision before revising AI-generated implementation." width="1024" height="1536" fetchpriority="high"></a><figcaption>Observable outcomes turn a checkout intention into a reviewable contract.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/183.png?v=0.16.0" download="183-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-12 · Next review 2027-06-12</p><p>A team specifies delivery fees before an AI assistant drafts the code.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/15-a-feature-needs-a-team/index.html">The software development process</a> · <a href="../../../en/lessons/03-from-intent-to-program/index.html">Programs, algorithms and runtime environments</a></p><section class="reading-section" id="section-0"><h2>Agree the observable rule before writing code</h2><p>A checkout feature connects product decisions, implementation, customer support and operation. Our frozen teaching rule accepts a positive integer merchandise subtotal in CNY cents, excluding delivery. Subtotals below 5000 incur a 500-cent delivery fee; subtotals at least 5000 incur none. The example’s empty-cart input 0 is rejected. These synthetic prices describe a contract, not a retailer’s current offer.</p><p>The boundary is inclusive: 5000 cents qualifies for free delivery. An instruction such as make shipping reasonable leaves this decision unresolved and allows two apparently sensible implementations to disagree. Record what users can observe, which inputs are permitted and what happens on rejection. This specification deliberately excludes free-item and fully discounted carts; a zero subtotal alone does not generally prove an empty cart.</p></section><section class="reading-section" id="section-1"><h2>Trace the rule into concrete acceptance outcomes</h2><p>Validation comes first, followed by subtotal calculation, fee selection, addition and display. For subtotal 4999, the comparison 4999&lt;5000 is true, fee 500 is selected, and total 5499 results. This corresponds to CNY 49.99 plus CNY 5.00 equaling CNY 54.99. For subtotal 5000, the comparison is false, fee 0 is selected, and total 5000 remains CNY 50.00.</p><p>For the specified zero input, validation rejects the request before any total is produced. Negative quantities, non-integer amounts and booleans masquerading as integers also need explicit handling in an implementation. A successful quote and an error response are different outputs; returning zero as an error sentinel would confuse a failure with a valid amount. The offline example uses exact integer cents rather than floating-point money.</p></section><section class="reading-section" id="section-2"><h2>Acceptance examples are evidence with a scope</h2><p>A given/when/then statement connects context, action and observable result: given subtotal 5000, when a quote is requested, then delivery is 0 and total 5000. This format helps product and engineering discuss the same boundary. The examples 4999 and 5000 distinguish the two branches directly; the empty-cart case exposes the validation path instead of testing only a successful demonstration.</p><p>Three passing examples support three observed outcomes, not the correctness of every possible input or every nonfunctional property. Availability, accessibility, response time and payment authorization would require their own criteria and evidence. A test should compare the externally meaningful result with the agreed rule; copying the implementation’s own arithmetic into the expected answer can preserve the same mistake on both sides.</p></section><section class="reading-section" id="section-3"><h2>Treat a voucher request as a decision and change</h2><p>A later voucher request changes the question: does free delivery depend on the subtotal before or after the discount? If a voucher reduces 5000 to 4500, those interpretations select different delivery fees. Neither answer follows automatically from the old specification. The current fixture keeps vouchers outside scope so the release baseline stays reproducible while stakeholders resolve the new requirement.</p><p>A change record should identify the decision owner, affected criteria, data and interfaces, and evidence that needs updating. After agreeing the new rule, revise examples and implementation together. Silent scope growth creates conflicting expectations for support staff and customers, even if the developer intended to help. Versioned acceptance criteria let the team explain which behavior belongs to a released version.</p></section><section class="reading-section" id="section-4"><h2>AI implementation needs a business contract</h2><p>OpenAI’s Structured Outputs guide, checked on December 12, 2026, distinguishes schema adherence from business rules and error handling. This current documentation provides a concrete reason to separate a well-shaped response from a correct checkout quote. A JSON object can contain the required integer fields while applying the wrong delivery threshold. The lesson does not run an API or evaluate a coding model.</p><p>Give an AI coding assistant the baseline, units, boundary examples and rejection behavior, then review and execute the resulting implementation. Product decisions remain necessary when a voucher introduces ambiguity; generating more code does not choose the intended policy. Continuous integration can preserve the agreed examples across edits, while a maintainer checks that changing requirements and code stay aligned.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Specify</h3><p>Subtotal excludes delivery; positive integer cents only.</p></div><div class="worked-step"><h3>Trace below threshold</h3><p>4999 selects 500 fee and total 5499.</p></div><div class="worked-step"><h3>Trace boundary and error</h3><p>5000 selects 0; input 0 is rejected without total.</p></div><div class="worked-step"><h3>Record change</h3><p>Voucher requires a policy decision and revised criteria.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>Valid JSON proves a correct quote.</h3><p>A schema does not establish the business threshold.</p></div><div class="distinction"><h3>A new voucher is just a small coding detail.</h3><p>It can change which subtotal controls delivery and needs an explicit decision.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Team coordination</h2><p>Versioned criteria connect product, development and customer support.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI code drafts</h2><p>Supply units, examples and errors, then run the generated implementation.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Name admissible inputs and outcomes.</li><li>Check threshold and rejection paths.</li><li>Update scope explicitly.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Acceptance criterion</dt><dd>An agreed observable condition for judging delivered behavior.</dd></div><div><dt>Baseline</dt><dd>The version of requirements currently agreed for a release.</dd></div><div><dt>Scope change</dt><dd>A deliberate revision of promised behavior.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI Structured Outputs</a><p>Observed schema and business-rule distinction; no model/API execution.</p><span>Source checked 2026-12-12</span></li><li><a href="https://web.mit.edu/6.031/www/sp21/classes/06-specifications/">MIT 6.031 — Specifications</a><p>Specifications as behavioral contracts and tests derived from agreed conditions; the shopping policy is original.</p><span>Source checked 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Actual SQLite records, SQL aggregation and temporary Git history, with a fixed acceptance rule.</p><pre><code>{
+  &quot;181&quot;: {
+    &quot;current_cny_cents&quot;: 100,
+    &quot;retained_amounts_cny_cents&quot;: [
+      120,
+      100
+    ],
+    &quot;correction_times&quot;: [
+      &quot;10:00&quot;,
+      &quot;10:05&quot;
+    ],
+    &quot;stale_write&quot;: &quot;rejected&quot;,
+    &quot;sources&quot;: [
+      &quot;receipt-R7&quot;,
+      &quot;refund-F2&quot;
+    ]
+  },
+  &quot;182&quot;: {
+    &quot;groups&quot;: [
+      [
+        &quot;Ana&quot;,
+        2,
+        2,
+        1,
+        10,
+        10.0
+      ],
+      [
+        &quot;Bo&quot;,
+        1,
+        1,
+        1,
+        20,
+        20.0
+      ],
+      [
+        &quot;Cy&quot;,
+        1,
+        0,
+        0,
+        null,
+        null
+      ]
+    ],
+    &quot;joined_rows&quot;: 4,
+    &quot;orders&quot;: 3,
+    &quot;where_customers&quot;: [
+      &quot;Bo&quot;
+    ],
+    &quot;on_customers&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ]
+  },
+  &quot;183&quot;: {
+    &quot;subtotal_and_total_cny_cents&quot;: [
+      [
+        4999,
+        5499
+      ],
+      [
+        5000,
+        5000
+      ],
+      [
+        0,
+        &quot;rejected&quot;
+      ]
+    ],
+    &quot;voucher&quot;: &quot;outside this frozen specification&quot;
+  },
+  &quot;184&quot;: {
+    &quot;first_bad&quot;: &quot;C&quot;,
+    &quot;reverted_price&quot;: 100,
+    &quot;history_length&quot;: 6,
+    &quot;original_C_retained&quot;: true,
+    &quot;F_is_new_commit&quot;: true
+  }
+}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Actual local SQLite/Git operations; fixed fictional records and amounts.&quot;&quot;&quot;
+import json,sqlite3,subprocess,tempfile
+from pathlib import Path
+
+def records():
+    db=sqlite3.connect(&#x27;:memory:&#x27;)
+    db.executescript(&#x27;CREATE TABLE orders(id TEXT PRIMARY KEY, revision INTEGER, amount_cents INTEGER); CREATE TABLE history(id TEXT, revision INTEGER, amount_cents INTEGER, source TEXT, effective_at TEXT, recorded_at TEXT, PRIMARY KEY(id,revision));&#x27;)
+    with db:
+        db.execute(&#x27;INSERT INTO orders VALUES (?,?,?)&#x27;,(&#x27;O42&#x27;,1,120))
+        db.execute(&#x27;INSERT INTO history VALUES (?,?,?,?,?,?)&#x27;,(&#x27;O42&#x27;,1,120,&#x27;receipt-R7&#x27;,&#x27;10:00&#x27;,&#x27;10:00&#x27;))
+    def revise(expected,amount,source):
+        with db:
+            changed=db.execute(&#x27;UPDATE orders SET revision=revision+1,amount_cents=? WHERE id=? AND revision=?&#x27;,(amount,&#x27;O42&#x27;,expected)).rowcount
+            if changed!=1:raise ValueError(&#x27;stale revision&#x27;)
+            db.execute(&#x27;INSERT INTO history VALUES (?,?,?,?,?,?)&#x27;,(&#x27;O42&#x27;,expected+1,amount,source,&#x27;10:00&#x27;,&#x27;10:05&#x27;))
+    revise(1,100,&#x27;refund-F2&#x27;)
+    try:revise(1,80,&#x27;stale-client&#x27;)
+    except ValueError:stale=&#x27;rejected&#x27;
+    result={&#x27;current_cny_cents&#x27;:db.execute(&#x27;SELECT amount_cents FROM orders&#x27;).fetchone()[0],&#x27;retained_amounts_cny_cents&#x27;:[r[0] for r in db.execute(&#x27;SELECT amount_cents FROM history ORDER BY revision&#x27;)],&#x27;correction_times&#x27;:list(db.execute(&#x27;SELECT effective_at,recorded_at FROM history WHERE revision=2&#x27;).fetchone()),&#x27;stale_write&#x27;:stale,&#x27;sources&#x27;:[r[0] for r in db.execute(&#x27;SELECT source FROM history ORDER BY revision&#x27;)]}
+    db.close();return result
+
+def sql_report():
+    db=sqlite3.connect(&#x27;:memory:&#x27;);db.executescript(&#x27;CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE orders(id TEXT PRIMARY KEY,customer INTEGER,amount INTEGER);&#x27;)
+    db.executemany(&#x27;INSERT INTO customers VALUES (?,?)&#x27;,[(1,&#x27;Ana&#x27;),(2,&#x27;Bo&#x27;),(3,&#x27;Cy&#x27;)]);db.executemany(&#x27;INSERT INTO orders VALUES (?,?,?)&#x27;,[(&#x27;o1&#x27;,1,10),(&#x27;o2&#x27;,1,None),(&#x27;o3&#x27;,2,20)])
+    rows=db.execute(&#x27;SELECT c.name,COUNT(*),COUNT(o.id),COUNT(o.amount),SUM(o.amount),AVG(o.amount) FROM customers c LEFT JOIN orders o ON o.customer=c.id GROUP BY c.id ORDER BY c.id&#x27;).fetchall()
+    where=db.execute(&#x27;SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer=c.id WHERE o.amount&gt;15 ORDER BY c.id&#x27;).fetchall()
+    on=db.execute(&#x27;SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer=c.id AND o.amount&gt;15 ORDER BY c.id&#x27;).fetchall()
+    db.close();return {&#x27;groups&#x27;:[list(r) for r in rows],&#x27;joined_rows&#x27;:sum(r[1] for r in rows),&#x27;orders&#x27;:sum(r[2] for r in rows),&#x27;where_customers&#x27;:[r[0] for r in where],&#x27;on_customers&#x27;:[r[0] for r in on]}
+
+def checkout(subtotal_cents):
+    &quot;&quot;&quot;This fixture permits only positive integer subtotals; free carts excluded.&quot;&quot;&quot;
+    if type(subtotal_cents) is not int or subtotal_cents&lt;=0:raise ValueError(&#x27;positive integer subtotal required&#x27;)
+    return subtotal_cents+(500 if subtotal_cents&lt;5000 else 0)
+
+def acceptance():
+    cases=[]
+    for value in [4999,5000,0]:
+        try:result=checkout(value)
+        except ValueError:result=&#x27;rejected&#x27;
+        cases.append([value,result])
+    return {&#x27;subtotal_and_total_cny_cents&#x27;:cases,&#x27;voucher&#x27;:&#x27;outside this frozen specification&#x27;}
+
+def git_history():
+    with tempfile.TemporaryDirectory(prefix=&#x27;cev-git-history-&#x27;) as directory:
+        p=Path(directory)
+        def git(*args):return subprocess.check_output([&#x27;git&#x27;,&#x27;-c&#x27;,&#x27;init.defaultBranch=main&#x27;,*args],cwd=p,stderr=subprocess.DEVNULL,text=True).strip()
+        git(&#x27;init&#x27;,&#x27;-q&#x27;);git(&#x27;config&#x27;,&#x27;user.name&#x27;,&#x27;Course fixture&#x27;);git(&#x27;config&#x27;,&#x27;user.email&#x27;,&#x27;fixture@example.invalid&#x27;);git(&#x27;config&#x27;,&#x27;commit.gpgsign&#x27;,&#x27;false&#x27;);git(&#x27;config&#x27;,&#x27;core.hooksPath&#x27;,&#x27;/dev/null&#x27;)
+        def commit(label):
+            git(&#x27;add&#x27;,&#x27;.&#x27;);git(&#x27;commit&#x27;,&#x27;-q&#x27;,&#x27;-m&#x27;,label);return git(&#x27;rev-parse&#x27;,&#x27;HEAD&#x27;)
+        (p/&#x27;price.txt&#x27;).write_text(&#x27;100\n&#x27;)
+        (p/&#x27;test_price.sh&#x27;).write_text(&#x27;#!/bin/sh\nvalue=$(cat price.txt)\n[ &quot;$value&quot; = &quot;100&quot; ]\n&#x27;)
+        a=commit(&#x27;A&#x27;)
+        (p/&#x27;label.txt&#x27;).write_text(&#x27;price\n&#x27;);b=commit(&#x27;B&#x27;)
+        (p/&#x27;price.txt&#x27;).write_text(&#x27;120\n&#x27;);c=commit(&#x27;C&#x27;)
+        (p/&#x27;notes.txt&#x27;).write_text(&#x27;documentation\n&#x27;);commit(&#x27;D&#x27;)
+        (p/&#x27;label.txt&#x27;).write_text(&#x27;unit price\n&#x27;);e=commit(&#x27;E&#x27;)
+        git(&#x27;bisect&#x27;,&#x27;start&#x27;,e,b)
+        git(&#x27;bisect&#x27;,&#x27;run&#x27;,&#x27;sh&#x27;,&#x27;test_price.sh&#x27;)
+        found=git(&#x27;rev-parse&#x27;,&#x27;refs/bisect/bad&#x27;);git(&#x27;bisect&#x27;,&#x27;reset&#x27;);git(&#x27;revert&#x27;,&#x27;--no-edit&#x27;,c)
+        result={&#x27;first_bad&#x27;:&#x27;C&#x27; if found==c else &#x27;unexpected&#x27;,&#x27;reverted_price&#x27;:int((p/&#x27;price.txt&#x27;).read_text()),&#x27;history_length&#x27;:int(git(&#x27;rev-list&#x27;,&#x27;--count&#x27;,&#x27;HEAD&#x27;)),&#x27;original_C_retained&#x27;:git(&#x27;show&#x27;,c+&#x27;:price.txt&#x27;)==&#x27;120&#x27;,&#x27;F_is_new_commit&#x27;:git(&#x27;rev-parse&#x27;,&#x27;HEAD&#x27;) not in [a,b,c,e]}
+        return result
+
+def run():return {&#x27;181&#x27;:records(),&#x27;182&#x27;:sql_report(),&#x27;183&#x27;:acceptance(),&#x27;184&#x27;:git_history()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),ensure_ascii=False,indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/data-requirements-version-history">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-12 · Business acceptance beyond output shape</p><h3>Business acceptance beyond output shape</h3><p>The current guide separates schema adherence from business validation and error handling.</p><p><b>Course interpretation：</b>Specify the delivery boundary and rejected inputs even when response fields fit a schema.</p><p class="metadata">Vendor technical documentation; no coding model/API run and no business-correctness guarantee.</p><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI · Structured Outputs</a><p class="metadata"><a href="../../../en/lessons/183-software-requirements-acceptance/index.html">183</a> · Source checked 2026-12-12 · Next review 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/182-sql-null-joins-aggregates/index.html"><span>Previous lesson</span><strong>SQL NULLs, joins and aggregate results</strong></a><a href="../../../en/lessons/184-git-revert-bisect-history/index.html"><span>Next lesson</span><strong>Git revert, bisect and version history</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/183.png?v=0.16.0" alt="The team agrees a delivery rule, follows 4999 to 5499 and 5000 to 5000, rejects 0, and records a voucher decision before revising AI-generated implementation."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

@@ -1,5 +1,5 @@
 {
-  "release_version": "0.15.0",
+  "release_version": "0.17.0",
   "released_at": "2026-12-12",
   "seasons": [
     {
@@ -339,6 +339,52 @@
       ],
       "released_at": "2026-12-12",
       "current_context_path": "radar/2026-12-11-season15.json",
+      "rationale_zh": "按照原规划允许的每单元1–3篇图解深入具体机制，保留72个基础单元、前置关系和已发布链接；用完整实例、反例和有日期的一手资料连接生活、工作与当代AI。"
+    },
+    {
+      "id": 16,
+      "kind": "deep-dive",
+      "title_zh": "数据库、软件交付与AI基础",
+      "title_en": "Databases, software delivery and AI foundations",
+      "lesson_ids": [
+        "181",
+        "182",
+        "183",
+        "184",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189",
+        "190",
+        "191",
+        "192"
+      ],
+      "released_at": "2026-12-12",
+      "current_context_path": "radar/2026-12-12-season16.json",
+      "rationale_zh": "按照原规划允许的每单元1–3篇图解深入具体机制，保留72个基础单元、前置关系和已发布链接；用完整实例、反例和有日期的一手资料连接生活、工作与当代AI。"
+    },
+    {
+      "id": 17,
+      "kind": "deep-dive",
+      "title_zh": "隐私、人机交互与数字产业",
+      "title_en": "Privacy, human-computer interaction and digital industries",
+      "lesson_ids": [
+        "193",
+        "194",
+        "195",
+        "196",
+        "197",
+        "198",
+        "199",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204"
+      ],
+      "released_at": "2026-12-12",
+      "current_context_path": "radar/2026-12-12-season17.json",
       "rationale_zh": "按照原规划允许的每单元1–3篇图解深入具体机制，保留72个基础单元、前置关系和已发布链接；用完整实例、反例和有日期的一手资料连接生活、工作与当代AI。"
     }
   ],
@@ -2749,6 +2795,298 @@
       "slug": "cross-region-routing-failover",
       "title_en": "Cross-region routing, data location and failover",
       "title_zh": "跨区域路由、数据位置与故障切换"
+    }
+  ],
+  "season16_deep_dives": [
+    {
+      "id": "181",
+      "unit_id": "T07-L0",
+      "related_unit_ids": [
+        "T07-L0",
+        "T07-L1"
+      ],
+      "season": 16,
+      "slug": "database-records-history-truth",
+      "title_en": "Database records, data provenance and change history",
+      "title_zh": "数据库记录、数据来源与修改历史"
+    },
+    {
+      "id": "182",
+      "unit_id": "T07-L3",
+      "related_unit_ids": [
+        "T07-L3",
+        "T07-L1"
+      ],
+      "season": 16,
+      "slug": "sql-null-joins-aggregates",
+      "title_en": "SQL NULLs, joins and aggregate results",
+      "title_zh": "SQL空值、连接与汇总统计"
+    },
+    {
+      "id": "183",
+      "unit_id": "T08-L0",
+      "related_unit_ids": [
+        "T08-L0",
+        "T02-L0"
+      ],
+      "season": 16,
+      "slug": "software-requirements-acceptance",
+      "title_en": "Software requirements, acceptance criteria and scope changes",
+      "title_zh": "软件需求、验收条件与范围变更"
+    },
+    {
+      "id": "184",
+      "unit_id": "T08-L1",
+      "related_unit_ids": [
+        "T08-L1",
+        "T08-L2"
+      ],
+      "season": 16,
+      "slug": "git-revert-bisect-history",
+      "title_en": "Git revert, bisect and version history",
+      "title_zh": "Git撤销提交、二分定位与版本历史"
+    },
+    {
+      "id": "185",
+      "unit_id": "T08-L2",
+      "related_unit_ids": [
+        "T08-L2",
+        "T02-L5"
+      ],
+      "season": 16,
+      "slug": "test-doubles-integration-contracts",
+      "title_en": "Test doubles, integration tests and interface contracts",
+      "title_zh": "测试替身、集成测试与接口契约"
+    },
+    {
+      "id": "186",
+      "unit_id": "T08-L3",
+      "related_unit_ids": [
+        "T08-L3",
+        "T07-L2"
+      ],
+      "season": 16,
+      "slug": "database-schema-safe-deployment",
+      "title_en": "Database schema changes and safe deployment",
+      "title_zh": "数据库结构变更与安全发布"
+    },
+    {
+      "id": "187",
+      "unit_id": "T08-L4",
+      "related_unit_ids": [
+        "T08-L4",
+        "T06-L3"
+      ],
+      "season": 16,
+      "slug": "observability-metrics-logs-traces",
+      "title_en": "Observability: metrics, logs and distributed traces",
+      "title_zh": "可观测性：指标、日志与分布式追踪"
+    },
+    {
+      "id": "188",
+      "unit_id": "T09-L0",
+      "related_unit_ids": [
+        "T09-L0",
+        "T09-L2"
+      ],
+      "season": 16,
+      "slug": "language-model-token-probabilities",
+      "title_en": "Language-model token probabilities and text generation",
+      "title_zh": "语言模型的词元概率与文本生成"
+    },
+    {
+      "id": "189",
+      "unit_id": "T09-L3",
+      "related_unit_ids": [
+        "T09-L3",
+        "T09-L1"
+      ],
+      "season": 16,
+      "slug": "classification-thresholds-confusion-matrix",
+      "title_en": "Classification thresholds, confusion matrices and calibration",
+      "title_zh": "分类阈值、混淆矩阵与概率校准"
+    },
+    {
+      "id": "190",
+      "unit_id": "T09-L5",
+      "related_unit_ids": [
+        "T09-L5",
+        "T04-L4"
+      ],
+      "season": 16,
+      "slug": "model-distillation-edge-deployment",
+      "title_en": "Model distillation, edge deployment and capability tradeoffs",
+      "title_zh": "模型蒸馏、端侧部署与能力取舍"
+    },
+    {
+      "id": "191",
+      "unit_id": "T10-L0",
+      "related_unit_ids": [
+        "T10-L0",
+        "T10-L1"
+      ],
+      "season": 16,
+      "slug": "authentication-authorization-threat-models",
+      "title_en": "Authentication, authorization and threat models",
+      "title_zh": "身份认证、操作授权与威胁建模"
+    },
+    {
+      "id": "192",
+      "unit_id": "T10-L2",
+      "related_unit_ids": [
+        "T10-L2",
+        "T06-L1"
+      ],
+      "season": 16,
+      "slug": "web-sessions-cookies-csrf",
+      "title_en": "Web sessions, cookies and cross-site request protection",
+      "title_zh": "网页会话、Cookie与跨站请求防护"
+    }
+  ],
+  "season17_deep_dives": [
+    {
+      "id": "193",
+      "unit_id": "T10-L3",
+      "related_unit_ids": [
+        "T10-L3",
+        "T08-L4"
+      ],
+      "season": 17,
+      "slug": "security-logs-redaction-auditing",
+      "title_en": "Security logs, sensitive-data redaction and auditing",
+      "title_zh": "安全日志、敏感信息脱敏与审计"
+    },
+    {
+      "id": "194",
+      "unit_id": "T10-L5",
+      "related_unit_ids": [
+        "T10-L5",
+        "T12-L2"
+      ],
+      "season": 17,
+      "slug": "anonymization-differential-privacy",
+      "title_en": "Data anonymization, re-identification and differential privacy",
+      "title_zh": "数据匿名化、重识别与差分隐私"
+    },
+    {
+      "id": "195",
+      "unit_id": "T11-L0",
+      "related_unit_ids": [
+        "T11-L0",
+        "T11-L1"
+      ],
+      "season": 17,
+      "slug": "interface-feedback-error-recovery",
+      "title_en": "Interface feedback, error messages and recovery",
+      "title_zh": "界面反馈、错误提示与操作恢复"
+    },
+    {
+      "id": "196",
+      "unit_id": "T11-L1",
+      "related_unit_ids": [
+        "T11-L1",
+        "T11-L2"
+      ],
+      "season": 17,
+      "slug": "coordinate-transforms-hit-testing",
+      "title_en": "Graphics coordinate transforms and hit testing",
+      "title_zh": "图形坐标变换与点击判断"
+    },
+    {
+      "id": "197",
+      "unit_id": "T11-L3",
+      "related_unit_ids": [
+        "T11-L3",
+        "T02-L2"
+      ],
+      "season": 17,
+      "slug": "event-loop-animation-timing",
+      "title_en": "Browser event loops and animation timing",
+      "title_zh": "浏览器事件循环与动画计时"
+    },
+    {
+      "id": "198",
+      "unit_id": "T11-L4",
+      "related_unit_ids": [
+        "T11-L4",
+        "T12-L3"
+      ],
+      "season": 17,
+      "slug": "usability-experiments-task-metrics",
+      "title_en": "Usability experiments, task metrics and result interpretation",
+      "title_zh": "可用性实验、任务指标与结果解释"
+    },
+    {
+      "id": "199",
+      "unit_id": "T11-L5",
+      "related_unit_ids": [
+        "T11-L5",
+        "T10-L1"
+      ],
+      "season": 17,
+      "slug": "content-credentials-digital-provenance",
+      "title_en": "Content credentials, digital provenance and authenticity",
+      "title_zh": "内容凭证、数字来源与真实性判断"
+    },
+    {
+      "id": "200",
+      "unit_id": "T12-L0",
+      "related_unit_ids": [
+        "T12-L0",
+        "T04-L5"
+      ],
+      "season": 17,
+      "slug": "digital-service-value-chain",
+      "title_en": "The digital-service value chain",
+      "title_zh": "数字服务的产业分工与价值流"
+    },
+    {
+      "id": "201",
+      "unit_id": "T12-L1",
+      "related_unit_ids": [
+        "T12-L1",
+        "T08-L4"
+      ],
+      "season": 17,
+      "slug": "software-pricing-unit-economics",
+      "title_en": "Software subscriptions, usage pricing and unit costs",
+      "title_zh": "软件订阅、按量计费与单位成本"
+    },
+    {
+      "id": "202",
+      "unit_id": "T12-L2",
+      "related_unit_ids": [
+        "T12-L2",
+        "T11-L0"
+      ],
+      "season": 17,
+      "slug": "digital-accessibility-external-costs",
+      "title_en": "Digital-service accessibility and external costs",
+      "title_zh": "数字服务的可访问性与外部成本"
+    },
+    {
+      "id": "203",
+      "unit_id": "T12-L3",
+      "related_unit_ids": [
+        "T12-L3",
+        "T09-L5"
+      ],
+      "season": 17,
+      "slug": "technology-adoption-causal-evidence",
+      "title_en": "Technology adoption data, causality and experimental evidence",
+      "title_zh": "技术采用数据、因果关系与实验依据"
+    },
+    {
+      "id": "204",
+      "unit_id": "T12-L5",
+      "related_unit_ids": [
+        "T12-L5",
+        "T02-L5"
+      ],
+      "season": 17,
+      "slug": "ai-model-lifecycle-service-migration",
+      "title_en": "AI model lifecycles, service retirement and migration",
+      "title_zh": "AI模型生命周期、服务退役与迁移"
     }
   ]
 }

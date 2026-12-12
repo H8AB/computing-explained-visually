@@ -1,0 +1,103 @@
+{
+  "reviewer": "AI second reviewer /root/seasons16_17_a, distinct from author /root/seasons16_17_b",
+  "status": "passed",
+  "unresolved_findings": [],
+  "resolved_findings": [
+    {
+      "lesson_id": "192",
+      "finding": "Both poster subtitles overstated session cookie as identifying a browser.",
+      "resolution": "Author used built-in image edits to say cookie links requests to a server-side session; reviewer re-viewed both selected corrected PNGs and matched preserved request checks."
+    },
+    {
+      "lesson_id": "190",
+      "finding": "Several current-context English date phrases lacked spaces.",
+      "resolution": "Author polished both radar source/copy records and refreshed the manifest; reviewer read corrected records."
+    }
+  ],
+  "lesson_fingerprints": {
+    "189": {
+      "path": "work/season16-staging/189-192/content/lessons/189.json",
+      "file_sha256": "e0666590f636c34780636ff7cad1d42fa61a0a8946a089eb36ff26aa733ac4f6",
+      "semantic_sha256": "02adbbe0d4f83ab8280aa680192a8f0ffe7af5c01105c0c477f04c4d0a791d30"
+    },
+    "190": {
+      "path": "work/season16-staging/189-192/content/lessons/190.json",
+      "file_sha256": "91b27ddeef9dcb5fd94886a6d4e1c4927788d7d429530ce0dfeec55621ccf9bc",
+      "semantic_sha256": "e37716780aa833ce7423f9e62946254d8d348f8883dd9059502931de48a0cbef"
+    },
+    "191": {
+      "path": "work/season16-staging/189-192/content/lessons/191.json",
+      "file_sha256": "56cc9ef98d3134c6b06a7a75149aa1a86dbf120a5d996b013408d7c298133e82",
+      "semantic_sha256": "df534cc1e461c7eb13c0c01dc76584bd1615bdea035e203545ee1f745adc614d"
+    },
+    "192": {
+      "path": "work/season16-staging/189-192/content/lessons/192.json",
+      "file_sha256": "96192b7db32a706539d2e19bda76be15217b0883e72a4b055b5414794f775085",
+      "semantic_sha256": "6e611007e4db186e17eab4fdbe3c48eafc0995f0dcc1ad71f69b6525935c404e"
+    }
+  },
+  "lesson_checks": {
+    "189": "Read both complete editions and supporting fields. Matched eight scores and labels, inclusive thresholds, both confusion matrices, precision/recall, Brier score 1.4/8 = 0.175 and the high-bin comparison against root expected output. Checked small-bin uncertainty, separate tuning/evaluation data, asymmetric review costs and the distinction from token likelihood. No real classifier was evaluated.",
+    "190": "Read both complete editions, including a full reread after an initially truncated tool result. Matched q, s, natural-log cross-entropy 0.828631, gradient [-0.1, 0.1, 0] and the independent 32/8-byte storage example. Checked cross-entropy at matched distributions, descent sign, T = 1, distillation versus quantization, device costs and capability limits. Independently confirmed the LiteRT-LM webpage update date, distinct from unknown first publication.",
+    "191": "Read both complete editions. All five closed-policy outputs match the root fixture. Checked trusted identity and ownership lookup, per-resource server authorization, default deny, administrator compromise as residual risk and AI requests unable to create authority. Both titles directly name the subject. Source observation dates and the absence of security certification are explicit.",
+    "192": "Read both complete editions and re-viewed both corrected posters. Matched valid POST 200, missing token 403, wrong origin 403, no session 401 and GET 405 without mutation. Checked session lookup versus request checks, ordering, browser-condition caveats, CORS/XSS limits and ordinary AI browser requests. The corrected subtitle accurately links requests to a server-side session. Radar English date spacing was corrected."
+  },
+  "artifacts": [
+    {
+      "lesson_id": "189",
+      "language": "en",
+      "path": "work/season16-staging/189-192/visual-assets/en/189.png",
+      "sha256": "3edadb492ddeeee532a79b32df617b9e7c03563adf6c72da6e50a091cdfc1a15",
+      "inspection": "Viewed the actual final English PNG. All eight score/label rows, inclusive threshold cut lines, labeled matrices and fractions match the fixture. Precision changes from 3/4 to 2/3; recall changes from 3/4 to 2/4. The high bin shows 0.8 versus 2/3 and Brier score 0.175. Cost, capacity and synthetic-data limits are integrated and legible."
+    },
+    {
+      "lesson_id": "189",
+      "language": "zh",
+      "path": "work/season16-staging/189-192/visual-assets/zh/189.png",
+      "sha256": "849fd9d3c9ee9d7f37d6fc685f0877c3407eacfec3947e8c79d0eb60e777f19e",
+      "inspection": "Viewed the actual final Chinese PNG. Checked all eight probabilities and labels, both inclusive thresholds, every matrix cell, precision and recall, the calibration bin and Brier score 0.175. The AI review scenario and separate evaluation-data boundary are clear; title and margins are complete."
+    },
+    {
+      "lesson_id": "190",
+      "language": "en",
+      "path": "work/season16-staging/189-192/visual-assets/en/190.png",
+      "sha256": "bfce2dc1136f3b5ce78c23d4c7ca46e12fedf05d41efa5ec6ade7452fa8dde16",
+      "inspection": "Viewed the selected corrected English PNG. Teacher q and student s match the fixture; cross-entropy is 0.828631 and the T = 1 logit gradient is [-0.1, +0.1, 0], with the correct descent direction. The separate eight-weight storage comparison gives 32 versus 8 bytes and excludes metadata. Device limits and the absence of model training or a hardware benchmark are clear."
+    },
+    {
+      "lesson_id": "190",
+      "language": "zh",
+      "path": "work/season16-staging/189-192/visual-assets/zh/190.png",
+      "sha256": "984eb6148ddd7a85b8d6ebc49471bf55cd0bfc59c4b59906df678a99b5442651",
+      "inspection": "Viewed the selected corrected Chinese PNG. Checked both distributions, loss, gradient direction and the explicit one-step teaching boundary. The independent eight-weight comparison does not claim that the student has eight weights. Local/cloud choices, runtime constraints and synthetic-data limits are legible."
+    },
+    {
+      "lesson_id": "191",
+      "language": "en",
+      "path": "work/season16-staging/189-192/visual-assets/en/191.png",
+      "sha256": "d3ff353743237fa06514bc86322cc2da1b355e06b05ca02df981983723913c05",
+      "inspection": "Viewed the actual final English PNG. Resource owners, default-deny rules and all five allow/deny decisions match the fixture. An AI request to read inv8 for alice is denied by the server. The threat model shows per-request mitigation and compromised-administrator residual risk; it makes no account or network claim."
+    },
+    {
+      "lesson_id": "191",
+      "language": "zh",
+      "path": "work/season16-staging/189-192/visual-assets/zh/191.png",
+      "sha256": "b1b16b85707e86bdc75a2ff02cc1e126fc35db2c328d5c9c6c06e4ceea8e353d",
+      "inspection": "Viewed the actual final Chinese PNG. Checked inv7 owned by alice and inv8 owned by bob, authentication before authorization, all five policy decisions and the trust boundary. The AI tool call follows the same denial rule. The direct title and complete footer are legible."
+    },
+    {
+      "lesson_id": "192",
+      "language": "en",
+      "path": "work/season16-staging/189-192/visual-assets/en/192.png",
+      "sha256": "e384dfbfcbe9172c54ce4e9a43d6e45ab1d95bb7e7865219cafb968dadfc31b0",
+      "inspection": "Viewed the original and corrected final English PNGs. The subtitle now links requests to a server-side session. Fake session/token values, legitimate POST flow, 200/403/401 table, checks before mutation and GET safety agree with the fixture. Conditional cross-site cookies, CORS, XSS and AI confirmation limits remain accurate."
+    },
+    {
+      "lesson_id": "192",
+      "language": "zh",
+      "path": "work/season16-staging/189-192/visual-assets/zh/192.png",
+      "sha256": "891d7460c7736b93f414cc95cb32c4d103d1a1c97d61f104cbf17c43f3004cd8",
+      "inspection": "Viewed the original and corrected final Chinese PNGs. The subtitle now says requests are associated with the server session. The session, origin and token checks precede mutation. Valid, missing-token, foreign-origin and missing-session results match; GET never changes state. AI browser actions and the symbolic-example boundary remain clear."
+    }
+  ]
+}

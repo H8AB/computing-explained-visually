@@ -1,0 +1,7 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear accessible original editorial illustrations, polished diagrams with generous spacing. Large directly readable main title at top, numbered logical panels, a meaningful causal flow, never decorative category cards. Use only the requested edition language except mathematical symbols, code identifiers and source names. Render exact text and arithmetic, no extra claims, no watermark. Main title EXACT: "身份认证、操作授权与威胁建模". Content and diagram specification:
+副标题：身份有效，仍须逐项判断发票操作权限。
+画购物用户alice、单独的管理员、浏览器与服务器信任边界，两张发票“inv7：所有者alice”“inv8：所有者bob”。流程“验证凭据或会话→已认证身份→服务器检查主体+操作+对象+策略→允许或拒绝”。说明“身份认证：请求者是谁？”“操作授权：这个主体可对这个对象做这件事吗？”
+明确的教学策略：“未认证：拒绝；读取自己的发票：允许；删除发票：必须为管理员；其余默认拒绝”。决策表准确五行：“alice读取inv7：允许”“alice读取inv8：拒绝”“alice删除inv7：拒绝”“admin删除inv8：允许”“未认证读取inv7：拒绝”。旁注“对象编号不是秘密，也不是权限；隐藏按钮不能替代服务器授权”。
+在主流程周围画威胁模型：“资产：发票”“参与者：顾客与攻击者”“入口：网页/API”“信任边界：浏览器/服务器”“失败方式：猜到发票编号”“控制：每次请求检查对象权限”“残余风险：管理员账号失陷”。注明“封闭教学策略，并非完整安全设计”。
+AI知识助手替alice调用工具read(inv8)，必须经过同一服务器授权并显示“拒绝”。“模型生成的指令不能自行授予权限”。“工具最小权限；记录决策但不记秘密”。底注“来源：OWASP授权与AI代理安全文档，观察于2026-12-12；未用真实账号或网络”。
+Keep diagram arrows causally correct. Fit all required text with excellent typography, no tiny prose blocks.

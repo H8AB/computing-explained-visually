@@ -1,0 +1,329 @@
+{
+  "scope": [
+    "185",
+    "186",
+    "187",
+    "188"
+  ],
+  "reviewed_at": "2026-12-12",
+  "author_agent": "/root/seasons16_17_a",
+  "review_kind": "AI-assisted author editorial and actual selected PNG visual inspection",
+  "notes": {
+    "185": "Viewed both selected PNGs with view_image. Checked status versus state wire mismatch, stale-stub passing scope, old-adapter rejection and v2 normalization, CNY cents5000, offline boundary, distinct message contracts and AI/CI integration. EN correction labels extra error/retry cases as proposed and not executed, and distinguishes provider state from normalized consumer status.",
+    "186": "Viewed both selected PNGs with view_image. Checked initial users, nullable expansion, COALESCE fallback, backfill, dual-writeCy, finalSELECTdisplay_name beforeDROP, retirement of old/fallback reads and ALL name writes including dual writers, two-structure compatibility checks and Ana/Bo/Cy result. Corrections and prior PNGs retained; no production claim.",
+    "187": "Viewed both selected PNGs with view_image. Checked five outcomes/durations,1/5=20%, nearest-rankceil(.95×5)=5→1500ms, r3 error distinct from r5 slow success, root/child span arithmetic, sampling/privacy limits. Corrected invented trace IDs in both languages to r5.",
+    "188": "Viewed both selected PNGs with view_image. Checked softmax, both probability distributions and rounded sum1, greedyA, first cumulativeB interval andu.65, new contextEOS interval[.3,1) andu.50, visibleB, EOS control role and likelihood/truth boundary. Corrected both interval explanations; ZH first correction failed so a second targeted correction was made; all versions/prompts retained. Reproducibility caption now names runtime limits."
+  },
+  "checks": {
+    "185": {
+      "en": {
+        "section_words": 582,
+        "section_characters": 4006,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "zh": {
+        "section_words": 12,
+        "section_characters": 1273,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      }
+    },
+    "186": {
+      "en": {
+        "section_words": 600,
+        "section_characters": 3990,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "zh": {
+        "section_words": 12,
+        "section_characters": 1239,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      }
+    },
+    "187": {
+      "en": {
+        "section_words": 594,
+        "section_characters": 3890,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "zh": {
+        "section_words": 10,
+        "section_characters": 1227,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      }
+    },
+    "188": {
+      "en": {
+        "section_words": 594,
+        "section_characters": 3964,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      },
+      "zh": {
+        "section_words": 13,
+        "section_characters": 1228,
+        "png_dimensions": [
+          1024,
+          1536
+        ]
+      }
+    }
+  },
+  "worked_contracts": {
+    "185": {
+      "fixed_input": {
+        "stub": {
+          "status": "paid",
+          "amount_cents": 5000
+        },
+        "provider_v2": {
+          "state": "paid",
+          "amount_cents": 5000
+        },
+        "currency": "CNY"
+      },
+      "process": [
+        "v1 adapter validates status and amount",
+        "Stale stub passes",
+        "v2 wire state fails v1 adapter",
+        "v2 adapter validates state and normalizes to downstream status"
+      ],
+      "result": {
+        "stale_stub_unit_result": {
+          "status": "paid",
+          "amount_cents": 5000
+        },
+        "provider_v2_with_v1_adapter": "rejected missing status",
+        "translated_v2_result": {
+          "status": "paid",
+          "amount_cents": 5000
+        }
+      },
+      "assumptions": [
+        "Offline fixture; no network or real charge",
+        "Wire contract and normalized business result have deliberately different names"
+      ],
+      "counterexamples": [
+        "Generated code and its generated fake can share one wrong assumption",
+        "Defaulting missing status to paid hides an error"
+      ],
+      "source_boundary": "Root finite offline Python fixture; Pact and payment provider not run; no AI benchmark."
+    },
+    "186": {
+      "fixed_input": {
+        "users": [
+          [
+            1,
+            "Ana"
+          ],
+          [
+            2,
+            "Bo"
+          ]
+        ],
+        "old_column": "name",
+        "new_column": "display_name",
+        "dual_write": [
+          3,
+          "Cy",
+          "Cy"
+        ]
+      },
+      "process": [
+        "Expand nullable display_name",
+        "Fallback reads before backfill",
+        "Backfill and synchronize concurrent writes",
+        "Before DROP deploy final readers AND writers using only display_name; retire old/fallback readers and all dual writers",
+        "Drop name; verify final reader; savepoint final write probe then rollback"
+      ],
+      "result": {
+        "fallback_before_backfill": [
+          "Ana",
+          "Bo"
+        ],
+        "old_reader_before_drop": [
+          "Ana",
+          "Bo",
+          "Cy"
+        ],
+        "transitional_reader_before_drop": [
+          "Ana",
+          "Bo",
+          "Cy"
+        ],
+        "retired_code_fails_after_drop": [
+          "old reader",
+          "transitional fallback"
+        ],
+        "final_reader_after_drop": [
+          "Ana",
+          "Bo",
+          "Cy"
+        ],
+        "main_rows_after_rolled_back_probe": 3
+      },
+      "assumptions": [
+        "Tiny local SQLite data; no production locking/latency model",
+        "COALESCE fallback still references old column",
+        "Active dual writers also reference old column"
+      ],
+      "counterexamples": [
+        "Premature DROP breaks old and transitional readers",
+        "A one-time backfill misses later old-only writes"
+      ],
+      "source_boundary": "Root actual SQLite and rolled-back final-writer probe; no production deployment or downtime guarantee."
+    },
+    "187": {
+      "fixed_input": {
+        "requests": [
+          [
+            "r1",
+            100,
+            true
+          ],
+          [
+            "r2",
+            200,
+            true
+          ],
+          [
+            "r3",
+            300,
+            false
+          ],
+          [
+            "r4",
+            900,
+            true
+          ],
+          [
+            "r5",
+            1500,
+            true
+          ]
+        ],
+        "unit": "milliseconds"
+      },
+      "process": [
+        "One failure/five requests",
+        "Nearest-rank ceil(.95*5)=5",
+        "Inspect r3 error log separately from r5 slow-success trace",
+        "Root1500 contains sequential database100,model1300,other100"
+      ],
+      "result": {
+        "error_fraction": 0.2,
+        "nearest_rank_p95_ms": 1500,
+        "trace_id": "r5",
+        "root_ms": 1500,
+        "sequential_breakdown_ms": {
+          "database": 100,
+          "model": 1300,
+          "other": 100
+        },
+        "error_log_trace_id": "r3",
+        "production_measurement": false
+      },
+      "assumptions": [
+        "Synthetic five-request window",
+        "Nearest-rank percentile convention; no interpolation",
+        "Sequential child spans within root"
+      ],
+      "counterexamples": [
+        "Adding root to children double-counts",
+        "Sampling and missing spans can hide rare failures"
+      ],
+      "source_boundary": "Root arithmetic only; no production telemetry, model call or library instrumentation run."
+    },
+    "188": {
+      "fixed_input": {
+        "vocabulary": [
+          "A",
+          "B",
+          "EOS"
+        ],
+        "logits": [
+          "ln6",
+          "ln3",
+          "ln1"
+        ],
+        "temperatures": [
+          1,
+          2
+        ],
+        "uniform_draws": [
+          0.65,
+          0.5
+        ],
+        "next_context_probabilities": [
+          0.1,
+          0.2,
+          0.7
+        ]
+      },
+      "process": [
+        "Softmax logits/T",
+        "T1 weights6,3,1;T2 weights sqrt6,sqrt3,1",
+        "AtT1 intervals A[0,.6),B[.6,.9),EOS[.9,1);u.65 selectsB",
+        "AppendB,newdistribution givesEOS interval[.3,1);u.50 selectsEOS"
+      ],
+      "result": {
+        "T1_probabilities": [
+          0.6,
+          0.3,
+          0.1
+        ],
+        "T2_probabilities": [
+          0.472734,
+          0.334273,
+          0.192993
+        ],
+        "greedy_first": "A",
+        "sampled_steps": [
+          "B",
+          "EOS"
+        ],
+        "visible_output": "B",
+        "real_model": false
+      },
+      "assumptions": [
+        "Synthetic vocabulary and logits; positive temperature",
+        "EOS is a control token and not printed text",
+        "No real tokenizer/model; no filters beyond stated softmax"
+      ],
+      "counterexamples": [
+        "Token probability is not factual confidence",
+        "Fixed seed/settings alone do not guarantee cross-runtime reproducibility"
+      ],
+      "source_boundary": "Root deterministic math and fixed draws; no real AI execution or benchmark."
+    }
+  },
+  "offline_alignment": {
+    "path": "examples/software-contracts-and-telemetry",
+    "executed_by_this_agent": false,
+    "root_executed": true,
+    "expected_outputs_read_by_this_agent": true,
+    "boundary": "Root owns actual examples and maintainer checks; this author compared frozen traces and reported outputs. No independent human or learner validation."
+  },
+  "independent_human_review": false,
+  "learner_validation": false,
+  "second_author_review": "Pending separate AI reviewer; do not infer an independent human review."
+}

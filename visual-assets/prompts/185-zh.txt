@@ -1,0 +1,11 @@
+Use case: scientific-educational
+Asset type: original core teaching poster for a bilingual visual computer-science course, ZH edition.
+Generate a finished high-quality raster image exactly 1024×1536 pixels, portrait 2:3, opaque. The image itself must teach the mechanism through integrated diagrams and text. Use the existing course's warm pale paper background, dark navy crisp outlines, teal headings and arrows, orange caution accents, approachable editorial hand illustration. Large legible typography; generous spacing; disciplined four-panel vertical composition; no text clipping. Title at top must be exactly: “测试替身、集成测试与接口契约”. Main title directly names the computing subject. All teaching prose in 自然流畅的简体中文; retain required code/IDs verbatim. No bilingual mixture, no exercises, no QR codes, no fake logos. Render every quoted required value accurately. Keep symbols and arrows semantically precise.
+副标题：假支付响应能让单元测试通过，也可能掩盖真实接口漂移。
+四个教学分区：
+1. “结账→支付适配器→支付服务”。调用方要求JSON {"status":"paid","amount_cents":5000}；适配器先检查必填字段，再报告支付成功。金额人民币分，为教学数据，没有真实扣款。
+2. 快速单元测试通道用桩替换服务，固定返回{"status":"paid","amount_cents":5000}。绿色“通过”只表示调用方在这个响应下表现正确。标“人为控制的回答，不能证明服务端符合约定”。小注“桩提供回答；模拟对象还可核对交互”。
+3. 服务端v2固定样本改为{"state":"paid","amount_cents":5000}。同一个旧适配器经过集成／契约边界后红色“失败：缺少status”。用断开的插头对齐status与state。旧桩仍然通过。再画修正后的v2适配器读取并校验state，结果“通过”。不要把缺失字段默认成支付成功。
+4. AI编程助手可能同时写适配器与替身；发布前用服务端样本核对共享消息契约。CI并列“单元测试”“集成测试”“契约测试”。标需要考虑“金额、错误响应、重试与幂等”，不虚构线上结果。边界：“离线样本演示字段漂移；没有连接支付服务、运行模型或性能基准。”
+
+The flow and values are more important than decoration. Use meaningful people, source documents, database rows, timelines and interface artifacts, not a page of disconnected text cards. Include current AI/industry objects in the causal mechanism, not a detached contemporary-context box. Do not claim independent human review, learner study or a real AI benchmark.

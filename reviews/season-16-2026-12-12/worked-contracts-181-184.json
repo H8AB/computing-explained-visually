@@ -1,0 +1,239 @@
+{
+  "181": {
+    "fixed_input": {
+      "order_id": "O42",
+      "currency": "CNY",
+      "initial_net_amount_cents": 120,
+      "initial_source": "receipt-R7",
+      "refund_cents": 20,
+      "correction_source": "refund-F2",
+      "effective_at": "10:00",
+      "recorded_at": "10:05"
+    },
+    "process": [
+      "Append revision1 amount120",
+      "Append correction revision2 amount100 and update current in one transaction",
+      "Reject a stale revision update"
+    ],
+    "result": {
+      "current_cny_cents": 100,
+      "retained_amounts_cny_cents": [
+        120,
+        100
+      ],
+      "correction_times": [
+        "10:00",
+        "10:05"
+      ],
+      "stale_write": "rejected",
+      "sources": [
+        "receipt-R7",
+        "refund-F2"
+      ]
+    },
+    "assumptions": [
+      "Synthetic CNY cents;120=1.20yuan,100=1.00yuan",
+      "Append-only history fixture, not universal retention policy"
+    ],
+    "counterexamples": [
+      "An internally consistent imported forged receipt remains false",
+      "History does not replace backups or source verification"
+    ],
+    "source_boundary": "Actual root SQLite fixture; evidence links do not prove external truth; no AI service run."
+  },
+  "182": {
+    "fixed_input": {
+      "customers": [
+        [
+          1,
+          "Ana"
+        ],
+        [
+          2,
+          "Bo"
+        ],
+        [
+          3,
+          "Cy"
+        ]
+      ],
+      "orders": [
+        [
+          "o1",
+          1,
+          10
+        ],
+        [
+          "o2",
+          1,
+          null
+        ],
+        [
+          "o3",
+          2,
+          20
+        ]
+      ],
+      "currency": "CNY",
+      "unit": "cents"
+    },
+    "process": [
+      "LEFT JOIN yields Ana/o1/10,Ana/o2/NULL,Bo/o3/20,Cy/NULL/NULL",
+      "Group by unique customer identifier",
+      "Compare ON and WHERE placement"
+    ],
+    "result": {
+      "group_columns": [
+        "customer",
+        "COUNT(*)",
+        "COUNT(order_id)",
+        "COUNT(amount)",
+        "SUM(amount)",
+        "AVG(amount)"
+      ],
+      "groups": [
+        [
+          "Ana",
+          2,
+          2,
+          1,
+          10,
+          10
+        ],
+        [
+          "Bo",
+          1,
+          1,
+          1,
+          20,
+          20
+        ],
+        [
+          "Cy",
+          1,
+          0,
+          0,
+          null,
+          null
+        ]
+      ],
+      "joined_rows": 4,
+      "orders": 3,
+      "where_customers": [
+        "Bo"
+      ],
+      "on_customers": [
+        "Ana",
+        "Bo",
+        "Cy"
+      ]
+    },
+    "assumptions": [
+      "SQLite semantics; nullable amount on a real order differs from no order"
+    ],
+    "counterexamples": [
+      "COUNT(*) counts Cy placeholder",
+      "COALESCE to0 changes report meaning"
+    ],
+    "source_boundary": "Actual finite root SQLite query; no warehouse or AI SQL benchmark."
+  },
+  "183": {
+    "fixed_input": {
+      "subtotals_cny_cents": [
+        4999,
+        5000,
+        0
+      ],
+      "delivery_threshold_cny_cents": 5000,
+      "delivery_fee_below_threshold_cny_cents": 500
+    },
+    "process": [
+      "Validate positive integer subtotal",
+      "Choose500 fee below5000,otherwise0",
+      "Add subtotal and fee; reject specified0 input"
+    ],
+    "result": {
+      "subtotal_and_total_cny_cents": [
+        [
+          4999,
+          5499
+        ],
+        [
+          5000,
+          5000
+        ],
+        [
+          0,
+          "rejected"
+        ]
+      ],
+      "voucher": "outside this frozen specification"
+    },
+    "assumptions": [
+      "Synthetic CNY prices; subtotal excludes delivery",
+      "Only positive integer subtotal carts; free-item and fully discounted carts outside scope",
+      "0 is the specified empty-cart example; zero alone does not generally prove emptiness"
+    ],
+    "counterexamples": [
+      "Voucher before/after threshold requires an explicit policy change",
+      "Passing three cases does not prove every requirement"
+    ],
+    "source_boundary": "Actual root deterministic quote checks; no payment or coding-model execution."
+  },
+  "184": {
+    "fixed_input": {
+      "commits": [
+        [
+          "A",
+          "baseline",
+          100
+        ],
+        [
+          "B",
+          "add label",
+          100
+        ],
+        [
+          "C",
+          "price change",
+          120
+        ],
+        [
+          "D",
+          "docs",
+          120
+        ],
+        [
+          "E",
+          "refactor",
+          120
+        ]
+      ],
+      "good": "B",
+      "bad": "E",
+      "expected_price_cny_cents": 100
+    },
+    "process": [
+      "Actual git bisect in a temporary repository",
+      "Exit0 good;1–127 bad except125 skip;128+abort",
+      "Leave bisect and return toE",
+      "Actual git revert C appendsF"
+    ],
+    "result": {
+      "first_bad": "C",
+      "reverted_price": 100,
+      "history_length": 6,
+      "original_C_retained": true,
+      "F_is_new_commit": true
+    },
+    "assumptions": [
+      "Linear synthetic history; repeatable test and one passing-to-failing boundary",
+      "Letter aliases are not real hashes; no fixed midpoint order promised"
+    ],
+    "counterexamples": [
+      "Flaky tests can misclassify revisions",
+      "Revert does not undo external side effects or guarantee conflict-free repair"
+    ],
+    "source_boundary": "Root runs real temporary Git, not a simulated commit array; no shared-history reset or AI evaluation."
+  }
+}

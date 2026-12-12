@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A complete reporting example with explicitly fictional task records."><meta name="color-scheme" content="light"><title>Usability experiments, task metrics and result interpretation · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/198-usability-experiments-task-metrics/index.html"><meta property="og:title" content="Usability experiments, task metrics and result interpretation"><meta property="og:description" content="A complete reporting example with explicitly fictional task records."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/198.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="en" data-lesson="198"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/198-usability-experiments-task-metrics/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/198-usability-experiments-task-metrics/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 17 / 198 · Deep dive · T11-L4 · <a href="../../../posters/en/198.png?v=0.17.0" data-open-poster>Enlarge</a></p><h1>Usability experiments, task metrics and result interpretation</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/59-evaluating-human-ai-collaboration/index.html">59 · Evaluating AI product usability</a> · <a href="../../../en/lessons/70-technology-research-evidence/index.html">70 · Investigating computing technology with statistical evidence</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/198.png?v=0.17.0" data-open-poster><img src="../../../posters/en/198.png?v=0.17.0" alt="1 · Fix the fictional records: A: 40/50/60/70/80 s, Y/Y/N/Y/N. B: 35/45/55/65/75 s, Y/Y/Y/Y/N.；2 · Keep the denominator: A 3/5=60%; B 4/5=80%; no actual study.；3 · Filter successes explicitly: A 40/50/70 → median 50; B 35/45/55/65 → median 50.；4 · Interpret together: Conditional time hides failures; no significance or causal conclusion." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic teaching model; see assumptions.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/198.png?v=0.17.0" download="198-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-12 · Next review 2027-06-12</p><p>Two AI interfaces help verify the same delivery date.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/59-evaluating-human-ai-collaboration/index.html">Evaluating AI product usability</a> · <a href="../../../en/lessons/70-technology-research-evidence/index.html">Investigating computing technology with statistical evidence</a></p><section class="reading-section" id="section-0"><h2>Define a task before counting clicks</h2><p>A knowledge assistant helps a shopper find and verify a delivery date. An interface that produces a confident answer quickly may still fail if the shopper accepts an incorrect date or cannot inspect the source. Usability concerns whether particular people can achieve a defined goal in a specified setting. Time, completion, error recognition and recovery tell different parts of that story; none alone is a complete measure of useful human-AI collaboration.</p><p>Our fictional task requires locating the date and checking it against an allowed source before the attempt terminates. Variants A and B differ in their presentation; B exposes evidence and undo. The numbers below are invented teaching records, not observations from participants, and no study was run. In particular, drawing those features next to a higher completion fraction does not demonstrate that either feature caused the difference.</p></section><section class="reading-section" id="section-1"><h2>Keep every attempt in the denominator</h2><p>Variant A has terminal times of 40, 50, 60, 70 and 80 seconds, with success flags yes, yes, no, yes, no. It completes three of five attempts: 60%. Variant B has times 35, 45, 55, 65 and 75 seconds, with flags yes, yes, yes, yes, no. It completes four of five attempts: 80%. Terminal time means time until the recorded stopping point, including a failed attempt; it is not necessarily a successful completion time.</p><p>Each record needs the same task definition and stopping rule. A timeout, wrong answer, abandonment and inability to use a control should remain visible rather than disappear from the denominator. Real investigations must decide how missing records and technical interruptions are handled. If a system gives up early, a short terminal time can accompany failure, so simply averaging all times could reward a poor experience.</p></section><section class="reading-section" id="section-2"><h2>Conditioning on success changes the question</h2><p>Filter the fictional records to successful attempts. A leaves 40, 50 and 70 seconds, whose middle value is 50. B leaves 35, 45, 55 and 65 seconds, whose median is the average of 45 and 55: also 50. The identical successful medians coexist with different completion fractions. They answer how long the successful attempts took, not how well every assigned person fared.</p><p>This selection can distort a comparison if the difficult attempts disproportionately fail. It is therefore useful to report the conditional time alongside completion and a clear account of failures. Five attempts per version do not establish statistical significance, a reliable population difference or a general ranking. A/B names do not imply random allocation; participant experience, task difficulty and order effects might differ.</p></section><section class="reading-section" id="section-3"><h2>Observe understanding and control</h2><p>For an AI interface, record whether the user detects a deliberately incorrect suggestion, inspects relevant evidence and can reverse an unwanted action. An explanation that looks persuasive can increase misplaced confidence, so self-reported trust is not interchangeable with correct task performance. A confirmation step may slow a successful attempt while preventing a costly mistaken purchase. Those outcomes require a task-specific judgment.</p><p>A real evaluation would recruit people relevant to the intended audience, obtain appropriate consent, protect personal data and include assistive-technology paths. Reusing the same person for both versions creates learning and ordering concerns; independent groups create other variation. Scripted tasks improve comparability but may omit messy daily work. Interviews and observed failure paths help explain a number without turning anecdotes into a prevalence estimate.</p></section><section class="reading-section" id="section-4"><h2>Connect metrics to a decision and its limits</h2><p>NIST guidance treats AI measurement as dependent on purpose and context, and human-AI interaction research provides design guidance that can inform which failures to observe. These sources motivate a measurement plan; they do not supply or validate our fictional dataset. Accessibility standards additionally remind us that an excluded user cannot be represented by a fast median among people who finished.</p><p>The offline companion calculates counts and medians from the ten supplied records. It performs no participant research and estimates no confidence interval or causal effect. A product team could use such a reporting structure to decide which failure deserves further investigation, then gather appropriately designed evidence. It should preserve the task, audience, uncertainty and known exclusions whenever the results are communicated.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>1 · Fix the fictional records</h3><p>A: 40/50/60/70/80 s, Y/Y/N/Y/N. B: 35/45/55/65/75 s, Y/Y/Y/Y/N.</p></div><div class="worked-step"><h3>2 · Keep the denominator</h3><p>A 3/5=60%; B 4/5=80%; no actual study.</p></div><div class="worked-step"><h3>3 · Filter successes explicitly</h3><p>A 40/50/70 → median 50; B 35/45/55/65 → median 50.</p></div><div class="worked-step"><h3>4 · Interpret together</h3><p>Conditional time hides failures; no significance or causal conclusion.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>The lower successful median always means better usability.</h3><p>It excludes failures and can describe a selected subset.</p></div><div class="distinction"><h3>A/B labels prove the change caused the outcome.</h3><p>Allocation and confounding need separate evidence.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Industry context</h2><p>Product decisions need evidence about intended people and tasks.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI in the mechanism</h2><p>Confident AI errors make checking and recovery relevant outcomes.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Define success and stopping rules.</li><li>Report completion with conditional time.</li><li>Measure error detection and recovery.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Completion fraction</dt><dd>Successful attempts divided by all included attempts.</dd></div><div><dt>Conditional median</dt><dd>Median after an explicit selection such as success.</dd></div><div><dt>Confounding</dt><dd>Other differences that can influence the observed comparison.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://airc.nist.gov/airmf-resources/playbook/measure/">NIST AI RMF Playbook: Measure</a><p>Context-dependent methods and metrics; document unmeasured risk.</p><span>Source checked 2026-12-12</span></li><li><a href="https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/">Microsoft Research: Guidelines for Human-AI Interaction</a><p>Human-AI design guidance, distinct from this fictional example.</p><span>Source checked 2026-12-12</span></li><li><a href="https://www.w3.org/TR/WCAG22/">W3C WCAG 2.2</a><p>Accessibility context for who can perform interface tasks.</p><span>Source checked 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Fixed event schedules, usability summaries, provenance evidence and service value flows.</p><pre><code>{
+  &quot;197&quot;: {
+    &quot;assigned_event_order&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;P&quot;,
+      &quot;T&quot;
+    ],
+    &quot;synthetic_timestamps_ms&quot;: [
+      0,
+      16,
+      48
+    ],
+    &quot;elapsed_time_positions_px&quot;: [
+      0.0,
+      1.6,
+      4.8
+    ],
+    &quot;fixed_per_callback_positions_px&quot;: [
+      0,
+      1.6,
+      3.2
+    ],
+    &quot;browser_or_render_measurement&quot;: false
+  },
+  &quot;198&quot;: {
+    &quot;fictional_A&quot;: {
+      &quot;success_count&quot;: 3,
+      &quot;attempt_count&quot;: 5,
+      &quot;success_fraction&quot;: 0.6,
+      &quot;successful_median_seconds&quot;: 50
+    },
+    &quot;fictional_B&quot;: {
+      &quot;success_count&quot;: 4,
+      &quot;attempt_count&quot;: 5,
+      &quot;success_fraction&quot;: 0.8,
+      &quot;successful_median_seconds&quot;: 50.0
+    },
+    &quot;actual_participant_study&quot;: false,
+    &quot;causal_or_significance_conclusion&quot;: false
+  },
+  &quot;199&quot;: {
+    &quot;original&quot;: &quot;byte binding matches supplied trusted record&quot;,
+    &quot;declared_AI_edit&quot;: &quot;byte binding matches supplied trusted record&quot;,
+    &quot;changed_bytes_old_record&quot;: &quot;byte binding mismatch&quot;,
+    &quot;removed_credentials&quot;: &quot;unknown: credentials absent&quot;,
+    &quot;signature_verification&quot;: &quot;supplied boolean, not implemented&quot;,
+    &quot;scene_truth&quot;: &quot;not established by byte binding&quot;
+  },
+  &quot;200&quot;: {
+    &quot;normal&quot;: {
+      &quot;mode&quot;: &quot;normal&quot;,
+      &quot;runtime_path&quot;: [
+        &quot;app&quot;,
+        &quot;retrieval&quot;,
+        &quot;model API&quot;
+      ],
+      &quot;answer&quot;: &quot;generated answer with source references&quot;
+    },
+    &quot;model_outage&quot;: {
+      &quot;mode&quot;: &quot;degraded&quot;,
+      &quot;runtime_path&quot;: [
+        &quot;app&quot;,
+        &quot;retrieval&quot;
+      ],
+      &quot;answer&quot;: &quot;source excerpts only&quot;
+    },
+    &quot;runtime_data_flow&quot;: [
+      &quot;user&quot;,
+      &quot;app&quot;,
+      &quot;retrieval&quot;,
+      &quot;model API&quot;
+    ],
+    &quot;payment_flow&quot;: [
+      &quot;subscriber pays app operator&quot;,
+      &quot;operator pays cloud/model provider&quot;
+    ],
+    &quot;supply_dependencies&quot;: [
+      &quot;chips&quot;,
+      &quot;cloud infrastructure&quot;,
+      &quot;electricity&quot;
+    ],
+    &quot;market_shares_or_measured_costs&quot;: null
+  }
+}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Assigned event/industry models, synthetic user data, SHA-256 byte binding.&quot;&quot;&quot;
+import hashlib,json,statistics
+from collections import deque
+
+def event_order():
+    log=[];micro=deque();timers=deque()
+    log.append(&#x27;A&#x27;);timers.append(lambda:log.append(&#x27;T&#x27;));micro.append(lambda:log.append(&#x27;P&#x27;));log.append(&#x27;B&#x27;)
+    while micro:micro.popleft()()
+    while timers:
+        timers.popleft()()
+        while micro:micro.popleft()()
+    return log
+
+def elapsed_positions(timestamps,speed=100):
+    if not timestamps or timestamps!=sorted(timestamps):raise ValueError(&#x27;ordered nonempty timestamps required&#x27;)
+    return [round(speed*(t-timestamps[0])/1000,6) for t in timestamps]
+
+def timing():
+    ts=[0,16,48];return {&#x27;assigned_event_order&#x27;:event_order(),&#x27;synthetic_timestamps_ms&#x27;:ts,&#x27;elapsed_time_positions_px&#x27;:elapsed_positions(ts),&#x27;fixed_per_callback_positions_px&#x27;:[0,1.6,3.2],&#x27;browser_or_render_measurement&#x27;:False}
+
+def summarize(times,successes):
+    if len(times)!=len(successes) or not times:raise ValueError(&#x27;paired nonempty observations required&#x27;)
+    successful=[t for t,s in zip(times,successes) if s]
+    return {&#x27;success_count&#x27;:len(successful),&#x27;attempt_count&#x27;:len(times),&#x27;success_fraction&#x27;:len(successful)/len(times),&#x27;successful_median_seconds&#x27;:statistics.median(successful) if successful else None}
+
+def usability():
+    return {&#x27;fictional_A&#x27;:summarize([40,50,60,70,80],[True,True,False,True,False]),&#x27;fictional_B&#x27;:summarize([35,45,55,65,75],[True,True,True,True,False]),&#x27;actual_participant_study&#x27;:False,&#x27;causal_or_significance_conclusion&#x27;:False}
+
+def digest(data):return hashlib.sha256(data).hexdigest()
+
+def provenance(data,manifest,signature_trusted):
+    if manifest is None:return &#x27;unknown: credentials absent&#x27;
+    if not signature_trusted:return &#x27;untrusted verification result&#x27;
+    return &#x27;byte binding matches supplied trusted record&#x27; if digest(data)==manifest[&#x27;sha256&#x27;] else &#x27;byte binding mismatch&#x27;
+
+def credentials():
+    original=b&#x27;photo-v1&#x27;;edited=b&#x27;photo-v2-ai-edit&#x27;;tampered=b&#x27;photo-v3-tampered&#x27;;m1={&#x27;sha256&#x27;:digest(original),&#x27;action&#x27;:&#x27;capture&#x27;};m2={&#x27;sha256&#x27;:digest(edited),&#x27;action&#x27;:&#x27;AI edit&#x27;}
+    return {&#x27;original&#x27;:provenance(original,m1,True),&#x27;declared_AI_edit&#x27;:provenance(edited,m2,True),&#x27;changed_bytes_old_record&#x27;:provenance(tampered,m2,True),&#x27;removed_credentials&#x27;:provenance(edited,None,False),&#x27;signature_verification&#x27;:&#x27;supplied boolean, not implemented&#x27;,&#x27;scene_truth&#x27;:&#x27;not established by byte binding&#x27;}
+
+def service_route(model_available,retrieval_available=True):
+    if not retrieval_available:return {&#x27;mode&#x27;:&#x27;unavailable&#x27;,&#x27;runtime_path&#x27;:[&#x27;app&#x27;],&#x27;answer&#x27;:&#x27;no supported answer&#x27;}
+    if not model_available:return {&#x27;mode&#x27;:&#x27;degraded&#x27;,&#x27;runtime_path&#x27;:[&#x27;app&#x27;,&#x27;retrieval&#x27;],&#x27;answer&#x27;:&#x27;source excerpts only&#x27;}
+    return {&#x27;mode&#x27;:&#x27;normal&#x27;,&#x27;runtime_path&#x27;:[&#x27;app&#x27;,&#x27;retrieval&#x27;,&#x27;model API&#x27;],&#x27;answer&#x27;:&#x27;generated answer with source references&#x27;}
+
+def value_chain():
+    return {&#x27;normal&#x27;:service_route(True),&#x27;model_outage&#x27;:service_route(False),&#x27;runtime_data_flow&#x27;:[&#x27;user&#x27;,&#x27;app&#x27;,&#x27;retrieval&#x27;,&#x27;model API&#x27;],&#x27;payment_flow&#x27;:[&#x27;subscriber pays app operator&#x27;,&#x27;operator pays cloud/model provider&#x27;],&#x27;supply_dependencies&#x27;:[&#x27;chips&#x27;,&#x27;cloud infrastructure&#x27;,&#x27;electricity&#x27;],&#x27;market_shares_or_measured_costs&#x27;:None}
+
+def run():return {&#x27;197&#x27;:timing(),&#x27;198&#x27;:usability(),&#x27;199&#x27;:credentials(),&#x27;200&#x27;:value_chain()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/interaction-provenance-value">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-12 · Task-specific human-AI measurement</p><h3>Task-specific human-AI measurement</h3><p>The observed guidance relates measurement to purpose, audience and use context, and asks teams to document unmeasured risks.</p><p><b>Course interpretation：</b>Report completion, error detection, recovery and explicitly conditional times together.</p><p class="metadata">All ten records are fictional; no user study, randomization, significance or causal result.</p><a href="https://airc.nist.gov/airmf-resources/playbook/measure/">NIST AI RMF Playbook: Measure</a><p class="metadata"><a href="../../../en/lessons/198-usability-experiments-task-metrics/index.html">198</a> · Source checked 2026-12-12 · Next review 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/197-event-loop-animation-timing/index.html"><span>Previous lesson</span><strong>Browser event loops and animation timing</strong></a><a href="../../../en/lessons/199-content-credentials-digital-provenance/index.html"><span>Next lesson</span><strong>Content credentials, digital provenance and authenticity</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/198.png?v=0.17.0" alt="1 · Fix the fictional records: A: 40/50/60/70/80 s, Y/Y/N/Y/N. B: 35/45/55/65/75 s, Y/Y/Y/Y/N.；2 · Keep the denominator: A 3/5=60%; B 4/5=80%; no actual study.；3 · Filter successes explicitly: A 40/50/70 → median 50; B 35/45/55/65 → median 50.；4 · Interpret together: Conditional time hides failures; no significance or causal conclusion."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

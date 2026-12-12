@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="控制响应能检查调用方行为，却不能证明服务端仍然遵守接口。"><meta name="color-scheme" content="light"><title>测试替身、集成测试与接口契约 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/185-test-doubles-integration-contracts/index.html"><meta property="og:title" content="测试替身、集成测试与接口契约"><meta property="og:description" content="控制响应能检查调用方行为，却不能证明服务端仍然遵守接口。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/185.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="185"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/185-test-doubles-integration-contracts/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/185-test-doubles-integration-contracts/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 16 期 / 185 · 专题详解 · T08-L2 · <a href="../../../posters/zh/185.png?v=0.16.0" data-open-poster>点图放大</a></p><h1>测试替身、集成测试与接口契约</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/44-changing-software-reliably/index.html">44 · 软件测试与持续集成</a> · <a href="../../../zh/lessons/51-responsibility-after-ai-writes-code/index.html">51 · AI 生成代码的审查与验证</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/185.png?v=0.16.0" data-open-poster><img src="../../../posters/zh/185.png?v=0.16.0" alt="旧桩返回status而通过，服务端样本返回state使旧适配器失败，明确校验与翻译后恢复标准化paid结果。" width="1024" height="1536" fetchpriority="high"></a><figcaption>控制响应能检查调用方行为，却不能证明服务端仍然遵守接口。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/185.png?v=0.16.0" download="185-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>结账适配器通过本地测试，支付响应字段却已经变化。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/44-changing-software-reliably/index.html">软件测试与持续集成</a> · <a href="../../../zh/lessons/51-responsibility-after-ai-writes-code/index.html">AI 生成代码的审查与验证</a></p><section class="reading-section" id="section-0"><h2>依赖边界是对消息的明确约定</h2><p>结账模块让支付适配器解释服务端响应。固定实例中，调用方需要status=&quot;paid&quot;、amount_cents=5000，即人民币50.00元。适配器先验证必填字段，再给出标准化结果；没有发起真实付款。这个边界把问题说清楚：调用方能否按双方约定解释这一份响应？</p><p>契约不仅是JSON语法有效，还包括字段名、类型和含义。单独一个paid字符串，不能证明钱已转走，也不能证明金额对应当前购买。真实接口还需约定拒绝、超时、币种、认证和重试规则。本例只隔离字段名不一致，让失败原因能被完整追踪，而不冒充完整支付系统。</p></section><section class="reading-section" id="section-1"><h2>测试替身让局部检查可控制</h2><p>桩替换支付服务，固定返回{&quot;status&quot;:&quot;paid&quot;,&quot;amount_cents&quot;:5000}。单元检查通过，说明调用方能正确处理这份给定响应。它速度快、结果可重复，不依赖服务端是否在线，也不会产生真实扣款。用这种方式，可以专门检查调用方某条分支，不必先搭建整套服务。</p><p>测试替身是总称：桩提供回答，模拟对象还可核对预期交互，假实现则可能提供简化但能工作的服务。不同库的术语略有差别，应直接说明它做了什么。人为控制的回答是本次检查的前提，不是服务端仍遵守同样约定的证据。绿色结果必须连同检查范围一起解释。</p></section><section class="reading-section" id="section-2"><h2>旧样本可能维持虚假的一致</h2><p>服务端v2固定样本把网络字段status改成state，金额仍为5000。旧适配器读取它时，因为缺少status而拒绝；旧桩却仍返回status，因此旧单元检查继续通过。失败来自接口变化，不是测试工具随机出错。两个路径放在一起，才能看出局部正确与边界兼容为何不同。</p><p>修正后的v2适配器校验state，再转换为调用方标准结果status，离线输出又成为{&quot;status&quot;:&quot;paid&quot;,&quot;amount_cents&quot;:5000}。这里服务端传输契约用state，下游业务结果用status，必须明确区别。若把缺失字段默认为paid，就会隐藏接口漂移，还可能把错误当成支付成功。</p></section><section class="reading-section" id="section-3"><h2>组合不同范围的证据</h2><p>集成检查经过组件之间的实际边界，契约检查比较消息预期。服务端维护的样本可以在离线环境暴露字段不一致，但价值取决于它是否跟随真实接口更新。若样本与适配器都由调用方凭空编造，两者可能互相符合，却共同偏离生产系统，不能把这种一致当成外部验证。</p><p>2026年12月12日观察的Pact文档说明共享消息约定与契约测试，提供实际产业背景，但本课没有运行Pact。单元、边界和端到端检查各有速度与维护成本，应按问题组合。更新样本时保留理由及错误情况，不必把所有检查都替换为耗时而脆弱的完整部署。</p></section><section class="reading-section" id="section-4"><h2>AI生成测试也要有外部依据</h2><p>AI编程助手可能同时写适配器和桩；如果两者抄入同一个错误假设，测试通过只能证明自洽，不能证明兼容。应提供权威、带版本的接口约定，并与独立维护的服务端证据比较。当前OpenAI Structured Outputs指南也区分结构合格与业务校验；两者都不会单独证明支付发生。</p><p>持续集成可分开运行局部、集成和契约检查，明确报告哪一种证据通过。本例只执行离线Python样本，展示旧桩通过、缺少status被拒绝以及修正翻译后成功。没有连接支付服务、覆盖所有网络故障、运行语言模型或测量真实系统可靠性。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>使用桩</h3><p>固定返回status paid和5000分，调用方通过。</p></div><div class="worked-step"><h3>经过边界</h3><p>服务端样本改用state，旧适配器拒绝缺少status。</p></div><div class="worked-step"><h3>验证转换</h3><p>检查state与金额，再转换为status。</p></div><div class="worked-step"><h3>说明范围</h3><p>离线样本，没有真实扣款或联网。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>桩通过就证明服务端正常。</h3><p>它只检查给定回答下的调用方行为。</p></div><div class="distinction"><h3>成功字段缺失时可以默认paid。</h3><p>应明确处理漂移，默认成功会隐藏错误。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>接口协作</h2><p>版本化消息约定连接分别演进的服务。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI生成测试</h2><p>用权威服务端证据检查共同假设。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>说明替身实际行为。</li><li>验证边界假设。</li><li>区分传输契约与业务结果。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>桩</dt><dd>提供可控制回答的测试替身。</dd></div><div><dt>模拟对象</dt><dd>可核对预期交互的测试替身。</dd></div><div><dt>契约测试</dt><dd>检查共享消息预期的测试。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://docs.pact.io/">Pact introduction</a><p>共享消息预期与契约测试；未执行Pact。</p><span>来源核对 2026-12-12</span></li><li><a href="https://developers.openai.com/api/docs/guides/structured-outputs">OpenAI Structured Outputs</a><p>当前结构与业务校验的边界；无API或模型运行。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>实际SQLite结构迁移，配合固定接口、追踪和词元分布模型。</p><pre><code>{
+  &quot;185&quot;: {
+    &quot;stale_stub_unit_result&quot;: {
+      &quot;status&quot;: &quot;paid&quot;,
+      &quot;amount_cents&quot;: 5000
+    },
+    &quot;provider_v2_with_v1_adapter&quot;: &quot;rejected missing status&quot;,
+    &quot;translated_v2_result&quot;: {
+      &quot;status&quot;: &quot;paid&quot;,
+      &quot;amount_cents&quot;: 5000
+    }
+  },
+  &quot;186&quot;: {
+    &quot;fallback_before_backfill&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;
+    ],
+    &quot;old_reader_before_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;transitional_reader_before_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;retired_code_fails_after_drop&quot;: [
+      &quot;old reader&quot;,
+      &quot;transitional fallback&quot;
+    ],
+    &quot;final_reader_after_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;dual_writer_after_drop&quot;: &quot;rejected retired name column&quot;,
+    &quot;final_writer_after_drop&quot;: &quot;Dee&quot;,
+    &quot;main_rows_after_rolled_back_probe&quot;: 3
+  },
+  &quot;187&quot;: {
+    &quot;error_fraction&quot;: 0.2,
+    &quot;nearest_rank_p95_ms&quot;: 1500,
+    &quot;trace_id&quot;: &quot;r5&quot;,
+    &quot;root_ms&quot;: 1500,
+    &quot;sequential_breakdown_ms&quot;: {
+      &quot;database&quot;: 100,
+      &quot;model&quot;: 1300,
+      &quot;other&quot;: 100
+    },
+    &quot;error_log_trace_id&quot;: &quot;r3&quot;,
+    &quot;production_measurement&quot;: false
+  },
+  &quot;188&quot;: {
+    &quot;T1_probabilities&quot;: [
+      0.6,
+      0.3,
+      0.1
+    ],
+    &quot;T2_probabilities&quot;: [
+      0.472734,
+      0.334273,
+      0.192993
+    ],
+    &quot;greedy_first&quot;: &quot;A&quot;,
+    &quot;sampled_steps&quot;: [
+      &quot;B&quot;,
+      &quot;EOS&quot;
+    ],
+    &quot;visible_output&quot;: &quot;B&quot;,
+    &quot;real_model&quot;: false
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;SQLite migration plus fixed interface, telemetry and next-token models.&quot;&quot;&quot;
+import json,math,sqlite3
+
+def payment_adapter(payload,version=1):
+    field=&#x27;status&#x27; if version==1 else &#x27;state&#x27;
+    if field not in payload or payload[field]!=&#x27;paid&#x27; or type(payload.get(&#x27;amount_cents&#x27;)) is not int:raise ValueError(&#x27;provider contract mismatch&#x27;)
+    return {&#x27;status&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:payload[&#x27;amount_cents&#x27;]}
+
+def contracts():
+    v1={&#x27;status&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:5000};v2={&#x27;state&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:5000}
+    try:payment_adapter(v2)
+    except ValueError:failure=&#x27;rejected missing status&#x27;
+    return {&#x27;stale_stub_unit_result&#x27;:payment_adapter(v1),&#x27;provider_v2_with_v1_adapter&#x27;:failure,&#x27;translated_v2_result&#x27;:payment_adapter(v2,2)}
+
+def migration():
+    db=sqlite3.connect(&#x27;:memory:&#x27;);db.execute(&#x27;CREATE TABLE users(id INTEGER PRIMARY KEY,name TEXT NOT NULL)&#x27;);db.executemany(&#x27;INSERT INTO users VALUES (?,?)&#x27;,[(1,&#x27;Ana&#x27;),(2,&#x27;Bo&#x27;)])
+    db.execute(&#x27;ALTER TABLE users ADD COLUMN display_name TEXT&#x27;)
+    fallback_before=[r[0] for r in db.execute(&#x27;SELECT COALESCE(display_name,name) FROM users ORDER BY id&#x27;)]
+    db.execute(&#x27;UPDATE users SET display_name=name&#x27;);db.execute(&#x27;INSERT INTO users VALUES (?,?,?)&#x27;,(3,&#x27;Cy&#x27;,&#x27;Cy&#x27;))
+    old=[r[0] for r in db.execute(&#x27;SELECT name FROM users ORDER BY id&#x27;)];transitional=[r[0] for r in db.execute(&#x27;SELECT COALESCE(display_name,name) FROM users ORDER BY id&#x27;)]
+    assert db.execute(&#x27;SELECT COUNT(*) FROM users WHERE display_name IS NULL&#x27;).fetchone()[0]==0
+    # Only after old writers/readers and fallback code retire, use display_name alone.
+    db.execute(&#x27;ALTER TABLE users DROP COLUMN name&#x27;)
+    failures=[]
+    for label,query in [(&#x27;old reader&#x27;,&#x27;SELECT name FROM users&#x27;),(&#x27;transitional fallback&#x27;,&#x27;SELECT COALESCE(display_name,name) FROM users&#x27;)]:
+        try:db.execute(query).fetchall()
+        except sqlite3.OperationalError:failures.append(label)
+    final=[r[0] for r in db.execute(&#x27;SELECT display_name FROM users ORDER BY id&#x27;)]
+    db.execute(&#x27;SAVEPOINT final_writer_probe&#x27;)
+    try:db.execute(&#x27;INSERT INTO users(id,name,display_name) VALUES (?,?,?)&#x27;,(4,&#x27;Dee&#x27;,&#x27;Dee&#x27;))
+    except sqlite3.OperationalError:dual_writer=&#x27;rejected retired name column&#x27;
+    db.execute(&#x27;INSERT INTO users(id,display_name) VALUES (?,?)&#x27;,(4,&#x27;Dee&#x27;))
+    new_write=db.execute(&#x27;SELECT display_name FROM users WHERE id=4&#x27;).fetchone()[0]
+    db.execute(&#x27;ROLLBACK TO final_writer_probe&#x27;);db.execute(&#x27;RELEASE final_writer_probe&#x27;)
+    remaining=db.execute(&#x27;SELECT COUNT(*) FROM users&#x27;).fetchone()[0];db.close()
+    return {&#x27;fallback_before_backfill&#x27;:fallback_before,&#x27;old_reader_before_drop&#x27;:old,&#x27;transitional_reader_before_drop&#x27;:transitional,&#x27;retired_code_fails_after_drop&#x27;:failures,&#x27;final_reader_after_drop&#x27;:final,&#x27;dual_writer_after_drop&#x27;:dual_writer,&#x27;final_writer_after_drop&#x27;:new_write,&#x27;main_rows_after_rolled_back_probe&#x27;:remaining}
+
+def summarize(durations,successes):
+    if not durations or len(durations)!=len(successes):raise ValueError(&#x27;paired nonempty observations required&#x27;)
+    ordered=sorted(durations);return {&#x27;error_fraction&#x27;:sum(not x for x in successes)/len(successes),&#x27;nearest_rank_p95_ms&#x27;:ordered[math.ceil(.95*len(ordered))-1]}
+
+def telemetry():
+    result=summarize([100,200,300,900,1500],[True,True,False,True,True]);result.update({&#x27;trace_id&#x27;:&#x27;r5&#x27;,&#x27;root_ms&#x27;:1500,&#x27;sequential_breakdown_ms&#x27;:{&#x27;database&#x27;:100,&#x27;model&#x27;:1300,&#x27;other&#x27;:100},&#x27;error_log_trace_id&#x27;:&#x27;r3&#x27;,&#x27;production_measurement&#x27;:False});return result
+
+def softmax(logits,temperature=1):
+    if temperature&lt;=0:raise ValueError(&#x27;positive temperature required&#x27;)
+    z=[x/temperature for x in logits];peak=max(z);w=[math.exp(x-peak) for x in z];return [x/sum(w) for x in w]
+
+def sample(probabilities,u):
+    if not 0&lt;=u&lt;1 or not math.isclose(sum(probabilities),1):raise ValueError(&#x27;normalized distribution and u in [0,1) required&#x27;)
+    total=0
+    for token,p in zip([&#x27;A&#x27;,&#x27;B&#x27;,&#x27;EOS&#x27;],probabilities):
+        total+=p
+        if u&lt;total:return token
+    raise ValueError(&#x27;invalid probabilities&#x27;)
+
+def generation():
+    logits=[math.log(6),math.log(3),0];p=softmax(logits);q=softmax(logits,2)
+    return {&#x27;T1_probabilities&#x27;:[round(x,6) for x in p],&#x27;T2_probabilities&#x27;:[round(x,6) for x in q],&#x27;greedy_first&#x27;:&#x27;A&#x27;,&#x27;sampled_steps&#x27;:[sample(p,.65),sample([.1,.2,.7],.50)],&#x27;visible_output&#x27;:&#x27;B&#x27;,&#x27;real_model&#x27;:False}
+
+def run():return {&#x27;185&#x27;:contracts(),&#x27;186&#x27;:migration(),&#x27;187&#x27;:telemetry(),&#x27;188&#x27;:generation()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/software-contracts-and-telemetry">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-12 · 共享接口预期</p><h3>共享接口预期</h3><p>观察到的项目文档描述应用之间共享消息的契约检查。</p><p><b>课程解读：</b>旧替身不能证明服务端行为，应同步契约版本与服务端样本。</p><p class="metadata">项目技术文档；未执行Pact，也未测量支付可靠性。</p><a href="https://docs.pact.io/">Pact · Introduction</a><p class="metadata"><a href="../../../zh/lessons/185-test-doubles-integration-contracts/index.html">185</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/184-git-revert-bisect-history/index.html"><span>上一课</span><strong>Git撤销提交、二分定位与版本历史</strong></a><a href="../../../zh/lessons/186-database-schema-safe-deployment/index.html"><span>下一课</span><strong>数据库结构变更与安全发布</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/185.png?v=0.16.0" alt="旧桩返回status而通过，服务端样本返回state使旧适配器失败，明确校验与翻译后恢复标准化paid结果。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

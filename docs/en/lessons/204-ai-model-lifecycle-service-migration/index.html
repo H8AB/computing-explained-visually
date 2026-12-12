@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Plan endpoint migration with frozen evidence, independent gates and a route that survives shutdown."><meta name="color-scheme" content="light"><title>AI model lifecycles, service retirement and migration · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/204-ai-model-lifecycle-service-migration/index.html"><meta property="og:title" content="AI model lifecycles, service retirement and migration"><meta property="og:description" content="Plan endpoint migration with frozen evidence, independent gates and a route that survives shutdown."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/204.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="en" data-lesson="204"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/204-ai-model-lifecycle-service-migration/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/204-ai-model-lifecycle-service-migration/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 17 / 204 · Deep dive · T12-L5 · <a href="../../../posters/en/204.png?v=0.17.0" data-open-poster>Enlarge</a></p><h1>AI model lifecycles, service retirement and migration</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/51-responsibility-after-ai-writes-code/index.html">51 · Reviewing and checking AI-generated code</a> · <a href="../../../en/lessons/72-computing-industry-trends/index.html">72 · Analyzing computing and AI industry trends</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/204.png?v=0.17.0" data-open-poster><img src="../../../posters/en/204.png?v=0.17.0" alt="1 · Inventory the remote contract: Model IDs/endpoints and policy scope; local build is a different concern.; 2 · Compare frozen cases: Old T/T/T; candidate T/F/T blocks; fixed T/T/T only opens next gates.; 3 · Require policy gates: Schema, authorisation, retention all true → canary; successful canary → promote.; 4 · Respect availability: Retired old service cannot be revived by rollback; approved available replacement or refuse." width="1024" height="1536" fetchpriority="high"></a><figcaption>Synthetic teaching model; see assumptions.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/204.png?v=0.17.0" download="204-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-12 · Next review 2027-06-12</p><p>A knowledge assistant depends on a model service with a retirement notice.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/72-computing-industry-trends/index.html">Analyzing computing and AI industry trends</a> · <a href="../../../en/lessons/51-responsibility-after-ai-writes-code/index.html">Reviewing and checking AI-generated code</a></p><section class="reading-section" id="section-0"><h2>A remote service can end while local code still builds</h2><p>A knowledge assistant successfully builds from its source and locked dependencies, yet its configured model endpoint no longer accepts requests. Local reproducibility and remote service availability are separate properties. A model ID, API endpoint, hosted feature or product surface can have its own lifecycle. This article focuses on service retirement and migration, extending industry judgment rather than repeating dependency resolution or a package-build lesson.</p><p>The currently observed OpenAI API documentation distinguishes active, deprecated and shutdown states. Deprecated means a retirement has been announced while use continues until the stated shutdown; shutdown means standard API requests no longer work. Its API scope is distinct from ChatGPT or Codex notices. Those are one provider’s documented states, not a universal schedule or a guarantee that every service gives the same notice period.</p></section><section class="reading-section" id="section-1"><h2>Inventory the contract before choosing a replacement</h2><p>An operator needs an inventory of the exact model IDs, endpoints, features and accounts used by the application. The effective contract includes request parameters, output structure, tool calls, error behaviour, rate limits, data permissions and retention conditions. Replacing a name in configuration can leave hidden incompatibilities even when a basic request succeeds. Responsibility stays with the team delivering the user’s task, not merely with the party supplying the model.</p><p>Freeze representative inputs, expected properties, prompts and scoring rules before comparing candidates. A knowledge assistant should preserve source permissions and provide checkable evidence rather than only produce fluent prose. Keep a baseline and individual failure cases, not just an aggregate score. Real output variability can require repeated or distributional evaluation; our fixed Boolean snapshots omit that variability deliberately.</p></section><section class="reading-section" id="section-2"><h2>Trace the three supplied cases and separate gates</h2><p>The fictional old snapshot passes three cases: true, true, true. The candidate passes the first and third but fails the middle case, whose task concerns evidence citation for a private source. Its vector is true, false, true, so rollout is blocked. The repaired candidate has true, true, true and becomes eligible for the next checks. No live model produced these results; they are predefined teaching states.</p><p>Passing all three task cases is necessary in this toy policy but is not sufficient. Separate schema, authorisation and retention gates must each pass; a missing or false gate blocks the decision even with three successful cases. Safety, broader quality, capacity and cost also need appropriate evidence before a real rollout. Three cases cannot demonstrate general model quality or reveal every harmful failure.</p></section><section class="reading-section" id="section-3"><h2>Stage the switch and preserve an available route</h2><p>After required gates pass, a bounded canary sends a small, controlled share of appropriate traffic to the approved candidate. Define what counts as success and what triggers a stop. A successful canary permits promotion in the finite model. In reality, monitoring must connect failures to user tasks and privacy boundaries, and parallel comparison must not copy sensitive data to an unapproved destination merely to obtain an evaluation score.</p><p>Rollback to the old service works only while that service remains available and permitted. Once it shuts down, reverting application code cannot revive the remote endpoint. Route to an approved available replacement, or to an explicitly approved limited mode such as retrieval-only excerpts. If there is no approved available route, refuse rather than silently send data elsewhere. A fallback plan must therefore survive the actual retirement date.</p></section><section class="reading-section" id="section-4"><h2>Treat lifecycle evidence as something to revisit</h2><p>Provider documentation and notifications can change, so record observation dates and verify scope before a migration decision. The observed evaluation guide now discusses migrating away from the provider’s retired Evals API and dashboard, illustrating that evaluation infrastructure itself can have a lifecycle. Durable practice is preserving datasets, assertions and results in portable artifacts; it is not assuming any particular evaluation product will remain available indefinitely.</p><p>The companion applies fixed case vectors and policy gates, models a canary decision and selects an approved route after retirement. It calls no API, evaluates no real model and measures no production traffic. Its evidence is the correctness of a finite decision procedure under declared inputs. An actual migration still needs representative evaluation, contractual review, operational ownership and post-switch monitoring matched to the service being delivered.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>1 · Inventory the remote contract</h3><p>Model IDs/endpoints and policy scope; local build is a different concern.</p></div><div class="worked-step"><h3>2 · Compare frozen cases</h3><p>Old T/T/T; candidate T/F/T blocks; fixed T/T/T only opens next gates.</p></div><div class="worked-step"><h3>3 · Require policy gates</h3><p>Schema, authorisation, retention all true → canary; successful canary → promote.</p></div><div class="worked-step"><h3>4 · Respect availability</h3><p>Retired old service cannot be revived by rollback; approved available replacement or refuse.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>A reproducible local build keeps a remote model available.</h3><p>Build dependencies and hosted service lifecycle are separate.</p></div><div class="distinction"><h3>Three passing cases guarantee a safe migration.</h3><p>Independent policy gates and broader evidence are still required.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Industry context</h2><p>Service owners must plan beyond the lifetime of a current vendor endpoint.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI in the mechanism</h2><p>Model changes affect output contracts, source evidence and data-policy assumptions.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Track exact service scope and dates.</li><li>Separate task cases from policy gates.</li><li>Keep fallback routes available and approved.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Deprecation</dt><dd>A provider notice that announces an intended retirement under its policy.</dd></div><div><dt>Canary</dt><dd>A bounded controlled rollout used before wider promotion.</dd></div><div><dt>Service retirement</dt><dd>End of availability of a defined hosted capability.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://developers.openai.com/api/docs/deprecations">OpenAI API: Deprecations</a><p>Active/deprecated/shutdown states; API distinct from ChatGPT/Codex.</p><span>Source checked 2026-12-12</span></li><li><a href="https://developers.openai.com/api/docs/guides/evals">OpenAI: Migrate from OpenAI Evals</a><p>Observed guide records Evals API/dashboard shutdown 2026-11-30 and migration practices.</p><span>Source checked 2026-12-12</span></li><li><a href="https://developers.openai.com/api/docs/guides/model-optimization">OpenAI: Model optimization</a><p>Representative examples, baseline and comparison when changing prompts or snapshots.</p><span>Source checked 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Fictional unit costs, accessible service paths, causal comparisons and API lifecycle decisions.</p><pre><code>{
+  &quot;201&quot;: {
+    &quot;10000_requests&quot;: {
+      &quot;requests&quot;: 10000,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;1800&quot;,
+      &quot;surplus_cny&quot;: &quot;200&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.18&quot;
+    },
+    &quot;20000_requests&quot;: {
+      &quot;requests&quot;: 20000,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;2100&quot;,
+      &quot;surplus_cny&quot;: &quot;-100&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.105&quot;
+    },
+    &quot;max_whole_requests_without_loss&quot;: 16666,
+    &quot;16666_requests&quot;: {
+      &quot;requests&quot;: 16666,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;1999.98&quot;,
+      &quot;surplus_cny&quot;: &quot;0.02&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.1200036001440057602304092164&quot;
+    },
+    &quot;16667_requests&quot;: {
+      &quot;requests&quot;: 16667,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;2000.01&quot;,
+      &quot;surplus_cny&quot;: &quot;-0.01&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.119998200035999280014399712&quot;
+    },
+    &quot;real_provider_prices&quot;: false
+  },
+  &quot;202&quot;: {
+    &quot;fictional_purchase_paths&quot;: [
+      {
+        &quot;path&quot;: &quot;keyboard&quot;,
+        &quot;baseline_pass&quot;: true,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;screen reader&quot;,
+        &quot;baseline_pass&quot;: false,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;zoom 200%&quot;,
+        &quot;baseline_pass&quot;: false,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;low bandwidth&quot;,
+        &quot;baseline_pass&quot;: true,
+        &quot;revised_pass&quot;: true
+      }
+    ],
+    &quot;before_passed&quot;: 2,
+    &quot;after_passed&quot;: 4,
+    &quot;actual_accessibility_audit&quot;: false,
+    &quot;energy_or_carbon_measurements&quot;: null
+  },
+  &quot;203&quot;: {
+    &quot;fictional_self_selected&quot;: {
+      &quot;adopters&quot;: [
+        8,
+        10
+      ],
+      &quot;nonadopters&quot;: [
+        6,
+        10
+      ],
+      &quot;difference_percentage_points&quot;: 20.0,
+      &quot;interpretation&quot;: &quot;association, possible selection/confounding&quot;
+    },
+    &quot;separate_fictional_random_assignment&quot;: {
+      &quot;assigned_AI&quot;: [
+        16,
+        20
+      ],
+      &quot;assigned_control&quot;: [
+        12,
+        20
+      ],
+      &quot;difference_percentage_points&quot;: 20.0,
+      &quot;interpretation&quot;: &quot;assignment contrast under randomization and outcome assumptions; small sample, not a general productivity claim&quot;
+    },
+    &quot;actual_experiment&quot;: false
+  },
+  &quot;204&quot;: {
+    &quot;frozen_old_cases&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;candidate_cases&quot;: [
+      true,
+      false,
+      true
+    ],
+    &quot;candidate_decision&quot;: &quot;blocked&quot;,
+    &quot;fixed_cases&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;fixed_decision&quot;: &quot;canary&quot;,
+    &quot;after_successful_canary&quot;: &quot;promote&quot;,
+    &quot;retired_old_with_approved_replacement&quot;: &quot;approved replacement&quot;,
+    &quot;retired_old_without_approved_replacement&quot;: &quot;refuse: no approved available route&quot;,
+    &quot;live_API_called&quot;: false
+  }
+}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Fictional CNY economics, access checks, causal contrasts and migration gates.&quot;&quot;&quot;
+from decimal import Decimal,ROUND_FLOOR
+import json
+
+def number(value):return format(value.normalize(),&#x27;f&#x27;)
+
+def costs(requests,subscribers=100):
+    if type(requests) is not int or requests&lt;0 or type(subscribers) is not int or subscribers&lt;0:raise ValueError(&#x27;nonnegative integer counts required&#x27;)
+    revenue=Decimal(subscribers)*20;cost=Decimal(1500)+Decimal(&#x27;.03&#x27;)*requests
+    return {&#x27;requests&#x27;:requests,&#x27;revenue_cny&#x27;:number(revenue),&#x27;cost_cny&#x27;:number(cost),&#x27;surplus_cny&#x27;:number(revenue-cost),&#x27;average_cost_cny_per_request&#x27;:number(cost/requests) if requests else None}
+
+def pricing():
+    return {&#x27;10000_requests&#x27;:costs(10000),&#x27;20000_requests&#x27;:costs(20000),&#x27;max_whole_requests_without_loss&#x27;:int(((Decimal(2000)-1500)/Decimal(&#x27;.03&#x27;)).to_integral_value(rounding=ROUND_FLOOR)),&#x27;16666_requests&#x27;:costs(16666),&#x27;16667_requests&#x27;:costs(16667),&#x27;real_provider_prices&#x27;:False}
+
+def accessibility():
+    names=[&#x27;keyboard&#x27;,&#x27;screen reader&#x27;,&#x27;zoom 200%&#x27;,&#x27;low bandwidth&#x27;];before=[True,False,False,True];after=[True]*4
+    return {&#x27;fictional_purchase_paths&#x27;:[{&#x27;path&#x27;:n,&#x27;baseline_pass&#x27;:b,&#x27;revised_pass&#x27;:a} for n,b,a in zip(names,before,after)],&#x27;before_passed&#x27;:sum(before),&#x27;after_passed&#x27;:sum(after),&#x27;actual_accessibility_audit&#x27;:False,&#x27;energy_or_carbon_measurements&#x27;:None}
+
+def difference(success_a,total_a,success_b,total_b):
+    if not 0&lt;=success_a&lt;=total_a or not 0&lt;=success_b&lt;=total_b or total_a&lt;=0 or total_b&lt;=0:raise ValueError(&#x27;valid counts required&#x27;)
+    return round(100*(success_a/total_a-success_b/total_b),6)
+
+def causal():
+    return {&#x27;fictional_self_selected&#x27;:{&#x27;adopters&#x27;:[8,10],&#x27;nonadopters&#x27;:[6,10],&#x27;difference_percentage_points&#x27;:difference(8,10,6,10),&#x27;interpretation&#x27;:&#x27;association, possible selection/confounding&#x27;},&#x27;separate_fictional_random_assignment&#x27;:{&#x27;assigned_AI&#x27;:[16,20],&#x27;assigned_control&#x27;:[12,20],&#x27;difference_percentage_points&#x27;:difference(16,20,12,20),&#x27;interpretation&#x27;:&#x27;assignment contrast under randomization and outcome assumptions; small sample, not a general productivity claim&#x27;},&#x27;actual_experiment&#x27;:False}
+
+def migration_gate(cases,gates,canary_passed=False):
+    required={&#x27;retention&#x27;,&#x27;schema&#x27;,&#x27;auth&#x27;}
+    if not cases or not all(cases) or set(gates)!=required or not all(gates.values()):return &#x27;blocked&#x27;
+    return &#x27;promote&#x27; if canary_passed else &#x27;canary&#x27;
+
+def route(old_active,replacement_approved):
+    if old_active:return &#x27;old service available; rollback may be considered&#x27;
+    return &#x27;approved replacement&#x27; if replacement_approved else &#x27;refuse: no approved available route&#x27;
+
+def lifecycle():
+    gates={&#x27;retention&#x27;:True,&#x27;schema&#x27;:True,&#x27;auth&#x27;:True}
+    return {&#x27;frozen_old_cases&#x27;:[True,True,True],&#x27;candidate_cases&#x27;:[True,False,True],&#x27;candidate_decision&#x27;:migration_gate([True,False,True],gates),&#x27;fixed_cases&#x27;:[True]*3,&#x27;fixed_decision&#x27;:migration_gate([True]*3,gates),&#x27;after_successful_canary&#x27;:migration_gate([True]*3,gates,True),&#x27;retired_old_with_approved_replacement&#x27;:route(False,True),&#x27;retired_old_without_approved_replacement&#x27;:route(False,False),&#x27;live_API_called&#x27;:False}
+
+def run():return {&#x27;201&#x27;:pricing(),&#x27;202&#x27;:accessibility(),&#x27;203&#x27;:causal(),&#x27;204&#x27;:lifecycle()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/pricing-access-evidence-lifecycle">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-12 · Remote model and evaluation services have lifecycles</p><h3>Remote model and evaluation services have lifecycles</h3><p>Observed docs distinguish APIactive/deprecated/shutdown andscopefromChatGPT/Codex; Evals migrationguide statesAPI/dashboardshutdown2026-11-30.</p><p><b>Course interpretation：</b>Inventoryexactendpoints, preserveportableevaluationartifacts, checkindependentgatesandavailableapprovedfallbacks.</p><p class="metadata">Oneproviderdocumentationobservation, notuniversalnoticepolicy; noAPI/modelbenchmark. Frozenvectorsonly.</p><a href="https://developers.openai.com/api/docs/deprecations">OpenAI API: Deprecations; Migrate from OpenAI Evals</a><p class="metadata"><a href="../../../en/lessons/204-ai-model-lifecycle-service-migration/index.html">204</a> · Source checked 2026-12-12 · Next review 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/203-technology-adoption-causal-evidence/index.html"><span>Previous lesson</span><strong>Technology adoption data, causality and experimental evidence</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/204.png?v=0.17.0" alt="1 · Inventory the remote contract: Model IDs/endpoints and policy scope; local build is a different concern.; 2 · Compare frozen cases: Old T/T/T; candidate T/F/T blocks; fixed T/T/T only opens next gates.; 3 · Require policy gates: Schema, authorisation, retention all true → canary; successful canary → promote.; 4 · Respect availability: Retired old service cannot be revived by rollback; approved available replacement or refuse."></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

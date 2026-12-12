@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-12",
+  "python": "3.9.6",
+  "sqlite": "3.51.0",
+  "git": "git version 2.49.0",
+  "command": [
+    "python3",
+    "demo.py"
+  ],
+  "output": "expected-output.txt",
+  "test_output": "test_dual_writer_must_retire_before_column_drop (test_models.ContractsTelemetryChecks) ... ok\ntest_error_rate_and_quantile_definition (test_models.ContractsTelemetryChecks) ... ok\ntest_fallback_must_also_retire_before_column_drop (test_models.ContractsTelemetryChecks) ... ok\ntest_invalid_payment_payloads_are_rejected (test_models.ContractsTelemetryChecks) ... ok\ntest_invalid_temperature_and_draw (test_models.ContractsTelemetryChecks) ... ok\ntest_old_and_new_readers_work_before_contract (test_models.ContractsTelemetryChecks) ... ok\ntest_percentile_changes_with_inputs (test_models.ContractsTelemetryChecks) ... ok\ntest_stale_stub_does_not_cover_provider_shape (test_models.ContractsTelemetryChecks) ... ok\ntest_temperature_and_sample_boundaries (test_models.ContractsTelemetryChecks) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.003s\n\nOK\n"
+}

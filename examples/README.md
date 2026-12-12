@@ -97,3 +97,16 @@ Six standard-library teaching examples with fixed inputs and complete output. Th
 - Season 15: [hardware-resources-and-yield](hardware-resources-and-yield/README.md) — Ideal request queues, digital logic and equal-capacity cache traces with fictional yield/cost ratios. / 理想请求队列、数字逻辑与同容量缓存轨迹，良率和成本全部虚构。
 - Season 15: [processes-and-resource-boundaries](processes-and-resource-boundaries/README.md) — Fixed scheduling/resource models plus actual fixed trusted subprocess I/O and separate environment snapshots. / 固定调度与资源模型，配合真实固定可信子进程输入输出及环境副本。
 - Season 15: [checkpoints-and-network-state](checkpoints-and-network-state/README.md) — Exact momentum state, packet arithmetic, real sequential SQLite dedup transactions and region-policy snapshots. / 精确动量状态、报文字节计算、实际顺序SQLite幂等事务与区域策略快照。
+
+## Seasons 16–17 / 第十六至十七期
+
+Six standard-library teaching examples with fixed inputs and complete output. Each example distinguishes actual SQLite/Git execution from fixed numerical or policy models; no live AI API or production benchmark is run.
+
+六组标准库示例提供固定输入和完整输出。示例分别标明实际SQLite、Git执行与固定数值或策略模型，不运行在线AI接口或生产基准测试。
+
+- Season 16: [data-requirements-version-history](data-requirements-version-history/README.md) — Actual SQLite records, SQL aggregation and temporary Git history, with a fixed acceptance rule. / 实际SQLite记录、SQL汇总与临时Git历史，配合固定需求验收规则。
+- Season 16: [software-contracts-and-telemetry](software-contracts-and-telemetry/README.md) — Actual SQLite schema migration and fixed interface, telemetry and token-distribution models. / 实际SQLite结构迁移，配合固定接口、追踪和词元分布模型。
+- Season 16: [model-decisions-and-web-access](model-decisions-and-web-access/README.md) — Fixed classification, distillation, authorization and web-request protection examples. / 固定分类、蒸馏、授权与网页请求防护示例。
+- Season 17: [privacy-and-interface-state](privacy-and-interface-state/README.md) — Structured log minimization, privacy math, interface states and coordinate transforms. / 结构化日志最小化、隐私计算、界面状态与坐标变换。
+- Season 17: [interaction-provenance-value](interaction-provenance-value/README.md) — Fixed event schedules, usability summaries, provenance evidence and service value flows. / 固定事件时序、可用性统计、来源证据与服务价值流。
+- Season 17: [pricing-access-evidence-lifecycle](pricing-access-evidence-lifecycle/README.md) — Fictional unit costs, accessible service paths, causal comparisons and API lifecycle decisions. / 虚构单位成本、可访问服务路径、因果对照与接口生命周期决策。

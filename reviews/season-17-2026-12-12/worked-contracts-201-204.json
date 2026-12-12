@@ -1,0 +1,187 @@
+{
+  "201": {
+    "inputs": {
+      "currency": "CNY",
+      "period": "month",
+      "subscribers": 100,
+      "subscription_cny": 20,
+      "fixed_cny": 1500,
+      "variable_cny_per_request": "0.03",
+      "Q": [
+        10000,
+        20000,
+        16666,
+        16667
+      ]
+    },
+    "trace": [
+      "revenue2000",
+      "Q10000 variable300/cost1800/surplus200/average.18",
+      "Q20000 variable600/cost2100/surplus-100/average.105",
+      "continuousQ16666⅔",
+      "integer16666cost1999.98/surplus.02;16667cost2000.01/surplus-.01"
+    ],
+    "expected": {
+      "revenue": "2000",
+      "at10000": {
+        "cost": "1800",
+        "surplus": "200",
+        "average": "0.18"
+      },
+      "at20000": {
+        "cost": "2100",
+        "surplus": "-100",
+        "average": "0.105"
+      },
+      "max_whole_without_loss": 16666
+    },
+    "assumptions": [
+      "all prices fictionalteachingCNY/month,norealproviderquote",
+      "fixed100subscribers asQchanges",
+      "linear variablecost,capacityunchanged",
+      "tax/acquisition/financing/capacitystepsexcluded",
+      "alternativepricingpatterns do notaddrevenue tosubscription-onlyledger"
+    ],
+    "counterexample": "Averagecost falls .18→.105 whilemonthlysurplus falls200→-100.",
+    "evidence_scope": "Decimal finite arithmetic;no realbilling/accounts/modelusage/financialforecast."
+  },
+  "202": {
+    "inputs": {
+      "paths": [
+        "keyboard",
+        "screen reader",
+        "200% text zoom",
+        "low bandwidth"
+      ],
+      "before": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "trace": [
+      "before2passes",
+      "after4passes",
+      "inspectlabel/focus/status/text/lightweightpath",
+      "separatelydefineexternalcostboundary"
+    ],
+    "expected": {
+      "before": 2,
+      "after": 4,
+      "actual_accessibility_audit": false,
+      "energy_measurement": null
+    },
+    "assumptions": [
+      "fictional suppliedflags",
+      "fourfinitechecksnotfullWCAGconformance",
+      "200%textresize notfullreflowtest",
+      "no measuredcarbon/water/energy",
+      "externalcostnotjustanyunlistedcost"
+    ],
+    "counterexample": "Fourpasses cannotprove everyuser cancompleteeverytask;billdoesnotmeasurelifecycleeffects.",
+    "evidence_scope": "SuppliedBooleancomparison,noactualUI/assistivetechnology/userstudy/accessibilitycertificationorfootprintmeasurement."
+  },
+  "203": {
+    "inputs": {
+      "fictional": true,
+      "self_selected": {
+        "AI": [
+          8,
+          10
+        ],
+        "nonAI": [
+          6,
+          10
+        ]
+      },
+      "separate_random_assignment": {
+        "AI": [
+          16,
+          20
+        ],
+        "control": [
+          12,
+          20
+        ]
+      }
+    },
+    "trace": [
+      "selfselected80%-60%=20ppassociation",
+      "commonskill/workloadcanconfound",
+      "separateassigned80%-60%=20ppsamplecontrast",
+      "assignmentnotactualuse;uncertaintyremains"
+    ],
+    "expected": {
+      "self_selected_gap_pp": 20,
+      "assigned_gap_pp": 20,
+      "actual_study": false
+    },
+    "assumptions": [
+      "separatedatasets,notrelabelingobservationaldata",
+      "validrandomisation,definedoutcome,followup,nointerference neededforassignmentinterpretation",
+      "smallfinitefictionalcounts",
+      "surveypopulation/question/period/unit/weightsneeded",
+      "nocurrentadoptionstatisticimported"
+    ],
+    "counterexample": "Identical20pp arithmetic supportsdifferentclaimsunderselectionversusrandomassignment.",
+    "evidence_scope": "Twofinitefractiondifferences,noexperiment,confidenceinterval,significanceorrealproductivitygain."
+  },
+  "204": {
+    "inputs": {
+      "old_cases": [
+        true,
+        true,
+        true
+      ],
+      "candidate_cases": [
+        true,
+        false,
+        true
+      ],
+      "fixed_cases": [
+        true,
+        true,
+        true
+      ],
+      "required_gates": [
+        "schema",
+        "authorization",
+        "retention"
+      ],
+      "gate_values": {
+        "schema": true,
+        "authorization": true,
+        "retention": true
+      }
+    },
+    "trace": [
+      "candidateblockedbymiddlecase",
+      "fixedcasepasses+allgates→canary",
+      "successfulcanary→promote",
+      "oldretired+approvedavailable→replacement",
+      "noapprovedavailable→refuse"
+    ],
+    "expected": {
+      "candidate": "blocked",
+      "fixed": "canary",
+      "successful_canary": "promote",
+      "old_retired": "approved available replacement or refuse"
+    },
+    "assumptions": [
+      "frozenfictionalsnapshots,notrealmodelresponses",
+      "missing/falseanygateblocks",
+      "sourcecitationmiddlecasefailure",
+      "oldrollbackonlywhileavailableandpermitted",
+      "approvedretrieval-onlyfallbackonlyifexplicitlyapprovedavailable"
+    ],
+    "counterexample": "Revertinglocalcodeafterremoteendpointshutdowncannotreviveservice;3passingcasescannotoverridefailedretentiongate.",
+    "evidence_scope": "Finitecase/policy/routingmodel,noAPIcalls,livemodelevaluationorproductioncanarymeasurement."
+  }
+}

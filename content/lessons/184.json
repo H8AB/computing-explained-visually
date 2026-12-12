@@ -1,0 +1,303 @@
+{
+  "id": "184",
+  "unit_id": "T08-L1",
+  "slug": "git-revert-bisect-history",
+  "track": "T08",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L1",
+    "T08-L2"
+  ],
+  "prerequisites": [
+    "16",
+    "44"
+  ],
+  "original_title_zh": "协作开发的共同语言",
+  "original_title_en": "The shared language of collaborative development",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-184"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Git revert, bisect and version history",
+    "dek": "Use a reproducible predicate to locate a regression and preserve its repair.",
+    "scenario": "A shared pricing service needs a correction that colleagues can inspect.",
+    "sections": [
+      {
+        "heading": "A commit identifies a recorded project state",
+        "paragraphs": [
+          "Git stores project snapshots and their parent relationships. Our temporary teaching repository uses letter aliases rather than invented hashes: A sets price 100, B adds a label, C changes the price to 120, D changes documentation and E refactors without changing 120. Prices are synthetic CNY cents. A repeatable check expects 100, so B is known good and E known bad.",
+          "The property is deliberately narrow: whether this version returns the expected price. A good result says nothing about every other feature. Keep the test and relevant environment stable while moving between commits; otherwise a dependency change or flaky network could alter the verdict without a source-code regression. The accompanying example executes actual Git commands in a temporary repository rather than simulating a history table."
+        ]
+      },
+      {
+        "heading": "Bisect asks the test a sequence of smaller questions",
+        "paragraphs": [
+          "Between B and E, git bisect chooses candidate revisions and uses good or bad answers to reduce the search. For this linear history there is one transition from passing to failing, at C. The example does not promise a particular midpoint visitation order, which is an implementation detail. It checks that the reported first failing commit is the commit aliased C.",
+          "With git bisect run, exit code 0 means good; codes 1–127 mean bad except 125, which marks an untestable revision to skip. Codes 128 and above abort the search. An unrelated build failure should not casually be labeled bad. Skips can leave several possible culprits, and histories that become good again violate our simple one-boundary teaching assumption. The result concerns a predicate, not a judgment about a person."
+        ]
+      },
+      {
+        "heading": "Revert adds an inverse patch to the current line",
+        "paragraphs": [
+          "After leaving the temporary bisect search, return to E. Reverting C applies the inverse of C’s change as a new commit F. The resulting history is A→B→C→D→E→F and the current price is 100. C remains available for inspection, while the documentation and refactoring commits remain in the ancestry. The example verifies six commits and a newly created F.",
+          "Ending a bisect session restores the ordinary working context; it is different from moving a branch backward and rewriting shared history. An inverse patch may conflict with later edits or fail to restore intended behavior when later changes rely on it. Read the resulting diff and rerun the original check rather than assuming that the word revert guarantees a safe repair."
+        ]
+      },
+      {
+        "heading": "Source history is not the whole running system",
+        "paragraphs": [
+          "A corrected repository does not automatically refund an external payment, reverse a database migration or remove a previously sent message. Those are external effects with their own state and recovery procedures. Even a successful code rollback can be incompatible with a schema that has already changed. Incident repair therefore needs an explicit account of which artifacts and effects are being restored.",
+          "The small price example has no external effects, so reverting C is sufficient for the chosen check. That assumption explains why the demonstration is clean; it should not become a general promise about production incidents. Trace the failing behavior, preserve the corrective commit and record any additional operational work. A readable history helps collaborators understand what evidence led to a change."
+        ]
+      },
+      {
+        "heading": "AI review is another input, not a verdict",
+        "paragraphs": [
+          "GitHub’s Copilot code-review documentation, observed on December 12, 2026, says generated feedback can miss issues or be mistaken and needs validation. This is a current industry use of the same evidence discipline: an AI assistant can suggest a repair or help read a diff, while reproducible tests and review connect that suggestion to an observed failure. No Copilot or other coding model is evaluated here.",
+          "The poster connects failure evidence to C and correction evidence to F. This makes the decision inspectable without blaming the author or pretending the test proves the entire system correct. The official Git manuals define bisect and revert behavior; the price history is an original finite fixture, with actual temporary Git execution and no modification of a user’s working repository."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Git revert, bisect and version history",
+      "nodes": [
+        {
+          "label": "Known boundary",
+          "detail": "B good; E bad"
+        },
+        {
+          "label": "First failure",
+          "detail": "C changes 100 to 120"
+        },
+        {
+          "label": "Correction",
+          "detail": "F reverts C; price 100"
+        },
+        {
+          "label": "History",
+          "detail": "A–F all retained"
+        }
+      ],
+      "caption": "Use a reproducible predicate to locate a regression and preserve its repair.",
+      "alt": "A–E history first fails at C. A bisect search finds C; after returning to E a revert adds F with price 100 while preserving all earlier commits."
+    },
+    "walkthrough": [
+      {
+        "title": "Define test",
+        "text": "Expect price 100 CNY cents; B passes, E fails."
+      },
+      {
+        "title": "Bisect",
+        "text": "Find first failing C under stable one-boundary assumptions."
+      },
+      {
+        "title": "Leave search",
+        "text": "Return to E before applying repair."
+      },
+      {
+        "title": "Revert and verify",
+        "text": "Append F; price 100; C retained; history length 6."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Bisect finds who is responsible.",
+        "correction": "It finds a boundary for the selected test in the selected history."
+      },
+      {
+        "claim": "Revert erases the bad commit.",
+        "correction": "It adds a new inverse patch and preserves prior commits."
+      }
+    ],
+    "industry": {
+      "title": "Collaborative incident repair",
+      "body": "Reviewable history preserves the failure and correction evidence."
+    },
+    "ai": {
+      "title": "AI patch suggestions",
+      "body": "Validate proposed changes with the same test and a diff review."
+    },
+    "takeaways": [
+      "Freeze the failure predicate.",
+      "Separate search state from shared history.",
+      "Check external effects separately."
+    ],
+    "glossary": [
+      {
+        "term": "Regression",
+        "definition": "A behavior that was acceptable in an earlier version and fails later."
+      },
+      {
+        "term": "Bisect",
+        "definition": "History search guided by good/bad classifications."
+      },
+      {
+        "term": "Revert",
+        "definition": "A new commit applying an inverse change."
+      }
+    ]
+  },
+  "zh": {
+    "title": "Git撤销提交、二分定位与版本历史",
+    "dek": "用可重复判据定位回归，并保留可检查的修复过程。",
+    "scenario": "共享定价服务需要一项协作者能够追查的纠正。",
+    "sections": [
+      {
+        "heading": "提交记录项目状态与父子关系",
+        "paragraphs": [
+          "Git保存项目快照及其父提交关系。临时教学仓库用字母别名标识提交，不虚构真实哈希：A设价格100，B加标签，C改价格120，D改文档，E重构但仍返回120。价格为人民币分，属于教学假设。固定检查要求100，因此B已知正确，E已知错误；“正确”只针对选定判据。",
+          "这一检查只判断该版本是否返回预期价格，不证明所有功能都正确。切换版本时，要保持测试和相关环境稳定，否则依赖变化或网络抖动可能改变结果，却并非代码回归。配套离线示例在临时仓库实际执行Git，而不是只画一个提交数组，也不改动用户正在工作的仓库。"
+        ]
+      },
+      {
+        "heading": "二分定位不断缩小需要解释的区间",
+        "paragraphs": [
+          "在B与E之间，git bisect选择候选提交，根据正确或错误回答缩小范围。本例线性历史只发生一次从通过到失败的变化，位置是C。示例不承诺特定中点访问顺序，因为那属于实现细节；它核对最终报告的首个失败提交确实是别名C对应的提交。",
+          "git bisect run中，退出码0表示正确；1至127表示错误，但125例外，表示无法测试、需要跳过；128及以上会中止搜索。不能把与目标缺陷无关的构建失败随便算成该缺陷出现。跳过可能留下多个候选；若历史后来又恢复正确，也不符合本课单一边界前提。定位结果描述判据，不是对人的责任裁定。"
+        ]
+      },
+      {
+        "heading": "revert在当前历史后追加反向补丁",
+        "paragraphs": [
+          "结束临时二分状态后回到E，撤销C的改动会生成新的提交F。完整历史变为A→B→C→D→E→F，当前价格恢复100。C仍能检查，D的文档与E的重构仍保留在祖先历史中。离线程序核对提交数为六，并确认F是新提交，而不是把旧提交改名。",
+          "结束二分会话是恢复正常工作上下文，不等于让分支指针后退并重写共享历史。反向补丁可能与后续编辑冲突；若后续修改依赖原改动，撤销也可能无法恢复预期行为。因此要阅读最终差异，并重跑原检查，不能只看到revert这个名字就断言修复安全。"
+        ]
+      },
+      {
+        "heading": "代码历史并不包含运行系统全部状态",
+        "paragraphs": [
+          "仓库恢复正确，不会自动退回外部付款、逆转数据库迁移或收回已发送消息。这些副作用存在于其他系统，需要各自的恢复步骤。即使代码回滚成功，也可能与已经变更的数据库结构不兼容。处理故障时，需要逐项说明准备恢复哪些构件和外部效果。",
+          "本例价格示例没有外部副作用，所以撤销C足以让指定检查通过。这个前提解释了演示为何干净，不能推广为生产故障的通用承诺。应跟踪失败行为、保存纠正提交，并记录额外的运营处理。清楚的历史让协作者理解修改依据，而不是把“历史还在”误当成“系统全部恢复”。"
+        ]
+      },
+      {
+        "heading": "AI审查意见也是需要验证的输入",
+        "paragraphs": [
+          "2026年12月12日观察的GitHub Copilot代码审查文档说明，反馈可能遗漏问题或出现错误，需要核实。这是当前产业中同样的证据要求：AI可以建议修复或辅助阅读差异，可重复测试与审查仍要把建议连接到实际失败。本课没有评测Copilot或其他编程模型。",
+          "图中把失败证据连接C，把纠正证据连接F，使修复决定可检查，不借此指责作者，也不夸大一个测试的证明范围。Git官方手册提供二分与撤销的命令语义；价格提交链是原创有限实例。实际Git运行在临时仓库里，演示边界与生产恢复问题分别说明。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Git撤销提交、二分定位与版本历史",
+      "nodes": [
+        {
+          "label": "已知边界",
+          "detail": "B正确；E错误"
+        },
+        {
+          "label": "首个失败",
+          "detail": "C把100改120"
+        },
+        {
+          "label": "修复",
+          "detail": "F撤销C；价格100"
+        },
+        {
+          "label": "历史",
+          "detail": "A至F全部保留"
+        }
+      ],
+      "caption": "用可重复判据定位回归，并保留可检查的修复过程。",
+      "alt": "A至E首个错误是C；二分找到C，回到E后撤销C并追加F，价格100且保留所有历史。"
+    },
+    "walkthrough": [
+      {
+        "title": "定义判据",
+        "text": "预期价格100分；B通过，E失败。"
+      },
+      {
+        "title": "二分定位",
+        "text": "稳定单一边界前提下找到首个失败C。"
+      },
+      {
+        "title": "结束搜索",
+        "text": "回到E，再施加纠正。"
+      },
+      {
+        "title": "撤销并核对",
+        "text": "追加F；价格100；保留C；共6次提交。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "bisect能找出责任人。",
+        "correction": "它定位指定历史与判据下的失败边界。"
+      },
+      {
+        "claim": "revert会删除错误提交。",
+        "correction": "它追加反向补丁，保留已有提交。"
+      }
+    ],
+    "industry": {
+      "title": "协作修复",
+      "body": "版本历史连接失败证据与纠正证据。"
+    },
+    "ai": {
+      "title": "AI修复草稿",
+      "body": "用同一测试及差异审查验证建议。"
+    },
+    "takeaways": [
+      "固定失败判据。",
+      "区分搜索状态与共享历史。",
+      "另行处理外部副作用。"
+    ],
+    "glossary": [
+      {
+        "term": "回归",
+        "definition": "较早版本正常、较晚版本失败的行为。"
+      },
+      {
+        "term": "二分定位",
+        "definition": "由正确与错误判定引导的历史搜索。"
+      },
+      {
+        "term": "撤销提交",
+        "definition": "施加反向改动的新提交。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "bisect",
+      "title": "Git bisect manual",
+      "url": "https://git-scm.com/docs/git-bisect",
+      "supports": "Search predicates and run exit codes; actual finite fixture uses temporary Git.",
+      "supports_zh": "搜索判据与退出码；有限实例实际运行临时Git。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "revert",
+      "title": "Git revert manual",
+      "url": "https://git-scm.com/docs/git-revert",
+      "supports": "Inverse changes recorded as new commits and conflict boundaries.",
+      "supports_zh": "反向改动形成新提交及冲突边界。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "copilot",
+      "title": "GitHub Copilot code review",
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+      "supports": "Observed need to validate AI feedback; no model evaluation.",
+      "supports_zh": "观察到需核实AI反馈；没有模型评测。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

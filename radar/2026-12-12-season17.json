@@ -1,0 +1,385 @@
+{
+  "season": 17,
+  "verified_at": "2026-12-12",
+  "review_due_at": "2027-01-12",
+  "notes": [
+    {
+      "id": "s17-topic-193",
+      "lesson_ids": [
+        "193"
+      ],
+      "source": "OWASP — Logging Cheat Sheet",
+      "source_zh": "OWASP — Logging Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_technical_guidance",
+      "en": {
+        "category": "AI operational evidence",
+        "title": "Logs should preserve decisions without becoming a secret archive",
+        "body": "Current OWASP logging guidance addresses sensitive-field exclusion, structured encoding and protection of recorded evidence.",
+        "implication": "Use approved minimal fields for tool decisions and protect linkage, access and retention separately.",
+        "limit": "Observed 2026-12-12; publication unknown. Fake events and a trusted-reference hash illustration do not provide confidentiality, event truth or production audit certification."
+      },
+      "zh": {
+        "category": "AI运营证据",
+        "title": "日志应保留决策，避免变成秘密档案",
+        "body": "当前OWASP日志资料讨论敏感字段排除、结构化编码与证据保护。",
+        "implication": "工具决策采用最小允许字段，分别保护关联、访问与保留。",
+        "limit": "观察于2026-12-12，发布日期未知。虚构事件与可信参照哈希演示不提供保密性、事件真实性或生产审计认证。"
+      }
+    },
+    {
+      "id": "s17-topic-194",
+      "lesson_ids": [
+        "194"
+      ],
+      "source": "NIST SP800-226 — Guidelines for Evaluating Differential Privacy Guarantees",
+      "source_zh": "NIST SP800-226 — Guidelines for Evaluating Differential Privacy Guarantees",
+      "url": "https://www.nist.gov/publications/guidelines-evaluating-differential-privacy-guarantees",
+      "published": "2025-03-06",
+      "publication_date_status": "known",
+      "date_kind": "publication",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_technical_guidance",
+      "en": {
+        "category": "AI data privacy claims",
+        "title": "Evaluate the complete privacy mechanism, not just a noise label",
+        "body": "NIST SP800-226 gives a framework for evaluating differential-privacy claims and implementation hazards.",
+        "implication": "Specify adjacency, person contribution and composition before interpreting AI data-release budgets.",
+        "limit": "Published 2025-03-06, verified 2026-12-12. This lesson uses fictional rows and fixed illustrative draws, not a private randomized implementation or any privacy guarantee."
+      },
+      "zh": {
+        "category": "AI数据隐私主张",
+        "title": "检查完整隐私机制，不能只看加噪声标签",
+        "body": "NISTSP800-226提供评价差分隐私主张与实现隐患的框架。",
+        "implication": "解释AI数据发布预算前，先明确邻接、个人贡献与组合核算。",
+        "limit": "发布2025-03-06，核验2026-12-12。本课使用虚构行与固定说明噪声，不是随机隐私实现，也不提供隐私保证。"
+      },
+      "page_updated_at": "2025-08-29",
+      "page_update_scope": "NIST publication webpage metadata, not a report revision date"
+    },
+    {
+      "id": "s17-topic-195",
+      "lesson_ids": [
+        "195"
+      ],
+      "source": "W3C WAI — Understanding Status Messages",
+      "source_zh": "W3C WAI — Understanding Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "date_kind": "observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_technical_guidance",
+      "en": {
+        "category": "AI-assisted interface recovery",
+        "title": "Status feedback must reflect what the system actually knows",
+        "body": "W3C explanatory guidance connects programmatic status messages and useful suggestions for detected input errors.",
+        "implication": "Distinguish an unconfirmed operation from failure, preserve inputs and reconcile the original operation identity.",
+        "limit": "Observed 2026-12-12; first publication unknown for these living explanatory pages. Fictional interface and local SQLite state trace, no real learner study, usability evidence or compliance certification."
+      },
+      "zh": {
+        "category": "AI辅助界面恢复",
+        "title": "状态反馈须符合系统实际已知信息",
+        "body": "W3C说明资料连接可程序识别的状态消息与输入错误的有效建议。",
+        "implication": "区分未确认与失败，保留输入并核对原操作编号。",
+        "limit": "观察于2026-12-12，动态说明页首次发布日期未知。虚构界面与本地SQLite状态轨迹，不是真实学习者研究、可用性证据或合规认证。"
+      }
+    },
+    {
+      "id": "s17-topic-196",
+      "lesson_ids": [
+        "196"
+      ],
+      "source": "W3C — Pointer Events Level 3",
+      "source_zh": "W3C — Pointer Events Level 3",
+      "url": "https://www.w3.org/TR/2026/REC-pointerevents3-20260630/",
+      "published": "2026-06-30",
+      "publication_date_status": "known",
+      "date_kind": "publication",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-01-12",
+      "evidence_type": "primary_standard",
+      "en": {
+        "category": "Interactive AI editors",
+        "title": "AI-generated visuals still need exact input geometry",
+        "body": "W3C Pointer Events Level 3 is a Recommendation dated 2026-06-30; Geometry Interfaces defines matrix operations.",
+        "implication": "Keep transform order, inverse hit testing and coordinate units explicit around AI selection interfaces.",
+        "limit": "Verified 2026-12-12. Algebraic y-up teaching model, not CSS rotation convention, screenshot measurement or browser conformance test."
+      },
+      "zh": {
+        "category": "交互式AI编辑器",
+        "title": "AI生成视觉内容仍需要精确输入几何",
+        "body": "W3C Pointer Events第3级为2026-06-30推荐标准，Geometry Interfaces定义矩阵操作。",
+        "implication": "AI选区界面需明确变换顺序、逆变换点击判断与坐标单位。",
+        "limit": "核验2026-12-12。代数y向上教学模型，不是CSS旋转约定、截图测量或浏览器一致性测试。"
+      }
+    },
+    {
+      "id": "s17-topic-197",
+      "lesson_ids": [
+        "197"
+      ],
+      "linkedlesson": "197",
+      "source": "WHATWG HTML Standard: Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": "2026-12-11",
+      "date_kind": "documentation_observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "Browser scheduling in streaming AI interfaces",
+        "title": "Browser scheduling in streaming AI interfaces",
+        "body": "Observed platform documentation distinguishes tasks, microtasks and rendering opportunities; animation timestamps support progress based on elapsed time.",
+        "implication": "Batch interface updates and bound work; do not treat zero-delay timers or Promise callbacks as automatic responsiveness.",
+        "limit": "Synthetic timestamps of 0, 16 and 48 ms and finite queues; no browser measurement. The living-standard update date is not its first publication date."
+      },
+      "zh": {
+        "category": "AI流式界面的浏览器调度",
+        "title": "AI流式界面的浏览器调度",
+        "body": "观察的平台文档区分任务、微任务与渲染机会，动画时间戳支持按经过时间计算进度。",
+        "implication": "合并界面更新并限制单项工作，不把零延迟定时器或Promise当作自动保持响应。",
+        "limit": "0/16/48毫秒和队列均为教学输入，没有浏览器实测；动态标准更新日不是首次发布日期。"
+      }
+    },
+    {
+      "id": "s17-topic-198",
+      "lesson_ids": [
+        "198"
+      ],
+      "linkedlesson": "198",
+      "source": "NIST AI RMF Playbook: Measure",
+      "url": "https://airc.nist.gov/airmf-resources/playbook/measure/",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "Task-specific human-AI measurement",
+        "title": "Task-specific human-AI measurement",
+        "body": "The observed guidance relates measurement to purpose, audience and use context, and asks teams to document unmeasured risks.",
+        "implication": "Report completion, error detection, recovery and explicitly conditional times together.",
+        "limit": "All ten records are fictional; no user study, randomization, significance or causal result."
+      },
+      "zh": {
+        "category": "按任务测量人机协作",
+        "title": "按任务测量人机协作",
+        "body": "观察的指导将测量与目的、受众、使用情境关联，并要求记录未测风险。",
+        "implication": "联合报告完成、错误识别、恢复和明确条件下的用时。",
+        "limit": "十条记录全部虚构，无用户研究、随机化、显著性或因果结果。"
+      }
+    },
+    {
+      "id": "s17-topic-199",
+      "lesson_ids": [
+        "199"
+      ],
+      "linkedlesson": "199",
+      "source": "C2PA Technical Specification 2.5",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "publication_month",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "Verifiable provenance for AI-edited content",
+        "title": "Verifiable provenance for AI-edited content",
+        "body": "C2PA 2.5 describes cryptographically verifiable provenance and signer trust; earlier official harms guidance explicitly rejects truth inference.",
+        "implication": "Present binding, signature and trust states separately; disclose AI actions while checking facts independently.",
+        "limit": "Toy SHA-256 strings and supplied trust booleans; no C2PA implementation or real photo authentication. Earlier guidance versions 1.4 and 2.0 are explicitly retained. Version 2.5 was released in October 2026; no exact day is asserted."
+      },
+      "zh": {
+        "category": "AI编辑内容的可核验来源",
+        "title": "AI编辑内容的可核验来源",
+        "body": "观察的C2PA2.5说明可用密码学核验的来源和签名者信任，较早官方风险指导明确拒绝从凭证推断场景真实。",
+        "implication": "分别呈现绑定、签名、信任状态，披露AI操作，同时独立核查事实。",
+        "limit": "仅教学字符串SHA-256和给定信任结果，不是C2PA实现或真实照片认证；明确保留1.4/2.0指导版本范围。2.5版发布于2026年10月，不断言具体日期。"
+      },
+      "source_version": "C2PA 2.5, released October 2026 according to Appendix F.1; 1.4 explainer and 2.0 harms guidance explicitly retained",
+      "publication_month": "2026-10",
+      "publication_date_precision": "month"
+    },
+    {
+      "id": "s17-topic-200",
+      "lesson_ids": [
+        "200"
+      ],
+      "linkedlesson": "200",
+      "source": "OECD: Securing AI compute",
+      "url": "https://www.oecd.org/en/publications/securing-ai-compute_7f96dc99-en/full-report.html",
+      "published": "2026-10-13",
+      "publication_date_status": "known",
+      "document_updated_at": null,
+      "date_kind": "publication",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "AI service value chains cross physical and digital layers",
+        "title": "AI service value chains cross physical and digital layers",
+        "body": "The OECD policy brief, published on October 13, 2026, separates physical and material inputs, hardware, data, tooling, models and application software in its AI-stack table.",
+        "implication": "Map runtime data, contracts, payments and supply dependencies as distinct relationships; review shared failure exposure.",
+        "limit": "Fictional routing and roles; no imported market shares, provider uptime, costs or energy measurements."
+      },
+      "zh": {
+        "category": "AI服务价值链跨越实体与数字层",
+        "title": "AI服务价值链跨越实体与数字层",
+        "body": "2026年10月13日发布的OECD政策简报，其AI分层表区分物理材料投入、硬件、数据、工具、模型和应用。",
+        "implication": "分别绘制运行数据、合同、付款与供应依赖，并审查共同故障风险。",
+        "limit": "角色与路由为虚构，不引入份额、供应商可用率、成本或能源实测。"
+      },
+      "publication_date_source_url": "https://www.oecd.org/en/publications/securing-ai-compute_7f96dc99-en.html"
+    },
+    {
+      "id": "s17-topic-201",
+      "lesson_ids": [
+        "201"
+      ],
+      "linkedlesson": "201",
+      "source": "Stripe: Recurring pricing models; OpenAI cost optimization",
+      "url": "https://docs.stripe.com/products-prices/pricing-models",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "publication_and_documentation_observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "Billing promises and AI cost drivers",
+        "title": "Billing promises and AI cost drivers",
+        "body": "Observed Stripe documentation distinguishes recurring pricing patterns; OpenAI guidance links cost to tokens and request volume.",
+        "implication": "Define billable units and separate invoice rules from internal cost assumptions before comparing usage scenarios.",
+        "limit": "AllCNYprices fictional; notrealproviderpricing, financialforecastoradvice. Costconstant.03 is declaredsimplification."
+      },
+      "zh": {
+        "category": "收费承诺与AI成本驱动",
+        "title": "收费承诺与AI成本驱动",
+        "body": "观察的Stripe文档区分订阅收费模式，OpenAI指南将成本与词元及请求数量联系。",
+        "implication": "先定义计费单位，区分账单规则与内部成本假设，再比较使用情景。",
+        "limit": "人民币价格全为虚构，不是供应商报价、预测或财务建议；每次0.03元是声明的简化。"
+      }
+    },
+    {
+      "id": "s17-topic-202",
+      "lesson_ids": [
+        "202"
+      ],
+      "linkedlesson": "202",
+      "source": "W3C WCAG2.2; WAI-ARIA1.2; IEA Energy and AI",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "published": "2024-12-12",
+      "publication_date_status": "known",
+      "document_updated_at": null,
+      "date_kind": "publication_and_documentation_observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "Accessible AI tasks and wider cost boundaries",
+        "title": "Accessible AI tasks and wider cost boundaries",
+        "body": "Observed W3C recommendations specify accessibility criteria and semantics; IEA connectsAIwithenergy-systemeffects.",
+        "implication": "Inspectcompletepurchasepaths and separately stateenvironmental/lifecycleboundaries; do notequatethecustomerbillwithallburdens.",
+        "limit": "Fourfictionalflagsnotconformanceaudit; 200%textcase notfullreflow; no applicationfootprintmeasurement. IEApublication2025-04-10 separatefromW3Cdate."
+      },
+      "zh": {
+        "category": "可访问AI任务与更广成本边界",
+        "title": "可访问AI任务与更广成本边界",
+        "body": "观察的W3C标准规定可访问性准则与语义，IEA把AI与能源系统影响关联。",
+        "implication": "检查完整购买路径，分别说明环境和生命周期边界，不把顾客账单等同全部负担。",
+        "limit": "四项虚构状态不是合规审计，200%文字案例不是完整重排测试，无应用足迹实测；IEA2025-04-10与W3C日期不同。"
+      },
+      "source_version": "WCAG2.2 Recommendation2024-12-12;ARIA1.2 Recommendation2023-06-06;IEAreport2025-04-10"
+    },
+    {
+      "id": "s17-topic-203",
+      "lesson_ids": [
+        "203"
+      ],
+      "linkedlesson": "203",
+      "source": "Federal Reserve: Monitoring AI Adoption in the U.S. Economy",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html",
+      "published": "2026-04-03",
+      "publication_date_status": "known",
+      "document_updated_at": null,
+      "date_kind": "publication_and_documentation_observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "Adoption measures need units and causal boundaries",
+        "title": "Adoption measures need units and causal boundaries",
+        "body": "Observed analysis compares survey respondents, questions, units andweightsusingdata through 2025; CensusJune2026release separatelydocumentsAI supplement2025-11-17to2026-02-08.",
+        "implication": "Keepdescriptiveadoptionseparatefromeffects; usecrediblecomparisonsforclaimsaboutverifiedtaskcompletion.",
+        "limit": "All8/10,6/10,16/20,12/20numbersfictional; no realexperiment, significanceorlatestadoptionstatistic."
+      },
+      "zh": {
+        "category": "采用测量需要单位与因果边界",
+        "title": "采用测量需要单位与因果边界",
+        "body": "观察分析使用截至2025年资料比较调查回答者、问题、单位和权重；2026年6月Census公告另说明AI补充问题2025-11-17至2026-02-08收集期。",
+        "implication": "把描述性采用与效果分开，判断核验任务完成效应时使用可信比较。",
+        "limit": "8/10、6/10、16/20、12/20全部虚构，无真实实验、显著性或最新采用率结论。"
+      },
+      "data_period": "Federal Reserve analysis through2025;Census supplement2025-11-17/2026-02-08,notlatestadoptionrate"
+    },
+    {
+      "id": "s17-topic-204",
+      "lesson_ids": [
+        "204"
+      ],
+      "linkedlesson": "204",
+      "source": "OpenAI API: Deprecations; Migrate from OpenAI Evals",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "published": null,
+      "publication_date_status": "unknown",
+      "document_updated_at": null,
+      "date_kind": "publication_and_documentation_observation",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary technical documentation or institutional analysis",
+      "en": {
+        "category": "Remote model and evaluation services have lifecycles",
+        "title": "Remote model and evaluation services have lifecycles",
+        "body": "Observed docs distinguish APIactive/deprecated/shutdown andscopefromChatGPT/Codex; Evals migrationguide statesAPI/dashboardshutdown2026-11-30.",
+        "implication": "Inventoryexactendpoints, preserveportableevaluationartifacts, checkindependentgatesandavailableapprovedfallbacks.",
+        "limit": "Oneproviderdocumentationobservation, notuniversalnoticepolicy; noAPI/modelbenchmark. Frozenvectorsonly."
+      },
+      "zh": {
+        "category": "远程模型与评价服务也有生命周期",
+        "title": "远程模型与评价服务也有生命周期",
+        "body": "观察文档区分API可用、公告退役、关闭及其与ChatGPT/Codex范围；Evals迁移指南称API与控制台于2026-11-30关闭。",
+        "implication": "清点准确接口，保留可迁移评价文件，检查独立关卡与可用且获准的替代。",
+        "limit": "仅一个服务商文档观察，不代表统一通知政策，无API或模型基准测试，仅使用冻结向量。"
+      },
+      "event_date": "2026-11-30",
+      "event_scope": "EvalsAPI/dashboardshutdown asdescribedbyobservedguide;notmodel/APIshutdownuniversally"
+    }
+  ]
+}

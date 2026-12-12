@@ -1,0 +1,131 @@
+{
+  "season": 16,
+  "verified_at": "2026-12-12",
+  "review_due_at": "2027-03-12",
+  "notes": [
+    {
+      "id": "s16-topic-185",
+      "lesson_ids": [
+        "185"
+      ],
+      "source": "Pact · Introduction",
+      "url": "https://docs.pact.io/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Shared interface expectations",
+        "title": "Shared interface expectations",
+        "body": "The observed project documentation describes contract tests for messages shared between applications.",
+        "implication": "A stale fake is not provider evidence; keep contract versions and provider samples aligned.",
+        "limit": "Project technical documentation; Pact was not executed and no payment reliability was measured."
+      },
+      "zh": {
+        "category": "共享接口预期",
+        "title": "共享接口预期",
+        "body": "观察到的项目文档描述应用之间共享消息的契约检查。",
+        "implication": "旧替身不能证明服务端行为，应同步契约版本与服务端样本。",
+        "limit": "项目技术文档；未执行Pact，也未测量支付可靠性。"
+      }
+    },
+    {
+      "id": "s16-topic-186",
+      "lesson_ids": [
+        "186"
+      ],
+      "source": "GitLab · Avoiding downtime in migrations",
+      "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Mixed-version schema compatibility",
+        "title": "Mixed-version schema compatibility",
+        "body": "The observed guidance discusses staged column changes and compatibility while application versions overlap.",
+        "implication": "Before contraction, move every active reader and writer away from the old column.",
+        "limit": "Primary project experience with framework/database assumptions; not a zero-downtime guarantee for this SQLite example."
+      },
+      "zh": {
+        "category": "新旧版本共存时的结构兼容",
+        "title": "新旧版本共存时的结构兼容",
+        "body": "观察到的指南讨论分阶段列变更与应用版本共存的兼容性。",
+        "implication": "收缩前，让全部活跃读写程序停止引用旧列。",
+        "limit": "带框架与数据库前提的项目一手经验，不保证本SQLite实例零停机。"
+      }
+    },
+    {
+      "id": "s16-topic-187",
+      "lesson_ids": [
+        "187"
+      ],
+      "source": "OpenTelemetry · Signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Telemetry for AI-backed services",
+        "title": "Telemetry for AI-backed services",
+        "body": "The current signals guide distinguishes metrics, logs and traces; moved GenAI guidance points to a separate repository.",
+        "implication": "Preserve request identity, span relationships and the checked source version when investigating AI service behavior.",
+        "limit": "Documentation observation; no instrumentation, production measurement or model run."
+      },
+      "zh": {
+        "category": "AI服务的遥测证据",
+        "title": "AI服务的遥测证据",
+        "body": "当前信号指南区分指标、日志与追踪；迁移后的GenAI指南指向单独仓库。",
+        "implication": "分析AI服务时保留请求身份、跨度关系与核对的资料版本。",
+        "limit": "文档观察；未执行埋点、生产测量或模型调用。"
+      }
+    },
+    {
+      "id": "s16-topic-188",
+      "lesson_ids": [
+        "188"
+      ],
+      "source": "Hugging Face · Transformers Generation",
+      "url": "https://huggingface.co/docs/transformers/main/en/main_classes/text_generation",
+      "published": null,
+      "published_at": null,
+      "document_updated_at": null,
+      "date_kind": "documentation_observation",
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "verified_at": "2026-12-12",
+      "review_due_at": "2027-03-12",
+      "evidence_type": "primary_technical_documentation",
+      "en": {
+        "category": "Operational decoding settings",
+        "title": "Operational decoding settings",
+        "body": "The observed generation guide documents greedy/sampling modes and temperature controls.",
+        "implication": "Record model, context and decoding settings, and keep factual evidence separate from token likelihood.",
+        "limit": "Main documentation can change; toy logits and draws are synthetic, with no model download or execution."
+      },
+      "zh": {
+        "category": "解码设置成为工程条件",
+        "title": "解码设置成为工程条件",
+        "body": "观察到的生成指南说明贪心、采样方式与温度控制。",
+        "implication": "记录模型、上下文和解码设置，把事实证据与词元概率分开。",
+        "limit": "主分支文档会变化；分数与采样为合成数据，没有下载或运行模型。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "193",
+  "unit_id": "T10-L3",
+  "slug": "security-logs-redaction-auditing",
+  "track": "T10",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T10-L3",
+    "T08-L4"
+  ],
+  "prerequisites": [
+    "47",
+    "56"
+  ],
+  "original_title_zh": "在封闭样例中检查安全设计",
+  "original_title_en": "Checking a design in a closed teaching environment",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-193"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Security logs, sensitive-data redaction and auditing",
+    "dek": "Choose minimal structured evidence before events enter a log store.",
+    "scenario": "A shop investigates a denied login and an AI tool action. The investigator needs a reliable event trail, while passwords, access tokens and private prompts must not become a second data leak.",
+    "sections": [
+      {
+        "heading": "Logging creates another data boundary",
+        "paragraphs": [
+          "Security logs record evidence about actions and decisions, not merely whatever text happens to be available. A useful event distinguishes what happened, when it happened, the relevant actor and the result. Copying the full request may make an incident easier to reproduce, but it also duplicates credentials, personal information and confidential business content into systems with different readers and retention periods.",
+          "Our synthetic raw login event has timestamp 2026-12-12T09:00:00Z, actor alice, event login, result denied and request_id req-7. This is a fictional event time, not the time of an actual login. The input also contains password, token, email, prompt and a user_agent value with a newline. No actual secret is used in the runnable example."
+        ]
+      },
+      {
+        "heading": "Select approved fields instead of chasing every secret",
+        "paragraphs": [
+          "An allowlist defines the fields permitted to cross the logging boundary. The exact output is timestamp 2026-12-12T09:00:00Z, event login, actor u17, result denied and request_id req-7. A fixed approved mapping converts alice to u17. Password, token, email, prompt and user_agent are omitted rather than masked with a pattern that might miss a new format.",
+          "The actor identifier u17 is pseudonymous, not anonymous: a mapping or other information may still link it to Alice. Access to that mapping should have its own boundary. Our mapping is a supplied teaching table, not a claim that hashing a name protects it. Low-entropy identifiers can often be guessed, and stable identifiers can reveal relationships across many events."
+        ]
+      },
+      {
+        "heading": "Preserve structure and correlate only what is needed",
+        "paragraphs": [
+          "The discarded user_agent contains a newline followed by misleading text. Because it never enters the approved output, it cannot create another event row in this pipeline. Retained strings still need format-aware serialization, validation and size bounds. JSON encoding escapes special characters; concatenating unchecked strings into a line-oriented format can allow one supplied value to look like several records.",
+          "The request_id connects related events such as a login decision, an AI tool authorization and an investigation view without copying every payload. Event time and collection time answer different questions, especially when delivery is delayed. A recorded denial is evidence that the application emitted that event; it is not proof that every relevant request was observed or that the event’s original claims were true."
+        ]
+      },
+      {
+        "heading": "Hash chaining needs a separately trusted reference",
+        "paragraphs": [
+          "For a local integrity illustration, define h0 as GENESIS and h_i=SHA256(h_(i−1)||canonical_json(record_i)). Canonical serialization fixes key order and formatting so the same record produces the same bytes. Changing an earlier record changes the recomputed final digest. The runnable example compares that result against a final digest retained separately as the trusted reference.",
+          "If an attacker can rewrite all records and replace the reference digest, they can rebuild a consistent chain. Hashing therefore does not by itself provide append-only storage, confidentiality, completeness or truthful events. Production controls may use restricted writers, protected checkpoints, external retention and access monitoring. The chain teaches dependency between records, while the trust assumption determines whether that dependency can reveal tampering."
+        ]
+      },
+      {
+        "heading": "Make AI observability selective and accountable",
+        "paragraphs": [
+          "For AI systems, prompts, retrieved documents and tool outputs may contain private information even when there is no obvious password field. Prefer a defined event such as tool identity, resource scope, decision and request identifier over full content capture by default. More detailed diagnostic collection should have an explicit purpose, access boundary and retention decision rather than silently becoming permanent production data.",
+          "Current OWASP logging guidance observed December 12, 2026, supports excluding sensitive fields, structured encoding and protected log access. Teams must balance diagnostic value against exposure, define who can investigate and remove records according to the chosen retention policy. Our local synthetic events and digest checks are not a production audit certification, a real incident investigation or evidence that every possible secret format has been detected."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Security logs, sensitive-data redaction and auditing",
+      "nodes": [
+        {
+          "label": "Input",
+          "detail": "Raw event and context"
+        },
+        {
+          "label": "Allowlist",
+          "detail": "Keep 5 fields; alice→u17"
+        },
+        {
+          "label": "Audit trail",
+          "detail": "req-7 links decisions"
+        },
+        {
+          "label": "Trust anchor",
+          "detail": "Compare recomputed digest to protected checkpoint"
+        }
+      ],
+      "caption": "Choose minimal structured evidence before events enter a log store.",
+      "alt": "Raw event and context; Keep 5 fields; alice→u17; req-7 links decisions; Compare recomputed digest to protected checkpoint"
+    },
+    "walkthrough": [
+      {
+        "title": "Fix the event",
+        "text": "Synthetic login denied, req-7; fictional timestamp."
+      },
+      {
+        "title": "Select fields",
+        "text": "Keep timestamp,event,actor,result,request_id; drop private content."
+      },
+      {
+        "title": "Map and encode",
+        "text": "alice→u17; canonical JSON, no raw newline field."
+      },
+      {
+        "title": "Check integrity",
+        "text": "Tampering changes the final digest relative to a separately trusted reference."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A hash chain guarantees truthful, private logs.",
+        "correction": "It needs a trusted reference and does not encrypt or validate events."
+      },
+      {
+        "claim": "An opaque ID is anonymous.",
+        "correction": "Stable IDs and mapping tables can still identify people."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Log access, diagnostic purpose and retention are part of operational responsibility."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "Record scoped tool actions without copying private prompts and retrieved documents by default."
+    },
+    "takeaways": [
+      "Choose minimal structured evidence before events enter a log store.",
+      "Log access, diagnostic purpose and retention are part of operational responsibility.",
+      "Record scoped tool actions without copying private prompts and retrieved documents by default."
+    ],
+    "glossary": [
+      {
+        "term": "Allowlist",
+        "definition": "An explicit set of fields permitted into output."
+      },
+      {
+        "term": "Pseudonymization",
+        "definition": "Replacing an identifier while linkage may remain possible."
+      },
+      {
+        "term": "Canonical serialization",
+        "definition": "A fixed byte representation used for reproducible hashes."
+      }
+    ]
+  },
+  "zh": {
+    "title": "安全日志、敏感信息脱敏与审计",
+    "dek": "先选择最小结构化证据，再让事件进入日志存储。",
+    "scenario": "商店调查一次拒绝登录与AI工具操作。调查者需要可靠事件链，但不能让密码、令牌与私人提示词通过日志形成第二次泄露。",
+    "sections": [
+      {
+        "heading": "日志本身也构成数据边界",
+        "paragraphs": [
+          "安全日志应记录操作与决策证据，而不是把手边所有文字都复制进去。有用的事件能区分发生了什么、何时发生、涉及谁以及结果怎样。完整请求虽然可能帮助复现故障，却也把凭据、个人信息和业务秘密复制到另一套有不同读者与保留期限的系统，增加需要管理的数据边界。",
+          "本课合成登录输入为timestamp2026-12-12T09:00:00Z、actor alice、event login、result denied、request_id req-7。时间是虚构事件时间，不是真实登录记录。输入还包含password、token、email、prompt，以及带换行的user_agent；可运行示例不使用真实秘密。"
+        ]
+      },
+      {
+        "heading": "先限定允许字段，而非追着秘密格式替换",
+        "paragraphs": [
+          "允许字段清单明确规定哪些内容可跨过日志边界。精确输出只有timestamp2026-12-12T09:00:00Z、event login、actor u17、result denied、request_id req-7。固定的批准映射把alice换成u17。password、token、email、prompt与user_agent均被省略，避免依靠可能漏掉新格式的正则替换去寻找全部秘密。",
+          "u17是假名化标识，不是匿名身份；映射表或其他信息仍可能把它关联到Alice，因此映射访问也需要单独控制。本例只提供一张固定教学映射表，没有声称把姓名做哈希就能保护姓名。低熵标识可能被猜到，稳定标识也可能暴露多条事件之间的关联，字段改名并不会自动消除这些风险。"
+        ]
+      },
+      {
+        "heading": "保留结构，只关联必要信息",
+        "paragraphs": [
+          "被丢弃的user_agent含换行及误导文字，因为未进入输出，它无法在这条流程里伪造第二条事件。但保留字段仍须按格式序列化、校验内容与限制长度。JSON编码会转义特殊字符；若把未经处理的值直接拼进逐行文本，一个输入就可能看起来像多条记录，破坏事件边界。",
+          "request_id让登录决策、AI工具授权与调查视图关联起来，而不必复制全部载荷。事件时间和采集时间回答不同问题，异步发送时尤其如此。日志中出现“拒绝”能说明应用发出了该事件，却不能单独证明所有请求都被观察到了，也不能保证原始事件陈述本身真实。"
+        ]
+      },
+      {
+        "heading": "哈希链依赖另行可信保存的参照",
+        "paragraphs": [
+          "本地完整性演示规定h0为GENESIS，h_i=SHA256(h_(i−1)||canonical_json(record_i))。规范序列化固定键顺序与格式，使同一记录产生相同字节。改变前面记录会改变重新计算的最终摘要；可运行示例将其与另行保留、被视为可信的最终摘要比较，从而发现这次修改。",
+          "如果攻击者能重写全部记录，并替换参照摘要，就能重建一条自洽链。哈希本身不能提供只追加存储、保密性、完整收集或事件真实性。生产环境可能需要限制写入者、保护检查点、外部留存与访问监控。哈希链说明记录间的依赖，而可信参照的假设决定这种依赖能否揭示篡改。"
+        ]
+      },
+      {
+        "heading": "AI可观测性也要有选择与责任",
+        "paragraphs": [
+          "AI提示词、检索文档与工具输出即使没有password字段，也可能含私人信息。默认应定义工具身份、资源范围、授权结果与请求编号等事件，而不是捕获全文。确需更详细诊断时，要明确用途、访问边界与保留决定，避免临时调试内容无声地成为永久生产数据。",
+          "2026年12月12日观察的OWASP日志资料支持排除敏感字段、结构化编码与受控访问。团队须在诊断价值和泄露面之间取舍，明确谁能调查，并按选定保留政策删除记录。本课合成事件与摘要检查不是生产审计认证，不是真实事故调查，也不代表已经检测所有可能的秘密格式。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "安全日志、敏感信息脱敏与审计",
+      "nodes": [
+        {
+          "label": "输入",
+          "detail": "原始事件与上下文"
+        },
+        {
+          "label": "允许清单",
+          "detail": "保留5字段，alice→u17"
+        },
+        {
+          "label": "审计线索",
+          "detail": "req-7关联决策"
+        },
+        {
+          "label": "可信参照",
+          "detail": "重算摘要并与受保护检查点比较"
+        }
+      ],
+      "caption": "先选择最小结构化证据，再让事件进入日志存储。",
+      "alt": "原始事件与上下文; 保留5字段，alice→u17; req-7关联决策; 重算摘要并与受保护检查点比较"
+    },
+    "walkthrough": [
+      {
+        "title": "确定事件",
+        "text": "虚构时间的合成拒绝登录事件，req-7。"
+      },
+      {
+        "title": "选择字段",
+        "text": "只保留时间、事件、主体、结果与请求编号。"
+      },
+      {
+        "title": "映射与编码",
+        "text": "alice→u17，规范JSON，不保留原换行字段。"
+      },
+      {
+        "title": "检查完整性",
+        "text": "相对于另行可信参照，篡改会改变最终摘要。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "哈希链保证日志真实且保密。",
+        "correction": "它依赖可信参照，既不加密也不验证事件真实性。"
+      },
+      {
+        "claim": "不透明编号就是匿名。",
+        "correction": "稳定编号与映射表仍可识别人。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "日志访问、诊断用途与保留期限属于运营责任。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "默认记录有范围的工具操作，避免复制私人提示词与检索文档。"
+    },
+    "takeaways": [
+      "先选择最小结构化证据，再让事件进入日志存储。",
+      "日志访问、诊断用途与保留期限属于运营责任。",
+      "默认记录有范围的工具操作，避免复制私人提示词与检索文档。"
+    ],
+    "glossary": [
+      {
+        "term": "允许清单",
+        "definition": "明确允许进入输出的字段集合。"
+      },
+      {
+        "term": "假名化",
+        "definition": "替换标识，但仍可能重新关联身份。"
+      },
+      {
+        "term": "规范序列化",
+        "definition": "供可重复哈希使用的固定字节表示。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "logging",
+      "title": "OWASP — Logging Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "supports": "Sensitive-data exclusions, encoding and log protection principles.",
+      "supports_zh": "敏感数据排除、编码与日志保护原则。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current primary documentation observed 2026-12-12"
+    },
+    {
+      "id": "structured-log-records",
+      "title": "OpenTelemetry — Logs Data Model",
+      "url": "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
+      "supports": "Structured log fields, event/observation times and optional trace identifiers; structure alone is not an integrity or privacy guarantee.",
+      "supports_zh": "结构化日志字段、事件与观察时间、可选追踪编号；结构本身不保证完整性或隐私。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "OpenTelemetry 1.63.0 specification observed 2026-12-12; not an installed SDK claim."
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

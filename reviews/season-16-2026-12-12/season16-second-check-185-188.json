@@ -1,0 +1,98 @@
+{
+  "reviewer": "AI second reviewer (/root/final_review_185_188), distinct from author /root/seasons16_17_a",
+  "status": "passed",
+  "unresolved_findings": [],
+  "resolved_findings": [
+    {
+      "lesson_id": "188",
+      "finding": "The first-step EOS interval in the Chinese poster initially displayed a right-closed upper endpoint [.9,1], inconsistent with the deliberate half-open source interval and u in [0,1).",
+      "resolution": "Root /root made two localized GPT image edits; the first glyph-only attempt did not resolve the endpoint. The selected final PNG now unambiguously shows 0.9 ≤ u < 1.0 split across two lines in the EOS cell. The distinct AI second reviewer actually re-viewed that saved final PNG, verified the excluded endpoint and preserved surrounding content/margins, and refreshed its final SHA256. All prior drafts and verbatim prompts are retained; no human or learner review is claimed."
+    }
+  ],
+  "lesson_fingerprints": {
+    "185": {
+      "path": "work/season16-staging/185-188/content/lessons/185.json",
+      "file_sha256": "0a75eec7b4794d5d2a6ef4626e6961702b9ee8656032838518f3b3c7f9f4d660",
+      "semantic_sha256": "80f348860334f4cfed855b0399b1e978020e73714960a5a538be2d98594a7026"
+    },
+    "186": {
+      "path": "work/season16-staging/185-188/content/lessons/186.json",
+      "file_sha256": "9caca12fb5c9491ca4674a84a630bcf0799d4b65412330b9ea12d58114df8ecd",
+      "semantic_sha256": "b98bec2b0b488f8d9a78558dca076ac1f7aaa61ee6e0c70c520c2c39442b9456"
+    },
+    "187": {
+      "path": "work/season16-staging/185-188/content/lessons/187.json",
+      "file_sha256": "2e7040dda3cd37d3979e9a99cc69caf4a24ec4762e6d5b3b76da8a4e0b29fe23",
+      "semantic_sha256": "aba5813bcf2a9a94f89a9a10568d3b75856cf515d3a98fff63ebdaeb2150517c"
+    },
+    "188": {
+      "path": "work/season16-staging/185-188/content/lessons/188.json",
+      "file_sha256": "074525c30825b5c7c6fc4e6c201025ddf0b8f397da2a8f99db8ee71cbf31158c",
+      "semantic_sha256": "84d9a26954770a080a3237879d994d61c460fb968e877ae15da3719051189ae8"
+    }
+  },
+  "lesson_checks": {
+    "185": "Read the complete English and Chinese editions. Direct titles and natural bilingual explanations distinguish stub answers, interaction-checking mocks and broader doubles. The stale v1 status stub passes, v2 state fails with the v1 adapter, and the corrected adapter validates state and normalizes to downstream status; all agree with root expected-output.txt and demo.py. amount_cents=5000 is explicitly synthetic CNY 50.00, with no real charge. Error/default-paid counterexample and AI-generated shared-assumption risk are explicit. Pact/Structured Outputs are dated documentation observations, not executed provider/model evidence. No exercise or unsupported benchmark claim.",
+    "186": "Read the complete English and Chinese editions and root demo.py. Expand retains name and adds nullable display_name; fallback_before_backfill returns Ana/Bo; backfill plus controlled dual-write adds Cy; both old/fallback readers return Ana/Bo/Cy. Both source editions explicitly require final display_name-only reads and writes before DROP and retire old, COALESCE and dual-writer references. COALESCE NULL versus empty-string/string-concatenation limits, concurrent reconciliation, rollback-version incompatibility and production-operation limits are clear. Actual root SAVEPOINT probe rejects the obsolete dual writer, inserts/reads Dee using the final writer, rolls back, and leaves 3 rows, matching expected output. GitLab is observed documentation with framework assumptions, not a downtime promise.",
+    "187": "Read the complete English and Chinese editions. Synthetic request IDs and durations 100/200/300/900/1500 ms, one error of five=20%, nearest-rank ceil(.95*5)=5 and p95=1500 ms match expected output. r3 payment_timeout at 300 ms is kept distinct from r5 slow success. r5 parent 1500 ms contains sequential db100+model1300+other100 rather than adding parent and children. Both languages explain parallel-span, percentile, sampling, high-cardinality and privacy limits and reject universal model-latency or causal conclusions. Observed OpenTelemetry documentation/moved GenAI repository context is distinguished from instrumentation or production/model execution.",
+    "188": "Read the complete English and Chinese editions. Synthetic logits ln6/ln3/ln1 and softmax with positive T give T1=.6/.3/.1 and T2=.472734/.334273/.192993; source explains poster rounding .473/.334/.193 and greedy first A. Fixed draw .65 selects B, appended context uses supplied .1/.2/.7, draw .50 lies in EOS [.3,1), leaving visible output B. Both complete sources deliberately use half-open cumulative intervals and distinguish training/inference, likelihood/truth, additional evidence checking and runtime-dependent reproducibility. Hugging Face main docs are dated observations and no real model/tokenizer is run. The Chinese poster EOS endpoint issue was resolved by root GPT editing to the equivalent inequality 0.9 ≤ u < 1.0; the saved final was actually re-viewed by this distinct AI reviewer and now agrees with the half-open source/executable."
+  },
+  "artifacts": [
+    {
+      "lesson_id": "185",
+      "language": "en",
+      "path": "work/season16-staging/185-188/visual-assets/en/185.png",
+      "sha256": "2e955a465cb58896f047ea50e580ae7e5dc2ca8736f3aa416e968e03cbe8b1c7",
+      "inspection": "Actually viewed final PNG. Full direct English title and all four panels fit within margins. Checkout/adapter/provider expectation flow, old status stub PASS, v2 state mismatch FAIL missing status, and corrected validated v2 PASS are legible. Section 4 explicitly says provider wire state is normalized to status, with separate CI lanes. 5000 amount, CNY cents, offline/no real charge and no provider/network/model benchmark notes are visible. Arrows mark calls, comparisons and test outcomes rather than proof that a passing local stub verifies a provider."
+    },
+    {
+      "lesson_id": "185",
+      "language": "zh",
+      "path": "work/season16-staging/185-188/visual-assets/zh/185.png",
+      "sha256": "bdec8263c33cec89911e39cc48884c858207d7b5774475b00a4951a1f894b6bf",
+      "inspection": "Actually viewed final PNG. Direct Chinese title, four complete panels and bottom boundary are unclipped and natural. Response status/amount_cents5000, old-adapter missing-status failure versus stale-stub success, corrected state validation, and missing-fields-not-default-paid warning are visible. The contract/CI comparison arrows and AI shared-assumption case retain the offline field-drift scope. Synthetic RMB cents and no real charge/provider/model/performance benchmark notes are legible."
+    },
+    {
+      "lesson_id": "186",
+      "language": "en",
+      "path": "work/season16-staging/185-188/visual-assets/en/186.png",
+      "sha256": "a25163e8f5dca892749f97b5a6fbd80fa1060e3a8fd7711db7d4e26ad33a1787",
+      "inspection": "Actually viewed final PNG. Complete title and four stages fit margins. Tables progress Ana/Bo to Ana/Bo/Cy across name+display_name, with COALESCE non-NULL fallback explicitly distinguished from concatenation. Timeline arrows order expand/migrate/contract; the final detailed steps and compatibility matrix explicitly retire fallback readers and dual writers and deploy display_name-only SELECT and INSERT/UPDATE before DROP. Matrix final-code works/fallback-fails outcomes agree with source. Concurrent reconciliation and tiny-SQLite/production-lock/recovery limits are visible."
+    },
+    {
+      "lesson_id": "186",
+      "language": "zh",
+      "path": "work/season16-staging/185-188/visual-assets/zh/186.png",
+      "sha256": "fe1fb1f463107992354b0ad390d365f184fa60cdf0ce52755b4544cd5fb876c7",
+      "inspection": "Actually viewed final PNG. Natural direct Chinese title and all four stages are legible with full bottom margin. Ana/Bo expansion/backfill and Cy dual-write tables agree; fallback explanation and SQL identifiers are correct. Final red text and key gate clearly require every active reader and writer to use only display_name before deleting name, including retiring COALESCE and dual-write programs. Compatibility checks show old/fallback readers fail in final schema while final code works. AI draft and SQLite production lock/constraint/batching/recovery limits are explicit."
+    },
+    {
+      "lesson_id": "187",
+      "language": "en",
+      "path": "work/season16-staging/185-188/visual-assets/en/187.png",
+      "sha256": "d832d1bd10a4f8acd7e85894d2340124409a824ea5c8b2809984789bacc57449",
+      "inspection": "Actually viewed final PNG. Five request rows, r3 error300ms and r5 success1500ms are visible; 1/5=20% and nearest-rank ceil(.95*5)=5 to1500ms are correct. r5 timeline aligns db0–100, model100–1400 and other1400–1500 inside root1500; no parent/child double count. Investigation arrows organize metrics/log/trace, while adjacent text explicitly keeps r3 error and r5 slow success distinct. No production SLO, constructed-trace-only model dominance, sampling/cost/privacy and hypotheses limits are legible. Title and boundaries are complete."
+    },
+    {
+      "lesson_id": "187",
+      "language": "zh",
+      "path": "work/season16-staging/185-188/visual-assets/zh/187.png",
+      "sha256": "af1ccf618d835002d9695889bf72dcc1ef255eca4e4c5d4b36f6ac057652fce4",
+      "inspection": "Actually viewed final PNG. Complete natural Chinese title, five assigned latency/status rows and all four panels fit. Error1/request5=20%, nearest-rank fifth duration1500ms, r3 payment_timeout300ms and r5 separate successful1500ms trace agree. Sequential arrows and 0/100/1400/1500ms marks make db100+model1300+other100 contained by root1500, with explicit no-add-parent note. Adjacent investigation speech identifies r3 versus r5; synthetic/not-production-SLO, sampling/cost/privacy and noncausal limits are present."
+    },
+    {
+      "lesson_id": "188",
+      "language": "en",
+      "path": "work/season16-staging/185-188/visual-assets/en/188.png",
+      "sha256": "1ab0c9dcb2e1c8545edf7c6351ea189075fc3bd9612886fd6ca4eb8be872f84f",
+      "inspection": "Actually viewed final PNG. Complete title, formulas, tables, plots and all four panels fit margins. T1 weights6/3/1 and .6/.3/.1, T2 sqrt6/sqrt3/1 and rounded .473/.334/.193 are coherent. Greedy A is distinct from uniform .65 sampling B; next-context .1/.2/.7 plus .50 in [.3,1) selects EOS, with final output B and EOS-not-printed statement. Flow then separates generated draft from source/tool evidence. Synthetic/no real model/tokenizer and runtime-conditioned reproducibility notes are explicit."
+    },
+    {
+      "lesson_id": "188",
+      "language": "zh",
+      "path": "work/season16-staging/185-188/visual-assets/zh/188.png",
+      "sha256": "887ed569ef8cec6fa14c548ee73debc85dc656259d2d38526d223fc3e79da92d",
+      "inspection": "Actually viewed the initial PNG and actually re-viewed the corrected saved final PNG after root GPT image editing. Natural direct title and complete formula/plots/panels fit margins. T1=.6/.3/.1 and T2≈.473/.334/.193, greedy A, .65→B, next-context .1/.2/.7, .50→EOS and visible B agree. The first-step EOS cell now clearly reads 0.9 ≤ u then < 1.0 across two lines, equivalent to [.9,1), and excludes 1.0 while A/B intervals and axis endpoints are preserved. Context-update and separate evidence-checking arrows are clear; synthetic/no real model/tokenizer and runtime-dependent reproducibility limits remain legible. No unresolved visual finding."
+    }
+  ]
+}

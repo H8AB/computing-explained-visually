@@ -1,0 +1,181 @@
+{
+  "checked_at": "2026-12-12",
+  "reviewer": "AI root owner, actual local implementation and execution",
+  "scope": "Six complete offline examples; 47 actual maintainer checks. Models and real SQLite/Git operations explicitly distinguished. No live model/API, user study, browser accessibility audit or production benchmark performed.",
+  "groups": [
+    {
+      "season": 16,
+      "lesson_ids": [
+        "181",
+        "182",
+        "183",
+        "184"
+      ],
+      "folder": "data-requirements-version-history",
+      "files": {
+        "expected-output.txt": "b0a17b59f5ec764b3ca2d9a21c0bcfe0e52c2a0b00fb66be2bc4fe03d4e23528",
+        "README.md": "e5c89070391f1722284a9fdc23b72c35703ae4295b0762d5fdc2167fd2dd215c",
+        "test_models.py": "1c81696b74b99000d546d82b1a564a137b2284a752d1ba2aa35add9f0dabd88f",
+        "verification.json": "d0a54703fed55dbf8f3923fff2d10dd66d15052e9d2f571a7c4512ab565ed036",
+        "demo.py": "ba877bbe5e4495f813dbdc20dfbcf557e0045e330a1c2522d8c30d3a6e4f9403"
+      },
+      "verification": {
+        "checked_at": "2026-12-12",
+        "python": "3.9.6",
+        "sqlite": "3.51.0",
+        "git": "git version 2.49.0",
+        "command": [
+          "python3",
+          "demo.py"
+        ],
+        "output": "expected-output.txt",
+        "test_output": "test_acceptance_boundary (test_models.DataVersionChecks) ... ok\ntest_current_and_history_are_distinct (test_models.DataVersionChecks) ... ok\ntest_invalid_subtotals (test_models.DataVersionChecks) ... ok\ntest_outer_join_null_aggregate (test_models.DataVersionChecks) ... ok\ntest_real_git_bisect_and_revert_preserve_history (test_models.DataVersionChecks) ... ok\ntest_stale_edit_cannot_overwrite_correction (test_models.DataVersionChecks) ... ok\ntest_where_and_on_have_different_membership (test_models.DataVersionChecks) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.207s\n\nOK\n"
+      }
+    },
+    {
+      "season": 16,
+      "lesson_ids": [
+        "185",
+        "186",
+        "187",
+        "188"
+      ],
+      "folder": "software-contracts-and-telemetry",
+      "files": {
+        "expected-output.txt": "cbb0ba29f9c3be503ee403bec9b96936385e8d4408f4b3037ba2e813fed5c43c",
+        "README.md": "1f30441ed8a795e8af6c2dd5ffd3f693739ab0b919ae8a4fbe31096b79b50854",
+        "test_models.py": "4efd9b858ea62f95bcdfa932e9784fc0dd461ea869807d2d2aaacbb4e30cfeeb",
+        "verification.json": "d909b4075b41fea689539a63b48948324349b4552558ac3fd27f2209f95e1b3c",
+        "demo.py": "8f2f848f2f9ae747385b29da7ac9d20c8f95783aa4e5fc08160471ad5858379d"
+      },
+      "verification": {
+        "checked_at": "2026-12-12",
+        "python": "3.9.6",
+        "sqlite": "3.51.0",
+        "git": "git version 2.49.0",
+        "command": [
+          "python3",
+          "demo.py"
+        ],
+        "output": "expected-output.txt",
+        "test_output": "test_dual_writer_must_retire_before_column_drop (test_models.ContractsTelemetryChecks) ... ok\ntest_error_rate_and_quantile_definition (test_models.ContractsTelemetryChecks) ... ok\ntest_fallback_must_also_retire_before_column_drop (test_models.ContractsTelemetryChecks) ... ok\ntest_invalid_payment_payloads_are_rejected (test_models.ContractsTelemetryChecks) ... ok\ntest_invalid_temperature_and_draw (test_models.ContractsTelemetryChecks) ... ok\ntest_old_and_new_readers_work_before_contract (test_models.ContractsTelemetryChecks) ... ok\ntest_percentile_changes_with_inputs (test_models.ContractsTelemetryChecks) ... ok\ntest_stale_stub_does_not_cover_provider_shape (test_models.ContractsTelemetryChecks) ... ok\ntest_temperature_and_sample_boundaries (test_models.ContractsTelemetryChecks) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.003s\n\nOK\n"
+      }
+    },
+    {
+      "season": 16,
+      "lesson_ids": [
+        "189",
+        "190",
+        "191",
+        "192"
+      ],
+      "folder": "model-decisions-and-web-access",
+      "files": {
+        "expected-output.txt": "a0f6fd226687a0ea456e8ab4728017574a3143d20fcccd8fbf38c75f6d34b6f4",
+        "README.md": "9be53912df0f48ae576bdcf065900030a9c719c5b951da5eeadf6f6578877153",
+        "test_models.py": "46f6e336f84016d7058a7d5ea33dfa7b343d7f986d16a8caf1dec3ce0fd07a13",
+        "verification.json": "89cc9b3be08b8adc761fe4794a7f57c25fefa0b846ae355a73e075ca23340a5c",
+        "demo.py": "e802bae7b72b7fd39763003e5e148f5962a548811415d5ce24e1426df95445e7"
+      },
+      "verification": {
+        "checked_at": "2026-12-12",
+        "python": "3.9.6",
+        "sqlite": "3.51.0",
+        "git": "git version 2.49.0",
+        "command": [
+          "python3",
+          "demo.py"
+        ],
+        "output": "expected-output.txt",
+        "test_output": "test_authentication_does_not_authorize_other_records (test_models.ModelAccessChecks) ... ok\ntest_brier_and_finite_bin (test_models.ModelAccessChecks) ... ok\ntest_distillation_gradient_and_storage_are_separate (test_models.ModelAccessChecks) ... ok\ntest_empty_prediction_does_not_invent_precision (test_models.ModelAccessChecks) ... ok\ntest_matching_distributions_have_zero_logit_gradient (test_models.ModelAccessChecks) ... ok\ntest_session_origin_and_token_are_separate_checks (test_models.ModelAccessChecks) ... ok\ntest_thresholds_change_error_mix (test_models.ModelAccessChecks) ... ok\ntest_unknown_user_action_record_default_to_denial (test_models.ModelAccessChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n"
+      }
+    },
+    {
+      "season": 17,
+      "lesson_ids": [
+        "193",
+        "194",
+        "195",
+        "196"
+      ],
+      "folder": "privacy-and-interface-state",
+      "files": {
+        "expected-output.txt": "3afb79c0dcc53abfb2374b4c040a256979613e2550036cc732ec8e3c87b969b7",
+        "README.md": "4f90c928f1695f01f75065f8b4acd0cbd51316f9ec0e96e2c60fda4387eb3b04",
+        "test_models.py": "69846f6f8d4119d893888b55f1cf1051a0c615a5b680e3bdb18a7c89538971b7",
+        "verification.json": "92868a003e53c8ceb486afd8c89bdc215454e7770c1507802ea55ee739ee706c",
+        "demo.py": "9f18b01c07f2dea56ea780d953ff1ac0e2fe220615946892912665c657f6b796"
+      },
+      "verification": {
+        "checked_at": "2026-12-12",
+        "python": "3.9.6",
+        "sqlite": "3.51.0",
+        "git": "git version 2.49.0",
+        "command": [
+          "python3",
+          "demo.py"
+        ],
+        "output": "expected-output.txt",
+        "test_output": "test_allowlist_excludes_credentials_and_unneeded_fields (test_models.PrivacyInterfaceChecks) ... ok\ntest_boundaries_and_singular_transform (test_models.PrivacyInterfaceChecks) ... ok\ntest_density_ratio_and_composition_are_distribution_math (test_models.PrivacyInterfaceChecks) ... ok\ntest_inverse_hit_and_non_hit (test_models.PrivacyInterfaceChecks) ... ok\ntest_name_removal_does_not_remove_linkage (test_models.PrivacyInterfaceChecks) ... ok\ntest_new_operation_is_a_new_effect (test_models.PrivacyInterfaceChecks) ... ok\ntest_tamper_requires_separately_trusted_digest (test_models.PrivacyInterfaceChecks) ... ok\ntest_timeout_reconciliation_keeps_one_effect (test_models.PrivacyInterfaceChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK\n"
+      }
+    },
+    {
+      "season": 17,
+      "lesson_ids": [
+        "197",
+        "198",
+        "199",
+        "200"
+      ],
+      "folder": "interaction-provenance-value",
+      "files": {
+        "expected-output.txt": "373ac01257576930522cac93e1af0f3e979964ead776139ae2e52c65cdbc20e4",
+        "README.md": "9f8ef21768883b3fc8073c89ef45a8722d2cc6262e56782f162d7be217a67679",
+        "test_models.py": "6f4c5d4866aca93b5529cdfe2a11641dffdf8ebbdb68f4f9d5bd7a8f7462183d",
+        "verification.json": "2590cb9d3dc8c4f2510b9da28bca337e37193453d5c9615a1ad73b1582019793",
+        "demo.py": "e60e20e90bc01f8cfa092413394f63f37ff822b0a38a4a06ee22dec7d4cd35d2"
+      },
+      "verification": {
+        "checked_at": "2026-12-12",
+        "python": "3.9.6",
+        "sqlite": "3.51.0",
+        "git": "git version 2.49.0",
+        "command": [
+          "python3",
+          "demo.py"
+        ],
+        "output": "expected-output.txt",
+        "test_output": "test_byte_change_breaks_binding_but_AI_edit_can_have_record (test_models.InteractionEvidenceChecks) ... ok\ntest_elapsed_time_handles_missed_frame (test_models.InteractionEvidenceChecks) ... ok\ntest_matching_digest_does_not_supply_trust (test_models.InteractionEvidenceChecks) ... ok\ntest_microtask_checkpoint_precedes_timer_in_assigned_model (test_models.InteractionEvidenceChecks) ... ok\ntest_no_success_median_is_undefined (test_models.InteractionEvidenceChecks) ... ok\ntest_outage_degrades_to_retrieval_not_fabricated_generation (test_models.InteractionEvidenceChecks) ... ok\ntest_same_successful_median_does_not_imply_same_completion_rate (test_models.InteractionEvidenceChecks) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK\n"
+      }
+    },
+    {
+      "season": 17,
+      "lesson_ids": [
+        "201",
+        "202",
+        "203",
+        "204"
+      ],
+      "folder": "pricing-access-evidence-lifecycle",
+      "files": {
+        "expected-output.txt": "9179ba2132cd449d81f385c59d72d0a4f459108da292f2b208f83a8262909129",
+        "README.md": "e1eb8a44d6ceb35b2fd11ad42fca9e6a96c40605bd3bce58088420d308c51159",
+        "test_models.py": "1eaa2db83366dd15036ff83347f0adb85328f325cf2bdf79c9a40d28f542780e",
+        "verification.json": "13426a9d92acde0640c44179fb1a5065907ac5fe769204cf5e3bfd2665f051ab",
+        "demo.py": "c66e290e0cf3f3776877c9f2dd7248b7eaa0b33c58d083431513cf3d1f3e39ea"
+      },
+      "verification": {
+        "checked_at": "2026-12-12",
+        "python": "3.9.6",
+        "sqlite": "3.51.0",
+        "git": "git version 2.49.0",
+        "command": [
+          "python3",
+          "demo.py"
+        ],
+        "output": "expected-output.txt",
+        "test_output": "test_canary_and_service_availability_are_separate (test_models.EconomicsEvidenceChecks) ... ok\ntest_equal_numeric_contrasts_have_different_evidence_designs (test_models.EconomicsEvidenceChecks) ... ok\ntest_failed_case_or_missing_operational_gate_blocks (test_models.EconomicsEvidenceChecks) ... ok\ntest_finite_access_checks_are_not_a_certification (test_models.EconomicsEvidenceChecks) ... ok\ntest_fixed_and_variable_costs_can_outgrow_revenue (test_models.EconomicsEvidenceChecks) ... ok\ntest_success_rate_cannot_exceed_population (test_models.EconomicsEvidenceChecks) ... ok\ntest_whole_request_boundary_is_not_exact_break_even (test_models.EconomicsEvidenceChecks) ... ok\ntest_zero_and_invalid_request_counts (test_models.EconomicsEvidenceChecks) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Show what is known, preserve the user’s work and offer a recovery action that matches server state."><meta name="color-scheme" content="light"><title>Interface feedback, error messages and recovery · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/195-interface-feedback-error-recovery/index.html"><meta property="og:title" content="Interface feedback, error messages and recovery"><meta property="og:description" content="Show what is known, preserve the user’s work and offer a recovery action that matches server state."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/195.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="en" data-lesson="195"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/195-interface-feedback-error-recovery/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/195-interface-feedback-error-recovery/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 17 / 195 · Deep dive · T11-L0 · <a href="../../../posters/en/195.png?v=0.17.0" data-open-poster>Enlarge</a></p><h1>Interface feedback, error messages and recovery</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/29-interfaces-that-make-sense/index.html">29 · User interface design</a> · <a href="../../../en/lessons/30-pixels-coordinates-and-states/index.html">30 · Pixels, coordinates and interaction state</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/195.png?v=0.17.0" data-open-poster><img src="../../../posters/en/195.png?v=0.17.0" alt="Preserve inputs; inline correction; op42 committed as order8; Reply lost; check same op42; Return order8; one created order" width="1024" height="1536" fetchpriority="high"></a><figcaption>Show what is known, preserve the user’s work and offer a recovery action that matches server state.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/195.png?v=0.17.0" download="195-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-12 · Next review 2027-06-12</p><p>A shopper submits an order and sees a timeout after the server has already created it. Clear feedback must prevent both lost work and an accidental duplicate purchase.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/29-interfaces-that-make-sense/index.html">User interface design</a> · <a href="../../../en/lessons/30-pixels-coordinates-and-states/index.html">Pixels, coordinates and interaction state</a></p><section class="reading-section" id="section-0"><h2>Feedback represents state, not just decoration</h2><p>An interface helps people act by showing what the system knows, what remains uncertain and what can happen next. A spinner without an explanation may show activity while concealing whether the operation has been accepted. A success message is stronger: it should correspond to a confirmed result, not merely the disappearance of a loading animation.</p><p>Our fictional checkout has five states: draft, submitting(op42), timeout_unknown, reconciling(op42) and success(order8). The customer’s inputs are preserved across the waiting and recovery states. This is a designed teaching trace rather than an observed learner study. It demonstrates consistency between interface messages and a local transaction result; it does not measure how quickly real people understand the interface.</p></section><section class="reading-section" id="section-1"><h2>A lost reply does not imply a failed operation</h2><p>The browser sends the original payload with operation key op42. The server commits order8, but the reply is lost before the browser receives it. The server knows the order exists; the browser knows only that confirmation did not arrive. Displaying failed, try again as a definite result would assert something the client has not established.</p><p>The useful message is that the outcome is not yet confirmed, followed by a way to check the order status. The client moves from timeout_unknown to reconciling(op42), asking about the same operation. Once it obtains the recorded result, it shows success(order8). Querying by the original operation key connects the recovery step to the original effect instead of inventing a new purchase.</p></section><section class="reading-section" id="section-2"><h2>Coordinate interface recovery with a durable operation ledger</h2><p>The example uses a local SQLite operation ledger and order table. The original op42 and payload produce order8. Repeating the same key and payload returns that same result; the number of created orders stays one. Reusing the key with a changed payload is rejected because it no longer represents the original operation. The record and effect must be committed atomically.</p><p>A real key needs appropriate scope, such as the authenticated user and operation, plus a retention policy and concurrent-request handling. It is an idempotency identifier, not a password or a substitute for authorization. Disabling the submit button can reduce accidental clicks, but server behavior is what prevents repeated requests from causing repeated effects. A new key used blindly after timeout could create another order.</p></section><section class="reading-section" id="section-3"><h2>Separate correctable input errors from uncertain network outcomes</h2><p>An invalid email address keeps the interface in draft with an inline error beside the field. The message names the problem and provides a known correction such as enter an email address like name@example.test. Other form values remain available so recovery does not force the user to repeat unrelated work. This is different from claiming that a submitted order failed.</p><p>Status should be conveyed with text and suitable icons rather than color alone. Associate field errors with inputs, preserve keyboard flow and announce appropriate status changes without unexpectedly moving focus. An undo control must correspond to an actual supported compensation, such as cancellation under defined conditions. A visual reversal alone cannot erase a completed payment or shipment.</p></section><section class="reading-section" id="section-4"><h2>Give an AI assistant evidence of completion</h2><p>An AI shopping assistant may propose an operation, obtain user authorization and submit it through the same transaction path. Its statement done is still narrative until the shop provides a confirmed result. The assistant should distinguish draft preparation, submission, unknown outcome and receipt, and use the original operation identity when checking a timeout.</p><p>Current W3C WCAG2.2 explanatory guidance observed December 12, 2026 connects status messages and useful error suggestions to accessible feedback. Those sources inform the design principles; the illustrated interface is fictional and has no usability-study or compliance certification. The runnable example verifies local state transitions, one persisted order and changed-payload rejection. It does not reproduce a browser network failure or payment provider behavior.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Submit once</h3><p>op42 and original payload create order8.</p></div><div class="worked-step"><h3>Lose confirmation</h3><p>Server committed; client displays unknown, not certain failure.</p></div><div class="worked-step"><h3>Reconcile</h3><p>Query op42 and recover order8; repeated request has one effect.</p></div><div class="worked-step"><h3>Correct or reject</h3><p>Invalid email stays draft; changed payload with op42 is rejected.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>A timeout proves no order exists.</h3><p>The server may have committed before the response was lost.</p></div><div class="distinction"><h3>An undo animation reverses any server action.</h3><p>A real supported compensation must exist.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Industry context</h2><p>Client feedback, transaction identifiers and durable results must describe the same operation.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI connection</h2><p>A generated completion statement is not a server receipt.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>Show what is known, preserve the user’s work and offer a recovery action that matches server state.</li><li>Client feedback, transaction identifiers and durable results must describe the same operation.</li><li>A generated completion statement is not a server receipt.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Idempotency key</dt><dd>An operation identifier used to recover a result without repeating its effect.</dd></div><div><dt>Reconciliation</dt><dd>Resolving the client’s uncertainty against an authoritative result.</dd></div><div><dt>Compensation</dt><dd>A supported new action that offsets an earlier effect.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">W3C WAI — Understanding Status Messages</a><p>Programmatically conveyed status updates without requiring focus.</p><span>Source checked 2026-12-12</span></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html">W3C WAI — Understanding Error Suggestion</a><p>Provide known corrections for detected input errors when appropriate.</p><span>Source checked 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Structured log minimization, privacy math, interface states and coordinate transforms.</p><pre><code>{
+  &quot;193&quot;: {
+    &quot;allowlisted_record&quot;: {
+      &quot;timestamp&quot;: &quot;2026-12-12T09:00:00Z&quot;,
+      &quot;event&quot;: &quot;login&quot;,
+      &quot;actor&quot;: &quot;u17&quot;,
+      &quot;result&quot;: &quot;denied&quot;,
+      &quot;request_id&quot;: &quot;req-7&quot;
+    },
+    &quot;trusted_final_digest&quot;: &quot;3a42901f1608d94309da8a285343dac27584507196556fb0f01eed4b73390350&quot;,
+    &quot;tampered_matches_trusted_digest&quot;: false,
+    &quot;untrusted_replacement_digest_alone_proves_nothing&quot;: true
+  },
+  &quot;194&quot;: {
+    &quot;matches_for_zip02139_age29&quot;: 1,
+    &quot;diabetes_counts&quot;: [
+      2,
+      3
+    ],
+    &quot;add_remove_sensitivity&quot;: 1,
+    &quot;epsilon&quot;: 1,
+    &quot;laplace_scale&quot;: 1,
+    &quot;fixed_illustrative_noisy_outputs&quot;: [
+      2.4,
+      2.8
+    ],
+    &quot;common_output_2_density_ratio&quot;: 2.718281828459045,
+    &quot;two_release_basic_epsilon_bound&quot;: 2,
+    &quot;implements_private_randomized_release&quot;: false
+  },
+  &quot;195&quot;: {
+    &quot;states&quot;: [
+      &quot;draft&quot;,
+      &quot;submitting(op42)&quot;,
+      &quot;timeout_unknown&quot;,
+      &quot;reconciling(op42)&quot;,
+      &quot;success(order8)&quot;
+    ],
+    &quot;reconciled_order&quot;: 8,
+    &quot;created_orders&quot;: 1,
+    &quot;changed_payload_same_operation&quot;: &quot;rejected&quot;,
+    &quot;invalid_email_state&quot;: &quot;draft with inline error&quot;
+  },
+  &quot;196&quot;: {
+    &quot;model_axes&quot;: &quot;algebraic y-up; not a CSS rotation convention&quot;,
+    &quot;local_10_5_to_display&quot;: [
+      90,
+      70
+    ],
+    &quot;display_90_70_to_local&quot;: [
+      10.0,
+      5.0
+    ],
+    &quot;display_90_70_hits&quot;: true,
+    &quot;display_50_70_to_local&quot;: [
+      10.0,
+      25.0
+    ],
+    &quot;display_50_70_hits&quot;: false,
+    &quot;pointer_units&quot;: &quot;CSS logical units; no DPR multiplier&quot;
+  }
+}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Synthetic logs/privacy math; real local dedup ledger; algebraic coordinates.&quot;&quot;&quot;
+import hashlib,json,math,sqlite3
+
+def canonical(record):return json.dumps(record,sort_keys=True,separators=(&#x27;,&#x27;,&#x27;:&#x27;),ensure_ascii=False)
+
+def minimize(raw):
+    return {&#x27;timestamp&#x27;:raw[&#x27;timestamp&#x27;],&#x27;event&#x27;:&#x27;login&#x27;,&#x27;actor&#x27;:{&#x27;alice&#x27;:&#x27;u17&#x27;}[raw[&#x27;actor&#x27;]],&#x27;result&#x27;:raw[&#x27;result&#x27;],&#x27;request_id&#x27;:raw[&#x27;request_id&#x27;]}
+
+def chain(records):
+    digest=&#x27;GENESIS&#x27;
+    for record in records:digest=hashlib.sha256((digest+canonical(record)).encode()).hexdigest()
+    return digest
+
+def logging():
+    raw={&#x27;timestamp&#x27;:&#x27;2026-12-12T09:00:00Z&#x27;,&#x27;actor&#x27;:&#x27;alice&#x27;,&#x27;result&#x27;:&#x27;denied&#x27;,&#x27;request_id&#x27;:&#x27;req-7&#x27;,&#x27;password&#x27;:&#x27;fake-password&#x27;,&#x27;token&#x27;:&#x27;fake-token&#x27;,&#x27;email&#x27;:&#x27;alice@example.invalid&#x27;,&#x27;prompt&#x27;:&#x27;private fictional prompt&#x27;,&#x27;user_agent&#x27;:&#x27;browser\nforged&#x27;}
+    safe=minimize(raw);anchor=chain([safe]);tampered=dict(safe,result=&#x27;allowed&#x27;)
+    return {&#x27;allowlisted_record&#x27;:safe,&#x27;trusted_final_digest&#x27;:anchor,&#x27;tampered_matches_trusted_digest&#x27;:chain([tampered])==anchor,&#x27;untrusted_replacement_digest_alone_proves_nothing&#x27;:True}
+
+def laplace_density(output,count,scale):
+    if scale&lt;=0:raise ValueError(&#x27;positive scale required&#x27;)
+    return math.exp(-abs(output-count)/scale)/(2*scale)
+
+def privacy():
+    rows=[(&#x27;Ada&#x27;,&#x27;02139&#x27;,29,&#x27;asthma&#x27;),(&#x27;Ben&#x27;,&#x27;02140&#x27;,41,&#x27;diabetes&#x27;),(&#x27;Cy&#x27;,&#x27;02139&#x27;,37,&#x27;diabetes&#x27;),(&#x27;Di&#x27;,&#x27;02141&#x27;,29,&#x27;none&#x27;)]
+    stripped=[r[1:] for r in rows];c=sum(r[3]==&#x27;diabetes&#x27; for r in rows);neighbor=c+1
+    return {&#x27;matches_for_zip02139_age29&#x27;:sum(r[0]==&#x27;02139&#x27; and r[1]==29 for r in stripped),&#x27;diabetes_counts&#x27;:[c,neighbor],&#x27;add_remove_sensitivity&#x27;:1,&#x27;epsilon&#x27;:1,&#x27;laplace_scale&#x27;:1,&#x27;fixed_illustrative_noisy_outputs&#x27;:[c+.4,neighbor-.2],&#x27;common_output_2_density_ratio&#x27;:laplace_density(2,c,1)/laplace_density(2,neighbor,1),&#x27;two_release_basic_epsilon_bound&#x27;:2,&#x27;implements_private_randomized_release&#x27;:False}
+
+class OrderLedger:
+    def __init__(self):
+        self.db=sqlite3.connect(&#x27;:memory:&#x27;);self.db.execute(&#x27;CREATE TABLE orders(id INTEGER PRIMARY KEY,payload TEXT)&#x27;);self.db.execute(&#x27;CREATE TABLE operations(op TEXT PRIMARY KEY,payload TEXT,order_id INTEGER)&#x27;)
+    def submit(self,op,payload):
+        encoded=canonical(payload);row=self.db.execute(&#x27;SELECT payload,order_id FROM operations WHERE op=?&#x27;,(op,)).fetchone()
+        if row:
+            if row[0]!=encoded:raise ValueError(&#x27;operation payload conflict&#x27;)
+            return row[1]
+        with self.db:
+            order_id=self.db.execute(&#x27;SELECT COALESCE(MAX(id),7)+1 FROM orders&#x27;).fetchone()[0]
+            self.db.execute(&#x27;INSERT INTO orders VALUES (?,?)&#x27;,(order_id,encoded))
+            self.db.execute(&#x27;INSERT INTO operations VALUES (?,?,?)&#x27;,(op,encoded,order_id))
+        return order_id
+    def count(self):return self.db.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+
+def interface():
+    ledger=OrderLedger();payload={&#x27;email&#x27;:&#x27;person@example.invalid&#x27;,&#x27;amount_cents&#x27;:5000};states=[&#x27;draft&#x27;,&#x27;submitting(op42)&#x27;];ledger.submit(&#x27;op42&#x27;,payload);states+=[&#x27;timeout_unknown&#x27;,&#x27;reconciling(op42)&#x27;];order=ledger.submit(&#x27;op42&#x27;,payload);states+=[&#x27;success(order8)&#x27;]
+    try:ledger.submit(&#x27;op42&#x27;,dict(payload,amount_cents=5001))
+    except ValueError:conflict=&#x27;rejected&#x27;
+    result={&#x27;states&#x27;:states,&#x27;reconciled_order&#x27;:order,&#x27;created_orders&#x27;:ledger.count(),&#x27;changed_payload_same_operation&#x27;:conflict,&#x27;invalid_email_state&#x27;:&#x27;draft with inline error&#x27;};ledger.db.close();return result
+
+def to_display(x,y,scale=2):return (100-scale*y,50+scale*x)
+
+def to_local(sx,sy,scale=2):
+    if scale==0:raise ValueError(&#x27;singular transform&#x27;)
+    return ((sy-50)/scale,(100-sx)/scale)
+
+def hit(sx,sy):
+    x,y=to_local(sx,sy);return 0&lt;=x&lt;=40 and 0&lt;=y&lt;=20
+
+def coordinates():
+    return {&#x27;model_axes&#x27;:&#x27;algebraic y-up; not a CSS rotation convention&#x27;,&#x27;local_10_5_to_display&#x27;:list(to_display(10,5)),&#x27;display_90_70_to_local&#x27;:list(to_local(90,70)),&#x27;display_90_70_hits&#x27;:hit(90,70),&#x27;display_50_70_to_local&#x27;:list(to_local(50,70)),&#x27;display_50_70_hits&#x27;:hit(50,70),&#x27;pointer_units&#x27;:&#x27;CSS logical units; no DPR multiplier&#x27;}
+
+def run():return {&#x27;193&#x27;:logging(),&#x27;194&#x27;:privacy(),&#x27;195&#x27;:interface(),&#x27;196&#x27;:coordinates()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),ensure_ascii=False,indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/privacy-and-interface-state">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-12 · AI-assisted interface recovery</p><h3>Status feedback must reflect what the system actually knows</h3><p>W3C explanatory guidance connects programmatic status messages and useful suggestions for detected input errors.</p><p><b>Course interpretation：</b>Distinguish an unconfirmed operation from failure, preserve inputs and reconcile the original operation identity.</p><p class="metadata">Observed 2026-12-12; first publication unknown for these living explanatory pages. Fictional interface and local SQLite state trace, no real learner study, usability evidence or compliance certification.</p><a href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html">W3C WAI — Understanding Status Messages</a><p class="metadata"><a href="../../../en/lessons/195-interface-feedback-error-recovery/index.html">195</a> · Source checked 2026-12-12 · Next review 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/194-anonymization-differential-privacy/index.html"><span>Previous lesson</span><strong>Data anonymization, re-identification and differential privacy</strong></a><a href="../../../en/lessons/196-coordinate-transforms-hit-testing/index.html"><span>Next lesson</span><strong>Graphics coordinate transforms and hit testing</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/195.png?v=0.17.0" alt="Preserve inputs; inline correction; op42 committed as order8; Reply lost; check same op42; Return order8; one created order"></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

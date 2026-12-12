@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="图形向前变换，指针反向变换，再在同一坐标系判断。"><meta name="color-scheme" content="light"><title>图形坐标变换与点击判断 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/196-coordinate-transforms-hit-testing/index.html"><meta property="og:title" content="图形坐标变换与点击判断"><meta property="og:description" content="图形向前变换，指针反向变换，再在同一坐标系判断。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/196.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="196"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/196-coordinate-transforms-hit-testing/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/196-coordinate-transforms-hit-testing/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 17 期 / 196 · 专题详解 · T11-L1 · <a href="../../../posters/zh/196.png?v=0.17.0" data-open-poster>点图放大</a></p><h1>图形坐标变换与点击判断</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/30-pixels-coordinates-and-states/index.html">30 · 像素、坐标与交互状态</a> · <a href="../../../zh/lessons/31-how-images-and-interfaces-form/index.html">31 · 图形渲染与事件循环</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/196.png?v=0.17.0" data-open-poster><img src="../../../posters/zh/196.png?v=0.17.0" alt="(10,5)位于[0,40]×[0,20]; 放大2、代数转90°、平移→(90,70); ((sy−50)/2,(100−sx)/2); (90,70)内部，(50,70)外部" width="1024" height="1536" fetchpriority="high"></a><figcaption>图形向前变换，指针反向变换，再在同一坐标系判断。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/196.png?v=0.17.0" download="196-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>AI照片编辑器旋转并缩放选区后，点击仍须找到正确对象，不能继续用原先未变换的位置判断。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/30-pixels-coordinates-and-states/index.html">像素、坐标与交互状态</a> · <a href="../../../zh/lessons/31-how-images-and-interfaces-form/index.html">图形渲染与事件循环</a></p><section class="reading-section" id="section-0"><h2>比较坐标之前先说清坐标系</h2><p>一个点的数字只有连同坐标系和单位才有意义。对象可在局部坐标中保存形状，再经变换绘制到另一个空间；指针输入若未主动对齐，又可能采用其他约定。把不同空间的数字直接比较，会得到看似合理却稳定点错对象的判断，不能只因为指针看起来在附近就跳过转换。</p><p>本课图采用代数坐标，x向右、y向上，明确不同于CSS屏幕旋转约定。局部矩形为x从0到40、y从0到20，并包含边界。公式把变换后空间称为screen只是命名，并不暗中把图的y轴改成向下；先固定这个约定，才能解释正90度旋转的方向。</p></section><section class="reading-section" id="section-1"><h2>按次序完成缩放、旋转与平移</h2><p>从局部点(10,5)开始，均匀放大2倍得到(20,10)；代数正90度逆时针旋转把(x,y)映成(−y,x)，得到(−10,20)；再平移(100,50)，得到(90,70)。完整映射为screen_x=100−2y、screen_y=50+2x。整个矩形变换后的范围是x60到100、y50到130。</p><p>使用齐次列向量，矩阵M=[[0,−2,100],[2,0,50],[0,0,1]]，写成M=T R S，最右操作先发生。顺序交换会改变结果，例如先平移再缩放，连平移量也会被放大。矩阵把已知操作合成，同时保留一致映射点的位置所需信息，并不是把三个动作的名称随意并列。</p></section><section class="reading-section" id="section-2"><h2>先求逆，再判断局部边界</h2><p>逆过程先减平移，再逆旋转，最后除缩放。直接解方程得局部x=(screen_y−50)/2，局部y=(100−screen_x)/2。对点击(90,70)，两式得到10与5，都落在含边界的局部矩形内，因此在本课精确合成模型中命中。这里判断的是变回去的点，不是继续拿屏幕点与旧坐标比较。</p><p>对点击(50,70)，局部x仍为10，局部y却是25，超过最大20，因此不命中。若使用原先未变换的边界，会回答另一个问题。任意角度旋转时，轴对齐外接矩形可先排除明显不在附近的点，但也可能包含图形外部区域，因此不能一概替代最终的形状判断。</p></section><section class="reading-section" id="section-3"><h2>处理不可逆变换与浏览器细节</h2><p>本例缩放非零，因此存在逆变换；缩放为0会压扁维度，使矩阵奇异，无法恢复唯一原点。真实应用须定义这类情形的行为，以及边界附近的数值容差。本课固定整数输入并包含边界，没有声称解决全部浮点误差、对象重叠优先级或复杂路径的点击规则。</p><p>浏览器指针client坐标使用CSS逻辑单位，画布底层缓冲区则可能使用设备像素。只有明确转换目标时才应使用devicePixelRatio，盲目给已对齐的CSS坐标再乘一次会造成错误。真实映射还须计入元素偏移、滚动、变换原点与祖先变换；代数算例并不意味着这些浏览器条件自动消失。</p></section><section class="reading-section" id="section-4"><h2>AI内容周围仍需要确定几何</h2><p>AI照片编辑器可以建议标签或选区，但放置与点击仍需确定的坐标转换。模型猜测“点在里面”，不能替代对几何条件求值。拖动手柄、缩放图解与可访问控件也有同样要求：视觉内容变化时，可交互目标必须同步对齐，不能让渲染和交互各用一套不相容坐标。</p><p>W3C Geometry Interfaces定义矩阵与求逆等接口，当前Pointer Events文档说明不依赖单一输入设备的指针事件。2026年12月12日核验的版本提供技术背景，并不认证本应用。本课完整轨迹与本地计算是代数教学模型，不是截图测量、浏览器一致性测试或AI编辑器选区质量评测。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>确定约定</h3><p>代数y向上，矩形含边界，不是CSS旋转约定。</p></div><div class="worked-step"><h3>正向映射</h3><p>(10,5)→(20,10)→(−10,20)→(90,70)。</p></div><div class="worked-step"><h3>反算两次点击</h3><p>(90,70)→(10,5)，(50,70)→(10,25)。</p></div><div class="worked-step"><h3>判断边界</h3><p>前者命中，后者不命中，缩放0不可逆。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>旋转图形外接矩形总与图形相同。</h3><p>任意角度下，外接框可能包含图形外的点。</p></div><div class="distinction"><h3>指针坐标总要乘设备像素比。</h3><p>只有源与目标单位需要时才做相应转换。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>产业情境</h2><p>编辑器与交互图解必须使渲染和输入使用一致几何。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI联系</h2><p>AI放置建议仍需确定的坐标变换与点击判断。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>图形向前变换，指针反向变换，再在同一坐标系判断。</li><li>编辑器与交互图解必须使渲染和输入使用一致几何。</li><li>AI放置建议仍需确定的坐标变换与点击判断。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>局部坐标</dt><dd>相对对象自身几何定义的坐标。</dd></div><div><dt>逆变换</dt><dd>撤销可逆正向映射的变换。</dd></div><div><dt>点击判断</dt><dd>判断输入点落入哪个几何对象。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.w3.org/TR/2025/CRD-geometry-1-20251204/">W3C — Geometry Interfaces Module Level 1</a><p>矩阵表示与求逆操作。</p><span>来源核对 2026-12-12</span></li><li><a href="https://www.w3.org/TR/2026/REC-pointerevents3-20260630/">W3C — Pointer Events Level 3</a><p>跨设备指针输入及坐标背景。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>结构化日志最小化、隐私计算、界面状态与坐标变换。</p><pre><code>{
+  &quot;193&quot;: {
+    &quot;allowlisted_record&quot;: {
+      &quot;timestamp&quot;: &quot;2026-12-12T09:00:00Z&quot;,
+      &quot;event&quot;: &quot;login&quot;,
+      &quot;actor&quot;: &quot;u17&quot;,
+      &quot;result&quot;: &quot;denied&quot;,
+      &quot;request_id&quot;: &quot;req-7&quot;
+    },
+    &quot;trusted_final_digest&quot;: &quot;3a42901f1608d94309da8a285343dac27584507196556fb0f01eed4b73390350&quot;,
+    &quot;tampered_matches_trusted_digest&quot;: false,
+    &quot;untrusted_replacement_digest_alone_proves_nothing&quot;: true
+  },
+  &quot;194&quot;: {
+    &quot;matches_for_zip02139_age29&quot;: 1,
+    &quot;diabetes_counts&quot;: [
+      2,
+      3
+    ],
+    &quot;add_remove_sensitivity&quot;: 1,
+    &quot;epsilon&quot;: 1,
+    &quot;laplace_scale&quot;: 1,
+    &quot;fixed_illustrative_noisy_outputs&quot;: [
+      2.4,
+      2.8
+    ],
+    &quot;common_output_2_density_ratio&quot;: 2.718281828459045,
+    &quot;two_release_basic_epsilon_bound&quot;: 2,
+    &quot;implements_private_randomized_release&quot;: false
+  },
+  &quot;195&quot;: {
+    &quot;states&quot;: [
+      &quot;draft&quot;,
+      &quot;submitting(op42)&quot;,
+      &quot;timeout_unknown&quot;,
+      &quot;reconciling(op42)&quot;,
+      &quot;success(order8)&quot;
+    ],
+    &quot;reconciled_order&quot;: 8,
+    &quot;created_orders&quot;: 1,
+    &quot;changed_payload_same_operation&quot;: &quot;rejected&quot;,
+    &quot;invalid_email_state&quot;: &quot;draft with inline error&quot;
+  },
+  &quot;196&quot;: {
+    &quot;model_axes&quot;: &quot;algebraic y-up; not a CSS rotation convention&quot;,
+    &quot;local_10_5_to_display&quot;: [
+      90,
+      70
+    ],
+    &quot;display_90_70_to_local&quot;: [
+      10.0,
+      5.0
+    ],
+    &quot;display_90_70_hits&quot;: true,
+    &quot;display_50_70_to_local&quot;: [
+      10.0,
+      25.0
+    ],
+    &quot;display_50_70_hits&quot;: false,
+    &quot;pointer_units&quot;: &quot;CSS logical units; no DPR multiplier&quot;
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Synthetic logs/privacy math; real local dedup ledger; algebraic coordinates.&quot;&quot;&quot;
+import hashlib,json,math,sqlite3
+
+def canonical(record):return json.dumps(record,sort_keys=True,separators=(&#x27;,&#x27;,&#x27;:&#x27;),ensure_ascii=False)
+
+def minimize(raw):
+    return {&#x27;timestamp&#x27;:raw[&#x27;timestamp&#x27;],&#x27;event&#x27;:&#x27;login&#x27;,&#x27;actor&#x27;:{&#x27;alice&#x27;:&#x27;u17&#x27;}[raw[&#x27;actor&#x27;]],&#x27;result&#x27;:raw[&#x27;result&#x27;],&#x27;request_id&#x27;:raw[&#x27;request_id&#x27;]}
+
+def chain(records):
+    digest=&#x27;GENESIS&#x27;
+    for record in records:digest=hashlib.sha256((digest+canonical(record)).encode()).hexdigest()
+    return digest
+
+def logging():
+    raw={&#x27;timestamp&#x27;:&#x27;2026-12-12T09:00:00Z&#x27;,&#x27;actor&#x27;:&#x27;alice&#x27;,&#x27;result&#x27;:&#x27;denied&#x27;,&#x27;request_id&#x27;:&#x27;req-7&#x27;,&#x27;password&#x27;:&#x27;fake-password&#x27;,&#x27;token&#x27;:&#x27;fake-token&#x27;,&#x27;email&#x27;:&#x27;alice@example.invalid&#x27;,&#x27;prompt&#x27;:&#x27;private fictional prompt&#x27;,&#x27;user_agent&#x27;:&#x27;browser\nforged&#x27;}
+    safe=minimize(raw);anchor=chain([safe]);tampered=dict(safe,result=&#x27;allowed&#x27;)
+    return {&#x27;allowlisted_record&#x27;:safe,&#x27;trusted_final_digest&#x27;:anchor,&#x27;tampered_matches_trusted_digest&#x27;:chain([tampered])==anchor,&#x27;untrusted_replacement_digest_alone_proves_nothing&#x27;:True}
+
+def laplace_density(output,count,scale):
+    if scale&lt;=0:raise ValueError(&#x27;positive scale required&#x27;)
+    return math.exp(-abs(output-count)/scale)/(2*scale)
+
+def privacy():
+    rows=[(&#x27;Ada&#x27;,&#x27;02139&#x27;,29,&#x27;asthma&#x27;),(&#x27;Ben&#x27;,&#x27;02140&#x27;,41,&#x27;diabetes&#x27;),(&#x27;Cy&#x27;,&#x27;02139&#x27;,37,&#x27;diabetes&#x27;),(&#x27;Di&#x27;,&#x27;02141&#x27;,29,&#x27;none&#x27;)]
+    stripped=[r[1:] for r in rows];c=sum(r[3]==&#x27;diabetes&#x27; for r in rows);neighbor=c+1
+    return {&#x27;matches_for_zip02139_age29&#x27;:sum(r[0]==&#x27;02139&#x27; and r[1]==29 for r in stripped),&#x27;diabetes_counts&#x27;:[c,neighbor],&#x27;add_remove_sensitivity&#x27;:1,&#x27;epsilon&#x27;:1,&#x27;laplace_scale&#x27;:1,&#x27;fixed_illustrative_noisy_outputs&#x27;:[c+.4,neighbor-.2],&#x27;common_output_2_density_ratio&#x27;:laplace_density(2,c,1)/laplace_density(2,neighbor,1),&#x27;two_release_basic_epsilon_bound&#x27;:2,&#x27;implements_private_randomized_release&#x27;:False}
+
+class OrderLedger:
+    def __init__(self):
+        self.db=sqlite3.connect(&#x27;:memory:&#x27;);self.db.execute(&#x27;CREATE TABLE orders(id INTEGER PRIMARY KEY,payload TEXT)&#x27;);self.db.execute(&#x27;CREATE TABLE operations(op TEXT PRIMARY KEY,payload TEXT,order_id INTEGER)&#x27;)
+    def submit(self,op,payload):
+        encoded=canonical(payload);row=self.db.execute(&#x27;SELECT payload,order_id FROM operations WHERE op=?&#x27;,(op,)).fetchone()
+        if row:
+            if row[0]!=encoded:raise ValueError(&#x27;operation payload conflict&#x27;)
+            return row[1]
+        with self.db:
+            order_id=self.db.execute(&#x27;SELECT COALESCE(MAX(id),7)+1 FROM orders&#x27;).fetchone()[0]
+            self.db.execute(&#x27;INSERT INTO orders VALUES (?,?)&#x27;,(order_id,encoded))
+            self.db.execute(&#x27;INSERT INTO operations VALUES (?,?,?)&#x27;,(op,encoded,order_id))
+        return order_id
+    def count(self):return self.db.execute(&#x27;SELECT COUNT(*) FROM orders&#x27;).fetchone()[0]
+
+def interface():
+    ledger=OrderLedger();payload={&#x27;email&#x27;:&#x27;person@example.invalid&#x27;,&#x27;amount_cents&#x27;:5000};states=[&#x27;draft&#x27;,&#x27;submitting(op42)&#x27;];ledger.submit(&#x27;op42&#x27;,payload);states+=[&#x27;timeout_unknown&#x27;,&#x27;reconciling(op42)&#x27;];order=ledger.submit(&#x27;op42&#x27;,payload);states+=[&#x27;success(order8)&#x27;]
+    try:ledger.submit(&#x27;op42&#x27;,dict(payload,amount_cents=5001))
+    except ValueError:conflict=&#x27;rejected&#x27;
+    result={&#x27;states&#x27;:states,&#x27;reconciled_order&#x27;:order,&#x27;created_orders&#x27;:ledger.count(),&#x27;changed_payload_same_operation&#x27;:conflict,&#x27;invalid_email_state&#x27;:&#x27;draft with inline error&#x27;};ledger.db.close();return result
+
+def to_display(x,y,scale=2):return (100-scale*y,50+scale*x)
+
+def to_local(sx,sy,scale=2):
+    if scale==0:raise ValueError(&#x27;singular transform&#x27;)
+    return ((sy-50)/scale,(100-sx)/scale)
+
+def hit(sx,sy):
+    x,y=to_local(sx,sy);return 0&lt;=x&lt;=40 and 0&lt;=y&lt;=20
+
+def coordinates():
+    return {&#x27;model_axes&#x27;:&#x27;algebraic y-up; not a CSS rotation convention&#x27;,&#x27;local_10_5_to_display&#x27;:list(to_display(10,5)),&#x27;display_90_70_to_local&#x27;:list(to_local(90,70)),&#x27;display_90_70_hits&#x27;:hit(90,70),&#x27;display_50_70_to_local&#x27;:list(to_local(50,70)),&#x27;display_50_70_hits&#x27;:hit(50,70),&#x27;pointer_units&#x27;:&#x27;CSS logical units; no DPR multiplier&#x27;}
+
+def run():return {&#x27;193&#x27;:logging(),&#x27;194&#x27;:privacy(),&#x27;195&#x27;:interface(),&#x27;196&#x27;:coordinates()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),ensure_ascii=False,indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/privacy-and-interface-state">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2026-06-30 · 交互式AI编辑器</p><h3>AI生成视觉内容仍需要精确输入几何</h3><p>W3C Pointer Events第3级为2026-06-30推荐标准，Geometry Interfaces定义矩阵操作。</p><p><b>课程解读：</b>AI选区界面需明确变换顺序、逆变换点击判断与坐标单位。</p><p class="metadata">核验2026-12-12。代数y向上教学模型，不是CSS旋转约定、截图测量或浏览器一致性测试。</p><a href="https://www.w3.org/TR/2026/REC-pointerevents3-20260630/">W3C — Pointer Events Level 3</a><p class="metadata"><a href="../../../zh/lessons/196-coordinate-transforms-hit-testing/index.html">196</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/195-interface-feedback-error-recovery/index.html"><span>上一课</span><strong>界面反馈、错误提示与操作恢复</strong></a><a href="../../../zh/lessons/197-event-loop-animation-timing/index.html"><span>下一课</span><strong>浏览器事件循环与动画计时</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/196.png?v=0.17.0" alt="(10,5)位于[0,40]×[0,20]; 放大2、代数转90°、平移→(90,70); ((sy−50)/2,(100−sx)/2); (90,70)内部，(50,70)外部"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

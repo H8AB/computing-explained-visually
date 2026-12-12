@@ -1,0 +1,309 @@
+{
+  "id": "197",
+  "unit_id": "T11-L3",
+  "slug": "event-loop-animation-timing",
+  "track": "T11",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T11-L3",
+    "T02-L2"
+  ],
+  "prerequisites": [
+    "11",
+    "32"
+  ],
+  "original_title_zh": "做一个可用的交互图解",
+  "original_title_en": "Making an accessible interactive explanation",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-197"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Browser event loops and animation timing",
+    "dek": "Trace task order and compute motion from time rather than callback count.",
+    "scenario": "A streaming knowledge assistant must still respond to Pause.",
+    "sections": [
+      {
+        "heading": "One busy thread can delay a visible response",
+        "paragraphs": [
+          "An AI answer arrives gradually, but the pause button seems frozen. Network delivery, model generation and browser presentation are separate processes. On the browser main thread, a running JavaScript task can occupy the same execution resource needed to handle a click and prepare interface updates. Receiving more text does not guarantee that the browser can present it immediately. The event loop coordinates opportunities for work; it does not make arbitrary synchronous code run in parallel.",
+          "This lesson uses a deliberately small scheduling model. One task prints A, registers a timer callback T, queues the reaction P of an already fulfilled Promise, and prints B. No other task or microtask is introduced. Registering either callback does not execute it immediately. The running task continues through B before the queued Promise reaction can run. The model fixes order, while leaving actual wall-clock delay and browser paint timing unspecified."
+        ]
+      },
+      {
+        "heading": "A microtask checkpoint comes before the later timer",
+        "paragraphs": [
+          "After the task completes, the relevant microtask checkpoint drains the queued reaction P. The later timer task can then print T, giving A, B, P, T. A zero-delay timer is eligible for later scheduling under timer rules; it is not a promise to interrupt the current task at zero milliseconds. Different task sources, nested timers, page visibility and competing work add constraints that this finite trace does not model.",
+          "Microtasks are useful for completing related updates before moving on, but repeatedly adding more microtasks can postpone other work. Moving a long computation into a Promise callback does not automatically yield to rendering or user input. Browser rendering has its own opportunities and conditions; there is no rule requiring a visible paint after every task or after every DOM mutation. The diagram keeps rendering separate from the guaranteed output order."
+        ]
+      },
+      {
+        "heading": "Compute motion from elapsed time",
+        "paragraphs": [
+          "Now supply synthetic animation timestamps of 0, 16 and 48 milliseconds and a constant speed of 100 pixels per second. Taking the first timestamp as the start, x equals 100 times elapsed milliseconds divided by 1000. The positions are therefore 0, 1.6 and 4.8 pixels. The missing intermediate callback does not erase elapsed time. This arithmetic describes intended positions, not three observed browser frames.",
+          "For comparison, initialise position to zero and add 1.6 pixels for each callback after the first. The same three supplied callbacks produce 0, 1.6 and 3.2 pixels. That method assumes a callback frequency instead of measuring time, so irregular scheduling changes speed. requestAnimationFrame supplies a timestamp for animation work associated with rendering opportunities, but its callback frequency depends on the environment and can pause in background contexts."
+        ]
+      },
+      {
+        "heading": "Choose a policy for pauses and long gaps",
+        "paragraphs": [
+          "A product must decide what a long gap means. An elapsed-time animation may jump to a later position after a hidden tab returns; a simulation may instead cap a time step or process several bounded updates. Those are application policies with different accuracy and responsiveness tradeoffs. Pausing must preserve a clear state transition, and resuming must define whether time spent paused counts toward progress.",
+          "To keep controls responsive, split suitable main-thread work into bounded tasks that genuinely yield, or move suitable computation to a worker. A worker cannot directly update the page DOM; it exchanges data with the main thread, which still performs interface work. Copying large data and coordinating results also cost time. Keyboard operation, an accessible pause control and reduced-motion preferences remain part of the interaction design."
+        ]
+      },
+      {
+        "heading": "Streaming AI makes scheduling visible",
+        "paragraphs": [
+          "The observed HTML Standard specifies task and microtask processing, while requestAnimationFrame documentation explains timestamp-based animation and background pauses. These are durable platform mechanisms applied to a current AI interface. A product can batch arriving answer fragments, schedule small interface updates and avoid expensive repeated layout without assuming that each network event deserves an immediate new frame.",
+          "The accompanying offline example assigns queues and timestamps; it does not launch a browser, measure a render pipeline or benchmark an AI model. A real performance investigation would distinguish task duration, input delay, rendering work and network or inference time. The mechanism tells us what to inspect and which scheduling assumptions are unsafe; the finite trace alone cannot identify the bottleneck of an actual service."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Browser event loops and animation timing",
+      "nodes": [
+        {
+          "label": "1 · Finish the task",
+          "detail": "A; register timer T; queue fulfilled-Promise reaction P; B."
+        },
+        {
+          "label": "2 · Drain the microtask",
+          "detail": "P runs at the checkpoint, before the later timer task T: A B P T."
+        },
+        {
+          "label": "3 · Use elapsed time",
+          "detail": "0/16/48 ms at 100 px/s → 0/1.6/4.8 px."
+        },
+        {
+          "label": "4 · Compare the assumption",
+          "detail": "Fixed 1.6 px per later callback → 0/1.6/3.2 px; scheduling is not a clock."
+        }
+      ],
+      "caption": "Synthetic teaching model; see assumptions.",
+      "alt": "1 · Finish the task: A; register timer T; queue fulfilled-Promise reaction P; B.；2 · Drain the microtask: P runs at the checkpoint, before the later timer task T: A B P T.；3 · Use elapsed time: 0/16/48 ms at 100 px/s → 0/1.6/4.8 px.；4 · Compare the assumption: Fixed 1.6 px per later callback → 0/1.6/3.2 px; scheduling is not a clock."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Finish the task",
+        "text": "A; register timer T; queue fulfilled-Promise reaction P; B."
+      },
+      {
+        "title": "2 · Drain the microtask",
+        "text": "P runs at the checkpoint, before the later timer task T: A B P T."
+      },
+      {
+        "title": "3 · Use elapsed time",
+        "text": "0/16/48 ms at 100 px/s → 0/1.6/4.8 px."
+      },
+      {
+        "title": "4 · Compare the assumption",
+        "text": "Fixed 1.6 px per later callback → 0/1.6/3.2 px; scheduling is not a clock."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A zero timer interrupts now.",
+        "correction": "It schedules later work; current synchronous work finishes first."
+      },
+      {
+        "claim": "A Promise automatically makes heavy work responsive.",
+        "correction": "Its microtask still runs on the same main thread in this case."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "UI teams own responsive controls as well as attractive motion."
+    },
+    "ai": {
+      "title": "AI in the mechanism",
+      "body": "Streaming answer fragments compete with other interface work."
+    },
+    "takeaways": [
+      "Separate task order from painting.",
+      "Use elapsed time for intended motion.",
+      "Define pause and long-gap policies."
+    ],
+    "glossary": [
+      {
+        "term": "Task",
+        "definition": "A scheduled unit of work processed by an event loop."
+      },
+      {
+        "term": "Microtask checkpoint",
+        "definition": "A point where queued microtasks are processed."
+      },
+      {
+        "term": "Animation timestamp",
+        "definition": "A supplied time value used to compute animation progress."
+      }
+    ]
+  },
+  "zh": {
+    "title": "浏览器事件循环与动画计时",
+    "dek": "跟踪任务顺序，用时间而非回调次数计算运动。",
+    "scenario": "知识助手流式回答时，暂停按钮仍需及时响应。",
+    "sections": [
+      {
+        "heading": "同一条忙碌线程会拖慢界面响应",
+        "paragraphs": [
+          "AI回答在逐步到达，暂停按钮却像失灵了。网络交付、模型生成和浏览器呈现是不同过程。在浏览器主线程上，正在运行的JavaScript任务可能占用处理点击和准备界面更新所需的执行资源。收到更多文字，并不保证浏览器能够马上把它画出来。事件循环安排工作机会，但不会让任意同步代码自动并行执行。",
+          "本课限定一个小型调度模型：某任务输出A，登记回调T的定时器，排入已完成Promise的反应P，再输出B。不额外加入其他任务或微任务。登记回调不等于立即执行回调，当前任务会先继续到B。这个模型固定执行先后关系，不规定现实中经过多少毫秒，也不规定浏览器在何时绘制。"
+        ]
+      },
+      {
+        "heading": "微任务检查点先于后续定时器任务",
+        "paragraphs": [
+          "当前任务结束后，相关微任务检查点处理已排队的P，之后后续定时器任务才可能输出T，因此得到A、B、P、T。延迟写为零的定时器，表示按定时器规则等待后续调度，不保证在零毫秒时打断当前任务。不同任务来源、嵌套定时器、页面可见性和竞争工作，会引入这个有限轨迹没有展开的条件。",
+          "微任务适合在继续其他工作前完成相关更新，但不断添加微任务也可能推迟其他工作。把长计算放进Promise回调，并不自动给渲染或用户输入让路。浏览器渲染有自己的机会和条件，并不存在每个任务后、每次DOM修改后都必须立即绘制的规则。图中把渲染机会与确定的输出顺序分开。"
+        ]
+      },
+      {
+        "heading": "用经过的时间计算运动位置",
+        "paragraphs": [
+          "现在给定教学时间戳0、16、48毫秒，以及每秒100像素的恒定速度。以第一个时间戳为起点，位置x等于100乘以已经过的毫秒数，再除以1000，因此三次位置分别为0、1.6、4.8像素。中间没有回调，不意味着那段时间消失了。这是在计算应有的位置，不是在报告实测的三个浏览器画面。",
+          "对照做法把初始位置设为零，第一次回调之后每次固定加1.6像素。同样三个给定回调得到0、1.6、3.2像素。这种做法假定了回调频率，没有计算时间，所以调度不规则就会改变运动速度。requestAnimationFrame为与渲染机会关联的动画工作提供时间戳，但其频率受运行环境影响，在后台页面还可能暂停。"
+        ]
+      },
+      {
+        "heading": "暂停和长时间间隔需要明确策略",
+        "paragraphs": [
+          "产品需要决定较长间隔意味着什么。按经过时间计算的动画，在隐藏标签页恢复后可能跳到较晚位置；模拟程序也可以限制单次时间步长，或进行多次有界更新。这些策略在准确性与响应速度之间有不同取舍。暂停应形成明确的状态变化，恢复时还必须定义暂停期间是否计入进度。",
+          "为了让控件及时响应，可把适合的主线程工作拆成确实让出执行机会的有界任务，或把适合的计算移到工作线程。工作线程不能直接修改页面DOM，需要与主线程交换数据，界面工作仍由主线程执行。传送大量数据与协调结果也有成本。键盘操作、可访问的暂停控件以及减少动态效果的偏好，仍然是设计的一部分。"
+        ]
+      },
+      {
+        "heading": "AI流式界面让调度问题更容易显现",
+        "paragraphs": [
+          "本次观察的HTML标准规定任务和微任务处理方式，动画接口文档说明时间戳与后台暂停。这些长期机制直接作用于当前AI界面。产品可以合并到达的回答片段，安排小批量界面更新，避免昂贵的反复布局，而不是假定每个网络事件都必须马上产生一帧画面。",
+          "配套离线例子只按给定规则安排队列和时间戳，没有启动浏览器，没有测量渲染管线，也没有测试AI模型速度。现实排查还应分清任务时长、输入等待、渲染工作、网络和推理时间。机制帮助我们决定检查对象、识别不可靠的调度假设；单凭有限轨迹不能确定实际服务的瓶颈。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "浏览器事件循环与动画计时",
+      "nodes": [
+        {
+          "label": "1 · 先完成当前任务",
+          "detail": "输出A，登记定时器T，排入已完成Promise的反应P，再输出B。"
+        },
+        {
+          "label": "2 · 处理微任务",
+          "detail": "检查点先执行P，再执行后续定时器T：A B P T。"
+        },
+        {
+          "label": "3 · 使用经过时间",
+          "detail": "0/16/48毫秒，速度100像素/秒，位置0/1.6/4.8像素。"
+        },
+        {
+          "label": "4 · 对照错误假设",
+          "detail": "后续每次回调固定加1.6像素，得到0/1.6/3.2像素；调度不是时钟。"
+        }
+      ],
+      "caption": "教学模型，条件与限制见正文。",
+      "alt": "1 · 先完成当前任务: 输出A，登记定时器T，排入已完成Promise的反应P，再输出B。；2 · 处理微任务: 检查点先执行P，再执行后续定时器T：A B P T。；3 · 使用经过时间: 0/16/48毫秒，速度100像素/秒，位置0/1.6/4.8像素。；4 · 对照错误假设: 后续每次回调固定加1.6像素，得到0/1.6/3.2像素；调度不是时钟。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 先完成当前任务",
+        "text": "输出A，登记定时器T，排入已完成Promise的反应P，再输出B。"
+      },
+      {
+        "title": "2 · 处理微任务",
+        "text": "检查点先执行P，再执行后续定时器T：A B P T。"
+      },
+      {
+        "title": "3 · 使用经过时间",
+        "text": "0/16/48毫秒，速度100像素/秒，位置0/1.6/4.8像素。"
+      },
+      {
+        "title": "4 · 对照错误假设",
+        "text": "后续每次回调固定加1.6像素，得到0/1.6/3.2像素；调度不是时钟。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "零延迟定时器会马上打断当前代码。",
+        "correction": "它登记后续工作，当前同步工作先完成。"
+      },
+      {
+        "claim": "用了Promise，长计算就不会卡界面。",
+        "correction": "本例的微任务仍在同一主线程执行。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "界面团队既要负责视觉效果，也要保证控件及时响应。"
+    },
+    "ai": {
+      "title": "机制中的AI",
+      "body": "到达的回答片段会与其他界面工作竞争执行机会。"
+    },
+    "takeaways": [
+      "分清任务顺序与绘制机会。",
+      "用经过时间计算应有位置。",
+      "明确暂停与长间隔策略。"
+    ],
+    "glossary": [
+      {
+        "term": "任务",
+        "definition": "由事件循环调度的一项工作。"
+      },
+      {
+        "term": "微任务检查点",
+        "definition": "处理已排队微任务的时机。"
+      },
+      {
+        "term": "动画时间戳",
+        "definition": "用于计算动画进度的时间值。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "html-loop",
+      "title": "WHATWG HTML: Event loops",
+      "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
+      "supports": "Task/microtask processing and rendering opportunities.",
+      "supports_zh": "任务、微任务与渲染机会。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": "2026-12-11",
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "raf",
+      "title": "MDN: requestAnimationFrame",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "supports": "Timestamp-based animation and background behavior.",
+      "supports_zh": "按时间戳计算动画与后台行为。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "wcag",
+      "title": "W3C WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "supports": "Keyboard operation and animation-related accessibility.",
+      "supports_zh": "键盘操作及动画相关可访问性。",
+      "checked": "2026-12-12",
+      "published_at": "2024-12-12",
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.0 — 2026-12-12
+
+- Publish only seasons 16–17: 24 bilingual topic articles (181–204) and 48 new built-in GPT teaching posters.
+- Explain database records and SQL, requirements and delivery, model probabilities and evaluation, access controls, privacy, interaction mechanisms and digital-industry evidence.
+- Retain the original 72-unit curriculum and its maximum of three primary articles per unit; preserve all 180 previous bilingual sources, 360 selected posters and existing URLs.
+- Add six complete offline examples with fixed inputs, recorded actual output and meaningful maintainer checks. No reader exercises or AI account is needed.
+- Archive dated primary evidence, exact image prompts, drafts and corrections, selected-art inspections, text review and release validation.
+
+
 ## 0.15.0 — 2026-12-12
 
 - Publish only seasons 14–15: 24 bilingual topic articles (157–180) and 48 new built-in GPT teaching posters.

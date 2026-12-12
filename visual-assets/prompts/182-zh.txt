@@ -1,0 +1,11 @@
+Use case: scientific-educational
+Asset type: original core teaching poster for a bilingual visual computer-science course, ZH edition.
+Generate a finished high-quality raster image exactly 1024×1536 pixels, portrait 2:3, opaque. The image itself must teach the mechanism through integrated diagrams and text. Use the existing course's warm pale paper background, dark navy crisp outlines, teal headings and arrows, orange caution accents, approachable editorial hand illustration. Large legible typography; generous spacing; disciplined four-panel vertical composition; no text clipping. Title at top must be exactly: “SQL空值、连接与汇总统计”. Main title directly names the computing subject. All teaching prose in 自然流畅的简体中文; retain required code/IDs verbatim. No bilingual mixture, no exercises, no QR codes, no fake logos. Render every quoted required value accurately. Keep symbols and arrows semantically precise.
+副标题：先跟踪空值与左连接，再相信汇总报表。
+四个图文分区：
+1. 输入小表：customers有(1,Ana)、(2,Bo)、(3,Cy)。orders列id、customer、amount（人民币分），三行(o1,1,10)、(o2,1,NULL)、(o3,2,20)。NULL明确标“金额未知”，不是零。购物报表和AI写SQL助手共同指向这些固定输入。
+2. 按客户编号LEFT JOIN，准确显示四行：Ana/o1/10；Ana/o2/NULL；Bo/o3/20；Cy/NULL/NULL。Cy行用淡色虚线占位，标“没有匹配订单”。说明“保留下来的客户行，不等于一笔订单”。
+3. 分组结果表，列“客户｜COUNT(*)｜COUNT(order_id)｜COUNT(amount)｜SUM(amount)｜AVG(amount)”。准确行Ana｜2｜2｜1｜10｜10；Bo｜1｜1｜1｜20｜20；Cy｜1｜0｜0｜NULL｜NULL。Ana平均数图示10/1=10，不是10/2。金额单位人民币分。表下显示“连接行数4；非空订单编号3”。
+4. 分叉流程：在ON中加入amount>15，仍保留Ana、Bo、Cy，仅Bo匹配订单；连接后在WHERE中写amount>15，只留下Bo。说明“WHERE只保留条件为真的行，未知也被排除”。AI写SQL助手在销售看板发布前核对预期行。标“把NULL改成0，会改变含义”。边界：“SQLite固定实例；金额缺失与没有订单是两种情况。”
+
+The flow and values are more important than decoration. Use meaningful people, source documents, database rows, timelines and interface artifacts, not a page of disconnected text cards. Include current AI/industry objects in the causal mechanism, not a detached contemporary-context box. Do not claim independent human review, learner study or a real AI benchmark.

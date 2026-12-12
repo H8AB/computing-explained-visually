@@ -1,0 +1,8 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear original editorial illustrations and polished diagrams, readable generous spacing. Large direct computing title at top, numbered logical panels with a meaningful causal flow. Use only the requested language except math, code identifiers and source names. Exact title: "安全日志、敏感信息脱敏与审计". No watermark. Content:
+副标题：保留AI工具操作证据，同时避免复制秘密。
+画商店登录与AI助手工具请求进入日志边界。原始教学输入“时间2026-12-12T09:00:00Z（虚构事件时间）”“主体alice”“事件login”“结果denied”“请求编号req-7”，另有password、token、email、prompt、含换行的user_agent。不要展示真实秘密值。筛选漏斗明确标为“允许字段清单”，不是查找替换式黑名单。
+准确输出五个结构化字段：“timestamp:2026-12-12T09:00:00Z”“event:login”“actor:u17”“result:denied”“request_id:req-7”。“alice→u17：经批准的不透明标识映射”。丢弃password、token、email、prompt、user_agent。注明“u17是假名化，不是匿名化；已丢弃user_agent中的换行无法伪造第二行”。
+用request_id连接登录决策、工具授权结果与调查视图。“JSON序列化转义保留字符串；校验事件枚举，限制字段长度；区分事件时间和采集时间”。画“受控审计存储→获授权调查者→到期删除”。“少收集可降低泄露面，也可能损失诊断上下文”。
+哈希链“记录1→记录2”，公式“h_i=SHA256(h_(i−1)||规范JSON(记录i))”“h0=GENESIS”。“篡改会改变重新计算的哈希”。醒目标注“只有相对于另行可信保存的检查点才能检测改动；能重写全部记录与哈希的攻击者可重建整条链”。“不保证内容真实，也不提供保密性”。
+主图AI提示词与检索文档标为“可能含私人数据”，默认只记“工具身份、资源范围、操作结果”，不复制全文。底注“OWASP日志文档，观察于2026-12-12。合成事件与本地哈希演示，不是生产审计认证”。
+Keep arrows causally precise and all arithmetic exact. No decorative-only diagrams.

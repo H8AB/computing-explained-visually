@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把等价购买路径与外部影响的严谨边界联系起来。"><meta name="color-scheme" content="light"><title>数字服务的可访问性与外部成本 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/202-digital-accessibility-external-costs/index.html"><meta property="og:title" content="数字服务的可访问性与外部成本"><meta property="og:description" content="把等价购买路径与外部影响的严谨边界联系起来。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/202.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="202"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/202-digital-accessibility-external-costs/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/202-digital-accessibility-external-costs/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 17 期 / 202 · 专题详解 · T12-L2 · <a href="../../../posters/zh/202.png?v=0.17.0" data-open-poster>点图放大</a></p><h1>数字服务的可访问性与外部成本</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/29-interfaces-that-make-sense/index.html">29 · 用户界面设计</a> · <a href="../../../zh/lessons/60-how-technology-shapes-social-outcomes/index.html">60 · 计算机系统的标准与社会影响</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/202.png?v=0.17.0" data-open-poster><img src="../../../posters/zh/202.png?v=0.17.0" alt="1 · 固定四条路径: 键盘、读屏器、200%文字放大、低带宽。；2 · 比较给定状态: 修改前是/否/否/是，修改后全是；虚构输入，不是审计。；3 · 修复具体障碍: 名称、焦点、状态语义、文字布局与等价轻量路径。；4 · 扩大成本边界: 排斥与生命周期影响需分别取证；没有足迹实测。" width="1024" height="1536" fetchpriority="high"></a><figcaption>教学模型，条件与限制见正文。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/202.png?v=0.17.0" download="202-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>四位购物者都需要完成相同的确认流程。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/60-how-technology-shapes-social-outcomes/index.html">计算机系统的标准与社会影响</a> · <a href="../../../zh/lessons/29-interfaces-that-make-sense/index.html">用户界面设计</a></p><section class="reading-section" id="section-0"><h2>服务效果取决于谁能够使用</h2><p>购物者无论使用鼠标、键盘、读屏器还是放大文字，都应能查看订单并完成同一笔购买。可访问性关心操作路径中的障碍，不是简单增加一个设置图标。强制使用某些人无法使用的方式，会把额外工作转嫁给他们。漂亮的AI界面可能使一人更方便，却使另一人根本无法完成交易。</p><p>有限教学模型列出键盘、读屏器、200%文字放大和低带宽四条路径，给定修改前状态为通过、失败、失败、通过，修改后全部通过。这些状态用于跟踪设计讨论，不是真实可访问性审计或参与者研究结果。四个通过标记不能证明产品全面符合标准，也不能证明它适合所有人。</p></section><section class="reading-section" id="section-1"><h2>修复真正阻断任务的机制</h2><p>按钮既需要清楚的名称，也需要能够操作的控件，而不只是画在图片上的文字。键盘焦点必须按合理顺序到达按钮，并且保持可见。状态变化需要以程序可读取的消息呈现，让读屏器用户知道订单已经接受。画一个绿色对勾，并不保证辅助技术收到状态变化。</p><p>文字增大至200%时，应保留内容与控件。这是有用的有限场景，却不是完整的WCAG重排检查，不同成功准则有各自条件。轻量文字路径可以使低带宽用户无需下载大型媒体也能实现同一目标。维持替代路径的信息和操作等价，需要测试以及持续内容维护。</p></section><section class="reading-section" id="section-2"><h2>AI应适应可用的交互路径</h2><p>AI购物助手可以展示文字回答、相关证据和明确确认，而不强制依赖语音、手势或纯图片交流。生成的替代文本可能帮助描述商品图，也可能遗漏关键细节或编造内容。负责任的流程应核查重要描述，并提供权威商品资料，不能把句子流畅当作描述准确。</p><p>更多个性化可能要求收集更多资料，数据最小化则限制到服务所需范围。这是一项设计取舍，不能成为拒绝提供可访问路径的理由。字幕、文字和键盘控件可以改善访问，而不要求用户公开疾病或诊断。应按完整任务评估障碍，包括错误恢复，不能宣称一个AI功能解决了所有可访问性问题。</p></section><section class="reading-section" id="section-3"><h2>画清成本与受影响者的边界</h2><p>顾客账单支付合同约定的商品和服务，却不一定为每种影响定价。用户可能花额外时间克服障碍，或被排除在购买流程之外。用电冷却、硬件生产和报废处理，也可能影响交易外的人。外部成本是相关交易没有充分承担或反映的负担，并非所有未列入账单的费用都自动属于外部性。</p><p>用电量、电力来源、地点和时间共同影响运行排放。制造与处置又提出超出运行用电的生命周期问题。“每次请求排放”必须说明边界、分摊方法和证据，不能从服务器图标推算。本例没有任何能源、碳或水耗实测，四项可访问性状态也完全不能说明环境表现。</p></section><section class="reading-section" id="section-4"><h2>标准指导检查，证据限定结论</h2><p>WCAG 2.2提供可测试的网页可访问性准则，WAI-ARIA规定可向辅助技术暴露的角色、状态和属性。它们帮助制定具体检查，但不能代替用户研究或完整实现评价。IEA分析把AI基础设施与能源系统影响关联起来，其宏观模型不是某个应用的碳足迹。分清这些证据范围，才能避免把好看的图误当认证。</p><p>配套程序只比较四个给定的前后状态，修改前两项通过，修改后四项通过；它没有打开网页、操作辅助技术或测量环境数量。实际服务需要审查真实交互和使用者，再按明确边界调查重要影响。长期有用的原则，是追问谁能够实现目标、谁承担隐藏工作，以及账单以外的成本由谁承受。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>1 · 固定四条路径</h3><p>键盘、读屏器、200%文字放大、低带宽。</p></div><div class="worked-step"><h3>2 · 比较给定状态</h3><p>修改前是/否/否/是，修改后全是；虚构输入，不是审计。</p></div><div class="worked-step"><h3>3 · 修复具体障碍</h3><p>名称、焦点、状态语义、文字布局与等价轻量路径。</p></div><div class="worked-step"><h3>4 · 扩大成本边界</h3><p>排斥与生命周期影响需分别取证；没有足迹实测。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>四项检查通过就认证了可访问性。</h3><p>它们只覆盖给定案例，不代表完整合规或所有用户。</p></div><div class="distinction"><h3>账单能衡量全部环境影响。</h3><p>生命周期与外部负担需要另外明确边界。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>行业情境</h2><p>产品质量包括被排除的用户和账单外影响。</p></div><div><p class="eyebrow">AI 应用</p><h2>机制中的AI</h2><p>AI辅助需要等价的文字、控制与证据路径。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>检查完整任务路径。</li><li>向辅助技术暴露状态与名称。</li><li>比较影响前明确边界。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>可访问性</dt><dd>减少不同能力使用者在操作中的障碍。</dd></div><div><dt>程序可读取语义</dt><dd>辅助技术等软件可取得的角色、名称和状态。</dd></div><div><dt>外部成本</dt><dd>相关交易未充分承担或反映的负担。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://www.w3.org/TR/WCAG22/">W3C WCAG 2.2</a><p>键盘、文字缩放、状态消息与有范围的合规准则。</p><span>来源核对 2026-12-12</span></li><li><a href="https://www.w3.org/TR/wai-aria-1.2/">W3C WAI-ARIA 1.2</a><p>可访问性语义的角色、状态和属性。</p><span>来源核对 2026-12-12</span></li><li><a href="https://www.iea.org/reports/energy-and-ai">IEA: Energy and AI</a><p>能源系统影响与模型边界，不是本应用实测。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>虚构单位成本、可访问服务路径、因果对照与接口生命周期决策。</p><pre><code>{
+  &quot;201&quot;: {
+    &quot;10000_requests&quot;: {
+      &quot;requests&quot;: 10000,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;1800&quot;,
+      &quot;surplus_cny&quot;: &quot;200&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.18&quot;
+    },
+    &quot;20000_requests&quot;: {
+      &quot;requests&quot;: 20000,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;2100&quot;,
+      &quot;surplus_cny&quot;: &quot;-100&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.105&quot;
+    },
+    &quot;max_whole_requests_without_loss&quot;: 16666,
+    &quot;16666_requests&quot;: {
+      &quot;requests&quot;: 16666,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;1999.98&quot;,
+      &quot;surplus_cny&quot;: &quot;0.02&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.1200036001440057602304092164&quot;
+    },
+    &quot;16667_requests&quot;: {
+      &quot;requests&quot;: 16667,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;2000.01&quot;,
+      &quot;surplus_cny&quot;: &quot;-0.01&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.119998200035999280014399712&quot;
+    },
+    &quot;real_provider_prices&quot;: false
+  },
+  &quot;202&quot;: {
+    &quot;fictional_purchase_paths&quot;: [
+      {
+        &quot;path&quot;: &quot;keyboard&quot;,
+        &quot;baseline_pass&quot;: true,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;screen reader&quot;,
+        &quot;baseline_pass&quot;: false,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;zoom 200%&quot;,
+        &quot;baseline_pass&quot;: false,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;low bandwidth&quot;,
+        &quot;baseline_pass&quot;: true,
+        &quot;revised_pass&quot;: true
+      }
+    ],
+    &quot;before_passed&quot;: 2,
+    &quot;after_passed&quot;: 4,
+    &quot;actual_accessibility_audit&quot;: false,
+    &quot;energy_or_carbon_measurements&quot;: null
+  },
+  &quot;203&quot;: {
+    &quot;fictional_self_selected&quot;: {
+      &quot;adopters&quot;: [
+        8,
+        10
+      ],
+      &quot;nonadopters&quot;: [
+        6,
+        10
+      ],
+      &quot;difference_percentage_points&quot;: 20.0,
+      &quot;interpretation&quot;: &quot;association, possible selection/confounding&quot;
+    },
+    &quot;separate_fictional_random_assignment&quot;: {
+      &quot;assigned_AI&quot;: [
+        16,
+        20
+      ],
+      &quot;assigned_control&quot;: [
+        12,
+        20
+      ],
+      &quot;difference_percentage_points&quot;: 20.0,
+      &quot;interpretation&quot;: &quot;assignment contrast under randomization and outcome assumptions; small sample, not a general productivity claim&quot;
+    },
+    &quot;actual_experiment&quot;: false
+  },
+  &quot;204&quot;: {
+    &quot;frozen_old_cases&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;candidate_cases&quot;: [
+      true,
+      false,
+      true
+    ],
+    &quot;candidate_decision&quot;: &quot;blocked&quot;,
+    &quot;fixed_cases&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;fixed_decision&quot;: &quot;canary&quot;,
+    &quot;after_successful_canary&quot;: &quot;promote&quot;,
+    &quot;retired_old_with_approved_replacement&quot;: &quot;approved replacement&quot;,
+    &quot;retired_old_without_approved_replacement&quot;: &quot;refuse: no approved available route&quot;,
+    &quot;live_API_called&quot;: false
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Fictional CNY economics, access checks, causal contrasts and migration gates.&quot;&quot;&quot;
+from decimal import Decimal,ROUND_FLOOR
+import json
+
+def number(value):return format(value.normalize(),&#x27;f&#x27;)
+
+def costs(requests,subscribers=100):
+    if type(requests) is not int or requests&lt;0 or type(subscribers) is not int or subscribers&lt;0:raise ValueError(&#x27;nonnegative integer counts required&#x27;)
+    revenue=Decimal(subscribers)*20;cost=Decimal(1500)+Decimal(&#x27;.03&#x27;)*requests
+    return {&#x27;requests&#x27;:requests,&#x27;revenue_cny&#x27;:number(revenue),&#x27;cost_cny&#x27;:number(cost),&#x27;surplus_cny&#x27;:number(revenue-cost),&#x27;average_cost_cny_per_request&#x27;:number(cost/requests) if requests else None}
+
+def pricing():
+    return {&#x27;10000_requests&#x27;:costs(10000),&#x27;20000_requests&#x27;:costs(20000),&#x27;max_whole_requests_without_loss&#x27;:int(((Decimal(2000)-1500)/Decimal(&#x27;.03&#x27;)).to_integral_value(rounding=ROUND_FLOOR)),&#x27;16666_requests&#x27;:costs(16666),&#x27;16667_requests&#x27;:costs(16667),&#x27;real_provider_prices&#x27;:False}
+
+def accessibility():
+    names=[&#x27;keyboard&#x27;,&#x27;screen reader&#x27;,&#x27;zoom 200%&#x27;,&#x27;low bandwidth&#x27;];before=[True,False,False,True];after=[True]*4
+    return {&#x27;fictional_purchase_paths&#x27;:[{&#x27;path&#x27;:n,&#x27;baseline_pass&#x27;:b,&#x27;revised_pass&#x27;:a} for n,b,a in zip(names,before,after)],&#x27;before_passed&#x27;:sum(before),&#x27;after_passed&#x27;:sum(after),&#x27;actual_accessibility_audit&#x27;:False,&#x27;energy_or_carbon_measurements&#x27;:None}
+
+def difference(success_a,total_a,success_b,total_b):
+    if not 0&lt;=success_a&lt;=total_a or not 0&lt;=success_b&lt;=total_b or total_a&lt;=0 or total_b&lt;=0:raise ValueError(&#x27;valid counts required&#x27;)
+    return round(100*(success_a/total_a-success_b/total_b),6)
+
+def causal():
+    return {&#x27;fictional_self_selected&#x27;:{&#x27;adopters&#x27;:[8,10],&#x27;nonadopters&#x27;:[6,10],&#x27;difference_percentage_points&#x27;:difference(8,10,6,10),&#x27;interpretation&#x27;:&#x27;association, possible selection/confounding&#x27;},&#x27;separate_fictional_random_assignment&#x27;:{&#x27;assigned_AI&#x27;:[16,20],&#x27;assigned_control&#x27;:[12,20],&#x27;difference_percentage_points&#x27;:difference(16,20,12,20),&#x27;interpretation&#x27;:&#x27;assignment contrast under randomization and outcome assumptions; small sample, not a general productivity claim&#x27;},&#x27;actual_experiment&#x27;:False}
+
+def migration_gate(cases,gates,canary_passed=False):
+    required={&#x27;retention&#x27;,&#x27;schema&#x27;,&#x27;auth&#x27;}
+    if not cases or not all(cases) or set(gates)!=required or not all(gates.values()):return &#x27;blocked&#x27;
+    return &#x27;promote&#x27; if canary_passed else &#x27;canary&#x27;
+
+def route(old_active,replacement_approved):
+    if old_active:return &#x27;old service available; rollback may be considered&#x27;
+    return &#x27;approved replacement&#x27; if replacement_approved else &#x27;refuse: no approved available route&#x27;
+
+def lifecycle():
+    gates={&#x27;retention&#x27;:True,&#x27;schema&#x27;:True,&#x27;auth&#x27;:True}
+    return {&#x27;frozen_old_cases&#x27;:[True,True,True],&#x27;candidate_cases&#x27;:[True,False,True],&#x27;candidate_decision&#x27;:migration_gate([True,False,True],gates),&#x27;fixed_cases&#x27;:[True]*3,&#x27;fixed_decision&#x27;:migration_gate([True]*3,gates),&#x27;after_successful_canary&#x27;:migration_gate([True]*3,gates,True),&#x27;retired_old_with_approved_replacement&#x27;:route(False,True),&#x27;retired_old_without_approved_replacement&#x27;:route(False,False),&#x27;live_API_called&#x27;:False}
+
+def run():return {&#x27;201&#x27;:pricing(),&#x27;202&#x27;:accessibility(),&#x27;203&#x27;:causal(),&#x27;204&#x27;:lifecycle()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/pricing-access-evidence-lifecycle">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">发布 2024-12-12 · 可访问AI任务与更广成本边界</p><h3>可访问AI任务与更广成本边界</h3><p>观察的W3C标准规定可访问性准则与语义，IEA把AI与能源系统影响关联。</p><p><b>课程解读：</b>检查完整购买路径，分别说明环境和生命周期边界，不把顾客账单等同全部负担。</p><p class="metadata">四项虚构状态不是合规审计，200%文字案例不是完整重排测试，无应用足迹实测；IEA2025-04-10与W3C日期不同。</p><a href="https://www.w3.org/TR/WCAG22/">W3C WCAG2.2; WAI-ARIA1.2; IEA Energy and AI</a><p class="metadata"><a href="../../../zh/lessons/202-digital-accessibility-external-costs/index.html">202</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/201-software-pricing-unit-economics/index.html"><span>上一课</span><strong>软件订阅、按量计费与单位成本</strong></a><a href="../../../zh/lessons/203-technology-adoption-causal-evidence/index.html"><span>下一课</span><strong>技术采用数据、因果关系与实验依据</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/202.png?v=0.17.0" alt="1 · 固定四条路径: 键盘、读屏器、200%文字放大、低带宽。；2 · 比较给定状态: 修改前是/否/否/是，修改后全是；虚构输入，不是审计。；3 · 修复具体障碍: 名称、焦点、状态语义、文字布局与等价轻量路径。；4 · 扩大成本边界: 排斥与生命周期影响需分别取证；没有足迹实测。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

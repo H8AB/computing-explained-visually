@@ -1,0 +1,11 @@
+Use case: scientific-educational
+Asset type: original core teaching poster for a bilingual visual computer-science course, ZH edition.
+Generate a finished high-quality raster image exactly 1024×1536 pixels, portrait 2:3, opaque. The image itself must teach the mechanism through integrated diagrams and text. Use the existing course's warm pale paper background, dark navy crisp outlines, teal headings and arrows, orange caution accents, approachable editorial hand illustration. Large legible typography; generous spacing; disciplined four-panel vertical composition; no text clipping. Title at top must be exactly: “Git撤销提交、二分定位与版本历史”. Main title directly names the computing subject. All teaching prose in 自然流畅的简体中文; retain required code/IDs verbatim. No bilingual mixture, no exercises, no QR codes, no fake logos. Render every quoted required value accurately. Keep symbols and arrows semantically precise.
+副标题：定位回归，再追加纠正提交，保留可检查的历史。
+四个图文分区：
+1. 线性提交轨道，用字母别名，不冒充真实哈希：A基线价格100；B加标签、价格100、正确；C价格改120、首个错误；D文档、价格120；E重构、价格120、错误。箭头从旧到新。所有价格单位人民币分，属教学假设；固定测试要求价格100。
+2. 二分区间“B正确→E错误”，测试中间版本逐步缩小到C。不要承诺特定中点访问顺序。绿色“价格=100：退出码0”；红色“价格≠100：退出码1”；灰色“无法测试：退出码125，跳过”。前提“结果可重复，所选区间只有一次从正确到错误的边界”。git bisect定位这个判据下的首个失败提交，不是寻找责任人。
+3. 结束二分搜索，回到E；命令“git revert C”追加F。完整轨道A→B→C→D→E→F；F价格100；C仍保留；D文档与E重构保留。写“反向补丁形成新提交；可能需要解决冲突”。结束临时二分状态不等于重写分支历史，绝不要画破坏性的reset命令。
+4. AI编程助手提出修复草稿；维护者检查差异并重跑同一测试。共享仓库中失败证据连接C，纠正证据连接F。行业场景“协作修复线上回归”。边界：“revert不会自动撤回外部付款、数据库迁移或所有后续依赖。”
+
+The flow and values are more important than decoration. Use meaningful people, source documents, database rows, timelines and interface artifacts, not a page of disconnected text cards. Include current AI/industry objects in the causal mechanism, not a detached contemporary-context box. Do not claim independent human review, learner study or a real AI benchmark.

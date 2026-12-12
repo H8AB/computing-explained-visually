@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。"><meta name="color-scheme" content="light"><title>网页会话、Cookie与跨站请求防护 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/192-web-sessions-cookies-csrf/index.html"><meta property="og:title" content="网页会话、Cookie与跨站请求防护"><meta property="og:description" content="Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/192.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="192"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/192-web-sessions-cookies-csrf/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/192-web-sessions-cookies-csrf/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 16 期 / 192 · 专题详解 · T10-L2 · <a href="../../../posters/zh/192.png?v=0.16.0" data-open-poster>点图放大</a></p><h1>网页会话、Cookie与跨站请求防护</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/17-internet-addresses-and-rules/index.html">17 · 互联网地址与协议</a> · <a href="../../../zh/lessons/46-why-one-lock-is-not-enough/index.html">46 · TLS、会话与访问控制</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/192.png?v=0.16.0" data-open-poster><img src="../../../posters/zh/192.png?v=0.16.0" alt="sid_demo→alice; POST+精确来源+令牌; 修改前检查会话、来源、令牌; 200/403/401；GET405" width="1024" height="1536" fetchpriority="high"></a><figcaption>Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/192.png?v=0.16.0" download="192-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>购物用户登录后也会打开其他网站。即使浏览器或AI助手能复用会话，修改资料仍须遵守商店的请求策略。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/46-why-one-lock-is-not-enough/index.html">TLS、会话与访问控制</a> · <a href="../../../zh/lessons/17-internet-addresses-and-rules/index.html">互联网地址与协议</a></p><section class="reading-section" id="section-0"><h2>会话把身份接到后续请求</h2><p>浏览器会话使服务器能把后续请求关联到先前认证的用户。虚构商店用Cookie中的sid_demo查询服务器会话，得到alice。这个值刻意做得简短，只为教学；真实会话标识需要合适的不可预测性、传输保护与生命周期管理。符号查表不是可直接部署的会话管理系统，也没有测试浏览器保存Cookie的全部细节。</p><p>Cookie属性各有职责。Secure限制通过安全传输发送；HttpOnly阻止普通页面脚本读取Cookie；SameSite限制部分跨站发送。它们不能把Cookie变成“用户有意修改这项内容”的证据。浏览器管理的凭据可随请求自动携带，不必每次重输密码，因此必须分清已登录身份与某次操作的合法来源。</p></section><section class="reading-section" id="section-1"><h2>跟踪正常修改请求</h2><p>商店页从服务器取得绑定本次会话的合成令牌csrf_demo，随后向/profile/change提交POST，带会话Cookie、Origin https://shop.example与匹配令牌。本课明确策略依次检查会话、精确来源与绑定会话的令牌，全部通过后才修改资料，返回200。这里的令牌不能与会话Cookie混为同一个检查。</p><p>检查先后顺序有实际意义：如果先修改后拒绝，错误返回也不能自动收回已经发生的变化。CSRF令牌要求正常页面在预定请求中提供服务器认可的值，不应泄露到网址或日志。生产系统宜按框架所支持的部署条件使用防护，而不是只照抄一张流程图；代理、来源解析与接口形式都会改变设计条件。</p></section><section class="reading-section" id="section-2"><h2>解释跨站风险，也说明浏览器条件</h2><p>跨站请求伪造的典型情形，是不可信页面试图向用户已经登录的网站发出修改请求。关键在于浏览器管理的凭据可能自动随请求发送，即使目标网站并没有提供发起操作的页面。某些破坏性操作不需要攻击页面读到响应，因此“读不到结果”不等于“请求没有效果”。</p><p>跨站请求并非总会带Cookie。SameSite设置、顶层导航、方法、浏览器行为，以及“站点”和“来源”的区别，都会影响结果。Lax下某些顶层安全方法导航仍可携带Cookie，所以用GET修改状态很危险。本课接口绝不通过GET修改，可运行模型对该方法返回405，但并未声称模拟所有浏览器规则。</p></section><section class="reading-section" id="section-3"><h2>逐项计算接受与拒绝</h2><p>会话有效、来源恰为商店、令牌匹配时得到200；仅去掉令牌，其他条件保留，得到403；把来源改成https://evil.example，即使令牌匹配也得到403；没有会话则得到401。这些是本课封闭策略的确定输出，并非所有应用必须采用相同状态码的通用规范。</p><p>真实部署须明确来源头缺失时怎么办，正确解析来源并处理代理配置。CORS主要控制浏览器代码何时可读取响应，不能阻止全部跨站请求发送。跨站脚本若能在可信页面内运行，可绕过多种CSRF防护；输出处理、登录后更新会话标识、退出与到期失效仍需分别设计。</p></section><section class="reading-section" id="section-4"><h2>AI浏览器助手仍在同一边界内</h2><p>AI浏览器助手能帮助填写资料，但自然语言确认不是密码学令牌，也不能取代服务器检查。它操作的浏览器仍有普通Cookie和来源。产品应取得适合该操作的用户授权，应用同时独立执行技术请求策略；用户表达意愿和服务器核验请求分别解决问题，不能相互充当已经完成的证明。</p><p>2026年12月12日观察的OWASP跨站请求防护资料介绍多种机制及部署限制。本例仅使用本地符号请求与刻意虚构的标识，没有浏览器攻击或真实网络操作。目标是区分身份、请求来源与操作检查，以便读者评价受支持的框架方案，而不是误以为给Cookie加一个属性就解决了全部风险。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>识别会话</h3><p>虚构会话表把sid_demo映射到alice。</p></div><div class="worked-step"><h3>接受正常POST</h3><p>会话、商店来源与csrf_demo匹配→200。</p></div><div class="worked-step"><h3>拒绝缺失或外来信息</h3><p>缺令牌或来源错误→403，无会话→401。</p></div><div class="worked-step"><h3>保持安全方法无修改</h3><p>对本修改接口发送GET→405，不改变状态。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>HttpOnly可以阻止CSRF。</h3><p>它限制脚本读取，并不阻止所有自动携带凭据的请求。</p></div><div class="distinction"><h3>CORS阻止全部跨站请求。</h3><p>读取响应与发送请求属于不同浏览器控制。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>产业情境</h2><p>会话生命周期与框架防护须匹配部署环境和代理假设。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI联系</h2><p>AI辅助点击产生的仍是普通浏览器请求，必须经服务器验证。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。</li><li>会话生命周期与框架防护须匹配部署环境和代理假设。</li><li>AI辅助点击产生的仍是普通浏览器请求，必须经服务器验证。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>会话</dt><dd>服务器认可的请求间身份连续关系。</dd></div><div><dt>跨站请求伪造</dt><dd>利用浏览器自动凭据发起用户不期望的跨站操作。</dd></div><div><dt>来源</dt><dd>由协议、主机与端口共同标识的网页来源。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP — Cross-Site Request Forgery Prevention Cheat Sheet</a><p>令牌、来源与Cookie防护的职责及限制。</p><span>来源核对 2026-12-12</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie">MDN — Set-Cookie header</a><p>Secure、HttpOnly和SameSite的Cookie语义；属性不能替代明确的请求授权检查。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>固定分类、蒸馏、授权与网页请求防护示例。</p><pre><code>{
+  &quot;189&quot;: {
+    &quot;threshold_0.5&quot;: {
+      &quot;TP&quot;: 3,
+      &quot;FP&quot;: 1,
+      &quot;FN&quot;: 1,
+      &quot;TN&quot;: 3,
+      &quot;precision&quot;: 0.75,
+      &quot;recall&quot;: 0.75
+    },
+    &quot;threshold_0.7&quot;: {
+      &quot;TP&quot;: 2,
+      &quot;FP&quot;: 1,
+      &quot;FN&quot;: 2,
+      &quot;TN&quot;: 3,
+      &quot;precision&quot;: 0.6666666666666666,
+      &quot;recall&quot;: 0.5
+    },
+    &quot;brier&quot;: 0.175,
+    &quot;high_score_bin&quot;: {
+      &quot;size&quot;: 3,
+      &quot;mean_prediction&quot;: 0.8,
+      &quot;observed_positive_fraction&quot;: 0.6666666666666666
+    }
+  },
+  &quot;190&quot;: {
+    &quot;soft_target_cross_entropy_nats&quot;: 0.828631,
+    &quot;unit_temperature_logit_gradient&quot;: [
+      -0.1,
+      0.1,
+      0.0
+    ],
+    &quot;separate_storage_example&quot;: {
+      &quot;float32_weight_bytes&quot;: 32,
+      &quot;int8_weight_bytes&quot;: 8,
+      &quot;scale_metadata_excluded&quot;: true
+    },
+    &quot;trained_model_or_speed_measurement&quot;: false
+  },
+  &quot;191&quot;: [
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: true
+    },
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv8&quot;,
+      &quot;allowed&quot;: false
+    },
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;delete&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: false
+    },
+    {
+      &quot;user&quot;: &quot;admin&quot;,
+      &quot;action&quot;: &quot;delete&quot;,
+      &quot;record&quot;: &quot;inv8&quot;,
+      &quot;allowed&quot;: true
+    },
+    {
+      &quot;user&quot;: null,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: false
+    }
+  ],
+  &quot;192&quot;: {
+    &quot;valid&quot;: 200,
+    &quot;missing_token&quot;: 403,
+    &quot;wrong_origin&quot;: 403,
+    &quot;no_session&quot;: 401,
+    &quot;GET_mutation&quot;: 405,
+    &quot;fictional_cookie_flags&quot;: [
+      &quot;Secure&quot;,
+      &quot;HttpOnly&quot;,
+      &quot;SameSite=Lax&quot;
+    ]
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Finite, synthetic AI metrics and explicit authorization/request policies.&quot;&quot;&quot;
+import json,math
+SCORES=[.9,.8,.7,.6,.4,.3,.2,.1]
+LABELS=[1,1,0,1,0,1,0,0]
+
+def confusion(scores,labels,threshold):
+    if len(scores)!=len(labels) or not scores:raise ValueError(&#x27;paired nonempty data required&#x27;)
+    result=dict(TP=0,FP=0,FN=0,TN=0)
+    for score,label in zip(scores,labels):
+        key=(&#x27;TP&#x27; if label else &#x27;FP&#x27;) if score&gt;=threshold else (&#x27;FN&#x27; if label else &#x27;TN&#x27;);result[key]+=1
+    result[&#x27;precision&#x27;]=result[&#x27;TP&#x27;]/(result[&#x27;TP&#x27;]+result[&#x27;FP&#x27;]) if result[&#x27;TP&#x27;]+result[&#x27;FP&#x27;] else None
+    result[&#x27;recall&#x27;]=result[&#x27;TP&#x27;]/(result[&#x27;TP&#x27;]+result[&#x27;FN&#x27;]) if result[&#x27;TP&#x27;]+result[&#x27;FN&#x27;] else None
+    return result
+
+def classification():
+    high=[(p,y) for p,y in zip(SCORES,LABELS) if p&gt;=.7]
+    return {&#x27;threshold_0.5&#x27;:confusion(SCORES,LABELS,.5),&#x27;threshold_0.7&#x27;:confusion(SCORES,LABELS,.7),&#x27;brier&#x27;:round(sum((p-y)**2 for p,y in zip(SCORES,LABELS))/len(SCORES),6),&#x27;high_score_bin&#x27;:{&#x27;size&#x27;:len(high),&#x27;mean_prediction&#x27;:round(sum(p for p,y in high)/len(high),6),&#x27;observed_positive_fraction&#x27;:sum(y for p,y in high)/len(high)}}
+
+def distillation(teacher=(.7,.2,.1),student=(.6,.3,.1)):
+    if len(teacher)!=len(student) or not math.isclose(sum(teacher),1) or not math.isclose(sum(student),1) or any(p&lt;=0 for p in student):raise ValueError(&#x27;aligned normalized positive student probabilities required&#x27;)
+    return {&#x27;soft_target_cross_entropy_nats&#x27;:round(-sum(q*math.log(p) for q,p in zip(teacher,student)),6),&#x27;unit_temperature_logit_gradient&#x27;:[round(p-q,6) for q,p in zip(teacher,student)],&#x27;separate_storage_example&#x27;:{&#x27;float32_weight_bytes&#x27;:8*4,&#x27;int8_weight_bytes&#x27;:8,&#x27;scale_metadata_excluded&#x27;:True},&#x27;trained_model_or_speed_measurement&#x27;:False}
+
+def authorize(user,action,record):
+    owners={&#x27;inv7&#x27;:&#x27;alice&#x27;,&#x27;inv8&#x27;:&#x27;bob&#x27;}
+    if user not in [&#x27;alice&#x27;,&#x27;admin&#x27;] or record not in owners or action not in [&#x27;read&#x27;,&#x27;delete&#x27;]:return False
+    return user==&#x27;admin&#x27; or (action==&#x27;read&#x27; and owners[record]==user)
+
+def access():
+    cases=[(&#x27;alice&#x27;,&#x27;read&#x27;,&#x27;inv7&#x27;),(&#x27;alice&#x27;,&#x27;read&#x27;,&#x27;inv8&#x27;),(&#x27;alice&#x27;,&#x27;delete&#x27;,&#x27;inv7&#x27;),(&#x27;admin&#x27;,&#x27;delete&#x27;,&#x27;inv8&#x27;),(None,&#x27;read&#x27;,&#x27;inv7&#x27;)]
+    return [{&#x27;user&#x27;:u,&#x27;action&#x27;:a,&#x27;record&#x27;:r,&#x27;allowed&#x27;:authorize(u,a,r)} for u,a,r in cases]
+
+def profile_change(session,origin,token,method=&#x27;POST&#x27;):
+    if method!=&#x27;POST&#x27;:return 405
+    if session!=&#x27;sid_demo&#x27;:return 401
+    if origin!=&#x27;https://shop.example&#x27; or token!=&#x27;csrf_demo&#x27;:return 403
+    return 200
+
+def sessions():
+    return {&#x27;valid&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;missing_token&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,None),&#x27;wrong_origin&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://other.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;no_session&#x27;:profile_change(None,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;GET_mutation&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;,&#x27;GET&#x27;),&#x27;fictional_cookie_flags&#x27;:[&#x27;Secure&#x27;,&#x27;HttpOnly&#x27;,&#x27;SameSite=Lax&#x27;]}
+
+def run():return {&#x27;189&#x27;:classification(),&#x27;190&#x27;:distillation(),&#x27;191&#x27;:access(),&#x27;192&#x27;:sessions()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/model-decisions-and-web-access">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-12 · 浏览器会话与AI助手</p><h3>自动凭据需要Cookie属性以外的请求防护</h3><p>当前OWASP资料说明令牌、来源与SameSite职责及跨站请求条件。</p><p><b>课程解读：</b>把已认证会话查询与修改请求验证分开，AI驱动浏览器操作也适用。</p><p class="metadata">观察于2026-12-12，发布日期未知。本地明确来源加令牌策略不是通用部署方案或浏览器攻击，GET绝不修改。</p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP — Cross-Site Request Forgery Prevention Cheat Sheet</a><p class="metadata"><a href="../../../zh/lessons/192-web-sessions-cookies-csrf/index.html">192</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/191-authentication-authorization-threat-models/index.html"><span>上一课</span><strong>身份认证、操作授权与威胁建模</strong></a><a href="../../../zh/lessons/193-security-logs-redaction-auditing/index.html"><span>下一课</span><strong>安全日志、敏感信息脱敏与审计</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/192.png?v=0.16.0" alt="sid_demo→alice; POST+精确来源+令牌; 修改前检查会话、来源、令牌; 200/403/401；GET405"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

@@ -1,0 +1,8 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear accessible original editorial illustrations, polished diagrams with generous spacing. Large directly readable main title at top, numbered logical panels, a meaningful causal flow, never decorative category cards. Use only the requested edition language except mathematical symbols, code identifiers and source names. Render exact text and arithmetic, no extra claims, no watermark. Main title EXACT: "网页会话、Cookie与跨站请求防护". Content and diagram specification:
+副标题：会话Cookie标识浏览器，并不能证明操作意图。
+画shop.example服务器会话表“sid_demo→alice”，浏览器Cookie“sid_demo”，标注“Secure：仅HTTPS传输”“HttpOnly：页面脚本不能读取”“SameSite=Lax：限制部分跨站发送，不是完整CSRF防护”。说明“全部标识均为虚构”。
+正常商店页从服务器取得csrf_demo，浏览器自动携带会话Cookie。“POST /profile/change”“Origin: https://shop.example”“CSRF令牌: csrf_demo”。服务器有向流程“检查会话→精确核对来源→核对绑定会话的令牌→修改状态”，结果“200接受”。
+画不可信evil.example页面指向同一修改接口，标明“浏览器可能自动附带凭据；仅有Cookie不能证明用户有意操作”。“跨站请求并非总带Cookie，取决于SameSite规则与请求情境”。
+清楚列出本课固定策略：“会话有效+来源匹配+令牌匹配→200”“缺少令牌→403”“来源为evil.example，即使令牌匹配→403”“没有会话→401”。“全部检查先于修改；GET绝不修改状态”。“这是明确的来源+令牌教学策略，不是通用部署配方”。
+把AI浏览器助手画在真实浏览器边界内：“自然语言确认不是CSRF令牌，仍须正常会话与服务器检查”。“CORS控制读取响应，不能阻止所有跨站请求发送”。“XSS可绕过多种CSRF防护；登录后更新会话标识，退出与到期使会话失效”。底注“OWASP跨站请求防护文档，观察于2026-12-12；仅符号请求，无真实攻击”。
+Keep diagram arrows causally correct. Fit all required text with excellent typography, no tiny prose blocks.

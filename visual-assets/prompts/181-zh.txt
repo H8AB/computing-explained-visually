@@ -1,0 +1,11 @@
+Use case: scientific-educational
+Asset type: original core teaching poster for a bilingual visual computer-science course, ZH edition.
+Generate a finished high-quality raster image exactly 1024×1536 pixels, portrait 2:3, opaque. The image itself must teach the mechanism through integrated diagrams and text. Use the existing course's warm pale paper background, dark navy crisp outlines, teal headings and arrows, orange caution accents, approachable editorial hand illustration. Large legible typography; generous spacing; disciplined four-panel vertical composition; no text clipping. Title at top must be exactly: “数据库记录、数据来源与修改历史”. Main title directly names the computing subject. All teaching prose in 自然流畅的简体中文; retain required code/IDs verbatim. No bilingual mixture, no exercises, no QR codes, no fake logos. Render every quoted required value accurately. Keep symbols and arrows semantically precise.
+副标题：订单改正后，当前值与来源证据都要保留。
+四个图文紧密结合的教学分区，必须逐字准确：
+1. 收银小票进入数据库。显示receipt-R7、订单O42、版本1、net_amount_cents=120、currency=CNY。标注“记录的是主张，不能单凭记录证明交易”。O42主键标识订单；(order_id,revision)唯一键标识一条历史。
+2. 清晰的两行修改账本，列名“版本｜净额（人民币分）｜来源”，行“1｜120｜receipt-R7”“2｜100｜refund-F2”。refund-F2文件写“退款20分”。“追加更正”箭头指向第2行，绝不擦掉第1行。“当前值”指针准确指向版本2：“当前净额=100分”。
+3. 版本2显示两个时钟：“生效10:00”“录入10:05”，说明“退款先生效，五分钟后录入”。事务括号包住“追加历史＋更新当前值”，写“全部成功，或全部不做”。操作者clerk-3只是身份标签，不要虚构数字签名。
+4. AI报表助手读取O42当前净额100分，并连接两份来源文件与两个版本，提问“哪个版本？什么来源？谁作修改？”输出“可追溯报表”；另用放大镜核对外部小票。行业与AI须融入这一流程，标注“退款争议”“AI证据链接”。底部边界：“修改历史解释记录如何改变；仍需权限、备份与来源核实。”
+
+The flow and values are more important than decoration. Use meaningful people, source documents, database rows, timelines and interface artifacts, not a page of disconnected text cards. Include current AI/industry objects in the causal mechanism, not a detached contemporary-context box. Do not claim independent human review, learner study or a real AI benchmark.

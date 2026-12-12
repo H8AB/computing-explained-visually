@@ -1,0 +1,309 @@
+{
+  "id": "203",
+  "unit_id": "T12-L3",
+  "slug": "technology-adoption-causal-evidence",
+  "track": "T12",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T12-L3",
+    "T09-L5"
+  ],
+  "prerequisites": [
+    "67",
+    "70"
+  ],
+  "original_title_zh": "做一份基于证据的技术调查",
+  "original_title_en": "Conducting an evidence-based technology investigation",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-203"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Technology adoption data, causality and experimental evidence",
+    "dek": "Same numerical gap, different evidence: selection versus random assignment.",
+    "scenario": "An organisation asks whether a knowledge assistant improves verified completion.",
+    "sections": [
+      {
+        "heading": "Adoption and improvement are different quantities",
+        "paragraphs": [
+          "An organisation reads that AI adoption is growing and asks whether a knowledge assistant will improve verified task completion. Adoption counts who uses a technology under a defined question and time window. A causal effect asks how an outcome would differ under a change in exposure or assignment. High adoption can coexist with small, large, uneven or harmful effects; neither the direction nor size of those effects follows from an adoption percentage.",
+          "This article expands evidence interpretation within the existing investigation unit. Unlike an adoption chart or a source checklist alone, it traces selection, random assignment and a defined outcome. Both numerical tables are explicitly fictional teaching data, and no study was run. Their common twenty-percentage-point gap is chosen to show that identical arithmetic can support very different interpretations when the data-generating process differs."
+        ]
+      },
+      {
+        "heading": "Self-selection leaves a missing counterfactual",
+        "paragraphs": [
+          "In the first fictional table, ten people choose to use AI and eight complete the task, giving 80%. Ten others do not choose AI and six complete it, giving 60%. The observed difference is twenty percentage points. It is an association between chosen use and completion. We have not observed how the same people would have performed under the other condition, which is the counterfactual needed for an individual causal comparison.",
+          "Prior skill and workload can influence both adoption and completion. More experienced people might choose AI, or people with especially hard tasks might seek it out. Either pattern can change the observed gap even if AI has a different effect from that suggested by the raw comparison. Recording these variables can improve analysis, but statistical adjustment does not automatically remove unmeasured confounding or an inaccurate outcome definition."
+        ]
+      },
+      {
+        "heading": "Random assignment changes the comparison",
+        "paragraphs": [
+          "A separate fictional example assigns twenty people to AI and twenty to control. Sixteen assigned to AI complete the task, versus twelve assigned to control: 80% minus 60%, again twenty percentage points in this sample. Under valid random allocation, the groups are comparable in expectation before treatment. Randomisation reduces systematic selection, but it does not force small samples to have identical prior skill or workload.",
+          "Interpreting an assignment contrast requires a consistent outcome, appropriate follow-up and assumptions about interference: one group should not quietly supply the other group with answers. Assignment is also different from actual use. Some offered AI may decline it, and controls may obtain it elsewhere. Comparing groups as assigned addresses the effect of that assignment policy; isolating the effect of actual usage requires additional design or assumptions."
+        ]
+      },
+      {
+        "heading": "A survey estimate needs its definition attached",
+        "paragraphs": [
+          "To read an AI adoption estimate, retain the target population, respondent, exact question, reference period, unit of analysis, weighting and uncertainty. A percentage of firms is not a percentage of workers, and employment weighting changes the meaning. Reported use during a recent interval differs from planned use, occasional experimentation or intensive production deployment. Changes in a question can produce a discontinuity that should not be narrated as pure behavioural growth.",
+          "The Federal Reserve’s observed April 2026 note compares surveys and explains how respondent and unit differences affect reported adoption. The Census June 2026 release describes its AI supplement’s November 2025 to February 2026 collection window. These are concrete reasons to inspect metadata. Neither source turns an adoption survey into a randomised productivity experiment, and we import no headline adoption rate into the fictional tables."
+        ]
+      },
+      {
+        "heading": "Match a claim to the evidence it needs",
+        "paragraphs": [
+          "A decision about an assistant can combine descriptive adoption information with appropriately designed outcome evidence, costs, risks and local implementation constraints. A vendor case study may suggest a mechanism or a promising task, yet its selected participants and comparison condition matter. A randomised result from one workplace still needs judgment before transfer to another task, organisation or language; credible causality is not the same as universal applicability.",
+          "The offline companion computes two differences from the supplied counts. It conducts no experiment, estimates no confidence interval and makes no statistical-significance claim. Small samples and invented outcomes cannot establish a real productivity benefit. Keeping the question and research design visible lets a reader distinguish what the arithmetic describes, what a design might identify under assumptions and what remains unknown."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Technology adoption data, causality and experimental evidence",
+      "nodes": [
+        {
+          "label": "1 · Self-selected fictional groups",
+          "detail": "AI 8/10 = 80%; non-AI 6/10 = 60%; association gap 20 percentage points."
+        },
+        {
+          "label": "2 · Trace confounding",
+          "detail": "Prior skill/workload can affect both chosen use and completion."
+        },
+        {
+          "label": "3 · Separate assigned groups",
+          "detail": "AI 16/20 vs control 12/20 → 20 pp sample contrast; valid randomisation assumptions required."
+        },
+        {
+          "label": "4 · Preserve the scope",
+          "detail": "Assignment is not actual use; adoption is not productivity; no study or significance result."
+        }
+      ],
+      "caption": "Synthetic teaching model; see assumptions.",
+      "alt": "1 · Self-selected fictional groups: AI 8/10 = 80%; non-AI 6/10 = 60%; association gap 20 percentage points.; 2 · Trace confounding: Prior skill/workload can affect both chosen use and completion.; 3 · Separate assigned groups: AI 16/20 vs control 12/20 → 20 pp sample contrast; valid randomisation assumptions required.; 4 · Preserve the scope: Assignment is not actual use; adoption is not productivity; no study or significance result."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Self-selected fictional groups",
+        "text": "AI 8/10 = 80%; non-AI 6/10 = 60%; association gap 20 percentage points."
+      },
+      {
+        "title": "2 · Trace confounding",
+        "text": "Prior skill/workload can affect both chosen use and completion."
+      },
+      {
+        "title": "3 · Separate assigned groups",
+        "text": "AI 16/20 vs control 12/20 → 20 pp sample contrast; valid randomisation assumptions required."
+      },
+      {
+        "title": "4 · Preserve the scope",
+        "text": "Assignment is not actual use; adoption is not productivity; no study or significance result."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A 20 pp adoption-group gap proves AI caused 20 pp improvement.",
+        "correction": "Selection and confounding remain possible."
+      },
+      {
+        "claim": "Random assignment guarantees equal small groups.",
+        "correction": "It provides comparability in expectation, with sampling variation."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Organisations need defined outcomes and credible comparisons before claiming benefits."
+    },
+    "ai": {
+      "title": "AI in the mechanism",
+      "body": "AI adoption surveys answer descriptive questions, not automatic productivity effects."
+    },
+    "takeaways": [
+      "Attach definitions to adoption rates.",
+      "Separate association from assignment effects.",
+      "State uncertainty and transfer limits."
+    ],
+    "glossary": [
+      {
+        "term": "Counterfactual",
+        "definition": "The outcome under an alternative condition that was not observed for that case."
+      },
+      {
+        "term": "Confounder",
+        "definition": "A factor influencing both exposure selection and the outcome."
+      },
+      {
+        "term": "Assignment effect",
+        "definition": "Effect of the assigned policy, which can differ from actual-use effects."
+      }
+    ]
+  },
+  "zh": {
+    "title": "技术采用数据、因果关系与实验依据",
+    "dek": "同样的数值差距，分别来自自选与随机分配。",
+    "scenario": "组织想知道知识助手是否提高了核验后的完成情况。",
+    "sections": [
+      {
+        "heading": "采用情况与效果提升是不同数量",
+        "paragraphs": [
+          "组织看到AI采用增加，想知道知识助手能否提高已核验任务的完成情况。采用数据按特定问题和时段统计谁在使用；因果效应则追问改变使用或分配条件后，结果会怎样不同。高采用可以与很小、很大、不均衡甚至有害的效果并存，采用百分比本身不能确定效果方向和大小。",
+          "本课在原有调查单元内展开证据解释，不只展示采用图或来源清单，而是跟踪选择、随机分配与明确结果。两份数值表全部是虚构教学数据，没有开展研究。刻意让两者都相差20个百分点，是为了说明：算术一样，数据产生方式不同，能够支持的解释就不同。"
+        ]
+      },
+      {
+        "heading": "自行选择缺少关键反事实",
+        "paragraphs": [
+          "第一份虚构表中，10人选择使用AI，8人完成任务，为80%；另10人不选择AI，6人完成，为60%，观察差距为20个百分点。这说明自行选择的使用与完成相关。我们没有观察同一批人在另一条件下会怎样表现，而个体因果比较需要的正是这个反事实。",
+          "先前技能和工作负荷可能同时影响采用与完成。经验较多的人可能更愿意采用AI，任务特别困难的人也可能更想寻求帮助。两种情况都能改变观察差距，即使AI的真实作用不同于原始比较暗示的效果。记录这些因素有助分析，但统计调整并不会自动消除未观测混杂或不准确的结果定义。"
+        ]
+      },
+      {
+        "heading": "随机分配改变比较基础",
+        "paragraphs": [
+          "另一份独立的虚构示例，把20人分配到AI组、20人分配到对照组，分别16人与12人完成，即80%减60%，本样本仍相差20个百分点。有效随机分配使两组在干预前于期望意义上可比，减少系统性选择；它并不保证小样本中的先前技能或工作负荷恰好完全一致。",
+          "解释分配差距还需要统一结果定义、适当随访，以及关于组间干扰的假设，例如一组不能悄悄给另一组提供答案。分配也不同于实际使用：被提供AI的人可能不用，对照者也可能从别处取得AI。按原分配比较，回答的是这项分配政策的效果；识别实际使用的效果，需要更多设计或假设。"
+        ]
+      },
+      {
+        "heading": "调查估计必须带着定义一起读",
+        "paragraphs": [
+          "阅读AI采用估计时，应保留目标总体、回答者、问题原文、参照时段、统计单位、权重和不确定性。企业占比不同于从业者占比，按就业加权还会改变含义。近期使用、未来计划、偶尔试用和生产中的深度部署不是同一条件。问题措辞改变可能导致序列断点，不能把所有上升都讲成纯粹行为变化。",
+          "本次观察的美联储2026年4月说明比较多种调查，解释回答者与统计单位差异怎样影响采用估计。人口普查局2026年6月公告说明AI补充问题的收集窗口为2025年11月至2026年2月。这些事实具体说明为什么要检查元数据。两者都没有把采用调查变成随机生产率实验，本课也没有把新闻采用率填入虚构表。"
+        ]
+      },
+      {
+        "heading": "让结论对应它真正需要的证据",
+        "paragraphs": [
+          "判断是否部署助手，可以结合描述性采用资料、经过适当设计的结果证据、成本、风险和本地实施条件。厂商案例可能提出有用机制或任务，但仍需检查入选参与者和比较条件。某个工作场所的随机结果，转用于另一任务、组织或语言前也需要判断；可信因果不等于普遍适用。",
+          "配套离线程序只从给定数量计算两个差值，没有开展实验，没有估计置信区间，也没有统计显著性结论。小样本与虚构结果不能证明真实生产率收益。让问题与研究设计始终可见，读者才能区分算术描述了什么、设计在假设下可能识别什么，以及哪些仍然未知。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "技术采用数据、因果关系与实验依据",
+      "nodes": [
+        {
+          "label": "1 · 自选虚构组",
+          "detail": "AI为8/10=80%，非AI为6/10=60%；关联差距20个百分点。"
+        },
+        {
+          "label": "2 · 跟踪混杂",
+          "detail": "先前技能、工作负荷可同时影响选择使用与完成。"
+        },
+        {
+          "label": "3 · 独立的分配示例",
+          "detail": "AI为16/20，对照12/20；样本相差20个百分点，需有效随机化等条件。"
+        },
+        {
+          "label": "4 · 保留范围",
+          "detail": "分配不等于实际使用，采用不等于生产率；没有研究或显著性结果。"
+        }
+      ],
+      "caption": "教学模型，条件与限制见正文。",
+      "alt": "1 · 自选虚构组: AI为8/10=80%，非AI为6/10=60%；关联差距20个百分点。；2 · 跟踪混杂: 先前技能、工作负荷可同时影响选择使用与完成。；3 · 独立的分配示例: AI为16/20，对照12/20；样本相差20个百分点，需有效随机化等条件。；4 · 保留范围: 分配不等于实际使用，采用不等于生产率；没有研究或显著性结果。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 自选虚构组",
+        "text": "AI为8/10=80%，非AI为6/10=60%；关联差距20个百分点。"
+      },
+      {
+        "title": "2 · 跟踪混杂",
+        "text": "先前技能、工作负荷可同时影响选择使用与完成。"
+      },
+      {
+        "title": "3 · 独立的分配示例",
+        "text": "AI为16/20，对照12/20；样本相差20个百分点，需有效随机化等条件。"
+      },
+      {
+        "title": "4 · 保留范围",
+        "text": "分配不等于实际使用，采用不等于生产率；没有研究或显著性结果。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "采用组相差20个百分点，就证明AI导致提高20个百分点。",
+        "correction": "选择与混杂仍然可能解释差距。"
+      },
+      {
+        "claim": "随机分配保证小组完全一样。",
+        "correction": "它提供期望意义上的可比性，仍有抽样波动。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "组织宣称收益前，需要明确结果与可信比较。"
+    },
+    "ai": {
+      "title": "机制中的AI",
+      "body": "AI采用调查回答描述问题，不自动证明生产率效应。"
+    },
+    "takeaways": [
+      "为采用率保留统计定义。",
+      "分清关联与分配效应。",
+      "说明不确定性与迁移边界。"
+    ],
+    "glossary": [
+      {
+        "term": "反事实",
+        "definition": "某个案例在未观察到的另一条件下会有的结果。"
+      },
+      {
+        "term": "混杂因素",
+        "definition": "同时影响使用选择与结果的因素。"
+      },
+      {
+        "term": "分配效应",
+        "definition": "所分配政策的效应，可能不同于实际使用效应。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "fed-adoption",
+      "title": "Federal Reserve: Monitoring AI Adoption in the U.S. Economy",
+      "url": "https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html",
+      "supports": "Survey question, respondent, unit and weighting differences; data through 2025.",
+      "supports_zh": "调查问题、回答者、单位与权重差异；资料截至2025年。",
+      "checked": "2026-12-12",
+      "published_at": "2026-04-03",
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "census-release",
+      "title": "U.S. Census Bureau: BTOS June 18, 2026 release",
+      "url": "https://www.census.gov/newsroom/press-releases/2026/btos-june-18.html",
+      "supports": "AI supplement collection 2025-11-17 to 2026-02-08; population scope.",
+      "supports_zh": "AI补充问题收集期2025-11-17至2026-02-08及总体范围。",
+      "checked": "2026-12-12",
+      "published_at": "2026-06-18",
+      "document_updated_at": "2026-06-17",
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "nist-random",
+      "title": "NIST/SEMATECH Handbook: Completely randomized designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
+      "supports": "Random allocation in experimental designs; not the fictional data.",
+      "supports_zh": "实验设计中的随机分配；不是虚构数据来源。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

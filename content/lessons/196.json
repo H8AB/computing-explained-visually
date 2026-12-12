@@ -1,0 +1,294 @@
+{
+  "id": "196",
+  "unit_id": "T11-L1",
+  "slug": "coordinate-transforms-hit-testing",
+  "track": "T11",
+  "level": "L1",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T11-L1",
+    "T11-L2"
+  ],
+  "prerequisites": [
+    "30",
+    "31"
+  ],
+  "original_title_zh": "像素、坐标与交互状态",
+  "original_title_en": "Pixels, coordinates and interaction state",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-196"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Graphics coordinate transforms and hit testing",
+    "dek": "Transform geometry forward, transform the pointer backward and test in a common coordinate system.",
+    "scenario": "An AI photo editor rotates and scales a selection. A pointer position must still resolve to the correct object instead of relying on where the original rectangle used to be.",
+    "sections": [
+      {
+        "heading": "Name the coordinate systems before comparing points",
+        "paragraphs": [
+          "A point is meaningful only with a coordinate system and units. An object may store its shape in local coordinates while rendering it through transformations into another space. Pointer input arrives in yet another convention unless the application deliberately aligns them. Comparing values from different spaces can produce a plausible-looking click test that consistently selects the wrong object.",
+          "Our teaching diagram uses algebraic axes with x right and y up. It is explicitly not the CSS screen rotation convention. The local rectangle includes x from 0 to 40 and y from 0 to 20, including its boundary. We call the transformed space screen in the equations only as a label; it does not silently change the diagram’s y direction."
+        ]
+      },
+      {
+        "heading": "Follow scale, rotation and translation in order",
+        "paragraphs": [
+          "Start at local point (10,5). Uniform scaling by 2 gives (20,10). An algebraic positive 90-degree counterclockwise rotation maps (x,y) to (−y,x), giving (−10,20). Translation by (100,50) then gives (90,70). The full mapping is screen_x=100−2y and screen_y=50+2x. The transformed rectangle spans x from 60 to 100 and y from 50 to 130.",
+          "Using homogeneous column vectors, the matrix is M=[[0,−2,100],[2,0,50],[0,0,1]], with M=T R S. The rightmost transformation acts first. Reordering the operations changes the result: translating before scaling would also scale the translation. A single matrix is useful because it combines a known sequence while preserving the information needed to map points consistently."
+        ]
+      },
+      {
+        "heading": "Invert the mapping before applying local bounds",
+        "paragraphs": [
+          "To undo the transformation, subtract translation, apply inverse rotation and divide by the scale. Solving the equations directly gives local_x=(screen_y−50)/2 and local_y=(100−screen_x)/2. For pointer(90,70), these give 10 and 5. Both lie within the rectangle’s inclusive bounds, so this pointer hits the object in the exact synthetic model.",
+          "For pointer(50,70), local_x is still 10 but local_y becomes 25, beyond the maximum 20, so it misses. Testing against the old untransformed bounds would answer a different question. For arbitrary rotated shapes, an axis-aligned bounding box can be a useful preliminary rejection test, but it may include points outside the actual shape and therefore cannot always serve as the final hit test."
+        ]
+      },
+      {
+        "heading": "Handle singular transforms and browser coordinate details",
+        "paragraphs": [
+          "The inverse exists here because the scale is nonzero. A zero scale collapses a dimension and makes the matrix singular, so a unique inverse point cannot be recovered. Actual applications need a defined behavior for such cases and appropriate numerical tolerance near boundaries. This lesson fixes exact integer inputs and inclusive edges rather than claiming to solve all floating-point or overlapping-object selection rules.",
+          "Browser pointer client coordinates use CSS logical units, while a canvas backing store may use device pixels. A devicePixelRatio multiplier is appropriate only within a deliberately chosen conversion; applying it blindly to already matching CSS coordinates causes an error. Element offset, scrolling, transform origin and ancestor transforms must be included when constructing the real mapping. The algebraic example does not assume those browser details disappear."
+        ]
+      },
+      {
+        "heading": "Use deterministic geometry around AI-generated content",
+        "paragraphs": [
+          "An AI photo editor may propose a label or selection, but placement and hit testing still need deterministic coordinate conversion. A model’s guess that a click is inside cannot substitute for evaluating the relevant geometry. The same separation matters for drag handles, zoomed diagrams and accessible controls: visual content and interactive targets must remain aligned as transforms change.",
+          "W3C Geometry Interfaces provides matrix and inverse operations, while current Pointer Events documentation describes device-independent pointer input. The versions verified December 12, 2026 establish the technical context; they do not certify this application. Our complete numeric trace and offline calculations are an algebraic teaching model, not screenshot measurement, a browser conformance test or an evaluation of an AI editor’s selection quality."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Graphics coordinate transforms and hit testing",
+      "nodes": [
+        {
+          "label": "Local",
+          "detail": "(10,5) in[0,40]×[0,20]"
+        },
+        {
+          "label": "Forward",
+          "detail": "Scale 2, rotate+90°, translate(100,50)→(90,70)"
+        },
+        {
+          "label": "Inverse",
+          "detail": "((sy−50)/2,(100−sx)/2)"
+        },
+        {
+          "label": "Hit test",
+          "detail": "(90,70)inside;(50,70)outside"
+        }
+      ],
+      "caption": "Transform geometry forward, transform the pointer backward and test in a common coordinate system.",
+      "alt": "(10,5) in[0,40]×[0,20]; Scale 2, rotate+90°, translate(100,50)→(90,70); ((sy−50)/2,(100−sx)/2); (90,70)inside;(50,70)outside"
+    },
+    "walkthrough": [
+      {
+        "title": "Set convention",
+        "text": "Algebraic y-up, inclusive rectangle, not CSS rotation."
+      },
+      {
+        "title": "Map forward",
+        "text": "(10,5)→(20,10)→(−10,20)→(90,70)."
+      },
+      {
+        "title": "Invert two pointers",
+        "text": "(90,70)→(10,5);(50,70)→(10,25)."
+      },
+      {
+        "title": "Apply bounds",
+        "text": "The first hits, the second misses; scale 0 has no inverse."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A rotated bounding box always equals the shape.",
+        "correction": "At arbitrary angles the box can include outside points."
+      },
+      {
+        "claim": "Always multiply pointer coordinates by DPR.",
+        "correction": "Convert only when the source and target units require it."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Editors and interactive diagrams need consistent geometry across rendering and input."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "AI placement proposals still require deterministic coordinate transforms and hit tests."
+    },
+    "takeaways": [
+      "Transform geometry forward, transform the pointer backward and test in a common coordinate system.",
+      "Editors and interactive diagrams need consistent geometry across rendering and input.",
+      "AI placement proposals still require deterministic coordinate transforms and hit tests."
+    ],
+    "glossary": [
+      {
+        "term": "Local coordinates",
+        "definition": "Coordinates defined relative to the object’s own geometry."
+      },
+      {
+        "term": "Inverse transform",
+        "definition": "A mapping undoing an invertible forward transformation."
+      },
+      {
+        "term": "Hit testing",
+        "definition": "Determining which geometry contains an input point."
+      }
+    ]
+  },
+  "zh": {
+    "title": "图形坐标变换与点击判断",
+    "dek": "图形向前变换，指针反向变换，再在同一坐标系判断。",
+    "scenario": "AI照片编辑器旋转并缩放选区后，点击仍须找到正确对象，不能继续用原先未变换的位置判断。",
+    "sections": [
+      {
+        "heading": "比较坐标之前先说清坐标系",
+        "paragraphs": [
+          "一个点的数字只有连同坐标系和单位才有意义。对象可在局部坐标中保存形状，再经变换绘制到另一个空间；指针输入若未主动对齐，又可能采用其他约定。把不同空间的数字直接比较，会得到看似合理却稳定点错对象的判断，不能只因为指针看起来在附近就跳过转换。",
+          "本课图采用代数坐标，x向右、y向上，明确不同于CSS屏幕旋转约定。局部矩形为x从0到40、y从0到20，并包含边界。公式把变换后空间称为screen只是命名，并不暗中把图的y轴改成向下；先固定这个约定，才能解释正90度旋转的方向。"
+        ]
+      },
+      {
+        "heading": "按次序完成缩放、旋转与平移",
+        "paragraphs": [
+          "从局部点(10,5)开始，均匀放大2倍得到(20,10)；代数正90度逆时针旋转把(x,y)映成(−y,x)，得到(−10,20)；再平移(100,50)，得到(90,70)。完整映射为screen_x=100−2y、screen_y=50+2x。整个矩形变换后的范围是x60到100、y50到130。",
+          "使用齐次列向量，矩阵M=[[0,−2,100],[2,0,50],[0,0,1]]，写成M=T R S，最右操作先发生。顺序交换会改变结果，例如先平移再缩放，连平移量也会被放大。矩阵把已知操作合成，同时保留一致映射点的位置所需信息，并不是把三个动作的名称随意并列。"
+        ]
+      },
+      {
+        "heading": "先求逆，再判断局部边界",
+        "paragraphs": [
+          "逆过程先减平移，再逆旋转，最后除缩放。直接解方程得局部x=(screen_y−50)/2，局部y=(100−screen_x)/2。对点击(90,70)，两式得到10与5，都落在含边界的局部矩形内，因此在本课精确合成模型中命中。这里判断的是变回去的点，不是继续拿屏幕点与旧坐标比较。",
+          "对点击(50,70)，局部x仍为10，局部y却是25，超过最大20，因此不命中。若使用原先未变换的边界，会回答另一个问题。任意角度旋转时，轴对齐外接矩形可先排除明显不在附近的点，但也可能包含图形外部区域，因此不能一概替代最终的形状判断。"
+        ]
+      },
+      {
+        "heading": "处理不可逆变换与浏览器细节",
+        "paragraphs": [
+          "本例缩放非零，因此存在逆变换；缩放为0会压扁维度，使矩阵奇异，无法恢复唯一原点。真实应用须定义这类情形的行为，以及边界附近的数值容差。本课固定整数输入并包含边界，没有声称解决全部浮点误差、对象重叠优先级或复杂路径的点击规则。",
+          "浏览器指针client坐标使用CSS逻辑单位，画布底层缓冲区则可能使用设备像素。只有明确转换目标时才应使用devicePixelRatio，盲目给已对齐的CSS坐标再乘一次会造成错误。真实映射还须计入元素偏移、滚动、变换原点与祖先变换；代数算例并不意味着这些浏览器条件自动消失。"
+        ]
+      },
+      {
+        "heading": "AI内容周围仍需要确定几何",
+        "paragraphs": [
+          "AI照片编辑器可以建议标签或选区，但放置与点击仍需确定的坐标转换。模型猜测“点在里面”，不能替代对几何条件求值。拖动手柄、缩放图解与可访问控件也有同样要求：视觉内容变化时，可交互目标必须同步对齐，不能让渲染和交互各用一套不相容坐标。",
+          "W3C Geometry Interfaces定义矩阵与求逆等接口，当前Pointer Events文档说明不依赖单一输入设备的指针事件。2026年12月12日核验的版本提供技术背景，并不认证本应用。本课完整轨迹与本地计算是代数教学模型，不是截图测量、浏览器一致性测试或AI编辑器选区质量评测。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "图形坐标变换与点击判断",
+      "nodes": [
+        {
+          "label": "局部",
+          "detail": "(10,5)位于[0,40]×[0,20]"
+        },
+        {
+          "label": "正向",
+          "detail": "放大2、代数转90°、平移→(90,70)"
+        },
+        {
+          "label": "逆向",
+          "detail": "((sy−50)/2,(100−sx)/2)"
+        },
+        {
+          "label": "点击判断",
+          "detail": "(90,70)内部，(50,70)外部"
+        }
+      ],
+      "caption": "图形向前变换，指针反向变换，再在同一坐标系判断。",
+      "alt": "(10,5)位于[0,40]×[0,20]; 放大2、代数转90°、平移→(90,70); ((sy−50)/2,(100−sx)/2); (90,70)内部，(50,70)外部"
+    },
+    "walkthrough": [
+      {
+        "title": "确定约定",
+        "text": "代数y向上，矩形含边界，不是CSS旋转约定。"
+      },
+      {
+        "title": "正向映射",
+        "text": "(10,5)→(20,10)→(−10,20)→(90,70)。"
+      },
+      {
+        "title": "反算两次点击",
+        "text": "(90,70)→(10,5)，(50,70)→(10,25)。"
+      },
+      {
+        "title": "判断边界",
+        "text": "前者命中，后者不命中，缩放0不可逆。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "旋转图形外接矩形总与图形相同。",
+        "correction": "任意角度下，外接框可能包含图形外的点。"
+      },
+      {
+        "claim": "指针坐标总要乘设备像素比。",
+        "correction": "只有源与目标单位需要时才做相应转换。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "编辑器与交互图解必须使渲染和输入使用一致几何。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "AI放置建议仍需确定的坐标变换与点击判断。"
+    },
+    "takeaways": [
+      "图形向前变换，指针反向变换，再在同一坐标系判断。",
+      "编辑器与交互图解必须使渲染和输入使用一致几何。",
+      "AI放置建议仍需确定的坐标变换与点击判断。"
+    ],
+    "glossary": [
+      {
+        "term": "局部坐标",
+        "definition": "相对对象自身几何定义的坐标。"
+      },
+      {
+        "term": "逆变换",
+        "definition": "撤销可逆正向映射的变换。"
+      },
+      {
+        "term": "点击判断",
+        "definition": "判断输入点落入哪个几何对象。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "geometry",
+      "title": "W3C — Geometry Interfaces Module Level 1",
+      "url": "https://www.w3.org/TR/2025/CRD-geometry-1-20251204/",
+      "supports": "Matrix representations and inverse operations.",
+      "supports_zh": "矩阵表示与求逆操作。",
+      "checked": "2026-12-12",
+      "published_at": "2025-12-04",
+      "publication_date_status": "known",
+      "observed_at": "2026-12-12",
+      "source_version": "Published source version dated 2025-12-04"
+    },
+    {
+      "id": "pointer",
+      "title": "W3C — Pointer Events Level 3",
+      "url": "https://www.w3.org/TR/2026/REC-pointerevents3-20260630/",
+      "supports": "Pointer input and coordinate context across devices.",
+      "supports_zh": "跨设备指针输入及坐标背景。",
+      "checked": "2026-12-12",
+      "published_at": "2026-06-30",
+      "publication_date_status": "known",
+      "observed_at": "2026-12-12",
+      "source_version": "Published source version dated 2026-06-30"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

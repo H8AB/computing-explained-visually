@@ -1,0 +1,112 @@
+{
+  "201": {
+    "10000_requests": {
+      "requests": 10000,
+      "revenue_cny": "2000",
+      "cost_cny": "1800",
+      "surplus_cny": "200",
+      "average_cost_cny_per_request": "0.18"
+    },
+    "20000_requests": {
+      "requests": 20000,
+      "revenue_cny": "2000",
+      "cost_cny": "2100",
+      "surplus_cny": "-100",
+      "average_cost_cny_per_request": "0.105"
+    },
+    "max_whole_requests_without_loss": 16666,
+    "16666_requests": {
+      "requests": 16666,
+      "revenue_cny": "2000",
+      "cost_cny": "1999.98",
+      "surplus_cny": "0.02",
+      "average_cost_cny_per_request": "0.1200036001440057602304092164"
+    },
+    "16667_requests": {
+      "requests": 16667,
+      "revenue_cny": "2000",
+      "cost_cny": "2000.01",
+      "surplus_cny": "-0.01",
+      "average_cost_cny_per_request": "0.119998200035999280014399712"
+    },
+    "real_provider_prices": false
+  },
+  "202": {
+    "fictional_purchase_paths": [
+      {
+        "path": "keyboard",
+        "baseline_pass": true,
+        "revised_pass": true
+      },
+      {
+        "path": "screen reader",
+        "baseline_pass": false,
+        "revised_pass": true
+      },
+      {
+        "path": "zoom 200%",
+        "baseline_pass": false,
+        "revised_pass": true
+      },
+      {
+        "path": "low bandwidth",
+        "baseline_pass": true,
+        "revised_pass": true
+      }
+    ],
+    "before_passed": 2,
+    "after_passed": 4,
+    "actual_accessibility_audit": false,
+    "energy_or_carbon_measurements": null
+  },
+  "203": {
+    "fictional_self_selected": {
+      "adopters": [
+        8,
+        10
+      ],
+      "nonadopters": [
+        6,
+        10
+      ],
+      "difference_percentage_points": 20.0,
+      "interpretation": "association, possible selection/confounding"
+    },
+    "separate_fictional_random_assignment": {
+      "assigned_AI": [
+        16,
+        20
+      ],
+      "assigned_control": [
+        12,
+        20
+      ],
+      "difference_percentage_points": 20.0,
+      "interpretation": "assignment contrast under randomization and outcome assumptions; small sample, not a general productivity claim"
+    },
+    "actual_experiment": false
+  },
+  "204": {
+    "frozen_old_cases": [
+      true,
+      true,
+      true
+    ],
+    "candidate_cases": [
+      true,
+      false,
+      true
+    ],
+    "candidate_decision": "blocked",
+    "fixed_cases": [
+      true,
+      true,
+      true
+    ],
+    "fixed_decision": "canary",
+    "after_successful_canary": "promote",
+    "retired_old_with_approved_replacement": "approved replacement",
+    "retired_old_without_approved_replacement": "refuse: no approved available route",
+    "live_API_called": false
+  }
+}

@@ -1,0 +1,8 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear accessible original editorial illustrations, polished diagrams with generous spacing. Large directly readable main title at top, numbered logical panels, a meaningful causal flow, never decorative category cards. Use only the requested edition language except mathematical symbols, code identifiers and source names. Render exact text and arithmetic, no extra claims, no watermark. Main title EXACT: "分类阈值、混淆矩阵与概率校准". Content and diagram specification:
+副标题：八条AI消息标记，区分决策规则与概率质量。
+画消息审核面板连接排序数据表，表头“概率p”“真实标签y”，八行必须准确：.9 1；.8 1；.7 0；.6 1；.4 0；.3 1；.2 0；.1 0。注明“合成留出数据；正类=需要复核”。阈值.5的虚线放.6之后，阈值.7的虚线放.7之后。规则“p≥阈值时判为正类”。
+并排两个清楚的混淆矩阵，行“真实1、真实0”，列“预测1、预测0”：阈值.5矩阵[[3,1],[1,3]]；阈值.7矩阵[[2,2],[1,3]]。旁注“TP正确标记、FP误标、FN漏标、TN正确放行”。
+矩阵下：“阈值.5：精确率3/4，召回率3/4”；“阈值.7：精确率2/3，召回率2/4”。“本例提高阈值后召回率下降，精确率也未提高”。
+概率校准图：“高分组.7、.8、.9；平均概率.8；实际正类2/3”。“Brier分数=Σ(p−y)²/8=.175；它并非只衡量校准”。“校准良好的.8表示同类情形中约80%为正，不代表单条消息必然正确”。
+画审核员结合误报成本、漏报损失与复核容量选择AI消息阈值，这些对象必须在图中。底注：“校准与最终评估使用分开的数据。八条合成样本不能证明真实AI可靠性。来源：scikit-learn校准文档；观察于2026-12-12。”
+Keep diagram arrows causally correct. Fit all required text with excellent typography, no tiny prose blocks.

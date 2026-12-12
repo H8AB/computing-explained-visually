@@ -1,0 +1,292 @@
+{
+  "id": "182",
+  "unit_id": "T07-L3",
+  "slug": "sql-null-joins-aggregates",
+  "track": "T07",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T07-L3",
+    "T07-L1"
+  ],
+  "prerequisites": [
+    "19",
+    "21"
+  ],
+  "original_title_zh": "建立一个可查询的小世界",
+  "original_title_en": "Build a small queryable world",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-182"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "SQL NULLs, joins and aggregate results",
+    "dek": "Missing amounts and unmatched customers change what SQL counts.",
+    "scenario": "An AI-assisted sales dashboard must retain the intended customers.",
+    "sections": [
+      {
+        "heading": "NULL is a marker with consequences",
+        "paragraphs": [
+          "Our synthetic sales report has customers Ana, Bo and Cy with IDs 1, 2 and 3. Orders are o1 for Ana with amount 10, o2 for Ana with amount NULL, and o3 for Bo with amount 20. Amounts are integer CNY cents. NULL marks an unknown amount on an existing order; it is different from a known amount of zero and from having no order.",
+          "A comparison such as NULL>15 is unknown rather than true. WHERE retains only rows for which its condition is true, so that row is removed. Use IS NULL to test for the missing marker; writing amount=NULL does not mean the same thing. SQL’s treatment of unknown values is part of the query’s meaning, not merely a display convention."
+        ]
+      },
+      {
+        "heading": "A LEFT JOIN preserves a row, not an event",
+        "paragraphs": [
+          "Join customers to orders on the customer identifier. Ana matches two orders and therefore appears twice; Bo matches once; Cy matches none. LEFT JOIN still supplies one Cy row with NULL order fields. The complete result is Ana/o1/10, Ana/o2/NULL, Bo/o3/20 and Cy/NULL/NULL: four rows representing three actual orders.",
+          "The customer identifier is a primary key, and orders refer to it. If another joined table contains several matching rows per order, the result can multiply again. This fan-out can inflate a sum without any arithmetic bug. Before aggregation, identify what one row means and check uniqueness assumptions at every join boundary. DISTINCT is not a universal repair for a wrongly specified relationship."
+        ]
+      },
+      {
+        "heading": "Count the unit that the report actually needs",
+        "paragraphs": [
+          "Grouped by customer, COUNT(*) counts result rows; COUNT(order_id) counts non-NULL order identifiers; COUNT(amount) counts known amounts. Ana returns 2, 2, 1; Bo 1, 1, 1; Cy 1, 0, 0. Thus Cy’s preserved row does not falsely become an order when the query counts the order key. Across the join, COUNT(*)=4 while COUNT(order_id)=3.",
+          "SQLite SUM and AVG use non-NULL amount inputs. Ana’s sum is 10 and average 10/1=10, not 10/2. Bo’s sum and average are 20. Cy has no non-NULL amounts, so both SUM and AVG are NULL here. COALESCE(SUM(amount), 0) may be useful for a specified report, but it replaces missing-result meaning with a business decision rather than revealing an observed zero."
+        ]
+      },
+      {
+        "heading": "Put the filter at the intended stage",
+        "paragraphs": [
+          "With amount>15 inside the ON condition, the query seeks matching qualifying orders while preserving all three customers. Only Bo has a qualifying order; Ana and Cy receive unmatched placeholders. With the same condition in WHERE after the LEFT JOIN, Ana’s 10 and unknown amount fail to qualify, and Cy’s placeholder also fails. Only Bo remains.",
+          "The expressions look similar but answer different questions: every customer with any qualifying order attached, or only customers who have a qualifying order. Neither is automatically correct for a dashboard. A complete requirement names which customers must remain and how absent amounts should appear. A row-level preview and the small fixed fixture expose these differences before a large total obscures them."
+        ]
+      },
+      {
+        "heading": "Generated SQL still needs semantic evidence",
+        "paragraphs": [
+          "The SQLite SELECT and aggregate documentation, checked on December 12, 2026, describes the relevant join, filter and aggregate behavior. These are durable mechanisms with a current application: AI assistants can draft SQL for business reports, but a syntactically valid query can still count placeholders, drop customers or conceal missing amounts. This lesson makes no claim about a particular assistant’s accuracy.",
+          "Keep the expected result table beside the generated query and run both against a named database engine. Check currency units, data completeness and relationship cardinality before interpreting the output. The offline example uses SQLite and this exact fixture; it does not benchmark a warehouse, establish that all SQL engines behave identically in every case, or prove the sales data describes real transactions."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "SQL NULLs, joins and aggregate results",
+      "nodes": [
+        {
+          "label": "Input",
+          "detail": "3 customers; 3 orders"
+        },
+        {
+          "label": "Join",
+          "detail": "4 rows; Cy placeholder"
+        },
+        {
+          "label": "Aggregate",
+          "detail": "Ana average 10/1=10"
+        },
+        {
+          "label": "Filter",
+          "detail": "ON keeps 3; WHERE keeps Bo"
+        }
+      ],
+      "caption": "Missing amounts and unmatched customers change what SQL counts.",
+      "alt": "Three customers join three orders into four rows, including Cy’s NULL placeholder. Counts and sums differ by input column; ON versus WHERE changes retained customers."
+    },
+    "walkthrough": [
+      {
+        "title": "Join",
+        "text": "Ana/o1/10; Ana/o2/NULL; Bo/o3/20; Cy/NULL/NULL."
+      },
+      {
+        "title": "Count",
+        "text": "Ana 2, 2, 1; Bo 1, 1, 1; Cy 1, 0, 0 for row/order/known-amount counts."
+      },
+      {
+        "title": "Sum and average",
+        "text": "Ana 10, 10; Bo 20, 20; Cy: NULL, NULL."
+      },
+      {
+        "title": "Compare filters",
+        "text": "ON amount>15 retains 3 customers; WHERE retains only Bo."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "COUNT(*) is an order count.",
+        "correction": "It counts joined rows, including a preserved placeholder."
+      },
+      {
+        "claim": "NULL is zero.",
+        "correction": "It marks missing information; replacing it changes report semantics."
+      }
+    ],
+    "industry": {
+      "title": "Sales reporting",
+      "body": "Join cardinality and missing amounts affect revenue and customer counts."
+    },
+    "ai": {
+      "title": "AI SQL review",
+      "body": "Check expected rows and aggregates before using generated queries."
+    },
+    "takeaways": [
+      "Define one result row.",
+      "Name the counted unit.",
+      "Place filters deliberately."
+    ],
+    "glossary": [
+      {
+        "term": "NULL",
+        "definition": "A missing or unknown marker with SQL-specific rules."
+      },
+      {
+        "term": "LEFT JOIN",
+        "definition": "A join preserving unmatched left rows."
+      },
+      {
+        "term": "Aggregate",
+        "definition": "A function combining values across a group."
+      }
+    ]
+  },
+  "zh": {
+    "title": "SQL空值、连接与汇总统计",
+    "dek": "金额缺失和订单未匹配，会改变SQL究竟统计什么。",
+    "scenario": "AI辅助销售看板必须保留需求指定的客户。",
+    "sections": [
+      {
+        "heading": "空值会改变条件的结果",
+        "paragraphs": [
+          "教学销售报表有Ana、Bo、Cy三位客户，编号分别为1、2、3。订单o1属于Ana，金额10分；o2也属于Ana，金额为NULL；o3属于Bo，金额20分。金额单位统一为人民币分。NULL表示一笔已经存在的订单金额未知，不是已知零元，更不是没有订单。先区分这几种情况，汇总结果才有明确含义。",
+          "NULL>15这样的比较得到未知，而不是真。WHERE只保留条件为真的行，因此未知行也会被排除。检查空值应写IS NULL，amount=NULL并不表达相同含义。空值规则不是界面怎样显示空格的问题，而是决定哪些数据参与计算的查询语义；不能等看到报表后才临时解释。"
+        ]
+      },
+      {
+        "heading": "左连接保留的是客户行，不是订单",
+        "paragraphs": [
+          "按客户编号连接后，Ana匹配两笔订单，所以出现两行；Bo匹配一行；Cy没有匹配。LEFT JOIN仍为Cy生成一行，订单字段全部为空。完整结果是Ana/o1/10、Ana/o2/NULL、Bo/o3/20、Cy/NULL/NULL，共四行，却只对应三笔真实存在于输入中的订单。",
+          "客户编号为主键，订单引用这个编号。如果再接入一张每个订单可匹配多行的表，结果可能继续倍增，即使加法完全正确，金额总和也会膨胀。因此汇总前要明确每一行代表什么，逐个核对连接处的唯一性。随手加DISTINCT不能普遍修复关系定义错误，还可能删掉原本合法的相同金额。"
+        ]
+      },
+      {
+        "heading": "数行、数订单和数已知金额不同",
+        "paragraphs": [
+          "按客户分组后，COUNT(*)统计结果行数；COUNT(order_id)统计非空订单编号；COUNT(amount)统计已知金额。Ana依次为2、2、1，Bo为1、1、1，Cy为1、0、0。因此按订单键计数，Cy的占位行不会被算成订单。整个连接中，COUNT(*)=4，COUNT(order_id)=3。",
+          "SQLite的SUM与AVG只使用非空金额。Ana总额10，平均数10/1=10，而不是10/2；Bo两者均为20。Cy没有非空金额，本例SUM和AVG都为NULL。若使用COALESCE把结果改成0，那是报表规则主动替换缺失含义，并不能证明实际观测到了零消费；应把这个决定写进说明。"
+        ]
+      },
+      {
+        "heading": "相同条件，放置位置决定保留对象",
+        "paragraphs": [
+          "把amount>15放在ON连接条件内，表示寻找符合金额条件的订单，同时仍保留全部三位客户；只有Bo匹配订单，Ana与Cy得到占位行。若先左连接，再在WHERE里写相同条件，Ana的10分和未知金额都不符合，Cy的空值也被排除，最后只剩Bo。",
+          "前者回答“列出每位客户，并附上符合条件的订单”，后者回答“只列出有符合条件订单的客户”。两种问题都可能合理，关键是需求指定哪一种。应明确哪些客户必须保留、缺失金额怎样呈现，再通过固定小表观察每一行；大数据上的一个总数很容易把语义错误藏起来。"
+        ]
+      },
+      {
+        "heading": "AI生成SQL仍要检查含义",
+        "paragraphs": [
+          "2026年12月12日核对的SQLite查询与聚合文档说明这些连接、筛选和汇总机制。当下AI助手可以起草业务SQL，语法正确却仍可能数错占位行、删除客户或掩盖未知金额，因此稳定原理仍直接影响实际报表。本课没有评测某个AI产品，也不声称某个助手的正确率。",
+          "把预期结果表与生成的查询放在一起，在明确的数据库引擎上运行，同时检查币种单位、资料完整性和连接基数。离线实例只运行SQLite及指定数据，不测试大型数据仓库，不保证所有引擎的全部边界行为一致，也不凭汇总结果证明输入中的交易真实发生。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "SQL空值、连接与汇总统计",
+      "nodes": [
+        {
+          "label": "输入",
+          "detail": "3位客户、3笔订单"
+        },
+        {
+          "label": "连接",
+          "detail": "4行；Cy占位行"
+        },
+        {
+          "label": "汇总",
+          "detail": "Ana平均10/1=10"
+        },
+        {
+          "label": "筛选",
+          "detail": "ON保留3人；WHERE只留Bo"
+        }
+      ],
+      "caption": "金额缺失和订单未匹配，会改变SQL究竟统计什么。",
+      "alt": "三位客户与三笔订单左连接得到四行，Cy有空值占位。不同计数与聚合结果不同，ON和WHERE决定保留哪些客户。"
+    },
+    "walkthrough": [
+      {
+        "title": "左连接",
+        "text": "Ana/o1/10；Ana/o2/NULL；Bo/o3/20；Cy/NULL/NULL。"
+      },
+      {
+        "title": "计数",
+        "text": "行数／订单数／已知金额数：Ana：2、2、1；Bo：1、1、1；Cy：1、0、0。"
+      },
+      {
+        "title": "求和平均",
+        "text": "Ana：10、10；Bo：20、20；Cy：NULL、NULL。"
+      },
+      {
+        "title": "比较位置",
+        "text": "ON金额>15保留3位客户；WHERE只留下Bo。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "COUNT(*)就是订单数。",
+        "correction": "它数连接后的行，包含未匹配客户的占位行。"
+      },
+      {
+        "claim": "NULL等于零。",
+        "correction": "它表示缺失或未知；替换为零会改变统计含义。"
+      }
+    ],
+    "industry": {
+      "title": "销售报表",
+      "body": "连接基数与金额缺失会直接影响营业额和客户数。"
+    },
+    "ai": {
+      "title": "AI查询审查",
+      "body": "用预期行和汇总表检查生成查询。"
+    },
+    "takeaways": [
+      "先说清一行代表什么。",
+      "明确所数的对象。",
+      "有意选择筛选位置。"
+    ],
+    "glossary": [
+      {
+        "term": "空值",
+        "definition": "按SQL规则处理的缺失或未知标记。"
+      },
+      {
+        "term": "左连接",
+        "definition": "保留左表未匹配行的连接。"
+      },
+      {
+        "term": "聚合",
+        "definition": "把一组输入值组合为统计结果。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "sqlite-select",
+      "title": "SQLite SELECT",
+      "url": "https://sqlite.org/lang_select.html",
+      "supports": "Join and filtering semantics; fixture results are original.",
+      "supports_zh": "连接与筛选语义；结果为原创固定实例。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "sqlite-aggregate",
+      "title": "SQLite aggregate functions",
+      "url": "https://sqlite.org/lang_aggfunc.html",
+      "supports": "COUNT, SUM and AVG treatment of non-NULL inputs.",
+      "supports_zh": "COUNT、SUM、AVG对非空输入的处理。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

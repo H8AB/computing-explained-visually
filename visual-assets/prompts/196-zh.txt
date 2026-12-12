@@ -1,0 +1,8 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear original editorial illustrations and polished diagrams, readable generous spacing. Large direct computing title at top, numbered logical panels with a meaningful causal flow. Use only the requested language except math, code identifiers and source names. Exact title: "图形坐标变换与点击判断". No watermark. Content:
+副标题：先把点击位置变回对象的局部坐标。
+醒目注明“代数坐标图：y轴向上；不是CSS屏幕旋转约定”。局部矩形“x∈[0,40]，y∈[0,20]，包含边界”，标点(10,5)。三步几何图“均匀放大2倍→代数正90°逆时针旋转→平移(100,50)”。完整映射“变换后坐标=(100−2y,50+2x)”。准确轨迹“(10,5)→(20,10)→(−10,20)→(90,70)”。所有坐标轴标y向上；“此处screen只命名变换后空间，不表示物理CSS的y方向”。
+逆变换流程“点击→减平移→逆旋转→除缩放→局部边界判断”。公式“局部x=(screen y−50)/2”“局部y=(100−screen x)/2”。“点击(90,70)→局部(10,5)：内部”“点击(50,70)→局部(10,25)：外部”。说明“图形变换了，仍可在局部矩形里判断”。
+列向量矩阵“M=[[0,−2,100],[2,0,50],[0,0,1]]”“M=T R S，顺序重要”。“缩放为0时矩阵奇异，不能求逆”。“旋转图形的外接矩形可能包含图形之外的点”。
+AI照片编辑器进入主图：变换选区与指针，“AI放置标签仍需确定的坐标转换，不能以模型猜测替代点击判断”。“CSS逻辑坐标与设备像素绘图分辨率分开；浏览器指针client坐标与相应CSS变换须统一单位，不可盲目乘devicePixelRatio”。“真实应用还需处理元素偏移、滚动、变换原点及祖先变换”。
+底注“W3C Geometry Interfaces与Pointer Events，核验2026-12-12。数值轨迹是代数教学模型，不是截图测量或浏览器一致性测试”。
+Keep arrows causally precise and all arithmetic exact. No decorative-only diagrams.

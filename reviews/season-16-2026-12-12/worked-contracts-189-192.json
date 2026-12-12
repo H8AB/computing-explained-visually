@@ -1,0 +1,229 @@
+{
+  "189": {
+    "inputs": {
+      "scores": [
+        0.9,
+        0.8,
+        0.7,
+        0.6,
+        0.4,
+        0.3,
+        0.2,
+        0.1
+      ],
+      "labels": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "thresholds": [
+        0.5,
+        0.7
+      ],
+      "positive_if": "p>=threshold"
+    },
+    "trace": [
+      "At .5 first4 predicted positive: TP3 FP1 FN1 TN3.",
+      "At .7 first3 predicted positive: TP2 FP1 FN2 TN3.",
+      "Squared errors sum1.4; average1.4/8=.175.",
+      "High bin .7,.8,.9: mean .8; positive fraction2/3."
+    ],
+    "assumptions": [
+      "Synthetic fixed held-out predictions, correct supplied labels, equal item weights.",
+      "Calibration bin has only3 cases; threshold choice and calibration fitting must not reuse final evaluation labels."
+    ],
+    "counterexample": "Raising threshold removes a correct .6 flag, reducing precision3/4→2/3.",
+    "source_boundary": "Arithmetic only, no actual AI inference or calibration certification.",
+    "lesson_id": "189",
+    "result": {
+      "threshold_0.5": {
+        "TP": 3,
+        "FP": 1,
+        "FN": 1,
+        "TN": 3,
+        "precision": 0.75,
+        "recall": 0.75
+      },
+      "threshold_0.7": {
+        "TP": 2,
+        "FP": 1,
+        "FN": 2,
+        "TN": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5
+      },
+      "brier": 0.175,
+      "high_score_bin": {
+        "size": 3,
+        "mean_prediction": 0.8,
+        "observed_positive_fraction": 0.6666666666666666
+      }
+    },
+    "offline_example": "examples/model-decisions-and-web-access",
+    "source_urls": [
+      "https://scikit-learn.org/stable/modules/calibration.html"
+    ]
+  },
+  "190": {
+    "inputs": {
+      "teacher_q": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "student_s": [
+        0.6,
+        0.3,
+        0.1
+      ],
+      "temperature": 1,
+      "separate_weight_count": 8,
+      "float32_bytes_per_weight": 4,
+      "int8_bytes_per_weight": 1
+    },
+    "trace": [
+      "CE=-sum(q ln s)=.8286310068007852 nats.",
+      "Logit gradient=s-q=[-.1,.1,0]; descent subtracts gradient.",
+      "Separate representation arithmetic8*4=32 bytes;8*1=8 bytes."
+    ],
+    "assumptions": [
+      "Natural logs, unit-temperature softmax, normalized distributions.",
+      "Storage excludes scales, metadata, KV cache, runtime and activations; student is not claimed to have8 weights."
+    ],
+    "counterexample": "A smaller file need not be faster on unsupported device kernels; teacher agreement may reproduce teacher error.",
+    "source_boundary": "No model training, device deployment, hardware benchmark or real capability measurement.",
+    "lesson_id": "190",
+    "result": {
+      "soft_target_cross_entropy_nats": 0.828631,
+      "unit_temperature_logit_gradient": [
+        -0.1,
+        0.1,
+        0.0
+      ],
+      "separate_storage_example": {
+        "float32_weight_bytes": 32,
+        "int8_weight_bytes": 8,
+        "scale_metadata_excluded": true
+      },
+      "trained_model_or_speed_measurement": false
+    },
+    "offline_example": "examples/model-decisions-and-web-access",
+    "source_urls": [
+      "https://arxiv.org/abs/1503.02531",
+      "https://developers.google.com/edge/litert-lm"
+    ]
+  },
+  "191": {
+    "inputs": {
+      "identities": [
+        "alice",
+        "admin",
+        null
+      ],
+      "owners": {
+        "inv7": "alice",
+        "inv8": "bob"
+      },
+      "policy": "unauthenticated deny; read own allow; delete admin only; default deny"
+    },
+    "trace": [
+      "alice read inv7→allow",
+      "alice read inv8→deny",
+      "alice delete inv7→deny",
+      "admin delete inv8→allow",
+      "unauthenticated read inv7→deny"
+    ],
+    "assumptions": [
+      "Trusted server identity, owner lookup and administrator attribute.",
+      "Fictional records; a request-provided owner or model instruction does not grant authority."
+    ],
+    "counterexample": "Correct authentication still leaks inv8 if resource ownership check is omitted.",
+    "source_boundary": "Closed local authorization policy, no live accounts, network, penetration test or complete security guarantee.",
+    "lesson_id": "191",
+    "result": [
+      {
+        "user": "alice",
+        "action": "read",
+        "record": "inv7",
+        "allowed": true
+      },
+      {
+        "user": "alice",
+        "action": "read",
+        "record": "inv8",
+        "allowed": false
+      },
+      {
+        "user": "alice",
+        "action": "delete",
+        "record": "inv7",
+        "allowed": false
+      },
+      {
+        "user": "admin",
+        "action": "delete",
+        "record": "inv8",
+        "allowed": true
+      },
+      {
+        "user": null,
+        "action": "read",
+        "record": "inv7",
+        "allowed": false
+      }
+    ],
+    "offline_example": "examples/model-decisions-and-web-access",
+    "source_urls": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+    ]
+  },
+  "192": {
+    "inputs": {
+      "session": "sid_demo→alice",
+      "origin": "https://shop.example",
+      "token": "csrf_demo",
+      "endpoint": "POST /profile/change",
+      "flags": [
+        "Secure",
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    "trace": [
+      "Valid session+exact origin+matching token→200 before mutation.",
+      "Missing token→403.",
+      "Origin https://evil.example even matching token→403.",
+      "No session→401.",
+      "GET→405, no state mutation."
+    ],
+    "assumptions": [
+      "One explicit symbolic session-bound-token and exact-origin policy.",
+      "Fake identifiers; actual SameSite contexts, proxy trust and browser behavior are not simulated."
+    ],
+    "counterexample": "HttpOnly prevents script cookie reading but not every automatically credentialed request; CORS does not block every send.",
+    "source_boundary": "Not a universal CSRF deployment recipe; no browser exploit or live network.",
+    "lesson_id": "192",
+    "result": {
+      "valid": 200,
+      "missing_token": 403,
+      "wrong_origin": 403,
+      "no_session": 401,
+      "GET_mutation": 405,
+      "fictional_cookie_flags": [
+        "Secure",
+        "HttpOnly",
+        "SameSite=Lax"
+      ]
+    },
+    "offline_example": "examples/model-decisions-and-web-access",
+    "source_urls": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+    ]
+  }
+}

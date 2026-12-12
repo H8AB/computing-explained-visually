@@ -1,0 +1,309 @@
+{
+  "id": "198",
+  "unit_id": "T11-L4",
+  "slug": "usability-experiments-task-metrics",
+  "track": "T11",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T11-L4",
+    "T12-L3"
+  ],
+  "prerequisites": [
+    "59",
+    "70"
+  ],
+  "original_title_zh": "怎样评价人与 AI 协作",
+  "original_title_en": "Evaluating human-AI collaboration",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-198"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Usability experiments, task metrics and result interpretation",
+    "dek": "A complete reporting example with explicitly fictional task records.",
+    "scenario": "Two AI interfaces help verify the same delivery date.",
+    "sections": [
+      {
+        "heading": "Define a task before counting clicks",
+        "paragraphs": [
+          "A knowledge assistant helps a shopper find and verify a delivery date. An interface that produces a confident answer quickly may still fail if the shopper accepts an incorrect date or cannot inspect the source. Usability concerns whether particular people can achieve a defined goal in a specified setting. Time, completion, error recognition and recovery tell different parts of that story; none alone is a complete measure of useful human-AI collaboration.",
+          "Our fictional task requires locating the date and checking it against an allowed source before the attempt terminates. Variants A and B differ in their presentation; B exposes evidence and undo. The numbers below are invented teaching records, not observations from participants, and no study was run. In particular, drawing those features next to a higher completion fraction does not demonstrate that either feature caused the difference."
+        ]
+      },
+      {
+        "heading": "Keep every attempt in the denominator",
+        "paragraphs": [
+          "Variant A has terminal times of 40, 50, 60, 70 and 80 seconds, with success flags yes, yes, no, yes, no. It completes three of five attempts: 60%. Variant B has times 35, 45, 55, 65 and 75 seconds, with flags yes, yes, yes, yes, no. It completes four of five attempts: 80%. Terminal time means time until the recorded stopping point, including a failed attempt; it is not necessarily a successful completion time.",
+          "Each record needs the same task definition and stopping rule. A timeout, wrong answer, abandonment and inability to use a control should remain visible rather than disappear from the denominator. Real investigations must decide how missing records and technical interruptions are handled. If a system gives up early, a short terminal time can accompany failure, so simply averaging all times could reward a poor experience."
+        ]
+      },
+      {
+        "heading": "Conditioning on success changes the question",
+        "paragraphs": [
+          "Filter the fictional records to successful attempts. A leaves 40, 50 and 70 seconds, whose middle value is 50. B leaves 35, 45, 55 and 65 seconds, whose median is the average of 45 and 55: also 50. The identical successful medians coexist with different completion fractions. They answer how long the successful attempts took, not how well every assigned person fared.",
+          "This selection can distort a comparison if the difficult attempts disproportionately fail. It is therefore useful to report the conditional time alongside completion and a clear account of failures. Five attempts per version do not establish statistical significance, a reliable population difference or a general ranking. A/B names do not imply random allocation; participant experience, task difficulty and order effects might differ."
+        ]
+      },
+      {
+        "heading": "Observe understanding and control",
+        "paragraphs": [
+          "For an AI interface, record whether the user detects a deliberately incorrect suggestion, inspects relevant evidence and can reverse an unwanted action. An explanation that looks persuasive can increase misplaced confidence, so self-reported trust is not interchangeable with correct task performance. A confirmation step may slow a successful attempt while preventing a costly mistaken purchase. Those outcomes require a task-specific judgment.",
+          "A real evaluation would recruit people relevant to the intended audience, obtain appropriate consent, protect personal data and include assistive-technology paths. Reusing the same person for both versions creates learning and ordering concerns; independent groups create other variation. Scripted tasks improve comparability but may omit messy daily work. Interviews and observed failure paths help explain a number without turning anecdotes into a prevalence estimate."
+        ]
+      },
+      {
+        "heading": "Connect metrics to a decision and its limits",
+        "paragraphs": [
+          "NIST guidance treats AI measurement as dependent on purpose and context, and human-AI interaction research provides design guidance that can inform which failures to observe. These sources motivate a measurement plan; they do not supply or validate our fictional dataset. Accessibility standards additionally remind us that an excluded user cannot be represented by a fast median among people who finished.",
+          "The offline companion calculates counts and medians from the ten supplied records. It performs no participant research and estimates no confidence interval or causal effect. A product team could use such a reporting structure to decide which failure deserves further investigation, then gather appropriately designed evidence. It should preserve the task, audience, uncertainty and known exclusions whenever the results are communicated."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Usability experiments, task metrics and result interpretation",
+      "nodes": [
+        {
+          "label": "1 · Fix the fictional records",
+          "detail": "A: 40/50/60/70/80 s, Y/Y/N/Y/N. B: 35/45/55/65/75 s, Y/Y/Y/Y/N."
+        },
+        {
+          "label": "2 · Keep the denominator",
+          "detail": "A 3/5=60%; B 4/5=80%; no actual study."
+        },
+        {
+          "label": "3 · Filter successes explicitly",
+          "detail": "A 40/50/70 → median 50; B 35/45/55/65 → median 50."
+        },
+        {
+          "label": "4 · Interpret together",
+          "detail": "Conditional time hides failures; no significance or causal conclusion."
+        }
+      ],
+      "caption": "Synthetic teaching model; see assumptions.",
+      "alt": "1 · Fix the fictional records: A: 40/50/60/70/80 s, Y/Y/N/Y/N. B: 35/45/55/65/75 s, Y/Y/Y/Y/N.；2 · Keep the denominator: A 3/5=60%; B 4/5=80%; no actual study.；3 · Filter successes explicitly: A 40/50/70 → median 50; B 35/45/55/65 → median 50.；4 · Interpret together: Conditional time hides failures; no significance or causal conclusion."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Fix the fictional records",
+        "text": "A: 40/50/60/70/80 s, Y/Y/N/Y/N. B: 35/45/55/65/75 s, Y/Y/Y/Y/N."
+      },
+      {
+        "title": "2 · Keep the denominator",
+        "text": "A 3/5=60%; B 4/5=80%; no actual study."
+      },
+      {
+        "title": "3 · Filter successes explicitly",
+        "text": "A 40/50/70 → median 50; B 35/45/55/65 → median 50."
+      },
+      {
+        "title": "4 · Interpret together",
+        "text": "Conditional time hides failures; no significance or causal conclusion."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "The lower successful median always means better usability.",
+        "correction": "It excludes failures and can describe a selected subset."
+      },
+      {
+        "claim": "A/B labels prove the change caused the outcome.",
+        "correction": "Allocation and confounding need separate evidence."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Product decisions need evidence about intended people and tasks."
+    },
+    "ai": {
+      "title": "AI in the mechanism",
+      "body": "Confident AI errors make checking and recovery relevant outcomes."
+    },
+    "takeaways": [
+      "Define success and stopping rules.",
+      "Report completion with conditional time.",
+      "Measure error detection and recovery."
+    ],
+    "glossary": [
+      {
+        "term": "Completion fraction",
+        "definition": "Successful attempts divided by all included attempts."
+      },
+      {
+        "term": "Conditional median",
+        "definition": "Median after an explicit selection such as success."
+      },
+      {
+        "term": "Confounding",
+        "definition": "Other differences that can influence the observed comparison."
+      }
+    ]
+  },
+  "zh": {
+    "title": "可用性实验、任务指标与结果解释",
+    "dek": "用明确虚构的任务记录演示一份完整指标报告。",
+    "scenario": "两个AI界面帮助核验同一个送达日期。",
+    "sections": [
+      {
+        "heading": "先定义任务，再统计点击",
+        "paragraphs": [
+          "知识助手帮助购物者查找并核验送达日期。如果用户接受了错误日期，或者无法检查来源，界面即使很快给出自信回答，也可能没有完成任务。可用性关心特定人在特定环境下能否实现明确目标。用时、完成情况、错误识别和恢复分别描述不同方面，单项指标都不能代表完整的人机协作效果。",
+          "本课的虚构任务要求在尝试终止前找到日期，并对照允许使用的来源核验。A与B的呈现不同，B提供证据入口与撤销。下面的数值全部是教学构造，没有参与者，没有开展研究。把这些控件与较高完成率画在一起，也不代表已经证明某个控件造成了差异。"
+        ]
+      },
+      {
+        "heading": "分母必须保留所有尝试",
+        "paragraphs": [
+          "A版到终止的时间为40、50、60、70、80秒，成功标记依次为是、是、否、是、否，五次中三次成功，完成率60%。B版为35、45、55、65、75秒，标记为是、是、是、是、否，五次中四次成功，完成率80%。终止时间包括失败尝试停止时的时间，不一定是成功完成所需的时间。",
+          "每条记录需要采用相同的任务定义与停止规则。超时、错误回答、放弃或无法操作控件，都应保留在记录里，不能悄悄从分母中删除。现实调查还需明确缺失记录和技术中断如何处理。系统提前放弃可能用时很短却没有成功，因此把所有终止时间简单平均，甚至可能奖励糟糕体验。"
+        ]
+      },
+      {
+        "heading": "只看成功者，问题已经改变",
+        "paragraphs": [
+          "筛出成功尝试，A留下40、50、70秒，中间值为50。B留下35、45、55、65秒，中位数是45与55的平均值，也为50。成功者中位数相同，可以与完成率不同同时成立。它回答的是成功尝试花了多久，而不是每个被安排参加的人都经历了怎样的结果。",
+          "如果较难任务更容易失败，这种筛选就会扭曲比较。因此应把条件用时与完成率一起报告，同时说明失败情况。每版五次尝试不足以证明统计显著性、稳定的总体差异或通用排名。名称叫A/B，也不等于随机分配；使用者经验、任务难度和先后顺序都可能不同。"
+        ]
+      },
+      {
+        "heading": "观察理解能力与操作控制",
+        "paragraphs": [
+          "对于AI界面，可以记录用户能否发现错误建议、检查相关证据、撤销不希望发生的操作。看起来有说服力的解释可能增加误信，因此“我很信任它”的自我评价不能替代正确完成任务。确认步骤也许使成功尝试更慢，却能避免代价较高的错误购买，这需要结合具体任务判断。",
+          "真正的评价应招募与目标受众相关的人，取得适当同意，保护个人资料，并包含辅助技术使用路径。同一人使用两个版本会带来学习与顺序影响，独立分组则有其他差异。脚本化任务方便比较，但可能遗漏真实工作中的混乱情况。访谈和失败路径能帮助解释数字，却不能把个别故事变成总体发生率。"
+        ]
+      },
+      {
+        "heading": "让指标对应决策，并说明边界",
+        "paragraphs": [
+          "NIST指南把AI测量与目的和情境联系起来，人机交互研究也提供可用于选择观察对象的设计指导。这些来源支持制定测量方案，不是本课虚构数据的来源或验证者。可访问性标准进一步提醒我们：被界面排除的用户，不能由成功者较快的中位数代为表示。",
+          "配套离线程序只从十条给定记录计算数量与中位数，不进行参与者研究，不估计置信区间或因果效应。产品团队可以利用这种报告结构，决定哪些失败值得继续调查，然后收集经过适当设计的证据。对外说明结果时，应保留任务、受众、不确定性与已知排除条件。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "可用性实验、任务指标与结果解释",
+      "nodes": [
+        {
+          "label": "1 · 固定虚构记录",
+          "detail": "A：40/50/60/70/80秒，是/是/否/是/否；B：35/45/55/65/75秒，是/是/是/是/否。"
+        },
+        {
+          "label": "2 · 保留分母",
+          "detail": "A为3/5=60%；B为4/5=80%；未开展真实研究。"
+        },
+        {
+          "label": "3 · 明确筛选成功者",
+          "detail": "A：40/50/70，中位数50；B：35/45/55/65，中位数50。"
+        },
+        {
+          "label": "4 · 联合解释",
+          "detail": "条件用时隐藏失败，不得推出显著性或因果结论。"
+        }
+      ],
+      "caption": "教学模型，条件与限制见正文。",
+      "alt": "1 · 固定虚构记录: A：40/50/60/70/80秒，是/是/否/是/否；B：35/45/55/65/75秒，是/是/是/是/否。；2 · 保留分母: A为3/5=60%；B为4/5=80%；未开展真实研究。；3 · 明确筛选成功者: A：40/50/70，中位数50；B：35/45/55/65，中位数50。；4 · 联合解释: 条件用时隐藏失败，不得推出显著性或因果结论。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 固定虚构记录",
+        "text": "A：40/50/60/70/80秒，是/是/否/是/否；B：35/45/55/65/75秒，是/是/是/是/否。"
+      },
+      {
+        "title": "2 · 保留分母",
+        "text": "A为3/5=60%；B为4/5=80%；未开展真实研究。"
+      },
+      {
+        "title": "3 · 明确筛选成功者",
+        "text": "A：40/50/70，中位数50；B：35/45/55/65，中位数50。"
+      },
+      {
+        "title": "4 · 联合解释",
+        "text": "条件用时隐藏失败，不得推出显著性或因果结论。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "成功者中位数越低，可用性一定越好。",
+        "correction": "它排除了失败者，可能只描述经过筛选的群体。"
+      },
+      {
+        "claim": "标成A/B就证明了改动造成结果。",
+        "correction": "分组方式和混杂因素需要另外的证据。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "产品决策需要与目标用户和任务相符的证据。"
+    },
+    "ai": {
+      "title": "机制中的AI",
+      "body": "AI的自信错误使核验和恢复成为重要观察结果。"
+    },
+    "takeaways": [
+      "预先定义成功与停止规则。",
+      "完成率与条件用时一起报告。",
+      "测量错误识别和恢复。"
+    ],
+    "glossary": [
+      {
+        "term": "完成率",
+        "definition": "成功尝试数除以纳入统计的全部尝试数。"
+      },
+      {
+        "term": "条件中位数",
+        "definition": "按明确条件筛选记录之后计算的中位数。"
+      },
+      {
+        "term": "混杂",
+        "definition": "可能同时影响分组和结果的其他差异。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "nist-measure",
+      "title": "NIST AI RMF Playbook: Measure",
+      "url": "https://airc.nist.gov/airmf-resources/playbook/measure/",
+      "supports": "Context-dependent methods and metrics; document unmeasured risk.",
+      "supports_zh": "按情境选择指标，记录未测风险。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "hai-guidelines",
+      "title": "Microsoft Research: Guidelines for Human-AI Interaction",
+      "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+      "supports": "Human-AI design guidance, distinct from this fictional example.",
+      "supports_zh": "人机设计指导，不是本例数据。",
+      "checked": "2026-12-12",
+      "published_at": "2019-05",
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "wcag",
+      "title": "W3C WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "supports": "Accessibility context for who can perform interface tasks.",
+      "supports_zh": "谁能够完成界面任务的可访问性条件。",
+      "checked": "2026-12-12",
+      "published_at": "2024-12-12",
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

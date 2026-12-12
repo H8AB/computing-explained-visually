@@ -1,0 +1,313 @@
+{
+  "id": "199",
+  "unit_id": "T11-L5",
+  "slug": "content-credentials-digital-provenance",
+  "track": "T11",
+  "level": "L5",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T11-L5",
+    "T10-L1"
+  ],
+  "prerequisites": [
+    "23",
+    "69"
+  ],
+  "original_title_zh": "生成式与空间交互走向哪里",
+  "original_title_en": "Where generative and spatial interaction is heading",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-199"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Content credentials, digital provenance and authenticity",
+    "dek": "Verify a provenance record while keeping factual truth and rights separate.",
+    "scenario": "A newsroom discloses an AI edit before a reader inspects the photo.",
+    "sections": [
+      {
+        "heading": "A photo has content and a history of claims",
+        "paragraphs": [
+          "A photo appears in a knowledge assistant or an AI editing interface. The viewer wants to know where it came from and what happened to it. Content credentials can carry a structured provenance record: information about ingredients, actions and the entity signing a claim. That record is different from the visible scene. A valid record can help inspect an origin or edit history without determining whether the depicted event really happened.",
+          "We follow an original asset v1 and an explicitly AI-edited asset v2. Each version has its own binding to content and its own manifest. The second record names v1 as an ingredient and declares the AI edit. This is a teaching construction, not an investigation of a real photograph. The poster uses symbolic H(v1) and H(v2), while the companion hashes the exact strings photo-v1 and photo-v2-ai-edit."
+        ]
+      },
+      {
+        "heading": "Bind the record to the relevant content",
+        "paragraphs": [
+          "A cryptographic hash summarises the selected bytes according to a defined hashing process. Recomputing the relevant binding lets a verifier compare the presented asset with the content identified by the record. A digital signature protects the signed claim and allows verification using an appropriate public key. Hash checking and signature checking are related but distinct: a valid signature over a record does not by itself establish that the currently displayed bytes match that record.",
+          "Trust also requires assessing the signer under an applicable trust model. A claimed name displayed in an interface is not sufficient identity verification. Real C2PA validation includes structured claims, assertions, content bindings and certificate-related rules beyond this tiny example. Our model accepts signature validity and signer trust as supplied booleans; it implements neither cryptographic signing nor the full C2PA validation procedure."
+        ]
+      },
+      {
+        "heading": "Trace matching, changed and missing records",
+        "paragraphs": [
+          "First present unchanged v2 with its trusted, valid record: the content binding matches, so the modeled provenance checks pass. Next change the content to the distinct string photo-v3-tampered but retain the old v2 record. The recomputed SHA-256 digest differs, so the binding comparison fails. A proper new edit would require an appropriate new record rather than silently treating the old one as describing changed content.",
+          "Finally remove the credentials. The model reports provenance unknown, because it cannot inspect a missing record. Absence does not prove that the photo was generated or falsified; old family images often predate these workflows. Conversely, a valid record can accompany a staged photograph or a misleading caption. A successful provenance check and a true claim are separate conclusions with different evidence requirements."
+        ]
+      },
+      {
+        "heading": "An edit chain preserves assertions, not omniscience",
+        "paragraphs": [
+          "When v2 names v1 as an ingredient, the relationship explains how one item was used in another. It does not promise a complete history of every possible earlier event. Records may be embedded or externally referenced, and systems can lose metadata during export or distribution. A viewer should show what was verified, what is missing and what the signer asserted, rather than compress those states into an unexplained green truth badge.",
+          "Provenance may also expose identities, locations or workflow details, so publishers must consider privacy and disclosure. Copyright permission is another separate question: a record identifying an ingredient does not automatically grant a licence to use it. Durable interfaces should allow inspection of source relationships while explaining the limits in ordinary language. Preserving useful information and minimising unnecessary personal disclosure can require careful editorial choices."
+        ]
+      },
+      {
+        "heading": "AI disclosure strengthens a question, not a verdict",
+        "paragraphs": [
+          "The currently observed C2PA 2.5 specification describes a system for verifiable provenance and a defined trust model. Its associated guidance explicitly separates provenance from judgments about truth. In an AI editing workflow, declaring an AI-related action can help a reader ask which parts changed and who made the assertion. It does not eliminate the need to inspect the underlying claim or corroborate a consequential event.",
+          "The offline companion compares hashes of three supplied byte strings and applies supplied signature and trust results. It does not embed credentials in images, validate certificates, test a commercial editor or authenticate a news scene. That limited construction makes the boundary visible: record binding can support a claim about provenance integrity, while factual accuracy, context and permission remain independent questions."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Content credentials, digital provenance and authenticity",
+      "nodes": [
+        {
+          "label": "1 · Record the edit",
+          "detail": "v1 → AI edit v2; v2 declares v1 as an ingredient."
+        },
+        {
+          "label": "2 · Separate three checks",
+          "detail": "Content binding, signature validity and signer trust answer different questions."
+        },
+        {
+          "label": "3 · Compare three states",
+          "detail": "Unchanged v2 passes; changed v3 with old record mismatches; absent record is unknown."
+        },
+        {
+          "label": "4 · Keep the truth boundary",
+          "detail": "Valid history does not prove the scene true; missing credentials do not prove a fake."
+        }
+      ],
+      "caption": "Synthetic teaching model; see assumptions.",
+      "alt": "1 · Record the edit: v1 → AI edit v2; v2 declares v1 as an ingredient.；2 · Separate three checks: Content binding, signature validity and signer trust answer different questions.；3 · Compare three states: Unchanged v2 passes; changed v3 with old record mismatches; absent record is unknown.；4 · Keep the truth boundary: Valid history does not prove the scene true; missing credentials do not prove a fake."
+    },
+    "walkthrough": [
+      {
+        "title": "1 · Record the edit",
+        "text": "v1 → AI edit v2; v2 declares v1 as an ingredient."
+      },
+      {
+        "title": "2 · Separate three checks",
+        "text": "Content binding, signature validity and signer trust answer different questions."
+      },
+      {
+        "title": "3 · Compare three states",
+        "text": "Unchanged v2 passes; changed v3 with old record mismatches; absent record is unknown."
+      },
+      {
+        "title": "4 · Keep the truth boundary",
+        "text": "Valid history does not prove the scene true; missing credentials do not prove a fake."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A valid signature proves the photographed event happened.",
+        "correction": "It supports verification of a signed provenance claim, not eyewitness truth."
+      },
+      {
+        "claim": "Missing credentials prove an image is fake.",
+        "correction": "The provenance record may be absent or lost."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Publishers and tools must show intelligible verification states."
+    },
+    "ai": {
+      "title": "AI in the mechanism",
+      "body": "Declared AI edits help inspect a workflow without proving scene truth."
+    },
+    "takeaways": [
+      "Separate hash, signature and trust checks.",
+      "Record edits as claims with identified signers.",
+      "Seek separate evidence for truth and rights."
+    ],
+    "glossary": [
+      {
+        "term": "Manifest",
+        "definition": "Structured record containing claims and related provenance information."
+      },
+      {
+        "term": "Content binding",
+        "definition": "Mechanism associating a record with relevant asset content."
+      },
+      {
+        "term": "Ingredient",
+        "definition": "An input asset used in producing another asset."
+      }
+    ]
+  },
+  "zh": {
+    "title": "内容凭证、数字来源与真实性判断",
+    "dek": "核验来源记录，同时分别判断事实与权利。",
+    "scenario": "编辑部披露AI编辑后，读者查看照片来源。",
+    "sections": [
+      {
+        "heading": "照片的内容与关于历史的声明并不相同",
+        "paragraphs": [
+          "知识助手或AI编辑界面展示一张照片，读者想知道它从哪里来、经历了什么。内容凭证可以承载结构化来源记录，包括素材、操作和签署声明的主体。这份记录不同于可见场景。有效记录能帮助查看来源与编辑历史，却不能直接判断画面中的事件是否真正发生。",
+          "本课跟踪原始资产v1与公开标明AI编辑的资产v2。每个版本有自己的内容绑定与清单，第二份记录把v1列为素材，并声明AI编辑。这是教学构造，不是调查真实照片。图中用H(v1)和H(v2)表示哈希；配套程序实际计算字符串photo-v1与photo-v2-ai-edit的哈希。"
+        ]
+      },
+      {
+        "heading": "先把记录绑定到相应内容",
+        "paragraphs": [
+          "密码学哈希按照指定过程概括选定字节，验证者重新计算相关绑定，就能比较当前资产与记录所指内容。数字签名保护被签署的声明，并允许使用相应公钥验证。哈希检查与签名检查有关，但并不是同一步：记录上的签名有效，不代表屏幕当前显示的字节必然与那份记录匹配。",
+          "信任还需要根据适用的信任模型评价签名者。界面上显示某个名字，不足以完成身份核验。真实C2PA验证还涉及结构化声明、断言、内容绑定和证书规则，远超这个小例子。教学模型把签名有效和签名者可信作为给定的布尔结果，不实现密码学签名，也不实现完整C2PA验证流程。"
+        ]
+      },
+      {
+        "heading": "逐项跟踪匹配、改动与缺失",
+        "paragraphs": [
+          "首先展示未改动的v2及其有效、受信任的记录，内容绑定一致，所以模型中的来源检查通过。接着把内容改成另一个字符串photo-v3-tampered，却沿用旧v2记录，重新计算的SHA-256摘要不同，绑定比较失败。合适的新编辑需要相应的新记录，不能把旧记录悄悄当作修改后内容的说明。",
+          "最后移除凭证，模型报告来源未知，因为缺少的记录无法检查。缺凭证不能证明照片由AI生成或伪造，很多老家庭照早于这类流程。反过来，有效记录也可以对应摆拍或误导性图注。来源检查成功与说法属实，是两个需要不同证据的结论。"
+        ]
+      },
+      {
+        "heading": "编辑链保留的是声明，不是无所不知的历史",
+        "paragraphs": [
+          "v2把v1列为素材，说明一个项目怎样被用于另一个项目，并不保证所有更早事件都有完整记录。记录可以嵌入资产或通过外部引用取得，导出与传播过程也可能丢失元数据。界面应显示哪些内容已验证、哪些缺失、签名者具体声明了什么，而不是把各种状态压缩成无法解释的绿色真实标记。",
+          "来源信息也可能暴露身份、地点或工作流程，因此发布者必须考虑隐私和披露范围。版权许可是另一项独立问题：记录指出素材来源，不等于自动授予使用许可。清晰的界面应允许查看来源关系，并用普通语言说明限制。保留有用信息与减少不必要的个人披露之间，需要认真作出编辑选择。"
+        ]
+      },
+      {
+        "heading": "AI披露帮助提出问题，不直接给出判决",
+        "paragraphs": [
+          "本次观察的C2PA 2.5规范描述可核验来源信息与特定信任模型，相关指导明确区分来源与真实性判断。在AI编辑流程中，声明AI相关操作能帮助读者追问哪些部分改变、谁作出声明，但不能代替核查具体说法，也不能免除重大事件的交叉求证。",
+          "配套离线程序比较三个给定字节串的哈希，并应用给定的签名与信任结果。它没有向图片嵌入凭证，没有验证证书，没有测试商业编辑器，也没有认证新闻现场。这个有限构造清楚显示边界：记录绑定可以支持来源完整性的判断，事实准确性、语境与使用许可仍需分别检查。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "内容凭证、数字来源与真实性判断",
+      "nodes": [
+        {
+          "label": "1 · 记录编辑",
+          "detail": "v1经AI编辑形成v2；v2声明素材为v1。"
+        },
+        {
+          "label": "2 · 分清三项检查",
+          "detail": "内容绑定、签名有效性与签名者信任回答不同问题。"
+        },
+        {
+          "label": "3 · 对照三种状态",
+          "detail": "未改v2通过；v3沿用旧记录不匹配；记录缺失则未知。"
+        },
+        {
+          "label": "4 · 保留真实性边界",
+          "detail": "有效历史不证明场景真实；缺少凭证不证明伪造。"
+        }
+      ],
+      "caption": "教学模型，条件与限制见正文。",
+      "alt": "1 · 记录编辑: v1经AI编辑形成v2；v2声明素材为v1。；2 · 分清三项检查: 内容绑定、签名有效性与签名者信任回答不同问题。；3 · 对照三种状态: 未改v2通过；v3沿用旧记录不匹配；记录缺失则未知。；4 · 保留真实性边界: 有效历史不证明场景真实；缺少凭证不证明伪造。"
+    },
+    "walkthrough": [
+      {
+        "title": "1 · 记录编辑",
+        "text": "v1经AI编辑形成v2；v2声明素材为v1。"
+      },
+      {
+        "title": "2 · 分清三项检查",
+        "text": "内容绑定、签名有效性与签名者信任回答不同问题。"
+      },
+      {
+        "title": "3 · 对照三种状态",
+        "text": "未改v2通过；v3沿用旧记录不匹配；记录缺失则未知。"
+      },
+      {
+        "title": "4 · 保留真实性边界",
+        "text": "有效历史不证明场景真实；缺少凭证不证明伪造。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "签名有效就证明拍摄事件发生过。",
+        "correction": "它支持核验被签署的来源声明，不是现场事实证明。"
+      },
+      {
+        "claim": "缺内容凭证就说明图片是假的。",
+        "correction": "记录可能从未存在，或在传播时丢失。"
+      }
+    ],
+    "industry": {
+      "title": "行业情境",
+      "body": "发布者和工具需要显示读者能够理解的验证状态。"
+    },
+    "ai": {
+      "title": "机制中的AI",
+      "body": "公开AI编辑有助于检查流程，但不能证明场景真实。"
+    },
+    "takeaways": [
+      "分开检查哈希、签名与信任。",
+      "将编辑记录为有明确签名者的声明。",
+      "事实与权利需要独立证据。"
+    ],
+    "glossary": [
+      {
+        "term": "清单",
+        "definition": "包含声明和相关来源信息的结构化记录。"
+      },
+      {
+        "term": "内容绑定",
+        "definition": "把记录与相应资产内容关联的机制。"
+      },
+      {
+        "term": "素材",
+        "definition": "用于生成另一资产的输入项目。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "c2pa-spec",
+      "title": "C2PA 2.5 Technical Specification",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html",
+      "supports": "Manifests, bindings, signatures, ingredients and trust model.",
+      "supports_zh": "清单、绑定、签名、素材和信任模型。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12",
+      "publication_month": "2026-10",
+      "publication_date_precision": "month",
+      "publication_date_status": "known_month",
+      "source_version": "C2PA 2.5, released October 2026 according to Appendix F.1; exact day not asserted"
+    },
+    {
+      "id": "c2pa-harms",
+      "title": "C2PA 2.0 Harms Modelling",
+      "url": "https://spec.c2pa.org/specifications/specifications/2.0/security/Harms_Modelling.html",
+      "supports": "Explicit truth and missing-credentials limitations; version retained.",
+      "supports_zh": "真实性与凭证缺失的明确限制；保留版本范围。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    },
+    {
+      "id": "c2pa-explainer",
+      "title": "C2PA 1.4 Explainer",
+      "url": "https://spec.c2pa.org/specifications/specifications/1.4/explainer/Explainer.html",
+      "supports": "Provenance as evidence about origin/history, not proof of factual accuracy.",
+      "supports_zh": "来源是关于起源和历史的证据，不证明事实准确。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "document_updated_at": null,
+      "observed_at": "2026-12-12",
+      "evidence_type": "primary technical documentation or research",
+      "review_due": "2027-03-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

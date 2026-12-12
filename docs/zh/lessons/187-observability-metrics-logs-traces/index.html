@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="指标看总体症状，日志看事件，追踪看单条请求路径。"><meta name="color-scheme" content="light"><title>可观测性：指标、日志与分布式追踪 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/187-observability-metrics-logs-traces/index.html"><meta property="og:title" content="可观测性：指标、日志与分布式追踪"><meta property="og:description" content="指标看总体症状，日志看事件，追踪看单条请求路径。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/187.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="187"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/187-observability-metrics-logs-traces/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/187-observability-metrics-logs-traces/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 16 期 / 187 · 专题详解 · T08-L4 · <a href="../../../posters/zh/187.png?v=0.16.0" data-open-poster>点图放大</a></p><h1>可观测性：指标、日志与分布式追踪</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/22-observing-a-service-failure/index.html">22 · 网络超时、重试与幂等</a> · <a href="../../../zh/lessons/56-designing-reliability-and-cost/index.html">56 · 服务可靠性、容量与成本</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/187.png?v=0.16.0" data-open-poster><img src="../../../posters/zh/187.png?v=0.16.0" alt="五请求窗口错误率20%，最近秩p95为1500ms；r3记录错误，r5根跨度内部为100、1300、100ms。" width="1024" height="1536" fetchpriority="high"></a><figcaption>指标看总体症状，日志看事件，追踪看单条请求路径。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/187.png?v=0.16.0" download="187-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>工程师调查错误与一条AI服务的缓慢请求。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/56-designing-reliability-and-cost/index.html">服务可靠性、容量与成本</a> · <a href="../../../zh/lessons/22-observing-a-service-failure/index.html">网络超时、重试与幂等</a></p><section class="reading-section" id="section-0"><h2>观测必须说明对象和时间窗口</h2><p>服务团队接到结账缓慢或失败的反馈。合成窗口恰好包含五个请求：r1成功100ms，r2成功200ms，r3错误300ms，r4成功900ms，r5成功1500ms。这些数值是教学构造，不是线上系统测量，也不是AI性能基准。先说清观测对象，数字才有可比较的含义。</p><p>错误率为一次失败除以五次请求，即20%。分母包含窗口内全部请求，不是只有成功请求。比较前需约定结果判据和窗口；遗漏客户端失败，或把重试另算新请求，都可能改变比例，却不代表可靠性改善。短窗口也不能直接说明长期服务水平，图中的20%不是生产SLO。</p></section><section class="reading-section" id="section-1"><h2>指标做汇总，算法仍要明确</h2><p>指标把观测合成计数、比例或分布。时长已排序为100、200、300、900、1500ms。采用最近秩定义，p95的位置是ceil(0.95×5)=5，所以取1500ms。其他百分位算法可能插值，结果不同；不能只写p95而不说明具体约定，就声称计算含义完全确定。</p><p>平均值可能掩盖尾部，五个样本的百分位也很粗糙。生产直方图常给出近似值，不能把每台服务器的p95直接平均当成全局p95。标签设计同样重要：每次请求都用唯一编号创建指标序列，会形成高基数，增加成本。请求级细节应放在合适的信号中，而不是让所有指标都无限细分。</p></section><section class="reading-section" id="section-2"><h2>日志与追踪回答不同的问题</h2><p>错误日志记录request_id=r3、event=payment_timeout、duration_ms=300，描述一件事件并提供关联键。追踪用相互关联的跨度记录跨组件工作。另一条缓慢成功请求r5的根跨度为1500ms，内部依次是数据库100ms、模型1300ms及其他100ms。</p><p>子跨度解释父跨度内的时间，不能再把父跨度1500ms加一次。本构造中模型调用最长，不证明所有系统都如此。并行跨度需要按关键路径解释，不能照搬顺序求和。跨服务要传播上下文和一致编号；时钟偏差、遗漏埋点与上下文丢失，都可能让时间图不完整。</p></section><section class="reading-section" id="section-3"><h2>关联提供线索，不自动给出因果结论</h2><p>工程师从20%错误指标检查r3的超时日志；r5追踪回答的是另一个成功但缓慢的请求。出现在同一看板，不代表它们是同一请求，也不证明有共同原因。应保留不同编号，再用受控检查、代码变化或更多证据验证瓶颈猜想，不能凭顺畅叙述直接下结论。</p><p>采样减少收集与存储费用，也可能漏掉少见故障或带来偏差。更完整的记录同时增加成本和隐私风险，不应因为“也许有用”就保存密钥或顾客提示词全文。要有意选择字段、保留期与访问控制。可观测性帮助依据系统输出调查行为，不保证所有内部原因都会自动显现。</p></section><section class="reading-section" id="section-4"><h2>AI服务仍需跨层证据</h2><p>2026年12月12日观察的OpenTelemetry信号文档区分指标、日志与追踪。其旧GenAI跨度页面明确迁往单独的语义约定仓库，提醒读者核对实际来源与版本，不把过时链接当成当前规范。本课用这些一手资料说明范围，没有声称实际执行了某个埋点库。</p><p>AI助手可以整理遥测，但必须保留单位、请求身份与采样限制。自信的分析不能补出缺失跨度，也不能用r5的延迟证明r3超时的原因。离线程序只计算固定错误率、百分位并核对顺序跨度总和，没有进行线上采集或真实模型调用。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>计算比例</h3><p>五次请求一次错误，错误率20%。</p></div><div class="worked-step"><h3>选百分位</h3><p>ceil(.95×5)=5，排序第5项为1500ms。</p></div><div class="worked-step"><h3>谨慎关联</h3><p>r3是错误日志；r5是另一条缓慢成功请求。</p></div><div class="worked-step"><h3>解读跨度</h3><p>根跨度1500ms包含顺序子跨度100、1300、100ms。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>父跨度和子跨度相加才是总耗时。</h3><p>子跨度位于父跨度内部，相加会重复计算。</p></div><div class="distinction"><h3>追踪已经证明根因。</h3><p>它提供假设依据，仍受埋点与采样影响。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>故障响应</h2><p>组合信号，同时管理成本与敏感字段。</p></div><div><p class="eyebrow">AI 应用</p><h2>AI服务诊断</h2><p>保留上下文编号，区分缓慢模型调用与另一条错误。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>说明窗口与分母。</li><li>标明百分位算法。</li><li>保留请求身份与证据边界。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>指标</dt><dd>汇总的数值信号。</dd></div><div><dt>日志</dt><dd>带相关上下文的事件记录。</dd></div><div><dt>跨度</dt><dd>追踪中有起止时间的一段工作。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://opentelemetry.io/docs/concepts/signals/">OpenTelemetry signals</a><p>信号分类与关联范围；数值为合成数据。</p><span>来源核对 2026-12-12</span></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry GenAI semantic conventions repository</a><p>已迁移GenAI文档指向的当前仓库；没有执行埋点。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>实际SQLite结构迁移，配合固定接口、追踪和词元分布模型。</p><pre><code>{
+  &quot;185&quot;: {
+    &quot;stale_stub_unit_result&quot;: {
+      &quot;status&quot;: &quot;paid&quot;,
+      &quot;amount_cents&quot;: 5000
+    },
+    &quot;provider_v2_with_v1_adapter&quot;: &quot;rejected missing status&quot;,
+    &quot;translated_v2_result&quot;: {
+      &quot;status&quot;: &quot;paid&quot;,
+      &quot;amount_cents&quot;: 5000
+    }
+  },
+  &quot;186&quot;: {
+    &quot;fallback_before_backfill&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;
+    ],
+    &quot;old_reader_before_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;transitional_reader_before_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;retired_code_fails_after_drop&quot;: [
+      &quot;old reader&quot;,
+      &quot;transitional fallback&quot;
+    ],
+    &quot;final_reader_after_drop&quot;: [
+      &quot;Ana&quot;,
+      &quot;Bo&quot;,
+      &quot;Cy&quot;
+    ],
+    &quot;dual_writer_after_drop&quot;: &quot;rejected retired name column&quot;,
+    &quot;final_writer_after_drop&quot;: &quot;Dee&quot;,
+    &quot;main_rows_after_rolled_back_probe&quot;: 3
+  },
+  &quot;187&quot;: {
+    &quot;error_fraction&quot;: 0.2,
+    &quot;nearest_rank_p95_ms&quot;: 1500,
+    &quot;trace_id&quot;: &quot;r5&quot;,
+    &quot;root_ms&quot;: 1500,
+    &quot;sequential_breakdown_ms&quot;: {
+      &quot;database&quot;: 100,
+      &quot;model&quot;: 1300,
+      &quot;other&quot;: 100
+    },
+    &quot;error_log_trace_id&quot;: &quot;r3&quot;,
+    &quot;production_measurement&quot;: false
+  },
+  &quot;188&quot;: {
+    &quot;T1_probabilities&quot;: [
+      0.6,
+      0.3,
+      0.1
+    ],
+    &quot;T2_probabilities&quot;: [
+      0.472734,
+      0.334273,
+      0.192993
+    ],
+    &quot;greedy_first&quot;: &quot;A&quot;,
+    &quot;sampled_steps&quot;: [
+      &quot;B&quot;,
+      &quot;EOS&quot;
+    ],
+    &quot;visible_output&quot;: &quot;B&quot;,
+    &quot;real_model&quot;: false
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;SQLite migration plus fixed interface, telemetry and next-token models.&quot;&quot;&quot;
+import json,math,sqlite3
+
+def payment_adapter(payload,version=1):
+    field=&#x27;status&#x27; if version==1 else &#x27;state&#x27;
+    if field not in payload or payload[field]!=&#x27;paid&#x27; or type(payload.get(&#x27;amount_cents&#x27;)) is not int:raise ValueError(&#x27;provider contract mismatch&#x27;)
+    return {&#x27;status&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:payload[&#x27;amount_cents&#x27;]}
+
+def contracts():
+    v1={&#x27;status&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:5000};v2={&#x27;state&#x27;:&#x27;paid&#x27;,&#x27;amount_cents&#x27;:5000}
+    try:payment_adapter(v2)
+    except ValueError:failure=&#x27;rejected missing status&#x27;
+    return {&#x27;stale_stub_unit_result&#x27;:payment_adapter(v1),&#x27;provider_v2_with_v1_adapter&#x27;:failure,&#x27;translated_v2_result&#x27;:payment_adapter(v2,2)}
+
+def migration():
+    db=sqlite3.connect(&#x27;:memory:&#x27;);db.execute(&#x27;CREATE TABLE users(id INTEGER PRIMARY KEY,name TEXT NOT NULL)&#x27;);db.executemany(&#x27;INSERT INTO users VALUES (?,?)&#x27;,[(1,&#x27;Ana&#x27;),(2,&#x27;Bo&#x27;)])
+    db.execute(&#x27;ALTER TABLE users ADD COLUMN display_name TEXT&#x27;)
+    fallback_before=[r[0] for r in db.execute(&#x27;SELECT COALESCE(display_name,name) FROM users ORDER BY id&#x27;)]
+    db.execute(&#x27;UPDATE users SET display_name=name&#x27;);db.execute(&#x27;INSERT INTO users VALUES (?,?,?)&#x27;,(3,&#x27;Cy&#x27;,&#x27;Cy&#x27;))
+    old=[r[0] for r in db.execute(&#x27;SELECT name FROM users ORDER BY id&#x27;)];transitional=[r[0] for r in db.execute(&#x27;SELECT COALESCE(display_name,name) FROM users ORDER BY id&#x27;)]
+    assert db.execute(&#x27;SELECT COUNT(*) FROM users WHERE display_name IS NULL&#x27;).fetchone()[0]==0
+    # Only after old writers/readers and fallback code retire, use display_name alone.
+    db.execute(&#x27;ALTER TABLE users DROP COLUMN name&#x27;)
+    failures=[]
+    for label,query in [(&#x27;old reader&#x27;,&#x27;SELECT name FROM users&#x27;),(&#x27;transitional fallback&#x27;,&#x27;SELECT COALESCE(display_name,name) FROM users&#x27;)]:
+        try:db.execute(query).fetchall()
+        except sqlite3.OperationalError:failures.append(label)
+    final=[r[0] for r in db.execute(&#x27;SELECT display_name FROM users ORDER BY id&#x27;)]
+    db.execute(&#x27;SAVEPOINT final_writer_probe&#x27;)
+    try:db.execute(&#x27;INSERT INTO users(id,name,display_name) VALUES (?,?,?)&#x27;,(4,&#x27;Dee&#x27;,&#x27;Dee&#x27;))
+    except sqlite3.OperationalError:dual_writer=&#x27;rejected retired name column&#x27;
+    db.execute(&#x27;INSERT INTO users(id,display_name) VALUES (?,?)&#x27;,(4,&#x27;Dee&#x27;))
+    new_write=db.execute(&#x27;SELECT display_name FROM users WHERE id=4&#x27;).fetchone()[0]
+    db.execute(&#x27;ROLLBACK TO final_writer_probe&#x27;);db.execute(&#x27;RELEASE final_writer_probe&#x27;)
+    remaining=db.execute(&#x27;SELECT COUNT(*) FROM users&#x27;).fetchone()[0];db.close()
+    return {&#x27;fallback_before_backfill&#x27;:fallback_before,&#x27;old_reader_before_drop&#x27;:old,&#x27;transitional_reader_before_drop&#x27;:transitional,&#x27;retired_code_fails_after_drop&#x27;:failures,&#x27;final_reader_after_drop&#x27;:final,&#x27;dual_writer_after_drop&#x27;:dual_writer,&#x27;final_writer_after_drop&#x27;:new_write,&#x27;main_rows_after_rolled_back_probe&#x27;:remaining}
+
+def summarize(durations,successes):
+    if not durations or len(durations)!=len(successes):raise ValueError(&#x27;paired nonempty observations required&#x27;)
+    ordered=sorted(durations);return {&#x27;error_fraction&#x27;:sum(not x for x in successes)/len(successes),&#x27;nearest_rank_p95_ms&#x27;:ordered[math.ceil(.95*len(ordered))-1]}
+
+def telemetry():
+    result=summarize([100,200,300,900,1500],[True,True,False,True,True]);result.update({&#x27;trace_id&#x27;:&#x27;r5&#x27;,&#x27;root_ms&#x27;:1500,&#x27;sequential_breakdown_ms&#x27;:{&#x27;database&#x27;:100,&#x27;model&#x27;:1300,&#x27;other&#x27;:100},&#x27;error_log_trace_id&#x27;:&#x27;r3&#x27;,&#x27;production_measurement&#x27;:False});return result
+
+def softmax(logits,temperature=1):
+    if temperature&lt;=0:raise ValueError(&#x27;positive temperature required&#x27;)
+    z=[x/temperature for x in logits];peak=max(z);w=[math.exp(x-peak) for x in z];return [x/sum(w) for x in w]
+
+def sample(probabilities,u):
+    if not 0&lt;=u&lt;1 or not math.isclose(sum(probabilities),1):raise ValueError(&#x27;normalized distribution and u in [0,1) required&#x27;)
+    total=0
+    for token,p in zip([&#x27;A&#x27;,&#x27;B&#x27;,&#x27;EOS&#x27;],probabilities):
+        total+=p
+        if u&lt;total:return token
+    raise ValueError(&#x27;invalid probabilities&#x27;)
+
+def generation():
+    logits=[math.log(6),math.log(3),0];p=softmax(logits);q=softmax(logits,2)
+    return {&#x27;T1_probabilities&#x27;:[round(x,6) for x in p],&#x27;T2_probabilities&#x27;:[round(x,6) for x in q],&#x27;greedy_first&#x27;:&#x27;A&#x27;,&#x27;sampled_steps&#x27;:[sample(p,.65),sample([.1,.2,.7],.50)],&#x27;visible_output&#x27;:&#x27;B&#x27;,&#x27;real_model&#x27;:False}
+
+def run():return {&#x27;185&#x27;:contracts(),&#x27;186&#x27;:migration(),&#x27;187&#x27;:telemetry(),&#x27;188&#x27;:generation()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/software-contracts-and-telemetry">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-12 · AI服务的遥测证据</p><h3>AI服务的遥测证据</h3><p>当前信号指南区分指标、日志与追踪；迁移后的GenAI指南指向单独仓库。</p><p><b>课程解读：</b>分析AI服务时保留请求身份、跨度关系与核对的资料版本。</p><p class="metadata">文档观察；未执行埋点、生产测量或模型调用。</p><a href="https://opentelemetry.io/docs/concepts/signals/">OpenTelemetry · Signals</a><p class="metadata"><a href="../../../zh/lessons/187-observability-metrics-logs-traces/index.html">187</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/186-database-schema-safe-deployment/index.html"><span>上一课</span><strong>数据库结构变更与安全发布</strong></a><a href="../../../zh/lessons/188-language-model-token-probabilities/index.html"><span>下一课</span><strong>语言模型的词元概率与文本生成</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/187.png?v=0.16.0" alt="五请求窗口错误率20%，最近秩p95为1500ms；r3记录错误，r5根跨度内部为100、1300、100ms。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

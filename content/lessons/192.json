@@ -1,0 +1,294 @@
+{
+  "id": "192",
+  "unit_id": "T10-L2",
+  "slug": "web-sessions-cookies-csrf",
+  "track": "T10",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T10-L2",
+    "T06-L1"
+  ],
+  "prerequisites": [
+    "17",
+    "46"
+  ],
+  "original_title_zh": "一把锁为什么还不够",
+  "original_title_en": "Why one lock is not enough",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-192"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Web sessions, cookies and cross-site request protection",
+    "dek": "A cookie carries session state; the server still needs evidence for a state-changing request.",
+    "scenario": "A shopper remains signed in while opening other sites. A profile change must follow the store’s request policy even when a browser or AI assistant can reuse the session.",
+    "sections": [
+      {
+        "heading": "A session separates identity from each page request",
+        "paragraphs": [
+          "A browser session lets a server associate later requests with a previously authenticated user. In our fictional store, the cookie value sid_demo looks up a server-side session for alice. The value is deliberately fake and short for teaching. Real session identifiers need suitable unpredictability, transport protection and lifecycle handling; this symbolic example is not a session-management implementation.",
+          "Cookie attributes answer different questions. Secure restricts sending to secure transport, HttpOnly prevents ordinary page scripts from reading the cookie, and SameSite constrains some cross-site sending. They do not turn a cookie into proof that a person intended a particular change. Authentication carried by a browser is sometimes called ambient authority because it can accompany requests without re-entering credentials."
+        ]
+      },
+      {
+        "heading": "Follow a legitimate state change",
+        "paragraphs": [
+          "The shop page obtains the synthetic session-bound token csrf_demo from its server. It submits POST /profile/change with the session cookie, Origin https://shop.example and the matching token. Our explicit server policy checks the session first, then exact origin, then the session-bound token. Only after all succeed does it change the profile and return status 200.",
+          "The order matters because a later rejection cannot undo a state change already performed. A CSRF token is distinct from the session cookie: the legitimate page must supply a value that the server checks in the intended request context. Tokens must not leak through URLs or logs. Framework defenses should be used according to their supported deployment assumptions rather than copied from a schematic alone."
+        ]
+      },
+      {
+        "heading": "Explain the cross-site risk without overstating browser behavior",
+        "paragraphs": [
+          "A cross-site request forgery scenario starts with an untrusted page attempting a change at a site where the browser has an authenticated session. The key risk is that browser-managed credentials may accompany a request even though the target site did not provide the initiating interface. Reading the target response is not necessary for some harmful state changes.",
+          "Not every cross-site request sends the cookie. SameSite settings, top-level navigation, method, browser behavior and the distinction between site and origin affect the result. With Lax cookies, some top-level safe-method navigations can still include them, so a state-changing GET is a dangerous design. Our endpoint never mutates through GET; the offline model rejects that method with 405."
+        ]
+      },
+      {
+        "heading": "Trace the exact acceptance and rejection policy",
+        "paragraphs": [
+          "Given a valid session, exact shop origin and matching token, the request returns 200. Remove the token while leaving the other checks valid and it returns 403. Change the origin to https://evil.example even with a matching token and it also returns 403. Remove the session and it returns 401. These are outputs of one explicit closed policy, not universal status-code rules for every application.",
+          "Real deployments need careful origin parsing, proxy configuration and a defined policy for missing headers. Cross-origin resource sharing controls when browser code can read certain responses; it does not prevent every cross-site request from being sent. Cross-site scripting can defeat many CSRF protections by running inside the trusted page. Layered security still needs output handling, session expiration and identifier renewal after login."
+        ]
+      },
+      {
+        "heading": "Preserve the boundary for an AI browser assistant",
+        "paragraphs": [
+          "An AI browser assistant can help fill a profile form, but a conversational confirmation is not a cryptographic token and does not replace server checks. Its browser activity still carries ordinary cookies and origins. The product should obtain appropriate user authorization for the action while the application independently applies its technical request policy. Neither layer can stand in for the other.",
+          "The current OWASP CSRF Prevention guidance was observed December 12, 2026, and describes multiple defenses and deployment limits. Our example uses only symbolic local requests and intentionally fake identifiers, without a browser exploit or live network. Its purpose is to separate identity, request origin and intent-related checks so readers can evaluate a supported framework design rather than infer that one cookie flag solves the whole problem."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Web sessions, cookies and cross-site request protection",
+      "nodes": [
+        {
+          "label": "Session",
+          "detail": "sid_demo→alice"
+        },
+        {
+          "label": "Request",
+          "detail": "POST + exact origin + token"
+        },
+        {
+          "label": "Checks",
+          "detail": "Session, origin, token before mutation"
+        },
+        {
+          "label": "Results",
+          "detail": "200 / 403 / 401; GET 405"
+        }
+      ],
+      "caption": "A cookie carries session state; the server still needs evidence for a state-changing request.",
+      "alt": "sid_demo→alice; POST + exact origin + token; Session, origin, token before mutation; 200 / 403 / 401; GET 405"
+    },
+    "walkthrough": [
+      {
+        "title": "Identify the session",
+        "text": "sid_demo maps to alice in the fictional store."
+      },
+      {
+        "title": "Accept a valid POST",
+        "text": "Exact shop origin and csrf_demo with session→200."
+      },
+      {
+        "title": "Reject missing or foreign evidence",
+        "text": "Missing token or wrong origin→403; no session→401."
+      },
+      {
+        "title": "Keep safe methods safe",
+        "text": "GET to this modifying endpoint→405, no mutation."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "HttpOnly prevents CSRF.",
+        "correction": "It restricts script reading, not every automatically credentialed request."
+      },
+      {
+        "claim": "CORS prevents every cross-site request.",
+        "correction": "Reading responses and sending requests are distinct browser controls."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Session lifecycle and framework request defenses must match deployment and proxy assumptions."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "An AI-assisted click still produces an ordinary browser request requiring server validation."
+    },
+    "takeaways": [
+      "A cookie carries session state; the server still needs evidence for a state-changing request.",
+      "Session lifecycle and framework request defenses must match deployment and proxy assumptions.",
+      "An AI-assisted click still produces an ordinary browser request requiring server validation."
+    ],
+    "glossary": [
+      {
+        "term": "Session",
+        "definition": "Server-recognized continuity between authenticated requests."
+      },
+      {
+        "term": "CSRF",
+        "definition": "An unwanted cross-site action using a browser’s ambient credentials."
+      },
+      {
+        "term": "Origin",
+        "definition": "The scheme, host and port identifying a web origin."
+      }
+    ]
+  },
+  "zh": {
+    "title": "网页会话、Cookie与跨站请求防护",
+    "dek": "Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。",
+    "scenario": "购物用户登录后也会打开其他网站。即使浏览器或AI助手能复用会话，修改资料仍须遵守商店的请求策略。",
+    "sections": [
+      {
+        "heading": "会话把身份接到后续请求",
+        "paragraphs": [
+          "浏览器会话使服务器能把后续请求关联到先前认证的用户。虚构商店用Cookie中的sid_demo查询服务器会话，得到alice。这个值刻意做得简短，只为教学；真实会话标识需要合适的不可预测性、传输保护与生命周期管理。符号查表不是可直接部署的会话管理系统，也没有测试浏览器保存Cookie的全部细节。",
+          "Cookie属性各有职责。Secure限制通过安全传输发送；HttpOnly阻止普通页面脚本读取Cookie；SameSite限制部分跨站发送。它们不能把Cookie变成“用户有意修改这项内容”的证据。浏览器管理的凭据可随请求自动携带，不必每次重输密码，因此必须分清已登录身份与某次操作的合法来源。"
+        ]
+      },
+      {
+        "heading": "跟踪正常修改请求",
+        "paragraphs": [
+          "商店页从服务器取得绑定本次会话的合成令牌csrf_demo，随后向/profile/change提交POST，带会话Cookie、Origin https://shop.example与匹配令牌。本课明确策略依次检查会话、精确来源与绑定会话的令牌，全部通过后才修改资料，返回200。这里的令牌不能与会话Cookie混为同一个检查。",
+          "检查先后顺序有实际意义：如果先修改后拒绝，错误返回也不能自动收回已经发生的变化。CSRF令牌要求正常页面在预定请求中提供服务器认可的值，不应泄露到网址或日志。生产系统宜按框架所支持的部署条件使用防护，而不是只照抄一张流程图；代理、来源解析与接口形式都会改变设计条件。"
+        ]
+      },
+      {
+        "heading": "解释跨站风险，也说明浏览器条件",
+        "paragraphs": [
+          "跨站请求伪造的典型情形，是不可信页面试图向用户已经登录的网站发出修改请求。关键在于浏览器管理的凭据可能自动随请求发送，即使目标网站并没有提供发起操作的页面。某些破坏性操作不需要攻击页面读到响应，因此“读不到结果”不等于“请求没有效果”。",
+          "跨站请求并非总会带Cookie。SameSite设置、顶层导航、方法、浏览器行为，以及“站点”和“来源”的区别，都会影响结果。Lax下某些顶层安全方法导航仍可携带Cookie，所以用GET修改状态很危险。本课接口绝不通过GET修改，可运行模型对该方法返回405，但并未声称模拟所有浏览器规则。"
+        ]
+      },
+      {
+        "heading": "逐项计算接受与拒绝",
+        "paragraphs": [
+          "会话有效、来源恰为商店、令牌匹配时得到200；仅去掉令牌，其他条件保留，得到403；把来源改成https://evil.example，即使令牌匹配也得到403；没有会话则得到401。这些是本课封闭策略的确定输出，并非所有应用必须采用相同状态码的通用规范。",
+          "真实部署须明确来源头缺失时怎么办，正确解析来源并处理代理配置。CORS主要控制浏览器代码何时可读取响应，不能阻止全部跨站请求发送。跨站脚本若能在可信页面内运行，可绕过多种CSRF防护；输出处理、登录后更新会话标识、退出与到期失效仍需分别设计。"
+        ]
+      },
+      {
+        "heading": "AI浏览器助手仍在同一边界内",
+        "paragraphs": [
+          "AI浏览器助手能帮助填写资料，但自然语言确认不是密码学令牌，也不能取代服务器检查。它操作的浏览器仍有普通Cookie和来源。产品应取得适合该操作的用户授权，应用同时独立执行技术请求策略；用户表达意愿和服务器核验请求分别解决问题，不能相互充当已经完成的证明。",
+          "2026年12月12日观察的OWASP跨站请求防护资料介绍多种机制及部署限制。本例仅使用本地符号请求与刻意虚构的标识，没有浏览器攻击或真实网络操作。目标是区分身份、请求来源与操作检查，以便读者评价受支持的框架方案，而不是误以为给Cookie加一个属性就解决了全部风险。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "网页会话、Cookie与跨站请求防护",
+      "nodes": [
+        {
+          "label": "会话",
+          "detail": "sid_demo→alice"
+        },
+        {
+          "label": "请求",
+          "detail": "POST+精确来源+令牌"
+        },
+        {
+          "label": "检查",
+          "detail": "修改前检查会话、来源、令牌"
+        },
+        {
+          "label": "结果",
+          "detail": "200/403/401；GET405"
+        }
+      ],
+      "caption": "Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。",
+      "alt": "sid_demo→alice; POST+精确来源+令牌; 修改前检查会话、来源、令牌; 200/403/401；GET405"
+    },
+    "walkthrough": [
+      {
+        "title": "识别会话",
+        "text": "虚构会话表把sid_demo映射到alice。"
+      },
+      {
+        "title": "接受正常POST",
+        "text": "会话、商店来源与csrf_demo匹配→200。"
+      },
+      {
+        "title": "拒绝缺失或外来信息",
+        "text": "缺令牌或来源错误→403，无会话→401。"
+      },
+      {
+        "title": "保持安全方法无修改",
+        "text": "对本修改接口发送GET→405，不改变状态。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "HttpOnly可以阻止CSRF。",
+        "correction": "它限制脚本读取，并不阻止所有自动携带凭据的请求。"
+      },
+      {
+        "claim": "CORS阻止全部跨站请求。",
+        "correction": "读取响应与发送请求属于不同浏览器控制。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "会话生命周期与框架防护须匹配部署环境和代理假设。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "AI辅助点击产生的仍是普通浏览器请求，必须经服务器验证。"
+    },
+    "takeaways": [
+      "Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。",
+      "会话生命周期与框架防护须匹配部署环境和代理假设。",
+      "AI辅助点击产生的仍是普通浏览器请求，必须经服务器验证。"
+    ],
+    "glossary": [
+      {
+        "term": "会话",
+        "definition": "服务器认可的请求间身份连续关系。"
+      },
+      {
+        "term": "跨站请求伪造",
+        "definition": "利用浏览器自动凭据发起用户不期望的跨站操作。"
+      },
+      {
+        "term": "来源",
+        "definition": "由协议、主机与端口共同标识的网页来源。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "csrf",
+      "title": "OWASP — Cross-Site Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "supports": "Token, origin and cookie defense distinctions and limitations.",
+      "supports_zh": "令牌、来源与Cookie防护的职责及限制。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current primary documentation observed 2026-12-12"
+    },
+    {
+      "id": "cookie-attributes",
+      "title": "MDN — Set-Cookie header",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+      "supports": "Secure, HttpOnly and SameSite cookie semantics; these attributes do not replace the declared request authorization checks.",
+      "supports_zh": "Secure、HttpOnly和SameSite的Cookie语义；属性不能替代明确的请求授权检查。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current browser documentation observed 2026-12-12; no first-publication date inferred."
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

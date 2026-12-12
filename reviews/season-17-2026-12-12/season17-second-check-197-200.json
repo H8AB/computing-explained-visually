@@ -1,0 +1,119 @@
+{
+  "reviewer": "AI second reviewer (seasons16_17_b), distinct from author seasons16_17_c",
+  "status": "passed",
+  "unresolved_findings": [],
+  "resolved_findings": [
+    {
+      "lesson_id": "197",
+      "finding": "ZH rendering-opportunity connector branched from task B before pending microtask P, creating a misleading paint ordering.",
+      "resolution": "Built-in correction moves or separates the rendering opportunity so the pending microtask is processed first; final selected PNG re-viewed."
+    },
+    {
+      "lesson_id": "199",
+      "finding": "C2PA2.5 release date was unknown although specification AppendixF.1 establishes October2026.",
+      "resolution": "Source/radar now retain the verified release month with month precision, separately from observation date; no day invented."
+    },
+    {
+      "lesson_id": "200",
+      "finding": "ZH green supplier-payment arrow terminated at the retrieval-only fallback box.",
+      "resolution": "Built-in correction points payment to an explicit contracted-supplier node; fallback remains a separate outage operation. Final selected PNG re-viewed."
+    },
+    {
+      "lesson_id": "200",
+      "finding": "OECD publication date was marked unknown; official landing page establishes13October2026.",
+      "resolution": "Source/radar now record2026-10-13 as publication, retain2026-12-12 verification and remove unknown-date caveat."
+    },
+    {
+      "lesson_id": "197-200",
+      "finding": "English radar punctuation and word/number spacing had run-ons.",
+      "resolution": "Second reviewer polished radar spacing under explicit root authorization while retaining source scope and synthetic-data boundaries; complete final radar reread."
+    }
+  ],
+  "lesson_fingerprints": {
+    "197": {
+      "path": "work/season17-staging/197-200/content/lessons/197.json",
+      "file_sha256": "5c1ed3da266ffb66de4ccec3e7948449806dd6799d5bf20a79e98aada2c8fb90",
+      "semantic_sha256": "4a593b70cd12b0068f2b47d4b0383cfba5e2bcd87d929c2210423149ed6deb75"
+    },
+    "198": {
+      "path": "work/season17-staging/197-200/content/lessons/198.json",
+      "file_sha256": "661a4f59e903f931a9642038290c1516483691e1d63629bc7b77be71a8fe0d98",
+      "semantic_sha256": "19121c17267d8714ac674ab2eac37c57149b9361a01d53eba4d567ee215d9fdb"
+    },
+    "199": {
+      "path": "work/season17-staging/197-200/content/lessons/199.json",
+      "file_sha256": "6120c2d3bda51e5c18aff60cfda17b8fb51433dfddb15b76985fa7dd542fa87c",
+      "semantic_sha256": "48290075466e72840614756cd293b5fcde7abfa9cfe6190976ffbd04a1caada3"
+    },
+    "200": {
+      "path": "work/season17-staging/197-200/content/lessons/200.json",
+      "file_sha256": "9bb461ff4c89a1dcdd41866f3ec0dbec190160b276e6253c3d43b7654e0d68ae",
+      "semantic_sha256": "f0857c4c9089830ee9d83e596bfc44a745c2eb5f7d290539ee0e2231318cbe5c"
+    }
+  },
+  "lesson_checks": {
+    "197": "Read both complete editions and supporting fields. Exact finite task setup prints A/B before fulfilled-Promise reaction P and later timer T; no task-source or paint timing overclaim. Supplied0/16/48 ms at100 px/s yields0/1.6/4.8 px; fixed increments yield0/1.6/3.2. Source explains microtask starvation, workers versus DOM, hidden-tab pauses, reduced motion and no actual browser/model benchmark. HTML living-standard update2026-12-11 independently verified; WCAG2024-12-12 snapshot verified. Both titles direct and language natural.",
+    "198": "Read both complete editions and all record definitions. Fictional A times40/50/60/70/80 withY/Y/N/Y/N gives3/5=.6 and successful median50; B35/45/55/65/75 withY/Y/Y/Y/N gives4/5=.8 and median50. Terminal time versus successful completion, denominator retention, conditioning, assignment/confounding, recovery and exclusion are distinguished. Main AI task and source checking integrated. Explicit no actual study, significance or causal result matches root output. Microsoft Research May2019 publication independently verified.",
+    "199": "Read both complete editions and support records. v1→declared AI editv2, ingredient history, hash binding, signature validity and signer trust separate. Fixed strings and supplied trust/signature booleans match root model; v3/oldrecord mismatch and missingcredentials unknown preserve factual-truth boundary. Staging, old family photos, rights and privacy counterexamples included. No actual C2PA signer/certificate/news authentication implied. C2PA2.5 October2026 version-history month independently verified; older1.4/2.0 explanatory evidence remains version-scoped.",
+    "200": "Read both complete editions and support records. User/payer/operator roles, app→retrieval and app→model dependencies, supply versus runtime flow and payment distinctions consistent. Root flags produce generated answer with references when model available and source excerpts only on approved retrieval fallback. Replacement requires interface/data/quality/capacity checks; shared suppliers need not be independent. No provider uptime, market shares, real cost or energy measurement claimed. OECD landing-page publication2026-10-13 independently verified."
+  },
+  "artifacts": [
+    {
+      "lesson_id": "197",
+      "language": "en",
+      "path": "work/season17-staging/197-200/visual-assets/en/197.png",
+      "sha256": "f19e3e48b82f8c2cad78d8fc7ac29886f77f6bfefcc4c7dc63e44232dd824b3c",
+      "inspection": "Viewed selected PNG: direct title, main AI Pause case, A→B→P→T, separate rendering opportunity,0/16/48 ms,100 px/s,0/1.6/4.8 versus0/1.6/3.2, main-thread chunk/yield and worker-data→main DOM arrows, synthetic/not benchmark footer."
+    },
+    {
+      "lesson_id": "197",
+      "language": "zh",
+      "path": "work/season17-staging/197-200/visual-assets/zh/197.png",
+      "sha256": "18bfc068463b377db065a26c07fc9cc865bd32e4814f7fe2f6b67fa70cb4d86e",
+      "inspection": "Viewed corrected selected PNG: direct Chinese title, AI Pause interface, current task A/registerT/queueP/B, microtask checkpoint P before timerT; rendering branch no longer bypasses queued microtask. Teaching timestamps/positions and fixed-increment contrast match. Worker/main-thread DOM boundary and teaching/no measurement limits visible."
+    },
+    {
+      "lesson_id": "198",
+      "language": "en",
+      "path": "work/season17-staging/197-200/visual-assets/en/198.png",
+      "sha256": "5580c6d256ed04297ff58f54709957faf709d97473bda5c8c243a2292b7b4ab2",
+      "inspection": "Viewed selected PNG: two AI delivery-date interfaces,10-record table with exact times/flags,60%/80%, successful median50/50, evidence/error recognition/undo, excluded people and fictional/no study/no significance/no causality warnings. Aggregate count icons carry correct totals; detailed trace supplied by the labelled table."
+    },
+    {
+      "lesson_id": "198",
+      "language": "zh",
+      "path": "work/season17-staging/197-200/visual-assets/zh/198.png",
+      "sha256": "32466c13d3fe9704a56ce0b8dc6c395b553b5255e2f110cfe9e220aeee726bb8",
+      "inspection": "Viewed selected PNG: exact A/B table and successful arrays40/50/70 and35/45/55/65, median50,3/5 and4/5. AI evidence/undo/keyboard paths integrated, completion definition and all fictional/no causal-study limitations visible."
+    },
+    {
+      "lesson_id": "199",
+      "language": "en",
+      "path": "work/season17-staging/197-200/visual-assets/en/199.png",
+      "sha256": "d41dc25145e3cd351da71a7418b080c454d29c0221a15e7da78fbe8a5ae3a69f",
+      "inspection": "Viewed selected PNG: originalv1 and AI-editedv2, symbolicH(v1)/H(v2), ingredient/source relation, signature/trust checks, pass/mismatch/unknown table and staged/old-family counterexamples. Footer explicitly supplied results, not implemented signer. No scene-truth or rights guarantee."
+    },
+    {
+      "lesson_id": "199",
+      "language": "zh",
+      "path": "work/season17-staging/197-200/visual-assets/zh/199.png",
+      "sha256": "2228a6383b0a5080e3ca9baf1f62fc8748117c2b974b97da81780edfac37b6e9",
+      "inspection": "Viewed selected PNG: exact Chinese title, v1 ingredient into AI-editv2, content binding/signature/trust separated, changedv3+oldv2 mismatch, missingcredentials unknown, validhistory≠truescene and missing≠fake. Main AI workflow, signer identity, facts and rights limits clear."
+    },
+    {
+      "lesson_id": "200",
+      "language": "en",
+      "path": "work/season17-staging/197-200/visual-assets/en/200.png",
+      "sha256": "e294528d8cc33162a538dcb6eefe8a8cbe7ade8f1ed022e57ff50571b4ab3e88",
+      "inspection": "Viewed selected PNG: blue user/app/retrieval/model request-return arrows, green organisation/app/contract-provider payment labels, amber model/cloud/chip/network/power/cooling dependence, separate unavailable-model fallback and provider-switch checks. Footer fictional/no shares/measured availability."
+    },
+    {
+      "lesson_id": "200",
+      "language": "zh",
+      "path": "work/season17-staging/197-200/visual-assets/zh/200.png",
+      "sha256": "25cd2b8f82d433a14ded1c8951792bdad9adeb1b917b6483c43dcf637b58a369",
+      "inspection": "Viewed corrected selected PNG: direct title, blue app retrieval/model requests and returns, outage source-only path separate, green payments terminate at explicit contracted-supplier node rather than fallback box. Amber supply web and source-rights/reliability/model/manufacturing roles intact. Interface/data/quality/capacity checkpoint and fictional limits visible."
+    }
+  ],
+  "review_method": "All eight selected PNGs actually inspected with view_image; all complete bilingual source editions and root fixed outputs read. Two root-corrected Chinese PNGs re-viewed after saving. Reviewer applied only source-date metadata and radar spacing corrections under explicit root authorization. No independent human expert or learner validation is claimed."
+}

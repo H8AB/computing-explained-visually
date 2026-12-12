@@ -1,0 +1,8 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear original editorial illustrations and polished diagrams, readable generous spacing. Large direct computing title at top, numbered logical panels with a meaningful causal flow. Use only the requested language except math, code identifiers and source names. Exact title: "界面反馈、错误提示与操作恢复". No watermark. Content:
+副标题：结账超时表示结果未知，不能据此认定订单不存在。
+画五个虚构商店界面状态与明确文案：“草稿→正在提交(op42)→超时：结果未知→查询状态(op42)→成功：订单order8”。全过程保留表单内容。画服务器先提交order8、响应后丢失，以断开的返回箭头解释浏览器为何不知道结果。注明“合成状态轨迹，未做学习者研究”。
+服务器操作台账“op42+原始内容→order8”“同一op42+相同内容再次请求→同一order8，创建订单共1笔”“同一编号+内容改变→冲突”。“幂等编号须绑定已认证用户与操作，不是密码；需要持久、原子保存”。状态查询恢复已有结果，避免盲目换新编号重试。
+草稿分支：“邮件地址无效→就近提示‘请输入邮件地址，例如name@example.test’→修改字段→草稿”；其他字段保留。“错误提示说清问题、影响与下一步”。等待文案“正在提交……”；结果未知文案“尚未确认结果，请先查询订单状态，再决定是否重试”。
+AI购物助手进入主图：“提出购物车操作→用户授权→同一提交与核对流程”。“AI说‘已完成’不能代替订单回执”。“乐观界面反馈与服务器确认分开；等待时防止重复提交，同时保留可访问的恢复路径”。
+可访问性底栏“文字+图标，不能只靠颜色；适当播报状态且不抢焦点；错误关联字段，保持键盘顺序”。“仅在支持真实补偿操作时提供撤销”。底注“W3C WCAG2.2状态消息与错误建议说明，观察2026-12-12。虚构原型，未做可用性实验或合规认证”。
+Keep arrows causally precise and all arithmetic exact. No decorative-only diagrams.

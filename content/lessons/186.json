@@ -1,0 +1,293 @@
+{
+  "id": "186",
+  "unit_id": "T08-L3",
+  "slug": "database-schema-safe-deployment",
+  "track": "T08",
+  "level": "L3",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L3",
+    "T07-L2"
+  ],
+  "prerequisites": [
+    "20",
+    "45"
+  ],
+  "original_title_zh": "把一个小服务交付出去",
+  "original_title_en": "Delivering a small service",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-186"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Database schema changes and safe deployment",
+    "dek": "Schema compatibility depends on every active reader and writer.",
+    "scenario": "A release replaces a user name column while application versions overlap.",
+    "sections": [
+      {
+        "heading": "Deployment creates a compatibility interval",
+        "paragraphs": [
+          "A database schema and its application code rarely change at exactly the same instant. During a rolling release, old and new processes may both use the same data. Our initial SQLite users table contains (1, Ana) and (2, Bo) in columns id and name. The old reader selects name. Dropping that column immediately makes its query fail, even if a new version is already running elsewhere.",
+          "The teaching goal is to move to display_name without assuming simultaneous upgrades. Safe sequencing depends on which readers and writers remain active, including jobs and rollback versions. A backup does not prevent a query from failing when its referenced column is gone. The tiny fixture demonstrates compatibility states; it does not model production locking, replication lag or the time needed to rewrite a large table."
+        ]
+      },
+      {
+        "heading": "Expand first and make the transitional read explicit",
+        "paragraphs": [
+          "Add nullable display_name while retaining name. Before backfill, COALESCE(display_name, name) returns the old value whenever the new field is NULL, so both Ana and Bo remain readable. Backfill copies Ana and Bo into their new fields. The old reader still selects name; the transitional reader prefers display_name and falls back to name. Both return Ana, Bo.",
+          "COALESCE chooses the first non-NULL expression; it does not concatenate names or distinguish every possible invalid string. An empty string is not NULL. The new column must have a stated data meaning and validation rules. A careless default can conceal incomplete migration, so measure the rows that still need backfill instead of declaring success merely because the application displays something."
+        ]
+      },
+      {
+        "heading": "Migrate writes and reconcile concurrent changes",
+        "paragraphs": [
+          "During the overlap, writes must keep both representations consistent. The fixture dual-writes (3, Cy, Cy), after which old and transitional readers both return Ana, Bo, Cy. A one-time copy is insufficient when an old writer can later change only name. Coordinate writers, reconcile missed changes and check backfill completion before depending exclusively on the new representation.",
+          "A production approach might use application dual writes, database triggers or another synchronization strategy, each with failure and operational costs. Two separate writes without suitable atomicity can diverge. The example makes both values equal in one controlled SQLite operation. It demonstrates the condition needed for compatibility rather than prescribing a universal migration tool or claiming that every production update is already safe."
+        ]
+      },
+      {
+        "heading": "Contract only after all references have moved",
+        "paragraphs": [
+          "Before removing name, retire all old readers and the transitional COALESCE reader. That fallback still references name and fails after the column disappears. Deploy the final reader SELECT display_name everywhere, with the needed values present. Active dual writers also reference name: replace them with final writers that write only display_name before dropping the old column.",
+          "Then remove name and confirm the final reader still returns Ana, Bo, Cy. The offline check deliberately shows both old and transitional queries failing after removal and checks a final display_name-only write on a rolled-back probe so the main three-row trace stays unchanged. Retaining a rollback binary that still needs name is incompatible with this contracted schema; recovery planning must account for that loss of compatibility."
+        ]
+      },
+      {
+        "heading": "An AI migration draft still needs a release plan",
+        "paragraphs": [
+          "GitLab’s migration guidance, observed on December 12, 2026, discusses staged column changes and the risks of mixed application versions. It is primary industry experience with its own framework and database assumptions, not a recipe copied verbatim into SQLite. Its relevant principle is to check coexistence before destructive contraction, while planning batches and monitoring for larger datasets.",
+          "An AI assistant can draft SQL and a checklist, but a plausible script does not prove that every reader and writer has been upgraded. The release engineer needs observed compatibility gates, data checks and a recovery strategy. This lesson executes only a local synthetic database example; it performs no production deployment and makes no zero-downtime or migration-duration guarantee."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Database schema changes and safe deployment",
+      "nodes": [
+        {
+          "label": "Expand",
+          "detail": "Add nullable display_name; keep name"
+        },
+        {
+          "label": "Migrate",
+          "detail": "Backfill; dual-write Cy, Cy"
+        },
+        {
+          "label": "Switch",
+          "detail": "Final reads and writes use only display_name"
+        },
+        {
+          "label": "Contract",
+          "detail": "Drop name; final output Ana, Bo, Cy"
+        }
+      ],
+      "caption": "Schema compatibility depends on every active reader and writer.",
+      "alt": "Two names move through expansion, backfill and dual-write Cy; final readers and writers use only display_name before name is dropped."
+    },
+    "walkthrough": [
+      {
+        "title": "Expand",
+        "text": "Old SELECT name and fallback read both work."
+      },
+      {
+        "title": "Backfill and synchronize",
+        "text": "Ana, Ana; Bo, Bo; Cy, Cy."
+      },
+      {
+        "title": "Move every reference",
+        "text": "Retire old/fallback reads and dual writers; deploy display_name-only code."
+      },
+      {
+        "title": "Contract",
+        "text": "Drop name; old/fallback fail; final reader and writer work."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "COALESCE can stay after dropping the old column.",
+        "correction": "It still references name and therefore fails after removal."
+      },
+      {
+        "claim": "Upgrading readers is enough.",
+        "correction": "Every active writer, including dual writers, must stop referencing the dropped column."
+      }
+    ],
+    "industry": {
+      "title": "Rolling releases",
+      "body": "Plan coexistence, batch costs and a recoverable contraction point."
+    },
+    "ai": {
+      "title": "AI migration review",
+      "body": "Verify actual readers, writers and data instead of trusting a plausible SQL draft."
+    },
+    "takeaways": [
+      "Expand before relying on new data.",
+      "Reconcile writes during overlap.",
+      "Remove every old-column reference before contraction."
+    ],
+    "glossary": [
+      {
+        "term": "Backfill",
+        "definition": "Populate a new representation for existing rows."
+      },
+      {
+        "term": "Dual write",
+        "definition": "Maintain two representations during an overlap period."
+      },
+      {
+        "term": "Contract phase",
+        "definition": "Remove obsolete structure after compatibility gates."
+      }
+    ]
+  },
+  "zh": {
+    "title": "数据库结构变更与安全发布",
+    "dek": "结构兼容性取决于每个仍在运行的读取者与写入者。",
+    "scenario": "发布过程中更换用户姓名列，新旧程序暂时共存。",
+    "sections": [
+      {
+        "heading": "发布会产生新旧版本共存期",
+        "paragraphs": [
+          "数据库结构与应用代码通常不会在同一瞬间全部切换。滚动发布期间，新旧进程可能共同访问一份数据。初始SQLite users表有id、name两列，记录(1,Ana)、(2,Bo)，旧读取器查询name。即使某台机器已运行新程序，立刻删除name仍会让其他旧进程的查询失败。",
+          "教学目标是在不假定同时升级的条件下迁移到display_name。顺序取决于仍运行哪些读取者、写入者、后台任务和可回滚版本。备份不能阻止引用已删除列的查询报错。微型实例只展示兼容状态，没有模拟生产锁、复制延迟或大表重写耗时，不能直接宣称不停机。"
+        ]
+      },
+      {
+        "heading": "先扩展，再明确过渡读取",
+        "paragraphs": [
+          "新增可为空的display_name，保留name。尚未回填时，COALESCE(display_name,name)在新列为空时回退到旧值，Ana与Bo仍可读取。回填后，新列分别复制Ana、Bo。旧读取器继续读name，过渡读取器优先读display_name；二者都输出Ana、Bo。",
+          "COALESCE选择第一个非空表达式，不是拼接字符串，也不能识别所有无效姓名；空字符串并不等于NULL。新列仍要定义含义与校验规则。随意填默认值可能掩盖迁移未完成，因此要统计仍待回填的行，不能只因为页面显示了某个值，就宣布数据已经迁移成功。"
+        ]
+      },
+      {
+        "heading": "迁移写入，并补齐并发变化",
+        "paragraphs": [
+          "共存期间，写入要保持两种表示一致。本例双写(3,Cy,Cy)，旧读取器与过渡读取器都输出Ana、Bo、Cy。若旧写入者之后只改name，复制一次就不够；还需协调写入者、补齐漏掉的更新，并核对回填完成，才可完全依赖新列。",
+          "真实工程可用应用双写、数据库触发器或其他同步策略，各有故障方式和维护成本。两个缺乏原子性的独立写入可能分歧。实例在受控SQLite操作中保持两列相同，说明兼容需要什么条件，不指定所有系统必须使用某种工具，更不声称生产更新已经安全。"
+        ]
+      },
+      {
+        "heading": "所有引用迁走后，才能收缩结构",
+        "paragraphs": [
+          "删除name之前，要退出旧读取器，也要退出COALESCE过渡读取器，因为它仍引用name，删列后一样失败。先在全部实例部署最终读取SELECT display_name，并确认所需值完整。双写程序也引用name，因此所有活跃写入者还必须切换为只写display_name的最终版本，再删旧列。",
+          "删除后，最终读取仍输出Ana、Bo、Cy。离线检查特意展示旧读取与过渡读取都报错，并用会回滚的探针检查最终写入，使主轨迹仍只有三行。若准备回滚的旧程序仍依赖name，它就不兼容收缩后的结构；恢复计划必须考虑这一点，不能把应用回滚当成数据库自动回退。"
+        ]
+      },
+      {
+        "heading": "AI迁移草稿仍需完整发布安排",
+        "paragraphs": [
+          "2026年12月12日观察的GitLab迁移指南讨论分阶段列变更及新旧应用共存风险。这是带有自身框架与数据库前提的产业经验，不是逐字复制到SQLite的操作配方。与本课相关的原则是：破坏性收缩前核对共存条件，大数据量还要规划分批处理与监测。",
+          "AI助手可以起草SQL和检查清单，但脚本看起来合理，不能证明所有读写程序已经升级。发布工程师需要实际兼容关口、数据检查和恢复策略。本课只执行本地合成数据实例，没有操作生产发布，也不保证零停机或某个迁移时长。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "数据库结构变更与安全发布",
+      "nodes": [
+        {
+          "label": "扩展",
+          "detail": "加display_name，保留name"
+        },
+        {
+          "label": "迁移",
+          "detail": "回填，再双写Cy、Cy"
+        },
+        {
+          "label": "切换",
+          "detail": "最终读写只用display_name"
+        },
+        {
+          "label": "收缩",
+          "detail": "删name，仍输出Ana、Bo、Cy"
+        }
+      ],
+      "caption": "结构兼容性取决于每个仍在运行的读取者与写入者。",
+      "alt": "两位用户经过扩展与回填，再双写Cy，所有最终读写只用display_name后才删除name。"
+    },
+    "walkthrough": [
+      {
+        "title": "扩展",
+        "text": "旧读取与COALESCE过渡读取都能工作。"
+      },
+      {
+        "title": "回填同步",
+        "text": "Ana、Ana；Bo、Bo；Cy、Cy。"
+      },
+      {
+        "title": "迁走全部引用",
+        "text": "退出旧／过渡读取与双写程序，部署只用新列的最终代码。"
+      },
+      {
+        "title": "收缩核对",
+        "text": "删name后旧／过渡读取失败，最终读写成功。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "删旧列后仍可保留COALESCE回退。",
+        "correction": "它仍引用name，删列后会失败。"
+      },
+      {
+        "claim": "只升级读取器就够。",
+        "correction": "包括双写程序在内的所有活跃写入者也必须停止引用旧列。"
+      }
+    ],
+    "industry": {
+      "title": "滚动发布",
+      "body": "安排共存、分批成本与可恢复的收缩点。"
+    },
+    "ai": {
+      "title": "AI迁移审查",
+      "body": "核对实际读写者与数据，不只审看SQL是否合理。"
+    },
+    "takeaways": [
+      "先扩展再依赖新数据。",
+      "共存期间补齐写入。",
+      "收缩前去除全部旧列引用。"
+    ],
+    "glossary": [
+      {
+        "term": "回填",
+        "definition": "给已有记录补上新的表示。"
+      },
+      {
+        "term": "双写",
+        "definition": "共存期同时维护两种表示。"
+      },
+      {
+        "term": "收缩阶段",
+        "definition": "兼容条件满足后移除旧结构。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "gitlab-migrations",
+      "title": "GitLab avoiding downtime in migrations",
+      "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/",
+      "supports": "Staged changes and mixed-version compatibility; framework-specific guidance, not a SQLite downtime guarantee.",
+      "supports_zh": "分阶段修改与版本兼容；框架专属经验，不保证SQLite零停机。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "sqlite-alter",
+      "title": "SQLite ALTER TABLE",
+      "url": "https://sqlite.org/lang_altertable.html",
+      "supports": "ADD/DROP COLUMN behavior and schema-reference restrictions for the actual SQLite example.",
+      "supports_zh": "实际SQLite示例中新增、删除列的行为，以及结构引用限制。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Technical documentation observed 2026-12-12; not an installed-engine version claim."
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

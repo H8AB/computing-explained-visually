@@ -1,0 +1,294 @@
+{
+  "id": "195",
+  "unit_id": "T11-L0",
+  "slug": "interface-feedback-error-recovery",
+  "track": "T11",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T11-L0",
+    "T11-L1"
+  ],
+  "prerequisites": [
+    "29",
+    "30"
+  ],
+  "original_title_zh": "为什么有的界面一看就会用",
+  "original_title_en": "Why some interfaces feel understandable",
+  "season": 17,
+  "poster_revision": "0.17.0",
+  "current_context_ids": [
+    "s17-topic-195"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Interface feedback, error messages and recovery",
+    "dek": "Show what is known, preserve the user’s work and offer a recovery action that matches server state.",
+    "scenario": "A shopper submits an order and sees a timeout after the server has already created it. Clear feedback must prevent both lost work and an accidental duplicate purchase.",
+    "sections": [
+      {
+        "heading": "Feedback represents state, not just decoration",
+        "paragraphs": [
+          "An interface helps people act by showing what the system knows, what remains uncertain and what can happen next. A spinner without an explanation may show activity while concealing whether the operation has been accepted. A success message is stronger: it should correspond to a confirmed result, not merely the disappearance of a loading animation.",
+          "Our fictional checkout has five states: draft, submitting(op42), timeout_unknown, reconciling(op42) and success(order8). The customer’s inputs are preserved across the waiting and recovery states. This is a designed teaching trace rather than an observed learner study. It demonstrates consistency between interface messages and a local transaction result; it does not measure how quickly real people understand the interface."
+        ]
+      },
+      {
+        "heading": "A lost reply does not imply a failed operation",
+        "paragraphs": [
+          "The browser sends the original payload with operation key op42. The server commits order8, but the reply is lost before the browser receives it. The server knows the order exists; the browser knows only that confirmation did not arrive. Displaying failed, try again as a definite result would assert something the client has not established.",
+          "The useful message is that the outcome is not yet confirmed, followed by a way to check the order status. The client moves from timeout_unknown to reconciling(op42), asking about the same operation. Once it obtains the recorded result, it shows success(order8). Querying by the original operation key connects the recovery step to the original effect instead of inventing a new purchase."
+        ]
+      },
+      {
+        "heading": "Coordinate interface recovery with a durable operation ledger",
+        "paragraphs": [
+          "The example uses a local SQLite operation ledger and order table. The original op42 and payload produce order8. Repeating the same key and payload returns that same result; the number of created orders stays one. Reusing the key with a changed payload is rejected because it no longer represents the original operation. The record and effect must be committed atomically.",
+          "A real key needs appropriate scope, such as the authenticated user and operation, plus a retention policy and concurrent-request handling. It is an idempotency identifier, not a password or a substitute for authorization. Disabling the submit button can reduce accidental clicks, but server behavior is what prevents repeated requests from causing repeated effects. A new key used blindly after timeout could create another order."
+        ]
+      },
+      {
+        "heading": "Separate correctable input errors from uncertain network outcomes",
+        "paragraphs": [
+          "An invalid email address keeps the interface in draft with an inline error beside the field. The message names the problem and provides a known correction such as enter an email address like name@example.test. Other form values remain available so recovery does not force the user to repeat unrelated work. This is different from claiming that a submitted order failed.",
+          "Status should be conveyed with text and suitable icons rather than color alone. Associate field errors with inputs, preserve keyboard flow and announce appropriate status changes without unexpectedly moving focus. An undo control must correspond to an actual supported compensation, such as cancellation under defined conditions. A visual reversal alone cannot erase a completed payment or shipment."
+        ]
+      },
+      {
+        "heading": "Give an AI assistant evidence of completion",
+        "paragraphs": [
+          "An AI shopping assistant may propose an operation, obtain user authorization and submit it through the same transaction path. Its statement done is still narrative until the shop provides a confirmed result. The assistant should distinguish draft preparation, submission, unknown outcome and receipt, and use the original operation identity when checking a timeout.",
+          "Current W3C WCAG2.2 explanatory guidance observed December 12, 2026 connects status messages and useful error suggestions to accessible feedback. Those sources inform the design principles; the illustrated interface is fictional and has no usability-study or compliance certification. The runnable example verifies local state transitions, one persisted order and changed-payload rejection. It does not reproduce a browser network failure or payment provider behavior."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Interface feedback, error messages and recovery",
+      "nodes": [
+        {
+          "label": "Draft",
+          "detail": "Preserve inputs; inline correction"
+        },
+        {
+          "label": "Submit",
+          "detail": "op42 committed as order8"
+        },
+        {
+          "label": "Unknown",
+          "detail": "Reply lost; check same op42"
+        },
+        {
+          "label": "Recover",
+          "detail": "Return order8; one created order"
+        }
+      ],
+      "caption": "Show what is known, preserve the user’s work and offer a recovery action that matches server state.",
+      "alt": "Preserve inputs; inline correction; op42 committed as order8; Reply lost; check same op42; Return order8; one created order"
+    },
+    "walkthrough": [
+      {
+        "title": "Submit once",
+        "text": "op42 and original payload create order8."
+      },
+      {
+        "title": "Lose confirmation",
+        "text": "Server committed; client displays unknown, not certain failure."
+      },
+      {
+        "title": "Reconcile",
+        "text": "Query op42 and recover order8; repeated request has one effect."
+      },
+      {
+        "title": "Correct or reject",
+        "text": "Invalid email stays draft; changed payload with op42 is rejected."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A timeout proves no order exists.",
+        "correction": "The server may have committed before the response was lost."
+      },
+      {
+        "claim": "An undo animation reverses any server action.",
+        "correction": "A real supported compensation must exist."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Client feedback, transaction identifiers and durable results must describe the same operation."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "A generated completion statement is not a server receipt."
+    },
+    "takeaways": [
+      "Show what is known, preserve the user’s work and offer a recovery action that matches server state.",
+      "Client feedback, transaction identifiers and durable results must describe the same operation.",
+      "A generated completion statement is not a server receipt."
+    ],
+    "glossary": [
+      {
+        "term": "Idempotency key",
+        "definition": "An operation identifier used to recover a result without repeating its effect."
+      },
+      {
+        "term": "Reconciliation",
+        "definition": "Resolving the client’s uncertainty against an authoritative result."
+      },
+      {
+        "term": "Compensation",
+        "definition": "A supported new action that offsets an earlier effect."
+      }
+    ]
+  },
+  "zh": {
+    "title": "界面反馈、错误提示与操作恢复",
+    "dek": "说明已知结果、保留用户输入，并提供与服务器状态一致的恢复操作。",
+    "scenario": "用户提交订单，服务器已经创建，浏览器却因响应丢失而超时。反馈必须既保留输入，也避免用户误以为失败而重复购买。",
+    "sections": [
+      {
+        "heading": "反馈表达状态，不是装饰",
+        "paragraphs": [
+          "界面通过说明系统知道什么、哪些仍不确定、下一步能做什么，帮助用户操作。转圈图标可以表示正在忙，却未必说明请求是否被接受；成功消息含义更强，应对应确认过的结果，不能只因为加载动画结束就显示成功。状态文案应与后端事实关联，而不是独立播放一套让人安心的故事。",
+          "虚构结账流程有五态：草稿、submitting(op42)、timeout_unknown、reconciling(op42)、success(order8)。等待和恢复期间保留用户输入。本课是设计的教学轨迹，不是观察真实学习者所得的研究；它说明界面消息如何对应本地事务结果，没有测量真人理解速度，也没有比较两种界面谁更好。"
+        ]
+      },
+      {
+        "heading": "回复丢失，不代表操作失败",
+        "paragraphs": [
+          "浏览器以操作编号op42发送原始订单内容，服务器先提交order8，但返回响应在浏览器收到之前丢失。服务器知道订单存在，浏览器只知道没有收到确认。如果界面明确写“失败，请重试”，就把尚未确定的事实说成已经知道，可能促使用户再买一次。",
+          "合适的信息是“尚未确认结果”，并提供查询订单状态的路径。客户端从结果未知进入reconciling(op42)，查询同一操作；取得已有结果后再显示success(order8)。保留原始操作编号，使恢复步骤能关联第一次效果，而不是创建一个全新的购买动作。"
+        ]
+      },
+      {
+        "heading": "恢复操作需要持久台账配合",
+        "paragraphs": [
+          "示例使用本地SQLite操作台账与订单表。原始op42和内容产生order8；相同编号与相同内容再次请求，仍返回同一订单，创建总数保持1。相同编号却更改内容会被拒绝，因为它不再代表原操作。记录操作编号、内容与结果必须和业务效果原子提交，避免效果已经发生而台账却没保存。",
+          "真实编号须有合适范围，例如绑定已认证用户与操作，还要考虑保留期限与并发请求。它是幂等标识，不是密码，也不能替代授权。禁用提交按钮可减少误点，但服务器规则才决定重复请求是否产生重复效果。超时后盲目换一个新编号，仍可能创建第二笔订单。"
+        ]
+      },
+      {
+        "heading": "可修正输入与未知网络结果分开",
+        "paragraphs": [
+          "邮件地址不合法时，界面留在草稿，在字段附近说明问题，并给出已知改法，例如“请输入邮件地址，如name@example.test”。其他表单值继续保留，让恢复不必重复无关劳动。这与“已提交订单失败”是不同状态，不能用同一条笼统错误提示覆盖两者。",
+          "状态应由文字与合适图标表达，不能只靠颜色。错误提示关联输入字段，保持键盘操作顺序，适当播报状态且不突然抢走焦点。撤销必须对应真实支持的补偿，例如特定条件下取消订单；界面上让卡片消失，并不等于支付或发货已经被收回。"
+        ]
+      },
+      {
+        "heading": "AI助手也需要完成证据",
+        "paragraphs": [
+          "AI购物助手可先提出动作，取得用户授权，再走同一事务路径。它说“完成了”仍只是叙述，直到商店给出确认结果。助手应区分草稿准备、提交、结果未知与回执，并在超时时用原编号核对；自然语言流畅不能成为订单已经落库的证据。",
+          "2026年12月12日观察的W3C WCAG2.2说明资料，将状态消息与可用的错误建议联系到可访问反馈。这些来源支持原则，图中界面仍是虚构原型，没有可用性研究或合规认证。可运行示例验证本地状态、一笔持久订单与变更内容拒绝，并未复现浏览器网络故障或支付机构行为。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "界面反馈、错误提示与操作恢复",
+      "nodes": [
+        {
+          "label": "草稿",
+          "detail": "保留输入，就近纠错"
+        },
+        {
+          "label": "提交",
+          "detail": "op42提交为order8"
+        },
+        {
+          "label": "未知",
+          "detail": "响应丢失，查询同一op42"
+        },
+        {
+          "label": "恢复",
+          "detail": "返回order8，只创建1笔"
+        }
+      ],
+      "caption": "说明已知结果、保留用户输入，并提供与服务器状态一致的恢复操作。",
+      "alt": "保留输入，就近纠错; op42提交为order8; 响应丢失，查询同一op42; 返回order8，只创建1笔"
+    },
+    "walkthrough": [
+      {
+        "title": "首次提交",
+        "text": "op42和原始内容创建order8。"
+      },
+      {
+        "title": "确认丢失",
+        "text": "服务器已提交，客户端显示未知而非确定失败。"
+      },
+      {
+        "title": "核对状态",
+        "text": "查询op42恢复order8，重复请求仅产生一次效果。"
+      },
+      {
+        "title": "纠错或拒绝",
+        "text": "无效邮件留在草稿，同op42改内容则拒绝。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "超时就说明没有订单。",
+        "correction": "服务器可能在响应丢失前已提交。"
+      },
+      {
+        "claim": "撤销动画能逆转任何服务器操作。",
+        "correction": "必须有实际支持的补偿操作。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "客户端反馈、事务编号与持久结果必须指向同一操作。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "模型生成的完成声明不是服务器回执。"
+    },
+    "takeaways": [
+      "说明已知结果、保留用户输入，并提供与服务器状态一致的恢复操作。",
+      "客户端反馈、事务编号与持久结果必须指向同一操作。",
+      "模型生成的完成声明不是服务器回执。"
+    ],
+    "glossary": [
+      {
+        "term": "幂等编号",
+        "definition": "用于恢复已有结果而不重复效果的操作标识。"
+      },
+      {
+        "term": "状态核对",
+        "definition": "向权威结果核对，消除客户端不确定性。"
+      },
+      {
+        "term": "补偿操作",
+        "definition": "以受支持的新操作抵消先前效果。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "status",
+      "title": "W3C WAI — Understanding Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "supports": "Programmatically conveyed status updates without requiring focus.",
+      "supports_zh": "不要求取得焦点的程序可识别状态更新。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current primary documentation observed 2026-12-12"
+    },
+    {
+      "id": "error",
+      "title": "W3C WAI — Understanding Error Suggestion",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html",
+      "supports": "Provide known corrections for detected input errors when appropriate.",
+      "supports_zh": "在适当条件下为检测到的输入错误提供已知改法。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current primary documentation observed 2026-12-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

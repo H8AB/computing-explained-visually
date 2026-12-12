@@ -1,0 +1,11 @@
+Use case: scientific-educational
+Asset type: original core teaching poster for a bilingual visual computer-science course, ZH edition.
+Generate a finished high-quality raster image exactly 1024×1536 pixels, portrait 2:3, opaque. The image itself must teach the mechanism through integrated diagrams and text. Use the existing course's warm pale paper background, dark navy crisp outlines, teal headings and arrows, orange caution accents, approachable editorial hand illustration. Large legible typography; generous spacing; disciplined four-panel vertical composition; no text clipping. Title at top must be exactly: “语言模型的词元概率与文本生成”. Main title directly names the computing subject. All teaching prose in 自然流畅的简体中文; retain required code/IDs verbatim. No bilingual mixture, no exercises, no QR codes, no fake logos. Render every quoted required value accurately. Keep symbols and arrows semantically precise.
+副标题：计算分布、选择词元，再根据新上下文继续生成。
+四个图文教学分区：
+1. 明确“教学玩具模型，不是真实部署模型”。词表[A,B,EOS]，EOS表示序列结束。上下文给出logits=[ln6,ln3,ln1]。公式p_i=exp(z_i/T)/sum_j exp(z_j/T)。T=1时权重[6,3,1]，概率[A .6,B .3,EOS .1]，柱形图总和1。
+2. 温度改变这个分布。T=2时权重[sqrt6,sqrt3,1]，概率约[A .473,B .334,EOS .193]，柱形更平；标“近似”。说明“本例升温使采样更分散，不能核实事实”。T=1贪心选择最大概率的A。
+3. T=1的固定采样全轨迹：累计区间A[0,.6)、B[.6,.9)、EOS[.9,1)。均匀数u=.65落入B，选B并追加到上下文。新上下文重新计算下一步分布[A .1,B .2,EOS .7]；下一均匀数u=.50选EOS，停止。最终可见输出“B”；EOS不作为正文输出。箭头明确第二个分布来自新的上下文。
+4. 知识助手产品把“下个词元可能性”与“回答有依据”分开；生成回答流向来源核对与工具证据。把“解码设置”“可重复记录”“证据”融入产品流程。底部边界：“概率均为合成数据；词元概率不是陈述为真的概率。”没有运行真实模型或分词器。
+
+The flow and values are more important than decoration. Use meaningful people, source documents, database rows, timelines and interface artifacts, not a page of disconnected text cards. Include current AI/industry objects in the causal mechanism, not a detached contemporary-context box. Do not claim independent human review, learner study or a real AI benchmark.

@@ -1,0 +1,292 @@
+{
+  "id": "187",
+  "unit_id": "T08-L4",
+  "slug": "observability-metrics-logs-traces",
+  "track": "T08",
+  "level": "L4",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L4",
+    "T06-L3"
+  ],
+  "prerequisites": [
+    "22",
+    "56"
+  ],
+  "original_title_zh": "可靠性与成本如何一起设计",
+  "original_title_en": "Designing reliability and cost together",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-187"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Observability: metrics, logs and distributed traces",
+    "dek": "Use metrics for symptoms, logs for events and traces for request paths.",
+    "scenario": "An engineer investigates errors and a slow AI-backed request.",
+    "sections": [
+      {
+        "heading": "An observation needs a population and a time window",
+        "paragraphs": [
+          "A service team receives reports of slow or failed checkout requests. Our synthetic observation window contains exactly five requests: r1 succeeds in 100 ms, r2 succeeds in 200 ms, r3 errors in 300 ms, r4 succeeds in 900 ms and r5 succeeds in 1500 ms. These are constructed values, not measurements of a deployed service or an AI benchmark.",
+          "The error fraction is one failure divided by five requests, or 20%. The denominator includes every request in this window, not just successful ones. Define the outcome rule and window before comparing rates. A different denominator, missing client failures or retries counted as new requests can change the number without an underlying reliability improvement. One short window does not establish a long-term service level."
+        ]
+      },
+      {
+        "heading": "Metrics summarize, and their calculation needs a convention",
+        "paragraphs": [
+          "Metrics combine observations into counts, rates or distributions. Sorted durations are 100, 200, 300, 900 and 1500 ms. Using the nearest-rank definition, the p95 position is ceil(0.95×5)=5, so the selected duration is 1500 ms. Other percentile conventions can interpolate differently; report the definition rather than assuming a label alone specifies an exact calculation.",
+          "Averages can hide the tail, while a percentile from five requests is a very coarse view. Production histograms may approximate percentiles and should not be combined by averaging the p95 of each server. Labels also matter: adding a unique user or request ID to every metric series can create expensive high cardinality. Preserve request-level detail in an appropriate signal instead."
+        ]
+      },
+      {
+        "heading": "Logs and traces answer different questions",
+        "paragraphs": [
+          "The error log records request_id=r3, event=payment_timeout and duration_ms=300. It describes one event and provides a correlation key. A trace follows work across components using related spans. In the separate slow-success trace r5, the root lasts 1500 ms; sequential database, model and other spans last 100, 1300 and 100 ms within that root.",
+          "The children explain the parent’s time rather than adding another 1500 ms to it. This constructed trace makes the model call the largest segment; it does not prove that model calls always dominate latency. Parallel spans would require a different critical-path interpretation. Context propagation and consistent identifiers are needed to connect spans across services; clocks and missing instrumentation can complicate the picture."
+        ]
+      },
+      {
+        "heading": "Correlation supports a hypothesis, not automatic causation",
+        "paragraphs": [
+          "The 20% error metric leads an engineer to inspect r3’s timeout log. The r5 trace answers a different question about a slow successful request. Sharing a dashboard does not turn these into one request or prove a common cause. Keep their identifiers distinct and use controlled checks, code changes or additional evidence to test a suspected bottleneck.",
+          "Sampling reduces storage and collection costs but can omit rare failures or bias the visible set. More complete capture also raises cost and privacy concerns. Do not record secrets or raw customer prompts simply because they might help debugging. Choose required event fields, retention and access controls deliberately. Observability is the ability to investigate system behavior from outputs, not a promise that every internal cause is visible."
+        ]
+      },
+      {
+        "heading": "AI services need the same cross-layer evidence",
+        "paragraphs": [
+          "OpenTelemetry’s signals documentation, observed on December 12, 2026, distinguishes metrics, logs and traces. Its old GenAI spans page explicitly points to a separate GenAI semantic-conventions repository, a reminder to verify the actual source and version rather than freeze an obsolete link. The lesson uses these current primary documents for scope, not as proof that a particular instrumentation library was executed.",
+          "An AI assistant can help summarize telemetry, but it must preserve units, request identity and sampling limits. A confident narrative cannot fill a missing span or establish the cause of r3’s timeout from r5’s latency. Our offline example calculates the fixed error rate and percentile and checks the sequential trace sum; it performs no production collection or real model call."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Observability: metrics, logs and distributed traces",
+      "nodes": [
+        {
+          "label": "Window",
+          "detail": "5 requests; 1 error=20%"
+        },
+        {
+          "label": "p95",
+          "detail": "nearest rank 5 →1500 ms"
+        },
+        {
+          "label": "Error event",
+          "detail": "r3 payment_timeout; 300 ms"
+        },
+        {
+          "label": "Slow trace",
+          "detail": "r5:100+1300+100=1500 ms"
+        }
+      ],
+      "caption": "Use metrics for symptoms, logs for events and traces for request paths.",
+      "alt": "Five requests yield 20% errors and nearest-rank p95 1500 ms; r3 logs an error while separate r5 trace has 100, 1300, 100 ms children inside a 1500 ms root."
+    },
+    "walkthrough": [
+      {
+        "title": "Count",
+        "text": "One error in five requests gives 20%."
+      },
+      {
+        "title": "Select percentile",
+        "text": "ceil(.95×5)=5; fifth sorted duration 1500 ms."
+      },
+      {
+        "title": "Correlate carefully",
+        "text": "r3 is the error log; r5 is a different slow success."
+      },
+      {
+        "title": "Read spans",
+        "text": "Root 1500 ms contains db 100, model 1300, other 100 sequentially."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "Add parent and child durations to get latency.",
+        "correction": "Children are inside the root; adding both double-counts time."
+      },
+      {
+        "claim": "A trace proves a cause.",
+        "correction": "It supports a hypothesis and depends on instrumentation and sampling."
+      }
+    ],
+    "industry": {
+      "title": "Incident response",
+      "body": "Combine signals while controlling collection cost and sensitive fields."
+    },
+    "ai": {
+      "title": "AI service diagnosis",
+      "body": "Preserve context IDs and distinguish a slow model call from an unrelated error."
+    },
+    "takeaways": [
+      "Specify the window and denominator.",
+      "State percentile conventions.",
+      "Keep request identities and evidence limits."
+    ],
+    "glossary": [
+      {
+        "term": "Metric",
+        "definition": "An aggregated numerical signal."
+      },
+      {
+        "term": "Log",
+        "definition": "An event record with relevant context."
+      },
+      {
+        "term": "Span",
+        "definition": "A timed unit of work within a trace."
+      }
+    ]
+  },
+  "zh": {
+    "title": "可观测性：指标、日志与分布式追踪",
+    "dek": "指标看总体症状，日志看事件，追踪看单条请求路径。",
+    "scenario": "工程师调查错误与一条AI服务的缓慢请求。",
+    "sections": [
+      {
+        "heading": "观测必须说明对象和时间窗口",
+        "paragraphs": [
+          "服务团队接到结账缓慢或失败的反馈。合成窗口恰好包含五个请求：r1成功100ms，r2成功200ms，r3错误300ms，r4成功900ms，r5成功1500ms。这些数值是教学构造，不是线上系统测量，也不是AI性能基准。先说清观测对象，数字才有可比较的含义。",
+          "错误率为一次失败除以五次请求，即20%。分母包含窗口内全部请求，不是只有成功请求。比较前需约定结果判据和窗口；遗漏客户端失败，或把重试另算新请求，都可能改变比例，却不代表可靠性改善。短窗口也不能直接说明长期服务水平，图中的20%不是生产SLO。"
+        ]
+      },
+      {
+        "heading": "指标做汇总，算法仍要明确",
+        "paragraphs": [
+          "指标把观测合成计数、比例或分布。时长已排序为100、200、300、900、1500ms。采用最近秩定义，p95的位置是ceil(0.95×5)=5，所以取1500ms。其他百分位算法可能插值，结果不同；不能只写p95而不说明具体约定，就声称计算含义完全确定。",
+          "平均值可能掩盖尾部，五个样本的百分位也很粗糙。生产直方图常给出近似值，不能把每台服务器的p95直接平均当成全局p95。标签设计同样重要：每次请求都用唯一编号创建指标序列，会形成高基数，增加成本。请求级细节应放在合适的信号中，而不是让所有指标都无限细分。"
+        ]
+      },
+      {
+        "heading": "日志与追踪回答不同的问题",
+        "paragraphs": [
+          "错误日志记录request_id=r3、event=payment_timeout、duration_ms=300，描述一件事件并提供关联键。追踪用相互关联的跨度记录跨组件工作。另一条缓慢成功请求r5的根跨度为1500ms，内部依次是数据库100ms、模型1300ms及其他100ms。",
+          "子跨度解释父跨度内的时间，不能再把父跨度1500ms加一次。本构造中模型调用最长，不证明所有系统都如此。并行跨度需要按关键路径解释，不能照搬顺序求和。跨服务要传播上下文和一致编号；时钟偏差、遗漏埋点与上下文丢失，都可能让时间图不完整。"
+        ]
+      },
+      {
+        "heading": "关联提供线索，不自动给出因果结论",
+        "paragraphs": [
+          "工程师从20%错误指标检查r3的超时日志；r5追踪回答的是另一个成功但缓慢的请求。出现在同一看板，不代表它们是同一请求，也不证明有共同原因。应保留不同编号，再用受控检查、代码变化或更多证据验证瓶颈猜想，不能凭顺畅叙述直接下结论。",
+          "采样减少收集与存储费用，也可能漏掉少见故障或带来偏差。更完整的记录同时增加成本和隐私风险，不应因为“也许有用”就保存密钥或顾客提示词全文。要有意选择字段、保留期与访问控制。可观测性帮助依据系统输出调查行为，不保证所有内部原因都会自动显现。"
+        ]
+      },
+      {
+        "heading": "AI服务仍需跨层证据",
+        "paragraphs": [
+          "2026年12月12日观察的OpenTelemetry信号文档区分指标、日志与追踪。其旧GenAI跨度页面明确迁往单独的语义约定仓库，提醒读者核对实际来源与版本，不把过时链接当成当前规范。本课用这些一手资料说明范围，没有声称实际执行了某个埋点库。",
+          "AI助手可以整理遥测，但必须保留单位、请求身份与采样限制。自信的分析不能补出缺失跨度，也不能用r5的延迟证明r3超时的原因。离线程序只计算固定错误率、百分位并核对顺序跨度总和，没有进行线上采集或真实模型调用。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "可观测性：指标、日志与分布式追踪",
+      "nodes": [
+        {
+          "label": "窗口",
+          "detail": "5次请求，1次错误=20%"
+        },
+        {
+          "label": "p95",
+          "detail": "最近秩第5项=1500ms"
+        },
+        {
+          "label": "错误事件",
+          "detail": "r3超时300ms"
+        },
+        {
+          "label": "缓慢追踪",
+          "detail": "r5：100+1300+100=1500ms"
+        }
+      ],
+      "caption": "指标看总体症状，日志看事件，追踪看单条请求路径。",
+      "alt": "五请求窗口错误率20%，最近秩p95为1500ms；r3记录错误，r5根跨度内部为100、1300、100ms。"
+    },
+    "walkthrough": [
+      {
+        "title": "计算比例",
+        "text": "五次请求一次错误，错误率20%。"
+      },
+      {
+        "title": "选百分位",
+        "text": "ceil(.95×5)=5，排序第5项为1500ms。"
+      },
+      {
+        "title": "谨慎关联",
+        "text": "r3是错误日志；r5是另一条缓慢成功请求。"
+      },
+      {
+        "title": "解读跨度",
+        "text": "根跨度1500ms包含顺序子跨度100、1300、100ms。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "父跨度和子跨度相加才是总耗时。",
+        "correction": "子跨度位于父跨度内部，相加会重复计算。"
+      },
+      {
+        "claim": "追踪已经证明根因。",
+        "correction": "它提供假设依据，仍受埋点与采样影响。"
+      }
+    ],
+    "industry": {
+      "title": "故障响应",
+      "body": "组合信号，同时管理成本与敏感字段。"
+    },
+    "ai": {
+      "title": "AI服务诊断",
+      "body": "保留上下文编号，区分缓慢模型调用与另一条错误。"
+    },
+    "takeaways": [
+      "说明窗口与分母。",
+      "标明百分位算法。",
+      "保留请求身份与证据边界。"
+    ],
+    "glossary": [
+      {
+        "term": "指标",
+        "definition": "汇总的数值信号。"
+      },
+      {
+        "term": "日志",
+        "definition": "带相关上下文的事件记录。"
+      },
+      {
+        "term": "跨度",
+        "definition": "追踪中有起止时间的一段工作。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "otel-signals",
+      "title": "OpenTelemetry signals",
+      "url": "https://opentelemetry.io/docs/concepts/signals/",
+      "supports": "Signal categories and correlation scope; fixed values are synthetic.",
+      "supports_zh": "信号分类与关联范围；数值为合成数据。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "otel-genai",
+      "title": "OpenTelemetry GenAI semantic conventions repository",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+      "supports": "Current destination linked by moved GenAI documentation; no instrumentation run.",
+      "supports_zh": "已迁移GenAI文档指向的当前仓库；没有执行埋点。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

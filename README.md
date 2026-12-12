@@ -4,13 +4,13 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
-[Season 15: Hardware, processes and network operation](https://h8ab.github.io/computing-explained-visually/en/seasons/15/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
+[Season 17: Privacy, human-computer interaction and digital industries](https://h8ab.github.io/computing-explained-visually/en/seasons/17/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**15 seasons: 180 image-led lessons, 360 GPT teaching posters, in selectable English and Chinese.**
+**17 seasons: 204 image-led lessons, 408 GPT teaching posters, in selectable English and Chinese.**
 
 **v0.4.1 reviewed the titles and language of all 48 then-published lessons.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
@@ -296,6 +296,44 @@ These twelve illustrated articles expand the original units with complete traces
 
 These twelve illustrated articles expand the original units with complete traces, assumptions, counterexamples and dated primary evidence. Contemporary AI and industry examples appear in the main illustrations. Supplementary explanations and complete offline examples open as needed; there are no exercises.
 
+## The sixteenth season · topic deep dives
+
+[Read Season 16](https://h8ab.github.io/computing-explained-visually/en/seasons/16/) — Databases, software delivery and AI foundations
+
+181. **T07-L0** — Database records, data provenance and change history
+182. **T07-L3** — SQL NULLs, joins and aggregate results
+183. **T08-L0** — Software requirements, acceptance criteria and scope changes
+184. **T08-L1** — Git revert, bisect and version history
+185. **T08-L2** — Test doubles, integration tests and interface contracts
+186. **T08-L3** — Database schema changes and safe deployment
+187. **T08-L4** — Observability: metrics, logs and distributed traces
+188. **T09-L0** — Language-model token probabilities and text generation
+189. **T09-L3** — Classification thresholds, confusion matrices and calibration
+190. **T09-L5** — Model distillation, edge deployment and capability tradeoffs
+191. **T10-L0** — Authentication, authorization and threat models
+192. **T10-L2** — Web sessions, cookies and cross-site request protection
+
+These twelve illustrated articles expand the original units with complete traces, assumptions, counterexamples and dated primary evidence. Contemporary AI and industry examples appear in the main illustrations. Supplementary explanations and complete offline examples open as needed; there are no exercises.
+
+## The seventeenth season · topic deep dives
+
+[Read Season 17](https://h8ab.github.io/computing-explained-visually/en/seasons/17/) — Privacy, human-computer interaction and digital industries
+
+193. **T10-L3** — Security logs, sensitive-data redaction and auditing
+194. **T10-L5** — Data anonymization, re-identification and differential privacy
+195. **T11-L0** — Interface feedback, error messages and recovery
+196. **T11-L1** — Graphics coordinate transforms and hit testing
+197. **T11-L3** — Browser event loops and animation timing
+198. **T11-L4** — Usability experiments, task metrics and result interpretation
+199. **T11-L5** — Content credentials, digital provenance and authenticity
+200. **T12-L0** — The digital-service value chain
+201. **T12-L1** — Software subscriptions, usage pricing and unit costs
+202. **T12-L2** — Digital-service accessibility and external costs
+203. **T12-L3** — Technology adoption data, causality and experimental evidence
+204. **T12-L5** — AI model lifecycles, service retirement and migration
+
+These twelve illustrated articles expand the original units with complete traces, assumptions, counterexamples and dated primary evidence. Contemporary AI and industry examples appear in the main illustrations. Supplementary explanations and complete offline examples open as needed; there are no exercises.
+
 ## Run and maintain
 
 Python 3.9+ and the standard library build the course and run the Python demonstrations. The optional versioned-delivery example also requires Git 2.28+; database-policy-models needs SQLite 3.37+ for STRICT tables (the SQLite version linked into Python matters). No Python package install step is needed. The optional browser-demo maintainer check uses Node.js 18+.
@@ -321,7 +359,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 360 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 408 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
@@ -329,10 +367,10 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.15.0 (15 seasons, 2026-12-12) was produced with AI assistance and checked for bilingual structure,
+Version 0.17.0 (17 seasons, 2026-12-12) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
-are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Season 09 research and source checks span 2026-12-07–08, with actual dates retained per record. Seasons 10–13 retain source observations from 2026-12-10–2026-12-11 in their individual records. Seasons 14–15 retain source observations from 2026-12-11 in their individual records. Earlier observations remain archived. A verification date is not a claim
+are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Season 09 research and source checks span 2026-12-07–08, with actual dates retained per record. Seasons 10–13 retain source observations from 2026-12-10–2026-12-11 in their individual records. Seasons 14–15 retain source observations from 2026-12-11 in their individual records. Seasons 16–17 retain source observations from 2026-12-12 in their individual records. Earlier observations remain archived. A verification date is not a claim
 that the underlying source was published that day.
 
 The long-term map has 12 directions and six depths: notice, name, explain, follow

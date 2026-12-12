@@ -1,0 +1,11 @@
+Use case: scientific-educational
+Asset type: original core teaching poster for a bilingual visual computer-science course, ZH edition.
+Generate a finished high-quality raster image exactly 1024×1536 pixels, portrait 2:3, opaque. The image itself must teach the mechanism through integrated diagrams and text. Use the existing course's warm pale paper background, dark navy crisp outlines, teal headings and arrows, orange caution accents, approachable editorial hand illustration. Large legible typography; generous spacing; disciplined four-panel vertical composition; no text clipping. Title at top must be exactly: “可观测性：指标、日志与分布式追踪”. Main title directly names the computing subject. All teaching prose in 自然流畅的简体中文; retain required code/IDs verbatim. No bilingual mixture, no exercises, no QR codes, no fake logos. Render every quoted required value accurately. Keep symbols and arrows semantically precise.
+副标题：把总体症状，与一条AI请求经过的路径连起来。
+四个教学分区：
+1. 五个固定请求卡：r1 100ms成功；r2 200ms成功；r3 300ms错误；r4 900ms成功；r5 1500ms成功。标“教学合成的五请求窗口”。指标：错误1／请求5=20%。时长已排序100、200、300、900、1500；最近秩p95的下标ceil(0.95×5)=5，因此p95=1500ms。必须注明这种百分位约定。
+2. 指标回答“总体多少？”，错误率表盘20%，不是生产SLO。日志回答“发生何事？”，记录request_id=r3、event=payment_timeout、duration_ms=300。不要显示顾客姓名、密钥或提示词全文。
+3. 追踪回答“时间花在哪里？”。r5根跨度1500ms，子跨度依次为db100ms、model1300ms、other100ms，全部位于根跨度之内；不能把父跨度再相加。相同trace ID跨越服务边界。说明“这个构造实例中模型调用占主要时间，不代表通用诊断”。
+4. 值班工程师与AI助手从指标关联到r3日志，另行检查r5追踪；明确r3是出错请求，r5是缓慢成功请求。图中呈现“采样、成本、隐私”的取舍，不虚构可用率。边界：“遥测帮助形成假设；跨度缺失与采样偏差都可能隐藏故障。”
+
+The flow and values are more important than decoration. Use meaningful people, source documents, database rows, timelines and interface artifacts, not a page of disconnected text cards. Include current AI/industry objects in the causal mechanism, not a detached contemporary-context box. Do not claim independent human review, learner study or a real AI benchmark.

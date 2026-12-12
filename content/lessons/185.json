@@ -1,0 +1,292 @@
+{
+  "id": "185",
+  "unit_id": "T08-L2",
+  "slug": "test-doubles-integration-contracts",
+  "track": "T08",
+  "level": "L2",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T08-L2",
+    "T02-L5"
+  ],
+  "prerequisites": [
+    "44",
+    "51"
+  ],
+  "original_title_zh": "软件怎样稳定地被修改",
+  "original_title_en": "Changing software reliably",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-185"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Test doubles, integration tests and interface contracts",
+    "dek": "A controlled response tests consumer behavior; it does not verify the provider.",
+    "scenario": "A checkout adapter passes local tests while a payment response changes.",
+    "sections": [
+      {
+        "heading": "A dependency boundary is a promise about messages",
+        "paragraphs": [
+          "A checkout module asks a payment adapter to interpret a provider response. In the frozen fixture, the consumer expects status=\"paid\" and amount_cents=5000, meaning CNY 50.00. The adapter validates these required fields before returning a normalized result. No payment is sent. This small boundary makes the question precise: can this consumer interpret this response according to the agreed message contract?",
+          "The contract includes field names, types and meaning, not just valid JSON punctuation. A string called paid does not by itself prove that money moved or that the amount matches the requested purchase. Real integrations also specify rejection and timeout behavior, currency, authentication and retry rules. The fixture isolates a field-name mismatch so the causal failure remains visible."
+        ]
+      },
+      {
+        "heading": "A test double makes a local test controlled",
+        "paragraphs": [
+          "A stub substitutes for the payment service and always returns {\"status\":\"paid\",\"amount_cents\":5000}. The unit check passes because the consumer handles that supplied response correctly. This is useful: the check is fast, repeatable and independent of provider availability. It can isolate a branch of consumer logic without creating real charges or requiring a network connection.",
+          "Test double is the broader category. A stub supplies answers, a mock additionally checks expected interactions, and a fake may implement a simplified working service. These terms vary among libraries, so state what the object actually does. The controlled response is an assumption of this test, not evidence that the provider still returns that response. A green local check has a specific scope."
+        ]
+      },
+      {
+        "heading": "A stale answer can preserve a false agreement",
+        "paragraphs": [
+          "The provider v2 fixture changes the wire field from status to state while retaining amount_cents=5000. Running the old adapter against it rejects the response because status is missing. Meanwhile the old stub still returns status and the old unit check still passes. The disagreement is caused by an interface change, not a random failure of the test framework.",
+          "A corrected v2 adapter validates state and translates the provider message into the consumer’s normalized status result. The offline result again becomes {\"status\":\"paid\",\"amount_cents\":5000}. Keep the distinction explicit: the provider’s wire contract uses state, while the downstream business result uses status. Defaulting a missing field to paid would hide drift and could turn an error into a success."
+        ]
+      },
+      {
+        "heading": "Combine test scopes rather than ranking their labels",
+        "paragraphs": [
+          "An integration check exercises a real boundary between components; a contract check compares their message expectations. A provider-owned fixture can expose a schema mismatch without a live service, but its value depends on whether it accurately follows the provider. A locally invented fixture and a locally invented adapter can agree with each other while both disagree with production.",
+          "Pact’s documentation, observed on December 12, 2026, describes shared message expectations and contract testing. It supplies industry context, not evidence that this lesson executed Pact. Unit checks, boundary checks and selected end-to-end checks answer different questions with different speed and maintenance costs. Update fixtures deliberately and preserve error cases, rather than replacing every test with a large fragile deployment."
+        ]
+      },
+      {
+        "heading": "AI-generated tests need evidence beyond self-consistency",
+        "paragraphs": [
+          "An AI coding assistant may draft both an adapter and its stub. If both encode the same mistaken assumption, a passing check can be self-consistent without being compatible. Give the assistant an authoritative versioned contract and compare against independently maintained provider evidence. The current OpenAI Structured Outputs guide also distinguishes schema conformance from business validation; neither feature alone verifies a payment.",
+          "Continuous integration can run separate local, integration and contract lanes and report which evidence passed. Our example runs only offline Python fixtures: it demonstrates a stale-stub pass, a missing-status rejection and successful translation after correction. It does not call a payment provider, simulate every network failure, execute a language model or measure a real system’s reliability."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Test doubles, integration tests and interface contracts",
+      "nodes": [
+        {
+          "label": "Consumer contract",
+          "detail": "status=paid; amount_cents=5000"
+        },
+        {
+          "label": "Stale stub",
+          "detail": "status response passes"
+        },
+        {
+          "label": "Provider v2",
+          "detail": "state response rejected by v1"
+        },
+        {
+          "label": "Translation",
+          "detail": "state → normalized status"
+        }
+      ],
+      "caption": "A controlled response tests consumer behavior; it does not verify the provider.",
+      "alt": "A status-returning stub passes, a state-returning provider fixture fails with the old adapter, and a validated translation restores normalized status paid."
+    },
+    "walkthrough": [
+      {
+        "title": "Supply stub",
+        "text": "Return status paid and amount 5000; local consumer passes."
+      },
+      {
+        "title": "Cross boundary",
+        "text": "Provider fixture returns state instead; old adapter rejects missing status."
+      },
+      {
+        "title": "Translate deliberately",
+        "text": "Validate state and amount, then normalize to status."
+      },
+      {
+        "title": "Name scope",
+        "text": "Offline fixture evidence; no real charge or network call."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A passing stub verifies the provider.",
+        "correction": "It verifies consumer behavior under the supplied answer."
+      },
+      {
+        "claim": "Missing success fields can default to paid.",
+        "correction": "Reject or handle drift explicitly; default success conceals errors."
+      }
+    ],
+    "industry": {
+      "title": "Interface coordination",
+      "body": "A versioned message contract connects separately changed services."
+    },
+    "ai": {
+      "title": "AI test generation",
+      "body": "Review authoritative provider evidence so generated code and tests do not share one untested assumption."
+    },
+    "takeaways": [
+      "State what a double does.",
+      "Check real boundary assumptions.",
+      "Keep wire and business contracts distinct."
+    ],
+    "glossary": [
+      {
+        "term": "Stub",
+        "definition": "A replacement supplying controlled answers."
+      },
+      {
+        "term": "Mock",
+        "definition": "A replacement that can verify expected interactions."
+      },
+      {
+        "term": "Contract test",
+        "definition": "A check of shared message expectations."
+      }
+    ]
+  },
+  "zh": {
+    "title": "测试替身、集成测试与接口契约",
+    "dek": "控制响应能检查调用方行为，却不能证明服务端仍然遵守接口。",
+    "scenario": "结账适配器通过本地测试，支付响应字段却已经变化。",
+    "sections": [
+      {
+        "heading": "依赖边界是对消息的明确约定",
+        "paragraphs": [
+          "结账模块让支付适配器解释服务端响应。固定实例中，调用方需要status=\"paid\"、amount_cents=5000，即人民币50.00元。适配器先验证必填字段，再给出标准化结果；没有发起真实付款。这个边界把问题说清楚：调用方能否按双方约定解释这一份响应？",
+          "契约不仅是JSON语法有效，还包括字段名、类型和含义。单独一个paid字符串，不能证明钱已转走，也不能证明金额对应当前购买。真实接口还需约定拒绝、超时、币种、认证和重试规则。本例只隔离字段名不一致，让失败原因能被完整追踪，而不冒充完整支付系统。"
+        ]
+      },
+      {
+        "heading": "测试替身让局部检查可控制",
+        "paragraphs": [
+          "桩替换支付服务，固定返回{\"status\":\"paid\",\"amount_cents\":5000}。单元检查通过，说明调用方能正确处理这份给定响应。它速度快、结果可重复，不依赖服务端是否在线，也不会产生真实扣款。用这种方式，可以专门检查调用方某条分支，不必先搭建整套服务。",
+          "测试替身是总称：桩提供回答，模拟对象还可核对预期交互，假实现则可能提供简化但能工作的服务。不同库的术语略有差别，应直接说明它做了什么。人为控制的回答是本次检查的前提，不是服务端仍遵守同样约定的证据。绿色结果必须连同检查范围一起解释。"
+        ]
+      },
+      {
+        "heading": "旧样本可能维持虚假的一致",
+        "paragraphs": [
+          "服务端v2固定样本把网络字段status改成state，金额仍为5000。旧适配器读取它时，因为缺少status而拒绝；旧桩却仍返回status，因此旧单元检查继续通过。失败来自接口变化，不是测试工具随机出错。两个路径放在一起，才能看出局部正确与边界兼容为何不同。",
+          "修正后的v2适配器校验state，再转换为调用方标准结果status，离线输出又成为{\"status\":\"paid\",\"amount_cents\":5000}。这里服务端传输契约用state，下游业务结果用status，必须明确区别。若把缺失字段默认为paid，就会隐藏接口漂移，还可能把错误当成支付成功。"
+        ]
+      },
+      {
+        "heading": "组合不同范围的证据",
+        "paragraphs": [
+          "集成检查经过组件之间的实际边界，契约检查比较消息预期。服务端维护的样本可以在离线环境暴露字段不一致，但价值取决于它是否跟随真实接口更新。若样本与适配器都由调用方凭空编造，两者可能互相符合，却共同偏离生产系统，不能把这种一致当成外部验证。",
+          "2026年12月12日观察的Pact文档说明共享消息约定与契约测试，提供实际产业背景，但本课没有运行Pact。单元、边界和端到端检查各有速度与维护成本，应按问题组合。更新样本时保留理由及错误情况，不必把所有检查都替换为耗时而脆弱的完整部署。"
+        ]
+      },
+      {
+        "heading": "AI生成测试也要有外部依据",
+        "paragraphs": [
+          "AI编程助手可能同时写适配器和桩；如果两者抄入同一个错误假设，测试通过只能证明自洽，不能证明兼容。应提供权威、带版本的接口约定，并与独立维护的服务端证据比较。当前OpenAI Structured Outputs指南也区分结构合格与业务校验；两者都不会单独证明支付发生。",
+          "持续集成可分开运行局部、集成和契约检查，明确报告哪一种证据通过。本例只执行离线Python样本，展示旧桩通过、缺少status被拒绝以及修正翻译后成功。没有连接支付服务、覆盖所有网络故障、运行语言模型或测量真实系统可靠性。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "测试替身、集成测试与接口契约",
+      "nodes": [
+        {
+          "label": "调用方约定",
+          "detail": "status=paid；amount_cents=5000"
+        },
+        {
+          "label": "旧桩",
+          "detail": "返回status，仍通过"
+        },
+        {
+          "label": "服务端v2",
+          "detail": "返回state，旧适配器拒绝"
+        },
+        {
+          "label": "明确转换",
+          "detail": "state转为标准结果status"
+        }
+      ],
+      "caption": "控制响应能检查调用方行为，却不能证明服务端仍然遵守接口。",
+      "alt": "旧桩返回status而通过，服务端样本返回state使旧适配器失败，明确校验与翻译后恢复标准化paid结果。"
+    },
+    "walkthrough": [
+      {
+        "title": "使用桩",
+        "text": "固定返回status paid和5000分，调用方通过。"
+      },
+      {
+        "title": "经过边界",
+        "text": "服务端样本改用state，旧适配器拒绝缺少status。"
+      },
+      {
+        "title": "验证转换",
+        "text": "检查state与金额，再转换为status。"
+      },
+      {
+        "title": "说明范围",
+        "text": "离线样本，没有真实扣款或联网。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "桩通过就证明服务端正常。",
+        "correction": "它只检查给定回答下的调用方行为。"
+      },
+      {
+        "claim": "成功字段缺失时可以默认paid。",
+        "correction": "应明确处理漂移，默认成功会隐藏错误。"
+      }
+    ],
+    "industry": {
+      "title": "接口协作",
+      "body": "版本化消息约定连接分别演进的服务。"
+    },
+    "ai": {
+      "title": "AI生成测试",
+      "body": "用权威服务端证据检查共同假设。"
+    },
+    "takeaways": [
+      "说明替身实际行为。",
+      "验证边界假设。",
+      "区分传输契约与业务结果。"
+    ],
+    "glossary": [
+      {
+        "term": "桩",
+        "definition": "提供可控制回答的测试替身。"
+      },
+      {
+        "term": "模拟对象",
+        "definition": "可核对预期交互的测试替身。"
+      },
+      {
+        "term": "契约测试",
+        "definition": "检查共享消息预期的测试。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "pact",
+      "title": "Pact introduction",
+      "url": "https://docs.pact.io/",
+      "supports": "Shared message expectations and contract testing; Pact not executed.",
+      "supports_zh": "共享消息预期与契约测试；未执行Pact。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    },
+    {
+      "id": "structured",
+      "title": "OpenAI Structured Outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "supports": "Current schema versus business validation boundary; no API/model run.",
+      "supports_zh": "当前结构与业务校验的边界；无API或模型运行。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "observed_at": "2026-12-12",
+      "document_updated_at": null
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

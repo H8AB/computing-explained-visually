@@ -1,0 +1,108 @@
+{
+  "reviewer": "AI second reviewer /root/seasons16_17_a, distinct from author /root/seasons16_17_b",
+  "status": "passed",
+  "unresolved_findings": [],
+  "resolved_findings": [
+    {
+      "lesson_id": "194",
+      "finding": "Downstream privacy warning needed explicit postprocessing scope.",
+      "resolution": "Both source editions,AI notes and takeaways now state that only DP outputs preserves the guarantee through postprocessing, while additional raw-data access needs its own appropriate mechanism/accounting; reviewer reread revised fields."
+    },
+    {
+      "lesson_id": "194",
+      "finding": "Available NIST webpage update date was not distinguished in metadata.",
+      "resolution": "Author added page_updated_at 2025-08-29 with explicit webpage/not-report-revision scope; reviewer independently checked NIST publication 2025-03-06 and update metadata."
+    },
+    {
+      "lesson_id": "196",
+      "finding": "Minor English transform prose and radar date spacing needed polish.",
+      "resolution": "Author inserted natural spaces without changing formulas; reviewer reread final transform paragraph and radar. Generic other-angle bounding-box example is supported by the source qualification; no numerical finding remains."
+    }
+  ],
+  "lesson_fingerprints": {
+    "193": {
+      "path": "work/season17-staging/193-196/content/lessons/193.json",
+      "file_sha256": "39af72955165384a2a17b6301510506d32dfc45058341b9bd143529c7537897e",
+      "semantic_sha256": "e30622b6e1321719fe351c10a8121258711eaf99aa3dc310dad24e4e06ac916c"
+    },
+    "194": {
+      "path": "work/season17-staging/193-196/content/lessons/194.json",
+      "file_sha256": "4b2f2cf59d9b439cf1a5fd18f16282c4739d13602f90baf388013f80e733602f",
+      "semantic_sha256": "2445bf4517885029db92cd8b4d03d80f6f6e62089e125bf9196917f93122458b"
+    },
+    "195": {
+      "path": "work/season17-staging/193-196/content/lessons/195.json",
+      "file_sha256": "c47085c137cb996b85138c7658a2d57d199fe27097c23adc359d980b22f14bd7",
+      "semantic_sha256": "89018e829280fd930d18482c46141315a35aae6d7dfa9e9bf8bcbf713edf4528"
+    },
+    "196": {
+      "path": "work/season17-staging/193-196/content/lessons/196.json",
+      "file_sha256": "9c81680c8ef5515f6a8cf5c51107bd7fcee2c9bcc938f50bbc70898b166aaae2",
+      "semantic_sha256": "e6de07532e2ef253f49d90c69dac012151f86e91eb7a00c6bc1372c83e7ab71c"
+    }
+  },
+  "lesson_checks": {
+    "193": "Read both complete editions and compared the exact approved five-field record to root output. Checked omission of private fields and newline, approved pseudonym mapping, canonical serialization, hash dependence and the protected-reference assumption. The chain does not guarantee truthful, complete or confidential events. Access, retention and selective AI logging are covered without claiming a real incident or audit certification.",
+    "194": "Read both complete editions and reread the corrected privacy section, AI note, takeaways and source metadata. Matched unique synthetic linkage, counts 2/3, add/remove sensitivity 1, epsilon 1, scale 1, density ratio e, fixed outputs 2.4/2.8 and composition bound 2. Both graph directions are correct. The revision explicitly covers DP postprocessing versus additional raw-data access. Independently verified the NIST publication and separately labeled webpage update dates. No private randomized release was run.",
+    "195": "Read both complete editions. The full draft, submitting, unknown, reconciling and success trace agrees with root SQLite output. Server commitment precedes lost response; the same key and payload recover one order, while a changed payload is rejected. Input correction, preserved work, text/icon feedback, focus, supported compensation and AI receipt evidence are covered. No learner study or compliance certification is claimed.",
+    "196": "Read both complete editions and the corrected English transform paragraph. All forward and inverse values match root output. Checked y-up axes, scale/rotation/translation order, M = T R S, inclusive bounds, singular scale zero, arbitrary-angle bounding-box limits and CSS logical units without a blind DPR multiplier. Both final figures integrate the AI editor context. Independently verified the dated Pointer Events Recommendation; this is not browser conformance or screenshot measurement evidence."
+  },
+  "artifacts": [
+    {
+      "lesson_id": "193",
+      "language": "en",
+      "path": "work/season17-staging/193-196/visual-assets/en/193.png",
+      "sha256": "4e85f201b57b039fb846b1d966ee3b7f7d5dab2a31a311d660fcf4721dab5e41",
+      "inspection": "Viewed the actual final English PNG. The approved record has the exact fictional timestamp, login event, u17 actor, denied result and req-7 identifier. Private fields are omitted and pseudonymization is distinct from anonymity. The protected-checkpoint assumption, restricted storage, retention and selective AI tool logging are shown."
+    },
+    {
+      "lesson_id": "193",
+      "language": "zh",
+      "path": "work/season17-staging/193-196/visual-assets/zh/193.png",
+      "sha256": "ebfaa143fb0a2e6902f648440d7f8e306812458ee956b0d876a6dfc5d7379179",
+      "inspection": "Viewed the actual final Chinese PNG. Checked the five-field allowlist output, alice-to-u17 mapping, discarded newline and private content, JSON encoding and event-versus-collection time. The hash chain starts with GENESIS and needs an independently trusted checkpoint; it provides no truth or confidentiality guarantee. Title and margins are complete."
+    },
+    {
+      "lesson_id": "194",
+      "language": "en",
+      "path": "work/season17-staging/193-196/visual-assets/en/194.png",
+      "sha256": "da75506bf79f66c7a4803e5ca1200f3340e10123aee37f23539f51d1ae8a24ff",
+      "inspection": "Viewed the selected corrected English PNG. Fictional rows and the unique ZIP/age match agree with the fixture. Neighbor counts are 2 and 3 with sensitivity 1, epsilon 1 and scale 1. At output 2, densities are 0.5 and 0.5/e with ratio e. Fixed noisy values, composition bound 2 and the absence of a private implementation are explicit."
+    },
+    {
+      "lesson_id": "194",
+      "language": "zh",
+      "path": "work/season17-staging/193-196/visual-assets/zh/194.png",
+      "sha256": "e036183a5518a2295216d04ab0db6714610c0483431f6f911a9270d6abedcf80",
+      "inspection": "Viewed the selected corrected Chinese PNG. Verified the fictional table, name removal, correct density curves and points, count sensitivity, epsilon and noise scale. Fixed outputs 2.4 and 2.8 are illustrative; deterministic noise has no stated DP guarantee. The two-release bound and smaller-epsilon privacy/utility direction are correct."
+    },
+    {
+      "lesson_id": "195",
+      "language": "en",
+      "path": "work/season17-staging/193-196/visual-assets/en/195.png",
+      "sha256": "cf70f3aeabc0ad98e681f2e37b0bb1d764679be628043cd1d1559771cf573d78",
+      "inspection": "Viewed the actual final English PNG. Server commitment precedes the lost reply. Five interface states preserve the form, and checking op42 recovers order8. The ledger preserves one effect and rejects a changed payload. Input errors, unknown outcomes, AI authorization, confirmed receipts and actual compensation are distinguished."
+    },
+    {
+      "lesson_id": "195",
+      "language": "zh",
+      "path": "work/season17-staging/193-196/visual-assets/zh/195.png",
+      "sha256": "7fb40def865d7ac7c4d873ed546482397b7c3aaa18084353f1002cd15056f4d4",
+      "inspection": "Viewed the actual final Chinese PNG. Checked the five-state op42/order8 trace, commitment before response loss, one-order ledger and changed-payload rejection. Inline email correction retains other inputs. AI authorization flows into the same status check; accessible feedback and real compensation limits are clear."
+    },
+    {
+      "lesson_id": "196",
+      "language": "en",
+      "path": "work/season17-staging/193-196/visual-assets/en/196.png",
+      "sha256": "3e7d59081f1728f0c406f968cba386c70c788724af999467363b3cb5edaf3777",
+      "inspection": "Viewed the selected final English PNG. Checked local bounds, scaled and rotated bounds, translated bounds, the full map and point trace. Inverse formulas give (10,5) inside and (10,25) outside. Matrix order, singular scale, generic bounding-box limits and CSS/DPR cautions are correct. The AI editor is an application illustration rather than a screenshot measurement."
+    },
+    {
+      "lesson_id": "196",
+      "language": "zh",
+      "path": "work/season17-staging/193-196/visual-assets/zh/196.png",
+      "sha256": "27eabc68915ac36784507078d39e81e812ec95243d0d1b8bd2167dbd451c83ae",
+      "inspection": "Viewed the selected final Chinese PNG. The y-up/not-CSS banner, three forward transformations and numeric trace are correct. Inverse formulas and local bounds give the intended inside/outside decisions. Matrix order, scale-zero limit and AI editor coordinate cautions are legible. No browser conformance or AI quality evaluation is claimed."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Use case: scientific-educational. Asset: primary integrated teaching poster for Computing, Explained Visually. Create ONE finished 1024x1536 portrait raster poster. Warm ivory paper, deep navy typography, teal mechanism arrows, orange cautions, lavender AI objects. Clear accessible original editorial illustrations, polished diagrams with generous spacing. Large directly readable main title at top, numbered logical panels, a meaningful causal flow, never decorative category cards. Use only the requested edition language except mathematical symbols, code identifiers and source names. Render exact text and arithmetic, no extra claims, no watermark. Main title EXACT: "模型蒸馏、端侧部署与能力取舍". Content and diagram specification:
+副标题：先训练学生模型，再独立选择端侧数值表示。
+画教师模型→软目标分布→学生训练→手机知识助手。三分类合成数组准确写“教师q=[.7,.2,.1]”“学生s=[.6,.3,.1]”。“软目标交叉熵L=−Σq ln s≈.828631”。“温度T=1时，logit梯度s−q=[−.1,+.1,0]”。“沿负梯度更新：提高第1类、降低第2类的相对logit”。注明“只演示一步，不是真实模型训练”。
+画真实标签与教师输出共同监督训练，标注“教师错误也会传递；训练数据覆盖限制学生能力”。温度旋钮说明“提高温度可软化分布；本例固定T=1”。
+单独分支标题“量化”：同样8个权重“float32：32字节”“int8：8字节”，注明“不含缩放参数与元数据；并非声称图中学生只有8个权重”。“蒸馏改变训练方式；量化改变数值表示”。
+手机AI知识助手流程必须进主图：“本地检索→学生模型→回答或拒答→经允许后选择云端”。端侧预算画“权重+KV缓存+运行时内存”“发热”“电池”“算子支持”。“本地执行可减少传输，不等于应用存储自动保密”。
+决策底栏：“在目标设备测任务质量、尾延迟、峰值内存、能耗与失败情形；文件小不保证运行快”。来源“Hinton等，2015；Google LiteRT-LM文档，观察于2026-12-12”。“全部数字为合成教学值，未做硬件基准”。
+Keep diagram arrows causally correct. Fit all required text with excellent typography, no tiny prose blocks.

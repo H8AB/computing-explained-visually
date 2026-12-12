@@ -1,0 +1,267 @@
+{
+  "193": {
+    "inputs": {
+      "raw_fields": [
+        "timestamp",
+        "event",
+        "actor",
+        "result",
+        "request_id",
+        "password",
+        "token",
+        "email",
+        "prompt",
+        "user_agent"
+      ],
+      "timestamp": "2026-12-12T09:00:00Z",
+      "event": "login",
+      "actor": "alice",
+      "approved_actor": "u17",
+      "result": "denied",
+      "request_id": "req-7",
+      "user_agent": "browser\nforged",
+      "h0": "GENESIS"
+    },
+    "trace": [
+      "Select timestamp,event,actor,result,request_id only.",
+      "Map alice→u17 using supplied approved mapping.",
+      "Drop password,token,email,prompt,user_agent.",
+      "Canonical JSON;h_i=SHA256(h_(i-1)||record_i).",
+      "Tamper record; recomputed digest differs from separately trusted final digest."
+    ],
+    "assumptions": [
+      "Fictional event time; no real secret values.",
+      "Pseudonym remains linkable; trusted external reference is required for integrity comparison."
+    ],
+    "counterexample": "Attacker rewriting all records and the reference can rebuild a valid-looking chain.",
+    "source_boundary": "Local redaction/hash illustration, no production audit or confidentiality/truth guarantee.",
+    "lesson_id": "193",
+    "result": {
+      "allowlisted_record": {
+        "timestamp": "2026-12-12T09:00:00Z",
+        "event": "login",
+        "actor": "u17",
+        "result": "denied",
+        "request_id": "req-7"
+      },
+      "trusted_final_digest": "3a42901f1608d94309da8a285343dac27584507196556fb0f01eed4b73390350",
+      "tampered_matches_trusted_digest": false,
+      "untrusted_replacement_digest_alone_proves_nothing": true
+    },
+    "offline_example": "examples/privacy-and-interface-state",
+    "source_urls": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    ]
+  },
+  "194": {
+    "inputs": {
+      "fictional_rows": [
+        [
+          "Ada",
+          "02139",
+          29,
+          "asthma"
+        ],
+        [
+          "Ben",
+          "02140",
+          41,
+          "diabetes"
+        ],
+        [
+          "Cy",
+          "02139",
+          37,
+          "diabetes"
+        ],
+        [
+          "Di",
+          "02141",
+          29,
+          "none"
+        ]
+      ],
+      "neighbor": "same4 rows+one new diabetic person",
+      "adjacency": "add/remove one person, contribution<=1",
+      "counts": [
+        2,
+        3
+      ],
+      "sensitivity": 1,
+      "epsilon": 1,
+      "laplace_scale": 1,
+      "fixed_draws": [
+        0.4,
+        -0.2
+      ]
+    },
+    "trace": [
+      "Remove names;ZIP02139+age29 singles out1 row.",
+      "Neighbor diabetes counts2 and3, sensitivity1.",
+      "Fixed chosen sums2+.4=2.4;3-.2=2.8.",
+      "At common z2 density .5/(.5/e)=e.",
+      "Two epsilon1 releases have basic composition bound2."
+    ],
+    "assumptions": [
+      "All persons and conditions invented; add/remove adjacency and contribution bound explicit.",
+      "Fixed draws are selected arithmetic, not randomized private release."
+    ],
+    "counterexample": "Always adding fixed.4 exposes count differences and provides no DP guarantee.",
+    "source_boundary": "Synthetic math only, not deployed DP, sensitive data release or privacy guarantee.",
+    "lesson_id": "194",
+    "result": {
+      "matches_for_zip02139_age29": 1,
+      "diabetes_counts": [
+        2,
+        3
+      ],
+      "add_remove_sensitivity": 1,
+      "epsilon": 1,
+      "laplace_scale": 1,
+      "fixed_illustrative_noisy_outputs": [
+        2.4,
+        2.8
+      ],
+      "common_output_2_density_ratio": 2.718281828459045,
+      "two_release_basic_epsilon_bound": 2,
+      "implements_private_randomized_release": false
+    },
+    "offline_example": "examples/privacy-and-interface-state",
+    "source_urls": [
+      "https://www.nist.gov/publications/guidelines-evaluating-differential-privacy-guarantees"
+    ]
+  },
+  "195": {
+    "inputs": {
+      "operation": "op42",
+      "result": "order8",
+      "state_sequence": [
+        "draft",
+        "submitting(op42)",
+        "timeout_unknown",
+        "reconciling(op42)",
+        "success(order8)"
+      ]
+    },
+    "trace": [
+      "Original op42+payload committed to SQLite order8.",
+      "Reply conceptually lost;UI marks outcome unknown.",
+      "Reconcile sameop42→order8.",
+      "Repeated same key/payload→same order, total created1.",
+      "Changed payload samekey→reject; invalid email staysdraft with inline error."
+    ],
+    "assumptions": [
+      "Fictional interface trace, local SQLite ledger and order effect saved atomically.",
+      "Key scope includes authenticated user/operation; no network or payment provider simulated."
+    ],
+    "counterexample": "Blindly use a new key after timeout and a duplicate effect may occur.",
+    "source_boundary": "No real learner study, usability experiment or accessibility/compliance certification.",
+    "lesson_id": "195",
+    "result": {
+      "states": [
+        "draft",
+        "submitting(op42)",
+        "timeout_unknown",
+        "reconciling(op42)",
+        "success(order8)"
+      ],
+      "reconciled_order": 8,
+      "created_orders": 1,
+      "changed_payload_same_operation": "rejected",
+      "invalid_email_state": "draft with inline error"
+    },
+    "offline_example": "examples/privacy-and-interface-state",
+    "source_urls": [
+      "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html"
+    ]
+  },
+  "196": {
+    "inputs": {
+      "rectangle": {
+        "x": [
+          0,
+          40
+        ],
+        "y": [
+          0,
+          20
+        ],
+        "inclusive": true
+      },
+      "scale": 2,
+      "rotation": "algebraic+90deg CCW, y-up; not CSS convention",
+      "translation": [
+        100,
+        50
+      ],
+      "point": [
+        10,
+        5
+      ],
+      "pointers": [
+        [
+          90,
+          70
+        ],
+        [
+          50,
+          70
+        ]
+      ],
+      "matrix": [
+        [
+          0,
+          -2,
+          100
+        ],
+        [
+          2,
+          0,
+          50
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "trace": [
+      "(10,5)→(20,10)→(-10,20)→(90,70).",
+      "Full map=(100-2y,50+2x);rectangle bounds x60..100,y50..130.",
+      "Inverse=((sy-50)/2,(100-sx)/2).",
+      "(90,70)→(10,5)inside; (50,70)→(10,25)outside."
+    ],
+    "assumptions": [
+      "Algebraic y-up axes, column vectors M=T R S; exact integer teaching arithmetic.",
+      "CSS logical pointer units; no blind devicePixelRatio multiplier."
+    ],
+    "counterexample": "Scale0 is singular and cannot be uniquely inverted; arbitrary-angle bounding boxes can include outside points.",
+    "source_boundary": "Offline algebraic model, not screenshot measurement, browser conformance or AI selection benchmark.",
+    "lesson_id": "196",
+    "result": {
+      "model_axes": "algebraic y-up; not a CSS rotation convention",
+      "local_10_5_to_display": [
+        90,
+        70
+      ],
+      "display_90_70_to_local": [
+        10.0,
+        5.0
+      ],
+      "display_90_70_hits": true,
+      "display_50_70_to_local": [
+        10.0,
+        25.0
+      ],
+      "display_50_70_hits": false,
+      "pointer_units": "CSS logical units; no DPR multiplier"
+    },
+    "offline_example": "examples/privacy-and-interface-state",
+    "source_urls": [
+      "https://www.w3.org/TR/2025/CRD-geometry-1-20251204/",
+      "https://www.w3.org/TR/2026/REC-pointerevents3-20260630/"
+    ]
+  }
+}

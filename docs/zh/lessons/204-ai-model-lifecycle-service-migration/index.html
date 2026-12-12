@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="用冻结证据、独立关卡与能够跨过关闭日的路径规划接口迁移。"><meta name="color-scheme" content="light"><title>AI模型生命周期、服务退役与迁移 · 图解计算机世界</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="en" href="../../../en/lessons/204-ai-model-lifecycle-service-migration/index.html"><meta property="og:title" content="AI模型生命周期、服务退役与迁移"><meta property="og:description" content="用冻结证据、独立关卡与能够跨过关闭日的路径规划接口迁移。"><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/zh/204.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="zh" data-lesson="204"><a class="skip" href="#main">跳到正文</a><header class="site-header"><a class="brand" href="../../../zh/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>图解计算机世界</span></a><nav class="main-nav" aria-label="主导航"><a href="../../../zh/index.html#lessons">课程</a><a href="../../../zh/index.html#radar">资料更新</a><a href="../../../zh/index.html#about">关于项目</a><a href="../../../zh/curriculum/index.html">课程地图</a></nav><nav class="languages" aria-label="语言"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/204-ai-model-lifecycle-service-migration/index.html" >English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/204-ai-model-lifecycle-service-migration/index.html" aria-current="page">中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">第 17 期 / 204 · 专题详解 · T12-L5 · <a href="../../../posters/zh/204.png?v=0.17.0" data-open-poster>点图放大</a></p><h1>AI模型生命周期、服务退役与迁移</h1><details class="prerequisite-links"><summary>相关基础 · 2</summary><p><a href="../../../zh/lessons/51-responsibility-after-ai-writes-code/index.html">51 · AI 生成代码的审查与验证</a> · <a href="../../../zh/lessons/72-computing-industry-trends/index.html">72 · 计算机与 AI 产业趋势分析</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/zh/204.png?v=0.17.0" data-open-poster><img src="../../../posters/zh/204.png?v=0.17.0" alt="1 · 清点远程契约: 模型ID、接口与政策范围；本地构建是另一问题。；2 · 比较冻结案例: 旧版真/真/真；候选真/假/真阻止；修复全真仅进入下一关。；3 · 要求政策关卡: 结构、授权、保留全为真后才小流量验证；成功后正式切换。；4 · 尊重实际可用性: 旧服务退役后不能靠代码回退复活；选择获准且可用的替代，否则拒绝。" width="1024" height="1536" fetchpriority="high"></a><figcaption>教学模型，条件与限制见正文。</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>放大图解</button><a href="../../../posters/zh/204.png?v=0.17.0" download="204-zh.png">下载图解（PNG）</a></div><details id="notes" class="supporting-notes"><summary>详解、完整示例与来源</summary><div class="supplement-content"><p class="metadata">资料核对 2026-12-12 · 下次复核 2027-06-12</p><p>知识助手依赖一项已经发布退役通知的模型服务。</p><p><b>本篇展开的基础知识：</b><a href="../../../zh/lessons/72-computing-industry-trends/index.html">计算机与 AI 产业趋势分析</a> · <a href="../../../zh/lessons/51-responsibility-after-ai-writes-code/index.html">AI 生成代码的审查与验证</a></p><section class="reading-section" id="section-0"><h2>本地构建成功，远程服务仍可能结束</h2><p>知识助手可以用源码和锁定依赖成功构建，但配置的模型接口已经不再接受请求。本地可复现性与远程服务可用性是不同属性。模型ID、API接口、托管功能和产品界面各有生命周期。本课重点是服务退役与迁移，扩展产业判断，不重复依赖解析或软件包构建课程。</p><p>本次观察的OpenAI API文档区分可用、已公告退役和已关闭。已公告退役表示已经宣布结束服务，但在规定关闭日前仍可使用；已关闭表示标准API请求不再工作。API范围不同于ChatGPT或Codex通知。这是一个服务商的文档状态，不是全行业统一时间表，也不保证所有服务给出同样长的通知期。</p></section><section class="reading-section" id="section-1"><h2>选择替代项前先清点契约</h2><p>运营者需要列清应用实际使用的模型ID、接口、功能和账户。有效契约不仅包括输入参数，还包括输出结构、工具调用、错误行为、速率限制、数据权限与保留条件。仅在配置里换个名字，即使简单请求成功，也可能留下隐藏不兼容。交付用户任务的团队仍负有责任，不能把责任全部转给模型提供方。</p><p>比较候选前，应冻结有代表性的输入、预期性质、提示与评分规则。知识助手既要维持来源权限，也要提供可核验证据，不能只生成流畅文字。保留基线与单项失败，不只看汇总分数。真实输出有变化，可能需要重复或分布评价；本课为了突出决策机制，刻意用固定布尔快照省略这种变化。</p></section><section class="reading-section" id="section-2"><h2>跟踪三个给定案例，再检查独立关卡</h2><p>虚构旧版快照的三个案例全部通过，即真、真、真。候选版第一与第三例通过，中间涉及私有来源引用证据的任务失败，向量为真、假、真，因此阻止发布。修复候选为真、真、真，可以进入后续检查。这些结果不是实时模型产生，而是预先定义的教学状态。</p><p>在玩具政策里，三例全过是必要条件，却不是充分条件。结构、授权、保留策略三项独立关卡也必须全部通过；任何一项缺失或为假，都应阻止决策。现实发布前还要为安全、较广质量、容量与成本取得合适证据。三个案例不能证明总体模型质量，也不能发现每种有害失败。</p></section><section class="reading-section" id="section-3"><h2>分阶段切换，并保留真正可用的路径</h2><p>必要关卡通过后，小流量验证把一小部分受控且适当的请求交给获准候选。应定义什么算成功、什么触发停止。有限模型中小流量验证成功后，才可正式切换。现实监控需要把失败与用户任务、隐私边界连接起来，不能仅为了评价分数，就把敏感资料复制到未获批准的目标。</p><p>旧服务仍然可用且获准时，回退才有意义。一旦旧服务关闭，撤回应用代码也不能使远程接口复活。应转向已获准且可用的替代服务，或明确批准的有限模式，例如只显示检索片段。没有获准且可用的路径时，应拒绝服务，不能暗中把数据送到别处。因此回退计划必须经得住真实退役日。</p></section><section class="reading-section" id="section-4"><h2>把生命周期证据视为需要复查的对象</h2><p>服务商文档与通知会变化，迁移决策前应记录观察日期并核对范围。本次观察的评价指南已经讨论从退役的Evals API和控制台迁出，说明评价基础设施本身也有生命周期。长期方法是把数据集、断言与结果保存在可迁移文件中，而不是假定某个评价产品永远存在。</p><p>配套程序应用固定案例与政策关卡，模拟小流量决策，并在退役后选择获准路径。它没有调用API，没有评价真实模型，也没有测量生产流量。它提供的证据是在声明输入下，有限决策程序的结果正确。现实迁移仍需代表性评价、合同审查、运行责任与切换后监控，并与所交付的具体服务相符。</p></section><section class="worked" id="worked"><p class="eyebrow">完整示例</p><div class="worked-step"><h3>1 · 清点远程契约</h3><p>模型ID、接口与政策范围；本地构建是另一问题。</p></div><div class="worked-step"><h3>2 · 比较冻结案例</h3><p>旧版真/真/真；候选真/假/真阻止；修复全真仅进入下一关。</p></div><div class="worked-step"><h3>3 · 要求政策关卡</h3><p>结构、授权、保留全为真后才小流量验证；成功后正式切换。</p></div><div class="worked-step"><h3>4 · 尊重实际可用性</h3><p>旧服务退役后不能靠代码回退复活；选择获准且可用的替代，否则拒绝。</p></div></section><section class="reading-section"><h2>常见误解</h2><div class="distinction"><h3>本地构建可复现，就能让远程模型继续可用。</h3><p>构建依赖与托管服务生命周期是两件事。</p></div><div class="distinction"><h3>三个案例通过就保证迁移安全。</h3><p>独立政策关卡与更广证据仍然必要。</p></div></section><section class="reality"><div><p class="eyebrow">实际应用</p><h2>行业情境</h2><p>服务负责人需要考虑当前厂商接口结束后的持续交付。</p></div><div><p class="eyebrow">AI 应用</p><h2>机制中的AI</h2><p>模型变化会影响输出契约、来源证据与数据政策假设。</p></div></section><section class="takeaways"><h2>值得记住的结论</h2><ul><li>跟踪精确服务范围和日期。</li><li>分开任务案例与政策关卡。</li><li>让替代路径保持可用且获准。</li></ul></section><section class="reading-section"><h2>术语解释</h2><dl class="glossary"><div><dt>公告退役</dt><dd>服务商按其政策宣布计划结束服务的通知状态。</dd></div><div><dt>小流量验证</dt><dd>正式推广前进行的受控有限发布。</dd></div><div><dt>服务退役</dt><dd>明确托管能力结束可用的过程。</dd></div></dl></section><section id="sources" class="sources"><h2>来源与核对记录</h2><ol><li><a href="https://developers.openai.com/api/docs/deprecations">OpenAI API: Deprecations</a><p>可用、公告退役、关闭状态；API区别于ChatGPT/Codex。</p><span>来源核对 2026-12-12</span></li><li><a href="https://developers.openai.com/api/docs/guides/evals">OpenAI: Migrate from OpenAI Evals</a><p>观察指南记录Evals API/控制台于2026-11-30关闭及迁移方法。</p><span>来源核对 2026-12-12</span></li><li><a href="https://developers.openai.com/api/docs/guides/model-optimization">OpenAI: Model optimization</a><p>改变提示或快照时使用代表性样本、基线与比较。</p><span>来源核对 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>完整示例与实际输出</h2><p>虚构单位成本、可访问服务路径、因果对照与接口生命周期决策。</p><pre><code>{
+  &quot;201&quot;: {
+    &quot;10000_requests&quot;: {
+      &quot;requests&quot;: 10000,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;1800&quot;,
+      &quot;surplus_cny&quot;: &quot;200&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.18&quot;
+    },
+    &quot;20000_requests&quot;: {
+      &quot;requests&quot;: 20000,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;2100&quot;,
+      &quot;surplus_cny&quot;: &quot;-100&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.105&quot;
+    },
+    &quot;max_whole_requests_without_loss&quot;: 16666,
+    &quot;16666_requests&quot;: {
+      &quot;requests&quot;: 16666,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;1999.98&quot;,
+      &quot;surplus_cny&quot;: &quot;0.02&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.1200036001440057602304092164&quot;
+    },
+    &quot;16667_requests&quot;: {
+      &quot;requests&quot;: 16667,
+      &quot;revenue_cny&quot;: &quot;2000&quot;,
+      &quot;cost_cny&quot;: &quot;2000.01&quot;,
+      &quot;surplus_cny&quot;: &quot;-0.01&quot;,
+      &quot;average_cost_cny_per_request&quot;: &quot;0.119998200035999280014399712&quot;
+    },
+    &quot;real_provider_prices&quot;: false
+  },
+  &quot;202&quot;: {
+    &quot;fictional_purchase_paths&quot;: [
+      {
+        &quot;path&quot;: &quot;keyboard&quot;,
+        &quot;baseline_pass&quot;: true,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;screen reader&quot;,
+        &quot;baseline_pass&quot;: false,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;zoom 200%&quot;,
+        &quot;baseline_pass&quot;: false,
+        &quot;revised_pass&quot;: true
+      },
+      {
+        &quot;path&quot;: &quot;low bandwidth&quot;,
+        &quot;baseline_pass&quot;: true,
+        &quot;revised_pass&quot;: true
+      }
+    ],
+    &quot;before_passed&quot;: 2,
+    &quot;after_passed&quot;: 4,
+    &quot;actual_accessibility_audit&quot;: false,
+    &quot;energy_or_carbon_measurements&quot;: null
+  },
+  &quot;203&quot;: {
+    &quot;fictional_self_selected&quot;: {
+      &quot;adopters&quot;: [
+        8,
+        10
+      ],
+      &quot;nonadopters&quot;: [
+        6,
+        10
+      ],
+      &quot;difference_percentage_points&quot;: 20.0,
+      &quot;interpretation&quot;: &quot;association, possible selection/confounding&quot;
+    },
+    &quot;separate_fictional_random_assignment&quot;: {
+      &quot;assigned_AI&quot;: [
+        16,
+        20
+      ],
+      &quot;assigned_control&quot;: [
+        12,
+        20
+      ],
+      &quot;difference_percentage_points&quot;: 20.0,
+      &quot;interpretation&quot;: &quot;assignment contrast under randomization and outcome assumptions; small sample, not a general productivity claim&quot;
+    },
+    &quot;actual_experiment&quot;: false
+  },
+  &quot;204&quot;: {
+    &quot;frozen_old_cases&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;candidate_cases&quot;: [
+      true,
+      false,
+      true
+    ],
+    &quot;candidate_decision&quot;: &quot;blocked&quot;,
+    &quot;fixed_cases&quot;: [
+      true,
+      true,
+      true
+    ],
+    &quot;fixed_decision&quot;: &quot;canary&quot;,
+    &quot;after_successful_canary&quot;: &quot;promote&quot;,
+    &quot;retired_old_with_approved_replacement&quot;: &quot;approved replacement&quot;,
+    &quot;retired_old_without_approved_replacement&quot;: &quot;refuse: no approved available route&quot;,
+    &quot;live_API_called&quot;: false
+  }
+}
+</code></pre><details><summary>完整 Python 实现</summary><pre><code>&quot;&quot;&quot;Fictional CNY economics, access checks, causal contrasts and migration gates.&quot;&quot;&quot;
+from decimal import Decimal,ROUND_FLOOR
+import json
+
+def number(value):return format(value.normalize(),&#x27;f&#x27;)
+
+def costs(requests,subscribers=100):
+    if type(requests) is not int or requests&lt;0 or type(subscribers) is not int or subscribers&lt;0:raise ValueError(&#x27;nonnegative integer counts required&#x27;)
+    revenue=Decimal(subscribers)*20;cost=Decimal(1500)+Decimal(&#x27;.03&#x27;)*requests
+    return {&#x27;requests&#x27;:requests,&#x27;revenue_cny&#x27;:number(revenue),&#x27;cost_cny&#x27;:number(cost),&#x27;surplus_cny&#x27;:number(revenue-cost),&#x27;average_cost_cny_per_request&#x27;:number(cost/requests) if requests else None}
+
+def pricing():
+    return {&#x27;10000_requests&#x27;:costs(10000),&#x27;20000_requests&#x27;:costs(20000),&#x27;max_whole_requests_without_loss&#x27;:int(((Decimal(2000)-1500)/Decimal(&#x27;.03&#x27;)).to_integral_value(rounding=ROUND_FLOOR)),&#x27;16666_requests&#x27;:costs(16666),&#x27;16667_requests&#x27;:costs(16667),&#x27;real_provider_prices&#x27;:False}
+
+def accessibility():
+    names=[&#x27;keyboard&#x27;,&#x27;screen reader&#x27;,&#x27;zoom 200%&#x27;,&#x27;low bandwidth&#x27;];before=[True,False,False,True];after=[True]*4
+    return {&#x27;fictional_purchase_paths&#x27;:[{&#x27;path&#x27;:n,&#x27;baseline_pass&#x27;:b,&#x27;revised_pass&#x27;:a} for n,b,a in zip(names,before,after)],&#x27;before_passed&#x27;:sum(before),&#x27;after_passed&#x27;:sum(after),&#x27;actual_accessibility_audit&#x27;:False,&#x27;energy_or_carbon_measurements&#x27;:None}
+
+def difference(success_a,total_a,success_b,total_b):
+    if not 0&lt;=success_a&lt;=total_a or not 0&lt;=success_b&lt;=total_b or total_a&lt;=0 or total_b&lt;=0:raise ValueError(&#x27;valid counts required&#x27;)
+    return round(100*(success_a/total_a-success_b/total_b),6)
+
+def causal():
+    return {&#x27;fictional_self_selected&#x27;:{&#x27;adopters&#x27;:[8,10],&#x27;nonadopters&#x27;:[6,10],&#x27;difference_percentage_points&#x27;:difference(8,10,6,10),&#x27;interpretation&#x27;:&#x27;association, possible selection/confounding&#x27;},&#x27;separate_fictional_random_assignment&#x27;:{&#x27;assigned_AI&#x27;:[16,20],&#x27;assigned_control&#x27;:[12,20],&#x27;difference_percentage_points&#x27;:difference(16,20,12,20),&#x27;interpretation&#x27;:&#x27;assignment contrast under randomization and outcome assumptions; small sample, not a general productivity claim&#x27;},&#x27;actual_experiment&#x27;:False}
+
+def migration_gate(cases,gates,canary_passed=False):
+    required={&#x27;retention&#x27;,&#x27;schema&#x27;,&#x27;auth&#x27;}
+    if not cases or not all(cases) or set(gates)!=required or not all(gates.values()):return &#x27;blocked&#x27;
+    return &#x27;promote&#x27; if canary_passed else &#x27;canary&#x27;
+
+def route(old_active,replacement_approved):
+    if old_active:return &#x27;old service available; rollback may be considered&#x27;
+    return &#x27;approved replacement&#x27; if replacement_approved else &#x27;refuse: no approved available route&#x27;
+
+def lifecycle():
+    gates={&#x27;retention&#x27;:True,&#x27;schema&#x27;:True,&#x27;auth&#x27;:True}
+    return {&#x27;frozen_old_cases&#x27;:[True,True,True],&#x27;candidate_cases&#x27;:[True,False,True],&#x27;candidate_decision&#x27;:migration_gate([True,False,True],gates),&#x27;fixed_cases&#x27;:[True]*3,&#x27;fixed_decision&#x27;:migration_gate([True]*3,gates),&#x27;after_successful_canary&#x27;:migration_gate([True]*3,gates,True),&#x27;retired_old_with_approved_replacement&#x27;:route(False,True),&#x27;retired_old_without_approved_replacement&#x27;:route(False,False),&#x27;live_API_called&#x27;:False}
+
+def run():return {&#x27;201&#x27;:pricing(),&#x27;202&#x27;:accessibility(),&#x27;203&#x27;:causal(),&#x27;204&#x27;:lifecycle()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/pricing-access-evidence-lifecycle">代码、输入和双语说明</a></p></section><section class="reading-section" id="current-context"><h2>相关产业案例与资料</h2><article class="radar-note"><p class="eyebrow">资料观察 2026-12-12 · 远程模型与评价服务也有生命周期</p><h3>远程模型与评价服务也有生命周期</h3><p>观察文档区分API可用、公告退役、关闭及其与ChatGPT/Codex范围；Evals迁移指南称API与控制台于2026-11-30关闭。</p><p><b>课程解读：</b>清点准确接口，保留可迁移评价文件，检查独立关卡与可用且获准的替代。</p><p class="metadata">仅一个服务商文档观察，不代表统一通知政策，无API或模型基准测试，仅使用冻结向量。</p><a href="https://developers.openai.com/api/docs/deprecations">OpenAI API: Deprecations; Migrate from OpenAI Evals</a><p class="metadata"><a href="../../../zh/lessons/204-ai-model-lifecycle-service-migration/index.html">204</a> · 来源核对 2026-12-12 · 下次复核 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../zh/lessons/203-technology-adoption-causal-evidence/index.html"><span>上一课</span><strong>技术采用数据、因果关系与实验依据</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>关闭放大图</button></form><img src="../../../posters/zh/204.png?v=0.17.0" alt="1 · 清点远程契约: 模型ID、接口与政策范围；本地构建是另一问题。；2 · 比较冻结案例: 旧版真/真/真；候选真/假/真阻止；修复全真仅进入下一关。；3 · 要求政策关卡: 结构、授权、保留全为真后才小流量验证；成功后正式切换。；4 · 尊重实际可用性: 旧服务退役后不能靠代码回退复活；选择获准且可用的替代，否则拒绝。"></dialog></main><footer class="site-footer"><div><b>图解计算机世界</b><p>原创教学内容与图解：CC BY 4.0；代码：MIT。引用资料保留原有许可。</p></div><a href="https://github.com/H8AB/computing-explained-visually">GitHub 源码</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>

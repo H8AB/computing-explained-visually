@@ -1,0 +1,294 @@
+{
+  "id": "191",
+  "unit_id": "T10-L0",
+  "slug": "authentication-authorization-threat-models",
+  "track": "T10",
+  "level": "L0",
+  "lesson_type": "deep-dive",
+  "related_unit_ids": [
+    "T10-L0",
+    "T10-L1"
+  ],
+  "prerequisites": [
+    "10",
+    "23"
+  ],
+  "original_title_zh": "系统为什么会信错人",
+  "original_title_en": "Where systems place trust",
+  "season": 16,
+  "poster_revision": "0.16.0",
+  "current_context_ids": [
+    "s16-topic-191"
+  ],
+  "verified_at": "2026-12-12",
+  "minutes": 20,
+  "en": {
+    "title": "Authentication, authorization and threat models",
+    "dek": "Identify the subject, then authorize the exact action on the exact resource.",
+    "scenario": "Alice can read her own shopping invoice, but a valid login should not let her read Bob’s invoice or delete records. An AI assistant using a tool must obey the same boundary.",
+    "sections": [
+      {
+        "heading": "Authentication answers one question; authorization answers another",
+        "paragraphs": [
+          "Authentication establishes an identity using an accepted credential or session. Authorization evaluates whether that identity may perform an action on a resource in the current context. An application can authenticate Alice correctly and still leak Bob’s invoice if it accepts a guessed object identifier without checking ownership. A valid identity does not imply universal permission.",
+          "Our fictional store contains inv7 owned by alice and inv8 owned by bob. The separate admin identity has the administrator attribute. This closed policy rejects unauthenticated requests, allows a customer to read their own invoice, permits deletion only to an administrator, and denies every remaining combination. The distinction between subjects, actions and objects is part of the policy, not merely interface wording."
+        ]
+      },
+      {
+        "heading": "Follow the request through the server boundary",
+        "paragraphs": [
+          "Alice requests read(inv7). The server first obtains the authenticated identity from trusted session state, looks up inv7 and its owner, and evaluates the read rule. Since the owner is alice, it allows access. The server must not use an owner name supplied by the client as if it were authoritative; otherwise a changed request could change its own permission.",
+          "Next Alice requests read(inv8). Authentication still succeeds, but the owner is bob, so authorization denies the request. Hiding inv8 from a menu or using a long identifier may reduce accidental discovery but does not replace this check. The same decision needs to hold for direct API requests, alternate interfaces and AI tool calls, rather than only one visible button."
+        ]
+      },
+      {
+        "heading": "Trace the remaining actions and defaults",
+        "paragraphs": [
+          "Alice’s delete(inv7) request is denied even though she owns the invoice, because this policy reserves deletion for administrators. Admin’s delete(inv8) request is allowed. An unauthenticated read(inv7) request is denied before ownership can grant anything. These five decisions are deterministic policy outputs; they do not establish that the administrator account is safe or that invoice deletion is a good business rule.",
+          "Default deny means an unrecognized action, missing attribute or newly added resource does not accidentally inherit access. A permission rule must justify an allow result. Real applications also need clear error handling, transaction boundaries and policies for revoked access. Returning a permitted object and then checking authorization afterward reverses the boundary and can already disclose information."
+        ]
+      },
+      {
+        "heading": "Use a threat model to expose assumptions",
+        "paragraphs": [
+          "A threat model names assets, actors, entry points, trust boundaries, possible failures and controls. Here invoices are the assets; customers and attackers can reach the web or API entry; the browser-to-server boundary separates submitted claims from trusted policy evaluation. Guessing another invoice ID is a failure scenario, and resource checks on every request address that particular scenario.",
+          "Compromised administrator credentials remain a residual risk. A correct ownership rule does not prevent malicious content, credential theft or denial of service. Broader systems may combine roles with ownership, tenant, time and device attributes. More detailed policy can represent real responsibilities, but duplicated or inconsistent implementations increase the chance that one path fails to enforce the intended boundary."
+        ]
+      },
+      {
+        "heading": "Keep AI tool privileges within the same rules",
+        "paragraphs": [
+          "Suppose an assistant acting for Alice proposes read(inv8). Its generated text is a request, not a source of authority. The server evaluates alice, read and inv8 with the same trusted policy and denies it. A model instruction saying it is now an administrator cannot create the corresponding authenticated identity or role. Tool credentials should grant only the scope needed for the task.",
+          "Current OWASP authorization and AI agent security guidance, observed December 12, 2026, supports per-request permission checks and scoped tools. For a shop or enterprise assistant, record minimal decision evidence and review privileges as workflows change. Our example executes only a local policy model with fictional identities; no accounts are contacted and no complete security certification, penetration test or attack simulation is claimed."
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "Authentication, authorization and threat models",
+      "nodes": [
+        {
+          "label": "Identity",
+          "detail": "alice authenticated"
+        },
+        {
+          "label": "Resource",
+          "detail": "inv7 alice; inv8 bob"
+        },
+        {
+          "label": "Policy",
+          "detail": "Read own; delete admin; default deny"
+        },
+        {
+          "label": "Decision",
+          "detail": "A tool request cannot grant permissions"
+        }
+      ],
+      "caption": "Identify the subject, then authorize the exact action on the exact resource.",
+      "alt": "alice authenticated; inv7 alice; inv8 bob; Read own; delete admin; default deny; A tool request cannot grant permissions"
+    },
+    "walkthrough": [
+      {
+        "title": "Authenticate",
+        "text": "No identity→deny."
+      },
+      {
+        "title": "Read objects",
+        "text": "alice read inv7 allow; inv8 deny."
+      },
+      {
+        "title": "Check action",
+        "text": "alice delete inv7 deny; admin delete inv8 allow."
+      },
+      {
+        "title": "Apply to AI tool",
+        "text": "read(inv8) for alice follows the same deny result."
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "A valid login permits every action.",
+        "correction": "Each subject/action/resource combination needs authorization."
+      },
+      {
+        "claim": "An AI instruction can grant its own role.",
+        "correction": "Trusted identity and server policy determine permission."
+      }
+    ],
+    "industry": {
+      "title": "Industry context",
+      "body": "Shared enterprise data requires consistent checks across web, API and background jobs."
+    },
+    "ai": {
+      "title": "AI connection",
+      "body": "Generated tool arguments remain untrusted requests evaluated under the caller’s scope."
+    },
+    "takeaways": [
+      "Identify the subject, then authorize the exact action on the exact resource.",
+      "Shared enterprise data requires consistent checks across web, API and background jobs.",
+      "Generated tool arguments remain untrusted requests evaluated under the caller’s scope."
+    ],
+    "glossary": [
+      {
+        "term": "Authentication",
+        "definition": "Establishing which accepted identity is making a request."
+      },
+      {
+        "term": "Authorization",
+        "definition": "Deciding permission for a subject, action and resource."
+      },
+      {
+        "term": "Trust boundary",
+        "definition": "A point where claims cross between different levels of trust."
+      }
+    ]
+  },
+  "zh": {
+    "title": "身份认证、操作授权与威胁建模",
+    "dek": "先确认主体，再判断其是否有权对指定资源执行指定操作。",
+    "scenario": "Alice能读取自己的购物发票，但有效登录不能使她读取Bob的发票或删除记录。代她调用工具的AI助手也必须遵守同一边界。",
+    "sections": [
+      {
+        "heading": "认证与授权分别回答什么",
+        "paragraphs": [
+          "身份认证通过被接受的凭据或会话确认请求者身份；操作授权判断该身份在当前条件下能否对某个资源执行某项操作。系统即使正确认出了Alice，如果拿到猜测的对象编号后不核对所有权，仍可能泄露Bob的发票。身份有效只是一个条件，不能自动推导出所有权限。",
+          "虚构商店有inv7，所有者为alice；另有inv8，所有者为bob。独立的admin身份具备管理员属性。本课封闭策略为：未认证请求拒绝，顾客可读取自己的发票，删除必须是管理员，其余组合默认拒绝。主体、操作和对象的区分属于规则本身，不是只把界面标签换一种说法。"
+        ]
+      },
+      {
+        "heading": "请求如何跨过服务器边界",
+        "paragraphs": [
+          "Alice请求read(inv7)时，服务器先从可信会话状态取得已认证身份，再查出inv7及其所有者，最后计算读取规则。因为所有者是alice，结果允许。不能把客户端提交的所有者名称当作权威数据，否则请求者只要更改字段，就可能替自己制造权限；客户端可提交请求，不能自行定义被信任的事实。",
+          "接着Alice请求read(inv8)。认证仍然成功，但查得所有者为bob，因此授权拒绝。菜单里不显示inv8，或把编号做得很长，最多减少偶然发现，不能替代检查。直接API调用、其他客户端与AI工具也必须得到同一决策，不能只有某个可见按钮受限制。"
+        ]
+      },
+      {
+        "heading": "追踪其余操作与默认结果",
+        "paragraphs": [
+          "Alice删除inv7仍被拒绝，虽然发票归她所有，因为本策略把删除保留给管理员。admin删除inv8则允许；未认证读取inv7会先被拒绝，不能借所有权获得许可。这五项是给定规则的确定输出，既不能证明管理员账号安全，也不能证明“只准管理员删除”适合所有商店业务。",
+          "默认拒绝表示未知操作、缺失属性或新增资源不会意外继承访问许可；每次允许都要有可说明的规则。真实系统还需处理权限撤销、错误返回和事务边界。先把对象内容返回给客户端，再检查权限，顺序已经错误：后续拒绝也无法收回已经泄露的信息。"
+        ]
+      },
+      {
+        "heading": "用威胁模型检查假设",
+        "paragraphs": [
+          "威胁模型列出资产、参与者、入口、信任边界、失败方式与控制。本例资产是发票，顾客和攻击者可接触网页或API入口；浏览器与服务器边界把提交的说法与可信策略计算分开。猜到别人的发票编号是一条失败路径，每次请求核对资源权限用于控制这条具体路径。",
+          "管理员凭据失陷仍是残余风险。所有权规则正确，不表示恶意内容、凭据窃取或拒绝服务也都解决了。大型系统可能组合角色、所有权、租户、时间与设备属性。更精细的规则能表达实际责任，但若多个入口复制不同实现，也更容易出现某一条路径漏检，规则数量本身不等于安全程度。"
+        ]
+      },
+      {
+        "heading": "AI工具也只能使用已有权限",
+        "paragraphs": [
+          "假设助手代表Alice提出read(inv8)。模型生成的文本是一项请求，不是授权来源；服务器依旧用alice、read、inv8与可信策略计算，结果拒绝。提示词中写“我现在是管理员”，不能生成相应的认证身份和角色。工具凭据应只覆盖任务所需范围，避免让模型获得与用户目标无关的广泛能力。",
+          "2026年12月12日观察的OWASP授权与AI代理安全资料支持逐请求检查与工具权限收敛。商店和企业助手还应保留最小决策证据，并随流程变化复查权限。本课仅运行虚构身份的本地规则模型，没有连接账号，也没有声称完成整体安全认证、渗透测试或真实攻击模拟。"
+        ]
+      }
+    ],
+    "diagram": {
+      "kind": "grid",
+      "title": "身份认证、操作授权与威胁建模",
+      "nodes": [
+        {
+          "label": "身份",
+          "detail": "alice已认证"
+        },
+        {
+          "label": "资源",
+          "detail": "inv7归alice，inv8归bob"
+        },
+        {
+          "label": "策略",
+          "detail": "读取自己；管理员删除；默认拒绝"
+        },
+        {
+          "label": "决策",
+          "detail": "工具请求不能自行赋权"
+        }
+      ],
+      "caption": "先确认主体，再判断其是否有权对指定资源执行指定操作。",
+      "alt": "alice已认证; inv7归alice，inv8归bob; 读取自己；管理员删除；默认拒绝; 工具请求不能自行赋权"
+    },
+    "walkthrough": [
+      {
+        "title": "认证",
+        "text": "无身份则拒绝。"
+      },
+      {
+        "title": "读取对象",
+        "text": "alice读inv7允许，读inv8拒绝。"
+      },
+      {
+        "title": "检查操作",
+        "text": "alice删inv7拒绝，admin删inv8允许。"
+      },
+      {
+        "title": "用于AI工具",
+        "text": "代表alice的read(inv8)仍按同一规则拒绝。"
+      }
+    ],
+    "misconceptions": [
+      {
+        "claim": "登录成功就能执行全部操作。",
+        "correction": "主体、操作与资源的每个组合仍需授权。"
+      },
+      {
+        "claim": "AI指令可以授予自己角色。",
+        "correction": "权限取决于可信身份和服务器策略。"
+      }
+    ],
+    "industry": {
+      "title": "产业情境",
+      "body": "企业共享数据需要网页、API与后台任务一致执行权限检查。"
+    },
+    "ai": {
+      "title": "AI联系",
+      "body": "生成的工具参数仍是待检查请求，只能在调用者权限范围内执行。"
+    },
+    "takeaways": [
+      "先确认主体，再判断其是否有权对指定资源执行指定操作。",
+      "企业共享数据需要网页、API与后台任务一致执行权限检查。",
+      "生成的工具参数仍是待检查请求，只能在调用者权限范围内执行。"
+    ],
+    "glossary": [
+      {
+        "term": "身份认证",
+        "definition": "确认请求对应哪个被接受的身份。"
+      },
+      {
+        "term": "操作授权",
+        "definition": "判断主体对资源执行某项操作的权限。"
+      },
+      {
+        "term": "信任边界",
+        "definition": "信息跨越不同信任程度的交界。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "authorization",
+      "title": "OWASP — Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "supports": "Per-request checks, default deny and ownership-aware authorization.",
+      "supports_zh": "逐请求检查、默认拒绝及考虑所有权的授权。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current primary documentation observed 2026-12-12"
+    },
+    {
+      "id": "agent",
+      "title": "OWASP — AI Agent Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+      "supports": "Scoped tools and authorization boundaries for agent actions.",
+      "supports_zh": "代理操作中的工具范围和授权边界。",
+      "checked": "2026-12-12",
+      "published_at": null,
+      "publication_date_status": "unknown",
+      "observed_at": "2026-12-12",
+      "source_version": "Current primary documentation observed 2026-12-12"
+    }
+  ],
+  "review_due_at": "2027-06-12"
+}

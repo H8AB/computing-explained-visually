@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A cookie carries session state; the server still needs evidence for a state-changing request."><meta name="color-scheme" content="light"><title>Web sessions, cookies and cross-site request protection · Computing, Explained Visually</title><link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=0.17.0"><link rel="alternate" hreflang="zh-CN" href="../../../zh/lessons/192-web-sessions-cookies-csrf/index.html"><meta property="og:title" content="Web sessions, cookies and cross-site request protection"><meta property="og:description" content="A cookie carries session state; the server still needs evidence for a state-changing request."><meta property="og:type" content="article"><meta property="og:image" content="https://h8ab.github.io/computing-explained-visually/posters/en/192.png"><script defer src="../../../assets/site.js?v=0.17.0"></script></head><body data-lang="en" data-lesson="192"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../../../en/index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#234de1"/><path d="m11 9-5 6 5 6m8-12 5 6-5 6" fill="none" stroke="white" stroke-width="2"/></svg><span>Computing, Explained Visually</span></a><nav class="main-nav" aria-label="Main navigation"><a href="../../../en/index.html#lessons">Lessons</a><a href="../../../en/index.html#radar">Updates</a><a href="../../../en/index.html#about">About the project</a><a href="../../../en/curriculum/index.html">Curriculum</a></nav><nav class="languages" aria-label="Language"><a data-language="en" lang="en" hreflang="en" href="../../../en/lessons/192-web-sessions-cookies-csrf/index.html" aria-current="page">English</a><a data-language="zh" lang="zh" hreflang="zh-CN" href="../../../zh/lessons/192-web-sessions-cookies-csrf/index.html" >中文</a></nav></header><main id="main" class="visual-reader"><article class="lesson visual-lesson"><header class="visual-title"><p class="eyebrow">Season 16 / 192 · Deep dive · T10-L2 · <a href="../../../posters/en/192.png?v=0.16.0" data-open-poster>Enlarge</a></p><h1>Web sessions, cookies and cross-site request protection</h1><details class="prerequisite-links"><summary>Background reading · 2</summary><p><a href="../../../en/lessons/17-internet-addresses-and-rules/index.html">17 · Internet addresses and protocols</a> · <a href="../../../en/lessons/46-why-one-lock-is-not-enough/index.html">46 · TLS, sessions and access control</a></p></details></header><figure id="visual" class="teaching-poster"><a class="poster-open" href="../../../posters/en/192.png?v=0.16.0" data-open-poster><img src="../../../posters/en/192.png?v=0.16.0" alt="sid_demo→alice; POST + exact origin + token; Session, origin, token before mutation; 200 / 403 / 401; GET 405" width="1024" height="1536" fetchpriority="high"></a><figcaption>A cookie carries session state; the server still needs evidence for a state-changing request.</figcaption></figure><div class="poster-tools"><button type="button" class="zoom-button" data-open-poster>Enlarge the illustration</button><a href="../../../posters/en/192.png?v=0.16.0" download="192-en.png">Download the poster</a></div><details id="notes" class="supporting-notes"><summary>Explanation, examples and sources</summary><div class="supplement-content"><p class="metadata">Verified 2026-12-12 · Next review 2027-06-12</p><p>A shopper remains signed in while opening other sites. A profile change must follow the store’s request policy even when a browser or AI assistant can reuse the session.</p><p><b>Foundations developed in this article：</b><a href="../../../en/lessons/46-why-one-lock-is-not-enough/index.html">TLS, sessions and access control</a> · <a href="../../../en/lessons/17-internet-addresses-and-rules/index.html">Internet addresses and protocols</a></p><section class="reading-section" id="section-0"><h2>A session separates identity from each page request</h2><p>A browser session lets a server associate later requests with a previously authenticated user. In our fictional store, the cookie value sid_demo looks up a server-side session for alice. The value is deliberately fake and short for teaching. Real session identifiers need suitable unpredictability, transport protection and lifecycle handling; this symbolic example is not a session-management implementation.</p><p>Cookie attributes answer different questions. Secure restricts sending to secure transport, HttpOnly prevents ordinary page scripts from reading the cookie, and SameSite constrains some cross-site sending. They do not turn a cookie into proof that a person intended a particular change. Authentication carried by a browser is sometimes called ambient authority because it can accompany requests without re-entering credentials.</p></section><section class="reading-section" id="section-1"><h2>Follow a legitimate state change</h2><p>The shop page obtains the synthetic session-bound token csrf_demo from its server. It submits POST /profile/change with the session cookie, Origin https://shop.example and the matching token. Our explicit server policy checks the session first, then exact origin, then the session-bound token. Only after all succeed does it change the profile and return status 200.</p><p>The order matters because a later rejection cannot undo a state change already performed. A CSRF token is distinct from the session cookie: the legitimate page must supply a value that the server checks in the intended request context. Tokens must not leak through URLs or logs. Framework defenses should be used according to their supported deployment assumptions rather than copied from a schematic alone.</p></section><section class="reading-section" id="section-2"><h2>Explain the cross-site risk without overstating browser behavior</h2><p>A cross-site request forgery scenario starts with an untrusted page attempting a change at a site where the browser has an authenticated session. The key risk is that browser-managed credentials may accompany a request even though the target site did not provide the initiating interface. Reading the target response is not necessary for some harmful state changes.</p><p>Not every cross-site request sends the cookie. SameSite settings, top-level navigation, method, browser behavior and the distinction between site and origin affect the result. With Lax cookies, some top-level safe-method navigations can still include them, so a state-changing GET is a dangerous design. Our endpoint never mutates through GET; the offline model rejects that method with 405.</p></section><section class="reading-section" id="section-3"><h2>Trace the exact acceptance and rejection policy</h2><p>Given a valid session, exact shop origin and matching token, the request returns 200. Remove the token while leaving the other checks valid and it returns 403. Change the origin to https://evil.example even with a matching token and it also returns 403. Remove the session and it returns 401. These are outputs of one explicit closed policy, not universal status-code rules for every application.</p><p>Real deployments need careful origin parsing, proxy configuration and a defined policy for missing headers. Cross-origin resource sharing controls when browser code can read certain responses; it does not prevent every cross-site request from being sent. Cross-site scripting can defeat many CSRF protections by running inside the trusted page. Layered security still needs output handling, session expiration and identifier renewal after login.</p></section><section class="reading-section" id="section-4"><h2>Preserve the boundary for an AI browser assistant</h2><p>An AI browser assistant can help fill a profile form, but a conversational confirmation is not a cryptographic token and does not replace server checks. Its browser activity still carries ordinary cookies and origins. The product should obtain appropriate user authorization for the action while the application independently applies its technical request policy. Neither layer can stand in for the other.</p><p>The current OWASP CSRF Prevention guidance was observed December 12, 2026, and describes multiple defenses and deployment limits. Our example uses only symbolic local requests and intentionally fake identifiers, without a browser exploit or live network. Its purpose is to separate identity, request origin and intent-related checks so readers can evaluate a supported framework design rather than infer that one cookie flag solves the whole problem.</p></section><section class="worked" id="worked"><p class="eyebrow">A complete example</p><div class="worked-step"><h3>Identify the session</h3><p>sid_demo maps to alice in the fictional store.</p></div><div class="worked-step"><h3>Accept a valid POST</h3><p>Exact shop origin and csrf_demo with session→200.</p></div><div class="worked-step"><h3>Reject missing or foreign evidence</h3><p>Missing token or wrong origin→403; no session→401.</p></div><div class="worked-step"><h3>Keep safe methods safe</h3><p>GET to this modifying endpoint→405, no mutation.</p></div></section><section class="reading-section"><h2>Common misconceptions</h2><div class="distinction"><h3>HttpOnly prevents CSRF.</h3><p>It restricts script reading, not every automatically credentialed request.</p></div><div class="distinction"><h3>CORS prevents every cross-site request.</h3><p>Reading responses and sending requests are distinct browser controls.</p></div></section><section class="reality"><div><p class="eyebrow">IN PRACTICE</p><h2>Industry context</h2><p>Session lifecycle and framework request defenses must match deployment and proxy assumptions.</p></div><div><p class="eyebrow">AI IN PRACTICE</p><h2>AI connection</h2><p>An AI-assisted click still produces an ordinary browser request requiring server validation.</p></div></section><section class="takeaways"><h2>What to remember</h2><ul><li>A cookie carries session state; the server still needs evidence for a state-changing request.</li><li>Session lifecycle and framework request defenses must match deployment and proxy assumptions.</li><li>An AI-assisted click still produces an ordinary browser request requiring server validation.</li></ul></section><section class="reading-section"><h2>Key terms</h2><dl class="glossary"><div><dt>Session</dt><dd>Server-recognized continuity between authenticated requests.</dd></div><div><dt>CSRF</dt><dd>An unwanted cross-site action using a browser’s ambient credentials.</dd></div><div><dt>Origin</dt><dd>The scheme, host and port identifying a web origin.</dd></div></dl></section><section id="sources" class="sources"><h2>Sources and verification</h2><ol><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP — Cross-Site Request Forgery Prevention Cheat Sheet</a><p>Token, origin and cookie defense distinctions and limitations.</p><span>Source checked 2026-12-12</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie">MDN — Set-Cookie header</a><p>Secure, HttpOnly and SameSite cookie semantics; these attributes do not replace the declared request authorization checks.</p><span>Source checked 2026-12-12</span></li></ol></section><section id="code" class="reading-section"><h2>Complete example and actual output</h2><p>Fixed classification, distillation, authorization and web-request protection examples.</p><pre><code>{
+  &quot;189&quot;: {
+    &quot;threshold_0.5&quot;: {
+      &quot;TP&quot;: 3,
+      &quot;FP&quot;: 1,
+      &quot;FN&quot;: 1,
+      &quot;TN&quot;: 3,
+      &quot;precision&quot;: 0.75,
+      &quot;recall&quot;: 0.75
+    },
+    &quot;threshold_0.7&quot;: {
+      &quot;TP&quot;: 2,
+      &quot;FP&quot;: 1,
+      &quot;FN&quot;: 2,
+      &quot;TN&quot;: 3,
+      &quot;precision&quot;: 0.6666666666666666,
+      &quot;recall&quot;: 0.5
+    },
+    &quot;brier&quot;: 0.175,
+    &quot;high_score_bin&quot;: {
+      &quot;size&quot;: 3,
+      &quot;mean_prediction&quot;: 0.8,
+      &quot;observed_positive_fraction&quot;: 0.6666666666666666
+    }
+  },
+  &quot;190&quot;: {
+    &quot;soft_target_cross_entropy_nats&quot;: 0.828631,
+    &quot;unit_temperature_logit_gradient&quot;: [
+      -0.1,
+      0.1,
+      0.0
+    ],
+    &quot;separate_storage_example&quot;: {
+      &quot;float32_weight_bytes&quot;: 32,
+      &quot;int8_weight_bytes&quot;: 8,
+      &quot;scale_metadata_excluded&quot;: true
+    },
+    &quot;trained_model_or_speed_measurement&quot;: false
+  },
+  &quot;191&quot;: [
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: true
+    },
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv8&quot;,
+      &quot;allowed&quot;: false
+    },
+    {
+      &quot;user&quot;: &quot;alice&quot;,
+      &quot;action&quot;: &quot;delete&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: false
+    },
+    {
+      &quot;user&quot;: &quot;admin&quot;,
+      &quot;action&quot;: &quot;delete&quot;,
+      &quot;record&quot;: &quot;inv8&quot;,
+      &quot;allowed&quot;: true
+    },
+    {
+      &quot;user&quot;: null,
+      &quot;action&quot;: &quot;read&quot;,
+      &quot;record&quot;: &quot;inv7&quot;,
+      &quot;allowed&quot;: false
+    }
+  ],
+  &quot;192&quot;: {
+    &quot;valid&quot;: 200,
+    &quot;missing_token&quot;: 403,
+    &quot;wrong_origin&quot;: 403,
+    &quot;no_session&quot;: 401,
+    &quot;GET_mutation&quot;: 405,
+    &quot;fictional_cookie_flags&quot;: [
+      &quot;Secure&quot;,
+      &quot;HttpOnly&quot;,
+      &quot;SameSite=Lax&quot;
+    ]
+  }
+}
+</code></pre><details><summary>Complete Python implementation</summary><pre><code>&quot;&quot;&quot;Finite, synthetic AI metrics and explicit authorization/request policies.&quot;&quot;&quot;
+import json,math
+SCORES=[.9,.8,.7,.6,.4,.3,.2,.1]
+LABELS=[1,1,0,1,0,1,0,0]
+
+def confusion(scores,labels,threshold):
+    if len(scores)!=len(labels) or not scores:raise ValueError(&#x27;paired nonempty data required&#x27;)
+    result=dict(TP=0,FP=0,FN=0,TN=0)
+    for score,label in zip(scores,labels):
+        key=(&#x27;TP&#x27; if label else &#x27;FP&#x27;) if score&gt;=threshold else (&#x27;FN&#x27; if label else &#x27;TN&#x27;);result[key]+=1
+    result[&#x27;precision&#x27;]=result[&#x27;TP&#x27;]/(result[&#x27;TP&#x27;]+result[&#x27;FP&#x27;]) if result[&#x27;TP&#x27;]+result[&#x27;FP&#x27;] else None
+    result[&#x27;recall&#x27;]=result[&#x27;TP&#x27;]/(result[&#x27;TP&#x27;]+result[&#x27;FN&#x27;]) if result[&#x27;TP&#x27;]+result[&#x27;FN&#x27;] else None
+    return result
+
+def classification():
+    high=[(p,y) for p,y in zip(SCORES,LABELS) if p&gt;=.7]
+    return {&#x27;threshold_0.5&#x27;:confusion(SCORES,LABELS,.5),&#x27;threshold_0.7&#x27;:confusion(SCORES,LABELS,.7),&#x27;brier&#x27;:round(sum((p-y)**2 for p,y in zip(SCORES,LABELS))/len(SCORES),6),&#x27;high_score_bin&#x27;:{&#x27;size&#x27;:len(high),&#x27;mean_prediction&#x27;:round(sum(p for p,y in high)/len(high),6),&#x27;observed_positive_fraction&#x27;:sum(y for p,y in high)/len(high)}}
+
+def distillation(teacher=(.7,.2,.1),student=(.6,.3,.1)):
+    if len(teacher)!=len(student) or not math.isclose(sum(teacher),1) or not math.isclose(sum(student),1) or any(p&lt;=0 for p in student):raise ValueError(&#x27;aligned normalized positive student probabilities required&#x27;)
+    return {&#x27;soft_target_cross_entropy_nats&#x27;:round(-sum(q*math.log(p) for q,p in zip(teacher,student)),6),&#x27;unit_temperature_logit_gradient&#x27;:[round(p-q,6) for q,p in zip(teacher,student)],&#x27;separate_storage_example&#x27;:{&#x27;float32_weight_bytes&#x27;:8*4,&#x27;int8_weight_bytes&#x27;:8,&#x27;scale_metadata_excluded&#x27;:True},&#x27;trained_model_or_speed_measurement&#x27;:False}
+
+def authorize(user,action,record):
+    owners={&#x27;inv7&#x27;:&#x27;alice&#x27;,&#x27;inv8&#x27;:&#x27;bob&#x27;}
+    if user not in [&#x27;alice&#x27;,&#x27;admin&#x27;] or record not in owners or action not in [&#x27;read&#x27;,&#x27;delete&#x27;]:return False
+    return user==&#x27;admin&#x27; or (action==&#x27;read&#x27; and owners[record]==user)
+
+def access():
+    cases=[(&#x27;alice&#x27;,&#x27;read&#x27;,&#x27;inv7&#x27;),(&#x27;alice&#x27;,&#x27;read&#x27;,&#x27;inv8&#x27;),(&#x27;alice&#x27;,&#x27;delete&#x27;,&#x27;inv7&#x27;),(&#x27;admin&#x27;,&#x27;delete&#x27;,&#x27;inv8&#x27;),(None,&#x27;read&#x27;,&#x27;inv7&#x27;)]
+    return [{&#x27;user&#x27;:u,&#x27;action&#x27;:a,&#x27;record&#x27;:r,&#x27;allowed&#x27;:authorize(u,a,r)} for u,a,r in cases]
+
+def profile_change(session,origin,token,method=&#x27;POST&#x27;):
+    if method!=&#x27;POST&#x27;:return 405
+    if session!=&#x27;sid_demo&#x27;:return 401
+    if origin!=&#x27;https://shop.example&#x27; or token!=&#x27;csrf_demo&#x27;:return 403
+    return 200
+
+def sessions():
+    return {&#x27;valid&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;missing_token&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,None),&#x27;wrong_origin&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://other.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;no_session&#x27;:profile_change(None,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;),&#x27;GET_mutation&#x27;:profile_change(&#x27;sid_demo&#x27;,&#x27;https://shop.example&#x27;,&#x27;csrf_demo&#x27;,&#x27;GET&#x27;),&#x27;fictional_cookie_flags&#x27;:[&#x27;Secure&#x27;,&#x27;HttpOnly&#x27;,&#x27;SameSite=Lax&#x27;]}
+
+def run():return {&#x27;189&#x27;:classification(),&#x27;190&#x27;:distillation(),&#x27;191&#x27;:access(),&#x27;192&#x27;:sessions()}
+if __name__==&#x27;__main__&#x27;:print(json.dumps(run(),indent=2))
+</code></pre></details><p><a href="https://github.com/H8AB/computing-explained-visually/tree/main/examples/model-decisions-and-web-access">Code, inputs and bilingual notes</a></p></section><section class="reading-section" id="current-context"><h2>Industry cases and evidence</h2><article class="radar-note"><p class="eyebrow">Documentation observed 2026-12-12 · Browser sessions and AI assistants</p><h3>Ambient credentials require request defenses beyond a cookie flag</h3><p>Current OWASP guidance explains token, origin and SameSite roles along with cross-site-request limitations.</p><p><b>Course interpretation：</b>Keep authenticated session lookup separate from validation of a state-changing request, including assistant-driven browser actions.</p><p class="metadata">Observed 2026-12-12; publication unknown. One explicit local origin+token policy, not a universal deployment recipe or browser exploit. GET never mutates.</p><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP — Cross-Site Request Forgery Prevention Cheat Sheet</a><p class="metadata"><a href="../../../en/lessons/192-web-sessions-cookies-csrf/index.html">192</a> · Source checked 2026-12-12 · Next review 2027-01-12</p></article></section></div></details><nav class="page-nav"><a href="../../../en/lessons/191-authentication-authorization-threat-models/index.html"><span>Previous lesson</span><strong>Authentication, authorization and threat models</strong></a><a href="../../../en/lessons/193-security-logs-redaction-auditing/index.html"><span>Next lesson</span><strong>Security logs, sensitive-data redaction and auditing</strong></a></nav></article><dialog id="poster-zoom" class="poster-dialog"><form method="dialog"><button>Close enlarged poster</button></form><img src="../../../posters/en/192.png?v=0.16.0" alt="sid_demo→alice; POST + exact origin + token; Session, origin, token before mutation; 200 / 403 / 401; GET 405"></dialog></main><footer class="site-footer"><div><b>Computing, Explained Visually</b><p>Original educational content · CC BY 4.0. Code · MIT. Sources retain their own terms.</p></div><a href="https://github.com/H8AB/computing-explained-visually">Source on GitHub</a><span>v0.17.0 · 2026-12-12</span></footer></body></html>
