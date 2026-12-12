@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0 — 2026-12-12
+
+- Redesign the English and Chinese landing pages around eight illustrated routes, four everyday questions and a compact season directory. Keep the full gallery, topic filters, math guides and direct lesson links.
+- Highlight the active section, give each season its own heading and put the original poster first on reading pages. Retain a semantic page title, full-size zoom, language switching and detailed notes.
+- Show core-unit progress on both course maps. Add topic, initial and page controls to the glossary, plus previews and a resume card to My reading. Progress remains local to the browser.
+
 ## 0.18.0 — 2026-12-12
 
 - Add eight bilingual learning paths, cross-language search with aliases and topic filters, a searchable glossary, topic links, bookmarks and local progress.

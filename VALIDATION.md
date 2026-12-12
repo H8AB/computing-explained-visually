@@ -1,5 +1,9 @@
 # Release validation / 发布检查
 
+## v0.19.0 · 2026-12-12
+
+[Layout checks](reviews/layout-2026-12-12/) cover both languages, navigation, the compact catalog, reading controls, glossary filters, progress and bookmarks. The automated viewport checks use Chrome. Results do not represent every mobile browser or independent reader testing. No teaching posters or technical claims were revised in this layout release.
+
 ## v0.18.0 · 2026-12-12
 
 [Reading review](reviews/reading-2026-12-12/) covers the two editions of 204 lessons and eight math cards. Automated checks include local fragments, glossary pair counts, route ordering and thumbnail integrity. See the browser log for the Chrome scenarios. Simulated touch input cannot establish behavior on every device. No independent usability study or full source re-verification was conducted.

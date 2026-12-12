@@ -64,3 +64,24 @@ for path, parser in pages.items():
             assert unquote(url.fragment) in pages[target].ids, (path, link)
         refs += 1
 print(f'Checked {len(PATHS)} routes per language, {len(pairs)} preview pairs, {len(pages)} pages and {refs} local references.')
+
+# Keep the expandable gallery searchable, and keep related tools aligned with it.
+for language in ('en', 'zh'):
+    root = DOCS / language
+    home = (root / 'index.html').read_text()
+    assert home.count('<a class="route ') == len(PATHS)
+    assert home.count('<a class="story"') == 4
+    assert home.count('data-course-id=') == len(ALL)
+    assert '<details class="all-posters">' in home
+    assert '<details class="other-seasons">' in home
+    terms = (root / 'terms/index.html').read_text()
+    assert terms.count('data-letter-choice=') == 28
+    assert terms.count('data-term data-letter=') == terms.count('data-topics=') > 0
+    library = (root / 'library/index.html').read_text()
+    assert library.count('data-row=') == len(ALL)
+    assert library.count('data-course-title') == len(ALL)
+    course_map = (root / 'curriculum/index.html').read_text()
+    for uid, item in ALL.items():
+        if not uid.startswith('M') and item.get('lesson_type', 'unit') == 'unit':
+            assert course_map.count(f'data-unit="{uid}"') == 2, uid
+print('Both directories, reading lists, glossary filters and map layouts verified.')

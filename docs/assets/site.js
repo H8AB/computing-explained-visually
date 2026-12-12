@@ -7,6 +7,20 @@ const tr=(zh,en)=>lang==='zh'?zh:en;
 const params=new URLSearchParams(location.search);
 const path=all('[data-path]').find(el=>el.dataset.path===params.get('path'));
 if(path) path.hidden=false;
+const mainLinks=all('.main-nav a');
+function currentSection(){
+  if(!$('.front')&&!path)return;
+  const top=$('.site-header').offsetHeight+52;
+  const atCatalog=$('#lessons')?.getBoundingClientRect().top<=top;
+  const atPaths=$('#paths')?.getBoundingClientRect().top<=top;
+  let index=path?0:atCatalog?1:atPaths?0:-1;
+  mainLinks.forEach((a,i)=>{
+    if(i===index)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+currentSection();
+if($('.front'))addEventListener('scroll',currentSection,{passive:true});
 const norm=value=>value.normalize('NFKC').toLowerCase().replace(/[\s·_-]+/g,'');
 const input=$('#course-search');
 if(input){
@@ -25,6 +39,9 @@ if(input){
       }
       aliases=data.aliases.map(([words,ids])=>[words.split('|').map(norm),ids.split(' ')]);
       state='ready'; render();
+      if(location.hash==='#lessons'&&(params.has('q')||params.has('track'))&&input!==document.activeElement){
+        $('#lessons').scrollIntoView({behavior:'instant'});
+      }
     };
     script.onerror=()=>{state='failed';render()};
     document.head.append(script);
@@ -88,21 +105,66 @@ if(input){
   input.addEventListener('input',search);
   track.onchange=search;
   if(input.value||track.value)search();
+  $('.secondary')?.addEventListener('click',()=>{
+    requestAnimationFrame(()=>input.focus({preventScroll:true}));
+  });
 }
 const terms=$('#term-filter');
 if(terms){
-  const list=all('[data-term]').map(el=>[el,norm(el.textContent)]);
-  terms.oninput=()=>{
-    const q=norm(terms.value);
-    let n=0;
-    for(const [el,value] of list){el.hidden=!value.includes(q);if(!el.hidden)n++}
-    $('#term-count').textContent=tr(n+' 条',n+' entries');
-    const url=new URL(location.href);
-    if(q)url.searchParams.set('term',terms.value);else url.searchParams.delete('term');
-    try{history.replaceState(null,'',url)}catch{}
-  };
+  const track=$('#track'),panel=$('.term-panel'),paging=$('.pagination');
+  const letters=all('[data-letter-choice]');
+  const list=all('[data-term]').map(el=>({
+    el, text:norm(el.textContent), initial:el.dataset.letter,
+    topics:el.dataset.topics.split(' ')
+  }));
+  const size=24;
+  let page=Math.max(1,parseInt(params.get('page'),10)||1);
+  let letter=letters.find(b=>b.dataset.letterChoice===params.get('letter'))?.dataset.letterChoice||'';
   terms.value=params.get('term')||'';
-  terms.oninput();
+  track.value=params.get('track')||'';
+  panel.hidden=track.hidden=false;
+  function filter(resetPage=true){
+    if(resetPage)page=1;
+    const query=norm(terms.value);
+    const topics=list.filter(row=>(!track.value||row.topics.includes(track.value))&&row.text.includes(query));
+    const initials=new Set(topics.map(row=>row.initial));
+    for(const b of letters){
+      const ch=b.dataset.letterChoice;
+      b.disabled=!!ch&&!initials.has(ch)&&ch!==letter;
+      b.setAttribute('aria-pressed',String(ch===letter));
+    }
+    const hits=topics.filter(row=>!letter||row.initial===letter);
+    const pages=Math.max(1,Math.ceil(hits.length/size));
+    page=Math.min(page,pages);
+    const visible=new Set(hits.slice((page-1)*size,page*size));
+    for(const row of list)row.el.hidden=!visible.has(row);
+    $('#term-count').textContent=tr('共 '+hits.length+' 条',hits.length+' entries');
+    $('#no-terms').hidden=hits.length!==0;
+    paging.hidden=pages<=1;
+    $('#earlier').disabled=page===1;
+    $('#later').disabled=page===pages;
+    $('span',paging).textContent=page+' / '+pages;
+    $('#reset-terms').hidden=!(query||letter||track.value);
+    const url=new URL(location.href);
+    for(const [key,val] of [['term',terms.value],['letter',letter],['track',track.value],['page',page>1?page:'']]){
+      if(val)url.searchParams.set(key,val);else url.searchParams.delete(key);
+    }
+    try{history.replaceState(null,'',url)}catch{}
+  }
+  for(const b of letters)b.onclick=()=>{letter=b.dataset.letterChoice;filter()};
+  terms.oninput=()=>{letter='';filter()};
+  track.onchange=()=>{letter='';filter()};
+  $('#reset-terms').onclick=()=>{terms.value=letter=track.value='';filter();terms.focus()};
+  function turn(by){
+    page+=by;
+    filter(false);
+    panel.scrollIntoView({behavior:'instant'});
+    const link=$('[data-term]:not([hidden]) a');
+    link?.focus({preventScroll:true});
+  }
+  $('#earlier').onclick=()=>turn(-1);
+  $('#later').onclick=()=>turn(1);
+  filter(false);
 }
 const notes=$('#notes'),guide=$('#guide');
 function mode(name) {
@@ -143,7 +205,7 @@ if(guide){
     const fitted=guide.classList.toggle('fitted');
     fit.textContent=fitted?tr('放大图中细节','Enlarge details'):tr('完整显示每段的宽度','Fit each strip to width');
   };
-  guide.prepend(tip,fit);
+  $('.guide-title',guide).after(tip,fit);
   all('[data-mode]').forEach(btn=>btn.onclick=()=>{
     mode(btn.dataset.mode);
     const url=new URL(location.href);
@@ -157,6 +219,14 @@ function reveal(){
   let target;
   try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{return}
   if(!target)return;
+  if(target.closest('.all-posters')){
+    if(input.value||track.value){
+      input.value=track.value='';
+      input.dispatchEvent(new Event('input'));
+    }
+    target.closest('.all-posters').open=true;
+    target.scrollIntoView({behavior:'instant'});
+  }
   if(target.matches('#radar,#about'))$('details',target).open=true;
   if(notes?.contains(target))notes.open=true;
   if(guide?.contains(target))mode('guide');
@@ -205,6 +275,26 @@ const shelf=$('#shelves');
 let active='history';
 function updateRows(){
   const rows=all('[data-row]');
+  const map=$('[data-map-progress]');
+  if(map){
+    const units=all('.curriculum-table [data-unit]');
+    const read=el=>data.done.includes(el.dataset.unit);
+    const total=units.filter(read).length;
+    map.hidden=false;
+    map.textContent=tr('已读基础单元 ','Core units read ')+total+' / '+units.length;
+    const bar=document.createElement('progress');
+    bar.max=units.length;bar.value=total;map.append(bar);
+    for(const a of all('[data-unit]')){
+      if(!read(a))continue;
+      a.classList.add('is-read');
+      const mark=document.createElement('span');
+      mark.className='read-badge';mark.textContent=tr('✓ 已读','✓ Read');a.append(mark);
+    }
+    for(const label of all('[data-track-count]')){
+      const group=all('[data-unit]',label.closest('details'));
+      label.textContent=group.filter(read).length+' / '+group.length;
+    }
+  }
   const complete=rows.filter(el=>data.done.includes(el.dataset.row)).length;
   const meter=$('[data-progress]');
   if(meter){
@@ -232,14 +322,25 @@ function updateRows(){
       const row=rows.find(el=>el.dataset.row===uid);
       if(row)ul.append(row);
     }
-    $('#shelf-empty').textContent=data[active].length?'':tr('这里还没有记录。','Nothing here yet.');
+    const empty=$('#shelf-empty');
+    empty.hidden=!!data[active].length;
+    empty.textContent={
+      history:tr('读过的图解会出现在这里。先选一条感兴趣的路线吧。','Open a lesson to start your reading history.'),
+      saved:tr('在图解上方点“收藏”，以后就能从这里找到它。','Choose Save above a poster to keep it here.'),
+      done:tr('读完一篇后，点图解下方的“标记已读”。','Choose Mark as read below a poster to add it here.')
+    }[active];
   }
   const a=$('.resume-reading'), uid=data.history[0];
   if(a&&valid(uid)){
-    const card=$('#catalog [data-course-id="'+uid+'"]');
+    const card=$('#catalog [data-course-id="'+uid+'"], #library [data-row="'+uid+'"] a');
     if(card){
       a.href=card.href;restore(a,uid);
-      a.textContent=a.dataset.resumeLabel+' · '+$('[data-course-title]',card).textContent;
+      const label=document.createElement('span'),title=document.createElement('strong');
+      label.textContent=a.dataset.resumeLabel;
+      title.textContent=$('[data-course-title]',card).textContent;
+      const img=$('img',card).cloneNode();
+      img.alt='';img.loading='lazy';
+      a.replaceChildren(img,label,title);
       a.hidden=false;
     }
   }
