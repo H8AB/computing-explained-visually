@@ -140,7 +140,7 @@
         }
       ],
       "caption": "Conceptual stream names, not QUIC numeric wire IDs. A deterministic loss illustration, not packet timing or a production measurement.",
-      "alt": "TCP buffers B while earlier A is missing. Separate QUIC streams permit B on stream 2 to be delivered while A on stream 1 waits; same-stream later B still waits."
+      "alt": "TCP buffers B until the missing earlier bytes A arrive. With QUIC, stream 2 can deliver B while stream 1 waits for A. If A and B are on the same QUIC stream, B must wait for A."
     }
   },
   "zh": {

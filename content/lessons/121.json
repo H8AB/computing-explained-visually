@@ -25,7 +25,7 @@
   "en": {
     "title": "Binary addition, carry and overflow",
     "dek": "Carry and signed overflow answer different questions.",
-    "scenario": "A four-bit adder returns 1010 for 0111+0011. Is that 10 or-6?",
+    "scenario": "A four-bit adder returns 1010 for 0111+0011. Does 1010 mean 10 or −6?",
     "sections": [
       {
         "heading": "One bit adds three inputs",
@@ -44,8 +44,8 @@
       {
         "heading": "The same result bits have different meanings",
         "paragraphs": [
-          "Under unsigned interpretation, four bits represent 0 through 15; operands 0111 and 0011 mean 7 and 3, and result 1010 means 10. This sum fits, so there is no unsigned overflow. Under four-bit two’s complement, the representable range is-8 through 7; the same result 1010 means-6, which is not the mathematical sum of 7 and 3.",
-          "Signed overflow occurred because two nonnegative inputs produced a negative stored result. Equivalently for this two’s-complement addition, carry into the sign position differs from carry out:1 XOR 0=1. Carry out alone is insufficient: here it is zero even though signed overflow occurred. Interpretation and selected width are part of the calculation contract."
+          "Under unsigned interpretation, four bits represent 0 through 15; operands 0111 and 0011 mean 7 and 3, and result 1010 means 10. This sum fits, so there is no unsigned overflow. Under four-bit two’s complement, the range runs from −8 through 7. The same bits, 1010, represent −6, which is not the mathematical sum of 7 and 3.",
+          "Signed overflow occurred because two nonnegative inputs produced a negative stored result. Equivalently for this two’s-complement addition, the carry into the sign bit differs from the carry out (1 XOR 0 = 1). Carry out alone is insufficient: here it is zero even though signed overflow occurred. Interpretation and selected width are part of the calculation contract."
         ]
       },
       {
@@ -58,7 +58,7 @@
       {
         "heading": "Low-bit AI formats need an explicit number format",
         "paragraphs": [
-          "NVIDIA’s November 5,2026 discussion of memory efficiency describes NVFP4 values with scaling. A four-bit floating format is not the same as the four-bit two’s-complement integer in this worked example. A bit count alone does not specify representable values, scaling metadata, rounding behavior or error in a model’s outputs.",
+          "NVIDIA’s November 5, 2026 discussion of memory efficiency describes NVFP4 values with scaling. A four-bit floating format is not the same as the four-bit two’s-complement integer in this worked example. A bit count alone does not specify representable values, scaling metadata, rounding behavior or error in a model’s outputs.",
           "As AI hardware uses compact formats, the durable question is still what each stored pattern means and how operations handle values outside its range. This poster explains a full-adder trace and signed versus unsigned interpretation. It does not emulate an AI tensor format, measure a chip’s propagation delay, or endorse a vendor’s model-quality or throughput claims."
         ]
       }
@@ -69,28 +69,28 @@
       "nodes": [
         {
           "label": "Full adder",
-          "detail": "a,b,carry_in → sum,carry_out"
+          "detail": "a, b, carry_in → sum, carry_out"
         },
         {
           "label": "Four positions",
-          "detail": "Process bit 0,1,2,3; result 1010"
+          "detail": "Process bits 0 through 3 to get 1010"
         },
         {
           "label": "Unsigned",
-          "detail": "7+3=10; carry_out0"
+          "detail": "7 + 3 = 10, carry_out = 0"
         },
         {
           "label": "Two’s complement",
-          "detail": "7+3 is out of range; stored-6"
+          "detail": "7 + 3 exceeds the range. Stored bits represent −6."
         }
       ],
       "caption": "Exactly four bits; ripple-carry trace, not measured chip timing.",
-      "alt": "Four full-adder stages process 0111+0011 from bit 0 to bit 3. Sum bits low-to-high 0,1,0,1; carries 1,1,1,0. Stored 1010 means unsigned 10 or signed-6; signed overflow true despite final carry 0."
+      "alt": "Four full adders compute 0111 + 0011 from bit 0 to bit 3. The sum bits from low to high are 0, 1, 0, 1 and the outgoing carries are 1, 1, 1, 0. Read from high to low, 1010 represents unsigned 10 or signed −6. Signed overflow occurs despite a final carry of 0."
     },
     "walkthrough": [
       {
         "title": "Set width",
-        "text": "a=0111,b=0011,carry 0=0; four-bit result only."
+        "text": "Use a = 0111 and b = 0011 with initial carry 0. Keep four result bits."
       },
       {
         "title": "Low bits",
@@ -102,7 +102,7 @@
       },
       {
         "title": "Interpret",
-        "text": "1010=unsigned 10 or signed-6; signed overflow 1 XOR 0=true."
+        "text": "1010 represents unsigned 10 or signed −6. The carries differ (1 XOR 0 = 1), indicating signed overflow."
       }
     ],
     "misconceptions": [

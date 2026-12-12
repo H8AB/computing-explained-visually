@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Identify the subject, then authorize the exact action on the exact resource.",
-      "alt": "alice authenticated; inv7 alice; inv8 bob; Read own; delete admin; default deny; A tool request cannot grant permissions"
+      "alt": "After checking identity, the server checks the action and the invoice owner. Alice can read her invoice inv7 but cannot read Bob’s inv8 or delete invoices. Only the administrator can delete them. A request for inv8 made by an AI assistant on Alice’s behalf is also denied."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "先确认主体，再判断其是否有权对指定资源执行指定操作。",
-      "alt": "alice已认证; inv7归alice，inv8归bob; 读取自己；管理员删除；默认拒绝; 工具请求不能自行赋权"
+      "alt": "服务器核验身份后，按操作和发票归属判断权限。Alice可以读取自己的发票inv7，不能读取Bob的inv8，也不能删除发票。只有管理员能删除。AI助手替Alice请求读取inv8时同样被拒绝。"
     },
     "walkthrough": [
       {

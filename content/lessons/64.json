@@ -36,7 +36,7 @@
         ]
       },
       {
-        "heading": "Offloading and recomputation trade capacity for other work",
+        "heading": "Offloading and recomputation save GPU memory at a cost",
         "paragraphs": [
           "Offloading places selected tensors or cached state in CPU memory or storage, then brings them back when needed. It can make a workload fit, but bandwidth, access latency and overlap determine whether it helps. Moving 4 GiB over an assumed sustained 8 GiB/s path takes 4/8=0.5 seconds for transfer alone in one direction. This excludes setup, contention, additional copies and any return transfer; it is not a measured device rate.",
           "Activation checkpointing is another tradeoff: during training, retain fewer intermediate activations and recompute them during backward evaluation. It saves memory by spending additional computation. It is different from a durable recovery checkpoint. Model sharding, quantization, shorter contexts and smaller batches change other costs or quality assumptions; none creates free unlimited memory. Select a strategy against the actual workload and latency objective."

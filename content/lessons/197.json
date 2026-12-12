@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Synthetic teaching model; see assumptions.",
-      "alt": "1 · Finish the task: A; register timer T; queue fulfilled-Promise reaction P; B.；2 · Drain the microtask: P runs at the checkpoint, before the later timer task T: A B P T.；3 · Use elapsed time: 0/16/48 ms at 100 px/s → 0/1.6/4.8 px.；4 · Compare the assumption: Fixed 1.6 px per later callback → 0/1.6/3.2 px; scheduling is not a clock."
+      "alt": "The current task prints A and B. Promise microtask P runs before timer task T. At 100 pixels per second, the position is 1.6 pixels after 16 ms and 4.8 after 48 ms. If one callback is missed, fixed steps reach only 3.2 pixels. A long task can also delay the Pause button."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "教学模型，条件与限制见正文。",
-      "alt": "1 · 先完成当前任务: 输出A，登记定时器T，排入已完成Promise的反应P，再输出B。；2 · 处理微任务: 检查点先执行P，再执行后续定时器T：A B P T。；3 · 使用经过时间: 0/16/48毫秒，速度100像素/秒，位置0/1.6/4.8像素。；4 · 对照错误假设: 后续每次回调固定加1.6像素，得到0/1.6/3.2像素；调度不是时钟。"
+      "alt": "当前任务先后输出A、B，随后运行Promise微任务P，再执行定时器任务T。每秒移动100像素时，16毫秒和48毫秒对应1.6和4.8像素。漏掉一次回调后，按次数累加只到3.2像素。长任务还会推迟暂停按钮的响应。"
     },
     "walkthrough": [
       {

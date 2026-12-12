@@ -4,6 +4,10 @@
 · [中文课程](https://h8ab.github.io/computing-explained-visually/zh/)
 · [中文项目说明](README.zh-CN.md)
 
+[Eight learning paths](https://h8ab.github.io/computing-explained-visually/en/#paths) · [Glossary](https://h8ab.github.io/computing-explained-visually/en/terms/) · [My reading](https://h8ab.github.io/computing-explained-visually/en/library/)
+
+Search in either language by topic, abbreviation or lesson number. Read overlapping poster strips on mobile or zoom with a double tap or pinch. Path times are estimates, allowing eight minutes per math card. Bookmarks, reading positions and manual completion marks stay in this browser. Clearing site data removes these records.
+
 [Season 17: Privacy, human-computer interaction and digital industries](https://h8ab.github.io/computing-explained-visually/en/seasons/17/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
 
 An open illustrated course connecting computer science to everyday life, real
@@ -367,7 +371,7 @@ python3 -m http.server 8000 --directory docs
 Open `http://localhost:8000/`. `docs/` is generated and published by GitHub Pages
 from `main:/docs`. GitHub Actions validates content, the runnable example, and
 generated-file consistency on pushes and pull requests. Plain HTML keeps the
-whole course readable without JavaScript; JavaScript adds course search and
+whole course readable without JavaScript; JavaScript adds search, reader controls, local progress and
 section-preserving language switching.
 
 ## Layout
@@ -383,7 +387,7 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.17.1 (17 seasons, 2026-12-12) was produced with AI assistance and checked for bilingual structure,
+Version 0.18.0 (17 seasons, 2026-12-12) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
 are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Season 09 research and source checks span 2026-12-07–08, with actual dates retained per record. Seasons 10–13 retain source observations from 2026-12-10–2026-12-11 in their individual records. Seasons 14–15 retain source observations from 2026-12-11 in their individual records. Seasons 16–17 retain source observations from 2026-12-12 in their individual records. Earlier observations remain archived. A verification date is not a claim

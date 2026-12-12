@@ -88,7 +88,7 @@
         }
       ],
       "caption": "A sender-visible state can lag the recipient’s committed state.",
-      "alt": "Swimlanes separate Alice, server and Bob; the lost acknowledgement leaves the server stored while Bob already has one copy."
+      "alt": "Alice sends m1. Bob stores one copy, but the acknowledgement is lost, so the server still shows “stored”. A retry confirms delivery without creating another copy. A later read event changes the status to “read”."
     },
     "walkthrough": [
       {
@@ -205,7 +205,7 @@
         }
       ],
       "caption": "发送端看到的状态，可能落后于接收端已经提交的事实。",
-      "alt": "Alice、服务端与Bob三条泳道分别展示请求、确认丢失、去重重试与已读事件。"
+      "alt": "Alice 发送 m1。Bob 已保存一份消息，但送达确认丢失，服务端仍显示“已存储”。重试后，Bob 不再保存副本，服务端收到确认才显示“已送达”。之后的已读事件再把状态改为“已读”。"
     },
     "walkthrough": [
       {

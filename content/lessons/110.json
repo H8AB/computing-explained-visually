@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Synthetic CNY cents; same-filesystem atomic replacement is not a power-loss guarantee.",
-      "alt": "Valid CSV rows A 1200 and B 800 sum to 2000 cents. Write a complete temporary candidate in the report directory, then replace old 1900 report once; invalid amount eight or a pre-replacement failure preserves 1900. Atomic visibility is separate from crash durability."
+      "alt": "CSV rows A and B contain 1200 and 800 cents, totaling 2000 cents. Write a complete temporary file in the report directory, then replace the old 1900-cent report in one operation. An invalid entry such as “eight” or a failure before replacement leaves the old report intact. Crash durability requires separate safeguards."
     },
     "walkthrough": [
       {
@@ -145,7 +145,7 @@
   },
   "zh": {
     "title": "文件自动化：校验、原子替换与失败恢复",
-    "dek": "先校验，再一次发布完整候选文件。",
+    "dek": "先校验输入并写好完整的候选文件，再用一次替换发布新报告。",
     "scenario": "自动生成账单报告时，输入坏行不应破坏昨天已经发布的报告。",
     "sections": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "金额为人民币教学假设；同一文件系统内的原子替换不等于断电持久性保证。",
-      "alt": "有效CSV行A1200与B800合计2000分。先在报告目录写完整临时候选，再一次替换旧1900报告；金额eight或替换前失败则保留1900。原子可见性与崩溃持久性不同。"
+      "alt": "CSV 中 A 为 1200 分，B 为 800 分，合计 2000 分。先在报告目录写好临时文件，再一次性替换总额为 1900 分的旧报告。若金额误填为“eight”或替换前写入失败，旧报告保持不变。原子替换不能单独保证崩溃后的持久性。"
     },
     "walkthrough": [
       {

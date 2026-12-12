@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Separate visible file replacement from a declared crash-survival guarantee.",
-      "alt": "The explicit storage model orders write temporary v2, file fsync, same-filesystem rename and parent-directory fsync. A modeled crash before rename leaves v1; between rename and directory sync it permits v1 or v2; after successful directory sync it leaves v2. New opens and already-open old readers may see different versions; these are model assumptions, not universal filesystem guarantees."
+      "alt": "Write v2 to a temporary file, call fsync on it, rename it within the same filesystem, then call fsync on the parent directory. A modeled crash before rename leaves v1; between rename and directory sync it permits v1 or v2; after successful directory sync it leaves v2. New readers and readers who already had the file open may see different versions; these are model assumptions, not universal filesystem guarantees."
     },
     "walkthrough": [
       {

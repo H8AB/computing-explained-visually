@@ -187,7 +187,7 @@
   },
   "en": {
     "title": "Network requests and caching",
-    "dek": "Follow one fresh HTTPS visit through lookup, connection, application work, response, and uncertainty.",
+    "dek": "Follow a new HTTPS request from DNS lookup to the reply, then see why a timeout can make a retry risky.",
     "scenario": "A browser requests /orders/101 from a shop. Start with no usable DNS cache or existing connection, using a common HTTP/1.1 over TCP + TLS path. Real requests may reuse connections, use caches, or run over HTTP/3. This trace shows one possible path under those assumptions.",
     "sections": [
       {

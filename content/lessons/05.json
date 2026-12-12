@@ -130,7 +130,7 @@
         }
       ],
       "caption": "UTF-8 字节以十六进制书写。布尔输入是简化规则中的真假值。记录连续段可恢复相同比特，取整则会让不同输入得到相同输出。这里没有测量压缩率，布尔规则也不是完整的权限系统。",
-      "alt": "图中展示“A中”从 Unicode 码点到 UTF-8 字节的映射、会员为真且账户有效为假的 AND 判断，以及可以恢复原始比特的连续段记录，与不能唯一恢复原值的灰度取整。"
+      "alt": "“A中”的 UTF-8 编码是 4 个字节，十六进制为 41 E4 B8 AD。会员账户未激活，两个条件不能同时满足。记录 (0,8)、(1,8) 可还原连续的八个 0 和八个 1，把 40 和 41 都向下取整到 40 则无法还原差别。"
     },
     "walkthrough": [
       {
@@ -248,7 +248,7 @@
         "paragraphs": [
           "A simple color bitmap divides an image into pixels and stores red, green, and blue values for each. With one byte per channel, the raw color data for a 2-by-2 image takes 2 × 2 × 3 = 12 bytes. Dimensions, color information, transparency, and other overhead are outside this estimate.",
           "Compression can reduce storage. Lossless compression allows the same data to be recovered. Lossy compression permits some information to disappear. PNG compression is lossless, but saving an already reduced image as PNG cannot restore details removed earlier.",
-          "A lossless toy records eight zeroes followed by eight ones as runs (0,8),(1,8), then reconstructs the exact sixteen bits. Whether its encoded file is smaller depends on how values, counts and metadata are stored. By contrast, rounding grayscale samples [40,41] down to multiples of ten gives [40,40]. The original cannot be uniquely recovered because several input values map to the same output. Merely converting the result to a lossless format cannot reverse that loss."
+          "In a simple lossless scheme, eight zeros followed by eight ones become two pairs, (0, 8) and (1, 8). Each pair stores a bit and its repeat count, so the decoder can recover all sixteen bits in order. Whether its encoded file is smaller depends on how values, counts and metadata are stored. By contrast, rounding grayscale samples [40,41] down to multiples of ten gives [40,40]. The original cannot be uniquely recovered because several input values map to the same output. Merely converting the result to a lossless format cannot reverse that loss."
         ]
       },
       {
@@ -289,7 +289,7 @@
         }
       ],
       "caption": "UTF-8 bytes are shown in hexadecimal. Boolean inputs are truth values in a toy policy. Run lengths recover the same bits; rounding merges possible inputs. No measured compression ratio or complete authorization system is claimed.",
-      "alt": "The illustrated explanation combines a Unicode-to-UTF-8 mapping for A中, a Boolean AND rule with true membership and false active status, and reversible run-length recording contrasted with irreversible grayscale rounding."
+      "alt": "UTF-8 stores A中 as four bytes, 41 E4 B8 AD in hexadecimal. A member with an inactive account fails the AND check. Run lengths (0, 8) and (1, 8) recover eight zeros and eight ones. Rounding both 40 and 41 down to 40 loses the distinction."
     },
     "walkthrough": [
       {

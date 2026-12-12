@@ -25,13 +25,13 @@
   "en": {
     "title": "CPU pipelines and instruction dependencies",
     "dek": "Forwarding helps, but a load value still has to arrive.",
-    "scenario": "Three dependent instructions share a pipeline without using an old register value.",
+    "scenario": "Three dependent instructions share a pipeline. How does the CPU avoid using a stale register value?",
     "sections": [
       {
         "heading": "Overlap stages, not dependencies",
         "paragraphs": [
-          "A five-stage teaching CPU fetches an instruction(IF), decodes it and reads registers(ID), calculates an address or result(EX), accesses data memory if needed(MEM), then writes a register(WB). Different instructions can occupy different stages during one cycle. Completing one instruction still takes several stages; a fuller pipeline mainly improves throughput.",
-          "Fix a single-issue, in-order model with one cycle per stage, no branch changes, cache misses or resource conflicts. The instructions are I1:LOAD r1,[100], I2:ADD r2,r1,r3, and I3:ADD r4,r2,r5. The same instruction semantics could be implemented by many other microarchitectures; these stage names do not describe every CPU or GPU."
+          "Our five-stage CPU fetches an instruction (IF), decodes it and reads registers (ID), calculates an address or result (EX), accesses data memory if needed (MEM), then writes the result back to a register when required (WB). Different instructions can occupy different stages during one cycle. Completing one instruction still takes several stages; a fuller pipeline mainly improves throughput.",
+          "Fix a single-issue, in-order model with one cycle per stage, no branch changes, cache misses or resource conflicts. The instructions are I1 (LOAD r1, [100]), I2 (ADD r2, r1, r3) and I3 (ADD r4, r2, r5). The same instruction semantics could be implemented by many other microarchitectures; these stage names do not describe every CPU or GPU."
         ]
       },
       {
@@ -44,8 +44,8 @@
       {
         "heading": "A load-use dependency still needs one stall",
         "paragraphs": [
-          "I1 occupies IF1,ID2,EX3,MEM4,WB5. Its loaded value becomes available after MEM in cycle 4. Without a stall, I2 would need it for EX in cycle 4, too early under the selected timing convention. Hold I2 in ID during cycle 4 and insert a bubble into EX rather than compute using the old r1.",
-          "I2 therefore occupies IF2,ID3–4,EX5,MEM6,WB7. The hold also keeps I3 in IF during cycles 3–4; I3 then uses ID5,EX6,MEM7,WB8. At the end of cycle 4 the loaded value can be forwarded into I2’s cycle 5 execution. The complete three-instruction sequence finishes at cycle 8 instead of the ideal dependency-free cycle 7."
+          "I1 occupies IF1, ID2, EX3, MEM4, WB5. Its loaded value becomes available after MEM in cycle 4. Without a stall, I2 would need it for EX in cycle 4, too early under the selected timing convention. Hold I2 in ID during cycle 4 and insert a bubble into EX rather than compute using the old r1.",
+          "I2 therefore occupies IF2, ID3–4, EX5, MEM6, WB7. The hold also keeps I3 in IF during cycles 3–4; I3 then uses ID5, EX6, MEM7, WB8. At the end of cycle 4 the loaded value can be forwarded into I2’s cycle 5 execution. The complete three-instruction sequence finishes at cycle 8 instead of the ideal dependency-free cycle 7."
         ]
       },
       {
@@ -58,7 +58,7 @@
       {
         "heading": "Read modern AI hardware claims at the right level",
         "paragraphs": [
-          "Current AI hardware reports combine execution resources, data movement and serving software. NVIDIA’s July 21,2026 Rubin architecture account describes an integrated platform for agentic workloads. Our LOAD-to-ADD example does not model that architecture and cannot predict its latency or verify its vendor-reported throughput gains.",
+          "Current AI hardware reports combine execution resources, data movement and serving software. NVIDIA’s July 21, 2026 Rubin architecture account describes an integrated platform for agentic workloads. Our LOAD-to-ADD example does not model that architecture and cannot predict its latency or verify its vendor-reported throughput gains.",
           "The transferable habit is to ask when data is available and which instruction consumes it. An AI-generated optimization that rearranges code must preserve true dependencies, even if it changes scheduling. Check the exact machine and workload before translating a reduced stall count into time, energy, cost or end-user response improvements."
         ]
       }
@@ -81,16 +81,16 @@
         },
         {
           "label": "Complete",
-          "detail": "I3 EX6,WB8; one stall beyond ideal 7"
+          "detail": "I3 reaches EX in cycle 6 and WB in cycle 8, one cycle later than ideal."
         }
       ],
       "caption": "Single-issue in-order five-stage model, full forwarding, one cycle per stage; no cache misses or branch changes.",
-      "alt": "I1 LOAD uses IF1 ID2 EX3 MEM4 WB5. I2 ADD uses IF2 ID3–4 EX5 MEM6 WB7; I3 ADD held IF3–4 then ID5 EX6 MEM7 WB8. Forward load value after MEM4 to EX5; ADD result EX5 to EX6. Finish 8 cycles."
+      "alt": "The load I1 runs through IF1, ID2, EX3, MEM4 and WB5. The first ADD, I2, stays in ID for cycles 3–4, receives the forwarded load result in EX5 and finishes at WB7. The next ADD, I3, waits in IF for cycles 3–4, receives the result of EX5 in EX6 and finishes at WB8. One stall brings the total to 8 cycles."
     },
     "walkthrough": [
       {
         "title": "Choose timing",
-        "text": "One cycle each for IF,ID,EX,MEM,WB; full forwarding and a load result available after MEM."
+        "text": "Allow one cycle each for IF, ID, EX, MEM and WB. Assume full forwarding, with the load result available after MEM."
       },
       {
         "title": "Find load-use hazard",

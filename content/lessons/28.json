@@ -256,7 +256,7 @@
         }
       ],
       "caption": "Unix-like teaching model. Shared memory, handle rights and already-open access require explicit design; platforms differ.",
-      "alt": "Two threads share photo-editor memory inside one process; a separate browser process has its own space. File requests cross a system-call boundary and permission check; a path becomes an open descriptor only after a successful open."
+      "alt": "Two threads share photo-editor memory inside one process; a separate browser process has its own space. File requests cross a system-call boundary and permission check; a successful open returns a file descriptor for the requested file."
     },
     "walkthrough": [
       {

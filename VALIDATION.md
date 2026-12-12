@@ -1,5 +1,9 @@
 # Release validation / 发布检查
 
+## v0.18.0 · 2026-12-12
+
+[Reading review](reviews/reading-2026-12-12/) covers the two editions of 204 lessons and eight math cards. Automated checks include local fragments, glossary pair counts, route ordering and thumbnail integrity. See the browser log for the Chrome scenarios. Simulated touch input cannot establish behavior on every device. No independent usability study or full source re-verification was conducted.
+
 ## v0.5.0 · Season 05 · 2026-12-07
 
 - Added 12 original-plan units 49–60 in both languages; 60/72 cumulative units and

@@ -53,7 +53,7 @@
   ],
   "en": {
     "title": "Shopping service costs and release validation",
-    "dek": "Connect monthly cost arithmetic with the exact version, behavior and people behind completed orders.",
+    "dek": "Calculate the monthly cost per completed order, then compare order outcomes and manual review work across releases.",
     "scenario": "A shop wants AI-assisted development to reduce operating costs. The useful comparison includes manual review, correct completed orders and the evidence needed to release a change.",
     "sections": [
       {
@@ -186,11 +186,11 @@
   },
   "zh": {
     "title": "购物服务的成本与上线验证",
-    "dek": "把月成本算式，与实际发布版本、业务行为和完成人员连接起来。",
+    "dek": "算清每笔已完成订单分摊的月度成本，再比较新旧版本的订单结果和人工复核工作量。",
     "scenario": "商店希望用AI辅助开发降低运维成本。有效比较必须包含人工复核、正确完成的订单，以及允许修改上线的证据。",
     "sections": [
       {
-        "heading": "除成本之前，先界定什么算完成",
+        "heading": "计算单均成本前，先界定什么算完成一单",
         "paragraphs": [
           "购物服务不只调用模型，还接收订单、预留库存、等待付款、处理退款、保留证据并支持顾客。比较方案前要先定义结果：本课把一个指定月份内真正完成的订单各计一次。发起结账、重复付款请求和人工复核，不自动变成额外完成单数。成本分子与结果分母必须来自相同服务范围和统计期间，否则单均成本没有可比意义。",
           "中文用元，英文另用美元，数值均为分别本地化的虚构假设。算式不是厂商报价、销售额或利润模型，也未完整计算税费、融资、商品成本、收入与全公司的间接开支。明确省略项，才能把小模型用于推理；若把它称为真实商店的完整经济账，就会掩盖影响决策的重要条件。"

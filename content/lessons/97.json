@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Source edits, cache expiry, connections and HTTP responses are separate events.",
-      "alt": "A client and recursive resolver follow root/top-level/authoritative referrals, then a four-stage cache clock shows the old and refreshed A answers."
+      "alt": "The recursive resolver follows referrals from the root and .com to the authoritative server. At t=20 the authoritative address changes from .10 to .20. The resolver still returns .10 at t=30, refreshes at t=60 and returns .20 with 59 seconds remaining at t=61."
     },
     "walkthrough": [
       {
@@ -163,7 +163,7 @@
         "heading": "2. 完整跟踪一次冷缓存解析",
         "paragraphs": [
           "在虚构时间t=0，假设相关答案和委派缓存都为空。客户端询问递归解析器，解析器先获根服务器指向.com的转介，再获.com指向example.com权威服务器的转介，最后取得A答案203.0.113.10、TTL为60秒。客户端不必亲自完成这些迭代。真实通信还可能涉及服务器地址、胶水记录（帮助定位名称服务器的地址）、别名、重试或多个答案；本图只隔离一条正向A记录。",
-          "解析器把它保存到到期时刻60。TTL是DNS数据的剩余缓存寿命，不是稍后主动向全部缓存推送替换的命令。不同解析器可能在不同时间学到同一记录；委派记录也有自己的寿命。为专注本例刷新过程，假设到60时解析器仍知道可用权威服务器位置，委派过期与真实网络耗时不在合成时钟模型里。"
+          "解析器缓存这条记录，直到第 60 秒过期。TTL是DNS数据的剩余缓存寿命，不是稍后主动向全部缓存推送替换的命令。不同解析器可能在不同时间学到同一记录；委派记录也有自己的寿命。为专注本例刷新过程，假设到60时解析器仍知道可用权威服务器位置，委派过期与真实网络耗时不在合成时钟模型里。"
         ]
       },
       {
@@ -210,7 +210,7 @@
         }
       ],
       "caption": "源编辑、缓存到期、连接和HTTP响应是不同事件。",
-      "alt": "客户端经递归解析器与根、顶级域、权威源交互，时钟轨迹分清旧记录与新记录。"
+      "alt": "递归解析器从根服务器问到 .com，再问到权威服务器。第 20 秒，权威地址从 .10 改为 .20。解析器在第 30 秒仍返回 .10，第 60 秒刷新，第 61 秒返回 .20，缓存还剩 59 秒。"
     },
     "walkthrough": [
       {

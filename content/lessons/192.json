@@ -85,7 +85,7 @@
         }
       ],
       "caption": "A cookie carries session state; the server still needs evidence for a state-changing request.",
-      "alt": "sid_demo→alice; POST + exact origin + token; Session, origin, token before mutation; 200 / 403 / 401; GET 405"
+      "alt": "Session ID sid_demo identifies Alice’s session. Before changing a profile, the shop checks the session, the exact origin and a token tied to that session. In this example, a valid request returns 200, an origin mismatch or missing token returns 403, and a missing session returns 401."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "Cookie携带会话状态，服务器仍须检查修改请求的来源与令牌。",
-      "alt": "sid_demo→alice; POST+精确来源+令牌; 修改前检查会话、来源、令牌; 200/403/401；GET405"
+      "alt": "会话标识sid_demo关联用户Alice。商店服务器在修改资料前检查会话、请求来源和绑定到会话的令牌。按示例规则，三项都通过时返回200，来源不符或缺少令牌返回403，缺少会话返回401。"
     },
     "walkthrough": [
       {

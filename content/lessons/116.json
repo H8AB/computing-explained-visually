@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Prove an interval rule, then change the objective and watch it fail.",
-      "alt": "Four half-open intervals are A0–6,B1–2,C2–3,D3–4. Earliest-start chooses A only; earliest-finish chooses B,C,D and maximizes count. Giving A value 10 and the others 2 makes that same greedy rule lose 6 to10. For coins 1,3,4 and amount 6, largest-first needs 3 coins while 3+3 needs 2."
+      "alt": "Four half-open intervals run from 0 to 6 for A, 1 to 2 for B, 2 to 3 for C and 3 to 4 for D. Earliest start selects only A. Earliest finish maximizes the count with B, C and D. At 2 each, their combined value of 6 falls short of A’s 10. With coins of 1, 3 and 4, making 6 takes 3 coins by largest-first but only 2 with 3 + 3."
     },
     "walkthrough": [
       {
@@ -112,7 +112,7 @@
       },
       {
         "claim": "The count proof also maximizes total value.",
-        "correction": "With A worth 10 and B,C,D worth 2 each , the count-optimal selection earns 6, below A alone."
+        "correction": "With A worth 10 and B, C and D worth 2 each, the three appointments together earn 6, less than A alone."
       }
     ],
     "industry": {

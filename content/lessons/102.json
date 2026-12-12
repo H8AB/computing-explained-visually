@@ -42,7 +42,7 @@
   ],
   "en": {
     "title": "Data pipelines, event time and late data",
-    "dek": "Trace seven arrivals through deduplication, a watermark and explicitly closed or open event windows.",
+    "dek": "Follow seven arrivals to see how deduplication and a watermark determine whether a late event still counts toward its window.",
     "scenario": "Late order events feed an AI summary or feature table. Arrival order alone cannot decide which period they belong to or whether an old result changes.",
     "sections": [
       {
@@ -106,8 +106,8 @@
           "detail": "[10,20):5+1=6; f routed aside"
         }
       ],
-      "caption": "The explicit sequential policy accepts d despite event 6<watermark 9 because window end 10 is still ahead. e advances watermark to 12; f cannot change the closed sum 13. No end-of-input flush occurs.",
-      "alt": "The explicit sequential policy accepts d despite event 6<watermark 9 because window end 10 is still ahead. e advances watermark to 12; f cannot change the closed sum 13. No end-of-input flush occurs."
+      "caption": "Event d has timestamp 6 s and arrives when the watermark is 9 s. Its window ends at 10 s, so d still counts. Event e advances the watermark to 12 s, closing that window at 13. Event f arrives too late to change it. The second window stays open with a sum of 6.",
+      "alt": "Event d has timestamp 6 s and arrives when the watermark is 9 s. Its window ends at 10 s, so d still counts. Event e advances the watermark to 12 s, closing that window at 13. Event f arrives too late to change it. The second window stays open with a sum of 6."
     },
     "walkthrough": [
       {
@@ -179,7 +179,7 @@
   },
   "zh": {
     "title": "数据流水线、事件时间与迟到数据",
-    "dek": "让七次到达依次经过去重、水印，以及明确开放或关闭的事件时间窗口口。",
+    "dek": "跟踪七条依次到达的记录，看系统怎样去重、推进水印，并判断迟到的数据还能不能计入原来的时间窗口。",
     "scenario": "迟到订单事件可能进入AI总结或特征表。仅凭到达顺序，无法决定归属时期或旧结果是否应改变。",
     "sections": [
       {
@@ -243,8 +243,8 @@
           "detail": "[10,20)：5＋1＝6；f走旁路"
         }
       ],
-      "caption": "顺序规则接收事件时间为6秒的d：当前水印为9秒，尚未达到窗口结束时间10秒。e使水印推进至12秒，f不能改变已关闭总数13；输入结束不自动关闭剩余窗口。",
-      "alt": "顺序规则接收事件时间为6秒的d：当前水印为9秒，尚未达到窗口结束时间10秒。e使水印推进至12秒，f不能改变已关闭总数13；输入结束不自动关闭剩余窗口。"
+      "caption": "事件 d 发生在第 6 秒，到达时水印为 9 秒，窗口要到 10 秒才结束，因此仍可计入。事件 e 将水印推进到 12 秒，首个窗口关闭，总数为 13。迟到的 f 不能再改变结果。第二个窗口仍开放，当前总数为 6。",
+      "alt": "事件 d 发生在第 6 秒，到达时水印为 9 秒，窗口要到 10 秒才结束，因此仍可计入。事件 e 将水印推进到 12 秒，首个窗口关闭，总数为 13。迟到的 f 不能再改变结果。第二个窗口仍开放，当前总数为 6。"
     },
     "walkthrough": [
       {

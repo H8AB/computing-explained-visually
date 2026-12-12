@@ -24,7 +24,7 @@
   "minutes": 20,
   "en": {
     "title": "AI model lifecycles, service retirement and migration",
-    "dek": "Plan endpoint migration with frozen evidence, independent gates and a route that survives shutdown.",
+    "dek": "Compare both endpoints on the same cases, phase in the new service and plan for the day the old one shuts down.",
     "scenario": "A knowledge assistant depends on a model service with a retirement notice.",
     "sections": [
       {
@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Synthetic teaching model; see assumptions.",
-      "alt": "1 · Inventory the remote contract: Model IDs/endpoints and policy scope; local build is a different concern.; 2 · Compare frozen cases: Old T/T/T; candidate T/F/T blocks; fixed T/T/T only opens next gates.; 3 · Require policy gates: Schema, authorisation, retention all true → canary; successful canary → promote.; 4 · Respect availability: Retired old service cannot be revived by rollback; approved available replacement or refuse."
+      "alt": "A model service moves from active to deprecated to shut down. A candidate fails the second of three fixed cases on a citation check for a private source. The fix qualifies it for further checks of output, data policy, safety, quality and cost. After shutdown, the app must use an approved available fallback or decline the request."
     },
     "walkthrough": [
       {
@@ -145,7 +145,7 @@
   },
   "zh": {
     "title": "AI模型生命周期、服务退役与迁移",
-    "dek": "用冻结证据、独立关卡与能够跨过关闭日的路径规划接口迁移。",
+    "dek": "用同一组案例比较新旧接口，分阶段切换，并为旧服务关闭后准备可用的替代方案。",
     "scenario": "知识助手依赖一项已经发布退役通知的模型服务。",
     "sections": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "教学模型，条件与限制见正文。",
-      "alt": "1 · 清点远程契约: 模型ID、接口与政策范围；本地构建是另一问题。；2 · 比较冻结案例: 旧版真/真/真；候选真/假/真阻止；修复全真仅进入下一关。；3 · 要求政策关卡: 结构、授权、保留全为真后才小流量验证；成功后正式切换。；4 · 尊重实际可用性: 旧服务退役后不能靠代码回退复活；选择获准且可用的替代，否则拒绝。"
+      "alt": "模型服务从可用到公告退役，再到关闭。三个固定案例中，候选版未通过第二例的私有来源引用检查，修复后才进入下一轮检查。上线还须核对输出、数据政策、安全、质量与成本。旧服务关闭后只能切到获批的可用方案，否则拒绝请求。"
     },
     "walkthrough": [
       {

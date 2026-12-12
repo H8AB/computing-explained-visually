@@ -136,7 +136,7 @@
         }
       ],
       "caption": "DNS 解析主机名，应用解释路径。HTTPS 可以采用 HTTP/1.1 或 HTTP/2 的 TLS+TCP 路径，或采用 HTTP/3 的基于 UDP 的 QUIC；两者是替代路径，不是必须串联的阶段。域名与地址仅为示例。",
-      "alt": "URL 分开标出 https、shop.example 和 /orders/101；DNS 返回示意地址 192.0.2.10，HTTPS 通常使用逻辑端口 443，应用仍检查订单权限。底部替代路径比较 HTTP1/2 的 TLS+TCP+IP 与 HTTP3 的使用 TLS、基于 UDP 和 IP 的 QUIC。TCP 提供有序字节，QUIC 在数据报之上提供可靠流。"
+      "alt": "URL 分开标出 https、shop.example 和 /orders/101；DNS 返回示意地址 192.0.2.10，HTTPS 通常使用逻辑端口 443，应用仍检查订单权限。下方比较两条 HTTPS 路径。HTTP/1.1 和 HTTP/2 可通过 TLS 和 TCP 传输。HTTP/3 使用 QUIC，后者使用 TLS，运行在 UDP 和 IP 之上。TCP 提供有序字节，QUIC 在数据报之上提供可靠流。"
     },
     "walkthrough": [
       {

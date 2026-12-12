@@ -50,7 +50,7 @@
   ],
   "en": {
     "title": "Tokens, attention and KV caching",
-    "dek": "Follow three given Q/K/V positions, a causal mask and the exact point where cached keys and values grow.",
+    "dek": "Trace causal attention with three sets of query, key and value vectors, then see when the KV cache grows during prefill and decoding.",
     "scenario": "An AI assistant streams a response. Reusing valid prefix computation helps serving, but it neither verifies facts nor removes memory limits.",
     "sections": [
       {
@@ -64,7 +64,7 @@
         "heading": "Calculate one scaled dot-product attention row",
         "paragraphs": [
           "For the second position, q₂=(1,0) can see k₁=(1,0) and k₂=(0,1). Dot products are [1,0]. Divide by √dₖ with dₖ=2 to obtain approximately [0.70710678,0]. Softmax exponentiates and normalizes these scores, giving weights [0.66976155,0.33023845]. The output is 0.66976155(2,0)+0.33023845(0,4), approximately [1.33952310,1.32095380]. The weights sum to one; individual vector components need not sum to one or resemble probabilities.",
-          "In compact form the operation is softmax(QKᵀ/√dₖ + mask)V. Causal masking sets future-position scores to −∞ before normalization, so their exponential contribution is zero. Setting a masked score to zero would generally leave positive probability and leak future positions. The first row sees only v₁ and outputs [2,0]. The third row sees all three positions; its scaled scores are [0,0.70710678,0.70710678] and output is approximately [1.19777581,3.20889674]. A maintainer check also compares causal-prefix calculations."
+          "In compact form the operation is softmax(QKᵀ/√dₖ + mask)V. In the visibility table, 1 means the query can see that key. In the additive mask, use 0 at visible positions to leave their scores unchanged and −∞ at future positions so their exponentials vanish. Setting a masked score to zero would generally leave positive probability and leak future positions. The first row sees only v₁ and outputs [2,0]. The third row sees all three positions; its scaled scores are [0,0.70710678,0.70710678] and output is approximately [1.19777581,3.20889674]. A maintainer check also compares causal-prefix calculations."
         ]
       },
       {
@@ -191,7 +191,7 @@
   },
   "zh": {
     "title": "Token、注意力与KV缓存",
-    "dek": "跟随三组给定Q/K/V、因果mask，以及缓存键值增加的确切时点。",
+    "dek": "用三组给定的 Q、K、V 向量演算因果注意力，追踪预填充和解码时 KV 缓存如何增长。",
     "scenario": "AI助手逐步输出回答。复用有效前缀计算有助于服务，但不会核实事实，也不会消除内存限制。",
     "sections": [
       {
@@ -205,7 +205,7 @@
         "heading": "完整计算一行缩放点积注意力",
         "paragraphs": [
           "第2个位置的q₂=(1,0)只能看到k₁=(1,0)和k₂=(0,1)，点积得到[1,0]。键宽dₖ=2，除以√2后约为[0.70710678,0]。softmax先取指数再归一化，权重约为[0.66976155,0.33023845]。输出=0.66976155(2,0)+0.33023845(0,4)，约为[1.33952310,1.32095380]。权重之和为1，但输出向量各分量不必加起来等于1，也不是词表概率。",
-          "整体可写成softmax(QKᵀ/√dₖ + mask)V。因果mask在归一化前把未来位置分数设为−∞，使指数贡献为0。若只把分数设0，通常仍会分到正权重，从而引入未来信息。第1行只见v₁，输出[2,0]；第3行见全部三个位置，缩放分数约为[0,0.70710678,0.70710678]，输出约为[1.19777581,3.20889674]。维护测试还对照了因果前缀逐步计算的结果。"
+          "整体可写成softmax(QKᵀ/√dₖ + mask)V。这里用加法形式的因果掩码（mask）。可见位置加 0，分数保持不变。未来位置加 −∞，归一化时指数项为 0。若只把分数设0，通常仍会分到正权重，从而引入未来信息。第1行只见v₁，输出[2,0]；第3行见全部三个位置，缩放分数约为[0,0.70710678,0.70710678]，输出约为[1.19777581,3.20889674]。维护测试还对照了因果前缀逐步计算的结果。"
         ]
       },
       {

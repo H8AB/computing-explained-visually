@@ -58,7 +58,7 @@
       {
         "heading": "Current AI search separates filters from trusted grants",
         "paragraphs": [
-          "Microsoft’s security-filter guide, updated November 23,2026, distinguishes application-managed identity filters from native permission filtering. The checked guide explains that a principal field is only a string unless the application authenticates the requester, obtains trusted grants, applies every filter and prevents bypass. That distinction directly informs the metadata paths in this diagram.",
+          "Microsoft’s security-filter guide, updated November 23, 2026, distinguishes application-managed identity filters from native permission filtering. The checked guide explains that a principal field is only a string unless the application authenticates the requester, obtains trusted grants, applies every filter and prevents bypass. That distinction directly informs the metadata paths in this diagram.",
           "The offline reproduction filters fixed records and compares candidate ordering and policy versions. It does not call an embedding service or model, implement a production identity provider, prove a vendor’s complete ACL enforcement or erase backups. A useful RAG design traces both which text was relevant and why that requester could receive that version at the chosen boundary."
         ]
       }
@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Fixed metadata/scores, no model API; authoritative changes ordered between checks, not a concurrent revocation proof.",
-      "alt": "A trusted tenant A/support request filters A2, active current version 2 with score 0.80; B5, tenant B with score 0.99; and A1, inactive old version 1 with score 0.98. Filter before top 1 returns A2; global top 1 then filter returns empty. Authoritative A2 deletion at policy epoch 8 rejects its stale cache while index cleanup can lag."
+      "alt": "A support user in tenant A searches three documents. B5 scores 0.99 but belongs to tenant B, and A1 scores 0.98 but is obsolete. Filtering first returns current A2 at 0.80. Taking the top result first leaves nothing after filtering. Marking A2 inactive at the source advances the policy version from 7 to 8, blocking stale cache entries even while the index lags."
     },
     "walkthrough": [
       {
@@ -172,7 +172,7 @@
       {
         "heading": "缓存带上版本，明确授权生效边界",
         "paragraphs": [
-          "缓存键应包含有权范围、查询、权限版本，以及相关数据和索引版本。权限已经从7变为8，旧的A2缓存结果就不能直接复用。在把内容交给模型之前，以及选定的响应发布边界，再核对授权；两次检查分别对应更新可能介入的不同阶段。",
+          "缓存键应包含有权范围、查询、权限版本，以及相关数据和索引版本。权限策略版本从 7 更新到 8 后，不能再直接复用旧版策略下缓存的 A2。在把内容交给模型之前，以及选定的响应发布边界，再核对授权；两次检查分别对应更新可能介入的不同阶段。",
           "检查仍有“检查时刻与使用时刻不同”的边界。严格撤权保证需要明确的同步或一致性约定，不能靠随意增加几次检查来代替。本例把变化安排在检查之间，没有模拟并发撤权；真实系统还须规定索引过期、缓存失效或暂时无法取得权威权限决定时，应如何处理请求。"
         ]
       },
@@ -202,11 +202,11 @@
         },
         {
           "label": "删除与再检查",
-          "detail": "权限8排除A2，拒绝旧权限7缓存"
+          "detail": "策略版本 8 排除 A2，拒绝复用版本 7 的缓存"
         }
       ],
       "caption": "只复算固定元数据和分数，不调用模型；权威变化安排在检查之间，不证明并发撤权。",
-      "alt": "租户A的support请求面对A2有效当前版本2得分0.80、B5其他租户0.99、A1失效旧版本0.98。先过滤再排序得A2；全局先取第一再过滤为空。A2权威删除并提升权限8后，即使索引清理滞后，也拒绝旧A2缓存。"
+      "alt": "租户 A 的 support 用户检索文档。B5 得分 0.99，属于其他租户。A1 得分 0.98，是失效的旧版。先过滤再排序可选出得分 0.80 的当前版本 A2，先取全局第一名再过滤则一无所获。权威来源将 A2 标记为无效，权限策略版本从 7 更新到 8。即使索引尚未清理，旧缓存也不能再用。"
     },
     "walkthrough": [
       {
@@ -223,7 +223,7 @@
       },
       {
         "title": "传播删除",
-        "text": "将A2标为无效、权限升至8，拒绝旧缓存，分别清理索引和缓存。"
+        "text": "将 A2 标为无效，更新到权限策略版本 8，拒绝使用旧缓存，再分别清理索引和缓存。"
       }
     ],
     "misconceptions": [

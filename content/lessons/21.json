@@ -64,7 +64,7 @@
   "zh": {
     "title": "SQLite 数据导入与查询",
     "dek": "把三张订单连接成一份报表，同时保留每笔成交自己的历史价格。",
-    "scenario": "一家虚构小店有两位顾客和三张订单。Ana 买了两个单价 USD 20.00 的背包，后来又买了三本单价 USD 5.00 的笔记本；Bo 买了一本 USD 12.00 的笔记本。报表应该显示 Ana USD 55.00、Bo USD 12.00，合计 USD 67.00。数据库把这些数字连接起来，也保存数字为什么是这样。",
+    "scenario": "一家虚构小店有两位顾客和三张订单。Ana 买了两个单价 USD 20.00 的背包，后来又买了三本单价 USD 5.00 的笔记本；Bo 买了一本 USD 12.00 的笔记本。报表应该显示 Ana USD 55.00、Bo USD 12.00，合计 USD 67.00。从报表中的顾客编号可以查到订单，再从每条明细核对购买数量和成交单价。",
     "sections": [
       {
         "heading": "把对象和事件放进明确的表",
@@ -201,7 +201,7 @@
   "en": {
     "title": "Importing and querying data with SQLite",
     "dek": "Connect three orders into a report without losing the historical price of each purchase.",
-    "scenario": "A fictional shop has two customers and three orders. Ana buys two backpacks at USD 20.00 each, then three notebooks at USD 5.00 each. Bo buys one notebook at USD 12.00. The report should show Ana USD 55.00, Bo USD 12.00, and a grand total of USD 67.00. A database connects these numbers while preserving why they have those values.",
+    "scenario": "A fictional shop has two customers and three orders. Ana buys two backpacks at USD 20.00 each, then three notebooks at USD 5.00 each. Bo buys one notebook at USD 12.00. The report should show Ana USD 55.00, Bo USD 12.00, and a grand total of USD 67.00. Each total can be traced back to the customer’s orders and the quantities and prices on each order line.",
     "sections": [
       {
         "heading": "Give objects and events distinct records",

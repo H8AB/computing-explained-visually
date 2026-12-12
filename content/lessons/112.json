@@ -24,7 +24,7 @@
   "minutes": 20,
   "en": {
     "title": "AI code review: requirements, dependencies and evidence",
-    "dek": "Review the contract, selected bytes and actual evidence.",
+    "dek": "Check the shipping rule, the origin of each dependency and the test results for the exact code under review.",
     "scenario": "An AI-generated shipping function looks plausible but mishandles a threshold.",
     "sections": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "金额为人民币教学假设；未安装依赖、测评模型或进行标准认证。",
-      "alt": "教学总额规则：0到0；商品小计为正且低于5000分时加500分，达到5000不加运费。独立核对4999到5499与5000到5000，展示门槛及总额非单调；-1、True拒绝。分别审查依赖身份与实际检查证据。"
+      "alt": "空订单总额为 0。商品小计为正且低于 5000 分时加收 500 分运费，达到 5000 分则包邮。小计从 4999 分增至 5000 分，总额反而从 5499 分降至 5000 分。输入 −1 和 True 均被拒绝。还需检查依赖来源和实际验证结果。"
     },
     "walkthrough": [
       {

@@ -61,7 +61,7 @@
         "heading": "Retrieve matching evidence and quote rather than invent",
         "paragraphs": [
           "Lexical retrieval compares question terms with each eligible record’s retrieval text. It requires at least two overlapping terms and ranks qualifying records by normalized overlap. For the displayed English question, team and photo are among the matching words. For Chinese, the same workflow uses overlapping bigrams, not automatic translation or semantic embeddings.",
-          "The chosen record returns its stored sentence exactly: “Share only after consent.” with citation [KB-PHOTO-v2]. The Chinese edition quotes “取得同意后才能分享。” The source identifier makes the support inspectable, but it does not prove the fictional policy is complete, generally applicable or legally sufficient. Quotation prevents free-form fabrication in this example; it cannot fix bad source content."
+          "The system quotes the selected record verbatim and cites it as “Share only after consent.” [KB-PHOTO-v2]. The Chinese edition quotes “取得同意后才能分享。” The source identifier makes the support inspectable, but it does not prove the fictional policy is complete, generally applicable or legally sufficient. Quotation prevents free-form fabrication in this example; it cannot fix bad source content."
         ]
       },
       {
@@ -104,8 +104,8 @@
           "detail": "Exact quotation with citation, or refusal"
         }
       ],
-      "caption": "A trained topic router sends the question to photo; independent filters precede lexical ranking. The answer quotes KB-PHOTO-v2 exactly. Restricted, superseded and deleted records are excluded; unsupported questions refuse.",
-      "alt": "A trained topic router sends the question to photo; independent filters precede lexical ranking. The answer quotes KB-PHOTO-v2 exactly. Restricted, superseded and deleted records are excluded; unsupported questions refuse."
+      "caption": "A trained topic router sends the question to photo; independent filters precede lexical ranking. The answer quotes KB-PHOTO-v2 exactly. The assistant excludes restricted, superseded and deleted records. It declines to answer when it finds no supporting evidence.",
+      "alt": "A trained topic router sends the question to photo; independent filters precede lexical ranking. The answer quotes KB-PHOTO-v2 exactly. The assistant excludes restricted, superseded and deleted records. It declines to answer when it finds no supporting evidence."
     },
     "walkthrough": [
       {

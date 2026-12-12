@@ -39,7 +39,7 @@
   ],
   "en": {
     "title": "CPU scheduling and thread communication",
-    "dek": "Compare waiting, first response and safe handoff without inventing a performance result.",
+    "dek": "Compare waiting time and time to first CPU access in a simulation, then trace how real threads pass work through a bounded queue.",
     "scenario": "Imagine A preparing photos, B preprocessing documents for an AI assistant, and C handling a message. We assign fictional CPU work to these names, compare two scheduling policies, then separately run a real bounded thread queue.",
     "sections": [
       {
@@ -264,7 +264,7 @@
     "misconceptions": [
       {
         "claim": "响应改善说明 RR 永远更快。",
-        "correction": "只有此负载的平均首次分配改善；等待均值相同，A 反而更晚完成。"
+        "correction": "在这组任务中，轮转调度缩短了平均首次响应时间。平均等待时间不变，A 反而更晚完成。"
       },
       {
         "claim": "Queue.join 返回说明线程已退出。",

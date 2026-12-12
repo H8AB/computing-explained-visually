@@ -70,7 +70,7 @@
   "en": {
     "title": "Photo processing memory, caches and performance",
     "dek": "Estimate live image data, separate three kinds of cache and locate the actual processing bottleneck.",
-    "scenario": "An album adds AI features and parallel workers. Performance depends on how much decoded data remains alive, what can be reused and how work crosses CPU/device boundaries.",
+    "scenario": "A photo app adds AI features and parallel workers. Performance depends on how much decoded data stays in memory, which results can be reused and how data moves between the CPU and the device.",
     "sections": [
       {
         "heading": "Decoded pixels, files and process memory are different quantities",
@@ -133,8 +133,8 @@
           "detail": "Bound in-flight work and measure end to end"
         }
       ],
-      "caption": "All MB are decimal and the workspace is hypothetical. The estimates do not measure process RAM or device memory; code runs only synthetic RGB arrays.",
-      "alt": "All MB are decimal and the workspace is hypothetical. The estimates do not measure process RAM or device memory; code runs only synthetic RGB arrays."
+      "caption": "Eight decoded 36 MB images and a 64 MB workspace need 352 MB. Keeping only two images live reduces that estimate to 136 MB. Here 1 MB is 1,000,000 bytes. The example uses synthetic RGB arrays and does not measure actual RAM or device memory.",
+      "alt": "Eight decoded 36 MB images and a 64 MB workspace need 352 MB. Keeping only two images live reduces that estimate to 136 MB. Here 1 MB is 1,000,000 bytes. The example uses synthetic RGB arrays and does not measure actual RAM or device memory."
     },
     "walkthrough": [
       {
@@ -202,8 +202,8 @@
   },
   "zh": {
     "title": "相册处理的内存、缓存与性能",
-    "dek": "估算同时存活的图像数据，区分三种缓存，再找真正的处理瓶颈。",
-    "scenario": "相册加入AI与并行工作线程后，性能取决于多少解码数据仍然存活、哪些工作可以复用，以及CPU与设备之间怎样搬运。",
+    "dek": "估算同时占用内存的图像数据量，区分三种缓存，再找出处理瓶颈。",
+    "scenario": "相册启用 AI 功能和并行处理后，速度取决于内存里同时保留多少解码数据、哪些结果能复用，以及数据如何在 CPU 与设备之间传输。",
     "sections": [
       {
         "heading": "解码像素、文件与进程内存是不同数量",
@@ -266,8 +266,8 @@
           "detail": "限制在途工作，测量完整路径"
         }
       ],
-      "caption": "MB均为十进制，工作区为假设。这些估算没有测量驻留RAM或设备显存；代码只运行合成RGB数组。",
-      "alt": "MB均为十进制，工作区为假设。这些估算没有测量驻留RAM或设备显存；代码只运行合成RGB数组。"
+      "caption": "8 张解码图像每张占 36 MB，加上 64 MB 工作区，共需 352 MB。若只同时保留两张，估算降为 136 MB。这里 1 MB 为 100 万字节。示例用合成 RGB 数组计算，未实测主机或设备内存。",
+      "alt": "8 张解码图像每张占 36 MB，加上 64 MB 工作区，共需 352 MB。若只同时保留两张，估算降为 136 MB。这里 1 MB 为 100 万字节。示例用合成 RGB 数组计算，未实测主机或设备内存。"
     },
     "walkthrough": [
       {

@@ -88,7 +88,7 @@
         }
       ],
       "caption": "Do not release inventory merely because a payment response timed out.",
-      "alt": "An atomic stock/order boundary is separate from a provider ledger; an ambiguous payment is resolved by query and same-operation replay."
+      "alt": "The shop reserves the last item and creates order o1 in one transaction. The next order is rejected. Payment commits separately. After the response is lost, the shop checks the provider ledger and retries with p1, leaving one payment."
     },
     "walkthrough": [
       {
@@ -148,7 +148,7 @@
   },
   "zh": {
     "title": "购物订单与库存事务",
-    "dek": "原子地预留最后一件商品，再处理独立支付账本带来的结果未知。",
+    "dek": "用一个事务预留最后一件商品。支付响应丢失后，先查支付方账本，再决定是否释放库存。",
     "scenario": "虚构商店只剩1件商品，价格20.00元。两个订单竞争这件商品；成功订单的支付已经提交，响应却在商店获知结果前丢失。",
     "sections": [
       {
@@ -209,7 +209,7 @@
         }
       ],
       "caption": "不要仅因支付响应超时，就释放库存。",
-      "alt": "库存与订单同属一个原子框；独立支付账本在框外，结果未知时查询并沿用同一操作恢复。"
+      "alt": "商店在同一事务中预留最后一件商品并创建订单 o1，第二个订单因缺货被拒绝。支付方单独记账。付款响应丢失后，商店查账并沿用 p1 重试，最终只有一笔付款。"
     },
     "walkthrough": [
       {

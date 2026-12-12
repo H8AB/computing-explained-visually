@@ -59,7 +59,7 @@
         "heading": "Give an AI assistant evidence of completion",
         "paragraphs": [
           "An AI shopping assistant may propose an operation, obtain user authorization and submit it through the same transaction path. Its statement done is still narrative until the shop provides a confirmed result. The assistant should distinguish draft preparation, submission, unknown outcome and receipt, and use the original operation identity when checking a timeout.",
-          "Current W3C WCAG2.2 explanatory guidance observed December 12, 2026 connects status messages and useful error suggestions to accessible feedback. Those sources inform the design principles; the illustrated interface is fictional and has no usability-study or compliance certification. The runnable example verifies local state transitions, one persisted order and changed-payload rejection. It does not reproduce a browser network failure or payment provider behavior."
+          "Current W3C WCAG 2.2 explanatory guidance observed December 12, 2026 connects status messages and useful error suggestions to accessible feedback. Those sources inform the design principles; the illustrated interface is fictional and has no usability-study or compliance certification. The runnable example verifies local state transitions, one persisted order and changed-payload rejection. It does not reproduce a browser network failure or payment provider behavior."
         ]
       }
     ],
@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Show what is known, preserve the user’s work and offer a recovery action that matches server state.",
-      "alt": "Preserve inputs; inline correction; op42 committed as order8; Reply lost; check same op42; Return order8; one created order"
+      "alt": "The checkout form preserves the shopper’s entries and shows errors beside the relevant fields. The server creates order8 for operation op42, but the reply is lost. Checking the status of op42 recovers the confirmation without creating a duplicate order."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "说明已知结果、保留用户输入，并提供与服务器状态一致的恢复操作。",
-      "alt": "保留输入，就近纠错; op42提交为order8; 响应丢失，查询同一op42; 返回order8，只创建1笔"
+      "alt": "结账页面保留输入并在出错字段旁提示修改。服务器已为操作op42创建订单order8，响应却在途中丢失。浏览器用原操作编号查询状态，找回订单确认信息，全程只生成一笔订单。"
     },
     "walkthrough": [
       {

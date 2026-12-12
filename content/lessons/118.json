@@ -32,7 +32,7 @@
       },
       {
         "title": "Compute",
-        "text": "5999→6499;6000→6000;6001→6001."
+        "text": "5999 → 6499, 6000 → 6000, 6001 → 6001."
       },
       {
         "title": "Challenge",
@@ -140,7 +140,7 @@
         }
       ],
       "caption": "All amounts are fictional integer cents. Generated inputs extend coverage of a stated property; they do not justify the property. Empty subtotal 0 returns 0; the shipping rule shown applies to positive subtotals. Booleans are rejected.",
-      "alt": "Inclusive shipping rule leads to three hand-calculated boundary results. A strict inequality bug fails at 6000. Monotonic total is disproved by 5999 and 6000."
+      "alt": "Hand calculations give 6499, 6000 and 6001 cents for subtotals of 5999, 6000 and 6001. Using > instead of ≥ wrongly charges shipping at 6000. The fall from 6499 to 6000 disproves the claim that the total never decreases."
     }
   },
   "zh": {
@@ -261,7 +261,7 @@
         }
       ],
       "caption": "金额均为教学假设，单位为整数分。生成更多输入不能证明性质本身正确。空订单小计0返回0；图示运费规则适用于商品小计为正的订单，布尔值被拒绝。",
-      "alt": "包含门槛的包邮规则给出三个手算结果；严格大于号的错误在6000分被发现；5999与6000构成总付款单调递增的反例。"
+      "alt": "商品小计为 5999、6000 和 6001 分时，手算总额分别为 6499、6000 和 6001 分。把“≥”写成“>”会在小计恰好为 6000 分时多收运费。总额从 6499 分降到 6000 分，说明小计增加时总额也可能下降。"
     }
   },
   "sources": [

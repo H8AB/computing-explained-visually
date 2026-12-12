@@ -50,7 +50,7 @@
   ],
   "en": {
     "title": "Sorting, stability and search",
-    "dek": "Order records without losing tie order, then search only under the matching sorted condition.",
+    "dek": "Keep requests with equal priority in arrival order, then use the same ordering rule for binary search.",
     "scenario": "A shop prioritizes four requests. Two share each priority, so sorting must say what happens to people who arrived earlier, not merely put the numbers in order.",
     "sections": [
       {
@@ -63,21 +63,21 @@
       {
         "heading": "Follow a stable merge from the leaves to the result",
         "paragraphs": [
-          "The numerical model splits [A 2,B1,C2,D1] into [A 2,B1] and [C2,D1], then into singletons. Sorting each pair gives [B1,A 2] and [D1,C2]. Merge compares their first remaining keys. B1 and D1 tie, so take the LEFT record B1. Next D1 beats A 2. Then A 2 and C2 tie, so take LEFT A 2, followed by C2. The final order is [B1,D1,A 2,C2].",
+          "The numerical model splits [A2,B1,C2,D1] into [A2,B1] and [C2,D1], then into singletons. Sorting each pair gives [B1,A2] and [D1,C2]. Merge compares their first remaining keys. B1 and D1 tie, so take the LEFT record B1. Next D1 beats A2. Then A2 and C2 tie, so take LEFT A2, followed by C2. The final order is [B1,D1,A2,C2].",
           "Why does the tie rule preserve stability? Each recursively sorted half already preserves its own equal-key order. Every record in the left half originally preceded every record in the right half. Taking left first on equality therefore preserves the original order across halves as well. A merge also selects the smallest remaining front record, so no smaller remaining key is skipped. These two arguments explain both sortedness and stability; a visually plausible final row alone proves neither for all inputs."
         ]
       },
       {
         "heading": "A sorted result can still be unstable",
         "paragraphs": [
-          "Consider selection sort that scans for a strictly smaller minimum and swaps it into the current position. On the same input, the first swap produces [B1,A 2,C2,D1]. The second swaps D1 with A 2, producing [B1,D1,C2,A 2]. All keys are correctly ordered, but C2 now precedes the originally earlier A 2. Equal keys were reversed by a swap involving a different key; avoiding swaps between equal elements is not sufficient for stability.",
+          "Consider selection sort that scans for a strictly smaller minimum and swaps it into the current position. On the same input, the first swap produces [B1,A2,C2,D1]. The second swaps D1 with A2, producing [B1,D1,C2,A2]. All keys are correctly ordered, but C2 now precedes the originally earlier A2. Equal keys were reversed by a swap involving a different key; avoiding swaps between equal elements is not sufficient for stability.",
           "Sort the secondary key first, then stably sort the main key. Within equal-main-key groups, the earlier secondary order is preserved. An explicit composite key can express the same ordering more directly. Conversely, a fully specified key such as (priority, arrival_sequence) can make ties unambiguous even with an unstable implementation. Specify the desired relation instead of treating the word stable as a universal quality guarantee."
         ]
       },
       {
         "heading": "Binary search requires the same ordering contract",
         "paragraphs": [
-          "For sorted keys [1,1,2,2], find the lower bound of target 2: the first index whose key is at least 2. Maintain the half-open unresolved element interval [lo,hi); the insertion boundary can lie at either endpoint. Start [0,4), choose mid 2, observe key 2 and set hi=2. In [0,2), mid 1 has key 1, so set lo=2. Now lo=hi=2: index 2 is the insertion point and, after checking equality, the first matching record A 2 in our stable output.",
+          "For sorted keys [1,1,2,2], find the lower bound of target 2: the first index whose key is at least 2. Maintain the half-open unresolved element interval [lo,hi); the insertion boundary can lie at either endpoint. Start [0,4), choose mid 2, observe key 2 and set hi=2. In [0,2), mid 1 has key 1, so set lo=2. Now lo=hi=2: index 2 is the insertion point and, after checking equality, the first matching record A2 in our stable output.",
           "The algorithm discards a range only because all smaller or larger positions obey the same monotone ordering. On an unsorted array, that implication fails and a present item can be missed. A lower bound is not automatically a successful membership test: target 3 returns the end index 4, where no element may be read. Search with the same key and direction used for sorting, keep bounds valid, and distinguish the first match from any match or the last match."
         ]
       },
@@ -91,15 +91,15 @@
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "Order records without losing tie order, then search only under the matching sorted condition.",
+      "title": "Keep requests with equal priority in arrival order, then use the same ordering rule for binary search.",
       "nodes": [
         {
           "label": "Input",
-          "detail": "A 2,B1,C2,D1 in arrival order"
+          "detail": "A2,B1,C2,D1 in arrival order"
         },
         {
           "label": "Sorted halves",
-          "detail": "B1,A 2 | D1,C2"
+          "detail": "B1,A2 | D1,C2"
         },
         {
           "label": "Stable merge",
@@ -107,7 +107,7 @@
         },
         {
           "label": "Output",
-          "detail": "B1,D1,A 2,C2; preserve B/D and A/C"
+          "detail": "B1,D1,A2,C2; preserve B/D and A/C"
         },
         {
           "label": "Lower bound",
@@ -183,7 +183,7 @@
   },
   "zh": {
     "title": "排序、稳定性与查找",
-    "dek": "保持相同键的原顺序，再按相同的有序条件查找。",
+    "dek": "排序时让优先级相同的请求保持到达顺序，再按同一排序规则进行二分查找。",
     "scenario": "商店按优先级处理四项请求。同一优先级下谁先到，应由规则说明，而不能只看数字有没有排好。",
     "sections": [
       {
@@ -224,7 +224,7 @@
     ],
     "diagram": {
       "kind": "pipeline",
-      "title": "保持相同键的原顺序，再按相同的有序条件查找。",
+      "title": "排序时让优先级相同的请求保持到达顺序，再按同一排序规则进行二分查找。",
       "nodes": [
         {
           "label": "输入",

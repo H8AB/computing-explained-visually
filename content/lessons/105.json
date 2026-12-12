@@ -50,7 +50,7 @@
   "en": {
     "title": "Model quantization, numerical error and inference memory",
     "dek": "Reduce numerical precision while keeping the error and memory budget visible.",
-    "scenario": "A team wants a photo assistant to fit on a smaller device. Storing each weight in fewer bits can help, but neither the model’s behavior nor the full service memory shrinks in the same simple ratio.",
+    "scenario": "A team wants a photo assistant to fit on a device with less memory. Using fewer bits per weight can save space. How much memory does the full service need, and how does quantization affect its answers?",
     "sections": [
       {
         "heading": "Represent a value with a scale and a zero point",
@@ -183,7 +183,7 @@
   "zh": {
     "title": "模型量化、数值误差与推理内存",
     "dek": "减少数值精度时，把误差和内存开销一起算清楚。",
-    "scenario": "团队想把照片助手放进内存更小的设备。每个权重少用几位可能有帮助，但模型行为和完整服务的内存不会自动按同一比例缩小。",
+    "scenario": "团队想把照片助手部署到内存更小的设备上。每个权重少用几位能节省空间，但运行整个服务要多少内存？量化后，助手的回答会怎样变化？",
     "sections": [
       {
         "heading": "用缩放因子和零点解释一个整数",

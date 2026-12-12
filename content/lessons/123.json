@@ -25,7 +25,7 @@
   "en": {
     "title": "CPU instruction traces and performance counts",
     "dek": "Verify the state trace before interpreting the speedup.",
-    "scenario": "A tiny CPU adds two values, then compares two explicit cost models.",
+    "scenario": "A tiny CPU adds two values. How does the cycle count change when memory operations cost less?",
     "sections": [
       {
         "heading": "An instruction trace records state changes",
@@ -44,8 +44,8 @@
       {
         "heading": "Count instructions and cycles separately",
         "paragraphs": [
-          "Assign synthetic costs LOAD=4 cycles,ADD=1,STORE=4,HALT=1. The nonoverlapping trace therefore uses 4+4+1+4+1=14 cycles for 5 retired instructions. Average cycles per instruction(CPI) is 14/5=2.8. Instruction fetch is already included in each assigned opcode cost; adding another fetch charge would count it twice.",
-          "Now change only LOAD and STORE costs to 2 cycles. The same five instructions produce the same 12 result in 2+2+1+2+1=8 cycles, so CPI becomes 8/5=1.6. At the same clock frequency, synthetic speedup is 14/8=1.75. This comparison changes a model parameter; it does not report a measured CPU improvement or a new processor’s real performance."
+          "Assign 4 cycles each to LOAD and STORE and 1 cycle each to ADD and HALT. The nonoverlapping trace therefore uses 4+4+1+4+1=14 cycles for 5 retired instructions. That gives an average of 14/5 = 2.8 cycles per instruction (CPI). Instruction fetch is already included in each assigned opcode cost; adding another fetch charge would count it twice.",
+          "Now change only LOAD and STORE costs to 2 cycles. The same five instructions produce the same result of 12 in 2+2+1+2+1=8 cycles, so CPI becomes 8/5=1.6. At the same clock frequency, synthetic speedup is 14/8=1.75. This comparison changes a model parameter; it does not report a measured CPU improvement or a new processor’s real performance."
         ]
       },
       {
@@ -58,7 +58,7 @@
       {
         "heading": "AI optimization claims need both correctness and matching work",
         "paragraphs": [
-          "The November 5,2026 NVIDIA memory co-design account discusses hardware and serving software together. That context makes a tiny trace useful as a habit: first verify the work still produces the required result, then identify which resource and measurement changed. A provider’s agentic throughput metric is not the same unit as this machine’s retired instructions.",
+          "The November 5, 2026 NVIDIA memory co-design account discusses hardware and serving software together. That context makes a tiny trace useful as a habit: first verify the work still produces the required result, then identify which resource and measurement changed. A provider’s agentic throughput metric is not the same unit as this machine’s retired instructions.",
           "When an AI coding tool proposes faster code, keep the input, output contract, environment and compared work fixed. Inspect the final computation as well as the reported timing. The trace here demonstrates exact state and cost accounting, not inference throughput, energy efficiency, a hardware counter reading or the quality of an AI-generated optimization."
         ]
       }
@@ -69,15 +69,15 @@
       "nodes": [
         {
           "label": "Program",
-          "detail": "LOAD 7;LOAD 5;ADD;STORE;HALT"
+          "detail": "LOAD 7 → LOAD 5 → ADD → STORE → HALT"
         },
         {
           "label": "Final state",
-          "detail": "r1=7,r2=5,r3=12;memory[108]=12"
+          "detail": "r1 = 7, r2 = 5, r3 = 12, memory[108] = 12"
         },
         {
           "label": "Assigned costs",
-          "detail": "4+4+1+4+1=14 cycles;5 instructions"
+          "detail": "4 + 4 + 1 + 4 + 1 = 14 cycles for 5 instructions"
         },
         {
           "label": "Change memory cost",
@@ -85,24 +85,24 @@
         }
       ],
       "caption": "Synthetic nonoverlapping instruction model; fetch included in opcode costs and HALT included in retired count.",
-      "alt": "Memory 100=7 and 104=5 feeds LOAD r1,LOAD r2,ADD r3,STORE 108,HALT. Final memory 108=12. Five retired instructions take 14 assigned cycles(CPI 2.8), or 8(CPI 1.6) when each memory operation costs 2 rather than 4; same-frequency ratio 1.75."
+      "alt": "Two LOAD instructions fetch 7 and 5 from addresses 100 and 104. ADD produces 12, STORE writes it to address 108, and HALT stops execution. These five instructions take 14 cycles (CPI 2.8). Reducing the cost of each memory operation from 4 cycles to 2 gives 8 cycles (CPI 1.6) and a speedup of 1.75 at the same frequency."
     },
     "walkthrough": [
       {
         "title": "Initial state",
-        "text": "Registers zero; memory[100]=7,memory[104]=5,memory[108]=0."
+        "text": "Registers start at zero. Memory holds 7 at address 100, 5 at 104 and 0 at 108."
       },
       {
         "title": "Execute",
-        "text": "LOAD gives 7 and 5,ADD gives 12,STORE writes 12 at 108,HALT stops."
+        "text": "Two LOADs fetch 7 and 5. ADD gives 12, STORE writes 12 at address 108, and HALT stops execution."
       },
       {
         "title": "Baseline count",
-        "text": "Five instructions cost 4+4+1+4+1=14 cycles;CPI=2.8."
+        "text": "Five instructions take 4 + 4 + 1 + 4 + 1 = 14 cycles, for a CPI of 2.8."
       },
       {
         "title": "Compare",
-        "text": "Memory-op cost 2 yields 8 cycles,CPI 1.6 and speedup 14/8=1.75 at unchanged frequency."
+        "text": "At 2 cycles per memory operation, the total falls to 8 cycles and CPI to 1.6. With frequency fixed, the speedup is 14/8 = 1.75."
       }
     ],
     "misconceptions": [

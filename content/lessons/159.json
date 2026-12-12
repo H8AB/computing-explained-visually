@@ -16,7 +16,7 @@
   "original_title_zh": "亲手造一个规则世界",
   "original_title_en": "Build a small rule-based world",
   "season": 14,
-  "poster_revision": "0.14.0",
+  "poster_revision": "0.18.0",
   "current_context_ids": [
     "s14-topic-159"
   ],
@@ -90,19 +90,19 @@
     "walkthrough": [
       {
         "title": "Set the contract",
-        "text": "Use alphabet {a,b}; full-match (a|b)*abb; start0, accepting state3 only."
+        "text": "Match the whole string against (a|b)*abb over {a,b}. Start in state 0. Only state 3 accepts."
       },
       {
         "title": "Define transitions",
-        "text": "Rows (a,b) for states0,1,2,3 are (1,0),(1,2),(1,3),(1,0)."
+        "text": "For inputs (a,b), the next states from states 0, 1, 2 and 3 are (1,0), (1,2), (1,3) and (1,0), respectively."
       },
       {
         "title": "Read the positive case",
-        "text": "aabb follows0→1→1→2→3 and accepts after the final character."
+        "text": "Reading aabb takes the scanner through 0 → 1 → 1 → 2 → 3. It accepts the string."
       },
       {
         "title": "Read the counterexample",
-        "text": "abba follows0→1→2→3→1 and rejects; c is outside the alphabet."
+        "text": "Reading abba gives 0 → 1 → 2 → 3 → 1. The scanner rejects it. The letter c is outside the alphabet."
       }
     ],
     "misconceptions": [

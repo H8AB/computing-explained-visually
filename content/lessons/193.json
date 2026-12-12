@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Choose minimal structured evidence before events enter a log store.",
-      "alt": "Raw event and context; Keep 5 fields; alice→u17; req-7 links decisions; Compare recomputed digest to protected checkpoint"
+      "alt": "The store logs only the time, event, actor ID, result and request ID. It records alice as u17 and uses req-7 to link login and tool authorization decisions. An auditor recomputes the hash chain and compares it with a separately protected checkpoint."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "先选择最小结构化证据，再让事件进入日志存储。",
-      "alt": "原始事件与上下文; 保留5字段，alice→u17; req-7关联决策; 重算摘要并与受保护检查点比较"
+      "alt": "商店日志只保留时间、事件、用户代号、结果和请求编号。用户alice记为u17，请求编号req-7关联登录和工具授权记录。审计时重新计算哈希链，与另行保护的检查点比较。"
     },
     "walkthrough": [
       {

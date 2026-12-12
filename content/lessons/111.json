@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Fictional CNY cents; deterministic calculation does not make an external payment idempotent.",
-      "alt": "Pure sum((1000,500))+100 returns 1600 on both calls with unchanged input. Mutating shared=[1000,500] by appending 100 returns 1600 then 1700. Validation and pure decisions precede separately authorized writes or payments."
+      "alt": "Computing sum((1000,500))+100 twice gives 1600 both times. Appending 100 to a shared list before each sum gives 1600, then 1700. Writing records or making a payment requires separate authorization."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "人民币金额仅为教学假设；确定性计算不等于外部支付幂等。",
-      "alt": "纯计算sum((1000,500))+100两次均为1600，输入不变；共享列表每次追加100再求和，则先1600、后1700。校验与纯决定之后，外层单独授权并执行写入或支付。"
+      "alt": "两次计算 sum((1000,500))+100 都得到 1600。若每次先向同一个列表追加 100 再求和，第一次得到 1600，第二次得到 1700。校验和计算完成后，写入记录或付款还需单独授权。"
     },
     "walkthrough": [
       {

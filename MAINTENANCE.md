@@ -1,5 +1,11 @@
 # Maintenance / 维护机制
 
+## Reading tools
+
+Keep curriculum/paths.json, curriculum/search-aliases.json and curriculum/math-terms.json in sync with lesson IDs and section anchors. Order bilingual glossary pairs consistently. Check route sequences, optional background links and estimated times. Search data is generated from both editions. Avoid introducing personal data or analytics into the reader.
+
+For a new or replaced poster, update its revision and provenance, run `python3 scripts/build.py`, then `python3 scripts/update_previews.py` with cwebp available. Inspect changed previews against their originals. Run the build again, then `python3 scripts/check_reading.py` and `python3 scripts/build.py --check`. CI checks the tracked WebP and PNG hashes without an image encoder. Test narrow screens, zoom, switching languages mid-example, bookmarks, disabled storage and script-free reading.
+
 Dates use ISO 8601 calendar dates. Season 01 text sources were checked on
 2026-12-02; seasons 02 and 03 sources and context were checked on 2026-12-06.
 The v0.3.1 depth revision rechecks seasons 01/02; each lesson's `revised_at` and

@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Turn a model score into a decision without confusing accuracy, recall and calibration.",
-      "alt": "Eight fixed probabilities and labels; p≥.5 or p≥.7; Trace TP,FP,FN,TN; Mean .8 versus 2/3; Brier .175"
+      "alt": "Four of eight messages need review. At a threshold of 0.5, precision and recall are both 3/4. At 0.7, precision is 2/3 and recall is 2/4. The three highest scores average 0.8, but only two of those messages need review. The Brier score across all eight is 0.175."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "把模型分数变成操作决策，同时区分分类表现与概率是否可信。",
-      "alt": "八组固定概率与标签; p≥.5或p≥.7; 逐项归入TP、FP、FN、TN; 均值.8对照2/3；Brier=.175"
+      "alt": "8条消息中有4条需要复核。阈值为0.5时，精确率和召回率均为3/4。阈值升到0.7后，精确率为2/3，召回率为2/4。高分组三条消息的平均预测概率为0.8，实际有两条需要复核。全部八条的Brier分数为0.175。"
     },
     "walkthrough": [
       {

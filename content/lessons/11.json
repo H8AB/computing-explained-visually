@@ -44,7 +44,7 @@
   "zh": {
     "title": "程序执行机制",
     "dek": "跟踪一次函数调用，看见名称、对象、执行位置和返回值怎样改变。",
-    "scenario": "一个小程序定义 double(x)，让它计算 x 的两倍。随后 price 绑定整数 7，answer 绑定 double(price) 的返回值，最后打印 price 和 answer。输出是 7 和 14。短短几行代码，其实涉及两段执行过程和两组局部名称及各自的执行状态。",
+    "scenario": "一个小程序定义 double(x)，让它计算 x 的两倍。随后 price 绑定整数 7，answer 绑定 double(price) 的返回值，最后打印 price 和 answer。输出是 7 和 14。调用方用 price 和 answer 记录输入与结果。函数调用期间，x 和 result 是这次调用的局部名称。",
     "sections": [
       {
         "heading": "阅读顺序不等于每段都马上执行",

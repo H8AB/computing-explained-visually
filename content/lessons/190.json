@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Distillation transfers behavior through training; deployment quality still depends on data and the target device.",
-      "alt": "q=[.7,.2,.1]; s=[.6,.3,.1]; L=.828631; gradient[-.1,.1,0]; Quality, runtime memory and device constraints"
+      "alt": "The teacher assigns probabilities of 0.7, 0.2 and 0.1. The student assigns 0.6, 0.3 and 0.1. At temperature 1, cross-entropy is about 0.828631 and the student logit gradients are −0.1, 0.1 and 0. In a separate example, eight weights occupy 32 bytes as float32 or 8 bytes as int8, excluding metadata."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "蒸馏通过训练传递行为，端侧效果仍取决于数据与目标设备。",
-      "alt": "q=[.7,.2,.1]; s=[.6,.3,.1]; L=.828631；梯度[-.1,.1,0]; 质量、运行内存与设备限制"
+      "alt": "教师模型给三类分配的概率为0.7、0.2、0.1，学生模型为0.6、0.3、0.1。温度为1时，交叉熵约为0.828631，学生模型的输出分数梯度为−0.1、0.1、0。另一个例子中，8个权重用float32存储需32字节，用int8需8字节，未计额外参数。"
     },
     "walkthrough": [
       {

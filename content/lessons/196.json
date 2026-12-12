@@ -37,7 +37,7 @@
       {
         "heading": "Follow scale, rotation and translation in order",
         "paragraphs": [
-          "Start at local point (10,5). Uniform scaling by 2 gives (20,10). An algebraic positive 90-degree counterclockwise rotation maps (x,y) to (−y,x), giving (−10,20). Translation by (100,50) then gives (90,70). The full mapping is screen_x=100−2y and screen_y=50+2x. The transformed rectangle spans x from 60 to 100 and y from 50 to 130.",
+          "Start at local point (10,5). Uniform scaling by 2 gives (20,10). An algebraic positive 90-degree counterclockwise rotation maps (x,y) to (−y,x), giving (−10,20). Translation by (100,50) then gives (90,70). The full mapping is screen_x=100−2y and screen_y=50+2x. The transformed rectangle spans x from 60 to 100 and y from 50 to 130. Use the coordinate differences to find its width of 40 and height of 80. The sketches use different scales.",
           "Using homogeneous column vectors, the matrix is M=[[0,−2,100],[2,0,50],[0,0,1]], with M=T R S. The rightmost transformation acts first. Reordering the operations changes the result: translating before scaling would also scale the translation. A single matrix is useful because it combines a known sequence while preserving the information needed to map points consistently."
         ]
       },
@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Transform geometry forward, transform the pointer backward and test in a common coordinate system.",
-      "alt": "(10,5) in[0,40]×[0,20]; Scale 2, rotate+90°, translate(100,50)→(90,70); ((sy−50)/2,(100−sx)/2); (90,70)inside;(50,70)outside"
+      "alt": "With x pointing right and y up, a 40-by-20 rectangle is scaled by 2, rotated 90 degrees counterclockwise and shifted by (100,50). Local point (10,5) moves to (90,70). Inverting the transform maps a click at (90,70) inside at (10,5) and a click at (50,70) outside at (10,25)."
     },
     "walkthrough": [
       {
@@ -158,7 +158,7 @@
       {
         "heading": "按次序完成缩放、旋转与平移",
         "paragraphs": [
-          "从局部点(10,5)开始，均匀放大2倍得到(20,10)；代数正90度逆时针旋转把(x,y)映成(−y,x)，得到(−10,20)；再平移(100,50)，得到(90,70)。完整映射为screen_x=100−2y、screen_y=50+2x。整个矩形变换后的范围是x60到100、y50到130。",
+          "从局部点(10,5)开始，均匀放大2倍得到(20,10)；代数正90度逆时针旋转把(x,y)映成(−y,x)，得到(−10,20)；再平移(100,50)，得到(90,70)。完整映射为screen_x=100−2y、screen_y=50+2x。变换后，矩形的横坐标从60到100，纵坐标从50到130，宽40、高80。图中各步的坐标轴未按统一比例绘制，尺寸以标注的坐标差为准。",
           "使用齐次列向量，矩阵M=[[0,−2,100],[2,0,50],[0,0,1]]，写成M=T R S，最右操作先发生。顺序交换会改变结果，例如先平移再缩放，连平移量也会被放大。矩阵把已知操作合成，同时保留一致映射点的位置所需信息，并不是把三个动作的名称随意并列。"
         ]
       },
@@ -172,7 +172,7 @@
       {
         "heading": "处理不可逆变换与浏览器细节",
         "paragraphs": [
-          "本例缩放非零，因此存在逆变换；缩放为0会压扁维度，使矩阵奇异，无法恢复唯一原点。真实应用须定义这类情形的行为，以及边界附近的数值容差。本课固定整数输入并包含边界，没有声称解决全部浮点误差、对象重叠优先级或复杂路径的点击规则。",
+          "本例缩放非零，因此存在逆变换；缩放为0会压扁维度，使矩阵奇异，无法唯一确定变换前的点。真实应用须定义这类情形的行为，以及边界附近的数值容差。本课固定整数输入并包含边界，没有声称解决全部浮点误差、对象重叠优先级或复杂路径的点击规则。",
           "浏览器指针client坐标使用CSS逻辑单位，画布底层缓冲区则可能使用设备像素。只有明确转换目标时才应使用devicePixelRatio，盲目给已对齐的CSS坐标再乘一次会造成错误。真实映射还须计入元素偏移、滚动、变换原点与祖先变换；代数算例并不意味着这些浏览器条件自动消失。"
         ]
       },
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "图形向前变换，指针反向变换，再在同一坐标系判断。",
-      "alt": "(10,5)位于[0,40]×[0,20]; 放大2、代数转90°、平移→(90,70); ((sy−50)/2,(100−sx)/2); (90,70)内部，(50,70)外部"
+      "alt": "坐标轴向右、向上。局部矩形宽40、高20。点(10,5)经两倍缩放、逆时针旋转90度、平移(100,50)后到达(90,70)。反向计算时，点击(90,70)对应内部点(10,5)，点击(50,70)对应外部点(10,25)。"
     },
     "walkthrough": [
       {

@@ -53,7 +53,7 @@
     "scenario": "A shopping service has one remaining item. The knowledge assistant checks stock through the same service. Copying the record to three machines does not tell us which machine may confirm a purchase or whether an isolated machine’s answer is current.",
     "sections": [
       {
-        "heading": "Separate copies, partitions and failures",
+        "heading": "Distinguish replication, sharding and network partitions",
         "paragraphs": [
           "Replication keeps copies of state or an ordered log on different nodes. Sharding divides a dataset across nodes; it is not another name for copying. Replication can help a service tolerate selected machine failures, but introduces messages, lag and coordination. A network partition means some nodes cannot communicate even though they may still execute and receive clients. A timeout alone cannot distinguish a crashed peer from a slow or unreachable one.",
           "Our teaching model has a fixed membership of three nodes A, B, C, durable logs and non-malicious crash/recovery behavior. A majority is two. We sketch selected Raft-style rules rather than implement a complete protocol. Safety must hold during message loss and delay; progress also requires a sufficiently communicating majority and eventually suitable timing. Three replicas on one failing power supply do not provide three independent failure domains."
@@ -67,7 +67,7 @@
         ]
       },
       {
-        "heading": "Follow A | BC through a purchase",
+        "heading": "Follow a purchase while A is cut off from B and C",
         "paragraphs": [
           "Initially A leads in term 1. All three have committed log entry 1, term 1: set stock to 1. Now communication splits A from B and C. B and C elect B in term 2 under the vote and log rules. B proposes entry 2, term 2: sell the remaining item if stock is positive. B records it and C accepts the matching continuation. The current-term entry is durably replicated on two of three nodes, committed and applied; B can acknowledge the purchase and its stock becomes 0.",
           "Isolated A has only one node, so it cannot confirm a new majority-committed purchase. It may not know a new leader exists. A local record still saying 1 is not proof that 1 remains current. If a read begins after B’s completed purchase, returning 1 as a fresh linearizable stock value would violate that promise. A must refuse, wait or redirect a fresh read unless a correct read protocol establishes its authority and committed state. Calling itself “leader” is insufficient; lease-based alternatives need explicit timing assumptions."
@@ -202,7 +202,7 @@
   "zh": {
     "title": "分布式系统与一致性",
     "dek": "通信失败时，副本需要协议来决定自己还能承诺什么。",
-    "scenario": "购物服务只剩一件商品，知识助手也通过同一服务查库存。把记录复制到三台机器，并没有说明谁能确认购买，也没有说明孤立机器的回答是否新鲜。",
+    "scenario": "购物服务只剩一件商品，知识助手也通过同一服务查库存。把记录复制到三台机器，并没有说明谁能确认购买，也没有说明失联的机器能否返回最新库存。",
     "sections": [
       {
         "heading": "区分复制、分片与故障",

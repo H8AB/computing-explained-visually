@@ -69,7 +69,7 @@
   "en": {
     "title": "AI advances and evaluation evidence",
     "dek": "Ask which mechanism changed, what resources it used and what evidence supports the claim.",
-    "scenario": "A knowledge assistant now handles images, runs longer tasks and may execute partly on a device. A new score can reflect better weights, more inference work, different tools or a changed test. Those are different improvements.",
+    "scenario": "A knowledge assistant now handles images, runs longer tasks and may execute partly on a device. A higher score could reflect updated weights, more computation at inference time or new tools. Changes to the test or scoring rules can also raise the score. Check that the evaluations are comparable before drawing conclusions about capability.",
     "sections": [
       {
         "heading": "More inference work is different from retraining",
@@ -96,7 +96,7 @@
         "heading": "Deployment and the physical world change the constraints",
         "paragraphs": [
           "An on-device model can reduce dependence on a network and keep selected processing local, but memory, battery, thermal limits and update support constrain it. A system can still call cloud tools, so local execution does not automatically imply that no data leaves. Apple’s June 2026 report describes both local and server models. Embodied AI adds sensing, control, contact and physical consequences; Google DeepMind’s July 2026 robotics report presents selected embodiments and tasks, not universal safe autonomy.",
-          "Scientific AI may propose a molecule, a simulation surrogate or an experimental plan. A prediction or hypothesis is not an experimental discovery: constraints, measurement, controls and independent replication still decide what holds. Stanford’s2026 science survey mainly reviews 2025 work and emphasizes this gap. In a robot or laboratory, data distribution shifts, instrument calibration and the cost of a failed action can matter more than a general text score. Evaluate the full system in its intended conditions."
+          "Scientific AI may propose a molecule, a simulation surrogate or an experimental plan. A prediction or hypothesis is not an experimental discovery: constraints, measurement, controls and independent replication still decide what holds. Stanford’s 2026 science survey mainly reviews 2025 work and emphasizes this gap. In a robot or laboratory, data distribution shifts, instrument calibration and the cost of a failed action can matter more than a general text score. Evaluate the full system in its intended conditions."
         ]
       },
       {
@@ -214,7 +214,7 @@
   "zh": {
     "title": "AI技术进展与评测证据",
     "dek": "先问机制改了什么、花了哪些资源，再看证据能支持多大结论。",
-    "scenario": "知识助手开始处理图片、执行更长任务，也可能部分在设备上运行。分数提高可能来自更好的权重、更多推理计算、新工具或测试改变；它们是不同的进步。",
+    "scenario": "知识助手开始处理图片、执行更长任务，也可能部分在设备上运行。评分提高可能源于模型权重更新、推理时投入更多计算或引入了新工具。测试题或评分规则的变化也可能抬高分数。要判断能力有没有进步，得先核对比较条件。",
     "sections": [
       {
         "heading": "增加推理计算，不等于重新训练",
@@ -240,8 +240,8 @@
       {
         "heading": "部署位置与物理环境改变约束",
         "paragraphs": [
-          "端侧模型可减少联网依赖，让部分处理留在本地，但受内存、电池、散热和更新支持限制。系统仍可能调用云工具，因此本地运行不自动表示数据完全不外流。Apple的2026年6月报告同时介绍本地与服务器模型。具身AI还涉及传感、控制、接触和物理后果；Google DeepMind的2026年7月机器人报告针对选定身体与任务，不证明普遍安全自治。",
-          "科学AI可提出分子、模拟替代模型或实验计划，但预测与假说不等于实验发现；约束、测量、对照与独立复现仍决定结论。斯坦福2026年科学综述主要回顾2025年工作，并强调这道差距。机器人或实验室中的分布变化、仪器校准和失败代价，可能比通用文字分数更重要，应在目标条件中评估整个系统。"
+          "端侧模型可减少联网依赖，让部分处理留在本地，但受内存、电池、散热和更新支持限制。系统仍可能调用云工具，因此本地运行不自动表示数据完全不外流。Apple的2026年6月报告同时介绍本地与服务器模型。具身AI还涉及传感、控制、接触和物理后果；Google DeepMind的2026年7月机器人报告针对选定的机器人形态与任务，不证明普遍安全自治。",
+          "科学AI可提出分子、模拟替代模型或实验计划，但预测与假说不等于实验发现；约束、测量、对照与独立复现仍决定结论。斯坦福大学 2026 年的科学综述主要回顾 2025 年的工作，并强调提出假说与验证假说之间的差距。机器人或实验室中的分布变化、仪器校准和失败代价，可能比通用文字分数更重要，应在目标条件中评估整个系统。"
         ]
       },
       {

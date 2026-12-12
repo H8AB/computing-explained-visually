@@ -54,7 +54,7 @@
   "en": {
     "title": "Reviewing and checking AI-generated code",
     "dek": "Separate the requirement, candidate code and independent evidence, then follow a boundary mistake through release.",
-    "scenario": "A shop offers free shipping at 30 USD. An illustrative AI candidate uses “above the threshold” instead of “at or above.” Most examples look right, but exactly 30 USD adds an incorrect USD 5 fee. Who defines the intended behavior, and what evidence reveals the mistake?",
+    "scenario": "A shop offers free shipping on orders of USD 30 or more. An illustrative AI candidate uses “above the threshold” instead of “at or above.” Most examples look right, but the code adds a USD 5 fee when the subtotal is exactly USD 30. Who defines the intended behavior, and what evidence reveals the mistake?",
     "sections": [
       {
         "heading": "Turn an ambiguous request into checkable behavior",
@@ -102,8 +102,8 @@
     "diagram": {
       "kind": "comparison",
       "title": "An independent requirement reveals a boundary error",
-      "caption": "The illustrative policy gives free shipping at 3000 cents, otherwise 500 cents. A candidate using > charges the wrong fee at 3000; the independent requirement uses >=. No model call occurred.",
-      "alt": "The illustrative policy gives free shipping at 3000 cents, otherwise 500 cents. A candidate using > charges the wrong fee at 3000; the independent requirement uses >=. No model call occurred.",
+      "caption": "The fictional shop offers free shipping on subtotals of at least 3000 cents and charges 500 cents below that threshold. A candidate using > charges the wrong fee at 3000; the independent requirement uses >=. No model call occurred.",
+      "alt": "The fictional shop offers free shipping on subtotals of at least 3000 cents and charges 500 cents below that threshold. A candidate using > charges the wrong fee at 3000; the independent requirement uses >=. No model call occurred.",
       "nodes": [
         {
           "label": "Requirement",

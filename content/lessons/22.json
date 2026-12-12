@@ -193,7 +193,7 @@
   "en": {
     "title": "Network timeouts, retries and idempotency",
     "dek": "A missing success response does not establish that the server did nothing.",
-    "scenario": "A client submits an order. The server creates order-1 but deliberately closes the connection before sending its response. The client sees a communication failure without receiving an order ID. It does not yet know the business outcome. Retrying may repair the conversation—or turn one purchase into two.",
+    "scenario": "A client submits an order. The server creates order-1 but deliberately closes the connection before sending its response. The client sees a communication failure without receiving an order ID. It does not yet know the business outcome. A retry might recover the missing order ID, or it might create a second order.",
     "sections": [
       {
         "heading": "Separate the request, the effect, and the response",

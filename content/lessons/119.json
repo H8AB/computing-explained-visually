@@ -140,7 +140,7 @@
         }
       ],
       "caption": "Synthetic gate: at most 2 failures in 100; both application versions support schema 1. Data and external side effects require separate recovery.",
-      "alt": "Accepted release A,C1,schema 1 changes to candidate B,C2,schema 1. Eight failed canary requests out of 100 exceed the 2% policy; promotion is rejected and both artifact and configuration are restored."
+      "alt": "The rollout compares artifact A with configuration C1 against artifact B with C2. Both use schema 1. Eight of 100 canary requests fail, exceeding the 2% limit. The team halts the rollout and restores A and C1 together."
     }
   },
   "zh": {
@@ -261,7 +261,7 @@
         }
       ],
       "caption": "合成门槛为100次最多失败2次；A、B都兼容数据结构1。数据写入和外部操作另行恢复。",
-      "alt": "已验收A、C1、结构1切换候选B、C2、结构1。100个灰度请求失败8个，超过2%门槛，拒绝推广并同时恢复产物和配置。"
+      "alt": "稳定版本使用产物 A 和配置 C1，候选版本使用产物 B 和配置 C2，两者都兼容数据结构 1。灰度测试中 100 个请求失败 8 个，超过 2% 的上限，因此停止扩大发布，同时恢复 A 和 C1。"
     }
   },
   "sources": [

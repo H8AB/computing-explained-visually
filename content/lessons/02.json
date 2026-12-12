@@ -27,8 +27,8 @@
   ],
   "zh": {
     "title": "计算机的输入、处理与输出",
-    "dek": "计算按规则处理信息表示、改变状态，不只是做数字运算。",
-    "scenario": "三件商品的标价是 12 元、8 元和 3 元。购物车满 20 元减 2 元。页面最后显示 21 元，看起来只是一次加减法。真正让计算机能完成这件事的，是我们先把商品、金额和优惠规则说得足够清楚。",
+    "dek": "计算机怎样从三个标价算出应付金额？每处理一件商品，小计就会按规则更新。",
+    "scenario": "假设一家商店的三件商品分别标价 12 元、8 元和 3 元。商品小计满 20 元减 2 元，每单只减一次。页面最后显示 21 元，看起来只是一次加减法。真正让计算机能完成这件事的，是我们先把商品、金额和优惠规则说得足够清楚。",
     "sections": [
       {
         "heading": "先把现实变成可处理的表示",
@@ -51,11 +51,11 @@
         "paragraphs": [
           "在加总过程中，总额依次是 0、12、20、23。每一步的中间结果就是状态的一部分；下一个要读取的商品位置也是状态。只看最终的 21，无法解释过程，沿着状态变化却能看清优惠何时应用。",
           "状态也有自己的约束。例如每次加入一件商品后，总额应等于已经读过的金额之和。这样的关系可以帮助我们发现漏算或重复计算。以后讲程序正确性时，我们会把这些始终应成立的关系称为不变量。",
-          "状态不仅包含当前小计，还包含处理到第几件商品。两者一起跟踪，才容易看出漏加与重复累加。小计等于已处理金额之和，这一关系适用于折扣前；减去优惠之后，应付款需要另一条关系来描述。检查条件必须说明适用阶段，不能把中间状态与最终结果混用。后续再发展完整正确性论证，本课的一条成功轨迹还不能证明所有输入都正确。"
+          "假设程序只读了前两件商品，记录却是“已处理 2 件，小计 18 元”。此时 12 + 8 应该等于 20，差额 2 元提示我们检查是否提前扣了优惠。到了结算阶段，21 元恰好比商品总价少 2 元，这次差额符合规则。同一个检查条件有适用阶段，一次计算正确也无法证明程序对所有输入都正确。"
         ]
       },
       {
-        "heading": "算得正确，还要问算的是否是对的问题",
+        "heading": "算出的金额包括配送费吗？",
         "paragraphs": [
           "如果配送费未被输入，程序无法凭空把它计入。一个过程完全遵循既定规则，并不说明规则完整，也不说明输入真实。检查结果时，需要分别检查输入、规则、执行过程，以及输出是否回答了原先的问题。",
           "“输入—处理—输出”是理解有限任务的好入口。音乐播放器、聊天服务和操作系统则会持续接收新事件，没有一个日常意义上的最终结束。它们仍在反复读取信息、改变状态并产生输出。",
@@ -89,7 +89,7 @@
         }
       ],
       "caption": "这是一个有明确结束条件的教学模型。规则把输入变为结果；“不含运费”的说明提醒我们，正确结果依赖所选择的模型。",
-      "alt": "账单计算的五个阶段：现实问题、输入表示、状态加总、优惠判断和带适用范围的结果。"
+      "alt": "依次加入 12、8、3 元，小计从 0 变为 12、20、23 元。满 20 元后每单减 2 元，最终应付 21 元，不含配送费。"
     },
     "walkthrough": [
       {
@@ -173,11 +173,11 @@
         ]
       },
       {
-        "heading": "State records where the process has reached",
+        "heading": "State tracks progress through the calculation",
         "paragraphs": [
           "During addition, the total becomes 0, 12, 20 and 23. These intermediate values are part of the state. The position of the next item is another part. The final number 21 hides the process; a state trace shows exactly when the discount was applied.",
           "State can obey useful constraints. After each addition, the total should equal the sum of the amounts already read. This relationship helps reveal missing or duplicated items. Later, we will call a relationship that should remain true at the relevant steps an invariant.",
-          "The state includes an item position as well as the running sum. Tracking both explains why an amount was skipped or added twice. The prefix-sum relationship holds before discounting; after subtracting the discount, a different relationship describes the final payable amount. A useful check must name the stage where it applies. More systematic correctness arguments are developed later, rather than pretending that one successful trace proves every input."
+          "Suppose the trace says “2 items processed, subtotal $18.” The two prices add up to $20, so the $2 gap suggests checking whether the discount ran too early. At checkout, a $2 gap between the $23 subtotal and the $21 amount due is exactly what the rule requires. The check depends on the stage, and one successful trace cannot prove correctness for every input."
         ]
       },
       {
@@ -215,7 +215,7 @@
         }
       ],
       "caption": "This teaching model has a definite stopping point. Rules transform its inputs into a result. Stating that delivery is excluded makes the model's boundary visible.",
-      "alt": "Five stages of a bill calculation: the question, represented inputs, running totals, a discount decision and an interpreted output."
+      "alt": "Adding $12, $8 and $3 takes the subtotal from $0 to $12, $20 and $23. The order qualifies for one $2 discount, leaving $21 due before delivery."
     },
     "walkthrough": [
       {

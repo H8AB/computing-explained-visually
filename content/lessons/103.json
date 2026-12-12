@@ -58,7 +58,7 @@
   ],
   "en": {
     "title": "Model training, data splits and data leakage",
-    "dek": "Compute a complete gradient update, then protect the boundary between fitting and evidence.",
+    "dek": "Work through one gradient update, then split the data to keep test information out of training and model selection.",
     "scenario": "A team sees a lower loss and wants to claim a better AI system. The arithmetic and the independent assessment answer different questions.",
     "sections": [
       {
@@ -195,7 +195,7 @@
   },
   "zh": {
     "title": "模型训练、数据划分与数据泄漏",
-    "dek": "复算完整梯度更新，再保护拟合过程与独立证据之间的边界。",
+    "dek": "复算一次梯度更新，再看怎样划分数据，避免测试信息影响训练和模型选择。",
     "scenario": "团队看到损失下降，想据此宣称AI系统更好。计算做对与评估独立，回答的是不同问题。",
     "sections": [
       {

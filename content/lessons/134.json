@@ -58,7 +58,7 @@
       {
         "heading": "AI-generated SQL needs transaction-aware evidence",
         "paragraphs": [
-          "Current SQLite documentation distinguishes isolation, transaction control and conflict algorithms; its December 7,2026 release history also illustrates that runtime features and fixes evolve. Record the actual sqlite3 library version rather than assuming an installed Python version implies the newest SQLite. The offline example’s maintained scope is its tested sequential WAL scenario.",
+          "Current SQLite documentation distinguishes isolation, transaction control and conflict algorithms; its December 7, 2026 release history also illustrates that runtime features and fixes evolve. Record the actual sqlite3 library version rather than assuming an installed Python version implies the newest SQLite. The offline example’s maintained scope is its tested sequential WAL scenario.",
           "An AI tool can produce individually valid UPDATE and INSERT statements while omitting the transaction that connects their business meaning. Review the success and failure paths, actual row counts and reader visibility. A database commit also cannot atomically charge an external payment service; that requires another workflow with idempotency and reconciliation beyond this local example."
         ]
       }

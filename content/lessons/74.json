@@ -27,7 +27,7 @@
   "poster_revision": "0.7.0",
   "en": {
     "title": "Message transactions, retries and deduplication",
-    "dek": "Commit the intention to deliver, then make repetition safe at the receiving boundary.",
+    "dek": "Save the message and its outbox entry together, then let the recipient recognize retries and keep one copy.",
     "scenario": "A server saves Alice’s message and crashes before sending it. Another run delivers it but loses the acknowledgement. One design must handle both gaps without inventing a global transaction.",
     "sections": [
       {
@@ -88,7 +88,7 @@
         }
       ],
       "caption": "The atomic boundary surrounds only the server’s own two table writes.",
-      "alt": "One transaction encloses messages and outbox; a separate recipient transaction is connected by two attempts, with the first acknowledgement lost."
+      "alt": "The sender commits the message and its outbox entry together. The receiver commits its own inbox record. After the first acknowledgement is lost, the sender retries with m1. The receiver recognizes the duplicate and keeps one row."
     },
     "walkthrough": [
       {
@@ -144,7 +144,7 @@
   },
   "zh": {
     "title": "消息事务、重试与去重",
-    "dek": "先保存投递意图，再让接收边界能够安全处理重复。",
+    "dek": "把消息和待投递记录一起保存，再让接收端识别重试，避免同一条消息存两份。",
     "scenario": "服务端存下消息，却在发送前崩溃；另一次运行中消息已经送达，确认却丢了。同一个设计怎样处理这两个缺口，而不虚构一个跨系统的全局事务？",
     "sections": [
       {
@@ -205,7 +205,7 @@
         }
       ],
       "caption": "原子边界只包住服务端自己的两张表写入。",
-      "alt": "一个事务框包住消息表与待发表；另一个接收端事务通过两次投递和首次丢失确认与之相连。"
+      "alt": "发送端在同一事务中保存消息和待投递记录。接收端独立提交收件记录。第一次确认丢失后，发送端沿用 m1 重试，接收端识别出重复操作，收件箱仍只有一行。"
     },
     "walkthrough": [
       {

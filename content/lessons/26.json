@@ -48,7 +48,7 @@
   "zh": {
     "title": "CPU 指令执行与缓存",
     "dek": "跟踪40变成42，再看重叠执行、数据复用与并行怎样影响整体。",
-    "scenario": "照片编辑器把一个教学亮度值增加二。先跟踪寄存器变化，再看整张照片的处理，理解大量同类操作如何共享指令和数据。",
+    "scenario": "假设照片编辑器把一个像素的亮度值从 40 调到 42。先跟踪寄存器变化，再看整张照片的处理，理解大量同类操作如何共享指令和数据。",
     "sections": [
       {
         "heading": "沿一条指令跟踪一个值",
@@ -185,7 +185,7 @@
   "en": {
     "title": "CPU instructions and caches",
     "dek": "Trace 40 → 42, then see how overlap, reuse and parallelism change the whole workload.",
-    "scenario": "A photo editor increases a small teaching brightness value by two. Follow its register change, then step back to examine what happens when many such operations share instructions and data.",
+    "scenario": "In this example, a photo editor increases a brightness value from 40 to 42. Follow its register change, then step back to examine what happens when many such operations share instructions and data.",
     "sections": [
       {
         "heading": "Follow a value through one instruction",
@@ -195,7 +195,7 @@
         ]
       },
       {
-        "heading": "Pipelines overlap work, not dependencies",
+        "heading": "Pipelines overlap instructions while respecting dependencies",
         "paragraphs": [
           "A pipeline can fetch a later instruction while an earlier one is being decoded or executed. The staggered strips in the poster show different instructions occupying different stages. This can improve the rate at which a long sequence completes, even when a single instruction does not finish sooner. Latency of one item and throughput of many items are different quantities.",
           "Overlap has limits. If a later instruction needs the value the earlier instruction has not yet produced, the hardware must preserve the required dependency. Branches change which instruction comes next, and a missing memory value can cause waiting. Stalls, forwarding and speculation are among real implementation techniques; the schematic does not claim every pipeline stays full or all processors use the same stages."

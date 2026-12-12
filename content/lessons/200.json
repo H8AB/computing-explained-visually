@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Synthetic teaching model; see assumptions.",
-      "alt": "1 · Identify the customer: Organisation pays the app supplier; employees use the assistant.；2 · Trace the service: App retrieves permitted excerpts, calls model API, returns an answer.；3 · Separate dependencies: Cloud/chips/power support production; payment paths differ from request paths.；4 · Handle the outage: Model API unavailable → approved retrieval-only route; tell the user generation is unavailable."
+      "alt": "An employee asks a question. The app retrieves authorized documents and calls a model. During an outage it can disclose the interruption and show just the retrieved snippets. The organization pays the app provider, which pays suppliers. Cloud infrastructure, chips, networking, power and cooling support the service."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "教学模型，条件与限制见正文。",
-      "alt": "1 · 识别客户与用户: 组织向应用服务商付费，员工使用助手。；2 · 跟踪服务: 应用检索获准片段，调用模型API，再返回回答。；3 · 分开依赖关系: 云、芯片、电力支撑生产，付款路径不等于请求路径。；4 · 处理故障: 模型API不可用时走已批准的仅检索路径，告知生成服务不可用。"
+      "alt": "员工向知识助手提问，应用检索获准使用的资料并调用模型。模型服务中断时，应用可明确告知用户并仅展示检索片段。组织向应用服务商付款，服务商再向供应商付款。底层服务依赖云、芯片、网络、电力和冷却。"
     },
     "walkthrough": [
       {

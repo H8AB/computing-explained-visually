@@ -58,7 +58,7 @@
       {
         "heading": "Generated SQL needs both integrity and resource boundaries",
         "paragraphs": [
-          "SQLite 3.55.0, released December 7,2026, adds SQLITE_LIMIT_CTES to harden handling of hostile SQL inputs. That is a resource-limit control, separate from this lesson’s NOT NULL, CHECK, UNIQUE and foreign-key integrity rules. Current AI-assisted query tools make the distinction practical: a syntactically valid query may still be unauthorized, expensive or inconsistent with business meaning.",
+          "SQLite 3.55.0, released December 7, 2026, adds SQLITE_LIMIT_CTES to harden handling of hostile SQL inputs. That is a resource-limit control, separate from this lesson’s NOT NULL, CHECK, UNIQUE and foreign-key integrity rules. Current AI-assisted query tools make the distinction practical: a syntactically valid query may still be unauthorized, expensive or inconsistent with business meaning.",
           "The offline example executes ordinary SQLite operations against synthetic data and records the actual runtime version. It does not claim to run the newest library, reproduce a denial-of-service attack or validate a real AI SQL generator. Use explicit rules, trusted permissions and actual failure results as complementary evidence rather than treating any one mechanism as complete database safety."
         ]
       }

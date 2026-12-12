@@ -16,7 +16,7 @@
   "original_title_zh": "技术产业怎样创造和获取价值",
   "original_title_en": "How computing creates and captures value",
   "season": 17,
-  "poster_revision": "0.17.0",
+  "poster_revision": "0.18.0",
   "current_context_ids": [
     "s17-topic-201"
   ],
@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Synthetic teaching model; see assumptions.",
-      "alt": "1 · Fix the monthly ledger: 100 × ¥20 = ¥2000 revenue; fixed ¥1500; variable ¥0.03/request; all fictional CNY.; 2 · 10,000 requests: Cost ¥1800; surplus +¥200; average ¥0.18/request.; 3 · 20,000 requests: Cost ¥2100; surplus −¥100; average ¥0.105/request.; 4 · Check the integer boundary: 16,666 costs ¥1999.98; 16,667 costs ¥2000.01; continuous balance 16,666⅔."
+      "alt": "A fictional AI service earns ¥2,000 a month and spends ¥1,500 plus ¥0.03 per request. As volume doubles from 10,000 to 20,000 requests, average cost falls from ¥0.18 to ¥0.105 while a ¥200 monthly surplus turns into a ¥100 loss. At 16,666 requests the service has ¥0.02 left. At 16,667 it loses ¥0.01."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "教学模型，条件与限制见正文。",
-      "alt": "1 · 固定月度台账: 100×20元=2000元收入；固定1500元；每次0.03元；均为虚构人民币价格。；2 · 10000次请求: 成本1800元；结余+200元；平均每次0.18元。；3 · 20000次请求: 成本2100元；结余−100元；平均每次0.105元。；4 · 检查整数边界: 16666次成本1999.98元；16667次成本2000.01元；连续平衡16666⅔。"
+      "alt": "虚构的AI助手每月收入2000元，固定成本1500元，每次请求另需0.03元。请求从1万次增至2万次时，平均每次成本从0.18元降至0.105元，月结余却从200元变为亏损100元。16666次尚余0.02元，16667次亏损0.01元。"
     },
     "walkthrough": [
       {
@@ -242,7 +242,7 @@
     },
     "ai": {
       "title": "机制中的AI",
-      "body": "AI长度、重试与工具调用会使统一成本假设失准。"
+      "body": "输入和输出的长度、重试次数与工具调用都会影响每次AI请求的实际成本。"
     },
     "takeaways": [
       "明确币种、时段与计费数量。",

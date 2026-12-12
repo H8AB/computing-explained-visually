@@ -37,7 +37,7 @@
       {
         "heading": "Define neighboring datasets and a bounded contribution",
         "paragraphs": [
-          "Differential privacy describes a randomized mechanism across neighboring inputs. Here neighbors differ by adding or removing one person’s record, and each person contributes at most one to a diabetes count. The four-record dataset D has count 2. Neighbor D′ contains those same four records plus one new diabetic person, giving count 3. The maximum count change is sensitivityΔ=1.",
+          "Differential privacy describes a randomized mechanism across neighboring inputs. Here neighbors differ by adding or removing one person’s record, and each person contributes at most one to a diabetes count. The four-record dataset D has count 2. Neighbor D′ contains those same four records plus one new diabetic person, giving count 3. The maximum count change is sensitivity Δ = 1.",
           "For an ideal Laplace mechanism, release M(D)=count(D)+Z where Z follows Laplace(0,b) and b=Δ/epsilon. With epsilon 1, b=1. The guarantee concerns every pair of allowed neighboring datasets and every output event: the probabilities differ by at most an exp(epsilon) multiplicative factor. Both the adjacency definition and contribution bound are necessary parts of the stated guarantee."
         ]
       },
@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Re-identification links records; differential privacy bounds a randomized release mechanism.",
-      "alt": "ZIP 02139+age 29 singles out one row; Counts 2 and 3; sensitivity 1; Laplace scale 1; density ratio e at z=2; Fixed draws are not DP; two-release bound 2"
+      "alt": "In the fictional table, ZIP code 02139 and age 29 identify one row even after names are removed. Neighboring datasets have counts 2 and 3, with sensitivity 1. At output 2 the density ratio is e for Laplace noise of scale 1. A fixed offset gives no such protection. Two releases with ε = 1 each have a combined bound of 2 under basic composition."
     },
     "walkthrough": [
       {
@@ -206,7 +206,7 @@
         }
       ],
       "caption": "重识别关联记录，差分隐私约束随机发布机制。",
-      "alt": "邮编02139+年龄29匹配唯一行; 计数2与3，敏感度1; 拉普拉斯尺度1，z=2处密度比e; 固定噪声不是差分隐私；两次组合界限2"
+      "alt": "在虚构表格中，邮编02139和年龄29仍能锁定唯一一行。相邻数据集的计数分别为2和3，敏感度为1。拉普拉斯噪声的尺度为1时，输出为2处的密度比为e。固定加一个数无法提供同样的保护。两次发布各用ε=1，基本组合给出的上界是2。"
     },
     "walkthrough": [
       {

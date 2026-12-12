@@ -38,7 +38,7 @@
       {
         "heading": "Follow an ideal 16-candidate search",
         "paragraphs": [
-          "Assume N=16 states, exactly one marked state and error-free operations. Initially each amplitude is 1/4, so the marked probability is 1/16=6.25%. In one iteration the oracle changes its amplitude to −1/4; the mean becomes 7/32. Reflection maps each amplitude a to 2×mean−a, giving the marked amplitude 11/16 and the others 3/16. The marked probability is then 121/256≈47.27%.",
+          "Assume N=16 states, exactly one marked state and error-free operations. The English poster marks state 9 and the Chinese poster marks state 10. All states start with equal amplitudes and each step treats all unmarked states alike, so the choice of target index leaves the success probability unchanged. Initially each amplitude is 1/4, so the marked probability is 1/16=6.25%. In one iteration the oracle changes its amplitude to −1/4; the mean becomes 7/32. Reflection maps each amplitude a to 2×mean−a, giving the marked amplitude 11/16 and the others 3/16. The marked probability is then 121/256≈47.27%.",
           "After two and three iterations the marked probabilities are about 90.84% and 96.13%. In general, with sin²θ=1/16, the probability after r iterations is sin²((2 r+1)θ). Three iterations use three phase-oracle queries plus diffusion and other gates; measurement still may miss, and a returned candidate can be checked. More iterations are not always better, because amplification can rotate past the optimum. These are calculated ideal probabilities, not quantum-hardware measurements or a CPU timing comparison."
         ]
       },
@@ -79,7 +79,7 @@
         }
       ],
       "caption": "The probabilities come from an ideal single-target amplitude calculation. They are not a hardware benchmark. P versus NP and the unrestricted halting result retain their separate mathematical status.",
-      "alt": "Sixteen equal candidate states feed a phase oracle and reflection loop. A probability progression rises to 96.13% after three iterations; a measurement yields one candidate, then a checker verifies it. An AI-proposed breakthrough is routed to theorem, experiment and scope checks."
+      "alt": "Sixteen candidate states with equal initial amplitudes feed a phase oracle and reflection loop. A probability progression rises to 96.13% after three iterations; a measurement yields one candidate, then a checker verifies it. An AI-proposed breakthrough is routed to theorem, experiment and scope checks."
     },
     "walkthrough": [
       {
@@ -171,7 +171,7 @@
       {
         "heading": "跟踪16个候选项的理想搜索",
         "paragraphs": [
-          "假设 N=16，恰好一个目标，所有操作无误差。初始各振幅均为1/4，目标概率为1/16=6.25%。第一次查询把目标振幅改为−1/4，此时平均振幅为7/32。反射将振幅 a 变成2×平均值−a，因此目标振幅变为11/16，其他振幅变为3/16；目标概率为121/256，约47.27%。",
+          "假设 N=16，恰好一个目标，所有操作无误差。中文版图中标记的是编号 10，英文版标记的是编号 9。各候选项的初始振幅相同，每轮都只区分目标和非目标，所以更换目标编号不会改变成功概率。初始各振幅均为1/4，目标概率为1/16=6.25%。第一次查询把目标振幅改为−1/4，此时平均振幅为7/32。反射将振幅 a 变成2×平均值−a，因此目标振幅变为11/16，其他振幅变为3/16；目标概率为121/256，约47.27%。",
           "两次和三次迭代后，目标概率约为90.84%和96.13%。一般地，令 sin²θ=1/16，r 次迭代后的成功概率为 sin²((2r+1)θ)。三次迭代用了三次相位 oracle 查询，还要执行反射及其他量子门；测量仍可能失败，返回候选也可继续核对。迭代并非越多越好，因为概率放大可能转过最佳位置。这是理想概率计算，不是量子硬件实测，更不是与 CPU 的计时比较。"
         ]
       },

@@ -85,7 +85,7 @@
         }
       ],
       "caption": "One graph, two objectives: fewest edges or least total cost.",
-      "alt": "The five-edge directed graph has routes S-B-T costing 5 in2 edges and S-A-C-T costing 3 in3 edges . BFS explores a FIFO queue and returns the fewer-edge route. Dijkstra settles S0,A1,C2,T3 and returns the lower-cost route; weights must be nonnegative and stale heap entries are skipped."
+      "alt": "The graph has five directed edges. BFS takes S–B–T, the shortest route by edge count, with 2 edges and cost 5. Dijkstra’s algorithm settles S at 0, A at 1, C at 2 and T at 3, finding S–A–C–T with 3 edges and cost 3. It assumes nonnegative weights and skips stale heap entries."
     },
     "walkthrough": [
       {

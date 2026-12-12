@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 — 2026-12-12
+
+- Add eight bilingual learning paths, cross-language search with aliases and topic filters, a searchable glossary, topic links, bookmarks and local progress.
+- Keep the original 17 seasons, 204 lessons and eight math cards. Provide 424 WebP previews, full-size PNG downloads, a mobile strip view and touch zoom.
+- Revise passages in 98 lessons and replace six GPT posters. See the [review record](reviews/reading-2026-12-12/) for the examples, checks and limits.
+
 ## 0.17.1 — 2026-12-12
 
 - Publish the eight original M01–M08 math cards in English and Chinese, with 16 GPT illustrations and worked calculations. Keep all 17 seasons, 72 units and 204 lessons at their existing URLs.

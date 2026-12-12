@@ -117,8 +117,8 @@
           "detail": "One RGB pixel: (188, 188, 0)"
         }
       ],
-      "caption": "Rotate first, then crop, then decode/average/encode. Directly averaging encoded channels instead gives (128, 128, 0). The original and thumbnail payloads are 24 and 3 bytes, excluding overhead.",
-      "alt": "Rotate first, then crop, then decode/average/encode. Directly averaging encoded channels instead gives (128, 128, 0). The original and thumbnail payloads are 24 and 3 bytes, excluding overhead."
+      "caption": "Rotate the 4 × 2 image clockwise, crop its top-left 2 × 2 pixels and average them. Averaging encoded values gives RGB (128, 128, 0). Averaging linear light and re-encoding gives (188, 188, 0). The original and one-pixel thumbnail use 24 and 3 bytes of raw RGB data.",
+      "alt": "Rotate the 4 × 2 image clockwise, crop its top-left 2 × 2 pixels and average them. Averaging encoded values gives RGB (128, 128, 0). Averaging linear light and re-encoding gives (188, 188, 0). The original and one-pixel thumbnail use 24 and 3 bytes of raw RGB data."
     },
     "walkthrough": [
       {
@@ -186,7 +186,7 @@
   },
   "zh": {
     "title": "照片方向、颜色与缩略图",
-    "dek": "逐个跟踪像素旋转、裁切，再计算在线性光强中平均的缩略图。",
+    "dek": "跟踪像素在旋转和裁切后的位置，再比较两种求平均值的方法如何影响缩略图的颜色。",
     "scenario": "AI相册助手接收的可能只是缩略图。几何与颜色处理流程，决定哪些源证据真正到达模型。",
     "sections": [
       {
@@ -250,8 +250,8 @@
           "detail": "单个RGB像素：(188,188,0)"
         }
       ],
-      "caption": "先旋转，再裁切，再解码、平均与编码。直接平均编码通道得到(128,128,0)。原图和缩略像素负载为24与3字节，未含其他开销。",
-      "alt": "先旋转，再裁切，再解码、平均与编码。直接平均编码通道得到(128,128,0)。原图和缩略像素负载为24与3字节，未含其他开销。"
+      "caption": "将 4 × 2 像素的原图顺时针旋转 90°，裁出左上角的 2 × 2 像素。直接平均编码值得到 RGB (128,128,0)，转成线性光强后平均再编码得到 (188,188,0)。只算 RGB 数据，原图占 24 字节，单像素缩略图占 3 字节。",
+      "alt": "将 4 × 2 像素的原图顺时针旋转 90°，裁出左上角的 2 × 2 像素。直接平均编码值得到 RGB (128,128,0)，转成线性光强后平均再编码得到 (188,188,0)。只算 RGB 数据，原图占 24 字节，单像素缩略图占 3 字节。"
     },
     "walkthrough": [
       {

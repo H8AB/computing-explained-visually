@@ -85,7 +85,7 @@
         }
       ],
       "caption": "Indices belowlo are<x; indices at or abovehi are≥x.",
-      "alt": "Three array snapshots shrink a half-open unresolved interval without discarding the first equal insertion boundary."
+      "alt": "Find the first value at least 4 in [2,4,4,7,9,12]. Three comparisons shrink the half-open interval from [0,6) to [0,3), then [0,1), then [1,1). The first 4 is at index 1."
     },
     "walkthrough": [
       {
@@ -210,7 +210,7 @@
         }
       ],
       "caption": "lo之前<x；hi及之后≥x。",
-      "alt": "三幅数组快照收缩半开未决区间，保留第一个相等值的插入边界。"
+      "alt": "在有序数组 [2,4,4,7,9,12] 中查找第一个不小于 4 的位置。三次比较将半开区间从 [0,6) 缩小到 [0,3)、[0,1)，最后是 [1,1)，返回下标 1。"
     },
     "walkthrough": [
       {

@@ -24,7 +24,7 @@
   "minutes": 20,
   "en": {
     "title": "Integer overflow and floating-point error",
-    "dek": "A number format chooses which values exist and what happens between them.",
+    "dek": "A number format determines which values you can represent. Rounding rules decide what happens between them.",
     "scenario": "An inventory counter, an invoice and an AI tensor may all use numbers, but their ranges, rounding and failure policies differ.",
     "sections": [
       {
@@ -90,7 +90,7 @@
     "walkthrough": [
       {
         "title": "Fix the integer contract",
-        "text": "Eight unsigned bits represent 0..255;250+10 is mathematically 260."
+        "text": "Eight unsigned bits represent 0 through 255. The exact sum of 250 and 10 is 260."
       },
       {
         "title": "Apply the chosen policy",

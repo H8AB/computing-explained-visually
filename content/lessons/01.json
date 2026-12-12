@@ -34,7 +34,7 @@
   "zh": {
     "title": "计算机系统全景",
     "dek": "从点开一张商品图片开始，看见设备、网络、服务、数据和人怎样共同完成一件小事。",
-    "scenario": "你在购物应用里点开一件商品。图片出现，库存更新，推荐列表也变了。屏幕上的动作只有一下，背后却可能有许多设备与服务参与。我们先梳理这些部分如何协作，再逐层分析各自的机制。",
+    "scenario": "你在购物应用里点开一件商品。图片出现，页面刷新了库存信息，推荐列表也变了。屏幕上的动作只有一下，背后却可能有许多设备与服务参与。我们先梳理这些部分如何协作，再逐层分析各自的机制。",
     "sections": [
       {
         "heading": "屏幕只是系统的一个入口",
@@ -171,7 +171,7 @@
         "paragraphs": [
           "Your device turns a touch location into an event the app can handle. The app decides what happens next. It may display a photo already stored locally or request new information over a network. A click does not necessarily contact a remote computer.",
           "The client is the role close to the user: it initiates requests or presents results. A browser or phone app can be a client. Inside the device, a processor executes instructions, memory holds working information and storage preserves files. The interface makes some of this activity visible.",
-          "Follow the fictional product B001. The client can send that identifier rather than a photograph of the screen; the service looks up its own record and returns price 49.99 USD and an availability field. The client interprets those fields to draw the page. A response can be valid data while the client fails to render it, so an empty screen alone does not locate the fault."
+          "Follow the fictional product B001. The client can send that identifier rather than a photograph of the screen; the service looks up its own record and returns a price of USD 49.99 and an availability field. The client interprets those fields to draw the page. A response can be valid data while the client fails to render it, so an empty screen alone does not locate the fault."
         ]
       },
       {
@@ -179,7 +179,7 @@
         "paragraphs": [
           "A request can reach server-side software, which checks a product identifier, reads stock records and returns a response. The app then turns that response into a display. Rendering a page and preserving a business record are separate responsibilities, even when one machine performs both.",
           "A service provides a capability through an agreed interface. A large product may combine many services; a smaller one may place several functions in one program. Our map separates responsibilities. It does not prescribe one architecture for every product.",
-          "A successful product lookup does not reserve the last item. Another customer may buy it before this user checks out. Reading a price, creating an order and confirming payment are different operations with different consequences. Caches can shorten waits, but a saved copy may be older than the authoritative record; later ordering steps must establish the facts they actually promise."
+          "A successful product lookup does not reserve the last item. Another customer may buy it before this user checks out. Reading a price, creating an order and confirming payment are different operations with different consequences. Caches can shorten waits, but a saved copy may be older than the authoritative record; before confirming the order, the service must check availability again and reserve the stock."
         ]
       },
       {

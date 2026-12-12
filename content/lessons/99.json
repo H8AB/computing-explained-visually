@@ -85,7 +85,7 @@
         }
       ],
       "caption": "A fixed-membership, highest-version teaching model. The 20→10 counterexample shows why overlap alone is not a linearizability protocol. Stock counts are fictional item quantities.",
-      "alt": "Three replica states show an acknowledged write, an unacknowledged partial write, a stale single-copy observation and two two-replica reads that return 20 then 10."
+      "alt": "A and B acknowledge v1 with count 10 while C still shows 0. A later write of 20 reaches only C. Reading B and C returns 20, then reading A and B returns 10, even though each read uses two replicas."
     },
     "walkthrough": [
       {
