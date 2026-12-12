@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.1 — 2026-12-12
+
+- Publish the eight original M01–M08 math cards in English and Chinese, with 16 GPT illustrations and worked calculations. Keep all 17 seasons, 72 units and 204 lessons at their existing URLs.
+- Connect the gallery to navigation, search, bookmarks, the curriculum and 30 individual lessons. Retain section-aware language switching, image downloads, zoom and script-free reading.
+- Add verified sources, image history and 16 offline math tests to the release checks.
+
 ## 0.17.0 — 2026-12-12
 
 - Publish only seasons 16–17: 24 bilingual topic articles (181–204) and 48 new built-in GPT teaching posters.

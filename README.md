@@ -10,7 +10,22 @@ An open illustrated course connecting computer science to everyday life, real
 work, and AI. Start with a familiar question, open the mechanism, follow a
 complete example, and return to the real-world tradeoffs.
 
-**17 seasons: 204 image-led lessons, 408 GPT teaching posters, in selectable English and Chinese.**
+**17 seasons, 204 lessons and 8 math cards. Choose English or Chinese for all 424 GPT teaching posters.**
+
+## [Math for computing](https://h8ab.github.io/computing-explained-visually/en/math/)
+
+Eight bilingual cards link to 30 lessons. Open one as needed or read them in sequence.
+
+- [M01 · Document access for AI assistants](https://h8ab.github.io/computing-explained-visually/en/math/m01/) · Logic, sets and functions
+- [M02 · How algorithm workloads grow](https://h8ab.github.io/computing-explained-visually/en/math/m02/) · Logarithms, growth and orders of magnitude
+- [M03 · Vectors and Dot Products in AI Search](https://h8ab.github.io/computing-explained-visually/en/math/m03/) · Vectors, matrices and dot products
+- [M04 · Conditional Probability in AI Spam Filters](https://h8ab.github.io/computing-explained-visually/en/math/m04/) · Probability, conditional probability and expectation
+- [M05 · Gradient descent in AI training](https://h8ab.github.io/computing-explained-visually/en/math/m05/) · Derivatives, gradients and optimization
+- [M06 · Confidence intervals in AI evaluation](https://h8ab.github.io/computing-explained-visually/en/math/m06/) · Statistics, experiments and uncertainty
+- [M07 · Proving a loop correct](https://h8ab.github.io/computing-explained-visually/en/math/m07/) · Proof, induction and invariants
+- [M08 · Data compression with binary trees](https://h8ab.github.io/computing-explained-visually/en/math/m08/) · Graphs, counting and information
+
+[Worked examples and results](examples/math-cards/) · [Artwork, prompts and review notes](visual-assets/math/) · [Bilingual text and sources](content/math/)
 
 **v0.4.1 reviewed the titles and language of all 48 then-published lessons.** Main titles name the computing topic directly; case studies and methods appear below them. Chinese and English wording, units and source explanations are reviewed together.
 
@@ -342,6 +357,7 @@ Python 3.9+ and the standard library build the course and run the Python demonst
 python3 scripts/check_content.py
 python3 scripts/check_curriculum.py
 python3 scripts/check_visuals.py
+python3 scripts/check_math.py
 python3 scripts/check_examples.py
 python3 -m unittest discover -s examples/bill-analyzer -v
 python3 scripts/build.py
@@ -359,7 +375,7 @@ section-preserving language switching.
 - `content/lessons/`: bilingual structured source, diagrams and source records.
 - `scripts/`: static publisher and release checks.
 - `site-assets/`: CSS, small browser enhancements and project artwork.
-- `visual-assets/`: 408 GPT-generated PNG posters, exact prompts and per-image review records.
+- `visual-assets/`: 424 GPT-generated PNG posters, exact prompts and per-image review records.
 - `docs/`: generated visual gallery, image-led pages, PNG posters and supplementary SVG outputs.
 - `examples/`: complete Python/browser demonstrations and synthetic data.
 - `radar/`: dated, bilingual AI observations with evidence limits.
@@ -367,7 +383,7 @@ section-preserving language switching.
 
 ## Editorial status and future scope
 
-Version 0.17.0 (17 seasons, 2026-12-12) was produced with AI assistance and checked for bilingual structure,
+Version 0.17.1 (17 seasons, 2026-12-12) was produced with AI assistance and checked for bilingual structure,
 sources, internal links and example behavior. It has not undergone independent
 expert peer review or a learner study. Corrections and independent reproduction
 are welcome. Current sources for seasons 01–04 were checked on 2026-12-06, and seasons 05–08 sources and dated context on 2026-12-07. Season 09 research and source checks span 2026-12-07–08, with actual dates retained per record. Seasons 10–13 retain source observations from 2026-12-10–2026-12-11 in their individual records. Seasons 14–15 retain source observations from 2026-12-11 in their individual records. Seasons 16–17 retain source observations from 2026-12-12 in their individual records. Earlier observations remain archived. A verification date is not a claim

@@ -17,6 +17,7 @@ jobs:
       - run: python scripts/check_depth_review.py
       - run: python scripts/check_title_language_review.py
       - run: python scripts/check_visuals.py
+      - run: python scripts/check_math.py
       - run: python -m unittest discover -s examples/bill-analyzer -v
       - run: python -m unittest discover -s examples/order-store -v
       - run: python -m unittest discover -s examples/retry-service -v

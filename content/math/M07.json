@@ -1,0 +1,82 @@
+{
+  "id": "M07",
+  "zh": {
+    "title": "程序正确性证明",
+    "dek": "三次 AI 请求共用了多少个词元？用循环不变量证明程序对任意长度的记录都能算对。",
+    "alt": "三条记录分别有 3、5、2 个词元。逐条累加，累计数从 0 变成 3、8、10，剩余条数从 3 减到 0。重复记录也会被计入。",
+    "sections": [
+      [
+        "先说清楚要证明什么",
+        "词元是模型处理文本等信息时使用的单位。这里每条记录只写一次请求的输出词元数。假设有一份固定的列表 a，长度为 n，数值都是非负整数，加法不会溢出。程序的目标是停下来，并返回列表里所有数字的总和。列表为空时应返回 0。"
+      ],
+      [
+        "为什么要看每一轮的开头",
+        "用 i 表示已读条数，S 表示累计数。记录从第 0 条开始编号。只要 i < n，就先执行 `S = S + a[i]`，再执行 `i = i + 1`。每次判断是否继续时，0 ≤ i ≤ n，S 恰好等于前 i 条的和。这句每次都成立的话叫循环不变量。两个赋值之间，S 已经变了，i 还没变，因此检查的时机很重要。"
+      ],
+      [
+        "从三次加法到数学归纳法",
+        "开始时 i 和 S 都为 0，空列表的和也是 0。假设读完前 i 条时不变量成立。只要 i < n，a[i] 就是下一条。加上它再把 i 增加 1，累计数恰好覆盖前 i + 1 条。这就是归纳步骤。代入图里的数据，(i, S) 依次是 (0, 0)、(1, 3)、(2, 8)、(3, 10)。归纳步骤没有依赖这三个特定数值，所以也适用于其他符合条件的列表。"
+      ],
+      [
+        "为什么一定会结束",
+        "还剩 n − i 条。这个数是非负整数，每轮恰好减 1，所以循环不可能无限执行。退出时 i ≥ n，而不变量保证 i ≤ n，合起来得到 i = n。此时 S 正好覆盖全部记录。如果漏掉更新 i 的那一行，输入非空时就无法保证结束。"
+      ],
+      [
+        "程序算对了，账单为什么还会错",
+        "假如第一条记录重复上报，列表变成 3、3、5、2，程序会正确地返回 13。核对真实用量还需要知道哪些记录属于同一次请求。直接按数值去重会误删两次恰好都输出 3 个词元的请求。应先明确一次用量的定义，再用可靠的事件标识核对重复、缺失和重试。"
+      ]
+    ],
+    "evidence": "2026 年 12 月 12 日核对的 OpenTelemetry 生成式 AI 约定中，`gen_ai.usage.output_tokens` 表示各模态的输出词元总数，已计入的推理词元不能再加一次。OTLP 1.12.0 也说明，发送端没收到确认时重发数据，接收端可能收到重复记录。图中数字为教学假设，不能直接用来核算某个平台的费用。"
+  },
+  "en": {
+    "title": "Proving a loop correct",
+    "dek": "How many tokens did three AI requests produce? A loop invariant explains why the counter works for lists of any length.",
+    "alt": "Requests produce 3, 5 and 2 tokens. The running total goes from 0 to 3 to 8 to 10 as the number of records left falls from 3 to 0. A duplicate counts again.",
+    "sections": [
+      [
+        "State the promise",
+        "A token is a unit a model uses to process information such as text. Each record here gives the output token count for one request. Assume a fixed list a of n nonnegative integers and addition without overflow. The program must stop and return the sum of all entries, including a sum of zero for an empty list."
+      ],
+      [
+        "Choose a checkpoint",
+        "Let i count the records read and S be their total. Index the list from zero. While i < n, run `S = S + a[i]` followed by `i = i + 1`. Each time we check the loop condition, 0 ≤ i ≤ n and S equals the sum of the first i counts. A statement that holds at each such checkpoint is a loop invariant. Timing matters. Between assignments S has changed but i has yet to catch up."
+      ],
+      [
+        "Turn a trace into an induction proof",
+        "Initially i and S are both zero, and the empty sum is zero. Suppose the invariant holds after i records. If i < n, a[i] is exactly the next count. Adding it and advancing i by one makes the invariant true for i + 1 records. That is the induction step. In the picture, (i, S) runs through (0, 0), (1, 3), (2, 8) and (3, 10). The step works for every allowed list because it never relies on those particular counts."
+      ],
+      [
+        "Show the loop must stop",
+        "The number of remaining records, n − i, is a nonnegative integer that falls by one per iteration. It cannot keep falling forever. At exit i ≥ n, and the invariant gives i ≤ n. So i = n and S covers the entire list. Leave out the increment of i and the loop can run forever on a nonempty input."
+      ],
+      [
+        "A correct sum can still produce the wrong bill",
+        "If the first record arrives twice, the list becomes 3, 3, 5, 2. The loop correctly returns 13. To reconcile actual usage, we need to know which records describe the same request. Deduplicating by value would discard a genuine second request that also produced 3 tokens. Define the unit of usage first, then check stable event identifiers for repeats, gaps and retries."
+      ]
+    ],
+    "evidence": "The OpenTelemetry GenAI conventions checked on 12 December 2026 use `gen_ai.usage.output_tokens` for output across modalities. Adding reasoning tokens already included in that count would double-count them. OTLP 1.12.0 describes how retries after a missing acknowledgement can duplicate records. The counts here are fictional and establish no provider’s billing policy."
+  },
+  "sources": [
+    {
+      "title": "Cornell CS 2112 · Loop invariants",
+      "url": "https://www.cs.cornell.edu/courses/cs2112/2016fa/lectures/lec_loopinv/",
+      "published": null,
+      "version": "2016 · Fall",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "OpenTelemetry · GenAI spans",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md",
+      "published": null,
+      "version": "main · gen_ai.usage.output_tokens",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "OpenTelemetry · OTLP Specification",
+      "url": "https://opentelemetry.io/docs/specs/otlp/",
+      "published": null,
+      "version": "1.12.0",
+      "observed": "2026-12-12"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "M05",
+  "zh": {
+    "title": "AI 训练中的梯度下降",
+    "dek": "模型把预计配送时间从 6 分钟改成 4 分钟。这一步为什么减去 2？",
+    "alt": "用一个参数 w 预测配送时间，目标值为 2。损失曲线在 w = 2 处最低。学习率取 0.25 时，w 从 6 依次变成 4、3、2.5，损失从 16 降到 0.25。学习率取 1 时，w 在 6 和 −2 之间来回跳动。",
+    "sections": [
+      [
+        "先把预测误差变成一个数",
+        "设想一个配送平台要预测一段短途骑行需要几分钟。先只看一张订单，实际用时 2 分钟。模型只记一个数 w，每次都预测 w 分钟。把预测值减去实际值再平方，得到损失 L(w) = (w − 2)²，单位是分钟的平方。初始值 w = 6，预测多了 4 分钟，损失为 16。平方让正负误差都受到惩罚，偏差越大，惩罚增加得越快。"
+      ],
+      [
+        "导数给出当前位置的斜率",
+        "把 w 增加一点 h，损失会改变 2(w − 2)h + h²。用这个变化量除以 h，再让 h 趋近于 0，就得到导数 g = 2(w − 2)。它描述当前位置上损失随参数变化的快慢。w = 6 时，g = 8，稍微减小 w 就能降低损失。w 小于 2 时，导数为负，应该往相反的方向走。在一个参数的情形下，梯度就只有这个导数。"
+      ],
+      [
+        "每走一步，都重新计算梯度",
+        "学习率 η 决定把梯度放大或缩小多少。用 w − ηg 作为新参数。取 η = 0.25，第一步得到 6 − 0.25 × 8 = 4，损失变为 4。此时梯度已变成 4，第二步得到 4 − 0.25 × 4 = 3，损失为 1。第三步得到 3 − 0.25 × 2 = 2.5，损失为 0.25。此时梯度为 1。每一步都把离目标的距离缩短一半，平方损失就只剩上一步的四分之一。"
+      ],
+      [
+        "方向对了，步子仍可能太大",
+        "用更新公式减去目标值 2，可以得到新误差等于旧误差乘以 (1 − 2η)。只有这个倍数的绝对值小于 1，非零误差才会逐步缩小。本例中，0 < η < 1 时收敛，η = 0.5 时一步到达最低点。若 η = 1，则 6 − 8 = −2，下一步又得到 −2 − (−8) = 6，损失一直是 16。负数是模型未经约束的输出，无法解释成真的配送时间。换一条损失曲线，合适的学习率也会变。"
+      ],
+      [
+        "有很多订单和参数时",
+        "加入路程 x，用 wx + b 预测用时，实际值记作 y。设误差 r = wx + b − y。固定其他参数，只看一个参数变化时的斜率，就得到偏导数。损失 r² 对误差的导数是 2r，而误差对 w 和 b 的偏导数分别是 x 和 1。依次相乘，得到损失对两个参数的偏导数 2rx 和 2r。这就是链式法则。把它们按顺序排在一起，就得到梯度。实际训练常取一小批订单，先把各自的梯度求平均，再同时更新两个参数。坡度会随抽到的订单而波动。用没参与调整参数的新订单检验效果，才能发现只适合旧路线、遇到雨天就失准的问题。"
+      ]
+    ],
+    "evidence": "PyTorch 在 2026 年 7 月 31 日更新的训练教程中，演示了清除旧梯度、反向传播求梯度和更新参数三个动作。求梯度和更新参数分开进行，换用其他优化算法时，步长的计算也可能改变。本例只用手算展示基本原理，未训练真实配送模型。"
+  },
+  "en": {
+    "title": "Gradient descent in AI training",
+    "dek": "How does a model decide to shave two minutes off a six-minute delivery estimate?",
+    "alt": "A one-parameter model predicts delivery time. Loss reaches its minimum at w = 2. A learning rate of 0.25 moves w from 6 to 4, 3 and 2.5, reducing loss from 16 to 0.25. With a rate of 1 the weight alternates between 6 and −2.",
+    "sections": [
+      [
+        "Give a prediction error a score",
+        "Imagine a delivery service predicting the duration of a short bike ride. Start with one order that took two minutes. The model stores one number, w, and always predicts w minutes. Square the difference between prediction and observation to get the loss L(w) = (w − 2)², measured in minutes squared. At w = 6, the prediction is four minutes too high and loss is 16. Squaring penalizes errors in either direction, with increasingly steep penalties for larger misses."
+      ],
+      [
+        "Read the slope at the current weight",
+        "Increase w by a small amount h. The change in loss is 2(w − 2)h + h². Divide by h and let h approach zero. The result is the derivative g = 2(w − 2), the local rate at which loss changes as the weight increases. At w = 6, g = 8, so a small decrease in w lowers loss. Below 2 the slope is negative, so we should move the other way. With one parameter, the gradient consists of this single derivative."
+      ],
+      [
+        "Recalculate after every step",
+        "The learning rate η scales the gradient. The new weight is w − ηg. With η = 0.25, the first step gives 6 − 0.25 × 8 = 4 and loss falls to 4. The gradient is now 4, so the next step gives 4 − 0.25 × 4 = 3 and loss falls to 1. The third step gives 3 − 0.25 × 2 = 2.5, with loss 0.25 and gradient 1. Each step halves the distance to the target, leaving a quarter of the previous squared loss."
+      ],
+      [
+        "Even a downhill step can overshoot",
+        "Subtract the target 2 from the update formula. The new error equals the old error times (1 − 2η). A nonzero error shrinks only if the absolute value of that factor is below 1. Here, 0 < η < 1 gives convergence and η = 0.5 reaches the minimum in one step. Set η = 1 and the model jumps to 6 − 8 = −2, then to −2 − (−8) = 6. Loss stays at 16. The negative prediction exposes a missing constraint. A real delivery cannot take negative time. Different loss curves call for different learning rates."
+      ],
+      [
+        "Extend the model to many orders and weights",
+        "Add distance x and predict wx + b minutes for a trip that took y minutes. Write the error as r = wx + b − y. A partial derivative measures the slope as one parameter varies while the others stay fixed. Loss r² changes at rate 2r with respect to the error. The error changes at rates x and 1 with respect to w and b. Multiply along each path to get 2rx and 2r, the two partial derivatives of loss. This is the chain rule. Together they form the gradient. Training often averages these gradients over a small batch of orders and updates both parameters together. The slope estimate fluctuates with the sampled orders. Check performance on fresh orders to catch a model that fits familiar routes but struggles on rainy days."
+      ]
+    ],
+    "evidence": "The PyTorch training tutorial updated July 31, 2026 shows how to clear old gradients, compute new ones by backpropagation and then update parameters. Computing gradients and taking a step are separate operations. Other optimizers can turn the same gradient into a different step. This is a worked calculation, with no delivery model trained on real orders."
+  },
+  "sources": [
+    {
+      "title": "PyTorch · Optimizing Model Parameters",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+      "published": "2021-02-09",
+      "version": "PyTorch Tutorials 2.15.0+cu132 · updated 2026-07-31",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "PyTorch · Automatic Differentiation with torch.autograd",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+      "published": "2021-02-10",
+      "version": "PyTorch Tutorials 2.15.0+cu132 · updated 2024-01-16",
+      "observed": "2026-12-12"
+    }
+  ]
+}

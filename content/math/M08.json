@@ -1,0 +1,89 @@
+{
+  "id": "M08",
+  "zh": {
+    "title": "数据压缩与二叉编码树",
+    "dek": "AI 助手的日志里，回复比等待更常见。给常见状态分配短编码，能少用多少比特？",
+    "alt": "二叉树的左边标 0，右边标 1。根节点向左到 A，向右再向左到 B，向右两次到 C。ABAC 用定长码占 8 比特，用前缀码占 6 比特。",
+    "sections": [
+      [
+        "三种状态为什么需要两位",
+        "假设我们只记录 AI 助手的状态。A 表示回复，B 表示检索，C 表示等待。每个比特只有 0 和 1 两种取值，k 个比特有 2ᵏ 种组合。要给三种状态分配等长且不同的码，一位不够，两位就够了。用 00、01、10 表示 A、B、C，剩下的 11 暂时不用。"
+      ],
+      [
+        "把一张关系图变成码表",
+        "图由节点和连接节点的边组成。树是一种连通且没有环的无向图。选一个节点作根，通向每片叶子的路径就唯一确定了。图里的二叉树每次向左记 0，向右记 1。只在叶子上放状态，A、B、C 就分别得到 0、10、11。没有一个完整的码是另一个码的开头，这叫前缀码。"
+      ],
+      [
+        "不用分隔符也能读回来",
+        "定长编码把 ABAC 写成 00010010，前缀编码写成 010011。读到第一个 0 就到达叶子 A，回到根。下一个 1 只走到中间节点，还得读 0 才能确定是 B。再读 0 和 11，得到 A 和 C。图上的竖线只是阅读提示。若改成 A 用 0、B 用 01、C 用 1，读到 01 就无法区分 B 和 AC。"
+      ],
+      [
+        "信息量和码长有什么区别",
+        "假设每次状态相互独立，概率始终为 1/2、1/4、1/4。概率为 p 的事件带来的信息量是 log₂(1/p) 比特。概率越低，得知结果时消除的不确定性越多。三种状态的信息量分别为 1、2、2 比特。按概率加权得到信息熵 H = 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5 比特。这里每个码的长度碰巧等于相应的信息量，所以平均码长也为 1.5。"
+      ],
+      [
+        "什么时候省不下空间",
+        "如果三种状态等可能，信息熵是 log₂ 3，约为 1.585 比特。沿用这棵树，平均码长是 (1 + 2 + 2)/3，约为 1.667 比特。每个状态单独编码时，路径长度必须是整数。对很短的日志，传送码表、标明有效位数和补齐字节的开销就可能超过省下的两位。若状态之间有规律，还可以根据前面的状态预测下一个状态。"
+      ]
+    ],
+    "evidence": "2026 年 12 月 12 日核对时，OpenTelemetry 的 OTLP 1.12.0 允许用 gzip 压缩传输日志。gzip 使用的 DEFLATE 可以用重复片段和哈夫曼编码来减少数据量。图里只比较状态字段的编码，实际日志还包含时间等信息，不能据此断言整个系统能节省四分之一的带宽。"
+  },
+  "en": {
+    "title": "Data compression with binary trees",
+    "dek": "An AI assistant replies more often than it waits. How many bits can a shorter code for the common event save?",
+    "alt": "From the root, left reaches A, right then left reaches B, and two rights reach C. Left is 0 and right is 1. ABAC takes eight bits with fixed lengths and six with the prefix code.",
+    "sections": [
+      [
+        "Why three events need two bits at a fixed width",
+        "Keep only the AI assistant’s activity. A means reply, B means search and C means wait. Each bit offers two choices, 0 or 1. With k bits there are 2ᵏ patterns. One bit cannot distinguish three events. Two bits can. Assign 00, 01 and 10 to A, B and C, leaving 11 unused."
+      ],
+      [
+        "Read a codebook as a graph",
+        "A graph consists of nodes and the edges connecting them. A tree is a connected undirected graph with no cycles. Pick a root and there is exactly one path from it to each leaf. In this binary tree, going left writes 0 and going right writes 1. Placing events only at leaves gives A, B and C the codes 0, 10 and 11. No codeword is the start of a longer one. This is a prefix code."
+      ],
+      [
+        "Decode without separators",
+        "The fixed-width version of ABAC is 00010010. The prefix version is 010011. The first 0 reaches leaf A, so return to the root. The next 1 reaches an internal node. Read another bit, 0, to reach B. Then 0 and 11 yield A and C. The bars on the tape are visual guides. If we assigned 0, 01 and 1 to A, B and C, the bits 01 could mean either B or AC."
+      ],
+      [
+        "Information and length measure different things",
+        "Assume independent events with constant probabilities 1/2, 1/4 and 1/4. An event of probability p carries log₂(1/p) bits of information. Rarer outcomes resolve more uncertainty. The three information values are 1, 2 and 2 bits. Their probability-weighted mean is the entropy H = 1/2 × 1 + 1/4 × 2 + 1/4 × 2 = 1.5 bits. Here each codeword happens to have exactly that event’s information value as its length. The mean length is therefore 1.5 bits too."
+      ],
+      [
+        "When the savings disappear",
+        "With equally likely events the entropy becomes log₂ 3, about 1.585 bits. The same tree averages (1 + 2 + 2)/3, about 1.667 bits, because an individual path needs a whole number of edges. For a tiny log, transmitting the codebook, signaling the valid bit count and padding to bytes can cost more than the two bits saved. If events follow patterns, previous events may help predict the next one."
+      ]
+    ],
+    "evidence": "As checked on 12 December 2026, OpenTelemetry OTLP 1.12.0 allows gzip compression of logs in transit. DEFLATE, used by gzip, can exploit repeated strings and Huffman coding. The diagram counts only activity labels. Real logs include other fields such as timestamps, so the two-bit saving cannot establish a 25% reduction in total bandwidth."
+  },
+  "sources": [
+    {
+      "title": "UC Berkeley CS 170 · Notes for Lecture 16",
+      "url": "https://theory.stanford.edu/~trevisan/cs170/notes/lecture16.pdf",
+      "published": null,
+      "version": "Lecture 16",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "RFC 1951 · DEFLATE",
+      "url": "https://www.rfc-editor.org/rfc/rfc1951.html",
+      "published": null,
+      "version": "1996-05 · §3.2.1",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "RFC 1952 · GZIP",
+      "url": "https://www.rfc-editor.org/rfc/rfc1952.html",
+      "published": null,
+      "version": "1996-05 · 4.3",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "OpenTelemetry · OTLP Specification",
+      "url": "https://opentelemetry.io/docs/specs/otlp/",
+      "published": null,
+      "version": "1.12.0",
+      "observed": "2026-12-12"
+    }
+  ]
+}

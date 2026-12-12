@@ -23,7 +23,7 @@ if (input) input.addEventListener('input', () => {
     group.hidden = ![...group.querySelectorAll('[data-course]')].some(row => !row.hidden);
   });
   document.getElementById('search-empty').hidden = count !== 0;
-  document.getElementById('search-count').textContent = document.body.dataset.lang === 'zh' ? `找到 ${count} 课` : `${count} lessons found`;
+  document.getElementById('search-count').textContent = document.body.dataset.lang === 'zh' ? `找到 ${count} 项` : `${count} results`;
 });
 
 const posterDialog=document.getElementById('poster-zoom');

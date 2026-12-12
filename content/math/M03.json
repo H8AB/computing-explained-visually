@@ -1,0 +1,89 @@
+{
+  "id": "M03",
+  "zh": {
+    "title": "AI 检索中的向量与点积",
+    "dek": "搜“怎么退货”，配送说明为什么会排在退货指南前面？图中箭头只示意方向，夹角取整，向量长度按坐标计算。",
+    "alt": "查询 q 和退货指南 A 指向右方，配送说明 B 斜向右上方。矩阵乘法得到 A、B 的点积分数 2 和 3。除以向量长度的乘积后，余弦相似度分别是 1 和 0.6，排名反转。",
+    "sections": [
+      [
+        "把问题和文档放进同一个坐标系",
+        "用户问“怎么退货？”时，知识助手可以先找相关段落，再据此回答。嵌入模型把问题和段落各自表示成一串有顺序的数，也就是向量。这里用假设的二维坐标方便手算，查询 q = (1, 0)，退货指南 A = (2, 0)，配送说明 B = (3, 4)。真实模型的坐标由训练得到，单个维度通常没有“退货”这样直观的含义。两个模型即使输出的数字个数一样，也未必能直接比较。"
+      ],
+      [
+        "向量的长度和方向分别告诉我们什么",
+        "把一对坐标看作从原点出发的箭头，B 向右走 3、向上走 4，按勾股定理，长度为 √(3² + 4²) = 5。q 和 A 的长度分别是 1 和 2，方向相同。B 与 q 的夹角约为 53°。图中箭头示意方向，长度以坐标计算为准。向量长并不说明文档字数多，也不能直接说明内容更重要。"
+      ],
+      [
+        "矩阵乘法怎样一次给两篇文档打分",
+        "点积的做法是把对应位置的数相乘，再把各项相加。把 A 和 B 按行叠成一个两行两列的矩阵 D，把 q 竖着写成两行一列。D 的列数等于 q 的行数，正好能让每一行和 q 配对。第一行得 2 × 1 + 0 × 0 = 2，第二行得 3 × 1 + 4 × 0 = 3。结果 Dq 是一列，上面是 A 的 2，下面是 B 的 3。这里 q 的第二项为零，所以点积只看第一项，B 排在前面。"
+      ],
+      [
+        "去掉长度的影响，排名为什么反过来",
+        "两个非零向量的点积等于两者长度之积乘以夹角的余弦。用点积除以长度之积，就得到余弦相似度。A 得 2 ÷ (2 × 1) = 1，B 得 3 ÷ (5 × 1) = 0.6。A 和查询完全同向，因而排在前面。0.6 是方向相似程度的分数，不能解读成答案有 60% 的概率正确。"
+      ],
+      [
+        "什么时候两种算法排出的顺序一样",
+        "如果预先把每个非零向量都除以自身长度，得到的单位向量长度都是 1。这时点积和余弦相似度的数值也相等。零向量没有方向，分母为零，系统应单独处理，例如改用关键词检索。真实部署还要看模型训练时使用的评分方式。只看方向可能丢掉有用的长度信息，直接用点积则可能偏向长向量。即使找到退货指南，也要核对条款是否适用于这笔订单。"
+      ]
+    ],
+    "evidence": "2026 年 4 月 22 日，Google 宣布正式推出 Gemini Embedding 2，介绍了跨文本、图片、音频和视频检索的用途。到 2026 年 12 月 12 日核对文档时，厂商仍说明这些内容可以映射到同一个向量空间。这让用户有可能用一句话搜索商品图片。图中坐标为教学假设，未调用该模型，也不能据此推断其默认排序或实际检索效果。"
+  },
+  "en": {
+    "title": "Vectors and Dot Products in AI Search",
+    "dek": "Why might the shipping guide outrank the returns guide? The arrows show directions, with the angle rounded to the nearest degree. Use the coordinates for lengths.",
+    "alt": "The query and returns guide A point right. Shipping guide B points up and right. Matrix multiplication gives dot products of 2 and 3. Dividing by the products of the lengths gives cosine scores of 1 and 0.6, reversing the ranking.",
+    "sections": [
+      [
+        "Put the question and the documents in a shared space",
+        "When a shopper asks how to return an item, an AI assistant can look up relevant passages before writing an answer. An embedding model represents each question or passage as an ordered list of numbers called a vector. We use invented two-dimensional coordinates for the query q = (1, 0), the returns guide A = (2, 0) and the shipping guide B = (3, 4). Real models learn representations in training. One coordinate rarely has a tidy label like “returns.” Two models can produce the same number of coordinates without sharing a meaningful coordinate system."
+      ],
+      [
+        "Read length and direction separately",
+        "Picture each vector as an arrow from the origin. B goes 3 units right and 4 up, so the Pythagorean theorem gives it a length of √(3² + 4²) = 5. The lengths of q and A are 1 and 2. They point in the same direction, about 53° away from B. The arrows illustrate directions. Use the coordinates for exact lengths. A longer vector need not represent more words or a more important document."
+      ],
+      [
+        "Score both documents with one matrix multiplication",
+        "A dot product multiplies corresponding coordinates and adds the products. Stack A and B as the rows of a two-by-two matrix D. Write q as a column with two rows. The number of columns in D matches the number of rows in q, so each row of D pairs with the entire query. The first row gives 2 × 1 + 0 × 0 = 2. The second gives 3 × 1 + 4 × 0 = 3. The result Dq is a single column with A’s 2 above B’s 3. The zero in q cancels the contribution of the second coordinate, so B wins on the first coordinate alone."
+      ],
+      [
+        "Why removing length reverses the ranking",
+        "For two nonzero vectors the dot product equals the product of their lengths times the cosine of the angle between them. Divide the score by both lengths to get cosine similarity. A scores 2 ÷ (2 × 1) = 1 and B scores 3 ÷ (5 × 1) = 0.6. A points exactly along the query, so it comes first. The score 0.6 measures alignment. It gives no estimate of the probability that an answer is correct."
+      ],
+      [
+        "When both methods agree",
+        "Dividing each nonzero vector by its own length gives a unit vector. If all lengths are 1, dot products equal cosine scores. A zero vector has no direction and would cause division by zero. A search service could fall back to keywords in that case. The model’s training objective matters too. Cosine similarity can discard useful length information, while raw dot products can favor long vectors. Even if the returns guide comes first, the assistant still has to check whether the policy applies to this order."
+      ]
+    ],
+    "evidence": "On April 22, 2026, Google announced general availability of Gemini Embedding 2 for applications including retrieval across text, images, audio and video. Its documentation checked on December 12, 2026 describes mapping those inputs into a shared vector space. A shopper could use a sentence to search for a product photo. We invented the coordinates and ran no model. The example gives no evidence about the product’s default ranking or retrieval quality."
+  },
+  "sources": [
+    {
+      "title": "MIT OpenCourseWare · Multiplication and Inverse Matrices",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/1963da71c4d96e5d14e7939780f79bcc_MIT18_06SCF11_Ses1.3sum.pdf",
+      "published": null,
+      "version": "18.06SC · Fall 2011 · Lecture 3, p. 1",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Google Developers · Measuring similarity from embeddings",
+      "url": "https://developers.google.com/machine-learning/clustering/dnn-clustering/supervised-similarity",
+      "published": null,
+      "version": "Updated 2025-08-25 UTC",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Google · Gemini Embedding 2 is now generally available",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2-generally-available/",
+      "published": "2026-04-22",
+      "version": "Gemini Embedding 2 · general availability announcement",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Google AI Studio · Embeddings",
+      "url": "https://aistudio.google.com/docs/embeddings",
+      "published": null,
+      "version": "Gemini API · gemini-embedding-2",
+      "observed": "2026-12-12"
+    }
+  ]
+}

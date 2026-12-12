@@ -204,3 +204,12 @@ v0.2.0 · Season02 · 2026-12-06
 
 第二期沿原规划发布12个单元，两期累计24课。基础知识与当下社会、产业和AI动态的
 结合要求已写入AGENTS.md、PROJECT_BRIEF.md、EDITORIAL.md和常驻规则，适用于所有后续期次。
+
+## M01–M08 · 2026-12-12
+
+`python3 scripts/check_math.py` validates the separate card inventory, bilingual
+sections, source dates, lesson links, PNG dimensions, prompts and hashes. It also
+compares the offline output and runs 16 tests, including all length-four messages
+for both codebooks. Review evidence is in `reviews/math-2026-12-12/`. The estimates,
+vectors, mail volumes and test outcomes are synthetic. The comparisons do not
+measure commercial systems or establish real-world causal effects.

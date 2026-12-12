@@ -1,0 +1,90 @@
+{
+  "id": "M06",
+  "zh": {
+    "title": "AI 评测中的置信区间",
+    "dek": "客服助手答对了 80%，测了多少题？样本量、抽题方式和实验设计分别影响什么判断？",
+    "alt": "两次模拟评测中，10 题答对 8 题和 1000 题答对 800 题的正确率均为 80%。威尔逊法估算的 95% 置信区间分别为 49.0% 至 94.3% 和 77.4% 至 82.4%。只抽常见问题会遗漏罕见投诉。随机分配 AI 使用权限可以帮助判断 AI 对回复速度的影响。",
+    "sections": [
+      [
+        "先说清楚要估计什么",
+        "设想要估计某个版本的客服助手在一类客户问题上的答对概率。固定提示词、知识库和评分规则，从目标问题分布中独立随机抽题，每题作答一次，结果只分对错。答对题数除以总题数 n，就是样本正确率。两次模拟评测的结果分别是 8/10 和 800/1000，都是 80%。问题在于，换一批题，结果会变多少？"
+      ],
+      [
+        "为什么大样本通常更稳",
+        "若每次独立作答的成功概率都是 p，样本正确率的标准差为 √[p(1 − p)/n]，也叫标准误。用 0.8 代替未知的 p 粗估，10 题时约为 12.6 个百分点，1000 题时约为 1.26 个百分点。样本量增加到 100 倍，标准误降到原来的十分之一。标准误描述重复抽样时估计值的波动，与助手答错了多少题是两回事。"
+      ],
+      [
+        "算出图中的置信区间",
+        "威尔逊法把与观测结果相容的一段成功概率圈出来。记样本正确率为 q，取 z = 1.96，先算 d = 1 + z²/n。区间中心 c = (q + z²/(2n))/d，半宽 h = z√[q(1 − q)/n + z²/(4n²)]/d。下限为 c − h，上限为 c + h。代入 q = 0.8 和 n = 10，得到 c ≈ 0.71674、h ≈ 0.22658，区间约为 49.0% 至 94.3%。换成 n = 1000，c ≈ 0.79885、h ≈ 0.02477，区间约为 77.4% 至 82.4%。图中线段只示意宽窄，具体范围见数字。"
+      ],
+      [
+        "95% 如何理解",
+        "按相同规则反复抽样，每次都算一个区间，这种方法的目标是让约 95% 的区间覆盖固定的真实答对概率。答对的题数只能是整数，实际覆盖率随 n 和 p 变化。单次算出的区间要么覆盖真值，要么没覆盖。也不能据此说下一题有 95% 的机会答对。"
+      ],
+      [
+        "样本更多，仍可能问错了问题",
+        "如果题库只收录常见咨询，再多题目也无法说明助手能否处理罕见投诉。假如同一题换了十种问法，助手往往要么全答对，要么全答错。这时把十次作答当成独立观测，就可能低估不确定性。可以按问题类型分别报告表现，按原始问题分组估计波动，再按真实流量占比汇总。上线后如果问题构成变了，原来的区间也得重新评估。"
+      ],
+      [
+        "AI 能让员工回复更快吗",
+        "熟练员工可能更愿意用 AI，平时回复也更快。直接比较使用者与其他人，会把熟练程度的影响混进来。可以随机给一组员工开通 AI 权限，另一组不开通，保持派单和计时规则一致。先算每名员工的平均回复时间，再比较两组员工的均值，同时检查答复质量。若两组互不代答、记录完整，按最初分组比较有助于估计开放权限的平均影响。究竟谁实际使用了 AI，是另一个问题。"
+      ]
+    ],
+    "evidence": "Anthropic 在 2026 年 1 月 9 日发布的工程文章中区分了评测任务和同一任务的多次尝试。重复运行能帮助观察输出波动，增加任务种类才能扩大覆盖面。本文用模拟数值说明这个区别，没有测量任何真实产品，也没有开展员工实验。"
+  },
+  "en": {
+    "title": "Confidence intervals in AI evaluation",
+    "dek": "A support bot scored 80%. On how many questions? Sample size, question selection and experimental design answer different questions.",
+    "alt": "Two simulated evaluations yield 80% correct. The 95% Wilson intervals are 49.0% to 94.3% for 8 of 10 and 77.4% to 82.4% for 800 of 1,000. Common questions miss rare complaints. Random assignment of AI access helps assess its impact on reply times.",
+    "sections": [
+      [
+        "Define the rate you want to estimate",
+        "Suppose we want to estimate how often one version of a support bot answers a particular mix of customer questions correctly. Fix its prompt, knowledge base and scoring rule. Draw questions independently at random from that mix. Score one response per question as correct or incorrect. Divide the number correct by the sample size n. Our two simulated samples give 8/10 and 800/1,000, both 80%. How much might that estimate change with a fresh sample?"
+      ],
+      [
+        "Why larger samples tend to be steadier",
+        "For independent trials with the same success probability p, the sample proportion has standard deviation √[p(1 − p)/n], called its standard error. Substituting 0.8 for the unknown p gives rough estimates of 12.6 percentage points for 10 questions and 1.26 points for 1,000. Multiplying sample size by 100 cuts the standard error by a factor of ten. This measures how much the estimate fluctuates across samples, a different quantity from the fraction of wrong answers."
+      ],
+      [
+        "Calculate the intervals on the poster",
+        "The Wilson method identifies a range of success probabilities compatible with the observed score. Let q be the observed proportion correct and use z = 1.96. First calculate d = 1 + z²/n. The center is c = (q + z²/(2n))/d and the half-width is h = z√[q(1 − q)/n + z²/(4n²)]/d. The endpoints are c − h and c + h. With q = 0.8 and n = 10, c ≈ 0.71674 and h ≈ 0.22658, giving 49.0% to 94.3%. With n = 1,000, c ≈ 0.79885 and h ≈ 0.02477, giving 77.4% to 82.4%. The lines illustrate relative uncertainty. Use the printed numbers for the ranges."
+      ],
+      [
+        "What 95% means",
+        "Imagine drawing fresh samples under the same conditions and computing an interval each time. The method aims for about 95% of those intervals to cover the fixed true probability. Counts take whole numbers, so actual coverage varies with n and p. Any particular interval either covers that probability or misses it. The confidence level says nothing about a 95% chance of answering the next question correctly."
+      ],
+      [
+        "More questions can still miss the point",
+        "Even a huge sample of routine inquiries tells us little about rare complaints. Ten paraphrases of one question may produce highly correlated results. Counting them as ten independent observations can understate uncertainty. Report performance by topic, group variants of the same original question when estimating variability and weight topics by their share of real traffic. Revisit the interval if the mix shifts after deployment."
+      ],
+      [
+        "Does AI help staff reply faster?",
+        "Experienced staff might use AI more often and already respond faster. Comparing users and nonusers mixes experience with the effect of the tool. Instead, randomly assign staff to receive AI access or work without it, with the same ticket routing and timing rules. Compute each worker’s mean reply time, then compare group means and check answer quality. With complete records and no spillovers between groups, analyzing staff as assigned helps estimate the average effect of offering access. Whether people actually used it is a separate question."
+      ]
+    ],
+    "evidence": "In a January 9, 2026 engineering article, Anthropic distinguishes evaluation tasks from repeated trials of each task. Repeating a task helps reveal output variability. Adding different tasks broadens coverage. Our numbers are simulated. We ran no product benchmark or employee experiment."
+  },
+  "sources": [
+    {
+      "title": "NIST/SEMATECH · Confidence intervals for proportions",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "published": null,
+      "version": "e-Handbook §7.2.4.1, Wilson",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "NIST/SEMATECH · Completely randomized designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
+      "published": null,
+      "version": "e-Handbook §5.3.3.1",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Anthropic · Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "published": "2026-01-09",
+      "version": "Engineering · 2026-01-09",
+      "observed": "2026-12-12"
+    }
+  ]
+}

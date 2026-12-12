@@ -1,0 +1,97 @@
+{
+  "id": "M04",
+  "zh": {
+    "title": "AI 邮件过滤中的条件概率",
+    "dek": "过滤器能找出九成垃圾邮件，为什么每 12 封被标记的邮件中，只有 1 封真是垃圾邮件？沿分支数一遍，就能看出分母换了。",
+    "alt": "1000 封邮件中有 10 封垃圾邮件，9 封被标记，1 封漏掉。990 封正常邮件中有 99 封被误标，891 封放行。108 封被标记的邮件中，垃圾邮件占约 8.33%。每封复核 30 秒，共需 54 分钟。",
+    "sections": [
+      [
+        "先分清邮件本身和过滤器的判断",
+        "假设有一批已经核实类别的邮件。随机抽取其中一封，每封被抽到的机会相同。用 S 表示抽到垃圾邮件，用 F 表示抽到被过滤器标记的邮件。S 说的是实际类别，F 说的是模型作出的判断。两件事可以同时发生，也可能只发生一件。图中的数量都是为说明原理设定的。"
+      ],
+      [
+        "先看竖线右边，再选分母",
+        "P(F | S) 读作“已知是垃圾邮件，被标记的概率”。只看 10 封垃圾邮件，9 封被标记，1 封漏掉，所以召回率为 9 ÷ 10 = 90%。再看 990 封正常邮件，99 封被误标，891 封放行，所以误报率为 99 ÷ 990 = 10%。这两个百分比各有自己的分母。"
+      ],
+      [
+        "收到提醒后，应该看哪一个概率",
+        "看到标记后，我们知道 F 已经发生。被标记的 108 封邮件来自两条分支，其中 9 封是垃圾邮件，99 封是正常邮件。查准率 P(S | F) = 9 ÷ 108 = 1/12 ≈ 8.33%。也可以先算两件事同时发生的概率 9/1000，再除以被标记的概率 108/1000，结果相同。如果一封也没标记，分母就是零，这批邮件的查准率无从计算。"
+      ],
+      [
+        "换一个收件箱，结果就会变",
+        "垃圾邮件在全部邮件中所占的比例叫基率，这里是 1%。若另一批 1000 封邮件有 100 封垃圾邮件，假设召回率和误报率保持不变，过滤器会标记 100 × 90% = 90 封垃圾邮件，并误标 900 × 10% = 90 封正常邮件。此时查准率是 90 ÷ 180 = 50%。真实用户群变化也可能改变这两个比率，换场景后要重新核实。"
+      ],
+      [
+        "用期望估算人工复核时间",
+        "回到最初的 1000 封邮件，逐封复核 108 封被标记的邮件，每封 30 秒，确实要用 3240 秒，也就是 54 分钟。要为下一批安排人手，可以用期望，即按各种结果的概率加权计算的平均值。假定每封邮件被标记的概率仍为 0.108，未标记的无需复核，那么每封来信平均要占用 30 × 0.108 + 0 × 0.892 = 3.24 秒。每 1000 封预计需要 54 分钟，单批工作量会波动。"
+      ],
+      [
+        "过滤规则还要考虑误判的后果",
+        "如果误标会耽误重要订单，可以考虑提高触发标记的分数门槛，或把可疑邮件暂存，方便找回。在同一批邮件和相同评分下，提高门槛不会增加误标数，但可能漏掉更多垃圾邮件。只检查被标记的邮件看不到漏掉的那一封，还需要抽查放行的邮件。"
+      ]
+    ],
+    "evidence": "Google 在 2026 年 1 月 8 日介绍了 Gmail 使用 AI 拦截垃圾邮件的情况。12 月 10 日的反诈骗通报又提到了节日期间的虚假物流通知。诈骗与垃圾邮件的分类范围不同，但这类变化提醒我们，评估过滤器时要说明时段、邮件构成和误报率。厂商通报不能给出某个收件箱的查准率。图中数据和复核流程均为假设。"
+  },
+  "en": {
+    "title": "Conditional Probability in AI Spam Filters",
+    "dek": "A filter catches 90% of spam. How can only one in twelve flagged messages be spam? Trace the two branches to see which group goes in the denominator.",
+    "alt": "Of 10 spam messages, 9 are flagged and 1 is missed. Of 990 legitimate messages, 99 are flagged and 891 pass. Spam accounts for about 8.33% of the 108 flags. Reviewing each flag for 30 seconds takes 54 minutes in total.",
+    "sections": [
+      [
+        "Separate the message from the decision",
+        "Suppose a reviewer has verified the true category of every message in a batch. Pick one message at random, giving each an equal chance. Let S mean the message is spam and F mean the filter flagged it. S describes the actual category. F describes the model’s decision. Both can happen together, or one can happen without the other. All counts here are invented for the example."
+      ],
+      [
+        "Read the condition to the right of the bar",
+        "P(F | S) means the probability of a flag given that the message is spam. Restrict attention to the 10 spam messages. The filter flags 9 and misses 1, giving a recall of 9 ÷ 10 = 90%. Among 990 legitimate messages it flags 99 in error and passes 891. The false positive rate is 99 ÷ 990 = 10%. Each rate uses its own denominator."
+      ],
+      [
+        "Which probability matters when you see a flag?",
+        "Once a flag appears, F is known. The 108 flagged messages come from two branches, with 9 spam messages and 99 legitimate ones. Precision is P(S | F) = 9 ÷ 108 = 1/12 ≈ 8.33%. Equivalently, divide the probability of both events occurring, 9/1000, by the probability of a flag, 108/1000. If the filter flags nothing, the denominator is zero and precision is undefined for that batch."
+      ],
+      [
+        "A different inbox changes the answer",
+        "The overall fraction of spam is called its base rate, here 1%. Imagine another 1,000 messages, including 100 spam messages. Hold recall and the false positive rate fixed. The filter catches 100 × 90% = 90 spam messages and mistakenly flags 900 × 10% = 90 legitimate ones. Precision becomes 90 ÷ 180 = 50%. In a new user population those two rates may change as well, so measure them again."
+      ],
+      [
+        "Estimate the workload with expected value",
+        "For the original 108 flags, a review time of 30 seconds each adds up to 3,240 seconds, or 54 minutes. To plan for the next batch, use the expected value, an average weighted by the probabilities of possible outcomes. Suppose each incoming message still has a 0.108 chance of a flag and unflagged messages take no review time. The expected workload per incoming message is 30 × 0.108 + 0 × 0.892 = 3.24 seconds. That gives 54 minutes per 1,000 messages on average. Individual batches can vary."
+      ],
+      [
+        "Consider the cost of a mistake",
+        "If a false alarm could delay an important order, the team might raise the score required for a flag or keep suspicious messages in a recoverable folder. With fixed messages and scores, raising the threshold cannot add false alarms, but it can let more spam through. Reviewing only the flagged messages hides the missed spam. Sample the messages that passed as well."
+      ]
+    ],
+    "evidence": "On January 8, 2026, Google described the use of AI to block spam in Gmail. Its December 10 advisory discussed fake package notices during the holiday season. Scams and spam are distinct categories, but the seasonal example illustrates why an evaluation should specify the time window, mail mix and false positive rate. Vendor reports cannot establish precision for a particular inbox. The counts and review process here are hypothetical."
+  },
+  "sources": [
+    {
+      "title": "MIT OpenCourseWare · Probability Review",
+      "url": "https://ocw.mit.edu/courses/1-022-introduction-to-network-models-fall-2018/627637d41da838dce0d705e124fed5c0_MIT1_022F18_RelatedResource1.pdf",
+      "published": null,
+      "version": "1.022 · Fall 2018 · Recitation 2, pp. 2–3",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Google Developers · Accuracy, recall, precision, and related metrics",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "published": null,
+      "version": "Machine Learning Crash Course · Updated 2026-01-12 UTC",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Google · Gmail is entering the Gemini era",
+      "url": "https://blog.google/products-and-platforms/products/gmail/gmail-is-entering-the-gemini-era/",
+      "published": "2026-01-08",
+      "version": "Gmail · product announcement",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Google · December 2026 fraud and scams advisory",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+      "published": "2026-12-10",
+      "version": "Trust & Safety · seasonal observations, second half of 2026",
+      "observed": "2026-12-12"
+    }
+  ]
+}

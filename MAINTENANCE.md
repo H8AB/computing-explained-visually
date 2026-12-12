@@ -63,3 +63,16 @@ Seasons 14–15 publication crossed Shanghai midnight: released 2026-12-12 with 
 Season 16 (published with 0.17.0) source checks: 2026-12-12. Dated evidence: `radar/2026-12-12-season16.json`; current-context review due 2027-01-12; durable explanations due 2027-06-12, or sooner after a known error. Review scope: `reviews/season-16-2026-12-12/`.
 
 Season 17 (published with 0.17.0) source checks: 2026-12-12. Dated evidence: `radar/2026-12-12-season17.json`; current-context review due 2027-01-12; durable explanations due 2027-06-12, or sooner after a known error. Review scope: `reviews/season-17-2026-12-12/`.
+
+## M01–M08 · 配套数学图解
+
+The original blueprint defines eight optional math cards. Keep the core unit links in
+`curriculum/plan.json` and the supplementary lesson links in `curriculum/math.json`.
+The 2026-12-12 edition is due for review by 2027-03-12. Recheck changing provider
+documentation and technical standards against the dated records in `content/math/`.
+Run `python3 scripts/check_math.py`, inspect both language editions, then rebuild
+and check the site. Preserve prior prompts and any reference images used for edits.
+
+数学图解单独统计。每次更新都要复核原始来源的版本、日期和适用范围，检查图文中的
+公式、计量单位、方向、取整和假设，并保留图像生成记录。原有课程资料的核对日期
+保持独立，不能用新版本的发布日期替代。

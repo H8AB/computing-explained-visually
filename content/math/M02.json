@@ -1,0 +1,97 @@
+{
+  "id": "M02",
+  "zh": {
+    "title": "算法的计算量如何增长",
+    "dek": "输入长度翻倍，AI 要多做多少计算？用对数比较三种增长速度，再估算一张注意力分数矩阵占多少内存。",
+    "alt": "从 1 翻倍三次得到 8，四次得到 16。n 从 8 增至 16 时，n log₂ n 从 24 增至 64，n² 从 64 增至 256。每个分数占 2 字节时，完整方阵从 1,024 行增至 2,048 行，存储量从 2 MiB 增至 8 MiB。",
+    "sections": [
+      [
+        "先确定 n 在数什么",
+        "给 AI 助手再加一份报告，字数和计算量会按相同比例增加吗？模型先把文本切成称为词元的小片段。一个词元可能只是一个词的一部分。这里的 n 是切分后的词元数。为了看清增长规律，先固定模型结构和每个数的存储格式。"
+      ],
+      [
+        "对数把乘法变成加法",
+        "从 1 开始，每次乘 2，依次得到 2、4、8、16。因为 2³ = 8、2⁴ = 16，所以 log₂ 8 = 3、log₂ 16 = 4。一般地，对正数 n，log₂ n 是让 2 的 x 次方等于 n 的那个指数 x。它可以不是整数，例如 log₂ 12 位于 3 和 4 之间。输入翻倍时，log₂(2n) = log₂ n + 1。"
+      ],
+      [
+        "逐个处理、分层处理与两两配对",
+        "逐个查看词元，计数就是 n，从 8 到 16。假设每层处理 n 个位置，共有 log₂ n 层，工作量就是 n log₂ n，从 8 × 3 = 24 到 16 × 4 = 64，约为原来的 2.67 倍。若每个位置都与包括自身在内的每个位置配对，并区分先后，计数就是 n²，从 64 到 256。这是三种独立的计数模型。表中数字没有时间单位，把它们加起来也算不出回答需要多久。"
+      ],
+      [
+        "从词元对算到字节",
+        "在全连接的自注意力中，每个位置发出一个查询，和每个位置的键计算一个匹配分数。这里取一段输入序列，只计算模型某一层里一个注意力头的分数。一个注意力头负责一组匹配运算。若把所有分数存成一张方阵，每个占 2 字节，则 1,024² × 2 = 2,097,152 字节，2,048² × 2 = 8,388,608 字节。1 MiB = 2²⁰ 字节，所以分别是 2 MiB 和 8 MiB。1 MB 则是 1,000,000 字节。图中方格仅作示意，实际规模看标注。"
+      ],
+      [
+        "用数量级估算，再检查假设",
+        "约一千个位置对应约一百万个有序位置对。长度增至一万，位置对已达一亿。若规定每个词元只能看自己和前文，有效位置对为 1 + 2 + … + n = n(n + 1)/2。它仍按平方增长，实际是否只计算这些位置，取决于实现。若只生成下一个词元，且已有历史的键和值可复用，单个新查询只需与已有位置及自身匹配。"
+      ],
+      [
+        "计算量、内存和等待时间要分开看",
+        "分块算法可以每次处理一小块分数，更新每行的最大值、归一化所需的总和以及加权结果。遇到更大的分数时，先按新基准调整旧的累计值，再合并新块。这样既能保留前面各块的贡献，又能释放分数占用的空间。完整的两两匹配依然存在，但无需把全部分数同时写入显存。运行时间还取决于数据搬运、并行程度和其他计算。"
+      ]
+    ],
+    "evidence": "2022 年的 FlashAttention 论文介绍了用分块减少显存读写的方法。2026 年 3 月 12 日，研究团队在普林斯顿大学 AI 研究博客上解释了 FlashAttention-4 如何针对 Blackwell GPU，让矩阵乘法、分数归一化和数据搬运尽量同时进行。硬件和实现会影响等待时间，图中的 2 MiB 和 8 MiB 只计算假设中完整存放的一张分数矩阵，不能当作模型实测显存。"
+  },
+  "en": {
+    "title": "How algorithm workloads grow",
+    "dek": "What changes when an AI model gets twice as many tokens? Use logarithms to compare three growth rates, then estimate the memory for one attention score matrix.",
+    "alt": "Three doublings from 1 give 8 and four give 16. When n rises from 8 to 16, n log₂ n rises from 24 to 64 and n² from 64 to 256. At 2 bytes per score, storing a full square matrix takes 2 MiB at 1,024 rows and 8 MiB at 2,048 rows.",
+    "sections": [
+      [
+        "What does n count?",
+        "If you give an AI assistant a second report, will the work grow in proportion to the word count? A model processes text in pieces called tokens. A token can be just part of a word. Here n counts tokens after the text has been split. We hold the model architecture and the storage format of each number fixed to isolate the effect of input length."
+      ],
+      [
+        "Logarithms turn multiplication into addition",
+        "Starting from 1, double repeatedly to get 2, 4, 8 and 16. Since 2³ = 8 and 2⁴ = 16, we have log₂ 8 = 3 and log₂ 16 = 4. For any positive n, log₂ n is the exponent x that makes 2 raised to x equal n. It can be fractional. For instance, log₂ 12 lies between 3 and 4. Doubling the input always adds one to the logarithm, so log₂(2n) = log₂ n + 1."
+      ],
+      [
+        "One pass, several levels or all pairs",
+        "Visiting each token once gives n visits, rising from 8 to 16. Suppose each of log₂ n levels processes n positions. The count n log₂ n rises from 8 × 3 = 24 to 16 × 4 = 64, about 2.67 times the original. Matching each position against every position, including itself and counting order, gives n² pairs, rising from 64 to 256. These are separate models. The counts have no time unit and adding them would tell us little about the wait for an answer."
+      ],
+      [
+        "From token pairs to bytes",
+        "In full self-attention, a query from each position gets a matching score against a key from every position. Consider one sequence and a single attention head, one set of matching operations within a layer. Storing all the scores in a square matrix at 2 bytes each takes 1,024² × 2 = 2,097,152 bytes or 2,048² × 2 = 8,388,608 bytes. Since 1 MiB = 2²⁰ bytes, that gives 2 MiB and 8 MiB. By comparison, 1 MB is 1,000,000 bytes. The grids are schematic. Their labels give the actual dimensions."
+      ],
+      [
+        "Estimate the scale and check the assumptions",
+        "About a thousand positions give about a million ordered pairs. Ten thousand positions give a hundred million. If each token can attend only to itself and earlier tokens, the valid pairs number 1 + 2 + … + n = n(n + 1)/2. Growth is still quadratic. Whether an implementation skips invalid pairs varies. When generating just one more token with past keys and values cached, a single new query only needs to match past positions and itself."
+      ],
+      [
+        "Work, memory and waiting time",
+        "A tiled algorithm can process a small block of scores at a time, tracking each row’s maximum, a sum for normalization and a weighted result. When a larger score arrives, it rescales previous totals to the new reference before combining them with the new block. This preserves earlier contributions while freeing space for new scores. Full pairwise matching still happens, but the entire score matrix need never sit in GPU memory at once. Time also depends on data movement, parallelism and other work."
+      ]
+    ],
+    "evidence": "The 2022 FlashAttention paper describes tiling to reduce GPU memory traffic. On March 12, 2026, the authors of FlashAttention-4 explained on Princeton’s AI research blog how they overlap matrix multiplication, score normalization and data movement on Blackwell GPUs. Hardware and implementation affect latency. The 2 MiB and 8 MiB estimates cover a single hypothetical, fully stored score matrix. They are not measurements of model memory use."
+  },
+  "sources": [
+    {
+      "title": "Lehman, Leighton & Meyer · Mathematics for Computer Science",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+      "published": null,
+      "version": "MIT 6.042J · 2015-05-18 · §13",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "NIST · Prefixes for binary multiples",
+      "url": "https://physics.nist.gov/cuu/Units/binary.html",
+      "published": null,
+      "version": "NIST · MiB / MB",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Dao et al. · FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "published": "2022-05-27",
+      "version": "arXiv v1 2022-05-27 · v2 2022-06-23",
+      "observed": "2026-12-12"
+    },
+    {
+      "title": "Zadouri et al. · FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling",
+      "url": "https://blog.ai.princeton.edu/2026/03/12/flashattention-4-algorithm-and-kernel-pipelining-co-design-for-asymmetric-hardware-scaling/",
+      "published": "2026-03-12",
+      "version": "Princeton Artificial Intelligence Research Blog · Blackwell",
+      "observed": "2026-12-12"
+    }
+  ]
+}

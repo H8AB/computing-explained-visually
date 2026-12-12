@@ -9,7 +9,22 @@
 面向有好奇心的大众，把计算机科学连接到日常生活、现实工作和 AI。
 从熟悉的问题出发，通过图解打开机制，跟踪完整示例，再理解现实中的适用条件。
 
-**17期累计 204 篇图解、408 张 GPT 图文主图，中英文可切换。核心原理、过程和例子放在图中，长文字、代码、术语和来源默认折叠。主图可以放大和下载。**
+**17 期共 204 篇课程，另有 8 张配套数学图解，合计 424 张 GPT 主图，中英文可切换。核心原理、过程和例子放在图中，长文字、代码、术语和来源默认折叠。主图可以放大和下载。**
+
+## [计算机数学图解](https://h8ab.github.io/computing-explained-visually/zh/math/)
+
+8 张独立的双语图解与 30 篇课程互相链接。可以按需查阅，也可以按顺序读完。
+
+- [M01 · AI 助手的文档权限](https://h8ab.github.io/computing-explained-visually/zh/math/m01/) · 逻辑、集合与函数
+- [M02 · 算法的计算量如何增长](https://h8ab.github.io/computing-explained-visually/zh/math/m02/) · 对数、增长率与数量级
+- [M03 · AI 检索中的向量与点积](https://h8ab.github.io/computing-explained-visually/zh/math/m03/) · 向量、矩阵与点积
+- [M04 · AI 邮件过滤中的条件概率](https://h8ab.github.io/computing-explained-visually/zh/math/m04/) · 概率、条件概率与期望
+- [M05 · AI 训练中的梯度下降](https://h8ab.github.io/computing-explained-visually/zh/math/m05/) · 导数、梯度与优化
+- [M06 · AI 评测中的置信区间](https://h8ab.github.io/computing-explained-visually/zh/math/m06/) · 统计、实验与不确定性
+- [M07 · 程序正确性证明](https://h8ab.github.io/computing-explained-visually/zh/math/m07/) · 证明、归纳与不变量
+- [M08 · 数据压缩与二叉编码树](https://h8ab.github.io/computing-explained-visually/zh/math/m08/) · 图、组合与信息量
+
+[算例与实际输出](examples/math-cards/) · [图解、提示词与核对记录](visual-assets/math/) · [双语正文与来源](content/math/)
 
 **v0.4.1 对此前四期48课做标题与语言审校。** 主标题直接写明计算机知识主题，案例和方法放在副标题中；中英文正文、图中文字、单位与来源说明一起检查。
 
@@ -336,6 +351,7 @@ SQLite 订单查询和响应丢失重试均为完整示例，不是作业。每�
 python3 scripts/check_content.py
 python3 scripts/check_curriculum.py
 python3 scripts/check_visuals.py
+python3 scripts/check_math.py
 python3 scripts/check_examples.py
 python3 -m unittest discover -s examples/bill-analyzer -v
 python3 scripts/build.py
@@ -353,7 +369,7 @@ GPT 生成主图位于 `visual-assets/`，其中 `prompts/` 保留实际提示�
 
 ## 编辑与更新状态
 
-v0.17.0 共17期图文版（2026-12-12）由 AI 辅助制作，已检查双语结构、来源、内部链接和程序行为；尚未经过
+v0.17.1 共17期图文版（2026-12-12）由 AI 辅助制作，已检查双语结构、来源、内部链接和程序行为；尚未经过
 独立专家同行审阅或读者试学。欢迎纠错与独立复现。第一至四期当前版资料核对日为 2026-12-06，第五至八期为 2026-12-07；第九期来源核对跨 2026-12-07 至 2026-12-08，实际日期保存在各条记录中。第十至十三期的资料核对跨 2026-12-10–2026-12-11，保存在各条记录中。第十四至十五期的资料核对日期为 2026-12-11，保存在各条记录中。第十六至十七期的资料核对日期为 2026-12-12，保存在各条记录中。早期观察保留在资料档案中；
 核对日不代表来源发布日期。
 

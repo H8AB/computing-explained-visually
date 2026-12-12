@@ -1,0 +1,11 @@
+Use case: scientific-educational. Create a finished 1024×1536 portrait 2:3 infographic, for a visual computer science course. Original hand-inked editorial science illustration on warm white paper with crisp deep navy contour lines and large, elegant, heavy navy type. Teal and orange accents, very light stippling. A compelling single teaching composition with airy margins, no clipping, restrained colors. Avoid random icons, decorative text, logos, footnotes or additional numbers. Make all text large and precisely as quoted.
+Use Simplified Chinese. Headline "AI 训练中的梯度下降". Subtitle "用一个参数预测配送时间（教学示例）". Draw a small cargo bike with a parcel, next to a stopwatch, in the header.
+1. Main illustration in upper third: a plain, smooth U-shaped loss curve like a bowl, with two descending teal arrows moving DOWN AND LEFT along the RIGHT slope from high to low, toward an orange target at the minimum. No tick marks, no point coordinates or other labels. Horizontal axis "参数 w", vertical axis "损失 L", minimum label "w = 2". Beside the curve typeset "损失 L = (w − 2)²" and "梯度 g = 2(w − 2)" and "梯度为正，就减小 w。"
+2. Large central worked example. "学习率决定每一步走多远" with a teal ruler. "新参数 = 旧参数 − 学习率 × 梯度". In prominent formula type "6 − 0.25 × 8 = 4". Below a neatly ruled 4-column numeric table, top row teal, following rows warm white. Table must have exactly this text in exactly this order (use spacing to separate columns):
+"更新次数    参数 w    梯度 g    损失 L"
+"0           6         8         16"
+"1           4         4         4"
+"2           3         2         1"
+"3           2.5       1         0.25"
+3. Orange highlight with an illustration of a ping pong ball bouncing back and forth. Text "学习率改成 1 会怎样？" "w 从 6 到 −2，再回到 6" "损失始终是 16。"
+Footer with a small route map and parcel. "训练误差变小后，还要用新订单检验预测效果。"
