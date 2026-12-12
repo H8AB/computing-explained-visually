@@ -42,8 +42,8 @@ def write(out, path, content):
 
 def shell(lang,path,title,description,content,otherpath,lesson_id=None):
     t=T[lang];pre=root_prefix(path);other='zh' if lang=='en' else 'en'
-    links=[('index.html#paths','路线','Paths'), ('index.html#lessons','课程','Lessons'),
-           ('curriculum/index.html','地图','Map'),('math/index.html','数学','Math'),
+    links=[('index.html#paths','学习路线','Learning paths'), ('index.html#lessons','课程','Lessons'),
+           ('curriculum/index.html','知识地图','Map'),
            ('terms/index.html','术语','Terms'),('library/index.html','我的阅读','My reading')]
     nav=''.join(f'<a href="{pre}{lang}/{url}">{zh if lang=="zh" else en}</a>' for url,zh,en in links)
     languages=''
@@ -485,7 +485,7 @@ def home(lang,path,selected_season=None):
 
 def curriculum_page(lang):
     path=f'{lang}/curriculum/index.html';pre=root_prefix(path);other='zh' if lang=='en' else 'en'
-    title='课程地图 · 72 个单元' if lang=='zh' else 'Curriculum · 72 units'
+    title='知识地图 · 72 个单元' if lang=='zh' else 'Course map · 72 units'
     info='按 12 个方向、6 种深度探索计算机知识。点击已发布的课程即可阅读；需要补充基础时，可以展开课内的前置阅读。' if lang=='zh' else 'Explore computing through twelve directions and six depths. Open any published lesson; use its earlier-reading links when you need more background.'
     labels=[level['name_zh' if lang=='zh' else 'name_en'] for level in ROADMAP['levels']]
     rows=''
