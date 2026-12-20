@@ -6,6 +6,8 @@
 
 [Eight learning paths](https://h8ab.github.io/computing-explained-visually/en/#paths) · [Glossary](https://h8ab.github.io/computing-explained-visually/en/terms/) · [My reading](https://h8ab.github.io/computing-explained-visually/en/library/)
 
+![Example lesson: Computers, networks, software and data](visual-assets/en/01.png)
+
 Choose a learning path or an everyday question. Browse seasons, expand the full gallery or search in either language. The map marks completed core units, and the glossary filters by topic and initial. Read overlapping poster strips on mobile or zoom with a double tap or pinch. Path times are estimates, allowing eight minutes per math card. Bookmarks, reading positions and manual completion marks stay in this browser. Clearing site data removes these records.
 
 [Season 17: Privacy, human-computer interaction and digital industries](https://h8ab.github.io/computing-explained-visually/en/seasons/17/) · [72-unit curriculum](https://h8ab.github.io/computing-explained-visually/en/curriculum/)
