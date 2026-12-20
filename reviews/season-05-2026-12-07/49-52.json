@@ -181,7 +181,7 @@
   ],
   "example_verification": {
     "path": "examples/planning-tradeoffs",
-    "source_staging_path": "/Users/cl/Documents/Codex/2026-12-02/g/work/season5-assets/planning-tradeoffs",
+    "source_staging_path": "{example-staging}",
     "check": "Read optimize.py/test_optimize.py/expected-output.txt; reran6unittests with bytecodewritesdisabled, passed. Ran optimize.py and comparedstdoutbyte-for-byte with expected-output.txt, matched.",
     "evidence_scope": "Knowncounterexample,empty/zero/oversized,invalidinputs,one-itemnonreuse,oraclebound/noinputmutation,and250fixed-seedsmallinstancecomparisons; notuniversalproof orspeedbenchmark."
   }
